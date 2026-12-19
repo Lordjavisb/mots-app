@@ -65,7 +65,7 @@ input[dir=rtl]{font-family:'Amiri',serif;font-weight:700;font-size:20px}
 .actions{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions .btn-ghost,.actions .btn-primary{margin-top:0}
 .msg{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.4}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav{display:flex;max-width:520px;margin:0 auto;height:80px;padding:8px 16px 0}
 .nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px 'Instrument Sans',sans-serif;color:var(--muted);cursor:pointer;min-height:44px}
 .nav button[aria-current="page"]{color:var(--accent)}
@@ -114,6 +114,47 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:
 .fb .es-tr{font-style:italic}
 .review-list{margin:8px 0 0;padding-left:18px;font-size:15px;line-height:1.5}
 .review-list li{margin-top:8px}
+/* Mapa de progreso */
+.stats{display:flex;gap:8px;margin-top:14px}
+.stat{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.stat svg{flex:none}
+.stat b{display:block;font:600 19px 'Fraunces',Georgia,serif;line-height:1.1}
+.stat small{display:block;font-size:11px;color:var(--muted)}
+.map{position:relative;width:320px;margin:10px auto 0}
+.map svg.road{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.road-base{fill:none;stroke:var(--seg);stroke-width:16;stroke-linecap:round}
+.road-dash{fill:none;stroke:var(--surface);stroke-width:2;stroke-dasharray:5 9;stroke-linecap:round}
+.road-done{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;opacity:.8}
+.deco{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+.node{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;font:600 22px 'Fraunces',Georgia,serif;cursor:pointer;padding:0}
+.node.done{background:var(--accent);color:#fff;box-shadow:0 4px 0 #1F3363}
+.node.current{background:var(--surface);color:var(--accent);animation:pulse 2.2s ease-out infinite}
+.node.locked{background:var(--seg);color:#A39A89;cursor:not-allowed}
+.node.boss{width:80px;height:80px;border-radius:26px}
+.node.boss.done{background:#C9952B;box-shadow:0 4px 0 #8C6516}
+.node-lbl{position:absolute;width:128px;transform:translateY(-50%);font-size:12px;line-height:1.3;color:var(--muted);pointer-events:none}
+.node-lbl.r{text-align:right}
+.node-lbl .t{display:block;font-family:'Fraunces',Georgia,serif;font-size:14px;font-weight:600;color:var(--ink)}
+.node-lbl.locked .t{color:var(--muted)}
+.stars{color:#C9952B;letter-spacing:2px;font-size:14px;line-height:1}
+.stars .off{color:var(--chip-line)}
+.banner{position:absolute;left:8px;right:8px;transform:translateY(-50%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 0 var(--line)}
+.banner .u-title{font-size:19px;margin:0}
+.banner .kicker{margin:0}
+.banner svg{flex:none;margin-left:auto}
+.pin{position:absolute;width:34px;height:44px;transform:translate(-50%,-100%);margin-top:-36px;transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.5,0,.3,1);pointer-events:none;z-index:2}
+.pin.boss-pin{margin-top:-44px}
+.pin svg{display:block;animation:bob 1.8s ease-in-out infinite}
+.result-head{text-align:center}
+.big-stars{margin:6px 0 2px;font-size:46px;letter-spacing:6px;color:#C9952B}
+.big-stars span{display:inline-block;animation:pop .5s both}
+.big-stars .off{color:var(--chip-line)}
+.gain{display:flex;justify-content:center;gap:18px;margin-top:6px;font-size:14px;color:var(--muted)}
+.gain b{color:var(--ink);font-weight:600}
+@keyframes pulse{0%{box-shadow:0 0 0 4px var(--accent),0 0 0 4px rgba(47,75,140,.35)}70%,100%{box-shadow:0 0 0 4px var(--accent),0 0 0 16px rgba(47,75,140,0)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.node.current,.pin svg,.big-stars span{animation:none}.node.current{box-shadow:0 0 0 4px var(--accent)}.pin{transition:none}}
 .hidden{display:none !important}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
@@ -666,7 +707,60 @@ const LABELS = {
   reformulate: 'Reformula la frase.',
   match: 'Toca una expresión en francés y después su traducción.'
 };
-const L = { index: null, level: null, units: {}, unit: null, phase: 'list', li: -1, ei: -1, choice: null, order: null, result: null, typed: '', match: null, mistakes: [] };
+const L = { index: null, level: null, units: {}, unit: null, lesson: null, key: null, phase: 'list', ei: -1, choice: null, order: null, result: null, typed: '', match: null, mistakes: [], score: 0, outcome: null, pinAt: {} };
+
+/* ---------- Progreso (mapa, estrellas, XP, racha) ---------- */
+const PROGRESS_KEY = 'mots.progress';
+const PASS_RATIO = 0.5;                       /* aciertos mínimos para superar una parada */
+const POINTS = { ok: 1, accents: 0.75, partial: 0.5, ko: 0 };
+function loadProgress() {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem(PROGRESS_KEY)); } catch (e) { p = null; }
+  return Object.assign({ lessons: {}, xp: 0, streak: { count: 0, last: null } }, p || {});
+}
+function saveProgress(p) {
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) { /* sin almacenamiento: el progreso dura la sesión */ }
+}
+const dayStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function liveStreak(p) {
+  const today = new Date();
+  const y = new Date(today); y.setDate(y.getDate() - 1);
+  return (p.streak.last === dayStr(today) || p.streak.last === dayStr(y)) ? p.streak.count : 0;
+}
+function starsFor(ratio) {
+  if (ratio < PASS_RATIO) return 0;
+  if (ratio >= 0.95) return 3;
+  return ratio >= 0.75 ? 2 : 1;
+}
+function finishLesson() {
+  const total = L.lesson.exercises.length;
+  const ratio = total ? L.score / total : 0;
+  const stars = starsFor(ratio);
+  const p = loadProgress();
+  const prev = p.lessons[L.key] || { stars: 0, best: 0, plays: 0 };
+  let xp = Math.round(L.score * 10) + 15 * Math.max(0, stars - prev.stars);
+  if (L.lesson.id === 'control' && stars && !prev.stars) xp += 50;
+  p.lessons[L.key] = { stars: Math.max(prev.stars, stars), best: Math.max(prev.best, ratio), plays: prev.plays + 1 };
+  p.xp += xp;
+  const today = dayStr(new Date());
+  if (p.streak.last !== today) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    p.streak = { count: p.streak.last === dayStr(y) ? p.streak.count + 1 : 1, last: today };
+  }
+  saveProgress(p);
+  L.outcome = { ratio, stars, prevStars: prev.stars, xp, hits: L.score, total, streak: p.streak.count, boss: L.lesson.id === 'control' };
+}
+/* La parada de control mezcla dos ejercicios al azar de cada lección de la unidad */
+function buildControl(u) {
+  const exercises = shuffle(u.lessons.flatMap(l => shuffle([...l.exercises]).slice(0, 2)));
+  return {
+    id: 'control',
+    title: 'Contrôle de l’unité',
+    focus: 'Repaso mixto · ' + u.title,
+    intro: `${exercises.length} ejercicios mezclados de todas las lecciones de la unidad. Supera al menos la mitad para ganar el trofeo y abrir el camino a la unidad siguiente.`,
+    exercises
+  };
+}
 
 /* Normalización para corregir: sin mayúsculas, puntuación ni guiones; apóstrofos unificados */
 const normFr = s => String(s).toLowerCase()
@@ -700,7 +794,7 @@ function grade(value, ex) {
   return 'ko';
 }
 
-const curLesson = () => L.unit.lessons[L.li];
+const curLesson = () => L.lesson;
 const curEx = () => curLesson().exercises[L.ei];
 const usesOptions = ex => ex.type === 'choice' || (ex.type === 'gap' && Array.isArray(ex.options));
 
@@ -774,7 +868,7 @@ function setupExercise() {
 }
 function nextExercise() {
   L.ei++;
-  if (L.ei >= curLesson().exercises.length) L.phase = 'end';
+  if (L.ei >= curLesson().exercises.length) { L.phase = 'end'; finishLesson(); }
   else { L.phase = 'ex'; setupExercise(); }
   renderLessons();
   window.scrollTo(0, 0);
@@ -854,27 +948,168 @@ function reviewItem(m) {
   const tr = ex.tr && ex.type !== 'translate' ? `<div class="sub es-tr">«${esc(ex.tr)}»</div>` : '';
   return `<li>${ctx}${tr}${given}</li>`;
 }
+/* ---------- Mapa ---------- */
+const ICON = {
+  check: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  lock: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  flag: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
+  trophy: (c = 'currentColor', s = 34) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>`,
+  pin: '<svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C17 43 3 27 3 17a14 14 0 0 1 28 0c0 10-14 26-14 26z" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="17" r="5.5" fill="#fff"/></svg>',
+  flame: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#D9772B"/></svg>',
+  xp: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="var(--accent)"/></svg>',
+  star: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#C9952B"/></svg>'
+};
+const DECO = [
+  '<svg width="36" height="44" viewBox="0 0 36 44" aria-hidden="true"><rect x="16" y="28" width="4" height="14" fill="#9C8B6E"/><circle cx="18" cy="19" r="14" fill="#B9C7A5"/><circle cx="12" cy="15" r="5" fill="#C9D5B6"/></svg>',
+  '<svg width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><path d="M6 19 21 7l15 12v19H6z" fill="#EADCC3"/><path d="M3 20 21 4l18 16" stroke="#B4866A" stroke-width="3.5" fill="none" stroke-linejoin="round"/><rect x="17" y="25" width="8" height="13" rx="1" fill="#B4866A"/><rect x="9" y="22" width="6" height="6" fill="#C9D3E6"/></svg>',
+  '<svg width="34" height="46" viewBox="0 0 34 46" aria-hidden="true"><rect x="15" y="34" width="4" height="10" fill="#9C8B6E"/><path d="M17 3 30 22H22l8 13H4l8-13H4z" fill="#9FB394"/></svg>',
+  '<svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true"><ellipse cx="18" cy="20" rx="16" ry="8" fill="#D9D2BB"/><ellipse cx="36" cy="18" rx="17" ry="10" fill="#CBC6A8"/></svg>',
+  '<svg width="30" height="50" viewBox="0 0 30 50" aria-hidden="true"><path d="M10 48 12 14h6l2 34z" fill="#EADCC3"/><path d="M12 22h6M11.5 32h7" stroke="#B4866A" stroke-width="3"/><path d="M10 14h10l-5-8z" fill="#B4866A"/><circle cx="15" cy="18" r="2" fill="#E9C46A"/></svg>'
+];
+const OFFSETS = [0, 70, 100, 70, 0, -70, -100, -70];
+const MAP_W = 320, MID = MAP_W / 2;
+
+function mapModel() {
+  const lv = currentLevel();
+  const P = loadProgress();
+  const banners = [], nodes = [], decos = [];
+  let y = 0, n = 0, open = true;
+  lv.units.forEach((f, ui) => {
+    const u = L.units[f];
+    if (!u) return;
+    const bossKey = u.id + '/control';
+    banners.push({ u, num: ui + 1, y: y + 40, done: !!(P.lessons[bossKey] && P.lessons[bossKey].stars) });
+    y += 110;
+    const items = u.lessons.map((l, i) => ({ f, idx: String(i), key: u.id + '/' + l.id, title: l.title, sub: l.focus, num: i + 1 }));
+    items.push({ f, idx: 'control', key: bossKey, title: 'Contrôle', sub: 'Repaso de la unidad', boss: true });
+    for (const it of items) {
+      const off = OFFSETS[n % OFFSETS.length];
+      it.x = MID + off;
+      it.y = y + 34;
+      const rec = P.lessons[it.key];
+      it.stars = rec ? rec.stars : 0;
+      it.state = it.stars ? 'done' : (open ? 'current' : 'locked');
+      if (it.state === 'current') open = false;
+      const nextX = MID + OFFSETS[(n + 1) % OFFSETS.length];
+      decos.push({ x: (it.x + nextX) / 2 > MID ? 42 : MAP_W - 42, y: it.y + 66, svg: DECO[(n * 3 + ui) % DECO.length] });
+      nodes.push(it);
+      y += it.boss ? 150 : 128;
+      n++;
+    }
+  });
+  const cur = nodes.findIndex(it => it.state === 'current');
+  return { nodes, banners, decos, height: y, cur, P };
+}
+function roadPath(pts) {
+  if (!pts.length) return '';
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
+    d += ` C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
+  }
+  return d;
+}
+function starsHtml(k) {
+  return `<span class="stars" aria-label="${k} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= k ? '' : 'off'}">★</span>`).join('')}</span>`;
+}
+function mapHtml(m) {
+  const lv = currentLevel();
+  const pinIdx = m.cur >= 0 ? m.cur : m.nodes.length - 1;
+  const totalStars = m.nodes.reduce((s, it) => s + it.stars, 0);
+  const all = roadPath(m.nodes);
+  const done = roadPath(m.nodes.slice(0, pinIdx + 1));
+  const stats = `<div class="stats">
+      <div class="stat">${ICON.flame}<div><b>${liveStreak(m.P)}</b><small>días de racha</small></div></div>
+      <div class="stat">${ICON.xp}<div><b>${m.P.xp}</b><small>XP total</small></div></div>
+      <div class="stat">${ICON.star}<div><b>${totalStars}/${m.nodes.length * 3}</b><small>estrellas ${esc(lv.id)}</small></div></div>
+    </div>`;
+  const decos = m.decos.map(d => `<div class="deco" style="left:${d.x}px;top:${d.y}px">${d.svg}</div>`).join('');
+  const banners = m.banners.map(b => `<div class="banner" style="top:${b.y}px">
+      <div><p class="kicker">Unidad ${b.num}</p><h3 class="u-title">${esc(b.u.title)}</h3></div>
+      ${b.done ? ICON.trophy('#C9952B', 30) : ''}
+    </div>`).join('');
+  const nodes = m.nodes.map((it, i) => {
+    const inner = it.state === 'locked' ? ICON.lock
+      : it.boss ? (it.state === 'done' ? ICON.trophy() : ICON.flag)
+      : it.state === 'done' ? ICON.check : it.num;
+    const label = `${it.boss ? 'Control de unidad' : 'Lección ' + it.num}: ${it.title}. ${it.state === 'locked' ? 'Bloqueada' : it.state === 'done' ? it.stars + ' de 3 estrellas' : 'Disponible'}`;
+    /* Etiqueta al lado con más espacio libre: a la izquierda si la parada está en la mitad derecha */
+    const half = it.boss ? 40 : 32;
+    const left = it.x > MID;
+    const lx = left ? it.x - half - 12 - 128 : it.x + half + 12;
+    const ly = it.y;
+    return `<button type="button" class="node ${it.state}${it.boss ? ' boss' : ''}" style="left:${it.x}px;top:${it.y}px" data-unit="${esc(it.f)}" data-lesson="${it.idx}" data-node="${i}" aria-label="${esc(label)}" ${it.state === 'locked' ? 'aria-disabled="true"' : ''}>${inner}</button>
+      <div class="node-lbl ${it.state}${left ? ' r' : ''}" style="left:${lx}px;top:${ly}px" aria-hidden="true">
+        ${it.state === 'done' ? starsHtml(it.stars) : ''}
+        <span class="t" lang="fr">${esc(it.title)}</span>${esc(it.sub)}
+      </div>`;
+  }).join('');
+  const pinNode = m.nodes[pinIdx];
+  const pin = pinNode ? `<div class="pin${pinNode.boss ? ' boss-pin' : ''}" id="pin" style="left:${pinNode.x}px;top:${pinNode.y}px">${ICON.pin}</div>` : '';
+  return stats + `<div class="map" style="height:${m.height}px">
+      <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
+        <path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
+      </svg>${decos}${banners}${nodes}${pin}
+    </div>`;
+}
+function renderMap() {
+  const box = $('#lessonBox');
+  const lv = currentLevel();
+  const m = mapModel();
+  box.innerHTML = levelsHtml() + `<p class="lvl-name">Francés · ${esc(lv.id)} · ${esc(lv.name)}</p>` + mapHtml(m);
+  const target = m.cur >= 0 ? m.cur : m.nodes.length - 1;
+  const from = L.pinAt[lv.id];
+  const pinEl = $('#pin');
+  const focusNode = $(`.node[data-node="${target}"]`);
+  /* Si el marcador avanzó desde la última visita, se dibuja en la parada anterior y se desplaza a la nueva */
+  if (pinEl && from != null && from !== target && m.nodes[from]) {
+    const a = m.nodes[from], b = m.nodes[target];
+    pinEl.style.transition = 'none';
+    pinEl.style.left = a.x + 'px'; pinEl.style.top = a.y + 'px';
+    pinEl.classList.toggle('boss-pin', !!a.boss);
+    void pinEl.offsetWidth;
+    pinEl.style.transition = '';
+    requestAnimationFrame(() => {
+      pinEl.style.left = b.x + 'px'; pinEl.style.top = b.y + 'px';
+      pinEl.classList.toggle('boss-pin', !!b.boss);
+    });
+  }
+  L.pinAt[lv.id] = target;
+  if (focusNode) focusNode.scrollIntoView({ block: 'center', behavior: from != null && from !== target ? 'smooth' : 'auto' });
+}
+function startLesson(f, idx) {
+  L.unit = L.units[f];
+  L.lesson = idx === 'control' ? buildControl(L.unit) : L.unit.lessons[+idx];
+  L.key = L.unit.id + '/' + L.lesson.id;
+  L.phase = 'intro';
+  L.mistakes = [];
+  L.score = 0;
+  L.outcome = null;
+  renderLessons();
+  window.scrollTo(0, 0);
+}
+function resultHtml() {
+  const o = L.outcome;
+  const passed = o.stars > 0;
+  let title;
+  if (!passed) title = 'Parada no superada';
+  else if (o.boss) title = 'Unidad completada';
+  else title = o.stars === 3 ? 'Parada perfecta' : 'Parada superada';
+  const hits = Number.isInteger(o.hits) ? o.hits : o.hits.toFixed(1).replace('.', ',');
+  const big = [1, 2, 3].map(i => `<span class="${i <= o.stars ? '' : 'off'}" style="animation-delay:${0.15 + i * 0.25}s">★</span>`).join('');
+  return `<div class="result-head">
+      ${o.boss && passed ? ICON.trophy('#C9952B', 56) : ''}
+      <h3 class="u-title" style="margin-top:0">${title}</h3>
+      <div class="big-stars" aria-label="${o.stars} de 3 estrellas">${big}</div>
+      <div class="gain"><span>Aciertos <b>${hits}/${o.total}</b></span><span><b>+${o.xp}</b> XP</span><span>Racha <b>${o.streak}</b></span></div>
+      ${passed ? '' : `<p class="sub">Hace falta acertar al menos la mitad para avanzar en el mapa.</p>`}
+      ${passed && o.prevStars && o.stars <= o.prevStars ? `<p class="sub">Tu mejor marca en esta parada sigue siendo de ${o.prevStars} ${o.prevStars === 1 ? 'estrella' : 'estrellas'}.</p>` : ''}
+    </div>`;
+}
 function renderLessons() {
   const box = $('#lessonBox');
   if (!L.index) return;
-  if (L.phase === 'list') {
-    const lv = currentLevel();
-    box.innerHTML = levelsHtml()
-      + `<p class="lvl-name">Francés · ${esc(lv.id)} · ${esc(lv.name)}</p>`
-      + lv.units.map(f => {
-        const u = L.units[f];
-        if (!u) return '';
-        return `
-          <h3 class="u-title">${esc(u.title)}</h3>
-          <p class="sub" style="margin:0">${esc(u.description)}</p>
-          <div class="lesson-list">${u.lessons.map((l, i) => `
-            <button type="button" class="lesson-btn" data-unit="${esc(f)}" data-lesson="${i}">
-              <span class="l-num">${i + 1}</span>
-              <span class="l-txt"><span class="l-title" lang="fr">${esc(l.title)}</span><span class="sub">${esc(l.focus)} · ${l.exercises.length} ejercicios</span></span>
-            </button>`).join('')}</div>`;
-      }).join('');
-    return;
-  }
+  if (L.phase === 'list') { renderMap(); return; }
   const l = curLesson();
   if (L.phase === 'intro') {
     box.innerHTML = `${lessonTop()}
@@ -889,14 +1124,15 @@ function renderLessons() {
   if (L.phase === 'end') {
     box.innerHTML = `${lessonTop()}
       <article class="card">
-        <h3 class="u-title" style="margin-top:0">Lección terminada</h3>
-        ${L.mistakes.length
-          ? `<p class="sub" style="margin:0">Conviene repasar estos puntos:</p><ul class="review-list">${L.mistakes.map(reviewItem).join('')}</ul>`
-          : '<p class="sub" style="margin:0">No hay puntos pendientes de repaso en esta lección.</p>'}
+        ${resultHtml()}
         <div class="actions">
-          <button type="button" class="btn-ghost" data-act="exit">Lecciones</button>
-          <button type="button" class="btn-primary" data-act="restart">Repetir</button>
+          ${L.outcome.stars
+            ? '<button type="button" class="btn-ghost" data-act="restart">Repetir</button><button type="button" class="btn-primary" data-act="exit">Ver el mapa</button>'
+            : '<button type="button" class="btn-ghost" data-act="exit">Mapa</button><button type="button" class="btn-primary" data-act="restart">Repetir</button>'}
         </div>
+        ${L.mistakes.length
+          ? `<p class="kicker">Para repasar</p><ul class="review-list">${L.mistakes.map(reviewItem).join('')}</ul>`
+          : '<p class="sub" style="margin-top:14px">No hay puntos pendientes de repaso en esta lección.</p>'}
       </article>`;
     return;
   }
@@ -910,6 +1146,7 @@ function checkAnswer() {
   if (usesOptions(ex)) {
     if (L.choice === null) return;
     L.result = L.choice === ex.answer ? 'ok' : 'ko';
+    L.score += POINTS[L.result];
     if (L.result !== 'ok') L.mistakes.push({ ex, given: L.choice });
   } else {
     const inp = $('#lin');
@@ -917,6 +1154,7 @@ function checkAnswer() {
     if (!v.trim()) { if (inp) inp.focus(); return; }
     L.typed = v;
     L.result = grade(v, ex);
+    L.score += POINTS[L.result];
     if (L.result !== 'ok') L.mistakes.push({ ex, given: v });
   }
   renderLessons();
@@ -937,6 +1175,7 @@ function matchPick(side, value) {
     m.bad = null;
     if (m.done.size === m.left.length) {
       L.result = m.errors ? 'partial' : 'ok';
+      L.score += POINTS[L.result];
       if (m.errors) L.mistakes.push({ ex: curEx(), given: null });
     }
   } else {
@@ -965,14 +1204,14 @@ $('#lessonBox').addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.level) { if (t.dataset.level !== L.level) setLevel(t.dataset.level); return; }
-  if (t.dataset.lesson !== undefined) { L.unit = L.units[t.dataset.unit]; L.li = +t.dataset.lesson; L.phase = 'intro'; L.mistakes = []; renderLessons(); window.scrollTo(0, 0); return; }
+  if (t.dataset.lesson !== undefined) { if (!t.classList.contains('locked')) startLesson(t.dataset.unit, t.dataset.lesson); return; }
   if (t.dataset.acc) { insertAccent(t.dataset.acc); return; }
   if (t.dataset.opt !== undefined) { if (L.result === null) { L.choice = L.order[+t.dataset.opt]; renderLessons(); } return; }
   if (t.dataset.ml !== undefined) { matchPick('l', t.dataset.ml); return; }
   if (t.dataset.mr !== undefined) { matchPick('r', t.dataset.mr); return; }
   const act = t.dataset.act;
-  if (act === 'exit') { L.phase = 'list'; renderLessons(); window.scrollTo(0, 0); }
-  else if (act === 'begin' || act === 'restart') { L.mistakes = []; L.ei = -1; nextExercise(); }
+  if (act === 'exit') { L.phase = 'list'; renderLessons(); }
+  else if (act === 'begin' || act === 'restart') { L.mistakes = []; L.score = 0; L.outcome = null; L.ei = -1; nextExercise(); }
   else if (act === 'check') checkAnswer();
   else if (act === 'next') nextExercise();
 });
