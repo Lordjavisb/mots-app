@@ -1,0 +1,119 @@
+{
+  "id": "fr-a1-u2",
+  "lang": "fr",
+  "level": "A1",
+  "title": "Tiempo libre y salidas",
+  "description": "El tiempo, las aficiones, el tren, el restaurante, la ropa y los planes con vouloir, pouvoir y devoir.",
+  "region": "Normandie",
+  "theme": "cote",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Le temps qu'il fait",
+      "focus": "El tiempo y las estaciones",
+      "intro": "Para hablar del tiempo se usa casi siempre il fait + adjetivo o sustantivo: il fait beau, il fait chaud, il fait du soleil. Los fenómenos tienen verbo propio: il pleut (llueve), il neige (nieva). Las estaciones llevan en, salvo la primavera: en été, en automne, en hiver, pero au printemps.",
+      "exercises": [
+        {"type": "gap", "prompt": "Completa con el verbo adecuado.", "sentence": "Aujourd'hui, il ___ beau et chaud.", "answer": "fait", "tr": "Hoy hace bueno y calor.", "explain": "Con adjetivos de tiempo se usa il fait: il fait beau, il fait chaud."},
+        {"type": "choice", "sentence": "Prends ton parapluie : ___ !", "options": ["il pleut", "il fait pluie", "il est pluie", "il y a pleut"], "answer": "il pleut", "tr": "Coge el paraguas: ¡llueve!", "explain": "Pleuvoir es un verbo impersonal: il pleut."},
+        {"type": "match", "pairs": [["il fait froid", "hace frío"], ["il neige", "nieva"], ["il y a du vent", "hace viento"], ["le ciel est gris", "el cielo está gris"], ["il fait doux", "hace una temperatura agradable"]]},
+        {"type": "order", "answer": "En hiver, il fait très froid en Normandie.", "tr": "En invierno hace mucho frío en Normandía."},
+        {"type": "gap", "sentence": "Nous allons à la plage ___ été.", "options": ["en", "au", "à", "dans"], "answer": "en", "tr": "Vamos a la playa en verano.", "explain": "En été, en automne, en hiver; solo printemps lleva au."},
+        {"type": "choice", "sentence": "Les arbres fleurissent ___.", "options": ["au printemps", "en printemps", "à printemps", "le printemps à"], "answer": "au printemps", "tr": "Los árboles florecen en primavera.", "explain": "Printemps empieza por consonante: au printemps."},
+        {"type": "reformulate", "prompt": "Di lo contrario.", "source": "Il fait chaud.", "answer": "Il fait froid.", "tr": "Hace frío.", "explain": "Chaud ↔ froid; la estructura il fait no cambia."},
+        {"type": "translate", "prompt": "Hoy hace sol pero hace viento.", "answer": "Aujourd'hui, il fait du soleil mais il y a du vent.", "accept": ["aujourd'hui {il fait du soleil|il y a du soleil|il fait soleil} mais il {y a|fait} du vent"], "explain": "Il fait du soleil o il y a du soleil; para el viento, il y a du vent."},
+        {"type": "gap", "prompt": "Completa con la estación.", "sentence": "En ___, les feuilles tombent.", "answer": "automne", "tr": "En otoño caen las hojas.", "explain": "L'automne: otoño. La m no suena: [otɔn]."},
+        {"type": "listen", "answer": "Il fait beau au bord de la mer.", "tr": "Hace bueno a la orilla del mar."}
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Les loisirs",
+      "focus": "Gustos y faire / jouer",
+      "intro": "Los gustos se expresan con aimer, adorer, préférer o détester + artículo definido o + infinitivo: j'aime le cinéma, je déteste courir. Para las actividades: faire de + deporte o actividad (je fais du vélo, de la natation) y jouer à + juego o deporte (je joue au tennis) o jouer de + instrumento (je joue du piano).",
+      "exercises": [
+        {"type": "gap", "sentence": "Le samedi, je fais ___ vélo avec mes amis.", "options": ["du", "le", "au", "de"], "answer": "du", "tr": "Los sábados monto en bici con mis amigos.", "explain": "Faire de + le vélo = faire du vélo."},
+        {"type": "choice", "sentence": "Mon fils joue ___ football.", "options": ["au", "du", "le", "à le"], "answer": "au", "tr": "Mi hijo juega al fútbol.", "explain": "Jouer à + deporte: à + le = au."},
+        {"type": "choice", "sentence": "Ma sœur joue ___ guitare.", "options": ["de la", "à la", "la", "du"], "answer": "de la", "tr": "Mi hermana toca la guitarra.", "explain": "Con instrumentos, jouer de: jouer de la guitare, du piano."},
+        {"type": "match", "pairs": [["la natation", "la natación"], ["la randonnée", "el senderismo"], ["la lecture", "la lectura"], ["la pêche", "la pesca"], ["la voile", "la vela"]]},
+        {"type": "order", "answer": "J'adore lire le dimanche matin.", "tr": "Me encanta leer los domingos por la mañana."},
+        {"type": "gap", "prompt": "Completa con el artículo.", "sentence": "Je n'aime pas ___ cuisine épicée.", "answer": "la", "tr": "No me gusta la comida picante.", "explain": "Tras aimer y détester se usa el artículo definido, también en negativo."},
+        {"type": "reformulate", "prompt": "Pásalo a negativo.", "source": "J'aime le sport.", "answer": "Je n'aime pas le sport.", "tr": "No me gusta el deporte.", "explain": "Ne + verbo + pas; el artículo definido se mantiene."},
+        {"type": "translate", "prompt": "Prefiero el teatro al cine.", "answer": "Je préfère le théâtre au cinéma.", "accept": ["je préfère le théâtre au cinéma"], "explain": "Préférer A à B; à + le cinéma = au cinéma."},
+        {"type": "gap", "prompt": "Conjuga el verbo.", "sentence": "Nous ___ de la randonnée en été. (faire)", "answer": "faisons", "tr": "Hacemos senderismo en verano.", "explain": "Faire: nous faisons (se pronuncia [fəzɔ̃])."},
+        {"type": "listen", "answer": "Il fait de la voile le week-end.", "tr": "Hace vela el fin de semana."}
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Prendre le train",
+      "focus": "Billetes, horarios y números",
+      "intro": "En la estación: un aller simple (ida), un aller-retour (ida y vuelta), le quai (el andén), la voie (la vía). Para preguntar la hora de salida: À quelle heure part le train pour Rouen ? Partir: je pars, tu pars, il part, nous partons, vous partez, ils partent. Los números de 70 a 99 se forman sobre 60 y 80: soixante-dix (70), quatre-vingts (80), quatre-vingt-dix (90).",
+      "exercises": [
+        {"type": "choice", "sentence": "Je voudrais un ___ pour Rouen, s'il vous plaît.", "options": ["aller-retour", "aller-venir", "retour-aller", "allé-retour"], "answer": "aller-retour", "tr": "Querría un billete de ida y vuelta a Rouen, por favor.", "explain": "Aller-retour: ida y vuelta; aller simple: solo ida."},
+        {"type": "gap", "prompt": "Conjuga el verbo.", "sentence": "Le train ___ à dix heures. (partir)", "answer": "part", "tr": "El tren sale a las diez.", "explain": "Partir: il part."},
+        {"type": "match", "pairs": [["le quai", "el andén"], ["le billet", "el billete"], ["le guichet", "la taquilla"], ["en retard", "con retraso"], ["la correspondance", "el transbordo"]]},
+        {"type": "order", "answer": "À quelle heure part le train pour Caen ?", "tr": "¿A qué hora sale el tren para Caen?"},
+        {"type": "choice", "sentence": "Le billet coûte ___ euros (75).", "options": ["soixante-quinze", "septante-cinq", "soixante-cinq", "quatre-vingt-quinze"], "answer": "soixante-quinze", "tr": "El billete cuesta 75 euros.", "explain": "75 = 60 + 15: soixante-quinze. Septante es la forma de Bélgica y Suiza."},
+        {"type": "gap", "prompt": "Escribe el número en letras.", "sentence": "Le train a ___ minutes de retard. (20)", "answer": "vingt", "tr": "El tren lleva veinte minutos de retraso.", "explain": "20 = vingt; la t final no suena aquí."},
+        {"type": "reformulate", "prompt": "Pásalo a la forma de cortesía con vous.", "source": "Tu pars quand ?", "answer": "Vous partez quand ?", "tr": "¿Cuándo se marcha usted?", "explain": "Partir: vous partez."},
+        {"type": "translate", "prompt": "¿De qué andén sale el tren?", "answer": "De quel quai part le train ?", "accept": ["de quel quai {part le train|le train part|est ce que le train part}"], "explain": "Quel concuerda con quai (masculino singular)."},
+        {"type": "choice", "sentence": "Pour aller à Paris, vous avez une ___ à Rouen.", "options": ["correspondance", "connexion", "conexion", "transbord"], "answer": "correspondance", "tr": "Para ir a París tiene un transbordo en Rouen.", "explain": "Correspondance: transbordo o enlace en transporte."},
+        {"type": "listen", "answer": "Le train pour Paris est en retard.", "tr": "El tren para París lleva retraso."}
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Au restaurant",
+      "focus": "Pedir y el verbo prendre",
+      "intro": "Prendre (tomar) es irregular: je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent. En el restaurante: l'entrée (el primer plato), le plat (el principal), le dessert, la carte (la carta), le menu (menú del día), l'addition (la cuenta). Para pedir con cortesía: je voudrais, je vais prendre; para el punto de la carne: saignant, à point, bien cuit.",
+      "exercises": [
+        {"type": "gap", "prompt": "Conjuga el verbo.", "sentence": "Comme plat, nous ___ le poisson. (prendre)", "answer": "prenons", "tr": "De principal, tomamos el pescado.", "explain": "Prendre: nous prenons, con una sola n."},
+        {"type": "choice", "sentence": "Ils ___ toujours un café après le repas.", "options": ["prennent", "prenent", "prendent", "prends"], "answer": "prennent", "tr": "Siempre toman un café después de la comida.", "explain": "Ils prennent: doble n en la tercera del plural."},
+        {"type": "match", "pairs": [["l'addition", "la cuenta"], ["l'entrée", "el primer plato"], ["une carafe d'eau", "una jarra de agua"], ["bien cuit", "muy hecho"], ["le pourboire", "la propina"]]},
+        {"type": "order", "answer": "Je vais prendre le menu à quinze euros.", "tr": "Voy a tomar el menú de quince euros."},
+        {"type": "gap", "sentence": "L'___, s'il vous plaît !", "options": ["addition", "adition", "cuenta", "note"], "answer": "addition", "tr": "¡La cuenta, por favor!", "explain": "En el restaurante se pide l'addition."},
+        {"type": "choice", "sentence": "Votre steak, vous le voulez comment ? — ___, s'il vous plaît.", "options": ["À point", "À pointe", "Au point", "En point"], "answer": "À point", "tr": "¿Cómo quiere el filete? — En su punto, por favor.", "explain": "Saignant (poco hecho), à point (en su punto), bien cuit (muy hecho)."},
+        {"type": "reformulate", "prompt": "Hazlo más cortés con je voudrais.", "source": "Je veux une salade.", "answer": "Je voudrais une salade.", "tr": "Querría una ensalada.", "explain": "El condicional voudrais suaviza la petición."},
+        {"type": "translate", "prompt": "¿Tienen una mesa para dos?", "answer": "Vous avez une table pour deux ?", "accept": ["{vous avez|avez vous|est ce que vous avez} une table pour deux {personnes|}"], "explain": "Pregunta con entonación, inversión o est-ce que."},
+        {"type": "gap", "prompt": "Completa con el partitivo.", "sentence": "Je voudrais ___eau, s'il vous plaît.", "answer": "de l'", "accept": ["de l"], "tr": "Querría agua, por favor.", "explain": "Partitivo ante vocal: de l'eau."},
+        {"type": "listen", "answer": "Nous prenons deux cafés et l'addition.", "tr": "Tomamos dos cafés y la cuenta."}
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Les vêtements",
+      "focus": "Colores, concordancia y ce / cette / ces",
+      "intro": "Los adjetivos concuerdan en género y número: un pull vert, une robe verte, des chaussures vertes. Algunos colores no cambian en femenino porque ya acaban en -e (rouge, jaune, rose) y los que vienen de un nombre son invariables (orange, marron). Los demostrativos: ce (masculino), cet (masculino ante vocal), cette (femenino), ces (plural).",
+      "exercises": [
+        {"type": "gap", "prompt": "Concuerda el adjetivo.", "sentence": "Elle porte une jupe ___. (noir)", "answer": "noire", "tr": "Lleva una falda negra.", "explain": "Femenino: noir → noire."},
+        {"type": "choice", "sentence": "J'aime beaucoup ___ chemise.", "options": ["cette", "ce", "cet", "ces"], "answer": "cette", "tr": "Me gusta mucho esta camisa.", "explain": "Chemise es femenino: cette."},
+        {"type": "choice", "sentence": "Combien coûte ___ anorak ?", "options": ["cet", "ce", "cette", "ces"], "answer": "cet", "tr": "¿Cuánto cuesta este anorak?", "explain": "Masculino ante vocal: cet anorak."},
+        {"type": "match", "pairs": [["le pantalon", "el pantalón"], ["la veste", "la chaqueta"], ["les chaussures", "los zapatos"], ["le pull", "el jersey"], ["l'écharpe", "la bufanda"]]},
+        {"type": "order", "answer": "Je cherche un pull bleu en taille M.", "tr": "Busco un jersey azul en talla M."},
+        {"type": "gap", "prompt": "Concuerda el adjetivo.", "sentence": "J'ai acheté des chaussures ___. (blanc)", "answer": "blanches", "tr": "He comprado unos zapatos blancos.", "explain": "Blanc tiene femenino irregular: blanche; plural femenino: blanches."},
+        {"type": "choice", "sentence": "Il porte des chaussettes ___.", "options": ["orange", "oranges", "orangées", "orangés"], "answer": "orange", "tr": "Lleva calcetines naranjas.", "explain": "Los colores que proceden de un nombre (orange, marron) son invariables."},
+        {"type": "reformulate", "prompt": "Pásalo al plural.", "source": "Ce manteau est trop grand.", "answer": "Ces manteaux sont trop grands.", "tr": "Estos abrigos son demasiado grandes.", "explain": "Ce → ces; manteau → manteaux; el adjetivo concuerda: grands."},
+        {"type": "translate", "prompt": "¿Puedo probarme esta falda?", "answer": "Je peux essayer cette jupe ?", "accept": ["{je peux|est ce que je peux|puis je} essayer cette jupe"], "explain": "Probarse ropa: essayer."},
+        {"type": "listen", "answer": "Cette veste rouge est très jolie.", "tr": "Esta chaqueta roja es muy bonita."}
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Ce week-end",
+      "focus": "Vouloir, pouvoir y devoir",
+      "intro": "Tres verbos irregulares muy frecuentes que van seguidos de infinitivo. Vouloir: je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent. Pouvoir: je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent. Devoir: je dois, tu dois, il doit, nous devons, vous devez, ils doivent. Ejemplo: Tu veux venir samedi ? — Je ne peux pas, je dois travailler.",
+      "exercises": [
+        {"type": "gap", "prompt": "Conjuga el verbo.", "sentence": "Tu ___ venir au cinéma samedi ? (vouloir)", "answer": "veux", "tr": "¿Quieres venir al cine el sábado?", "explain": "Vouloir: tu veux."},
+        {"type": "gap", "prompt": "Conjuga el verbo.", "sentence": "Désolé, je ne ___ pas, je travaille. (pouvoir)", "answer": "peux", "tr": "Lo siento, no puedo, trabajo.", "explain": "Pouvoir: je peux."},
+        {"type": "choice", "sentence": "Nous ___ partir tôt demain matin.", "options": ["devons", "doivons", "devez", "doivent"], "answer": "devons", "tr": "Tenemos que salir temprano mañana por la mañana.", "explain": "Devoir: nous devons."},
+        {"type": "match", "pairs": [["ils veulent", "quieren"], ["ils peuvent", "pueden"], ["ils doivent", "deben"], ["vous voulez", "quieren ustedes"], ["vous pouvez", "pueden ustedes"]]},
+        {"type": "order", "answer": "Est-ce que vous voulez dîner avec nous ?", "tr": "¿Quieren cenar con nosotros?"},
+        {"type": "choice", "sentence": "Mes parents ___ visiter le Mont-Saint-Michel.", "options": ["veulent", "voulent", "veut", "voulons"], "answer": "veulent", "tr": "Mis padres quieren visitar el Mont-Saint-Michel.", "explain": "Vouloir: ils veulent."},
+        {"type": "reformulate", "prompt": "Pásalo a nous.", "source": "Je peux t'aider.", "answer": "Nous pouvons t'aider.", "tr": "Podemos ayudarte.", "explain": "Pouvoir: nous pouvons."},
+        {"type": "translate", "prompt": "¿Puedes llamarme esta noche?", "answer": "Tu peux m'appeler ce soir ?", "accept": ["{tu peux|est ce que tu peux|peux tu} m'appeler ce soir"], "explain": "El pronombre va delante del infinitivo: m'appeler."},
+        {"type": "gap", "prompt": "Conjuga el verbo.", "sentence": "Vous ___ réserver avant vendredi. (devoir)", "answer": "devez", "tr": "Tienen que reservar antes del viernes.", "explain": "Devoir: vous devez."},
+        {"type": "listen", "answer": "Je dois faire les courses samedi.", "tr": "Tengo que hacer la compra el sábado."}
+      ]
+    }
+  ]
+}

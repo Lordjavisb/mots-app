@@ -4,6 +4,8 @@
   "level": "B2",
   "title": "Matices y registro",
   "description": "Subjuntivo, voz pasiva y nominalización, gerundio, conectores lógicos, registro formal e hipótesis sobre el pasado.",
+  "region": "Bordeaux",
+  "theme": "vignes",
   "lessons": [
     {
       "id": "l1",
@@ -30,10 +32,20 @@
         {
           "type": "choice",
           "sentence": "Bien qu'il ___ malade, il est venu travailler.",
-          "options": ["soit", "est", "était", "sera"],
+          "options": [
+            "soit",
+            "est",
+            "était",
+            "sera"
+          ],
           "answer": "soit",
           "tr": "Aunque está enfermo, ha venido a trabajar.",
           "explain": "Bien que rige siempre subjuntivo."
+        },
+        {
+          "type": "order",
+          "answer": "Il faut que tu finisses ce dossier avant midi.",
+          "tr": "Tienes que terminar este expediente antes de mediodía."
         },
         {
           "type": "gap",
@@ -46,7 +58,12 @@
         {
           "type": "choice",
           "sentence": "Je pense qu'il ___ raison.",
-          "options": ["a", "ait", "aurait eu", "eût"],
+          "options": [
+            "a",
+            "ait",
+            "aurait eu",
+            "eût"
+          ],
           "answer": "a",
           "tr": "Creo que tiene razón.",
           "explain": "Penser que en afirmativo rige indicativo. En negativo (je ne pense pas qu'il ait raison) lleva subjuntivo."
@@ -75,6 +92,11 @@
             "il {faut|est nécessaire} {que nous fassions|qu'on fasse} un effort"
           ],
           "explain": "Faire en subjuntivo: que nous fassions."
+        },
+        {
+          "type": "listen",
+          "answer": "Je veux que vous soyez à l'heure.",
+          "tr": "Quiero que sean puntuales."
         }
       ]
     },
@@ -103,20 +125,45 @@
         {
           "type": "choice",
           "sentence": "Les résultats ___ publiés la semaine prochaine.",
-          "options": ["seront", "auront", "ont", "sont été"],
+          "options": [
+            "seront",
+            "auront",
+            "ont",
+            "sont été"
+          ],
           "answer": "seront",
           "tr": "Los resultados se publicarán la semana que viene.",
           "explain": "Pasiva en futuro: seront + participio."
         },
         {
+          "type": "order",
+          "answer": "Les résultats seront publiés la semaine prochaine.",
+          "tr": "Los resultados se publicarán la semana que viene."
+        },
+        {
           "type": "match",
           "prompt": "Empareja cada verbo con su sustantivo.",
           "pairs": [
-            ["annuler", "l'annulation"],
-            ["augmenter", "l'augmentation"],
-            ["décider", "la décision"],
-            ["livrer", "la livraison"],
-            ["réduire", "la réduction"]
+            [
+              "annuler",
+              "l'annulation"
+            ],
+            [
+              "augmenter",
+              "l'augmentation"
+            ],
+            [
+              "décider",
+              "la décision"
+            ],
+            [
+              "livrer",
+              "la livraison"
+            ],
+            [
+              "réduire",
+              "la réduction"
+            ]
           ]
         },
         {
@@ -141,7 +188,12 @@
         {
           "type": "choice",
           "sentence": "Ce bâtiment ___ construit en 1920.",
-          "options": ["a été", "a", "est été", "avait"],
+          "options": [
+            "a été",
+            "a",
+            "est été",
+            "avait"
+          ],
           "answer": "a été",
           "tr": "Este edificio fue construido en 1920.",
           "explain": "Passé composé pasivo: a été + participio."
@@ -155,6 +207,11 @@
             "{on a|ils ont} annulé le vol"
           ],
           "explain": "La pasiva con être o la construcción con on equivalen a la pasiva refleja o al plural impersonal español."
+        },
+        {
+          "type": "listen",
+          "answer": "La réunion a été reportée à lundi.",
+          "tr": "La reunión se ha aplazado al lunes."
         }
       ]
     },
@@ -189,9 +246,19 @@
           "explain": "El gérondif también puede expresar una condición."
         },
         {
+          "type": "order",
+          "answer": "Les candidats ayant une expérience à l'étranger seront prioritaires.",
+          "tr": "Los candidatos que tengan experiencia en el extranjero tendrán prioridad."
+        },
+        {
           "type": "choice",
           "sentence": "Les candidats ___ une expérience à l'étranger seront prioritaires.",
-          "options": ["ayant", "en ayant", "avant", "eu"],
+          "options": [
+            "ayant",
+            "en ayant",
+            "avant",
+            "eu"
+          ],
           "answer": "ayant",
           "tr": "Los candidatos que tengan experiencia en el extranjero tendrán prioridad.",
           "explain": "Participio presente del registro escrito: ayant = qui ont."
@@ -207,7 +274,12 @@
         {
           "type": "choice",
           "sentence": "C'est ___ qu'on devient forgeron.",
-          "options": ["en forgeant", "forgeant", "en forgé", "à forger"],
+          "options": [
+            "en forgeant",
+            "forgeant",
+            "en forgé",
+            "à forger"
+          ],
           "answer": "en forgeant",
           "tr": "La práctica hace al maestro (literalmente: forjando se hace uno herrero).",
           "explain": "Refrán en el que el gérondif expresa el medio."
@@ -231,6 +303,11 @@
           ],
           "tr": "Como no sabía qué decir, se fue.",
           "explain": "Savoir → sachant. La negación rodea al participio: ne sachant pas."
+        },
+        {
+          "type": "listen",
+          "answer": "Il écoute la radio en faisant la cuisine.",
+          "tr": "Escucha la radio mientras cocina."
         }
       ]
     },
@@ -243,7 +320,12 @@
         {
           "type": "choice",
           "sentence": "___ la grève, les trains sont annulés.",
-          "options": ["À cause de", "Grâce à", "Puisque", "Bien que"],
+          "options": [
+            "À cause de",
+            "Grâce à",
+            "Puisque",
+            "Bien que"
+          ],
           "answer": "À cause de",
           "tr": "A causa de la huelga, los trenes están cancelados.",
           "explain": "Causa con resultado negativo + sustantivo: à cause de."
@@ -251,7 +333,12 @@
         {
           "type": "choice",
           "sentence": "Il a réussi ___ ses efforts.",
-          "options": ["grâce à", "à cause de", "malgré que", "puisque"],
+          "options": [
+            "grâce à",
+            "à cause de",
+            "malgré que",
+            "puisque"
+          ],
           "answer": "grâce à",
           "tr": "Lo consiguió gracias a sus esfuerzos.",
           "explain": "Causa con resultado positivo: grâce à."
@@ -259,10 +346,20 @@
         {
           "type": "choice",
           "sentence": "___il pleuve, nous sortirons.",
-          "options": ["Bien qu'", "Même s'", "Malgré ", "Puisqu'"],
+          "options": [
+            "Bien qu'",
+            "Même s'",
+            "Malgré ",
+            "Puisqu'"
+          ],
           "answer": "Bien qu'",
           "tr": "Aunque llueva, saldremos.",
           "explain": "Pleuve es subjuntivo: solo encaja con bien que. Même si iría con indicativo (même s'il pleut)."
+        },
+        {
+          "type": "order",
+          "answer": "Il n'a pas révisé, si bien qu'il a raté l'examen.",
+          "tr": "No repasó, de modo que suspendió el examen."
         },
         {
           "type": "reformulate",
@@ -275,7 +372,12 @@
         {
           "type": "gap",
           "sentence": "Il n'a pas révisé, ___il a raté l'examen.",
-          "options": ["si bien qu'", "bien qu'", "puisqu'", "malgré qu'"],
+          "options": [
+            "si bien qu'",
+            "bien qu'",
+            "puisqu'",
+            "malgré qu'"
+          ],
           "answer": "si bien qu'",
           "tr": "No repasó, de modo que suspendió el examen.",
           "explain": "Si bien que introduce una consecuencia."
@@ -295,11 +397,26 @@
         {
           "type": "match",
           "pairs": [
-            ["par conséquent", "por consiguiente"],
-            ["néanmoins", "no obstante"],
-            ["étant donné que", "dado que"],
-            ["en dépit de", "a pesar de"],
-            ["c'est pourquoi", "por eso"]
+            [
+              "par conséquent",
+              "por consiguiente"
+            ],
+            [
+              "néanmoins",
+              "no obstante"
+            ],
+            [
+              "étant donné que",
+              "dado que"
+            ],
+            [
+              "en dépit de",
+              "a pesar de"
+            ],
+            [
+              "c'est pourquoi",
+              "por eso"
+            ]
           ]
         },
         {
@@ -311,6 +428,11 @@
             "je {vais l'acheter|l'achèterai} {même si c'est cher|bien que ce soit cher}"
           ],
           "explain": "Même si + indicativo; bien que + subjuntivo."
+        },
+        {
+          "type": "listen",
+          "answer": "À cause de la grève, les trains sont annulés.",
+          "tr": "A causa de la huelga, los trenes están cancelados."
         }
       ]
     },
@@ -324,11 +446,26 @@
           "type": "match",
           "prompt": "Empareja cada verbo corriente con su equivalente formal.",
           "pairs": [
-            ["avoir (un document)", "obtenir"],
-            ["faire (une démarche)", "effectuer"],
-            ["vouloir", "souhaiter"],
-            ["dire", "indiquer"],
-            ["donner (des informations)", "fournir"]
+            [
+              "avoir (un document)",
+              "obtenir"
+            ],
+            [
+              "faire (une démarche)",
+              "effectuer"
+            ],
+            [
+              "vouloir",
+              "souhaiter"
+            ],
+            [
+              "dire",
+              "indiquer"
+            ],
+            [
+              "donner (des informations)",
+              "fournir"
+            ]
           ]
         },
         {
@@ -345,10 +482,20 @@
         {
           "type": "choice",
           "prompt": "¿Qué fórmula es más adecuada para un informe?",
-          "options": ["Il convient de souligner que…", "Faut dire que…", "En gros…", "Bon, ben…"],
+          "options": [
+            "Il convient de souligner que…",
+            "Faut dire que…",
+            "En gros…",
+            "Bon, ben…"
+          ],
           "answer": "Il convient de souligner que…",
           "tr": "Conviene subrayar que…",
           "explain": "Las otras opciones pertenecen al registro oral coloquial."
+        },
+        {
+          "type": "order",
+          "answer": "Veuillez trouver ci-joint le document demandé.",
+          "tr": "Le adjunto el documento solicitado."
         },
         {
           "type": "reformulate",
@@ -364,7 +511,12 @@
         {
           "type": "gap",
           "sentence": "Je vous saurais gré de bien vouloir me ___ votre réponse avant le 15.",
-          "options": ["faire parvenir", "faire arriver", "rendre", "donner venir"],
+          "options": [
+            "faire parvenir",
+            "faire arriver",
+            "rendre",
+            "donner venir"
+          ],
           "answer": "faire parvenir",
           "tr": "Le agradecería que me hiciera llegar su respuesta antes del día 15.",
           "explain": "Faire parvenir = hacer llegar; fórmula habitual en cartas formales."
@@ -382,7 +534,12 @@
         {
           "type": "choice",
           "sentence": "Veuillez trouver ___ le document demandé.",
-          "options": ["ci-joint", "ci-dessous de", "en joint", "joint à"],
+          "options": [
+            "ci-joint",
+            "ci-dessous de",
+            "en joint",
+            "joint à"
+          ],
           "answer": "ci-joint",
           "tr": "Le adjunto el documento solicitado.",
           "explain": "Veuillez trouver ci-joint = encontrará adjunto."
@@ -431,10 +588,20 @@
         {
           "type": "choice",
           "sentence": "Tu ___ me prévenir !",
-          "options": ["aurais dû", "aurais devoir", "devrais eu", "as dû de"],
+          "options": [
+            "aurais dû",
+            "aurais devoir",
+            "devrais eu",
+            "as dû de"
+          ],
           "answer": "aurais dû",
           "tr": "¡Deberías haberme avisado!",
           "explain": "Conditionnel passé de devoir + infinitivo para expresar reproche."
+        },
+        {
+          "type": "order",
+          "answer": "Si tu étais parti plus tôt, tu aurais eu le train.",
+          "tr": "Si hubieras salido antes, habrías cogido el tren."
         },
         {
           "type": "reformulate",
@@ -450,7 +617,12 @@
         {
           "type": "choice",
           "sentence": "Elle m'a dit qu'elle ___ le rapport la veille.",
-          "options": ["avait terminé", "a terminé", "terminera", "termine"],
+          "options": [
+            "avait terminé",
+            "a terminé",
+            "terminera",
+            "termine"
+          ],
           "answer": "avait terminé",
           "tr": "Me dijo que había terminado el informe el día anterior.",
           "explain": "Anterioridad respecto a un pasado: plus-que-parfait."
@@ -479,6 +651,11 @@
           "answer": "J'aurais dû accepter l'offre.",
           "tr": "Debería haber aceptado la oferta.",
           "explain": "J'aurais dû + infinitivo = debería haber…"
+        },
+        {
+          "type": "listen",
+          "answer": "Si j'avais su, je serais venu.",
+          "tr": "Si lo hubiera sabido, habría venido."
         }
       ]
     }

@@ -4,6 +4,8 @@
   "level": "B1",
   "title": "Contar, opinar y relacionar ideas",
   "description": "Imparfait y passé composé, futuro y condicional, opinión, relativos, estilo indirecto y pronombres y/en.",
+  "region": "Provence",
+  "theme": "lavande",
   "lessons": [
     {
       "id": "l1",
@@ -30,10 +32,20 @@
         {
           "type": "choice",
           "sentence": "Il ___ quand je suis sorti.",
-          "options": ["pleuvait", "a plu", "pleut", "pleuvra"],
+          "options": [
+            "pleuvait",
+            "a plu",
+            "pleut",
+            "pleuvra"
+          ],
           "answer": "pleuvait",
           "tr": "Llovía cuando salí.",
           "explain": "El imparfait describe el marco en el que ocurre una acción puntual en passé composé."
+        },
+        {
+          "type": "order",
+          "answer": "Quand j'étais petit, je jouais au foot tous les samedis.",
+          "tr": "Cuando era pequeño, jugaba al fútbol todos los sábados."
         },
         {
           "type": "reformulate",
@@ -63,7 +75,12 @@
         {
           "type": "choice",
           "sentence": "Hier soir, nous ___ au restaurant.",
-          "options": ["sommes allés", "allions", "allons", "irons"],
+          "options": [
+            "sommes allés",
+            "allions",
+            "allons",
+            "irons"
+          ],
           "answer": "sommes allés",
           "tr": "Anoche fuimos al restaurante.",
           "explain": "Acción puntual y terminada en un momento concreto: passé composé."
@@ -75,6 +92,11 @@
           "answer": "Je dormais quand le réveil a sonné.",
           "tr": "Estaba durmiendo cuando sonó el despertador.",
           "explain": "Marco en imparfait (je dormais) y acción puntual en passé composé (a sonné)."
+        },
+        {
+          "type": "listen",
+          "answer": "Un jour, mon père a trouvé un nouveau travail.",
+          "tr": "Un día, mi padre encontró un trabajo nuevo."
         }
       ]
     },
@@ -103,10 +125,20 @@
         {
           "type": "choice",
           "sentence": "Si j'avais plus d'argent, j'___ une maison.",
-          "options": ["achèterais", "achèterai", "achetais", "achète"],
+          "options": [
+            "achèterais",
+            "achèterai",
+            "achetais",
+            "achète"
+          ],
           "answer": "achèterais",
           "tr": "Si tuviera más dinero, compraría una casa.",
           "explain": "Si + imparfait → condicional presente."
+        },
+        {
+          "type": "order",
+          "answer": "S'il fait beau demain, nous ferons une promenade.",
+          "tr": "Si mañana hace buen tiempo, daremos un paseo."
         },
         {
           "type": "reformulate",
@@ -136,7 +168,12 @@
         {
           "type": "choice",
           "sentence": "Si tu étudiais plus, tu ___ l'examen.",
-          "options": ["réussirais", "réussiras", "réussissais", "réussis"],
+          "options": [
+            "réussirais",
+            "réussiras",
+            "réussissais",
+            "réussis"
+          ],
           "answer": "réussirais",
           "tr": "Si estudiaras más, aprobarías el examen.",
           "explain": "Si + imparfait → condicional presente."
@@ -148,6 +185,11 @@
           "answer": "Si j'avais le temps, je viendrais.",
           "tr": "Si tuviera tiempo, vendría.",
           "explain": "Si + imparfait (j'avais) → condicional (je viendrais)."
+        },
+        {
+          "type": "listen",
+          "answer": "L'année prochaine, j'irai en France.",
+          "tr": "El año que viene iré a Francia."
         }
       ]
     },
@@ -160,7 +202,12 @@
         {
           "type": "choice",
           "sentence": "Je ne suis pas d'accord ___ toi.",
-          "options": ["avec", "de", "à", "pour"],
+          "options": [
+            "avec",
+            "de",
+            "à",
+            "pour"
+          ],
           "answer": "avec",
           "tr": "No estoy de acuerdo contigo.",
           "explain": "Être d'accord avec quelqu'un."
@@ -168,7 +215,12 @@
         {
           "type": "choice",
           "sentence": "Il a beaucoup travaillé, ___ il n'a pas réussi.",
-          "options": ["pourtant", "donc", "parce que", "alors"],
+          "options": [
+            "pourtant",
+            "donc",
+            "parce que",
+            "alors"
+          ],
           "answer": "pourtant",
           "tr": "Ha trabajado mucho y, sin embargo, no lo ha conseguido.",
           "explain": "Pourtant introduce una oposición."
@@ -176,12 +228,32 @@
         {
           "type": "match",
           "pairs": [
-            ["à mon avis", "en mi opinión"],
-            ["pourtant", "sin embargo"],
-            ["donc", "por lo tanto"],
-            ["d'ailleurs", "por cierto"],
-            ["en revanche", "en cambio"]
+            [
+              "à mon avis",
+              "en mi opinión"
+            ],
+            [
+              "pourtant",
+              "sin embargo"
+            ],
+            [
+              "donc",
+              "por lo tanto"
+            ],
+            [
+              "d'ailleurs",
+              "por cierto"
+            ],
+            [
+              "en revanche",
+              "en cambio"
+            ]
           ]
+        },
+        {
+          "type": "order",
+          "answer": "Elle aime la mer, alors que son mari préfère la montagne.",
+          "tr": "A ella le gusta el mar, mientras que su marido prefiere la montaña."
         },
         {
           "type": "translate",
@@ -195,7 +267,12 @@
         {
           "type": "gap",
           "sentence": "Il est resté à la maison ___il était malade.",
-          "options": ["parce qu'", "pourtant ", "donc ", "malgré "],
+          "options": [
+            "parce qu'",
+            "pourtant ",
+            "donc ",
+            "malgré "
+          ],
           "answer": "parce qu'",
           "tr": "Se quedó en casa porque estaba enfermo.",
           "explain": "Parce que introduce la causa; delante de vocal, parce qu'."
@@ -211,7 +288,12 @@
         {
           "type": "choice",
           "sentence": "___ moi, c'est une bonne idée.",
-          "options": ["Selon", "D'après de", "Pour à", "Avec"],
+          "options": [
+            "Selon",
+            "D'après de",
+            "Pour à",
+            "Avec"
+          ],
           "answer": "Selon",
           "tr": "En mi opinión, es una buena idea.",
           "explain": "Selon moi, d'après moi y pour moi son equivalentes de «en mi opinión»."
@@ -223,6 +305,11 @@
           "answer": "alors",
           "tr": "A ella le gusta el mar, mientras que su marido prefiere la montaña.",
           "explain": "Alors que expresa contraste entre dos hechos."
+        },
+        {
+          "type": "listen",
+          "answer": "Je ne suis pas d'accord avec toi.",
+          "tr": "No estoy de acuerdo contigo."
         }
       ]
     },
@@ -235,7 +322,12 @@
         {
           "type": "gap",
           "sentence": "C'est le collègue ___ travaille avec moi.",
-          "options": ["qui", "que", "dont", "où"],
+          "options": [
+            "qui",
+            "que",
+            "dont",
+            "où"
+          ],
           "answer": "qui",
           "tr": "Es el compañero que trabaja conmigo.",
           "explain": "El relativo es sujeto de travaille: qui."
@@ -243,7 +335,12 @@
         {
           "type": "gap",
           "sentence": "Voici le rapport ___ tu m'as demandé.",
-          "options": ["que", "qui", "dont", "où"],
+          "options": [
+            "que",
+            "qui",
+            "dont",
+            "où"
+          ],
           "answer": "que",
           "tr": "Aquí está el informe que me pediste.",
           "explain": "El relativo es complemento directo de demander: que."
@@ -251,15 +348,30 @@
         {
           "type": "gap",
           "sentence": "C'est la ville ___ je suis né.",
-          "options": ["où", "que", "qui", "dont"],
+          "options": [
+            "où",
+            "que",
+            "qui",
+            "dont"
+          ],
           "answer": "où",
           "tr": "Es la ciudad donde nací.",
           "explain": "Lugar: où."
         },
         {
+          "type": "order",
+          "answer": "Le jour où je l'ai rencontrée, il neigeait.",
+          "tr": "El día en que la conocí, nevaba."
+        },
+        {
           "type": "gap",
           "sentence": "C'est le projet ___ je t'ai parlé.",
-          "options": ["dont", "que", "qui", "où"],
+          "options": [
+            "dont",
+            "que",
+            "qui",
+            "où"
+          ],
           "answer": "dont",
           "tr": "Es el proyecto del que te hablé.",
           "explain": "Parler de quelque chose → dont."
@@ -296,6 +408,11 @@
             "le film {que nous avons vu|qu'on a vu} était {très bien|très bon|excellent}"
           ],
           "explain": "Que es complemento directo de avons vu."
+        },
+        {
+          "type": "listen",
+          "answer": "C'est le collègue qui travaille avec moi.",
+          "tr": "Es el compañero que trabaja conmigo."
         }
       ]
     },
@@ -324,10 +441,20 @@
         {
           "type": "choice",
           "sentence": "Il m'a demandé ___ j'étais libre.",
-          "options": ["si", "que", "quoi", "ce que"],
+          "options": [
+            "si",
+            "que",
+            "quoi",
+            "ce que"
+          ],
           "answer": "si",
           "tr": "Me preguntó si estaba libre.",
           "explain": "Las preguntas cerradas se introducen con si."
+        },
+        {
+          "type": "order",
+          "answer": "Le directeur a annoncé que la réunion était annulée.",
+          "tr": "El director anunció que la reunión estaba cancelada."
         },
         {
           "type": "reformulate",
@@ -343,7 +470,12 @@
         {
           "type": "gap",
           "sentence": "Il m'a demandé ___ je voulais boire.",
-          "options": ["ce que", "qu'est-ce que", "que", "si"],
+          "options": [
+            "ce que",
+            "qu'est-ce que",
+            "que",
+            "si"
+          ],
           "answer": "ce que",
           "tr": "Me preguntó qué quería beber.",
           "explain": "En la pregunta indirecta, qu'est-ce que pasa a ce que."
@@ -359,7 +491,12 @@
         {
           "type": "choice",
           "sentence": "Le directeur a annoncé que la réunion ___ annulée.",
-          "options": ["était", "est été", "sera", "soit"],
+          "options": [
+            "était",
+            "est été",
+            "sera",
+            "soit"
+          ],
           "answer": "était",
           "tr": "El director anunció que la reunión estaba cancelada.",
           "explain": "Con el verbo introductor en pasado: presente → imparfait."
@@ -372,6 +509,11 @@
             "{il|elle} m'a dit qu'{il|elle} ne pouvait pas venir"
           ],
           "explain": "Estilo indirecto en pasado: pouvoir en imparfait."
+        },
+        {
+          "type": "listen",
+          "answer": "Il m'a demandé si j'étais libre.",
+          "tr": "Me preguntó si estaba libre."
         }
       ]
     },
@@ -406,9 +548,19 @@
           "explain": "Penser à quelque chose → y."
         },
         {
+          "type": "order",
+          "answer": "Tu t'intéresses à la politique ? — Oui, je m'y intéresse beaucoup.",
+          "tr": "¿Te interesa la política? — Sí, me interesa mucho."
+        },
+        {
           "type": "choice",
           "sentence": "Tu as des frères ? — Oui, j'___ ai deux.",
-          "options": ["en", "y", "les", "leur"],
+          "options": [
+            "en",
+            "y",
+            "les",
+            "leur"
+          ],
           "answer": "en",
           "tr": "¿Tienes hermanos? — Sí, tengo dos.",
           "explain": "Con una cantidad se usa en: j'en ai deux."
@@ -424,7 +576,12 @@
         {
           "type": "gap",
           "sentence": "Tu t'intéresses à la politique ? — Oui, je m'___ intéresse beaucoup.",
-          "options": ["y", "en", "lui", "la"],
+          "options": [
+            "y",
+            "en",
+            "lui",
+            "la"
+          ],
           "answer": "y",
           "tr": "¿Te interesa la política? — Sí, me interesa mucho.",
           "explain": "S'intéresser à quelque chose → y."
@@ -445,6 +602,11 @@
           ],
           "tr": "No, no la necesito.",
           "explain": "Avoir besoin de → en."
+        },
+        {
+          "type": "listen",
+          "answer": "Tu as des frères ? — Oui, j'en ai deux.",
+          "tr": "¿Tienes hermanos? — Sí, tengo dos."
         }
       ]
     }

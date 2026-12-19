@@ -1,9 +1,11 @@
-const CACHE = 'mots-v6';
+const CACHE = 'mots-v7';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'lecciones/index.json',
   'lecciones/fr-a1-u1.json', 'lecciones/fr-a2-u1.json', 'lecciones/fr-b1-u1.json',
-  'lecciones/fr-b2-u1.json', 'lecciones/fr-c1-u1.json'
+  'lecciones/fr-b2-u1.json', 'lecciones/fr-c1-u1.json',
+  'lecciones/fr-a1-u2.json', 'lecciones/fr-a2-u2.json', 'lecciones/fr-b1-u2.json',
+  'lecciones/fr-b2-u2.json', 'lecciones/fr-c1-u2.json'
 ];
 
 self.addEventListener('install', e => {

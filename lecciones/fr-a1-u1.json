@@ -4,6 +4,8 @@
   "level": "A1",
   "title": "Primeros pasos",
   "description": "Presentarse, la familia, la casa, la hora, el café y la ciudad.",
+  "region": "Paris",
+  "theme": "ville",
   "lessons": [
     {
       "id": "l1",
@@ -30,19 +32,44 @@
         {
           "type": "choice",
           "sentence": "Elle ___ trente ans.",
-          "options": ["a", "est", "as", "ai"],
+          "options": [
+            "a",
+            "est",
+            "as",
+            "ai"
+          ],
           "answer": "a",
           "tr": "Tiene treinta años.",
           "explain": "La edad se expresa con avoir, no con être."
         },
         {
+          "type": "order",
+          "answer": "Nous avons deux enfants.",
+          "tr": "Tenemos dos hijos."
+        },
+        {
           "type": "match",
           "pairs": [
-            ["bonjour", "buenos días"],
-            ["au revoir", "adiós"],
-            ["merci", "gracias"],
-            ["s'il vous plaît", "por favor"],
-            ["enchanté", "encantado"]
+            [
+              "bonjour",
+              "buenos días"
+            ],
+            [
+              "au revoir",
+              "adiós"
+            ],
+            [
+              "merci",
+              "gracias"
+            ],
+            [
+              "s'il vous plaît",
+              "por favor"
+            ],
+            [
+              "enchanté",
+              "encantado"
+            ]
           ]
         },
         {
@@ -57,7 +84,12 @@
         {
           "type": "gap",
           "sentence": "Vous ___ d'où ?",
-          "options": ["êtes", "est", "sont", "es"],
+          "options": [
+            "êtes",
+            "est",
+            "sont",
+            "es"
+          ],
           "answer": "êtes",
           "tr": "¿De dónde es usted?",
           "explain": "Être con vous: vous êtes."
@@ -73,10 +105,20 @@
         {
           "type": "choice",
           "sentence": "___ ami s'appelle Paul.",
-          "options": ["Mon", "Ma", "Mes", "Me"],
+          "options": [
+            "Mon",
+            "Ma",
+            "Mes",
+            "Me"
+          ],
           "answer": "Mon",
           "tr": "Mi amigo se llama Paul.",
           "explain": "Ami es masculino singular: mon ami."
+        },
+        {
+          "type": "listen",
+          "answer": "Je suis espagnol.",
+          "tr": "Soy español."
         }
       ]
     },
@@ -89,7 +131,12 @@
         {
           "type": "choice",
           "sentence": "___ sœur habite à Lyon.",
-          "options": ["Ma", "Mon", "Mes", "Me"],
+          "options": [
+            "Ma",
+            "Mon",
+            "Mes",
+            "Me"
+          ],
           "answer": "Ma",
           "tr": "Mi hermana vive en Lyon.",
           "explain": "Sœur es femenino singular: ma sœur."
@@ -97,7 +144,12 @@
         {
           "type": "gap",
           "sentence": "Ce sont ___ parents.",
-          "options": ["mes", "mon", "ma", "me"],
+          "options": [
+            "mes",
+            "mon",
+            "ma",
+            "me"
+          ],
           "answer": "mes",
           "tr": "Son mis padres.",
           "explain": "Parents es plural: mes."
@@ -105,12 +157,32 @@
         {
           "type": "match",
           "pairs": [
-            ["le père", "el padre"],
-            ["la mère", "la madre"],
-            ["le frère", "el hermano"],
-            ["la fille", "la hija"],
-            ["les grands-parents", "los abuelos"]
+            [
+              "le père",
+              "el padre"
+            ],
+            [
+              "la mère",
+              "la madre"
+            ],
+            [
+              "le frère",
+              "el hermano"
+            ],
+            [
+              "la fille",
+              "la hija"
+            ],
+            [
+              "les grands-parents",
+              "los abuelos"
+            ]
           ]
+        },
+        {
+          "type": "order",
+          "answer": "J'ai un frère et deux sœurs.",
+          "tr": "Tengo un hermano y dos hermanas."
         },
         {
           "type": "gap",
@@ -132,7 +204,12 @@
         {
           "type": "choice",
           "sentence": "C'est ___ amie Claire.",
-          "options": ["mon", "ma", "mes", "me"],
+          "options": [
+            "mon",
+            "ma",
+            "mes",
+            "me"
+          ],
           "answer": "mon",
           "tr": "Es mi amiga Claire.",
           "explain": "Delante de vocal se usa mon, aunque el sustantivo sea femenino."
@@ -152,6 +229,11 @@
           "answer": "L'",
           "tr": "El tío de Marie es médico.",
           "explain": "Delante de vocal, le y la se convierten en l'."
+        },
+        {
+          "type": "listen",
+          "answer": "Ma sœur habite à Lyon.",
+          "tr": "Mi hermana vive en Lyon."
         }
       ]
     },
@@ -164,7 +246,12 @@
         {
           "type": "gap",
           "sentence": "Le chat est ___ la table. (debajo de)",
-          "options": ["sous", "dans", "derrière", "devant"],
+          "options": [
+            "sous",
+            "dans",
+            "derrière",
+            "devant"
+          ],
           "answer": "sous",
           "tr": "El gato está debajo de la mesa.",
           "explain": "Sous = debajo de; sur = encima de."
@@ -182,19 +269,44 @@
         {
           "type": "choice",
           "sentence": "C'est une maison ___.",
-          "options": ["blanche", "blanc", "blancs", "blanches"],
+          "options": [
+            "blanche",
+            "blanc",
+            "blancs",
+            "blanches"
+          ],
           "answer": "blanche",
           "tr": "Es una casa blanca.",
           "explain": "Maison es femenino singular: blanc → blanche."
         },
         {
+          "type": "order",
+          "answer": "La salle de bains est à côté de la chambre.",
+          "tr": "El baño está al lado del dormitorio."
+        },
+        {
           "type": "match",
           "pairs": [
-            ["la cuisine", "la cocina"],
-            ["la salle de bains", "el cuarto de baño"],
-            ["le salon", "el salón"],
-            ["la chambre", "el dormitorio"],
-            ["le jardin", "el jardín"]
+            [
+              "la cuisine",
+              "la cocina"
+            ],
+            [
+              "la salle de bains",
+              "el cuarto de baño"
+            ],
+            [
+              "le salon",
+              "el salón"
+            ],
+            [
+              "la chambre",
+              "el dormitorio"
+            ],
+            [
+              "le jardin",
+              "el jardín"
+            ]
           ]
         },
         {
@@ -216,7 +328,12 @@
         {
           "type": "choice",
           "sentence": "Les chaises sont ___.",
-          "options": ["petites", "petits", "petite", "petit"],
+          "options": [
+            "petites",
+            "petits",
+            "petite",
+            "petit"
+          ],
           "answer": "petites",
           "tr": "Las sillas son pequeñas.",
           "explain": "Chaises es femenino plural: petites."
@@ -228,6 +345,11 @@
           "answer": "habitons",
           "tr": "Vivimos en un piso grande.",
           "explain": "Verbos en -er con nous: -ons."
+        },
+        {
+          "type": "listen",
+          "answer": "Le chat est sous la table.",
+          "tr": "El gato está debajo de la mesa."
         }
       ]
     },
@@ -240,7 +362,12 @@
         {
           "type": "choice",
           "prompt": "¿Cómo se dice «son las ocho y media»?",
-          "options": ["Il est huit heures et demie.", "Il est huit heures et demi.", "C'est huit heures et demie.", "Il a huit heures et demie."],
+          "options": [
+            "Il est huit heures et demie.",
+            "Il est huit heures et demi.",
+            "C'est huit heures et demie.",
+            "Il a huit heures et demie."
+          ],
           "answer": "Il est huit heures et demie.",
           "explain": "La hora se dice con il est. Tras heures (femenino), et demie."
         },
@@ -261,13 +388,33 @@
           "explain": "Los verbos en -ger conservan la e delante de -ons: nous mangeons."
         },
         {
+          "type": "order",
+          "answer": "Il est neuf heures moins le quart.",
+          "tr": "Son las nueve menos cuarto."
+        },
+        {
           "type": "match",
           "pairs": [
-            ["midi", "mediodía"],
-            ["minuit", "medianoche"],
-            ["le matin", "la mañana"],
-            ["la nuit", "la noche"],
-            ["tous les jours", "todos los días"]
+            [
+              "midi",
+              "mediodía"
+            ],
+            [
+              "minuit",
+              "medianoche"
+            ],
+            [
+              "le matin",
+              "la mañana"
+            ],
+            [
+              "la nuit",
+              "la noche"
+            ],
+            [
+              "tous les jours",
+              "todos los días"
+            ]
           ]
         },
         {
@@ -292,7 +439,12 @@
         {
           "type": "choice",
           "sentence": "Ils ___ français et anglais.",
-          "options": ["parlent", "parles", "parlons", "parlez"],
+          "options": [
+            "parlent",
+            "parles",
+            "parlons",
+            "parlez"
+          ],
           "answer": "parlent",
           "tr": "Hablan francés e inglés.",
           "explain": "Ils/elles: terminación -ent, que no se pronuncia."
@@ -304,6 +456,11 @@
           "answer": "quart",
           "tr": "Son las nueve menos cuarto.",
           "explain": "Moins le quart = menos cuarto; et quart = y cuarto."
+        },
+        {
+          "type": "listen",
+          "answer": "Je commence à neuf heures.",
+          "tr": "Empiezo a las nueve."
         }
       ]
     },
@@ -316,7 +473,12 @@
         {
           "type": "choice",
           "sentence": "Je ___ un café, s'il vous plaît.",
-          "options": ["voudrais", "voulez", "voulons", "veulent"],
+          "options": [
+            "voudrais",
+            "voulez",
+            "voulons",
+            "veulent"
+          ],
           "answer": "voudrais",
           "tr": "Querría un café, por favor.",
           "explain": "Je voudrais es la forma cortés de pedir."
@@ -324,7 +486,12 @@
         {
           "type": "gap",
           "sentence": "Vous avez ___eau gazeuse ?",
-          "options": ["de l'", "du", "de la", "des"],
+          "options": [
+            "de l'",
+            "du",
+            "de la",
+            "des"
+          ],
           "answer": "de l'",
           "tr": "¿Tiene agua con gas?",
           "explain": "Delante de vocal, du y de la pasan a de l'."
@@ -332,12 +499,32 @@
         {
           "type": "match",
           "pairs": [
-            ["la carte", "la carta"],
-            ["le serveur", "el camarero"],
-            ["l'addition", "la cuenta"],
-            ["un pourboire", "una propina"],
-            ["une boisson", "una bebida"]
+            [
+              "la carte",
+              "la carta"
+            ],
+            [
+              "le serveur",
+              "el camarero"
+            ],
+            [
+              "l'addition",
+              "la cuenta"
+            ],
+            [
+              "un pourboire",
+              "una propina"
+            ],
+            [
+              "une boisson",
+              "una bebida"
+            ]
           ]
+        },
+        {
+          "type": "order",
+          "answer": "Je voudrais un café, s'il vous plaît.",
+          "tr": "Querría un café, por favor."
         },
         {
           "type": "translate",
@@ -370,7 +557,12 @@
         {
           "type": "choice",
           "sentence": "Qu'est-ce que vous ___ comme dessert ?",
-          "options": ["prenez", "prends", "prenons", "prennent"],
+          "options": [
+            "prenez",
+            "prends",
+            "prenons",
+            "prennent"
+          ],
           "answer": "prenez",
           "tr": "¿Qué toma de postre?",
           "explain": "Prendre con vous: vous prenez."
@@ -382,6 +574,11 @@
           "answer": "Je ne bois pas de vin.",
           "tr": "No bebo vino.",
           "explain": "En negativo, du pasa a de: pas de vin."
+        },
+        {
+          "type": "listen",
+          "answer": "Vous avez de l'eau gazeuse ?",
+          "tr": "¿Tiene agua con gas?"
         }
       ]
     },
@@ -394,7 +591,12 @@
         {
           "type": "gap",
           "sentence": "Je vais ___ cinéma ce soir.",
-          "options": ["au", "à la", "à le", "aux"],
+          "options": [
+            "au",
+            "à la",
+            "à le",
+            "aux"
+          ],
           "answer": "au",
           "tr": "Voy al cine esta noche.",
           "explain": "Cinéma es masculino: à + le = au."
@@ -402,7 +604,12 @@
         {
           "type": "gap",
           "sentence": "Nous allons ___ gare.",
-          "options": ["à la", "au", "à le", "aux"],
+          "options": [
+            "à la",
+            "au",
+            "à le",
+            "aux"
+          ],
           "answer": "à la",
           "tr": "Vamos a la estación.",
           "explain": "Gare es femenino: à la no se contrae."
@@ -416,13 +623,33 @@
           "explain": "Aller con vous: vous allez."
         },
         {
+          "type": "order",
+          "answer": "Je vais au cinéma ce soir.",
+          "tr": "Voy al cine esta noche."
+        },
+        {
           "type": "match",
           "pairs": [
-            ["tout droit", "todo recto"],
-            ["à gauche", "a la izquierda"],
-            ["à droite", "a la derecha"],
-            ["le carrefour", "el cruce"],
-            ["le feu", "el semáforo"]
+            [
+              "tout droit",
+              "todo recto"
+            ],
+            [
+              "à gauche",
+              "a la izquierda"
+            ],
+            [
+              "à droite",
+              "a la derecha"
+            ],
+            [
+              "le carrefour",
+              "el cruce"
+            ],
+            [
+              "le feu",
+              "el semáforo"
+            ]
           ]
         },
         {
@@ -437,7 +664,12 @@
         {
           "type": "choice",
           "sentence": "Ils ___ au musée le dimanche.",
-          "options": ["vont", "allons", "va", "allez"],
+          "options": [
+            "vont",
+            "allons",
+            "va",
+            "allez"
+          ],
           "answer": "vont",
           "tr": "Van al museo los domingos.",
           "explain": "Aller con ils: ils vont."
@@ -457,6 +689,11 @@
           "answer": "gauche",
           "tr": "Gire a la izquierda después del semáforo.",
           "explain": "À gauche = a la izquierda; à droite = a la derecha."
+        },
+        {
+          "type": "listen",
+          "answer": "Nous allons à la gare.",
+          "tr": "Vamos a la estación."
         }
       ]
     }

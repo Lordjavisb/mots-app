@@ -122,6 +122,48 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);b
 .stat small{display:block;font-size:11px;color:var(--muted)}
 .map{position:relative;width:320px;margin:10px auto 0}
 .map svg.road{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+html,body{overflow-x:clip}
+.map svg.road{width:320px}
+.road-edge{fill:none;stroke:rgba(30,27,23,.07);stroke-width:24;stroke-linecap:round}
+.lvl{position:relative;padding-bottom:6px}
+.lvl-mini{position:absolute;left:10px;right:10px;bottom:6px;height:3px;border-radius:2px;background:var(--seg);overflow:hidden}
+.lvl-mini i{display:block;height:100%;background:#C9952B}
+.lvl[aria-pressed="true"] .lvl-mini{background:rgba(255,255,255,.3)}
+.lvl[aria-pressed="true"] .lvl-mini i{background:#fff}
+.stat b .of{font-size:13px;color:var(--muted);font-weight:500}
+.lvl-prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}
+.lvl-prog-bar,.b-bar{flex:1;height:8px;border-radius:4px;background:var(--seg);overflow:hidden}
+.lvl-prog-bar i,.b-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),#4E6BB0);transition:width .6s}
+.b-txt{flex:1;min-width:0}
+.b-prog{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--muted)}
+.b-bar{height:6px;max-width:110px}
+.banner .lm{flex:none;border-radius:12px;background:var(--ground)}
+.banner.done{border-color:#E4CF9E;box-shadow:0 2px 0 #E4CF9E}
+.b-trophy{position:absolute;top:-12px;right:-6px;width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid #E4CF9E;display:flex;align-items:center;justify-content:center}
+.signpost{position:absolute;transform:translate(-50%,-50%);background:#5E574D;color:#FFFDF8;font:600 12px 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:8px;box-shadow:0 3px 0 #3F3A33}
+.finish{position:absolute;left:30px;right:30px;transform:translateY(-50%);display:flex;align-items:center;gap:12px;justify-content:center;background:var(--surface);border:1px dashed var(--chip-line);border-radius:18px;padding:10px 14px}
+.finish.done{border:1px solid #E4CF9E;background:#FBF4E2}
+.finish strong{font-family:'Fraunces',Georgia,serif;font-size:17px}
+.node{transition:transform .12s}
+.node:not(.locked):active{transform:translate(-50%,-46%)}
+.node.done:active{box-shadow:0 1px 0 #1F3363}
+.node.locked{box-shadow:inset 0 -4px 0 rgba(30,27,23,.06)}
+.node.boss.locked{color:#B5AC9B}
+.node.unlocked{animation:unlock .6s ease-out,pulse 2.2s ease-out .6s infinite}
+@keyframes unlock{0%{transform:translate(-50%,-50%) scale(.6)}60%{transform:translate(-50%,-50%) scale(1.15)}100%{transform:translate(-50%,-50%) scale(1)}}
+.sheet-scrim{position:fixed;inset:0;background:rgba(30,27,23,.28);z-index:6}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:7;max-width:520px;margin:0 auto;background:var(--surface);border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(30,27,23,.15);transform:translateY(105%);transition:transform .22s ease-out}
+.sheet.open{transform:none}
+.sheet-grip{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet-head{display:flex;gap:14px;align-items:center}
+.sheet-head .lm{flex:none;border-radius:12px;background:var(--ground)}
+.sheet-stars{display:flex;align-items:center;gap:10px;margin-top:14px}
+.sheet .sub{margin-top:12px}
+.sheet-btn{width:100%;margin-top:16px}
+.result-card{position:relative;overflow:hidden}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;top:-12px;width:7px;height:12px;border-radius:2px;opacity:0;animation:fall 1.6s ease-in forwards}
+@keyframes fall{0%{opacity:1;top:-12px}100%{opacity:0;top:110%;margin-left:-20px}}
 .road-base{fill:none;stroke:var(--seg);stroke-width:16;stroke-linecap:round}
 .road-dash{fill:none;stroke:var(--surface);stroke-width:2;stroke-dasharray:5 9;stroke-linecap:round}
 .road-done{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;opacity:.8}
@@ -154,7 +196,16 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);b
 @keyframes pulse{0%{box-shadow:0 0 0 4px var(--accent),0 0 0 4px rgba(47,75,140,.35)}70%,100%{box-shadow:0 0 0 4px var(--accent),0 0 0 16px rgba(47,75,140,0)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes pop{0%{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.node.current,.pin svg,.big-stars span{animation:none}.node.current{box-shadow:0 0 0 4px var(--accent)}.pin{transition:none}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.node.unlocked{animation:none}.sheet{transition:none}.node.current,.pin svg,.big-stars span{animation:none}.node.current{box-shadow:0 0 0 4px var(--accent)}.pin{transition:none}}
+.tiles-line{min-height:60px;margin-top:14px;padding:8px 0;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tiles-line.ok{border-color:#2E6B4F}.tiles-line.ko{border-color:#9A3412}
+.tiles-pool{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{min-height:44px;padding:8px 12px;border:1px solid var(--chip-line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 17px 'Instrument Sans',sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.tile.used{visibility:hidden}
+.tile:disabled{cursor:default}
+.listen{display:flex;gap:12px;justify-content:center;margin:16px 0 6px}
+.play{width:76px;height:76px;border:0;border-radius:22px;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1F3363}
+.play.slow{width:56px;height:56px;margin-top:10px;border-radius:18px;background:var(--accent-soft);color:var(--accent);box-shadow:0 3px 0 var(--line);font-size:24px}
 .hidden{display:none !important}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
@@ -705,8 +756,40 @@ const LABELS = {
   gap: 'Completa el hueco.',
   translate: 'Traduce al francés.',
   reformulate: 'Reformula la frase.',
-  match: 'Toca una expresión en francés y después su traducción.'
+  match: 'Toca una expresión en francés y después su traducción.',
+  order: 'Ordena las palabras para formar la frase.',
+  listen: 'Escucha y escribe lo que oyes.'
 };
+/* ---------- Voz (dictados) ---------- */
+const TTS = 'speechSynthesis' in window ? window.speechSynthesis : null;
+function frVoice() {
+  if (!TTS) return null;
+  const vs = TTS.getVoices();
+  return vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null;
+}
+/* Si el dispositivo no tiene voz francesa, el dictado se convierte en una traducción */
+const canListen = () => !!TTS && (TTS.getVoices().length === 0 || !!frVoice());
+if (TTS) TTS.addEventListener?.('voiceschanged', () => {});
+function speak(text, slow) {
+  if (!TTS) return;
+  TTS.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = frVoice();
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : 'fr-FR';
+  u.rate = slow ? 0.6 : 0.95;
+  TTS.speak(u);
+}
+/* Fichas de «ordenar»: la puntuación suelta se une a la palabra anterior */
+function orderTokens(text) {
+  const out = [];
+  for (const w of String(text).trim().split(/\s+/)) {
+    if (/^[?!:;»]+$/.test(w) && out.length) out[out.length - 1] += ' ' + w;
+    else if (out.length && /^«$/.test(out[out.length - 1])) out[out.length - 1] += ' ' + w;
+    else out.push(w);
+  }
+  return out;
+}
 const L = { index: null, level: null, units: {}, unit: null, lesson: null, key: null, phase: 'list', ei: -1, choice: null, order: null, result: null, typed: '', match: null, mistakes: [], score: 0, outcome: null, pinAt: {} };
 
 /* ---------- Progreso (mapa, estrellas, XP, racha) ---------- */
@@ -822,10 +905,24 @@ async function fetchJson(path) {
   return r.json();
 }
 const currentLevel = () => L.index.levels.find(l => l.id === L.level) || L.index.levels[0];
+function levelProgress(lv) {
+  const P = loadProgress();
+  let total = 0, done = 0;
+  for (const f of lv.units) {
+    const u = L.units[f];
+    if (!u) continue;
+    const keys = [...u.lessons.map(l => u.id + '/' + l.id), u.id + '/control'];
+    total += keys.length;
+    done += keys.filter(k => P.lessons[k] && P.lessons[k].stars).length;
+  }
+  return total ? done / total : 0;
+}
 function levelsHtml() {
-  return `<div class="lvls" role="group" aria-label="Nivel">${L.index.levels.map(l =>
-    `<button type="button" class="lvl" data-level="${esc(l.id)}" aria-pressed="${l.id === L.level}" aria-label="${esc(l.id)} · ${esc(l.name)}">${esc(l.id)}</button>`
-  ).join('')}</div>`;
+  const cur = currentLevel();
+  return `<div class="lvls" role="group" aria-label="Nivel">${L.index.levels.map(l => {
+    const pct = Math.round(100 * levelProgress(l));
+    return `<button type="button" class="lvl" data-level="${esc(l.id)}" aria-pressed="${l.id === L.level}" aria-label="${esc(l.id)} · ${esc(l.name)} · ${pct} %">${esc(l.id)}<span class="lvl-mini" aria-hidden="true"><i style="width:${pct}%"></i></span></button>`;
+  }).join('')}</div><p class="lvl-name">Francés · ${esc(cur.id)} · ${esc(cur.name)}</p>`;
 }
 async function showLessons() {
   const box = $('#lessonBox');
@@ -837,11 +934,12 @@ async function showLessons() {
       try { saved = localStorage.getItem(LEVEL_KEY); } catch (e) { saved = null; }
       L.level = L.index.levels.some(l => l.id === saved) ? saved : (L.index.defaultLevel || L.index.levels[0].id);
     }
-    const lv = currentLevel();
-    const missing = lv.units.filter(f => !L.units[f]);
+    /* Se cargan todas las unidades para mostrar el progreso de cada nivel */
+    const missing = L.index.levels.flatMap(l => l.units).filter(f => !L.units[f]);
     if (missing.length) {
-      if (L.phase === 'list') box.innerHTML = levelsHtml() + '<p class="msg">Cargando…</p>';
-      for (const f of missing) L.units[f] = await fetchJson(f);
+      if (L.phase === 'list') box.innerHTML = '<p class="msg">Cargando…</p>';
+      const got = await Promise.all(missing.map(f => fetchJson(f).catch(() => null)));
+      missing.forEach((f, i) => { if (got[i]) L.units[f] = got[i]; });
     }
   } catch (err) {
     box.innerHTML = `<p class="msg">No se pudieron cargar las lecciones (${esc(err.message)}).</p>`;
@@ -862,6 +960,14 @@ function setupExercise() {
   L.result = null;
   L.typed = '';
   L.order = usesOptions(ex) ? shuffle([...ex.options]) : null;
+  L.listenMode = ex.type === 'listen' ? (canListen() ? 'audio' : 'translate') : null;
+  if (ex.type === 'order') {
+    const words = [...orderTokens(ex.answer), ...(ex.extra || [])];
+    let pool = shuffle(words.map((w, i) => ({ id: i, w })));
+    if (pool.length > 2 && pool.map(t => t.w).join(' ') === words.join(' ')) pool = [...pool.slice(1), pool[0]];
+    L.tiles = { pool, built: [] };
+  } else L.tiles = null;
+  if (L.listenMode === 'audio') setTimeout(() => speak(ex.answer), 250);
   L.match = ex.type === 'match'
     ? { left: shuffle(ex.pairs.map(p => p[0])), right: shuffle(ex.pairs.map(p => p[1])), map: Object.fromEntries(ex.pairs), done: new Set(), sel: null, bad: null, errors: 0 }
     : null;
@@ -900,14 +1006,36 @@ function matchHtml() {
   const right = m.right.map(es => `<button type="button" class="mbtn${doneEs.has(es) ? ' done' : ''}${m.bad === es ? ' bad' : ''}" data-mr="${esc(es)}" ${doneEs.has(es) ? 'disabled' : ''}>${esc(es)}</button>`).join('');
   return `<div class="match"><div class="mcol">${left}</div><div class="mcol">${right}</div></div>`;
 }
+const SPEAKER = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function orderHtml(ex, checked) {
+  const t = L.tiles;
+  const byId = Object.fromEntries(t.pool.map(x => [x.id, x]));
+  const built = t.built.map(id => `<button type="button" class="tile" data-tb="${id}" lang="fr" ${checked ? 'disabled' : ''}>${esc(byId[id].w)}</button>`).join('');
+  const pool = t.pool.map(x => {
+    const used = t.built.includes(x.id);
+    return `<button type="button" class="tile${used ? ' used' : ''}" data-tp="${x.id}" lang="fr" ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
+  }).join('');
+  return `<p class="l-source">${esc(ex.tr)}</p>
+    <div class="tiles-line${checked ? ' ' + (L.result === 'ok' ? 'ok' : 'ko') : ''}" aria-label="Tu frase">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
+    <div class="tiles-pool">${pool}</div>`;
+}
+function listenHtml(ex, checked) {
+  if (L.listenMode === 'translate') return `<p class="l-source">${esc(ex.tr)}</p>` + inputHtml(checked);
+  return `<div class="listen">
+      <button type="button" class="play" data-say="0" aria-label="Escuchar">${SPEAKER}</button>
+      <button type="button" class="play slow" data-say="1" aria-label="Escuchar despacio"><span>🐢</span></button>
+    </div>` + inputHtml(checked);
+}
 function exerciseHtml(ex) {
   const checked = L.result !== null;
-  const label = ex.type === 'translate' ? LABELS.translate : (ex.prompt || LABELS[ex.type]);
+  const label = ex.type === 'translate' || (ex.type === 'listen' && L.listenMode === 'translate') ? LABELS.translate : (ex.prompt || LABELS[ex.type]);
   let html = `<p class="l-label">${esc(label)}</p>`;
   if (ex.sentence) html += `<p class="l-sentence" lang="fr">${blankify(ex.sentence, checked ? ex.answer : null)}</p>`;
   if (ex.type === 'translate') html += `<p class="l-source">${esc(ex.prompt)}</p>`;
   if (ex.type === 'reformulate') html += `<p class="l-source" lang="fr">${esc(ex.source)}</p>`;
   if (ex.type === 'match') return html + matchHtml();
+  if (ex.type === 'order') return html + orderHtml(ex, checked);
+  if (ex.type === 'listen') return html + listenHtml(ex, checked);
   if (usesOptions(ex)) return html + optionsHtml(ex, checked);
   return html + inputHtml(checked);
 }
@@ -921,10 +1049,10 @@ function feedbackHtml(ex) {
   else if (r === 'partial') title = `Completado con ${L.match.errors} ${L.match.errors === 1 ? 'fallo' : 'fallos'}.`;
   else title = 'No es correcto.';
   let html = `<div class="fb ${cls}" role="status"><strong>${title}</strong>`;
-  if (ex.type !== 'match' && (r !== 'ok' || ex.type === 'translate' || ex.type === 'reformulate')) {
+  if (ex.type !== 'match' && (r !== 'ok' || ex.type === 'translate' || ex.type === 'reformulate' || ex.type === 'listen')) {
     html += `<div class="ans">${r === 'ok' ? 'Respuesta modelo' : 'Respuesta'}: <span lang="fr">${esc(ex.answer)}</span></div>`;
   }
-  if (ex.tr && ex.type !== 'translate') html += `<div class="why es-tr">Traducción: «${esc(ex.tr)}»</div>`;
+  if (ex.tr && ex.type !== 'translate' && ex.type !== 'order') html += `<div class="why es-tr">Traducción: «${esc(ex.tr)}»</div>`;
   if (ex.explain) html += `<div class="why">${esc(ex.explain)}</div>`;
   return html + '</div>';
 }
@@ -943,6 +1071,7 @@ function reviewItem(m) {
   if (ex.sentence) ctx = `<span lang="fr">${blankify(ex.sentence, ex.answer)}</span>`;
   else if (ex.type === 'translate') ctx = `${esc(ex.prompt)} → <strong lang="fr">${esc(ex.answer)}</strong>`;
   else if (ex.type === 'reformulate') ctx = `<span lang="fr">${esc(ex.source)}</span> → <strong lang="fr">${esc(ex.answer)}</strong>`;
+  else if (ex.type === 'order' || ex.type === 'listen') ctx = `<strong lang="fr">${esc(ex.answer)}</strong>`;
   else ctx = `${esc(ex.prompt || '')} → <strong lang="fr">${esc(ex.answer)}</strong>`;
   const given = m.given ? `<div class="sub">Tu respuesta: <span lang="fr">${esc(m.given)}</span></div>` : '';
   const tr = ex.tr && ex.type !== 'translate' ? `<div class="sub es-tr">«${esc(ex.tr)}»</div>` : '';
@@ -959,30 +1088,74 @@ const ICON = {
   xp: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="var(--accent)"/></svg>',
   star: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#C9952B"/></svg>'
 };
-const DECO = [
-  '<svg width="36" height="44" viewBox="0 0 36 44" aria-hidden="true"><rect x="16" y="28" width="4" height="14" fill="#9C8B6E"/><circle cx="18" cy="19" r="14" fill="#B9C7A5"/><circle cx="12" cy="15" r="5" fill="#C9D5B6"/></svg>',
-  '<svg width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><path d="M6 19 21 7l15 12v19H6z" fill="#EADCC3"/><path d="M3 20 21 4l18 16" stroke="#B4866A" stroke-width="3.5" fill="none" stroke-linejoin="round"/><rect x="17" y="25" width="8" height="13" rx="1" fill="#B4866A"/><rect x="9" y="22" width="6" height="6" fill="#C9D3E6"/></svg>',
-  '<svg width="34" height="46" viewBox="0 0 34 46" aria-hidden="true"><rect x="15" y="34" width="4" height="10" fill="#9C8B6E"/><path d="M17 3 30 22H22l8 13H4l8-13H4z" fill="#9FB394"/></svg>',
-  '<svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true"><ellipse cx="18" cy="20" rx="16" ry="8" fill="#D9D2BB"/><ellipse cx="36" cy="18" rx="17" ry="10" fill="#CBC6A8"/></svg>',
-  '<svg width="30" height="50" viewBox="0 0 30 50" aria-hidden="true"><path d="M10 48 12 14h6l2 34z" fill="#EADCC3"/><path d="M12 22h6M11.5 32h7" stroke="#B4866A" stroke-width="3"/><path d="M10 14h10l-5-8z" fill="#B4866A"/><circle cx="15" cy="18" r="2" fill="#E9C46A"/></svg>'
-];
+/* Paisajes: cada unidad es una etapa del viaje por Francia con su color de fondo, su hito y su decorado */
+const SV = (w, h, body) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const DECOS = {
+  tree: SV(36, 44, '<rect x="16" y="28" width="4" height="14" fill="#9C8B6E"/><circle cx="18" cy="19" r="14" fill="#B9C7A5"/><circle cx="12" cy="15" r="5" fill="#C9D5B6"/>'),
+  pine: SV(34, 46, '<rect x="15" y="34" width="4" height="10" fill="#9C8B6E"/><path d="M17 3 30 22H22l8 13H4l8-13H4z" fill="#8FA585"/>'),
+  house: SV(42, 40, '<path d="M6 19 21 7l15 12v19H6z" fill="#EADCC3"/><path d="M3 20 21 4l18 16" stroke="#B4866A" stroke-width="3.5" fill="none" stroke-linejoin="round"/><rect x="17" y="25" width="8" height="13" rx="1" fill="#B4866A"/><rect x="9" y="22" width="6" height="6" fill="#C9D3E6"/>'),
+  lamp: SV(18, 50, '<rect x="8" y="14" width="2.5" height="34" fill="#5E574D"/><path d="M4 8h10l-2 7H6z" fill="#5E574D"/><circle cx="9" cy="12" r="2.4" fill="#E9C46A"/><rect x="4" y="46" width="10" height="3" rx="1" fill="#5E574D"/>'),
+  cafe: SV(44, 42, '<path d="M4 16 22 4l18 12z" fill="#C8553D"/><path d="M4 16h36" stroke="#9A3412" stroke-width="2"/><rect x="21" y="16" width="2" height="18" fill="#7A6A55"/><ellipse cx="22" cy="34" rx="10" ry="2.5" fill="#7A6A55"/><rect x="6" y="28" width="2" height="12" fill="#7A6A55"/><rect x="36" y="28" width="2" height="12" fill="#7A6A55"/>'),
+  bush: SV(54, 28, '<ellipse cx="18" cy="20" rx="16" ry="8" fill="#D9D2BB"/><ellipse cx="36" cy="18" rx="17" ry="10" fill="#CBC6A8"/>'),
+  lighthouse: SV(30, 50, '<path d="M10 48 12 14h6l2 34z" fill="#F4EFE6"/><path d="M11.6 22h6.8M11 32h8M10.5 41h9" stroke="#C8553D" stroke-width="4"/><path d="M10 14h10l-5-8z" fill="#C8553D"/><circle cx="15" cy="18" r="2" fill="#E9C46A"/>'),
+  boat: SV(46, 40, '<path d="M24 4v24" stroke="#7A6A55" stroke-width="2"/><path d="M25 6l14 20H25z" fill="#FFFDF8" stroke="#CFC5B1"/><path d="M23 9 12 26h11z" fill="#E6EBF5"/><path d="M4 29h38l-6 8H10z" fill="#2F4B8C"/>'),
+  waves: SV(56, 18, '<path d="M2 8q6-6 12 0t12 0 12 0 12 0" stroke="#9DB8C9" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 15q6-6 12 0t12 0 12 0" stroke="#BFD4DD" stroke-width="3" fill="none" stroke-linecap="round"/>'),
+  rocks: SV(48, 24, '<path d="M2 22 10 8l8 4 6-8 10 10 6-2 6 10z" fill="#A9A08F"/>'),
+  chalet: SV(44, 40, '<rect x="8" y="18" width="28" height="20" fill="#B4866A"/><path d="M2 20 22 4l20 16" fill="#7A5A44"/><path d="M5 19 22 6l17 13" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="18" y="26" width="8" height="12" fill="#5E4434"/><rect x="11" y="23" width="5" height="5" fill="#F4E6C8"/><rect x="28" y="23" width="5" height="5" fill="#F4E6C8"/>'),
+  peak: SV(56, 36, '<path d="M2 34 20 6l10 14 6-8 18 22z" fill="#AEB8BE"/><path d="M20 6l5 8-4-1-4 3-3-2z" fill="#fff"/>'),
+  lavender: SV(56, 30, '<path d="M4 26q24-10 48 0" stroke="#9C88C4" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M8 16q20-8 40 0" stroke="#B3A3D6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M14 7q14-5 28 0" stroke="#9C88C4" stroke-width="5" fill="none" stroke-linecap="round"/>'),
+  olive: SV(40, 42, '<path d="M19 40c0-10 2-14-2-22" stroke="#8C7B62" stroke-width="4" fill="none"/><ellipse cx="14" cy="14" rx="11" ry="8" fill="#A7B49A"/><ellipse cx="26" cy="18" rx="11" ry="8" fill="#B8C3AA"/>'),
+  sun: SV(40, 40, '<circle cx="20" cy="20" r="9" fill="#E9C46A"/><g stroke="#E9C46A" stroke-width="2.5" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8"/></g>'),
+  vines: SV(58, 30, '<g stroke="#8C7B62" stroke-width="2"><path d="M4 10v18M20 8v20M36 8v20M52 10v18"/></g><path d="M4 12q8 4 16 0t16 0 16 0" stroke="#7A9A6A" stroke-width="5" fill="none"/><circle cx="12" cy="18" r="3" fill="#7B3F61"/><circle cx="28" cy="18" r="3" fill="#7B3F61"/><circle cx="44" cy="18" r="3" fill="#7B3F61"/>'),
+  barrel: SV(34, 30, '<ellipse cx="17" cy="15" rx="14" ry="13" fill="#A2734F"/><path d="M5 8h24M5 22h24" stroke="#5E4434" stroke-width="2.5"/><ellipse cx="17" cy="15" rx="5" ry="13" fill="none" stroke="#8C5E3E" stroke-width="1.5"/>'),
+  sheep: SV(40, 28, '<rect x="11" y="18" width="3" height="9" fill="#3F3A33"/><rect x="24" y="18" width="3" height="9" fill="#3F3A33"/><ellipse cx="19" cy="14" rx="14" ry="9" fill="#FFFDF8" stroke="#D8CFBD"/><ellipse cx="33" cy="12" rx="5" ry="4" fill="#3F3A33"/>'),
+  timber: SV(40, 46, '<rect x="6" y="18" width="28" height="26" fill="#F3E1C0"/><path d="M2 20 20 2l18 18" fill="#B4553C"/><g stroke="#7A5A44" stroke-width="2.2"><path d="M6 18h28M6 31h28M6 44h28M6 18v26M34 18v26M6 18l14 13M34 18 20 31M20 31v13"/></g><rect x="11" y="34" width="5" height="6" fill="#C9D3E6"/>'),
+  stork: SV(34, 34, '<ellipse cx="17" cy="28" rx="12" ry="4" fill="#9C8B6E"/><ellipse cx="16" cy="16" rx="8" ry="5" fill="#FFFDF8" stroke="#CFC5B1"/><path d="M22 14q4-6 2-10" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M25 4l6 1" stroke="#C8553D" stroke-width="2"/><path d="M10 17h-4" stroke="#3F3A33" stroke-width="3"/>')
+};
+const THEMES = {
+  ville:    { bg: '#EFE6D6', decos: ['tree', 'lamp', 'cafe', 'house'] },
+  cote:     { bg: '#E2EBEC', decos: ['lighthouse', 'waves', 'rocks', 'boat'] },
+  montagne: { bg: '#E5EAE2', decos: ['pine', 'chalet', 'peak', 'pine'] },
+  lavande:  { bg: '#ECE6F0', decos: ['lavender', 'olive', 'sun', 'lavender'] },
+  mer:      { bg: '#E0E9F0', decos: ['boat', 'waves', 'olive', 'rocks'] },
+  vignes:   { bg: '#EEE3DF', decos: ['vines', 'barrel', 'vines', 'tree'] },
+  village:  { bg: '#F0E6D6', decos: ['timber', 'tree', 'stork', 'bush'] }
+};
+const LANDMARKS = {
+  'Paris': '<circle cx="62" cy="14" r="7" fill="#E9C46A"/><path d="M40 4 42 20 46 38 55 58H47L44 48H36L33 58H25L34 38 38 20Z" fill="#7A6A55"/><rect x="35" y="19" width="10" height="3" fill="#5E5040"/><rect x="31" y="37" width="18" height="3" fill="#5E5040"/><path d="M35.5 58q4.5-9 9 0" fill="var(--surface)"/>',
+  'Normandie': '<rect y="47" width="80" height="13" fill="#BFD4DD"/><path d="M10 50Q40 14 70 50Z" fill="#B9A98C"/><rect x="26" y="32" width="28" height="11" fill="#A2917A"/><rect x="34" y="20" width="12" height="14" fill="#8C7B62"/><path d="M40 3 42.5 20h-5Z" fill="#6E604C"/><path d="M6 54q5-3 10 0t10 0M50 54q5-3 10 0t10 0" stroke="#fff" stroke-width="1.5" fill="none"/>',
+  'Lyon': '<path d="M0 60Q40 18 80 60Z" fill="#B9C7A5"/><rect x="28" y="22" width="24" height="15" fill="#F1E8D8" stroke="#B4A58C"/><rect x="25" y="15" width="6" height="22" fill="#E3D7C2" stroke="#B4A58C"/><rect x="49" y="15" width="6" height="22" fill="#E3D7C2" stroke="#B4A58C"/><path d="M38 22l2-6 2 6" fill="#B4A58C"/><rect y="52" width="80" height="8" fill="#9DB8C9"/>',
+  'Les Alpes': '<path d="M0 60 26 12 42 40 56 22 80 60Z" fill="#9EAAB3"/><path d="M26 12l7 12-5-2-4 4-4-3Z" fill="#fff"/><path d="M56 22l6 9-5-2-3 3-3-2Z" fill="#fff"/><path d="M10 60l6-14 6 14z" fill="#7F9A78"/><path d="M64 60l5-11 5 11z" fill="#7F9A78"/>',
+  'Provence': '<circle cx="62" cy="14" r="8" fill="#E9C46A"/><path d="M0 60Q40 30 80 60Z" fill="#CBBFDD"/><g stroke="#8E7BBF" stroke-width="4" stroke-linecap="round" fill="none"><path d="M8 58q32-20 64 0"/><path d="M18 54q22-13 44 0"/><path d="M28 50q12-7 24 0"/></g><rect x="12" y="30" width="16" height="12" fill="#EADCC3"/><path d="M10 31l10-7 10 7" fill="#C8553D"/>',
+  'Marseille': '<rect y="46" width="80" height="14" fill="#9DB8C9"/><path d="M8 48Q34 14 60 48Z" fill="#C9BBA0"/><rect x="28" y="24" width="12" height="10" fill="#F1E8D8" stroke="#B4A58C"/><rect x="32" y="12" width="4" height="14" fill="#F1E8D8" stroke="#B4A58C"/><circle cx="34" cy="10" r="2.5" fill="#E9C46A"/><path d="M64 30v16" stroke="#7A6A55" stroke-width="1.5"/><path d="M65 31l9 13h-9z" fill="#FFFDF8"/><path d="M58 47h20l-3 4H61z" fill="#2F4B8C"/>',
+  'Bordeaux': '<rect x="18" y="20" width="44" height="22" fill="#EADCC3"/><rect x="12" y="16" width="10" height="26" fill="#E3D2B4"/><rect x="58" y="16" width="10" height="26" fill="#E3D2B4"/><path d="M11 17l6-10 6 10zM57 17l6-10 6 10z" fill="#5E6B7A"/><rect x="36" y="30" width="8" height="12" fill="#8C6A4E"/><g stroke="#7A9A6A" stroke-width="4" stroke-linecap="round"><path d="M4 50h72M4 57h72"/></g><g fill="#7B3F61"><circle cx="16" cy="53" r="2"/><circle cx="40" cy="53" r="2"/><circle cx="64" cy="53" r="2"/></g>',
+  'Pyrénées': '<path d="M0 60 22 18 36 38 52 14 80 60Z" fill="#8FA585"/><path d="M52 14l6 10-4-1-3 3-3-2-2 1Z" fill="#fff"/><path d="M22 18l5 9-4-1-3 2-3-2Z" fill="#fff"/><ellipse cx="30" cy="54" rx="7" ry="4.5" fill="#FFFDF8" stroke="#D8CFBD"/><circle cx="37" cy="52" r="2.5" fill="#3F3A33"/>',
+  'Bretagne': '<rect y="48" width="80" height="12" fill="#9DB8C9"/><path d="M18 50l6-10h20l8 10z" fill="#8F877A"/><path d="M30 42l3-32h6l3 32z" fill="#F4EFE6"/><path d="M31.2 18h7.6M30.6 28h8.8M30 38h10" stroke="#C8553D" stroke-width="4"/><path d="M30 10h12l-6-7z" fill="#C8553D"/><path d="M42 12l22-6v12z" fill="#E9C46A" opacity=".6"/><path d="M4 55q5-3 10 0t10 0 10 0M52 55q5-3 10 0t10 0" stroke="#fff" stroke-width="1.5" fill="none"/>',
+  'Alsace': '<rect x="16" y="24" width="34" height="34" fill="#F3E1C0"/><path d="M10 26 33 4l23 22" fill="#B4553C"/><g stroke="#7A5A44" stroke-width="2.4"><path d="M16 24h34M16 40h34M16 58h34M16 24v34M50 24v34M16 24l17 16M50 24 33 40M33 40v18"/></g><rect x="20" y="44" width="7" height="8" fill="#C9D3E6"/><rect x="39" y="44" width="7" height="8" fill="#C9D3E6"/><ellipse cx="32" cy="6" rx="7" ry="2.5" fill="#9C8B6E"/><ellipse cx="32" cy="2" rx="4" ry="2.5" fill="#FFFDF8" stroke="#CFC5B1"/><path d="M60 58V40" stroke="#9C8B6E" stroke-width="3"/><circle cx="60" cy="36" r="9" fill="#B9C7A5"/>'
+};
+const landmarkSvg = (u, size = 64) => `<svg class="lm" width="${size}" height="${Math.round(size * 0.75)}" viewBox="0 0 80 60" aria-hidden="true">${LANDMARKS[u.region] || LANDMARKS.Paris}</svg>`;
+const themeOf = u => THEMES[u.theme] || THEMES.ville;
+
 const OFFSETS = [0, 70, 100, 70, 0, -70, -100, -70];
 const MAP_W = 320, MID = MAP_W / 2;
 
 function mapModel() {
   const lv = currentLevel();
   const P = loadProgress();
-  const banners = [], nodes = [], decos = [];
-  let y = 0, n = 0, open = true;
+  const banners = [], nodes = [], decos = [], zones = [];
+  let y = 70, n = 0, open = true;
   lv.units.forEach((f, ui) => {
     const u = L.units[f];
     if (!u) return;
+    const th = themeOf(u);
     const bossKey = u.id + '/control';
-    banners.push({ u, num: ui + 1, y: y + 40, done: !!(P.lessons[bossKey] && P.lessons[bossKey].stars) });
-    y += 110;
-    const items = u.lessons.map((l, i) => ({ f, idx: String(i), key: u.id + '/' + l.id, title: l.title, sub: l.focus, num: i + 1 }));
-    items.push({ f, idx: 'control', key: bossKey, title: 'Contrôle', sub: 'Repaso de la unidad', boss: true });
-    for (const it of items) {
+    const zoneTop = y - 34;
+    const banner = { u, num: ui + 1, y: y + 46, done: !!(P.lessons[bossKey] && P.lessons[bossKey].stars), total: u.lessons.length + 1, passed: 0 };
+    banners.push(banner);
+    y += 140;
+    const items = u.lessons.map((l, i) => ({ f, u, idx: String(i), key: u.id + '/' + l.id, title: l.title, sub: l.focus, num: i + 1, count: l.exercises.length }));
+    items.push({ f, u, idx: 'control', key: bossKey, title: 'Contrôle', sub: 'Repaso de la unidad', boss: true, count: Math.min(12, u.lessons.length * 2) });
+    items.forEach((it, k) => {
       const off = OFFSETS[n % OFFSETS.length];
       it.x = MID + off;
       it.y = y + 34;
@@ -990,15 +1163,20 @@ function mapModel() {
       it.stars = rec ? rec.stars : 0;
       it.state = it.stars ? 'done' : (open ? 'current' : 'locked');
       if (it.state === 'current') open = false;
-      const nextX = MID + OFFSETS[(n + 1) % OFFSETS.length];
-      decos.push({ x: (it.x + nextX) / 2 > MID ? 42 : MAP_W - 42, y: it.y + 66, svg: DECO[(n * 3 + ui) % DECO.length] });
+      if (it.stars) banner.passed++;
+      if (k < items.length - 1) {
+        const nextX = MID + OFFSETS[(n + 1) % OFFSETS.length];
+        decos.push({ x: (it.x + nextX) / 2 > MID ? 40 : MAP_W - 40, y: it.y + 66, svg: DECOS[th.decos[(n + ui) % th.decos.length]] });
+      }
       nodes.push(it);
       y += it.boss ? 150 : 128;
       n++;
-    }
+    });
+    zones.push({ top: zoneTop, bottom: y - 20, bg: th.bg });
   });
   const cur = nodes.findIndex(it => it.state === 'current');
-  return { nodes, banners, decos, height: y, cur, P };
+  const finish = { y: y + 40, done: nodes.length > 0 && cur < 0 };
+  return { nodes, banners, decos, zones, height: y + 130, cur, finish, P };
 }
 function roadPath(pts) {
   if (!pts.length) return '';
@@ -1009,6 +1187,11 @@ function roadPath(pts) {
   }
   return d;
 }
+/* Franja de color con bordes ondulados para cada etapa */
+function zonePath(z) {
+  const x0 = -60, x1 = MAP_W + 60, w = 8;
+  return `M${x0} ${z.top + w} C${x0 + 110} ${z.top - w} ${x1 - 160} ${z.top + 2 * w} ${x1} ${z.top} L${x1} ${z.bottom} C${x1 - 120} ${z.bottom + 2 * w} ${x0 + 140} ${z.bottom - w} ${x0} ${z.bottom + w} Z`;
+}
 function starsHtml(k) {
   return `<span class="stars" aria-label="${k} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= k ? '' : 'off'}">★</span>`).join('')}</span>`;
 }
@@ -1016,53 +1199,71 @@ function mapHtml(m) {
   const lv = currentLevel();
   const pinIdx = m.cur >= 0 ? m.cur : m.nodes.length - 1;
   const totalStars = m.nodes.reduce((s, it) => s + it.stars, 0);
-  const all = roadPath(m.nodes);
-  const done = roadPath(m.nodes.slice(0, pinIdx + 1));
+  const passed = m.nodes.filter(it => it.stars).length;
+  const pct = m.nodes.length ? Math.round(100 * passed / m.nodes.length) : 0;
+  const start = m.nodes[0];
+  const end = m.nodes[m.nodes.length - 1];
+  const roadPts = start ? [{ x: MID, y: 20 }, ...m.nodes, { x: MID, y: m.finish.y }] : [];
+  const all = roadPath(roadPts);
+  const done = roadPath(m.cur >= 0 ? roadPts.slice(0, pinIdx + 2) : roadPts);
   const stats = `<div class="stats">
       <div class="stat">${ICON.flame}<div><b>${liveStreak(m.P)}</b><small>días de racha</small></div></div>
       <div class="stat">${ICON.xp}<div><b>${m.P.xp}</b><small>XP total</small></div></div>
-      <div class="stat">${ICON.star}<div><b>${totalStars}/${m.nodes.length * 3}</b><small>estrellas ${esc(lv.id)}</small></div></div>
+      <div class="stat">${ICON.star}<div><b>${totalStars}<span class="of">/${m.nodes.length * 3}</span></b><small>estrellas ${esc(lv.id)}</small></div></div>
+    </div>
+    <div class="lvl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progreso del nivel">
+      <div class="lvl-prog-bar"><i style="width:${pct}%"></i></div><span>${passed}/${m.nodes.length} paradas</span>
     </div>`;
+  const zones = m.zones.map(z => `<path d="${zonePath(z)}" fill="${z.bg}"/>`).join('');
   const decos = m.decos.map(d => `<div class="deco" style="left:${d.x}px;top:${d.y}px">${d.svg}</div>`).join('');
-  const banners = m.banners.map(b => `<div class="banner" style="top:${b.y}px">
-      <div><p class="kicker">Unidad ${b.num}</p><h3 class="u-title">${esc(b.u.title)}</h3></div>
-      ${b.done ? ICON.trophy('#C9952B', 30) : ''}
+  const banners = m.banners.map(b => `<div class="banner${b.done ? ' done' : ''}" style="top:${b.y}px">
+      ${landmarkSvg(b.u)}
+      <div class="b-txt"><p class="kicker">Étape ${b.num} · ${esc(b.u.region || '')}</p><h3 class="u-title">${esc(b.u.title)}</h3>
+        <span class="b-prog"><span class="b-bar"><i style="width:${Math.round(100 * b.passed / b.total)}%"></i></span>${b.passed}/${b.total}</span></div>
+      ${b.done ? `<span class="b-trophy" aria-label="Unidad completada">${ICON.trophy('#C9952B', 26)}</span>` : ''}
     </div>`).join('');
   const nodes = m.nodes.map((it, i) => {
-    const inner = it.state === 'locked' ? ICON.lock
+    const inner = it.state === 'locked' ? (it.boss ? ICON.flag : ICON.lock)
       : it.boss ? (it.state === 'done' ? ICON.trophy() : ICON.flag)
       : it.state === 'done' ? ICON.check : it.num;
     const label = `${it.boss ? 'Control de unidad' : 'Lección ' + it.num}: ${it.title}. ${it.state === 'locked' ? 'Bloqueada' : it.state === 'done' ? it.stars + ' de 3 estrellas' : 'Disponible'}`;
-    /* Etiqueta al lado con más espacio libre: a la izquierda si la parada está en la mitad derecha */
     const half = it.boss ? 40 : 32;
     const left = it.x > MID;
     const lx = left ? it.x - half - 12 - 128 : it.x + half + 12;
-    const ly = it.y;
-    return `<button type="button" class="node ${it.state}${it.boss ? ' boss' : ''}" style="left:${it.x}px;top:${it.y}px" data-unit="${esc(it.f)}" data-lesson="${it.idx}" data-node="${i}" aria-label="${esc(label)}" ${it.state === 'locked' ? 'aria-disabled="true"' : ''}>${inner}</button>
-      <div class="node-lbl ${it.state}${left ? ' r' : ''}" style="left:${lx}px;top:${ly}px" aria-hidden="true">
+    return `<button type="button" class="node ${it.state}${it.boss ? ' boss' : ''}" style="left:${it.x}px;top:${it.y}px" data-node="${i}" aria-label="${esc(label)}" aria-haspopup="dialog">${inner}</button>
+      <div class="node-lbl ${it.state}${left ? ' r' : ''}" style="left:${lx}px;top:${it.y}px" aria-hidden="true">
         ${it.state === 'done' ? starsHtml(it.stars) : ''}
         <span class="t" lang="fr">${esc(it.title)}</span>${esc(it.sub)}
       </div>`;
   }).join('');
   const pinNode = m.nodes[pinIdx];
-  const pin = pinNode ? `<div class="pin${pinNode.boss ? ' boss-pin' : ''}" id="pin" style="left:${pinNode.x}px;top:${pinNode.y}px">${ICON.pin}</div>` : '';
+  const pin = pinNode && m.cur >= 0 ? `<div class="pin${pinNode.boss ? ' boss-pin' : ''}" id="pin" style="left:${pinNode.x}px;top:${pinNode.y}px">${ICON.pin}</div>` : '';
+  const depart = start ? `<div class="signpost" style="left:${MID}px;top:20px">Départ</div>` : '';
+  const finish = end ? `<div class="finish${m.finish.done ? ' done' : ''}" style="top:${m.finish.y}px">
+      <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M8 50V4" stroke="#5E574D" stroke-width="3" stroke-linecap="round"/><path d="M9 5h28l-6 9 6 9H9z" fill="${m.finish.done ? '#C9952B' : 'var(--seg)'}"/><g fill="${m.finish.done ? '#FFFDF8' : '#D8CFBD'}"><rect x="13" y="7" width="5" height="5"/><rect x="23" y="7" width="5" height="5"/><rect x="18" y="12" width="5" height="5"/><rect x="13" y="17" width="5" height="4"/><rect x="23" y="17" width="5" height="4"/></g></svg>
+      <div><p class="kicker" style="margin:0">Arrivée</p><strong>${m.finish.done ? `Nivel ${esc(lv.id)} completado` : `Fin del nivel ${esc(lv.id)}`}</strong></div>
+    </div>` : '';
   return stats + `<div class="map" style="height:${m.height}px">
       <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
-        <path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
-      </svg>${decos}${banners}${nodes}${pin}
-    </div>`;
+        ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
+      </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
+    </div>
+    <div class="sheet-scrim hidden" data-act="sheet-close"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></div>`;
 }
+let MAP = null;
 function renderMap() {
   const box = $('#lessonBox');
   const lv = currentLevel();
-  const m = mapModel();
-  box.innerHTML = levelsHtml() + `<p class="lvl-name">Francés · ${esc(lv.id)} · ${esc(lv.name)}</p>` + mapHtml(m);
+  const m = MAP = mapModel();
+  box.innerHTML = levelsHtml() + mapHtml(m);
   const target = m.cur >= 0 ? m.cur : m.nodes.length - 1;
   const from = L.pinAt[lv.id];
   const pinEl = $('#pin');
   const focusNode = $(`.node[data-node="${target}"]`);
+  const moved = from != null && from !== target;
   /* Si el marcador avanzó desde la última visita, se dibuja en la parada anterior y se desplaza a la nueva */
-  if (pinEl && from != null && from !== target && m.nodes[from]) {
+  if (pinEl && moved && m.nodes[from]) {
     const a = m.nodes[from], b = m.nodes[target];
     pinEl.style.transition = 'none';
     pinEl.style.left = a.x + 'px'; pinEl.style.top = a.y + 'px';
@@ -1073,10 +1274,46 @@ function renderMap() {
       pinEl.style.left = b.x + 'px'; pinEl.style.top = b.y + 'px';
       pinEl.classList.toggle('boss-pin', !!b.boss);
     });
+    if (focusNode) setTimeout(() => focusNode.classList.add('unlocked'), 700);
   }
   L.pinAt[lv.id] = target;
-  if (focusNode) focusNode.scrollIntoView({ block: 'center', behavior: from != null && from !== target ? 'smooth' : 'auto' });
+  if (focusNode && (moved || from == null)) focusNode.scrollIntoView({ block: 'center', behavior: moved ? 'smooth' : 'auto' });
 }
+/* Ficha de la parada: detalle y botón para empezar */
+function openSheet(i) {
+  const it = MAP && MAP.nodes[i];
+  const sheet = $('#sheet');
+  if (!it || !sheet) return;
+  const prev = MAP.nodes[i - 1];
+  let body;
+  if (it.state === 'locked') {
+    body = `<p class="sub">Supera antes <strong lang="fr">${esc(prev ? prev.title : '')}</strong> para abrir esta parada.</p>
+      <button type="button" class="btn-ghost sheet-btn" data-act="sheet-close">Entendido</button>`;
+  } else {
+    const rec = MAP.P.lessons[it.key];
+    body = `${it.stars ? `<div class="sheet-stars">${starsHtml(it.stars)}<span class="sub">Mejor marca: ${Math.round((rec.best || 0) * 100)} % de aciertos</span></div>` : ''}
+      <button type="button" class="btn-primary sheet-btn" data-unit="${esc(it.f)}" data-lesson="${it.idx}">${it.state === 'done' ? 'Repetir' : 'Empezar'}</button>`;
+  }
+  sheet.innerHTML = `<div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">${landmarkSvg(it.u, 52)}<div>
+      <p class="kicker" style="margin:0">${it.boss ? 'Control de unidad' : 'Lección ' + it.num} · ${it.count} ejercicios</p>
+      <h3 class="u-title" id="sheetTitle" lang="fr" style="margin:2px 0 0">${esc(it.title)}</h3>
+      <p class="sub" style="margin:2px 0 0">${esc(it.sub)}</p></div></div>
+    ${body}`;
+  sheet.hidden = false;
+  $('.sheet-scrim').classList.remove('hidden');
+  requestAnimationFrame(() => sheet.classList.add('open'));
+  const btn = sheet.querySelector('.sheet-btn');
+  if (btn) btn.focus({ preventScroll: true });
+}
+function closeSheet() {
+  const sheet = $('#sheet');
+  if (!sheet || sheet.hidden) return;
+  sheet.classList.remove('open');
+  $('.sheet-scrim').classList.add('hidden');
+  setTimeout(() => { sheet.hidden = true; }, 220);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 function startLesson(f, idx) {
   L.unit = L.units[f];
   L.lesson = idx === 'control' ? buildControl(L.unit) : L.unit.lessons[+idx];
@@ -1097,7 +1334,10 @@ function resultHtml() {
   else title = o.stars === 3 ? 'Parada perfecta' : 'Parada superada';
   const hits = Number.isInteger(o.hits) ? o.hits : o.hits.toFixed(1).replace('.', ',');
   const big = [1, 2, 3].map(i => `<span class="${i <= o.stars ? '' : 'off'}" style="animation-delay:${0.15 + i * 0.25}s">★</span>`).join('');
-  return `<div class="result-head">
+  const colors = ['#C9952B', '#2F4B8C', '#2E6B4F', '#C8553D', '#9C88C4'];
+  const confetti = passed ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, i) =>
+    `<i style="left:${(i * 37) % 100}%;background:${colors[i % colors.length]};animation-delay:${(i % 7) * 0.08}s;animation-duration:${1.4 + (i % 5) * 0.25}s;transform:rotate(${i * 47}deg)"></i>`).join('')}</div>` : '';
+  return `${confetti}<div class="result-head">
       ${o.boss && passed ? ICON.trophy('#C9952B', 56) : ''}
       <h3 class="u-title" style="margin-top:0">${title}</h3>
       <div class="big-stars" aria-label="${o.stars} de 3 estrellas">${big}</div>
@@ -1123,7 +1363,7 @@ function renderLessons() {
   }
   if (L.phase === 'end') {
     box.innerHTML = `${lessonTop()}
-      <article class="card">
+      <article class="card result-card">
         ${resultHtml()}
         <div class="actions">
           ${L.outcome.stars
@@ -1143,7 +1383,14 @@ function renderLessons() {
 function checkAnswer() {
   const ex = curEx();
   if (L.result !== null || ex.type === 'match') return;
-  if (usesOptions(ex)) {
+  if (ex.type === 'order') {
+    if (!L.tiles.built.length) return;
+    const byId = Object.fromEntries(L.tiles.pool.map(x => [x.id, x.w]));
+    const v = L.tiles.built.map(id => byId[id]).join(' ');
+    L.result = grade(v, ex) === 'ko' ? 'ko' : 'ok';
+    L.score += POINTS[L.result];
+    if (L.result !== 'ok') L.mistakes.push({ ex, given: v });
+  } else if (usesOptions(ex)) {
     if (L.choice === null) return;
     L.result = L.choice === ex.answer ? 'ok' : 'ko';
     L.score += POINTS[L.result];
@@ -1201,11 +1448,17 @@ function insertAccent(ch) {
 }));
 $('#lessonBox').addEventListener('submit', e => { e.preventDefault(); checkAnswer(); });
 $('#lessonBox').addEventListener('click', e => {
+  if (e.target.closest('.sheet-scrim')) { closeSheet(); return; }
   const t = e.target.closest('button');
   if (!t) return;
+  if (t.dataset.node !== undefined) { openSheet(+t.dataset.node); return; }
+  if (t.dataset.act === 'sheet-close') { closeSheet(); return; }
   if (t.dataset.level) { if (t.dataset.level !== L.level) setLevel(t.dataset.level); return; }
   if (t.dataset.lesson !== undefined) { if (!t.classList.contains('locked')) startLesson(t.dataset.unit, t.dataset.lesson); return; }
   if (t.dataset.acc) { insertAccent(t.dataset.acc); return; }
+  if (t.dataset.say !== undefined) { speak(curEx().answer, t.dataset.say === '1'); return; }
+  if (t.dataset.tp !== undefined) { if (L.result === null) { L.tiles.built.push(+t.dataset.tp); renderLessons(); } return; }
+  if (t.dataset.tb !== undefined) { if (L.result === null) { L.tiles.built = L.tiles.built.filter(id => id !== +t.dataset.tb); renderLessons(); } return; }
   if (t.dataset.opt !== undefined) { if (L.result === null) { L.choice = L.order[+t.dataset.opt]; renderLessons(); } return; }
   if (t.dataset.ml !== undefined) { matchPick('l', t.dataset.ml); return; }
   if (t.dataset.mr !== undefined) { matchPick('r', t.dataset.mr); return; }

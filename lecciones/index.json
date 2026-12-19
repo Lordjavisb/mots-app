@@ -2,10 +2,45 @@
   "lang": "fr",
   "defaultLevel": "A2",
   "levels": [
-    { "id": "A1", "name": "Inicial", "units": ["fr-a1-u1.json"] },
-    { "id": "A2", "name": "Elemental", "units": ["fr-a2-u1.json"] },
-    { "id": "B1", "name": "Intermedio", "units": ["fr-b1-u1.json"] },
-    { "id": "B2", "name": "Intermedio alto", "units": ["fr-b2-u1.json"] },
-    { "id": "C1", "name": "Avanzado", "units": ["fr-c1-u1.json"] }
+    {
+      "id": "A1",
+      "name": "Inicial",
+      "units": [
+        "fr-a1-u1.json",
+        "fr-a1-u2.json"
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Elemental",
+      "units": [
+        "fr-a2-u1.json",
+        "fr-a2-u2.json"
+      ]
+    },
+    {
+      "id": "B1",
+      "name": "Intermedio",
+      "units": [
+        "fr-b1-u1.json",
+        "fr-b1-u2.json"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Intermedio alto",
+      "units": [
+        "fr-b2-u1.json",
+        "fr-b2-u2.json"
+      ]
+    },
+    {
+      "id": "C1",
+      "name": "Avanzado",
+      "units": [
+        "fr-c1-u1.json",
+        "fr-c1-u2.json"
+      ]
+    }
   ]
 }

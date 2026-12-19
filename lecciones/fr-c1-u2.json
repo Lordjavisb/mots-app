@@ -1,0 +1,727 @@
+{
+  "id": "fr-c1-u2",
+  "lang": "fr",
+  "level": "C1",
+  "title": "Registro y estilo",
+  "description": "Inversión estilística, ne expletivo, registros, subjuntivo imperfecto, condicional de la información no confirmada y locuciones.",
+  "region": "Alsace",
+  "theme": "village",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "L'inversion stylistique",
+      "focus": "Inversión tras adverbios y en incisos",
+      "intro": "En registro cuidado, ciertos adverbios al inicio de frase provocan la inversión del sujeto: peut-être, sans doute, aussi (con valor de «por eso»), à peine, ainsi. Peut-être viendra-t-il; à peine était-il arrivé qu'il repartit. Si el sujeto es un nombre, se mantiene y se repite con un pronombre: sans doute le ministre a-t-il raison. También hay inversión en los incisos de cita: « Je refuse », déclara-t-elle.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Peut-être ___ en retard.",
+          "options": [
+            "arrivera-t-il",
+            "il arrivera-t-il",
+            "arrivera il",
+            "il-arrivera"
+          ],
+          "answer": "arrivera-t-il",
+          "tr": "Quizá llegue tarde.",
+          "explain": "Peut-être al inicio: inversión, con -t- eufónico."
+        },
+        {
+          "type": "choice",
+          "sentence": "À peine ___ sorti qu'il se mit à pleuvoir.",
+          "options": [
+            "était-il",
+            "il était",
+            "fut il",
+            "il fut-il"
+          ],
+          "answer": "était-il",
+          "tr": "Apenas había salido cuando empezó a llover.",
+          "explain": "À peine + inversión… que."
+        },
+        {
+          "type": "choice",
+          "sentence": "Sans doute le directeur ___ raison.",
+          "options": [
+            "a-t-il",
+            "il a",
+            "a-il",
+            "a-t-elle"
+          ],
+          "answer": "a-t-il",
+          "tr": "Sin duda el director tiene razón.",
+          "explain": "Sujeto nominal + verbo + pronombre repetido: le directeur a-t-il, con -t- eufónico."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "aussi (en tête)",
+              "por eso, por ello"
+            ],
+            [
+              "à peine… que",
+              "apenas… cuando"
+            ],
+            [
+              "sans doute",
+              "probablemente"
+            ],
+            [
+              "encore faut-il",
+              "aun así hace falta"
+            ],
+            [
+              "toujours est-il que",
+              "el caso es que"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Aussi le conseil a-t-il reporté sa décision.",
+          "tr": "Por ello el consejo aplazó su decisión."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el inciso de cita.",
+          "sentence": "« Nous ne céderons pas », ___ le maire. (déclarer, passé simple)",
+          "answer": "déclara",
+          "tr": "«No cederemos», declaró el alcalde.",
+          "explain": "Inciso de cita: verbo antes del sujeto; en relato, passé simple."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Empieza por peut-être con inversión.",
+          "source": "Ils ont peut-être oublié le rendez-vous.",
+          "answer": "Peut-être ont-ils oublié le rendez-vous.",
+          "tr": "Quizá han olvidado la cita.",
+          "explain": "Peut-être en cabeza: ont-ils."
+        },
+        {
+          "type": "translate",
+          "prompt": "El caso es que nadie ha respondido.",
+          "answer": "Toujours est-il que personne n'a répondu.",
+          "accept": [
+            "toujours est il que personne n'a {répondu|réagi}"
+          ],
+          "explain": "Toujours est-il que: locución fija con inversión."
+        },
+        {
+          "type": "choice",
+          "sentence": "Le texte est clair ; encore ___ le lire attentivement.",
+          "options": [
+            "faut-il",
+            "il faut",
+            "faut il-",
+            "il faut-il"
+          ],
+          "answer": "faut-il",
+          "tr": "El texto es claro; aun así hay que leerlo con atención.",
+          "explain": "Encore en cabeza con valor restrictivo: inversión."
+        },
+        {
+          "type": "listen",
+          "answer": "Sans doute faudra-t-il revoir le calendrier.",
+          "tr": "Sin duda habrá que revisar el calendario."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Le ne explétif",
+      "focus": "Ne expletivo y negación literaria",
+      "intro": "El ne expletivo no niega: aparece en registro cuidado tras verbos de temor (je crains qu'il ne pleuve), tras avant que, à moins que, de peur que, y en comparaciones de desigualdad (c'est plus difficile que je ne pensais). Es opcional y su ausencia no es error. Distinto es el ne solo, que sí niega, con cesser, oser, pouvoir y savoir: il ne cesse de pleuvoir; je ne saurais vous répondre.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Je crains qu'il ne ___ trop tard.",
+          "options": [
+            "soit",
+            "est",
+            "sera",
+            "serait"
+          ],
+          "answer": "soit",
+          "tr": "Me temo que sea demasiado tarde.",
+          "explain": "Craindre que + subjuntivo; el ne es expletivo y no niega."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con la partícula que falta.",
+          "sentence": "La situation est plus grave qu'on ___ le croyait.",
+          "answer": "ne",
+          "tr": "La situación es más grave de lo que se creía.",
+          "explain": "Comparación de desigualdad: ne expletivo en registro cuidado."
+        },
+        {
+          "type": "choice",
+          "sentence": "Je ne ___ vous dire à quel point je regrette.",
+          "options": [
+            "saurais",
+            "sais pas",
+            "saurai jamais",
+            "savais"
+          ],
+          "answer": "saurais",
+          "tr": "No sabría decirle cuánto lo lamento.",
+          "explain": "Ne solo con savoir en condicional: negación literaria."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "il ne cesse de",
+              "no deja de"
+            ],
+            [
+              "je n'ose le dire",
+              "no me atrevo a decirlo"
+            ],
+            [
+              "je ne saurais",
+              "no sabría, no podría"
+            ],
+            [
+              "de peur qu'il ne",
+              "por miedo a que"
+            ],
+            [
+              "à moins qu'il ne",
+              "a menos que"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Partez avant qu'il ne soit trop tard.",
+          "tr": "Márchense antes de que sea demasiado tarde."
+        },
+        {
+          "type": "choice",
+          "sentence": "La phrase « Je crains qu'il ne vienne » significa…",
+          "options": [
+            "Temo que venga.",
+            "Temo que no venga.",
+            "No temo que venga.",
+            "Temía que viniera."
+          ],
+          "answer": "Temo que venga.",
+          "tr": "Je crains qu'il ne vienne.",
+          "explain": "El ne expletivo no niega. «Temo que no venga» sería je crains qu'il ne vienne pas."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro literario con ne solo.",
+          "source": "Il ne cesse pas de se plaindre.",
+          "answer": "Il ne cesse de se plaindre.",
+          "tr": "No deja de quejarse.",
+          "explain": "Con cesser, oser, pouvoir y savoir, pas puede omitirse."
+        },
+        {
+          "type": "translate",
+          "prompt": "Es más fácil de lo que pensaba.",
+          "answer": "C'est plus facile que je ne le pensais.",
+          "accept": [
+            "c'est plus facile que je {ne|} {le|} {pensais|croyais}"
+          ],
+          "explain": "El ne expletivo y el pronombre le son opcionales."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con la partícula de registro cuidado.",
+          "sentence": "Il est parti de peur qu'on ___ le reconnaisse.",
+          "answer": "ne",
+          "tr": "Se fue por miedo a que lo reconocieran.",
+          "explain": "De peur que + ne expletivo + subjuntivo."
+        },
+        {
+          "type": "listen",
+          "answer": "Il ne cesse de pleuvoir depuis lundi.",
+          "tr": "No deja de llover desde el lunes."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Les registres de langue",
+      "focus": "Familiar, corriente y cuidado",
+      "intro": "El francés separa con nitidez tres registros. Familiar: bagnole, boulot, flic, bouquin, se planter, il y a pas. Corriente: voiture, travail, policier, livre, se tromper, il n'y a pas. Cuidado o formal: véhicule, emploi, agent, ouvrage, commettre une erreur. En la escritura profesional se evitan además on (nous o construcciones impersonales), la omisión de ne y la interrogación sin inversión.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Equivalente corriente de « un bouquin »:",
+          "options": [
+            "un livre",
+            "un bouquet",
+            "un cahier",
+            "une librairie"
+          ],
+          "answer": "un livre",
+          "tr": "un libro",
+          "explain": "Bouquin es familiar para livre."
+        },
+        {
+          "type": "choice",
+          "sentence": "Equivalente cuidado de « J'ai trouvé un boulot. »",
+          "options": [
+            "J'ai obtenu un emploi.",
+            "J'ai eu un taf.",
+            "J'ai trouvé un job.",
+            "J'ai pigé un travail."
+          ],
+          "answer": "J'ai obtenu un emploi.",
+          "tr": "He conseguido un empleo.",
+          "explain": "Boulot es familiar; obtenir un emploi pertenece al registro formal."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "la bagnole",
+              "la voiture"
+            ],
+            [
+              "le fric",
+              "l'argent"
+            ],
+            [
+              "bosser",
+              "travailler"
+            ],
+            [
+              "se planter",
+              "se tromper"
+            ],
+            [
+              "le flic",
+              "le policier"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Nous vous prions de bien vouloir nous excuser.",
+          "tr": "Le rogamos que tenga a bien disculparnos."
+        },
+        {
+          "type": "choice",
+          "sentence": "En una nota formal, « Il y a pas de solution » se escribe:",
+          "options": [
+            "Il n'existe aucune solution.",
+            "Y a pas de solution.",
+            "Il y a pas de solution.",
+            "Il n'y a pas de solutions pas."
+          ],
+          "answer": "Il n'existe aucune solution.",
+          "tr": "No existe ninguna solución.",
+          "explain": "Se restituye la negación completa y se prefiere un verbo más preciso."
+        },
+        {
+          "type": "gap",
+          "prompt": "Sustituye la palabra familiar por un sinónimo corriente.",
+          "sentence": "J'ai perdu mes ___. (fringues)",
+          "answer": "vêtements",
+          "accept": [
+            "habits"
+          ],
+          "tr": "He perdido mi ropa.",
+          "explain": "Fringues es familiar; vêtements o habits, corriente."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro formal escrito.",
+          "source": "On va vous envoyer le dossier demain.",
+          "answer": "Le dossier vous sera adressé demain.",
+          "accept": [
+            "{le dossier|le document} vous sera {adressé|envoyé|transmis} demain",
+            "nous vous {adresserons|enverrons|transmettrons} le dossier demain"
+          ],
+          "tr": "Se le remitirá el expediente mañana.",
+          "explain": "Se sustituye on por la pasiva o por nous, y envoyer por adresser o transmettre."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Podría usted confirmarnos su asistencia?",
+          "answer": "Pourriez-vous nous confirmer votre présence ?",
+          "accept": [
+            "pourriez vous nous confirmer votre {présence|participation|venue}"
+          ],
+          "explain": "Registro formal: condicional e inversión."
+        },
+        {
+          "type": "choice",
+          "sentence": "Equivalente cuidado de « un truc »:",
+          "options": [
+            "un élément",
+            "un machin",
+            "un bidule",
+            "un truc-là"
+          ],
+          "answer": "un élément",
+          "tr": "un elemento",
+          "explain": "Truc, machin y bidule son familiares e imprecisos."
+        },
+        {
+          "type": "listen",
+          "answer": "Je vous saurais gré de me répondre rapidement.",
+          "tr": "Le agradecería que me respondiera con rapidez."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Le subjonctif imparfait",
+      "focus": "Reconocer el subjuntivo imperfecto y pluscuamperfecto",
+      "intro": "En los textos literarios, la concordancia de tiempos tras un verbo en pasado exige el subjuntivo imperfecto: il fallait qu'il partît. Hoy solo se reconoce y se sustituye en la lengua corriente por el subjuntivo presente. Se forma a partir del passé simple: il partit → qu'il partît; il eut → qu'il eût; il fut → qu'il fût. El pluscuamperfecto de subjuntivo (qu'il eût fini) aparece también como condicional pasado literario: s'il l'eût su… (si lo hubiera sabido).",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "« Il fallait qu'il partît » equivale en francés actual a:",
+          "options": [
+            "Il fallait qu'il parte.",
+            "Il fallait qu'il partait.",
+            "Il faut qu'il partira.",
+            "Il fallait qu'il est parti."
+          ],
+          "answer": "Il fallait qu'il parte.",
+          "tr": "Era necesario que se marchara.",
+          "explain": "El subjuntivo imperfecto se sustituye por el presente de subjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Forma de subjuntivo imperfecto de être (3.ª persona):",
+          "options": [
+            "qu'il fût",
+            "qu'il fut",
+            "qu'il fusse",
+            "qu'il soit"
+          ],
+          "answer": "qu'il fût",
+          "tr": "que fuera / que estuviera",
+          "explain": "Lleva circunflejo, que lo distingue del passé simple il fut."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "qu'il eût",
+              "que tuviera"
+            ],
+            [
+              "qu'il fît",
+              "que hiciera"
+            ],
+            [
+              "qu'il vînt",
+              "que viniera"
+            ],
+            [
+              "qu'il pût",
+              "que pudiera"
+            ],
+            [
+              "qu'il sût",
+              "que supiera"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Je voulais qu'il vînt me voir.",
+          "tr": "Quería que viniera a verme."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe la forma actual equivalente.",
+          "sentence": "Bien qu'il ___ fatigué, il continua. (fût → presente de subjuntivo)",
+          "answer": "soit",
+          "tr": "Aunque estaba cansado, continuó.",
+          "explain": "Fût → soit en el francés corriente."
+        },
+        {
+          "type": "choice",
+          "sentence": "« S'il l'eût su, il ne serait pas venu » significa:",
+          "options": [
+            "Si lo hubiera sabido, no habría venido.",
+            "Si lo sabe, no vendrá.",
+            "Si lo supiera, no vendría.",
+            "Como lo sabía, no vino."
+          ],
+          "answer": "Si lo hubiera sabido, no habría venido.",
+          "tr": "S'il l'avait su, il ne serait pas venu.",
+          "explain": "Eût su = avait su: pluscuamperfecto de subjuntivo con valor de hipótesis pasada."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al francés corriente.",
+          "source": "Il était indispensable que nous fussions présents.",
+          "answer": "Il était indispensable que nous soyons présents.",
+          "tr": "Era indispensable que estuviéramos presentes.",
+          "explain": "Fussions → soyons."
+        },
+        {
+          "type": "translate",
+          "prompt": "Era preciso que viniera (escríbelo en francés corriente).",
+          "answer": "Il fallait qu'il vienne.",
+          "accept": [
+            "{il fallait|il était nécessaire|il était indispensable} {qu'il|qu'elle} vienne"
+          ],
+          "explain": "En la lengua corriente, tras un pasado se usa el presente de subjuntivo (vienne), no el imperfecto (vînt)."
+        },
+        {
+          "type": "choice",
+          "sentence": "Forma de subjuntivo imperfecto de avoir (3.ª persona):",
+          "options": [
+            "qu'il eût",
+            "qu'il eut",
+            "qu'il ait eu",
+            "qu'il aie"
+          ],
+          "answer": "qu'il eût",
+          "tr": "que tuviera",
+          "explain": "Eût, con circunflejo; eut sin acento es passé simple."
+        },
+        {
+          "type": "listen",
+          "answer": "Il fallait que tout fût prêt avant l'aube.",
+          "tr": "Era necesario que todo estuviera listo antes del alba."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Le conditionnel de l'information",
+      "focus": "Información no confirmada y fuentes",
+      "intro": "La prensa y los informes usan el condicional para atribuir una información no verificada: l'attaque aurait fait trois victimes (habría causado). Se combina con la fuente: selon, d'après, de source policière, à en croire. El condicional pasado (aurait + participio) se refiere a hechos pasados no confirmados. Para marcar distancia también se usan il semblerait que, il est fait état de, des informations font état de.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Selon la préfecture, l'incendie ___ par un court-circuit.",
+          "options": [
+            "aurait été causé",
+            "a été causé",
+            "était causé",
+            "serait causé"
+          ],
+          "answer": "aurait été causé",
+          "tr": "Según la prefectura, el incendio habría sido causado por un cortocircuito.",
+          "explain": "Hecho pasado no confirmado: condicional pasado (pasiva)."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga en condicional presente.",
+          "sentence": "D'après nos informations, le ministre ___ de démissionner. (envisager)",
+          "answer": "envisagerait",
+          "tr": "Según nuestras informaciones, el ministro estaría planteándose dimitir.",
+          "explain": "Información no confirmada sobre el presente: condicional presente."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "de source sûre",
+              "de fuente fidedigna"
+            ],
+            [
+              "à en croire",
+              "a juzgar por lo que dice"
+            ],
+            [
+              "faire état de",
+              "dar cuenta de"
+            ],
+            [
+              "selon toute vraisemblance",
+              "con toda probabilidad"
+            ],
+            [
+              "sous couvert d'anonymat",
+              "bajo condición de anonimato"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Le suspect aurait quitté le territoire la veille.",
+          "tr": "El sospechoso habría abandonado el territorio el día anterior."
+        },
+        {
+          "type": "choice",
+          "sentence": "« Le bilan s'élèverait à dix morts » indica que la cifra…",
+          "options": [
+            "no está confirmada",
+            "es definitiva",
+            "es una previsión futura",
+            "es una hipótesis imposible"
+          ],
+          "answer": "no está confirmada",
+          "tr": "El balance ascendería a diez muertos.",
+          "explain": "Condicional periodístico: dato atribuido, pendiente de verificación."
+        },
+        {
+          "type": "gap",
+          "prompt": "Pasa a condicional pasado.",
+          "sentence": "Les négociations ___ dans la nuit. (échouer)",
+          "answer": "auraient échoué",
+          "tr": "Las negociaciones habrían fracasado durante la noche.",
+          "explain": "Hecho pasado no confirmado: auraient + participio."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Presenta el dato como no confirmado.",
+          "source": "L'explosion a fait deux blessés.",
+          "answer": "L'explosion aurait fait deux blessés.",
+          "tr": "La explosión habría causado dos heridos.",
+          "explain": "A fait → aurait fait."
+        },
+        {
+          "type": "translate",
+          "prompt": "Según fuentes policiales, los autores habrían huido a Alemania.",
+          "answer": "Selon des sources policières, les auteurs se seraient enfuis en Allemagne.",
+          "accept": [
+            "{selon|d'après} {des sources policières|une source policière|la police|les sources policières} les auteurs se seraient {enfuis|réfugiés} en allemagne",
+            "de source policière les auteurs se seraient {enfuis|réfugiés} en allemagne"
+          ],
+          "explain": "S'enfuir: auxiliar être; condicional pasado se seraient enfuis."
+        },
+        {
+          "type": "choice",
+          "sentence": "¿Qué frase presenta el hecho como verificado?",
+          "options": [
+            "Le ministre a démissionné hier.",
+            "Le ministre aurait démissionné hier.",
+            "Le ministre démissionnerait.",
+            "Il semblerait que le ministre ait démissionné."
+          ],
+          "answer": "Le ministre a démissionné hier.",
+          "tr": "El ministro dimitió ayer.",
+          "explain": "El indicativo afirma el hecho; las demás opciones marcan distancia."
+        },
+        {
+          "type": "listen",
+          "answer": "Selon plusieurs témoins, le convoi aurait été attaqué.",
+          "tr": "Según varios testigos, el convoy habría sido atacado."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Locutions et proverbes",
+      "focus": "Locuciones de uso culto",
+      "intro": "Muchas locuciones francesas no tienen traducción literal. Conviene aprenderlas con su equivalente funcional: avoir du pain sur la planche (tener mucho trabajo), mettre la charrue avant les bœufs (empezar la casa por el tejado), ne pas être sorti de l'auberge (no haber salido del apuro), poser un lapin (dar plantón), prendre le taureau par les cornes (coger el toro por los cuernos).",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "« Avoir du pain sur la planche » significa:",
+          "options": [
+            "tener mucho trabajo por delante",
+            "tener hambre",
+            "estar sin dinero",
+            "cocinar para muchos"
+          ],
+          "answer": "tener mucho trabajo por delante",
+          "tr": "avoir du pain sur la planche",
+          "explain": "Locución muy frecuente en el ámbito laboral."
+        },
+        {
+          "type": "choice",
+          "sentence": "Il m'a ___ : je l'ai attendu une heure.",
+          "options": [
+            "posé un lapin",
+            "donné un lapin",
+            "posé une poule",
+            "fait un lapin"
+          ],
+          "answer": "posé un lapin",
+          "tr": "Me dio plantón: lo esperé una hora.",
+          "explain": "Poser un lapin à quelqu'un: dar plantón."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "mettre la charrue avant les bœufs",
+              "empezar la casa por el tejado"
+            ],
+            [
+              "ne pas être sorti de l'auberge",
+              "no haber salido del apuro"
+            ],
+            [
+              "coûter les yeux de la tête",
+              "costar un ojo de la cara"
+            ],
+            [
+              "avoir le cafard",
+              "estar deprimido"
+            ],
+            [
+              "tomber dans les pommes",
+              "desmayarse"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Il faut prendre le taureau par les cornes.",
+          "tr": "Hay que coger el toro por los cuernos."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa la locución.",
+          "sentence": "Avec ce nouveau contrat, nous ne sommes pas sortis de l'___.",
+          "answer": "auberge",
+          "tr": "Con este nuevo contrato, no hemos salido del apuro.",
+          "explain": "Ne pas être sorti de l'auberge: seguir en dificultades."
+        },
+        {
+          "type": "choice",
+          "sentence": "« Les carottes sont cuites » quiere decir:",
+          "options": [
+            "ya no hay nada que hacer",
+            "la cena está lista",
+            "todo va según lo previsto",
+            "hay que darse prisa"
+          ],
+          "answer": "ya no hay nada que hacer",
+          "tr": "les carottes sont cuites",
+          "explain": "Expresa que una situación está perdida."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el refrán.",
+          "sentence": "Il ne faut pas vendre la peau de l'___ avant de l'avoir tué.",
+          "answer": "ours",
+          "tr": "No hay que vender la piel del oso antes de cazarlo.",
+          "explain": "Equivale a «no hay que cantar victoria antes de tiempo»."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye la expresión literal por la locución.",
+          "source": "Ce manteau est extrêmement cher.",
+          "answer": "Ce manteau coûte les yeux de la tête.",
+          "accept": [
+            "ce manteau coûte {les yeux de la tête|la peau des fesses|une fortune}"
+          ],
+          "tr": "Este abrigo cuesta un ojo de la cara.",
+          "explain": "Coûter les yeux de la tête: ser carísimo."
+        },
+        {
+          "type": "translate",
+          "prompt": "No empieces la casa por el tejado.",
+          "answer": "Ne mets pas la charrue avant les bœufs.",
+          "accept": [
+            "ne {mets|mettez} pas la charrue {avant|devant} les bœufs"
+          ],
+          "explain": "Imperativo negativo de mettre; también se dice devant les bœufs."
+        },
+        {
+          "type": "listen",
+          "answer": "Petit à petit, l'oiseau fait son nid.",
+          "tr": "Poco a poco se va lejos."
+        }
+      ]
+    }
+  ]
+}

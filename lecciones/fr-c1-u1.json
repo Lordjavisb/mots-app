@@ -4,6 +4,8 @@
   "level": "C1",
   "title": "Precisión y estilo",
   "description": "Léxico preciso, conectores del discurso, subjuntivo avanzado, expresiones idiomáticas, redacción profesional y tiempos del relato.",
+  "region": "Bretagne",
+  "theme": "cote",
   "lessons": [
     {
       "id": "l1",
@@ -14,7 +16,12 @@
         {
           "type": "choice",
           "sentence": "Un accord semble ___ : la signature est prévue demain.",
-          "options": ["imminent", "éminent", "immanent", "émanant"],
+          "options": [
+            "imminent",
+            "éminent",
+            "immanent",
+            "émanant"
+          ],
           "answer": "imminent",
           "tr": "Un acuerdo parece inminente: la firma está prevista para mañana.",
           "explain": "Imminent = a punto de producirse. Éminent = ilustre, destacado."
@@ -22,7 +29,12 @@
         {
           "type": "choice",
           "sentence": "Dans la ___ économique actuelle, les investissements ralentissent.",
-          "options": ["conjoncture", "conjecture", "conjonction", "jointure"],
+          "options": [
+            "conjoncture",
+            "conjecture",
+            "conjonction",
+            "jointure"
+          ],
           "answer": "conjoncture",
           "tr": "En la coyuntura económica actual, las inversiones se ralentizan.",
           "explain": "Conjoncture = coyuntura. Conjecture = conjetura, suposición."
@@ -30,25 +42,55 @@
         {
           "type": "choice",
           "prompt": "¿Cómo se dice «estoy resfriado»?",
-          "options": ["Je suis enrhumé.", "Je suis constipé.", "Je suis refroidi.", "Je suis gelé."],
+          "options": [
+            "Je suis enrhumé.",
+            "Je suis constipé.",
+            "Je suis refroidi.",
+            "Je suis gelé."
+          ],
           "answer": "Je suis enrhumé.",
           "explain": "Constipé significa estreñido: es un falso amigo clásico."
+        },
+        {
+          "type": "order",
+          "answer": "Le rapport met en évidence plusieurs failles dans le dispositif de sécurité.",
+          "tr": "El informe pone de manifiesto varias fallas en el dispositivo de seguridad."
         },
         {
           "type": "match",
           "prompt": "Empareja cada falso amigo con su significado real.",
           "pairs": [
-            ["la librairie", "la librería"],
-            ["la bibliothèque", "la biblioteca"],
-            ["être enceinte", "estar embarazada"],
-            ["être embarrassé", "sentirse violento"],
-            ["la carrière", "la trayectoria profesional"]
+            [
+              "la librairie",
+              "la librería"
+            ],
+            [
+              "la bibliothèque",
+              "la biblioteca"
+            ],
+            [
+              "être enceinte",
+              "estar embarazada"
+            ],
+            [
+              "être embarrassé",
+              "sentirse violento"
+            ],
+            [
+              "la carrière",
+              "la trayectoria profesional"
+            ]
           ]
         },
         {
           "type": "choice",
           "sentence": "Cette mesure risque d'___ les tensions.",
-          "options": ["exacerber", "exaspérer", "exalter", "exhorter"],
+          "options": [
+            "exacerber",
+            "exaspérer",
+            "exalter",
+            "exhorter"
+          ],
           "answer": "exacerber",
           "tr": "Esta medida podría exacerbar las tensiones.",
           "explain": "Exacerber = agravar (una tensión, un dolor). Exaspérer = irritar a alguien."
@@ -56,7 +98,12 @@
         {
           "type": "gap",
           "sentence": "Il a ___ toutes les précautions nécessaires.",
-          "options": ["pris", "fait", "mis", "donné"],
+          "options": [
+            "pris",
+            "fait",
+            "mis",
+            "donné"
+          ],
           "answer": "pris",
           "tr": "Ha tomado todas las precauciones necesarias.",
           "explain": "Colocación fija: prendre des précautions."
@@ -64,7 +111,12 @@
         {
           "type": "choice",
           "sentence": "Le rapport ___ plusieurs failles dans le dispositif de sécurité.",
-          "options": ["met en évidence", "met en œuvre", "met au point", "met en cause de"],
+          "options": [
+            "met en évidence",
+            "met en œuvre",
+            "met au point",
+            "met en cause de"
+          ],
           "answer": "met en évidence",
           "tr": "El informe pone de manifiesto varias fallas en el dispositivo de seguridad.",
           "explain": "Mettre en évidence = poner de relieve; mettre en œuvre = aplicar; mettre au point = poner a punto."
@@ -76,6 +128,11 @@
           "answer": "prendre",
           "tr": "Hay que tomar una decisión antes del viernes.",
           "explain": "Colocación fija: prendre une décision."
+        },
+        {
+          "type": "listen",
+          "answer": "Un accord semble imminent : la signature est prévue demain.",
+          "tr": "Un acuerdo parece inminente: la firma está prevista para mañana."
         }
       ]
     },
@@ -88,7 +145,12 @@
         {
           "type": "choice",
           "sentence": "___, cette solution est coûteuse ; mais elle est durable.",
-          "options": ["Certes", "Or", "Dès lors", "Quant à"],
+          "options": [
+            "Certes",
+            "Or",
+            "Dès lors",
+            "Quant à"
+          ],
           "answer": "Certes",
           "tr": "Es cierto que esta solución es costosa; pero es duradera.",
           "explain": "Certes… mais introduce una concesión seguida de un contraargumento."
@@ -96,7 +158,12 @@
         {
           "type": "choice",
           "sentence": "Tous les hommes sont mortels ; ___ Socrate est un homme.",
-          "options": ["or", "donc", "certes", "en outre"],
+          "options": [
+            "or",
+            "donc",
+            "certes",
+            "en outre"
+          ],
           "answer": "or",
           "tr": "Todos los hombres son mortales; ahora bien, Sócrates es un hombre.",
           "explain": "Or introduce un dato nuevo que hace avanzar el razonamiento."
@@ -104,19 +171,44 @@
         {
           "type": "choice",
           "sentence": "Le projet est approuvé. ___ au budget, il reste à définir.",
-          "options": ["Quant", "Pour", "En ce qui", "Concernant"],
+          "options": [
+            "Quant",
+            "Pour",
+            "En ce qui",
+            "Concernant"
+          ],
           "answer": "Quant",
           "tr": "El proyecto está aprobado. En cuanto al presupuesto, queda por definir.",
           "explain": "Quant à (au, aux) = en cuanto a."
         },
         {
+          "type": "order",
+          "answer": "La menace est réelle ; dès lors, il serait imprudent de l'ignorer.",
+          "tr": "La amenaza es real; en consecuencia, sería imprudente ignorarla."
+        },
+        {
           "type": "match",
           "pairs": [
-            ["en outre", "además"],
-            ["dès lors", "en consecuencia"],
-            ["en somme", "en suma"],
-            ["d'autant plus que", "tanto más cuanto que"],
-            ["à l'inverse", "a la inversa"]
+            [
+              "en outre",
+              "además"
+            ],
+            [
+              "dès lors",
+              "en consecuencia"
+            ],
+            [
+              "en somme",
+              "en suma"
+            ],
+            [
+              "d'autant plus que",
+              "tanto más cuanto que"
+            ],
+            [
+              "à l'inverse",
+              "a la inversa"
+            ]
           ]
         },
         {
@@ -130,7 +222,12 @@
         {
           "type": "gap",
           "sentence": "La menace est réelle ; ___, il serait imprudent de l'ignorer.",
-          "options": ["dès lors", "pourtant", "certes", "quoique"],
+          "options": [
+            "dès lors",
+            "pourtant",
+            "certes",
+            "quoique"
+          ],
           "answer": "dès lors",
           "tr": "La amenaza es real; en consecuencia, sería imprudente ignorarla.",
           "explain": "Dès lors introduce la consecuencia lógica de lo anterior."
@@ -138,7 +235,12 @@
         {
           "type": "choice",
           "sentence": "Cette réforme est urgente, ___ les délais sont courts.",
-          "options": ["d'autant plus que", "tant plus que", "autant plus que", "de plus que"],
+          "options": [
+            "d'autant plus que",
+            "tant plus que",
+            "autant plus que",
+            "de plus que"
+          ],
           "answer": "d'autant plus que",
           "tr": "Esta reforma es urgente, tanto más cuanto que los plazos son cortos.",
           "explain": "D'autant plus que añade una razón que refuerza lo dicho."
@@ -150,6 +252,11 @@
           "answer": "somme",
           "tr": "En suma, los resultados son alentadores.",
           "explain": "En somme introduce una conclusión."
+        },
+        {
+          "type": "listen",
+          "answer": "Certes, cette solution est coûteuse ; mais elle est durable.",
+          "tr": "Es cierto que esta solución es costosa; pero es duradera."
         }
       ]
     },
@@ -170,7 +277,12 @@
         {
           "type": "choice",
           "sentence": "Nous partirons à moins qu'il ne ___.",
-          "options": ["pleuve", "pleut", "pleuvra", "pleuvait"],
+          "options": [
+            "pleuve",
+            "pleut",
+            "pleuvra",
+            "pleuvait"
+          ],
           "answer": "pleuve",
           "tr": "Nos iremos a menos que llueva.",
           "explain": "À moins que + subjuntivo; el ne es expletivo y no niega."
@@ -184,9 +296,19 @@
           "explain": "La relativa expresa un requisito, no un hecho: subjuntivo."
         },
         {
+          "type": "order",
+          "answer": "Il est parti sans que personne ne s'en rende compte.",
+          "tr": "Se fue sin que nadie se diera cuenta."
+        },
+        {
           "type": "choice",
           "sentence": "Il est parti sans que personne ne s'en ___ compte.",
-          "options": ["rende", "rend", "rendait", "rendra"],
+          "options": [
+            "rende",
+            "rend",
+            "rendait",
+            "rendra"
+          ],
           "answer": "rende",
           "tr": "Se fue sin que nadie se diera cuenta.",
           "explain": "Sans que + subjuntivo."
@@ -213,7 +335,12 @@
         {
           "type": "choice",
           "sentence": "Quoi qu'il ___, je ne changerai pas d'avis.",
-          "options": ["dise", "dit", "dira", "disait"],
+          "options": [
+            "dise",
+            "dit",
+            "dira",
+            "disait"
+          ],
           "answer": "dise",
           "tr": "Diga lo que diga, no cambiaré de opinión.",
           "explain": "Quoi que (en dos palabras) + subjuntivo = diga lo que diga."
@@ -226,6 +353,11 @@
             "pour peu que tu {fasses un effort|fasses des efforts|t'efforces} tu {réussiras|y arriveras|y parviendras}"
           ],
           "explain": "Pour peu que + subjuntivo = basta con que, por poco que."
+        },
+        {
+          "type": "listen",
+          "answer": "C'est le meilleur livre que j'aie jamais lu.",
+          "tr": "Es el mejor libro que he leído nunca."
         }
       ]
     },
@@ -238,32 +370,67 @@
         {
           "type": "match",
           "pairs": [
-            ["avoir le cafard", "estar de bajón"],
-            ["poser un lapin", "dar plantón"],
-            ["coûter les yeux de la tête", "costar un ojo de la cara"],
-            ["tomber dans les pommes", "desmayarse"],
-            ["avoir du pain sur la planche", "tener mucho trabajo por delante"]
+            [
+              "avoir le cafard",
+              "estar de bajón"
+            ],
+            [
+              "poser un lapin",
+              "dar plantón"
+            ],
+            [
+              "coûter les yeux de la tête",
+              "costar un ojo de la cara"
+            ],
+            [
+              "tomber dans les pommes",
+              "desmayarse"
+            ],
+            [
+              "avoir du pain sur la planche",
+              "tener mucho trabajo por delante"
+            ]
           ]
         },
         {
           "type": "choice",
           "prompt": "«Il pleut des cordes» significa…",
-          "options": ["Llueve a cántaros.", "Llueve poco.", "Hace viento.", "Va a llover."],
+          "options": [
+            "Llueve a cántaros.",
+            "Llueve poco.",
+            "Hace viento.",
+            "Va a llover."
+          ],
           "answer": "Llueve a cántaros.",
           "explain": "Pleuvoir des cordes = llover con mucha intensidad."
         },
         {
           "type": "choice",
           "sentence": "Ce n'est pas la mer à ___ !",
-          "options": ["boire", "voir", "traverser", "nager"],
+          "options": [
+            "boire",
+            "voir",
+            "traverser",
+            "nager"
+          ],
           "answer": "boire",
           "tr": "¡No es para tanto!",
           "explain": "Ce n'est pas la mer à boire = no es tan difícil."
         },
         {
+          "type": "order",
+          "answer": "Arrête de tourner autour du pot et dis-moi la vérité.",
+          "tr": "Deja de andarte por las ramas y dime la verdad."
+        },
+        {
           "type": "gap",
           "sentence": "Il a pris ses jambes à son ___.",
-          "options": ["cou", "dos", "bras", "pied"],
+          "options": [
+            "cou",
+            "dos",
+            "bras",
+            "pied"
+          ],
           "answer": "cou",
           "tr": "Salió por piernas.",
           "explain": "Prendre ses jambes à son cou = huir corriendo."
@@ -271,7 +438,12 @@
         {
           "type": "choice",
           "sentence": "Arrête de tourner autour du ___ et dis-moi la vérité.",
-          "options": ["pot", "plat", "sujet", "coin"],
+          "options": [
+            "pot",
+            "plat",
+            "sujet",
+            "coin"
+          ],
           "answer": "pot",
           "tr": "Deja de andarte por las ramas y dime la verdad.",
           "explain": "Tourner autour du pot = andarse por las ramas."
@@ -279,11 +451,26 @@
         {
           "type": "match",
           "pairs": [
-            ["mettre les pieds dans le plat", "meter la pata"],
-            ["avoir un poil dans la main", "ser un vago"],
-            ["donner sa langue au chat", "darse por vencido"],
-            ["casser les pieds", "dar la lata"],
-            ["passer l'éponge", "hacer borrón y cuenta nueva"]
+            [
+              "mettre les pieds dans le plat",
+              "meter la pata"
+            ],
+            [
+              "avoir un poil dans la main",
+              "ser un vago"
+            ],
+            [
+              "donner sa langue au chat",
+              "darse por vencido"
+            ],
+            [
+              "casser les pieds",
+              "dar la lata"
+            ],
+            [
+              "passer l'éponge",
+              "hacer borrón y cuenta nueva"
+            ]
           ]
         },
         {
@@ -297,10 +484,20 @@
         {
           "type": "choice",
           "sentence": "Il faut battre le fer tant qu'il est ___.",
-          "options": ["chaud", "rouge", "fort", "dur"],
+          "options": [
+            "chaud",
+            "rouge",
+            "fort",
+            "dur"
+          ],
           "answer": "chaud",
           "tr": "Hay que aprovechar la ocasión (literalmente: batir el hierro mientras está caliente).",
           "explain": "Battre le fer tant qu'il est chaud = aprovechar el momento favorable."
+        },
+        {
+          "type": "listen",
+          "answer": "Ce n'est pas la mer à boire !",
+          "tr": "¡No es para tanto!"
         }
       ]
     },
@@ -313,7 +510,12 @@
         {
           "type": "choice",
           "sentence": "Il ___ de l'analyse que les risques ont augmenté.",
-          "options": ["ressort", "sort", "rend", "relève à"],
+          "options": [
+            "ressort",
+            "sort",
+            "rend",
+            "relève à"
+          ],
           "answer": "ressort",
           "tr": "Del análisis se desprende que los riesgos han aumentado.",
           "explain": "Il ressort de… que = se desprende de… que."
@@ -338,9 +540,19 @@
           "explain": "Mettre en œuvre → la mise en œuvre."
         },
         {
+          "type": "order",
+          "answer": "La réunion se tiendra sous réserve de confirmation par le ministère.",
+          "tr": "La reunión se celebrará a reserva de confirmación por el ministerio."
+        },
+        {
           "type": "choice",
           "sentence": "___ de la situation, le déplacement est reporté.",
-          "options": ["Compte tenu", "Tenant compte", "Comptant", "Au compte"],
+          "options": [
+            "Compte tenu",
+            "Tenant compte",
+            "Comptant",
+            "Au compte"
+          ],
           "answer": "Compte tenu",
           "tr": "Habida cuenta de la situación, el viaje se aplaza.",
           "explain": "Compte tenu de = habida cuenta de, teniendo en cuenta."
@@ -348,7 +560,12 @@
         {
           "type": "gap",
           "sentence": "Il ___ de sensibiliser le personnel aux nouvelles procédures.",
-          "options": ["convient", "faut", "doit", "importe à"],
+          "options": [
+            "convient",
+            "faut",
+            "doit",
+            "importe à"
+          ],
           "answer": "convient",
           "tr": "Conviene sensibilizar al personal sobre los nuevos procedimientos.",
           "explain": "Il convient de + infinitivo. Il faut no lleva de."
@@ -356,11 +573,26 @@
         {
           "type": "match",
           "pairs": [
-            ["à l'heure actuelle", "en la actualidad"],
-            ["dans l'immédiat", "de momento"],
-            ["à moyen terme", "a medio plazo"],
-            ["le cas échéant", "llegado el caso"],
-            ["sous réserve de", "a reserva de"]
+            [
+              "à l'heure actuelle",
+              "en la actualidad"
+            ],
+            [
+              "dans l'immédiat",
+              "de momento"
+            ],
+            [
+              "à moyen terme",
+              "a medio plazo"
+            ],
+            [
+              "le cas échéant",
+              "llegado el caso"
+            ],
+            [
+              "sous réserve de",
+              "a reserva de"
+            ]
           ]
         },
         {
@@ -375,10 +607,20 @@
         {
           "type": "choice",
           "sentence": "La réunion se tiendra ___ de confirmation par le ministère.",
-          "options": ["sous réserve", "à condition", "faute", "en raison"],
+          "options": [
+            "sous réserve",
+            "à condition",
+            "faute",
+            "en raison"
+          ],
           "answer": "sous réserve",
           "tr": "La reunión se celebrará a reserva de confirmación por el ministerio.",
           "explain": "Sous réserve de = a reserva de, siempre que se confirme."
+        },
+        {
+          "type": "listen",
+          "answer": "Il ressort de l'analyse que les risques ont augmenté.",
+          "tr": "Del análisis se desprende que los riesgos han aumentado."
         }
       ]
     },
@@ -391,17 +633,37 @@
         {
           "type": "match",
           "pairs": [
-            ["il fut", "fue"],
-            ["il eut", "tuvo"],
-            ["ils firent", "hicieron"],
-            ["elle vint", "vino"],
-            ["ils prirent", "tomaron"]
+            [
+              "il fut",
+              "fue"
+            ],
+            [
+              "il eut",
+              "tuvo"
+            ],
+            [
+              "ils firent",
+              "hicieron"
+            ],
+            [
+              "elle vint",
+              "vino"
+            ],
+            [
+              "ils prirent",
+              "tomaron"
+            ]
           ]
         },
         {
           "type": "choice",
           "sentence": "Le roi ___ en 1715.",
-          "options": ["mourut", "mourit", "mourra", "mourat"],
+          "options": [
+            "mourut",
+            "mourit",
+            "mourra",
+            "mourat"
+          ],
           "answer": "mourut",
           "tr": "El rey murió en 1715.",
           "explain": "Mourir en passé simple: il mourut."
@@ -418,9 +680,19 @@
           "explain": "Entrer y s'asseoir van con être en los tiempos compuestos."
         },
         {
+          "type": "order",
+          "answer": "Lorsqu'il eut lu la lettre, il comprit tout.",
+          "tr": "Cuando hubo leído la carta, lo comprendió todo."
+        },
+        {
           "type": "choice",
           "sentence": "Ils ___ la ville à l'aube.",
-          "options": ["quittèrent", "quittirent", "quitèrent", "quittairent"],
+          "options": [
+            "quittèrent",
+            "quittirent",
+            "quitèrent",
+            "quittairent"
+          ],
           "answer": "quittèrent",
           "tr": "Dejaron la ciudad al amanecer.",
           "explain": "Verbos en -er en passé simple, ils: -èrent."
@@ -428,14 +700,24 @@
         {
           "type": "choice",
           "prompt": "¿Cuál es el infinitivo de «ils surent»?",
-          "options": ["savoir", "suivre", "surer", "sûrir"],
+          "options": [
+            "savoir",
+            "suivre",
+            "surer",
+            "sûrir"
+          ],
           "answer": "savoir",
           "explain": "Savoir en passé simple: il sut, ils surent."
         },
         {
           "type": "choice",
           "prompt": "En un relato, «quand il eut fini» equivale a…",
-          "options": ["cuando hubo terminado", "cuando terminará", "cuando terminaba", "cuando termine"],
+          "options": [
+            "cuando hubo terminado",
+            "cuando terminará",
+            "cuando terminaba",
+            "cuando termine"
+          ],
           "answer": "cuando hubo terminado",
           "explain": "Passé antérieur: anterioridad inmediata respecto a un passé simple (Quand il eut fini, il partit)."
         },
@@ -453,10 +735,20 @@
         {
           "type": "gap",
           "sentence": "Lorsqu'il ___ la lettre, il comprit tout.",
-          "options": ["eut lu", "a lu", "lisait", "lira"],
+          "options": [
+            "eut lu",
+            "a lu",
+            "lisait",
+            "lira"
+          ],
           "answer": "eut lu",
           "tr": "Cuando hubo leído la carta, lo comprendió todo.",
           "explain": "Passé antérieur (eut lu) + passé simple (comprit)."
+        },
+        {
+          "type": "listen",
+          "answer": "Ils quittèrent la ville à l'aube.",
+          "tr": "Dejaron la ciudad al amanecer."
         }
       ]
     }

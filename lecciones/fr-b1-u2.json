@@ -1,0 +1,732 @@
+{
+  "id": "fr-b1-u2",
+  "lang": "fr",
+  "level": "B1",
+  "title": "Relatar, aconsejar y precisar",
+  "description": "Expresar la duración, pronombres demostrativos y posesivos, plus-que-parfait, finalidad, consejos en condicional y relativos compuestos.",
+  "region": "Marseille",
+  "theme": "mer",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Exprimer la durée",
+      "focus": "Depuis, il y a, pendant, en",
+      "intro": "Depuis indica el inicio de algo que continúa, con presente: j'habite à Marseille depuis 2019 / depuis trois ans. Il y a + duración sitúa un hecho terminado en el pasado: je suis arrivé il y a trois ans. Pendant mide una duración cerrada: j'ai travaillé pendant deux heures. En indica el tiempo necesario para completar algo: j'ai lu le livre en deux jours. Ça fait… que equivale a depuis: ça fait une heure que j'attends.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "J'habite à Marseille ___ cinq ans.",
+          "options": [
+            "depuis",
+            "il y a",
+            "pendant",
+            "en"
+          ],
+          "answer": "depuis",
+          "tr": "Vivo en Marsella desde hace cinco años.",
+          "explain": "La situación continúa en el presente: depuis."
+        },
+        {
+          "type": "gap",
+          "sentence": "Je suis arrivé à Marseille ___ cinq ans.",
+          "options": [
+            "il y a",
+            "depuis",
+            "pendant",
+            "dans"
+          ],
+          "answer": "il y a",
+          "tr": "Llegué a Marsella hace cinco años.",
+          "explain": "Hecho puntual y terminado: il y a."
+        },
+        {
+          "type": "choice",
+          "sentence": "Il a construit son bateau ___ six mois.",
+          "options": [
+            "en",
+            "depuis",
+            "il y a",
+            "dans"
+          ],
+          "answer": "en",
+          "tr": "Construyó su barco en seis meses.",
+          "explain": "En: tiempo empleado para completar la acción."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "depuis",
+              "desde (hace)"
+            ],
+            [
+              "il y a",
+              "hace"
+            ],
+            [
+              "pendant",
+              "durante"
+            ],
+            [
+              "dans",
+              "dentro de"
+            ],
+            [
+              "en",
+              "en (tiempo empleado)"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Ça fait une heure que j'attends le bateau.",
+          "tr": "Hace una hora que espero el barco."
+        },
+        {
+          "type": "choice",
+          "sentence": "Nous avons nagé ___ toute la matinée.",
+          "options": [
+            "pendant",
+            "depuis",
+            "il y a",
+            "en"
+          ],
+          "answer": "pendant",
+          "tr": "Nadamos durante toda la mañana.",
+          "explain": "Duración cerrada: pendant."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Reformula con ça fait… que.",
+          "source": "Je travaille ici depuis dix ans.",
+          "answer": "Ça fait dix ans que je travaille ici.",
+          "accept": [
+            "{ça fait|cela fait|il y a} dix ans que je travaille ici"
+          ],
+          "tr": "Hace diez años que trabajo aquí.",
+          "explain": "Depuis + duración = ça fait + duración + que."
+        },
+        {
+          "type": "translate",
+          "prompt": "El barco sale dentro de diez minutos.",
+          "answer": "Le bateau part dans dix minutes.",
+          "accept": [
+            "le bateau {part|partira} dans dix minutes"
+          ],
+          "explain": "Dans + duración sitúa un hecho en el futuro: dentro de."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con la preposición de tiempo.",
+          "sentence": "Il pleut ___ trois jours, c'est rare ici.",
+          "answer": "depuis",
+          "tr": "Llueve desde hace tres días, aquí es raro.",
+          "explain": "La lluvia sigue: depuis + presente."
+        },
+        {
+          "type": "listen",
+          "answer": "J'ai visité le Vieux-Port il y a deux semaines.",
+          "tr": "Visité el Puerto Viejo hace dos semanas."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Celui-ci, le mien",
+      "focus": "Pronombres demostrativos y posesivos",
+      "intro": "Los pronombres demostrativos sustituyen a un nombre ya citado: celui (m. sg.), celle (f. sg.), ceux (m. pl.), celles (f. pl.). Van seguidos de -ci / -là, de de + complemento o de un relativo: celle de mon frère, ceux qui arrivent. Los posesivos concuerdan con lo poseído: le mien, la mienne, les miens, les miennes; le tien, le sien; le nôtre, le vôtre, le leur (con circunflejo en nôtre y vôtre).",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Quelle valise est à toi ? — ___-ci, la bleue.",
+          "options": [
+            "Celle",
+            "Celui",
+            "Cette",
+            "Ceux"
+          ],
+          "answer": "Celle",
+          "tr": "¿Qué maleta es tuya? — Esta, la azul.",
+          "explain": "Valise es femenino singular: celle-ci."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con el demostrativo.",
+          "sentence": "Ces livres sont ___ de ma sœur.",
+          "answer": "ceux",
+          "tr": "Estos libros son los de mi hermana.",
+          "explain": "Livres: masculino plural → ceux."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ta voiture est rouge ; ___ est grise.",
+          "options": [
+            "la mienne",
+            "le mien",
+            "la mien",
+            "ma"
+          ],
+          "answer": "la mienne",
+          "tr": "Tu coche es rojo; el mío es gris.",
+          "explain": "Voiture es femenino en francés: la mienne."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "le nôtre",
+              "el nuestro"
+            ],
+            [
+              "la leur",
+              "la suya (de ellos)"
+            ],
+            [
+              "les tiens",
+              "los tuyos"
+            ],
+            [
+              "celui-là",
+              "aquel"
+            ],
+            [
+              "celles qui",
+              "las que"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Ce n'est pas mon sac, c'est le sien.",
+          "tr": "No es mi bolso, es el suyo."
+        },
+        {
+          "type": "gap",
+          "sentence": "De ces deux plages, je préfère ___ du Prophète.",
+          "options": [
+            "celle",
+            "celui",
+            "cette",
+            "ceux"
+          ],
+          "answer": "celle",
+          "tr": "De estas dos playas, prefiero la del Profeta.",
+          "explain": "Plage es femenino singular; seguido de de: celle de."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye el grupo nominal por un pronombre posesivo.",
+          "source": "Notre appartement est plus petit que votre appartement.",
+          "answer": "Notre appartement est plus petit que le vôtre.",
+          "tr": "Nuestro piso es más pequeño que el vuestro.",
+          "explain": "Votre appartement → le vôtre, con circunflejo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Prefiero esta camisa a aquella.",
+          "answer": "Je préfère cette chemise à celle-là.",
+          "accept": [
+            "je préfère cette chemise {à celle là|à l'autre}",
+            "je préfère cette chemise ci à celle là"
+          ],
+          "explain": "Préférer A à B; celle-là sustituye a chemise."
+        },
+        {
+          "type": "choice",
+          "sentence": "Nos enfants jouent avec ___ .",
+          "options": [
+            "les leurs",
+            "les leur",
+            "leurs",
+            "le leurs"
+          ],
+          "answer": "les leurs",
+          "tr": "Nuestros hijos juegan con los suyos.",
+          "explain": "Pronombre posesivo plural: les leurs (con s)."
+        },
+        {
+          "type": "listen",
+          "answer": "Celui qui arrive le premier choisit la table.",
+          "tr": "El que llega primero elige la mesa."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Raconter un fait divers",
+      "focus": "Plus-que-parfait",
+      "intro": "El plus-que-parfait expresa una acción anterior a otra pasada: quand la police est arrivée, le voleur était déjà parti. Se forma con el imparfait de avoir o être + participio: j'avais vu, elle était sortie. Sigue las mismas reglas de auxiliar y concordancia que el passé composé. Es frecuente con déjà, ne… pas encore y en el estilo indirecto en pasado.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Pon el verbo en plus-que-parfait.",
+          "sentence": "Quand les pompiers sont arrivés, le feu ___ déjà ___. (s'éteindre)",
+          "answer": "s'était … éteint",
+          "accept": [
+            "s'était éteint"
+          ],
+          "tr": "Cuando llegaron los bomberos, el fuego ya se había apagado.",
+          "explain": "Verbo pronominal: auxiliar être en imparfait + participio."
+        },
+        {
+          "type": "gap",
+          "prompt": "Pon el verbo en plus-que-parfait.",
+          "sentence": "Le voleur ___ la porte avec un tournevis. (ouvrir)",
+          "answer": "avait ouvert",
+          "tr": "El ladrón había abierto la puerta con un destornillador.",
+          "explain": "Ouvrir: participio irregular ouvert; auxiliar avoir."
+        },
+        {
+          "type": "choice",
+          "sentence": "Elle a raconté qu'elle ___ dans le port la veille.",
+          "options": [
+            "était tombée",
+            "avait tombé",
+            "est tombée",
+            "tombait"
+          ],
+          "answer": "était tombée",
+          "tr": "Contó que se había caído en el puerto el día anterior.",
+          "explain": "Tomber lleva être; concordancia con elle: tombée."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "un fait divers",
+              "un suceso"
+            ],
+            [
+              "un témoin",
+              "un testigo"
+            ],
+            [
+              "porter plainte",
+              "denunciar"
+            ],
+            [
+              "un cambriolage",
+              "un robo en vivienda"
+            ],
+            [
+              "la veille",
+              "el día anterior"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Les témoins avaient vu un homme en noir.",
+          "tr": "Los testigos habían visto a un hombre de negro."
+        },
+        {
+          "type": "choice",
+          "sentence": "Je n'ai pas pu entrer parce que j'___ mes clés.",
+          "options": [
+            "avais oublié",
+            "ai oublié",
+            "oubliais",
+            "étais oublié"
+          ],
+          "answer": "avais oublié",
+          "tr": "No pude entrar porque había olvidado las llaves.",
+          "explain": "El olvido es anterior a no poder entrar: plus-que-parfait."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al plus-que-parfait.",
+          "source": "Ils sont partis sans payer.",
+          "answer": "Ils étaient partis sans payer.",
+          "tr": "Se habían ido sin pagar.",
+          "explain": "Sont → étaient; el participio conserva la concordancia."
+        },
+        {
+          "type": "translate",
+          "prompt": "Cuando llegué, la reunión ya había empezado.",
+          "answer": "Quand je suis arrivé, la réunion avait déjà commencé.",
+          "accept": [
+            "{quand|lorsque} je suis {arrivé|arrivée} la réunion avait déjà commencé"
+          ],
+          "explain": "Acción anterior a otra pasada: avait commencé."
+        },
+        {
+          "type": "gap",
+          "prompt": "Pon el verbo en plus-que-parfait.",
+          "sentence": "Nous ___ jamais ___ la mer avant ce voyage. (voir)",
+          "answer": "n'avions … vu",
+          "accept": [
+            "n'avions vu"
+          ],
+          "tr": "Nunca habíamos visto el mar antes de este viaje.",
+          "explain": "Negación en tiempo compuesto: ne + auxiliar + jamais + participio."
+        },
+        {
+          "type": "listen",
+          "answer": "La police avait déjà fermé la rue.",
+          "tr": "La policía ya había cerrado la calle."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Dans le but de…",
+      "focus": "Expresar la finalidad",
+      "intro": "Si el sujeto es el mismo en las dos partes, la finalidad se expresa con pour o afin de + infinitivo: je travaille pour gagner ma vie. Si los sujetos son distintos, se usa pour que o afin que + subjuntivo: je parle lentement pour que tu comprennes. Otras fórmulas: de peur de / de peur que (por miedo a), en vue de + nombre o infinitivo. Subjuntivos frecuentes: que je sois, que j'aie, que je fasse, que je puisse, que je comprenne.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Je me lève tôt ___ prendre le premier bateau.",
+          "options": [
+            "pour",
+            "pour que",
+            "parce que",
+            "afin que"
+          ],
+          "answer": "pour",
+          "tr": "Me levanto temprano para coger el primer barco.",
+          "explain": "Mismo sujeto: pour + infinitivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Je parle lentement pour que tu ___.",
+          "options": [
+            "comprennes",
+            "comprends",
+            "comprendras",
+            "comprenais"
+          ],
+          "answer": "comprennes",
+          "tr": "Hablo despacio para que entiendas.",
+          "explain": "Pour que + subjuntivo: que tu comprennes."
+        },
+        {
+          "type": "choice",
+          "sentence": "Il a pris un parapluie de peur ___ mouillé.",
+          "options": [
+            "d'être",
+            "qu'il soit",
+            "être",
+            "à être"
+          ],
+          "answer": "d'être",
+          "tr": "Cogió un paraguas por miedo a mojarse.",
+          "explain": "Mismo sujeto: de peur de + infinitivo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "afin de",
+              "con el fin de"
+            ],
+            [
+              "pour que",
+              "para que"
+            ],
+            [
+              "de peur que",
+              "por miedo a que"
+            ],
+            [
+              "en vue de",
+              "con vistas a"
+            ],
+            [
+              "dans le but de",
+              "con el objetivo de"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Je t'explique tout pour que tu puisses décider.",
+          "tr": "Te lo explico todo para que puedas decidir."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga en subjuntivo.",
+          "sentence": "Ouvre la fenêtre pour que l'air ___ entrer. (pouvoir)",
+          "answer": "puisse",
+          "tr": "Abre la ventana para que pueda entrar el aire.",
+          "explain": "Subjuntivo de pouvoir: qu'il puisse."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une las frases con pour que.",
+          "source": "Je réserve une table. Nous pouvons dîner ensemble.",
+          "answer": "Je réserve une table pour que nous puissions dîner ensemble.",
+          "accept": [
+            "je réserve une table {pour|afin} que nous puissions dîner ensemble"
+          ],
+          "tr": "Reservo una mesa para que podamos cenar juntos.",
+          "explain": "Sujetos distintos (je / nous): pour que + subjuntivo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Ahorramos para comprar un barco.",
+          "answer": "Nous économisons pour acheter un bateau.",
+          "accept": [
+            "{nous économisons|on économise|nous faisons des économies|on fait des économies} {pour|afin d'} acheter un bateau"
+          ],
+          "explain": "Mismo sujeto: pour + infinitivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Je te le dis afin que tu ___ prudent.",
+          "options": [
+            "sois",
+            "es",
+            "seras",
+            "soit"
+          ],
+          "answer": "sois",
+          "tr": "Te lo digo para que seas prudente.",
+          "explain": "Subjuntivo de être: que tu sois."
+        },
+        {
+          "type": "listen",
+          "answer": "Il étudie le soir afin de réussir son examen.",
+          "tr": "Estudia por la noche con el fin de aprobar el examen."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Si j'étais toi…",
+      "focus": "Dar consejos con el condicional",
+      "intro": "El condicional presente sirve para aconsejar con suavidad: tu devrais te reposer, vous pourriez demander, il vaudrait mieux partir tôt. Otras fórmulas: à ta place, je + condicional (à ta place, j'accepterais) y si j'étais toi / vous, je + condicional. Recuerda: tras si de hipótesis va el imparfait, nunca el condicional.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga en condicional.",
+          "sentence": "Tu ___ voir un médecin. (devoir)",
+          "answer": "devrais",
+          "tr": "Deberías ir al médico.",
+          "explain": "Devoir en condicional: tu devrais."
+        },
+        {
+          "type": "choice",
+          "sentence": "Il ___ mieux réserver à l'avance.",
+          "options": [
+            "vaudrait",
+            "valait",
+            "voudrait",
+            "vaudra"
+          ],
+          "answer": "vaudrait",
+          "tr": "Sería mejor reservar con antelación.",
+          "explain": "Il vaudrait mieux: sería mejor (valoir en condicional)."
+        },
+        {
+          "type": "choice",
+          "sentence": "Si j'étais toi, j'___ cette offre.",
+          "options": [
+            "accepterais",
+            "accepterai",
+            "acceptais",
+            "accepte"
+          ],
+          "answer": "accepterais",
+          "tr": "Yo que tú, aceptaría esa oferta.",
+          "explain": "Si + imparfait, condicional en la principal."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "à ta place",
+              "en tu lugar"
+            ],
+            [
+              "tu ferais mieux de",
+              "harías mejor en"
+            ],
+            [
+              "il vaudrait mieux",
+              "sería mejor"
+            ],
+            [
+              "vous pourriez",
+              "podría usted"
+            ],
+            [
+              "ça vaut la peine",
+              "merece la pena"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "À ta place, je prendrais le train de nuit.",
+          "tr": "En tu lugar, cogería el tren nocturno."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga en condicional.",
+          "sentence": "Vous ___ demander au guichet. (pouvoir)",
+          "answer": "pourriez",
+          "tr": "Podría preguntar en la taquilla.",
+          "explain": "Pouvoir: raíz pourr- + -iez."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Suaviza el consejo con el condicional de devoir.",
+          "source": "Dors plus !",
+          "answer": "Tu devrais dormir plus.",
+          "accept": [
+            "tu devrais dormir {plus|davantage}"
+          ],
+          "tr": "Deberías dormir más.",
+          "explain": "Imperativo → tu devrais + infinitivo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Si yo fuera usted, no saldría con este viento.",
+          "answer": "Si j'étais vous, je ne sortirais pas avec ce vent.",
+          "accept": [
+            "{si j'étais vous|à votre place} je ne sortirais pas {avec ce vent|par ce vent}"
+          ],
+          "explain": "Si + imparfait / condicional; à votre place es equivalente."
+        },
+        {
+          "type": "choice",
+          "sentence": "Tu ___ mieux de partir avant la nuit.",
+          "options": [
+            "ferais",
+            "faisais",
+            "feras",
+            "fais"
+          ],
+          "answer": "ferais",
+          "tr": "Harías mejor en salir antes de que anochezca.",
+          "explain": "Faire mieux de en condicional: tu ferais mieux de."
+        },
+        {
+          "type": "listen",
+          "answer": "Vous devriez goûter la bouillabaisse.",
+          "tr": "Debería probar la bullabesa."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Lequel, auquel, duquel",
+      "focus": "Pronombres relativos compuestos",
+      "intro": "Tras una preposición, para referirse a cosas se usa lequel, laquelle, lesquels, lesquelles: la raison pour laquelle je pars. Con à se contraen: auquel, à laquelle, auxquels, auxquelles (le projet auquel je pense). Con locuciones terminadas en de (près de, à côté de, au cours de) se contraen en duquel, de laquelle, desquels, desquelles: le parc près duquel j'habite. Para personas, tras preposición, se prefiere qui: la collègue avec qui je travaille.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Voici la raison pour ___ je suis venu.",
+          "options": [
+            "laquelle",
+            "lequel",
+            "quoi",
+            "qui"
+          ],
+          "answer": "laquelle",
+          "tr": "Esta es la razón por la que he venido.",
+          "explain": "Raison es femenino: pour laquelle."
+        },
+        {
+          "type": "choice",
+          "sentence": "C'est le projet ___ je pense depuis des mois.",
+          "options": [
+            "auquel",
+            "duquel",
+            "lequel",
+            "dont"
+          ],
+          "answer": "auquel",
+          "tr": "Es el proyecto en el que pienso desde hace meses.",
+          "explain": "Penser à: à + lequel = auquel."
+        },
+        {
+          "type": "choice",
+          "sentence": "Le café près ___ nous habitons est excellent.",
+          "options": [
+            "duquel",
+            "auquel",
+            "dont",
+            "lequel"
+          ],
+          "answer": "duquel",
+          "tr": "La cafetería cerca de la cual vivimos es excelente.",
+          "explain": "Près de + lequel = duquel (dont no se usa tras locución preposicional)."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "auquel",
+              "al cual"
+            ],
+            [
+              "à laquelle",
+              "a la cual"
+            ],
+            [
+              "duquel",
+              "del cual"
+            ],
+            [
+              "avec lequel",
+              "con el cual"
+            ],
+            [
+              "auxquels",
+              "a los cuales"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "C'est la collègue avec qui je travaille.",
+          "tr": "Es la compañera con la que trabajo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con el relativo contracto.",
+          "sentence": "Les questions ___ tu as répondu étaient difficiles.",
+          "answer": "auxquelles",
+          "tr": "Las preguntas a las que respondiste eran difíciles.",
+          "explain": "Répondre à; questions es femenino plural: auxquelles."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une las frases con un relativo compuesto.",
+          "source": "Voici l'ordinateur. Je travaille avec cet ordinateur.",
+          "answer": "Voici l'ordinateur avec lequel je travaille.",
+          "tr": "Este es el ordenador con el que trabajo.",
+          "explain": "Avec + cosa masculina: avec lequel."
+        },
+        {
+          "type": "translate",
+          "prompt": "La ciudad en la que nací está junto al mar.",
+          "answer": "La ville dans laquelle je suis né est au bord de la mer.",
+          "accept": [
+            "la ville {dans laquelle|où} je suis {né|née} est {au bord de la mer|près de la mer|sur la côte}"
+          ],
+          "explain": "Dans laquelle u où para el lugar."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ce sont des sujets ___ je m'intéresse beaucoup.",
+          "options": [
+            "auxquels",
+            "desquels",
+            "lesquels",
+            "dont"
+          ],
+          "answer": "auxquels",
+          "tr": "Son temas por los que me intereso mucho.",
+          "explain": "S'intéresser à: à + lesquels = auxquels."
+        },
+        {
+          "type": "listen",
+          "answer": "Voici le bateau sur lequel nous partirons.",
+          "tr": "Este es el barco en el que saldremos."
+        }
+      ]
+    }
+  ]
+}
