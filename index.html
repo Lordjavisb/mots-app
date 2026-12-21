@@ -283,7 +283,7 @@ html,body{overflow-x:clip}
 .rev-go{font:600 14px 'Instrument Sans',sans-serif;color:var(--accent)}
 .passage{margin:0 0 14px;padding:10px 14px;background:var(--ground);border-radius:14px}
 .passage summary{cursor:pointer;font:600 13px 'Instrument Sans',sans-serif;color:var(--muted)}
-.passage p{font-size:16px;line-height:1.6;margin:8px 0 4px}
+.passage p{white-space:pre-line;font-size:16px;line-height:1.6;margin:8px 0 4px}
 .passage .btn-link{font-size:14px}
 .goal-hit{color:#2E6B4F;font-weight:600;margin:10px 0 0}
 #lessonBox [lang="ar"]{font-family:'Amiri',serif}
@@ -1033,14 +1033,22 @@ if (TTS) {
   setTimeout(() => { VOICES_LOADED = true; }, 2500);
 }
 const canListen = (lang = curLang()) => !!TTS && (TTS.getVoices().length === 0 ? !VOICES_LOADED : !!voiceFor(lang));
-function speak(text, slow, lang = curLang()) {
+/* Voz de un personaje: entre las voces del idioma (mejor las de Francia) elige una fija por índice */
+function voiceAt(lang, idx) {
+  const vs = TTS.getVoices().filter(x => x.lang.toLowerCase().startsWith(lang));
+  const main = vs.filter(x => /fr[-_]fr/i.test(x.lang));
+  const pool = main.length > 1 ? main : vs;
+  return pool.length ? pool[idx % pool.length] : null;
+}
+function speak(text, slow, lang = curLang(), opts = {}) {
   if (!TTS) return;
   TTS.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  const v = voiceFor(lang);
+  const v = (opts.voice != null && voiceAt(lang, opts.voice)) || voiceFor(lang);
   if (v) u.voice = v;
   u.lang = v ? v.lang : (lang === 'ar' ? 'ar-SA' : 'fr-FR');
-  u.rate = slow ? 0.6 : 0.95;
+  u.rate = (slow ? 0.6 : 0.95) * (opts.rate || 1);
+  if (opts.pitch) u.pitch = opts.pitch;
   TTS.speak(u);
 }
 /* Atributos de idioma de un texto: el árabe va de derecha a izquierda */
@@ -1093,11 +1101,12 @@ function srsHit(p, id) {
 }
 const inCourse = id => id.startsWith((L.course || 'fr') + '-') && !!L.exById[id];
 function dueIds(p) {
+  registerCaseEx(p);
   const t = dayStr(new Date());
   return Object.entries(p.srs || {}).filter(([id, v]) => v.due <= t && inCourse(id))
     .sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([id]) => id);
 }
-const queuedIds = p => Object.keys(p.srs || {}).filter(inCourse);
+const queuedIds = p => { registerCaseEx(p); return Object.keys(p.srs || {}).filter(inCourse); };
 function finishLesson() {
   const lesson = L.lesson;
   const total = lesson.exercises.length;
@@ -1157,7 +1166,7 @@ function startReviewLesson() {
   L.lesson = {
     id: 'repaso', kind: 'review', title: 'Repaso de errores', focus: 'Ejercicios que fallaste',
     intro: `${ids.length} ${ids.length === 1 ? 'ejercicio que fallaste' : 'ejercicios que fallaste'} en otras lecciones. Cada acierto aplaza su próxima aparición (1, 3, 7, 16 y 35 días) y, tras el último, sale de la cola; cada fallo lo devuelve a mañana.`,
-    exercises: shuffle(ids.map(id => L.exById[id]))
+    exercises: shuffle(ids.map(id => L.exById[id]).filter(Boolean))
   };
   L.key = 'repaso';
   L.phase = 'intro';
@@ -1425,8 +1434,8 @@ function listenHtml(ex, checked) {
       <button type="button" class="play slow" data-say="1" aria-label="Escuchar despacio"><span>🐢</span></button>
     </div>` + answer;
 }
-function passageHtml(text, open) {
-  return `<details class="passage"${open ? ' open' : ''}><summary>Texto de la lectura</summary>
+function passageHtml(text, open, label = 'Texto de la lectura') {
+  return `<details class="passage"${open ? ' open' : ''}><summary>${esc(label)}</summary>
       <p ${la(text)}>${esc(text)}</p>
       <button type="button" class="btn-link" data-say-text="1">Escuchar el texto</button>
     </details>`;
@@ -1437,7 +1446,7 @@ function exerciseHtml(ex) {
     : ex.type === 'translate' ? LABELS.translate
     : ex.type === 'listen' && usesOptions(ex) ? 'Escucha y elige lo que oyes.'
     : ex.type === 'match' && curLang() === 'ar' ? 'Toca un elemento en árabe y después su pareja.' : (ex.prompt || LABELS[ex.type]);
-  let html = (ex._passage ? passageHtml(ex._passage, false) : '') + `<p class="l-label">${esc(label)}</p>`;
+  let html = (ex._passage ? passageHtml(ex._passage, !!ex._case, ex._case ? `Del caso «${ex._case.title}»` : undefined) : '') + `<p class="l-label">${esc(label)}</p>`;
   if (ex.sentence) html += `<p class="l-sentence" ${la(ex.sentence)}>${blankify(ex.sentence, checked ? ex.answer : null)}</p>`;
   if (ex.type === 'translate') html += `<p class="l-source">${esc(ex.prompt)}</p>`;
   if (ex.type === 'reformulate') html += `<p class="l-source" ${la(ex.source)}>${esc(ex.source)}</p>`;
@@ -1807,6 +1816,7 @@ function savePracticeCfg(cfg) {
 const hasTag = (ex, tag) => (ex._tags || []).includes(tag);
 function practiceDue(tag) {
   const p = loadProgress();
+  registerCaseEx(p);
   const today = dayStr(new Date());
   return Object.entries(p.srs || {}).filter(([id, v]) => v.due <= today && inCourse(id) && hasTag(L.exById[id], tag)).map(([id]) => L.exById[id]);
 }
@@ -2582,6 +2592,7 @@ function checkGate() {
   }
   if (st.result === 'ko') {
     const given = g.type === 'order' ? st.built.map(id => st.pool.find(x => x.id === id).w).join(g.tiles ? ' → ' : ' ') : (st.order ? st.choice : st.typed);
+    queueCaseReview(sc, g);
     setCaseProg(C.cur, p => {
       p.fails++;
       p.mistakes = (p.mistakes || []).filter(m => m.scene !== sc.id);
@@ -2591,6 +2602,33 @@ function checkGate() {
   }
   if (g.clue && st.result !== 'ko') addClue(g.clue);
   renderCases();
+}
+/* Una puerta fallada entra en el repaso espaciado de Mots como un ejercicio más, con su texto de contexto */
+function caseExercise(sc, g) {
+  if (g.tiles) return null;
+  const id = 'fr-caso/' + C.cur + '/' + sc.id;
+  const context = sc.doc ? sc.doc.text : sc.lines ? sc.lines.map(l => '— ' + l.fr).join('\n') : null;
+  const ex = { type: g.type === 'order' ? 'order' : g.type === 'choice' ? 'choice' : 'gap', answer: g.answer };
+  for (const k of ['prompt', 'sentence', 'options', 'accept', 'tr', 'explain']) if (g[k] != null) ex[k] = g[k];
+  if (g.source) ex.prompt = (g.prompt ? g.prompt + ' ' : '') + g.source;
+  ex._case = { id: C.cur, title: curCase().title, context, tags: g.tags || [] };
+  return { id, ex };
+}
+function registerCaseEx(p) {
+  for (const [id, ex] of Object.entries(p.caseEx || {})) {
+    if (L.exById[id]) continue;
+    L.exById[id] = Object.assign({}, ex, { _id: id, _passage: ex._case && ex._case.context, _tags: ((ex._case && ex._case.tags) || []).map(t => ({ subjonctif: 'subj', pronoms: 'pron' }[t] || t)) });
+  }
+}
+function queueCaseReview(sc, g) {
+  const r = caseExercise(sc, g);
+  if (!r) return;
+  const p = loadProgress();
+  p.caseEx = p.caseEx || {};
+  p.caseEx[r.id] = r.ex;
+  srsMiss(p, r.id);
+  saveProgress(p);
+  registerCaseEx(p);
 }
 function afterGate() {
   const sc = curScene(), g = sc.gate;
@@ -2792,7 +2830,12 @@ $('#caseBox').addEventListener('click', e => {
   if (!t) return;
   if (t.dataset.case) { openCase(t.dataset.case); return; }
   const sc = C.phase === 'scene' ? curScene() : null;
-  if (t.dataset.csay !== undefined && sc) { speak(t.dataset.csay === 'doc' ? sc.doc.text : sc.lines[+t.dataset.csay].fr, false, 'fr'); return; }
+  if (t.dataset.csay !== undefined && sc) {
+    if (t.dataset.csay === 'doc') { speak(sc.doc.text, false, 'fr'); return; }
+    const line = sc.lines[+t.dataset.csay];
+    speak(line.fr, false, 'fr', (curCase().characters[line.who] || {}).voice || {});
+    return;
+  }
   if (t.dataset.cq !== undefined && sc) {
     const i = +t.dataset.cq, q = sc.questions[i];
     setCaseProg(C.cur, p => { p.asked = p.asked || {}; p.asked[sc.id] = [...new Set([...(p.asked[sc.id] || []), i])]; return p; });
@@ -2857,6 +2900,7 @@ function mergeProgress(a, b) {
   out.days = { ...(a.days || {}) };
   for (const [k, v] of Object.entries(b.days || {})) out.days[k] = Math.max(out.days[k] || 0, v);
   out.srs = { ...(b.srs || {}), ...(a.srs || {}) };
+  out.caseEx = { ...(b.caseEx || {}), ...(a.caseEx || {}) };
   return out;
 }
 async function exportBackup() {

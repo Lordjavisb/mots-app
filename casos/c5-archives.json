@@ -15,27 +15,52 @@
     "helene": {
       "name": "Hélène Dumas",
       "role": "Jefa de la sección local",
-      "register": "tu"
+      "register": "tu",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.05,
+        "voice": 0
+      }
     },
     "anne": {
       "name": "Anne-Sophie Garnier",
       "role": "Abogada del diario",
-      "register": "vous"
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.08,
+        "voice": 0
+      }
     },
     "morand": {
       "name": "Gilles Morand",
       "role": "Archivero municipal",
-      "register": "vous"
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 0.82,
+        "voice": 1
+      }
     },
     "mireille": {
       "name": "Mireille Vasseur",
       "role": "Antigua periodista del Courrier",
-      "register": "vous"
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 1.0,
+        "voice": 0
+      }
     },
     "gilet": {
       "name": "Pascal Gilet",
       "role": "Jefe del servicio de Patrimonio",
-      "register": "vous"
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 0.85,
+        "voice": 1
+      }
     }
   },
   "scenes": [

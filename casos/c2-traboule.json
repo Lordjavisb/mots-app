@@ -15,27 +15,52 @@
     "helene": {
       "name": "Hélène Dumas",
       "role": "Jefa de la sección local",
-      "register": "tu"
+      "register": "tu",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.05,
+        "voice": 0
+      }
     },
     "karim": {
       "name": "Karim Benali",
       "role": "Fotógrafo del diario",
-      "register": "tu"
+      "register": "tu",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 0.95,
+        "voice": 1
+      }
     },
     "lucas": {
       "name": "Lucas Moretti",
       "role": "Recepcionista del hotel",
-      "register": "vous"
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "voice": 1
+      }
     },
     "bastien": {
       "name": "M. Bastien",
       "role": "Vecino del Vieux Lyon",
-      "register": "vous"
+      "register": "vous",
+      "voice": {
+        "rate": 0.78,
+        "pitch": 0.8,
+        "voice": 1
+      }
     },
     "serveur": {
       "name": "Le serveur",
       "role": "Café Les Trois Cours",
-      "register": "vous"
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 0.95,
+        "voice": 1
+      }
     }
   },
   "scenes": [
