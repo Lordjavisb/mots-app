@@ -71,6 +71,46 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);b
 .nav button[aria-current="page"]{color:var(--accent)}
 /* Lecciones */
 #view-lessons{--accent:#2F4B8C;--accent-soft:#E6EBF5}
+#view-cases{--accent:#8C3B2F;--accent-soft:#F5E6E3}
+.case-top .sub{font-size:13px}
+.case-intro{font-size:15px;line-height:1.5;color:var(--muted);font-style:italic;margin:6px 0 0}
+.case-tip{margin-top:10px}
+.doc{background:#FFFBEF;border-style:dashed}
+.doc-text{font-family:'Fraunces',Georgia,serif;font-size:20px;line-height:1.5;margin:8px 0 0}
+.w{cursor:pointer;border-radius:4px}
+.w:active{background:var(--accent-soft)}
+.hl{display:inline;border:0;padding:0 2px;margin:0;background:linear-gradient(transparent 55%,#F3D98B 55%);color:inherit;font:inherit;cursor:pointer;border-radius:2px;text-align:inherit}
+.hl.got{background:linear-gradient(transparent 55%,#B9DCC8 55%)}
+.dialog .line{margin-top:10px}.dialog .line:first-child{margin-top:0}
+.who{font-size:13px;font-weight:600;color:var(--accent)}
+.dialog p:not(.kicker){font-size:17px;line-height:1.5;margin:2px 0 0}
+.dialog .line.cont{margin-top:4px}
+.say-mini{border:0;background:none;padding:0 2px;vertical-align:middle;color:var(--muted);cursor:pointer;min-width:32px;min-height:32px}
+.say-mini svg{width:18px;height:18px}
+.qs{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.qa{padding:8px 12px;background:var(--ground);border-radius:12px}
+.qa .q{font-weight:600;font-size:15px}.qa .a{margin-top:4px}
+.gate .opts{margin-top:10px}
+.gate .override{display:block;margin:12px 0 0;border:0;background:none;padding:0;color:var(--accent);font:600 14px 'Instrument Sans',sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
+.case-detour{border-left:3px solid currentColor;padding-left:10px}
+.paper{background:#FFFDF8;box-shadow:0 2px 0 var(--line)}
+.headline .tile{font-family:'Fraunces',Georgia,serif;font-weight:600}
+.facts{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.fact{text-align:left;min-height:48px;padding:10px 14px;border:1px solid var(--chip-line);border-radius:14px;background:var(--surface);color:var(--ink);font:500 15px 'Instrument Sans',sans-serif;cursor:pointer}
+.fact[aria-pressed="true"]{border:2px solid var(--accent);padding:9px 13px;background:var(--accent-soft)}
+.notebook{background:#FBF6EA}
+.clues{margin:8px 0 0;padding-left:18px}.clues li{margin-top:6px}
+.nb-page{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:19px;margin:10px 0 0;padding:10px 14px;background:#FFFDF8;border:1px dashed var(--chip-line);border-radius:10px;transform:rotate(-.6deg)}
+.district{margin-top:18px}
+.d-head{display:flex;gap:12px;align-items:flex-start}
+.d-head .u-title{font-size:20px;margin:0}
+.lvl-badge{flex:none;min-width:40px;text-align:center;padding:6px 8px;border-radius:10px;background:var(--accent);color:#fff;font:700 14px 'Instrument Sans',sans-serif}
+.case-item{display:flex;flex-direction:column;gap:4px;width:100%;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.case-item.locked{opacity:.55;cursor:default}
+.ci-title{font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:600}
+.ci-state{font-size:13px;font-weight:600;color:#C9952B}
+.case-item.locked .ci-state{color:var(--muted)}
+
 .u-title{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:600;margin:6px 0 4px}
 .lesson-list{margin-top:14px;display:flex;flex-direction:column;gap:10px}
 .lesson-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit}
@@ -327,6 +367,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     <h2>Lecciones</h2>
     <div id="lessonBox" style="margin-top:8px"></div>
   </section>
+
+  <section id="view-cases" class="hidden" aria-label="Casos">
+    <h2>Casos</h2>
+    <div id="caseBox" style="margin-top:8px"></div>
+  </section>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastBtn"></button></div>
@@ -348,6 +393,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     <button type="button" data-view="lessons">
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2V5z"/><path d="M4 20a2 2 0 0 0 2 1h14v-3"/></svg>
       Lecciones
+    </button>
+    <button type="button" data-view="cases">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+      Casos
     </button>
   </div>
 </nav>
@@ -907,14 +956,15 @@ function setLang(code) {
 }
 function setView(v) {
   S.view = v;
-  ['search', 'list', 'review', 'lessons'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
-  document.querySelector('.seg').classList.toggle('hidden', v === 'lessons');
+  ['search', 'list', 'review', 'lessons', 'cases'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
+  document.querySelector('.seg').classList.toggle('hidden', v === 'lessons' || v === 'cases');
   document.querySelectorAll('nav [data-view]').forEach(b => {
     if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
   if (v === 'list') renderList();
   if (v === 'review') startReview();
   if (v === 'lessons') showLessons();
+  if (v === 'cases') showCases();
   updateLessonReturn();
   window.scrollTo(0, 0);
 }
@@ -2340,12 +2390,419 @@ $('#lessonBox').addEventListener('click', e => {
 function updateLessonReturn() {
   const b = $('#lessonReturn');
   const active = typeof L !== 'undefined' && L.lesson && (L.phase === 'ex' || L.phase === 'intro');
+  const caseOn = typeof C !== 'undefined' && caseActive();
+  b.dataset.to = active ? 'lessons' : 'cases';
+  if (!active && caseOn && S.view !== 'cases') {
+    b.innerHTML = `<span>Caso en curso: <strong lang="fr">${esc(curCase().title)}</strong></span><span class="lr-go">Volver</span>`;
+    b.hidden = false;
+    return;
+  }
   if (S.view === 'lessons' || !active) { b.hidden = true; return; }
   const pos = L.phase === 'ex' ? ` · ${L.ei + 1}/${L.lesson.exercises.length}` : '';
   b.innerHTML = `<span>Lección en curso: <strong ${la(L.lesson.title)}>${esc(L.lesson.title)}</strong>${pos}</span><span class="lr-go">Volver</span>`;
   b.hidden = false;
 }
-$('#lessonReturn').addEventListener('click', () => setView('lessons'));
+$('#lessonReturn').addEventListener('click', () => setView($('#lessonReturn').dataset.to || 'lessons'));
+/* ---------- Casos: juego narrativo sobre el motor de ejercicios ---------- */
+const CASES_DIR = 'casos/';
+const CASES_KEY = 'mots.cases';
+const C = { index: null, data: {}, cur: null, phase: 'list', gate: null, notebookOpen: false, err: null };
+function loadCases() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(CASES_KEY) || 'null'); } catch (e) { s = null; }
+  return Object.assign({ progress: {}, notebook: {}, tu: {} }, s || {});
+}
+function saveCases(s) { try { localStorage.setItem(CASES_KEY, JSON.stringify(s)); } catch (e) { /* sin almacenamiento */ } }
+const caseProg = id => {
+  const s = loadCases();
+  return s.progress[id] || null;
+};
+function setCaseProg(id, fn) {
+  const s = loadCases();
+  s.progress[id] = fn(s.progress[id] || { scene: null, clues: [], fails: 0, asked: {}, done: false });
+  saveCases(s);
+  return s.progress[id];
+}
+const curCase = () => C.cur && C.data[C.cur];
+const curProg = () => caseProg(C.cur);
+const curScene = () => { const c = curCase(), p = curProg(); return c && p && c.scenes.find(s => s.id === p.scene); };
+const caseActive = () => !!(C.cur && C.phase === 'scene');
+
+async function showCases() {
+  const box = $('#caseBox');
+  if (!C.index) {
+    box.innerHTML = '<p class="msg">Cargando casos…</p>';
+    try {
+      const r = await fetch(CASES_DIR + 'index.json');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      C.index = await r.json();
+    } catch (err) {
+      box.innerHTML = '<p class="msg">No se han podido cargar los casos. Comprueba la conexión y vuelve a intentarlo.</p>';
+      return;
+    }
+  }
+  renderCases();
+}
+async function openCase(id) {
+  if (!C.data[id]) {
+    try {
+      const r = await fetch(CASES_DIR + id + '.json');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      C.data[id] = await r.json();
+    } catch (err) { showToast('No se ha podido abrir el caso.'); return; }
+  }
+  C.cur = id;
+  const p = caseProg(id);
+  if (!p || p.done || !p.scene) {
+    setCaseProg(id, old => ({ scene: null, clues: [], fails: 0, asked: {}, done: false, best: old.best || 0 }));
+    C.phase = 'premise';
+  } else C.phase = 'scene';
+  C.gate = null;
+  renderCases();
+  window.scrollTo(0, 0);
+}
+function goScene(sceneId) {
+  setCaseProg(C.cur, p => Object.assign(p, { scene: sceneId }));
+  C.gate = null;
+  if (sceneId === 'end') { finishCase(); return; }
+  C.phase = 'scene';
+  renderCases();
+  window.scrollTo(0, 0);
+}
+function addClue(key) {
+  let added = false;
+  setCaseProg(C.cur, p => { if (!p.clues.includes(key)) { p.clues.push(key); added = true; } return p; });
+  if (added) {
+    const cl = curCase().clues[key];
+    showToast('Nueva pista en la libreta: ' + (cl ? cl.es : key));
+  }
+  return added;
+}
+const hasClue = k => (curProg().clues || []).includes(k);
+
+/* Texto francés con palabras que se pueden consultar y frases que se subrayan como pista */
+function tapText(text, highlights = []) {
+  const marks = [];
+  for (const h of highlights) {
+    const i = text.indexOf(h.text);
+    if (i >= 0) marks.push({ start: i, end: i + h.text.length, h });
+  }
+  marks.sort((a, b) => a.start - b.start);
+  const words = s => esc(s).replace(/[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*/g, w => `<span class="w" data-w="${w}">${w}</span>`);
+  let out = '', pos = 0;
+  for (const m of marks) {
+    if (m.start < pos) continue;
+    out += words(text.slice(pos, m.start));
+    const got = hasClue(m.h.clue);
+    out += `<button type="button" class="hl${got ? ' got' : ''}" data-hl="${esc(m.h.clue)}" aria-label="Subrayar como pista: ${esc(m.h.text)}">${esc(m.h.text)}</button>`;
+    pos = m.end;
+  }
+  out += words(text.slice(pos));
+  return out.replace(/\n/g, '<br>');
+}
+function lookupWord(w) {
+  setLang('fr');
+  setView('search');
+  $('#q').value = w.replace(/^(?:[ldjmnstcq]|qu|jusqu|lorsqu|puisqu)['’]/i, '');
+  doSearch();
+}
+
+function gateInit(g) {
+  const st = { result: null, choice: null, typed: '', hint: false, built: [], order: null, pool: null };
+  if (g.options) st.order = shuffle([...g.options]);
+  if (g.type === 'order') st.pool = shuffle(g.answer.split(' ').map((w, id) => ({ id, w })));
+  return st;
+}
+function gateHtml(g) {
+  if (!C.gate) C.gate = gateInit(g);
+  const st = C.gate, checked = st.result !== null;
+  let html = `<div class="gate"><p class="kicker" style="margin-top:0">Comprensión</p><p class="l-label" lang="fr">${esc(g.prompt)}</p>`;
+  if (g.sentence) html += `<p class="l-sentence" lang="fr">${blankify(g.sentence, checked ? g.answer : null)}</p>`;
+  if (g.source) html += `<p class="l-source" lang="fr">${esc(g.source)}</p>`;
+  if (g.type === 'order') {
+    const byId = Object.fromEntries(st.pool.map(x => [x.id, x]));
+    const built = st.built.map(id => `<button type="button" class="tile" data-cb="${id}" lang="fr" ${checked ? 'disabled' : ''}>${esc(byId[id].w)}</button>`).join('');
+    const pool = st.pool.map(x => {
+      const used = st.built.includes(x.id);
+      return `<button type="button" class="tile${used ? ' used' : ''}" data-cp="${x.id}" lang="fr" ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
+    }).join('');
+    html += `${g.tr ? `<p class="l-source">${esc(g.tr)}</p>` : ''}<div class="tiles-line${checked ? ' ' + (st.result === 'ok' ? 'ok' : 'ko') : ''}" aria-label="Tu frase">${built || '<span class="sub">Toca las palabras en orden</span>'}</div><div class="tiles-pool">${pool}</div>`;
+  } else if (st.order) {
+    html += `<div class="opts" role="group" aria-label="Opciones">${st.order.map((o, i) => {
+      let cls = 'opt';
+      if (checked && o === g.answer) cls += ' right';
+      else if (checked && o === st.choice) cls += ' wrong';
+      return `<button type="button" class="${cls}" data-copt="${i}" aria-pressed="${st.choice === o}" lang="fr" ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
+    }).join('')}</div>`;
+  } else {
+    html += `<form data-form="case" autocomplete="off"><label class="lbl" for="cin">Tu respuesta</label>
+      <input id="cin" class="l-input" type="text" lang="fr" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(st.typed)}" ${checked ? 'disabled' : ''}>
+      ${checked ? '' : `<div class="acc" role="group" aria-label="Letras francesas">${ACCENTS.map(c => `<button type="button" data-cacc="${c}" aria-label="Insertar ${c}">${c}</button>`).join('')}</div>`}</form>`;
+  }
+  if (!checked) {
+    html += st.hint && g.hint ? `<div class="fb warn"><strong>Karim</strong><div class="why">${esc(g.hint)}</div></div>` : (g.hint ? '<button type="button" class="override" data-cact="hint">Pedir una pista a Karim</button>' : '');
+    html += '<button type="button" class="btn-primary" data-cact="check">Comprobar</button>';
+  } else {
+    const ok = st.result === 'ok' || st.result === 'accents';
+    html += `<div class="fb ${ok ? 'ok' : 'ko'}" role="status"><strong>${ok ? (st.result === 'accents' ? 'Bien, pero revisa los acentos.' : 'Lo has entendido.') : 'No era eso.'}</strong>`;
+    if (!ok || g.type === 'order') html += `<div class="ans">Respuesta: <span lang="fr">${esc(g.answer)}</span></div>`;
+    if (g.tr && g.type !== 'order') html += `<div class="why es-tr">«${esc(g.tr)}»</div>`;
+    if (g.explain) html += `<div class="why">${esc(g.explain)}</div>`;
+    if (!ok && g.onFail) html += `<div class="why case-detour">${esc(g.onFail)}</div>`;
+    html += '</div><button type="button" class="btn-primary" data-cact="next">Continuar</button>';
+  }
+  return html + '</div>';
+}
+function checkGate() {
+  const sc = curScene(), g = sc && sc.gate, st = C.gate;
+  if (!g || !st || st.result !== null) return;
+  if (g.type === 'order') {
+    if (!st.built.length) return;
+    const byId = Object.fromEntries(st.pool.map(x => [x.id, x.w]));
+    st.result = st.built.map(id => byId[id]).join(' ') === g.answer ? 'ok' : 'ko';
+  } else if (st.order) {
+    if (st.choice === null) return;
+    st.result = st.choice === g.answer ? 'ok' : 'ko';
+  } else {
+    const inp = $('#cin');
+    const v = inp ? inp.value : '';
+    if (!v.trim()) { if (inp) inp.focus(); return; }
+    st.typed = v;
+    st.result = grade(v, { answer: g.answer, accept: g.accept || [], _id: 'case/' + C.cur + '/' + sc.id });
+  }
+  if (st.result === 'ko') setCaseProg(C.cur, p => { p.fails++; return p; });
+  if (g.clue && st.result !== 'ko') addClue(g.clue);
+  renderCases();
+}
+function afterGate() {
+  const sc = curScene(), g = sc.gate;
+  if (g.clue && !hasClue(g.clue)) addClue(g.clue);
+  goScene(C.gate && C.gate.result === 'ko' && g.fail ? g.fail : g.next);
+}
+
+/* Artículo: titular con fichas y hechos que entran en la nota */
+function articleHtml(sc) {
+  const p = curProg();
+  const a = p.article || (setCaseProg(C.cur, q => { q.article = { built: [], pool: shuffle(sc.headline.tiles.map((w, id) => ({ id, w }))), facts: [] }; return q; })).article;
+  const byId = Object.fromEntries(a.pool.map(x => [x.id, x]));
+  const built = a.built.map(id => `<button type="button" class="tile" data-ab="${id}" lang="fr">${esc(byId[id].w)}</button>`).join('');
+  const pool = a.pool.map(x => {
+    const used = a.built.includes(x.id);
+    return `<button type="button" class="tile${used ? ' used' : ''}" data-ap="${x.id}" lang="fr" ${used ? 'disabled aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
+  }).join('');
+  const facts = sc.facts.map(f => `<button type="button" class="fact" data-fact="${esc(f.id)}" aria-pressed="${a.facts.includes(f.id)}" lang="fr">${esc(f.fr)}</button>`).join('');
+  return `<article class="card paper">
+      <p class="kicker" style="margin-top:0">Le Courrier de Lyon · Croix-Rousse</p>
+      <p class="l-label">Titular</p>
+      <div class="tiles-line headline" aria-label="Tu titular">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
+      ${a.built.length < a.pool.length ? `<div class="tiles-pool">${pool}</div>` : '<p class="sub">Toca una palabra del titular para quitarla.</p>'}
+      <p class="l-label" style="margin-top:20px">¿Qué frases entran en la nota?</p>
+      <p class="sub">Toca para incluir o quitar. Publica solo lo que hayas comprobado.</p>
+      <div class="facts">${facts}</div>
+      <button type="button" class="btn-primary" data-cact="publish" ${a.built.length === sc.headline.tiles.length ? '' : 'disabled'}>Publicar</button>
+    </article>`;
+}
+function finishCase() {
+  const c = curCase(), p = curProg();
+  const art = c.scenes.find(s => s.kind === 'article');
+  const a = p.article || { built: [], pool: [], facts: [] };
+  const byId = Object.fromEntries(a.pool.map(x => [x.id, x.w]));
+  const headlineOk = art ? a.built.map(id => byId[id]).join(' ') === art.headline.answer : true;
+  const chosen = art ? art.facts.filter(f => a.facts.includes(f.id)) : [];
+  const rumour = chosen.some(f => !f.verified);
+  const indiscreet = chosen.some(f => f.sensitive);
+  const missing = art ? art.facts.filter(f => f.required && !a.facts.includes(f.id)) : [];
+  let pts = 10 - p.fails - (headlineOk ? 0 : 1) - (rumour ? 3 : 0) - 2 * missing.length;
+  const stars = pts >= 9 ? 3 : pts >= 6 ? 2 : 1;
+  const s = loadCases();
+  const pr = s.progress[C.cur];
+  Object.assign(pr, { done: true, stars, best: Math.max(pr.best || 0, stars), outcome: { headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, card: chosen.some(f => f.id === 'f2') || (p.clues || []).includes('saone-horizon') } });
+  const rw = c.rewards || {};
+  for (const who of rw.tutoiement || []) s.tu[who] = true;
+  if (rw.notebookPage) s.notebook[rw.notebookPage.id] = { case: C.cur, intro: rw.notebookPage.intro, text: rw.notebookPage.text };
+  saveCases(s);
+  C.vocabAdded = null;
+  C.phase = 'end';
+  addCaseVocab(rw.vocab || []);
+  renderCases();
+  window.scrollTo(0, 0);
+}
+async function addCaseVocab(pairs) {
+  let n = 0;
+  try {
+    for (const [term, gloss] of pairs) {
+      const id = keyOf(term, gloss);
+      if (S.saved.fr.has(id)) continue;
+      await dbPut(LANGS.fr.store, { id, term, gloss, savedAt: Date.now(), reviews: 0, known: 0, source: 'caso' });
+      S.saved.fr.add(id);
+      n++;
+    }
+  } catch (e) { /* sin IndexedDB: el caso cuenta igualmente */ }
+  C.vocabAdded = n;
+  updateCount();
+  if (C.phase === 'end') { const el = $('#caseVocab'); if (el) el.textContent = vocabLine(); }
+}
+const vocabLine = () => C.vocabAdded == null ? 'Añadiendo las palabras del caso a tu vocabulario…' : C.vocabAdded ? `${C.vocabAdded} palabras del caso añadidas a tu vocabulario de francés.` : 'Las palabras del caso ya estaban en tu vocabulario.';
+
+function notebookHtml() {
+  const c = curCase(), p = curProg();
+  const clues = (p.clues || []).map(k => c.clues[k]).filter(Boolean);
+  return `<aside class="card notebook" aria-label="Libreta">
+      <p class="kicker" style="margin-top:0">Libreta</p>
+      ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span lang="fr">${esc(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">Aún no tienes pistas. Toca las frases subrayadas de los documentos para anotarlas.</p>'}
+    </aside>`;
+}
+function caseTop() {
+  const c = curCase(), p = curProg();
+  const scenes = c.scenes;
+  const i = Math.max(0, scenes.findIndex(s => s.id === p.scene));
+  const n = (p.clues || []).length;
+  return `<div class="l-top case-top">
+      <button type="button" class="btn-link" data-cact="exit">← Casos</button>
+      <span class="sub">${esc(c.title)} · ${i + 1}/${scenes.length}</span>
+      <button type="button" class="btn-link" data-cact="notebook" aria-expanded="${C.notebookOpen}">Libreta (${n})</button>
+    </div>${C.notebookOpen ? notebookHtml() : ''}`;
+}
+function sceneHtml(sc) {
+  const c = curCase(), p = curProg();
+  const intro = sc.needsClue && !hasClue(sc.needsClue) && sc.introNoClue ? sc.introNoClue : sc.intro;
+  let html = `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
+  if (sc.kind === 'article') return html + articleHtml(sc);
+  let gateReady = true;
+  if (sc.doc) {
+    html += `<article class="card doc"><p class="kicker" style="margin-top:0" lang="fr">${esc(sc.doc.type)}</p><p class="doc-text" lang="fr">${tapText(sc.doc.text, sc.highlights)}</p>
+      <button type="button" class="btn-link" data-csay="doc">Escuchar</button></article>`;
+    if (sc.highlights && sc.highlights.length) html += '<p class="sub case-tip">Toca una frase marcada para anotarla en la libreta, o cualquier palabra para buscarla.</p>';
+  }
+  if (sc.lines) {
+    html += `<article class="card dialog">${sc.lines.map((l, i) => {
+      const ch = c.characters[l.who] || { name: l.who };
+      const same = i > 0 && sc.lines[i - 1].who === l.who;
+      return `<div class="line${same ? ' cont' : ''}">${same ? '' : `<div class="who">${esc(ch.name)}${ch.role ? ` <span class="sub">· ${esc(ch.role)}</span>` : ''}</div>`}<p lang="fr">${tapText(l.fr)} <button type="button" class="say-mini" data-csay="${i}" aria-label="Escuchar">${SPEAKER}</button></p></div>`;
+    }).join('')}`;
+    if (sc.questions) {
+      const asked = (p.asked && p.asked[sc.id]) || [];
+      html += `<p class="kicker">Tus preguntas</p><div class="qs">${sc.questions.map((q, i) => asked.includes(i)
+        ? `<div class="qa"><p class="q" lang="fr">— ${esc(q.ask)}</p><p class="a" lang="fr">— ${tapText(q.answer)}</p></div>`
+        : `<button type="button" class="opt" data-cq="${i}" lang="fr">${esc(q.ask)}</button>`).join('')}</div>`;
+      gateReady = asked.length >= (sc.minQuestions || 0);
+    }
+    html += '</article>';
+  }
+  if (sc.gate) html += gateReady ? `<article class="card">${gateHtml(sc.gate)}</article>` : '<p class="sub case-tip">Haz al menos una pregunta para seguir.</p>';
+  else html += `<button type="button" class="btn-primary" data-cact="go" data-to="${esc(sc.next)}">Continuar</button>`;
+  return html;
+}
+function caseListHtml() {
+  const s = loadCases();
+  const pages = Object.values(s.notebook);
+  const districts = C.index.districts.map(d => {
+    const items = d.cases.map(k => {
+      const p = s.progress[k.id];
+      const st = k.status !== 'ready' ? 'Próximamente' : p && p.done ? `${'★'.repeat(p.best || p.stars)}${'☆'.repeat(3 - (p.best || p.stars))}` : p && p.scene ? 'En curso' : 'Nuevo';
+      return `<button type="button" class="case-item${k.status !== 'ready' ? ' locked' : ''}" ${k.status === 'ready' ? `data-case="${esc(k.id)}"` : 'disabled'}>
+          <span class="ci-title" lang="fr">${esc(k.title)}</span><span class="sub">${esc(k.summary)}</span><span class="ci-state">${st}</span></button>`;
+    }).join('');
+    return `<section class="district d-${esc(d.id)}"><div class="d-head"><span class="lvl-badge">${esc(d.level)}</span><div><h3 class="u-title" lang="fr">${esc(d.name)}</h3><p class="sub">${esc(d.blurb)}</p></div></div>${items}</section>`;
+  }).join('');
+  return `<p class="sub">Eres periodista en prácticas en <em>Le Courrier de Lyon</em>. Cada caso se resuelve entendiendo francés; cada barrio corresponde a un nivel.</p>
+    ${districts}
+    <article class="card notebook"><p class="kicker" style="margin-top:0">El cuaderno de Mireille</p>
+      ${pages.length ? pages.map(pg => `<p class="nb-page" lang="fr">${esc(pg.text)}</p>`).join('') : '<p class="sub">Resuelve casos para recuperar sus páginas.</p>'}
+    </article>`;
+}
+function renderCases() {
+  const box = $('#caseBox');
+  if (!C.index) return;
+  if (!C.cur || C.phase === 'list') { box.innerHTML = caseListHtml(); updateLessonReturn(); return; }
+  const c = curCase();
+  if (C.phase === 'premise') {
+    box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← Casos</button></div>
+      <article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · Croix-Rousse</p><h3 class="u-title" lang="fr">${esc(c.title)}</h3>
+      <p class="lesson-intro">${esc(c.premise)}</p>
+      <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
+      <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">Empezar</button></article>`;
+    updateLessonReturn();
+    return;
+  }
+  if (C.phase === 'end') {
+    const p = curProg(), o = p.outcome || {}, e = c.ending || {}, s = loadCases();
+    const page = c.rewards && c.rewards.notebookPage;
+    const parts = [e.base, o.indiscreet ? e.indiscreet : e.discreet, o.card ? e.card : '', o.rumour ? e.rumour : ''].filter(Boolean);
+    const notes = [];
+    if (o.fails) notes.push(`${o.fails} ${o.fails === 1 ? 'pregunta de comprensión fallada' : 'preguntas de comprensión falladas'}`);
+    if (!o.headlineOk) notes.push('el titular no era el esperado');
+    if (o.rumour) notes.push('se publicó un rumor');
+    if (o.missing && o.missing.length) notes.push('faltó el dato principal: ' + o.missing.join(' '));
+    box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← Casos</button></div>
+      <article class="card result-card">
+        <div class="stars" aria-label="${p.stars} de 3 estrellas">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</div>
+        <h3 class="u-title">Caso cerrado</h3>
+        <p class="sub">${notes.length ? 'A tener en cuenta: ' + esc(notes.join('; ')) + '.' : 'Nota impecable: todo comprobado y bien contado.'}</p>
+        ${parts.map(t => `<p class="lesson-intro">${esc(t)}</p>`).join('')}
+        ${(c.rewards.tutoiement || []).map(w => `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
+        <p class="sub" id="caseVocab">${vocabLine()}</p>
+      </article>
+      ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">El cuaderno de Mireille</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" lang="fr">${esc(page.text)}</p></article>` : ''}
+      <div class="actions"><button type="button" class="btn-ghost" data-case="${esc(C.cur)}">Jugar otra vez</button><button type="button" class="btn-primary" data-cact="exit">Ver los casos</button></div>`;
+    updateLessonReturn();
+    return;
+  }
+  const sc = curScene();
+  if (!sc) { C.phase = 'premise'; renderCases(); return; }
+  box.innerHTML = caseTop() + sceneHtml(sc);
+  updateLessonReturn();
+}
+
+['pointerdown', 'mousedown'].forEach(evt => $('#caseBox').addEventListener(evt, e => { if (e.target.closest('[data-cacc]')) e.preventDefault(); }));
+$('#caseBox').addEventListener('submit', e => { e.preventDefault(); checkGate(); });
+$('#caseBox').addEventListener('input', e => { if (e.target.id === 'cin' && C.gate && C.gate.result === null) C.gate.typed = e.target.value; });
+$('#caseBox').addEventListener('click', e => {
+  const w = e.target.closest('[data-w]');
+  if (w) { lookupWord(w.dataset.w); return; }
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.case) { openCase(t.dataset.case); return; }
+  if (t.dataset.hl) { if (!addClue(t.dataset.hl)) showToast('Esa pista ya está en la libreta.'); renderCases(); return; }
+  const sc = C.phase === 'scene' ? curScene() : null;
+  if (t.dataset.csay !== undefined && sc) { speak(t.dataset.csay === 'doc' ? sc.doc.text : sc.lines[+t.dataset.csay].fr, false, 'fr'); return; }
+  if (t.dataset.cq !== undefined && sc) {
+    const i = +t.dataset.cq, q = sc.questions[i];
+    setCaseProg(C.cur, p => { p.asked = p.asked || {}; p.asked[sc.id] = [...new Set([...(p.asked[sc.id] || []), i])]; return p; });
+    if (q.clue) addClue(q.clue);
+    renderCases();
+    return;
+  }
+  if (t.dataset.copt !== undefined) { if (C.gate && C.gate.result === null) { C.gate.choice = C.gate.order[+t.dataset.copt]; renderCases(); } return; }
+  if (t.dataset.cp !== undefined) { if (C.gate && C.gate.result === null) { C.gate.built.push(+t.dataset.cp); renderCases(); } return; }
+  if (t.dataset.cb !== undefined) { if (C.gate && C.gate.result === null) { C.gate.built = C.gate.built.filter(id => id !== +t.dataset.cb); renderCases(); } return; }
+  if (t.dataset.cacc) {
+    const inp = $('#cin');
+    if (!inp) return;
+    const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? inp.value.length;
+    inp.value = inp.value.slice(0, s) + t.dataset.cacc + inp.value.slice(en);
+    C.gate.typed = inp.value;
+    inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+    return;
+  }
+  if (t.dataset.ap !== undefined) { setCaseProg(C.cur, p => { p.article.built.push(+t.dataset.ap); return p; }); renderCases(); return; }
+  if (t.dataset.ab !== undefined) { setCaseProg(C.cur, p => { p.article.built = p.article.built.filter(id => id !== +t.dataset.ab); return p; }); renderCases(); return; }
+  if (t.dataset.fact) {
+    const f = t.dataset.fact;
+    setCaseProg(C.cur, p => { p.article.facts = p.article.facts.includes(f) ? p.article.facts.filter(x => x !== f) : [...p.article.facts, f]; return p; });
+    renderCases();
+    return;
+  }
+  const act = t.dataset.cact;
+  if (act === 'exit') { C.phase = 'list'; C.cur = null; C.gate = null; renderCases(); window.scrollTo(0, 0); }
+  else if (act === 'go') goScene(t.dataset.to);
+  else if (act === 'notebook') { C.notebookOpen = !C.notebookOpen; renderCases(); }
+  else if (act === 'hint') { if (C.gate) { C.gate.hint = true; renderCases(); } }
+  else if (act === 'check') checkGate();
+  else if (act === 'next') afterGate();
+  else if (act === 'publish') finishCase();
+});
+
 /* ---------- Aviso breve ---------- */
 function showToast(msg, action, fn) {
   const t = $('#toast');

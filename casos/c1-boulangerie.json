@@ -1,0 +1,210 @@
+{
+  "id": "c1-boulangerie",
+  "level": "A1",
+  "district": "croix-rousse",
+  "title": "La boulangerie fermée",
+  "premise": "Primer día en Le Courrier de Lyon. La panadería de Monsieur Paulin, abierta desde 1987, amanece cerrada un martes sin aviso y el barrio dice que ha cerrado para siempre. Tienes que averiguar qué ha pasado de verdad.",
+  "grammarTags": ["present", "neg", "heures"],
+  "start": "s1",
+  "characters": {
+    "helene": { "name": "Hélène Dumas", "role": "Jefa de la sección local", "register": "vous" },
+    "karim": { "name": "Karim Benali", "role": "Fotógrafo del diario", "register": "tu" },
+    "josiane": { "name": "Josiane Ferrand", "role": "Vecina, asociación del barrio", "register": "vous" },
+    "elodie": { "name": "Élodie", "role": "Florista", "register": "vous" },
+    "paulin": { "name": "M. Paulin", "role": "Panadero", "register": "vous" }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "La rédaction",
+      "kind": "dialogue",
+      "intro": "Martes, 9:10. La redacción está en las Pentes de la Croix-Rousse. Hélène te recibe en su mesa.",
+      "lines": [
+        { "who": "helene", "fr": "Bonjour Álex. Bienvenue au Courrier." },
+        { "who": "helene", "fr": "La boulangerie Paulin est fermée ce matin. Les voisins sont inquiets." },
+        { "who": "helene", "fr": "Tu vas rue d'Austerlitz, tu poses des questions et tu écris dix lignes pour midi." },
+        { "who": "helene", "fr": "Karim va avec toi." }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que tu dois faire ?",
+        "answer": "Écrire un petit article avant midi",
+        "options": ["Écrire un petit article avant midi", "Acheter du pain pour la rédaction", "Écrire un long article demain"],
+        "hint": "Fíjate en «dix lignes» y en «pour midi».",
+        "explain": "Hélène pide diez líneas para mediodía: un artículo corto con hora límite.",
+        "tags": ["heures"],
+        "onFail": "Sales sin tener clara la hora límite. A las 11:30 Hélène llama a Karim: «C'est pour midi !». Toca darse prisa.",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Rue d'Austerlitz",
+      "kind": "document",
+      "intro": "La persiana de la panadería está bajada. En la puerta hay un cartel escrito a mano.",
+      "doc": {
+        "type": "Affiche",
+        "text": "FERMÉ AUJOURD'HUI ET DEMAIN.\nRéouverture jeudi à 7 h.\nPour les commandes, voir la fleuriste à côté.\nMerci ! — M. Paulin"
+      },
+      "highlights": [
+        { "text": "voir la fleuriste à côté", "clue": "fleuriste" },
+        { "text": "Réouverture jeudi à 7 h", "clue": "jeudi" }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa según el cartel.",
+        "sentence": "La boulangerie ouvre ___ à 7 heures.",
+        "answer": "jeudi",
+        "options": ["jeudi", "mercredi", "lundi", "demain"],
+        "tr": "La panadería abre el ___ a las 7.",
+        "hint": "«Réouverture» significa «reapertura». Busca el día que va justo detrás.",
+        "explain": "«Réouverture jeudi à 7 h»: vuelve a abrir el jueves. «Demain» (mañana, miércoles) sigue cerrada.",
+        "tags": ["jours"],
+        "onFail": "Karim relee el cartel contigo: «Fermé aujourd'hui et demain… réouverture jeudi». Hoy es martes: abre el jueves.",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Sur le trottoir",
+      "kind": "dialogue",
+      "intro": "Una vecina con el carro de la compra se acerca al veros delante de la panadería. Habla muy deprisa.",
+      "lines": [
+        { "who": "josiane", "fr": "Ah, vous êtes journaliste ? C'est une catastrophe !" },
+        { "who": "josiane", "fr": "Paulin ferme, c'est sûr." },
+        { "who": "josiane", "fr": "Un monsieur en costume vient tous les jours. Il parle avec Paulin, il prend des photos de la boutique…" },
+        { "who": "josiane", "fr": "Moi, je pense qu'il vend la boulangerie !" }
+      ],
+      "questions": [
+        { "ask": "Vous connaissez ce monsieur ?", "answer": "Non. Mais il a une voiture noire, toujours garée devant." },
+        { "ask": "Il vient à quelle heure ?", "answer": "Le matin, vers dix heures.", "clue": "dix-heures" },
+        { "ask": "Monsieur Paulin est malade ?", "answer": "Malade ? Non, non. Il va très bien." }
+      ],
+      "minQuestions": 1,
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que Josiane sait vraiment ?",
+        "answer": "Un homme vient souvent et prend des photos",
+        "options": ["Un homme vient souvent et prend des photos", "Paulin vend la boulangerie", "Paulin est malade"],
+        "hint": "Separa lo que ha visto de lo que cree. «Je pense que…» introduce una opinión.",
+        "explain": "Josiane ha visto a un hombre que viene y hace fotos. Que Paulin venda es lo que ella piensa («je pense que»), no un hecho.",
+        "tags": ["opinion"],
+        "onFail": "Karim, en voz baja: «Elle a vu un homme, d'accord. Mais la vente, c'est ce qu'elle pense». Primera regla del oficio: lo visto no es lo supuesto.",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Chez la fleuriste",
+      "kind": "task",
+      "intro": "El cartel mandaba a la florista de al lado. Antes de preguntar hay que saludar, y a una desconocida se le habla de vous.",
+      "introNoClue": "Karim señala la floristería de al lado: «Les commerçants se parlent, demande-lui». Antes de preguntar hay que saludar, y a una desconocida se le habla de vous.",
+      "needsClue": "fleuriste",
+      "gate": {
+        "type": "order",
+        "prompt": "Ordena la pregunta para la florista.",
+        "answer": "Bonjour madame, est-ce que vous connaissez monsieur Paulin ?",
+        "tr": "Buenos días, señora, ¿conoce usted al señor Paulin?",
+        "hint": "Empieza por el saludo; «est-ce que» abre la pregunta.",
+        "tags": ["questions", "vous"],
+        "onFail": "La florista te mira sin entender. Karim lo repite despacio: «Bonjour madame, est-ce que vous connaissez monsieur Paulin ?». Sonríe.",
+        "next": "s4b"
+      }
+    },
+    {
+      "id": "s4b",
+      "place": "Chez la fleuriste",
+      "kind": "dialogue",
+      "lines": [
+        { "who": "elodie", "fr": "Oui, bien sûr. Il est à Paris pour un concours." },
+        { "who": "elodie", "fr": "Le concours du meilleur croissant !" },
+        { "who": "elodie", "fr": "Il rentre mercredi soir." },
+        { "who": "elodie", "fr": "Mais chut… il ne veut pas le dire. Il a peur de perdre." }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Où est monsieur Paulin ?",
+        "answer": "À Paris, pour un concours",
+        "options": ["À Paris, pour un concours", "À l'hôpital, il est malade", "Chez lui, il a vendu la boutique"],
+        "hint": "Escucha la primera frase de Élodie.",
+        "explain": "«Il est à Paris pour un concours»: está en París, en un concurso del mejor cruasán. Vuelve el miércoles por la noche.",
+        "tags": ["lieux"],
+        "onFail": "Élodie lo repite con paciencia: «Il est à Paris. Pour un concours. Le meilleur croissant !».",
+        "clue": "concours",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Rue d'Austerlitz, 10 h",
+      "kind": "document",
+      "intro": "Esperáis frente a la panadería. A las diez en punto llega un coche negro: un hombre de traje deja una tarjeta en el buzón y se va.",
+      "introNoClue": "No sabes a qué hora viene el hombre, pero Karim lo reconoce en una foto que hizo ayer para otra noticia. Volvéis a la panadería y encontráis su tarjeta en el buzón.",
+      "needsClue": "dix-heures",
+      "doc": {
+        "type": "Carte de visite",
+        "text": "SAÔNE HORIZON\nPatrimoine & Immobilier\nNous achetons les ateliers anciens de la Croix-Rousse.\nContactez-nous."
+      },
+      "highlights": [
+        { "text": "Nous achetons les ateliers anciens de la Croix-Rousse", "clue": "saone-horizon" }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que Saône Horizon achète ?",
+        "answer": "Des ateliers anciens",
+        "options": ["Des ateliers anciens", "Des croissants", "Des voitures noires"],
+        "hint": "«Acheter» es «comprar». Mira qué va detrás de «Nous achetons».",
+        "explain": "La empresa compra talleres antiguos del barrio. Eso explica las fotos, pero no prueba que Paulin venda.",
+        "tags": ["present"],
+        "onFail": "Karim lee la tarjeta en voz alta y subraya «ateliers anciens» con el dedo: los viejos talleres de la colina.",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "La rédaction, 11 h 45",
+      "kind": "article",
+      "intro": "De vuelta en la redacción. Escribe solo lo que has comprobado: el titular y las frases que entran en la nota.",
+      "headline": {
+        "answer": "La boulangerie Paulin n'est pas fermée : réouverture jeudi",
+        "tiles": ["La", "boulangerie", "Paulin", "n'est", "pas", "fermée", ":", "réouverture", "jeudi"]
+      },
+      "facts": [
+        { "id": "f1", "fr": "La boulangerie rouvre jeudi à 7 h.", "verified": true, "required": true },
+        { "id": "f2", "fr": "Un homme de la société Saône Horizon a laissé sa carte.", "verified": true },
+        { "id": "f3", "fr": "M. Paulin participe à un concours à Paris.", "verified": true, "sensitive": true },
+        { "id": "f4", "fr": "La boulangerie est vendue.", "verified": false }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "fleuriste": { "fr": "La fleuriste sait quelque chose.", "es": "La florista de al lado sabe algo." },
+    "jeudi": { "fr": "Réouverture jeudi à 7 h.", "es": "Reabre el jueves a las 7." },
+    "dix-heures": { "fr": "L'homme vient vers dix heures.", "es": "El hombre de traje viene hacia las diez." },
+    "concours": { "fr": "Paulin est à Paris pour un concours.", "es": "Paulin está en París en un concurso." },
+    "saone-horizon": { "fr": "Saône Horizon achète des ateliers anciens.", "es": "Saône Horizon compra talleres antiguos." }
+  },
+  "ending": {
+    "base": "El jueves a las siete Paulin levanta la persiana con el segundo premio del concurso colgado en el escaparate.",
+    "discreet": "Te da las gracias por no haber contado lo del concurso antes de tiempo: «Merci, tu es discret, toi».",
+    "indiscreet": "Lee tu nota y suspira: «Tout le quartier savait pour le concours… Enfin, c'est fait». Aun así, te invita a un cruasán.",
+    "rumour": "Al día siguiente el diario publica una rectificación: la panadería no estaba vendida. Hélène te recuerda que un rumor no es una fuente.",
+    "card": "Cuando ve la tarjeta de Saône Horizon se pone serio: «Ils viennent aussi chez moi, maintenant ?»."
+  },
+  "rewards": {
+    "tutoiement": ["paulin"],
+    "notebookPage": {
+      "id": "p1",
+      "intro": "Esa tarde abres el cajón bloqueado de tu mesa con una llave que Paulin reconoce: era de Mireille Vasseur, la periodista que ocupaba tu sitio. «Elle achetait son pain ici tous les jours». Dentro hay un cuaderno con páginas arrancadas. Solo una se lee:",
+      "text": "Paulin – rue d'Austerlitz – S.H. ??"
+    },
+    "unlocks": [],
+    "vocab": [
+      ["fermé", "cerrado"], ["la réouverture", "la reapertura"], ["à côté", "al lado"], ["la fleuriste", "la florista"],
+      ["le voisin", "el vecino"], ["le costume", "el traje"], ["garé", "aparcado"], ["un concours", "un concurso"],
+      ["rentrer", "volver (a casa)"], ["malade", "enfermo"], ["la carte de visite", "la tarjeta de visita"],
+      ["l'atelier", "el taller"], ["acheter", "comprar"], ["une rumeur", "un rumor"], ["la commande", "el pedido"]
+    ]
+  }
+}
