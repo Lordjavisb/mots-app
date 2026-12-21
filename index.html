@@ -72,7 +72,8 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);b
 /* Lecciones */
 #view-lessons{--accent:#2F4B8C;--accent-soft:#E6EBF5}
 #view-cases{--accent:#8C3B2F;--accent-soft:#F5E6E3}
-.case-top .sub{font-size:13px}
+.case-top .sub{font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 8px}
+.d-empty{margin:8px 0 0 52px}
 .case-intro{font-size:15px;line-height:1.5;color:var(--muted);font-style:italic;margin:6px 0 0}
 .case-tip{margin-top:10px}
 .doc{background:#FFFBEF;border-style:dashed}
@@ -2465,6 +2466,7 @@ async function openCase(id) {
   window.scrollTo(0, 0);
 }
 function goScene(sceneId) {
+  if ($('#toastBtn').textContent === 'Cerrar') $('#toast').hidden = true;
   setCaseProg(C.cur, p => Object.assign(p, { scene: sceneId }));
   C.gate = null;
   if (sceneId === 'end') { finishCase(); return; }
@@ -2477,7 +2479,7 @@ function addClue(key) {
   setCaseProg(C.cur, p => { if (!p.clues.includes(key)) { p.clues.push(key); added = true; } return p; });
   if (added) {
     const cl = curCase().clues[key];
-    showToast('Nueva pista en la libreta: ' + (cl ? cl.es : key));
+    showToast('Nueva pista en la libreta: ' + (cl ? cl.es : key), null, null, 2600);
   }
   return added;
 }
@@ -2709,7 +2711,7 @@ function caseListHtml() {
       return `<button type="button" class="case-item${locked ? ' locked' : ''}" ${locked ? 'disabled' : `data-case="${esc(k.id)}"`}>
           <span class="ci-title" lang="fr">${esc(k.title)}</span><span class="sub">${esc(k.summary)}</span><span class="ci-state">${st}</span></button>`;
     }).join('');
-    return `<section class="district d-${esc(d.id)}"><div class="d-head"><span class="lvl-badge">${esc(d.level)}</span><div><h3 class="u-title" lang="fr">${esc(d.name)}</h3><p class="sub">${esc(d.blurb)}</p></div></div>${items}</section>`;
+    return `<section class="district d-${esc(d.id)}"><div class="d-head"><span class="lvl-badge">${esc(d.level)}</span><div><h3 class="u-title" lang="fr">${esc(d.name)}</h3><p class="sub">${esc(d.blurb)}</p></div></div>${items || '<p class="sub d-empty">Casos en preparación.</p>'}</section>`;
   }).join('');
   return `<p class="sub">Eres periodista en prácticas en <em>Le Courrier de Lyon</em>. Cada caso se resuelve entendiendo francés; cada barrio corresponde a un nivel.</p>
     ${districts}
@@ -2772,7 +2774,7 @@ $('#caseBox').addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.case) { openCase(t.dataset.case); return; }
-  if (t.dataset.hl) { if (!addClue(t.dataset.hl)) showToast('Esa pista ya está en la libreta.'); renderCases(); return; }
+  if (t.dataset.hl) { if (!addClue(t.dataset.hl)) showToast('Esa pista ya está en la libreta.', null, null, 2000); renderCases(); return; }
   const sc = C.phase === 'scene' ? curScene() : null;
   if (t.dataset.csay !== undefined && sc) { speak(t.dataset.csay === 'doc' ? sc.doc.text : sc.lines[+t.dataset.csay].fr, false, 'fr'); return; }
   if (t.dataset.cq !== undefined && sc) {
@@ -2813,8 +2815,10 @@ $('#caseBox').addEventListener('click', e => {
 });
 
 /* ---------- Aviso breve ---------- */
-function showToast(msg, action, fn) {
+function showToast(msg, action, fn, ms) {
   const t = $('#toast');
+  clearTimeout(showToast.timer);
+  if (ms) showToast.timer = setTimeout(() => { t.hidden = true; }, ms);
   $('#toastMsg').textContent = msg;
   const b = $('#toastBtn');
   b.textContent = action || 'Cerrar';
