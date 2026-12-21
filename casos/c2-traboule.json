@@ -4,14 +4,39 @@
   "district": "vieux-lyon",
   "title": "La traboule fermée",
   "premise": "Una de las traboules más visitadas del Vieux Lyon, la del n.º 9 de la rue des Trois-Maries, aparece cerrada con un candado nuevo. Esa noche una turista pierde allí su cámara y acusa a su hotel de no haberla avisado. El diario quiere saber quién ha cerrado un paso que se usaba desde hace siglos.",
-  "grammarTags": ["passe-compose", "imparfait", "pronoms", "politesse"],
+  "grammarTags": [
+    "passe-compose",
+    "imparfait",
+    "pronoms",
+    "politesse"
+  ],
   "start": "s1",
   "characters": {
-    "helene": { "name": "Hélène Dumas", "role": "Jefa de la sección local", "register": "vous" },
-    "karim": { "name": "Karim Benali", "role": "Fotógrafo del diario", "register": "tu" },
-    "lucas": { "name": "Lucas Moretti", "role": "Recepcionista del hotel", "register": "vous" },
-    "bastien": { "name": "M. Bastien", "role": "Vecino del Vieux Lyon", "register": "vous" },
-    "serveur": { "name": "Le serveur", "role": "Café Les Trois Cours", "register": "vous" }
+    "helene": {
+      "name": "Hélène Dumas",
+      "role": "Jefa de la sección local",
+      "register": "tu"
+    },
+    "karim": {
+      "name": "Karim Benali",
+      "role": "Fotógrafo del diario",
+      "register": "tu"
+    },
+    "lucas": {
+      "name": "Lucas Moretti",
+      "role": "Recepcionista del hotel",
+      "register": "vous"
+    },
+    "bastien": {
+      "name": "M. Bastien",
+      "role": "Vecino del Vieux Lyon",
+      "register": "vous"
+    },
+    "serveur": {
+      "name": "Le serveur",
+      "role": "Café Les Trois Cours",
+      "register": "vous"
+    }
   },
   "scenes": [
     {
@@ -21,21 +46,34 @@
       "intro": "Miércoles, 8:50. Hélène te reenvía el correo de una lectora con una sola línea: «Va voir ça avec Karim».",
       "doc": {
         "type": "Courriel",
-        "text": "Bonjour,\nJe m'appelle Ingrid, je suis en vacances à Lyon. Hier soir, je suis entrée dans la traboule de la rue des Trois-Maries avec un groupe. Il faisait nuit et il n'y avait pas de lumière. J'ai posé mon appareil photo sur un banc pour lire un panneau. Quand je suis revenue, la porte était fermée avec un cadenas et mon appareil n'était plus là. L'hôtel ne m'a rien dit ! C'est scandaleux.\nIngrid Halvorsen, Hôtel des Trois Cours"
+        "text": "Bonjour,\nJe m'appelle Ingrid, je suis en vacances à Lyon. Hier, vers 19 h, je suis entrée dans la traboule de la rue des Trois-Maries avec un groupe. Il faisait déjà nuit et il n'y avait pas de lumière. J'ai posé mon appareil photo sur un banc, dans la cour, et je suis repartie avec le groupe sans le reprendre. Quand je suis revenue le chercher, vers 22 h, la porte était fermée avec un cadenas. Je n'ai pas pu entrer, et l'hôtel ne m'a rien dit ! C'est scandaleux.\nIngrid Halvorsen, Hôtel des Trois Cours"
       },
       "highlights": [
-        { "text": "la porte était fermée avec un cadenas", "clue": "cadenas" },
-        { "text": "L'hôtel ne m'a rien dit", "clue": "hotel" }
+        {
+          "text": "la porte était fermée avec un cadenas",
+          "clue": "cadenas"
+        },
+        {
+          "text": "l'hôtel ne m'a rien dit",
+          "clue": "hotel"
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Quand Ingrid est revenue, qu'est-ce qui avait changé ?",
-        "answer": "La porte était fermée et l'appareil avait disparu",
-        "options": ["La porte était fermée et l'appareil avait disparu", "Il n'y avait pas de lumière", "Le groupe était déjà parti"],
+        "answer": "La porte était fermée avec un cadenas",
+        "options": [
+          "La porte était fermée avec un cadenas",
+          "Il n'y avait pas de lumière dans la cour",
+          "Le groupe était encore dans la traboule"
+        ],
         "hint": "El imparfait describe cómo estaba todo («il faisait nuit», «il n'y avait pas de lumière»). Busca lo que encontró distinto al volver.",
-        "explain": "La falta de luz era el decorado desde el principio. Lo nuevo al volver: la puerta cerrada con candado y la cámara desaparecida.",
-        "tags": ["imparfait", "passe-compose"],
-        "onFail": "Karim lee el correo por encima de tu hombro: «Il n'y avait pas de lumière, ça c'était déjà comme ça. Ce qui change, c'est la porte… et l'appareil».",
+        "explain": "La falta de luz era el decorado desde el principio (imparfait). Lo nuevo al volver a las 22 h: la puerta cerrada con candado. Ingrid no sabe si la cámara sigue dentro.",
+        "tags": [
+          "imparfait",
+          "passe-compose"
+        ],
+        "onFail": "Karim lee el correo por encima de tu hombro: «Il n'y avait pas de lumière, ça c'était déjà comme ça. Ce qui change, c'est le cadenas».",
         "next": "s2"
       }
     },
@@ -48,10 +86,17 @@
         "type": "choice",
         "prompt": "Comment est-ce que tu commences ?",
         "answer": "Bonjour monsieur, pourriez-vous m'aider ? Je suis journaliste au Courrier.",
-        "options": ["Bonjour monsieur, pourriez-vous m'aider ? Je suis journaliste au Courrier.", "Salut ! Tu peux m'aider ? C'est pour un article.", "Donnez-moi le registre de l'hôtel, s'il vous plaît."],
+        "options": [
+          "Bonjour monsieur, pourriez-vous m'aider ? Je suis journaliste au Courrier.",
+          "Salut ! Tu peux m'aider ? C'est pour un article sur la traboule, tu vois ?",
+          "Donnez-moi le registre de l'hôtel, s'il vous plaît. C'est pour le journal."
+        ],
         "hint": "Es un desconocido en su trabajo: vous y una petición cortés. El condicional («pourriez-vous») suaviza.",
         "explain": "Con un desconocido en su puesto de trabajo se usa vous; «pourriez-vous» es la forma más cortés de pedir ayuda.",
-        "tags": ["politesse", "conditionnel"],
+        "tags": [
+          "politesse",
+          "conditionnel"
+        ],
         "onFail": "Lucas levanta una ceja y responde seco: «Je vous écoute». Tarda un poco más en sacar el registro; habrá que ganárselo.",
         "next": "s3"
       }
@@ -66,19 +111,33 @@
         "text": "18 h 40 : M. Ravel (syndic de l'immeuble) téléphone. La traboule ferme à 20 h à partir d'aujourd'hui. Prévenir les clients.\n19 h 15 : affiche posée à l'accueil.\n22 h 30 : Mme Halvorsen demande la clé de la traboule. On ne l'a pas."
       },
       "highlights": [
-        { "text": "M. Ravel (syndic de l'immeuble)", "clue": "syndic" },
-        { "text": "La traboule ferme à 20 h à partir d'aujourd'hui", "clue": "vingt-heures" }
+        {
+          "text": "M. Ravel (syndic de l'immeuble)",
+          "clue": "syndic"
+        },
+        {
+          "text": "La traboule ferme à 20 h à partir d'aujourd'hui",
+          "clue": "vingt-heures"
+        }
       ],
       "gate": {
         "type": "gap",
         "prompt": "Escribe la hora tal como aparece en el registro.",
         "sentence": "Le syndic a téléphoné à ___.",
         "answer": "18 h 40",
-        "accept": ["18h40", "18 h 40", "18:40", "dix-huit heures quarante"],
+        "accept": [
+          "18h40",
+          "18 h 40",
+          "18:40",
+          "dix-huit heures quarante"
+        ],
         "tr": "El administrador llamó a las ___.",
         "hint": "Es la primera línea del registro.",
         "explain": "El administrador avisó a las 18:40 de que la traboule cerraría a las 20:00 desde ese mismo día: el cierre se decidió con menos de una hora y media de margen.",
-        "tags": ["heures", "passe-compose"],
+        "tags": [
+          "heures",
+          "passe-compose"
+        ],
         "onFail": "Lucas pone el dedo en la primera línea: «Dix-huit heures quarante. C'est là».",
         "next": "s3b"
       }
@@ -88,14 +147,34 @@
       "place": "Hôtel des Trois Cours, réception",
       "kind": "dialogue",
       "lines": [
-        { "who": "lucas", "fr": "Nous avons mis une affiche à l'accueil à sept heures et quart." },
-        { "who": "lucas", "fr": "Mais Mme Halvorsen est sortie vers six heures. Elle ne l'a pas vue." },
-        { "who": "lucas", "fr": "Personne n'a menti. Mais personne n'a bien prévenu, c'est vrai." }
+        {
+          "who": "lucas",
+          "fr": "Nous avons mis une affiche à l'accueil à sept heures et quart."
+        },
+        {
+          "who": "lucas",
+          "fr": "Mais Mme Halvorsen est sortie vers six heures. Elle ne l'a pas vue."
+        },
+        {
+          "who": "lucas",
+          "fr": "Personne n'a menti. Mais personne n'a bien prévenu, c'est vrai."
+        }
       ],
       "questions": [
-        { "ask": "Qui a fermé la porte avec le cadenas ?", "answer": "Le syndic, je pense. Ou le nouveau propriétaire. L'immeuble a été vendu cet automne." , "clue": "vendu" },
-        { "ask": "Vous avez la clé de la traboule ?", "answer": "Non, nous ne l'avons jamais eue. La traboule n'appartient pas à l'hôtel." },
-        { "ask": "Quelqu'un a trouvé un appareil photo ?", "answer": "Pas ici. Demandez dans la cour, il y a toujours M. Bastien sur son banc." , "clue": "bastien" }
+        {
+          "ask": "Qui a fermé la porte avec le cadenas ?",
+          "answer": "Le syndic, je pense. Ou le nouveau propriétaire. L'immeuble a été vendu cet automne.",
+          "clue": "vendu"
+        },
+        {
+          "ask": "Vous avez la clé de la traboule ?",
+          "answer": "Non, nous ne l'avons jamais eue. La traboule n'appartient pas à l'hôtel."
+        },
+        {
+          "ask": "Quelqu'un a trouvé un appareil photo ?",
+          "answer": "Pas ici. Demandez dans la cour, il y a toujours M. Bastien sur son banc.",
+          "clue": "bastien"
+        }
       ],
       "minQuestions": 1,
       "next": "s4"
@@ -107,19 +186,35 @@
       "listenOnly": true,
       "intro": "Junto a la puerta cerrada, un vecino mayor toma el sol en un banco. Habla bajo y no repite las cosas dos veces… salvo que se lo pidas.",
       "lines": [
-        { "who": "bastien", "fr": "Avant, la porte restait toujours ouverte. Les enfants passaient par là pour aller à l'école." },
-        { "who": "bastien", "fr": "Hier soir, j'ai vu un jeune homme avec un appareil photo. Il l'a donné au café d'en face." },
-        { "who": "bastien", "fr": "Après, un monsieur est venu avec un cadenas. Il a fermé la porte sans regarder dans la cour." }
+        {
+          "who": "bastien",
+          "fr": "Avant, la porte restait toujours ouverte. Les enfants passaient par là pour aller à l'école."
+        },
+        {
+          "who": "bastien",
+          "fr": "Hier soir, avant la fermeture, j'ai vu un jeune homme prendre un appareil photo sur le banc. Il l'a apporté au café d'en face."
+        },
+        {
+          "who": "bastien",
+          "fr": "Après, un monsieur est venu avec un cadenas. Il a fermé la porte sans regarder dans la cour."
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Où est l'appareil d'Ingrid ?",
         "answer": "Au café d'en face",
-        "options": ["Au café d'en face", "Chez le syndic", "Dans la traboule fermée"],
-        "hint": "Escucha la segunda intervención: «il l'a donné au…». «L'» es la cámara.",
-        "explain": "«Il l'a donné au café d'en face»: el pronombre l' sustituye a «l'appareil». Un joven la encontró y la dejó en el café de enfrente.",
-        "tags": ["pronoms", "comprehension-orale"],
-        "onFail": "M. Bastien te mira divertido y lo repite despacio, señalando con el bastón: «Le jeune homme… l'appareil… il l'a donné au café. Là, en face».",
+        "options": [
+          "Au café d'en face",
+          "Chez le syndic",
+          "Dans la traboule fermée"
+        ],
+        "hint": "Escucha la segunda intervención: «il l'a apporté au…». «L'» es la cámara.",
+        "explain": "«Il l'a apporté au café d'en face»: el pronombre l' sustituye a «l'appareil». Un joven la cogió del banco antes del cierre y la llevó al café de enfrente.",
+        "tags": [
+          "pronoms",
+          "comprehension-orale"
+        ],
+        "onFail": "M. Bastien lo repite despacio, señalando con el bastón: «Le jeune homme… l'appareil… il l'a apporté au café. Là, en face».",
         "clue": "cafe",
         "next": "s5"
       }
@@ -137,7 +232,10 @@
         "answer": "Excusez-moi, quelqu'un vous a laissé un appareil photo hier soir ?",
         "tr": "Perdone, ¿alguien le dejó una cámara de fotos anoche?",
         "hint": "«Vous» va delante del verbo: «quelqu'un vous a laissé…».",
-        "tags": ["pronoms", "questions"],
+        "tags": [
+          "pronoms",
+          "questions"
+        ],
         "onFail": "El camarero frunce el ceño, pero Karim lo arregla: «Un appareil photo, hier soir, quelqu'un vous l'a laissé ?».",
         "next": "s5b"
       }
@@ -147,17 +245,30 @@
       "place": "Café Les Trois Cours",
       "kind": "dialogue",
       "lines": [
-        { "who": "serveur", "fr": "Ah oui ! Un étudiant me l'a apporté vers onze heures. Il l'a trouvé sur un banc, dans la cour." },
-        { "who": "serveur", "fr": "Je l'ai mis dans le tiroir. La dame peut passer le chercher quand elle veut." }
+        {
+          "who": "serveur",
+          "fr": "Ah oui ! Un étudiant me l'a apporté vers sept heures et demie. Il l'a trouvé sur un banc, dans la cour."
+        },
+        {
+          "who": "serveur",
+          "fr": "Je l'ai mis dans le tiroir. Son propriétaire peut passer le chercher quand il veut."
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Qu'est-ce qui s'est passé avec l'appareil ?",
         "answer": "Un étudiant l'a trouvé et l'a apporté au café",
-        "options": ["Un étudiant l'a trouvé et l'a apporté au café", "Quelqu'un l'a volé dans la cour", "Le syndic l'a gardé"],
+        "options": [
+          "Un étudiant l'a trouvé et l'a apporté au café",
+          "Quelqu'un l'a volé sur le banc pendant la nuit",
+          "Le syndic l'a gardé quand il a fermé la porte"
+        ],
         "hint": "«Me l'a apporté»: alguien se lo trajo al camarero.",
         "explain": "Nadie robó nada: un estudiante la encontró en el banco del patio y la llevó al café, donde está guardada en un cajón.",
-        "tags": ["pronoms", "passe-compose"],
+        "tags": [
+          "pronoms",
+          "passe-compose"
+        ],
         "onFail": "El camarero abre el cajón y te enseña la cámara: «Personne ne l'a volé. Un étudiant me l'a apporté».",
         "clue": "appareil-retrouve",
         "next": "s6"
@@ -173,8 +284,14 @@
         "text": "Madame, Monsieur,\nLe nouveau propriétaire de l'immeuble a demandé la fermeture de la traboule le soir pour des raisons de sécurité. Des travaux de rénovation vont commencer en janvier. La convention avec la Ville permet le passage de 8 h à 20 h.\nCordialement,\nP. Ravel, syndic"
       },
       "highlights": [
-        { "text": "Le nouveau propriétaire de l'immeuble a demandé la fermeture", "clue": "proprietaire" },
-        { "text": "Des travaux de rénovation vont commencer en janvier", "clue": "travaux" }
+        {
+          "text": "Le nouveau propriétaire de l'immeuble a demandé la fermeture",
+          "clue": "proprietaire"
+        },
+        {
+          "text": "Des travaux de rénovation vont commencer en janvier",
+          "clue": "travaux"
+        }
       ],
       "gate": {
         "type": "gap",
@@ -184,7 +301,9 @@
         "tr": "El propietario ha pedido el cierre de la traboule por la noche.",
         "hint": "Verbo «demander», con el auxiliar «avoir».",
         "explain": "Demander forma el passé composé con avoir: «il a demandé». Es la misma forma que usa el administrador en su correo.",
-        "tags": ["passe-compose"],
+        "tags": [
+          "passe-compose"
+        ],
         "onFail": "Karim señala el correo: «C'est écrit là : a demandé».",
         "next": "s7"
       }
@@ -193,22 +312,31 @@
       "id": "s7",
       "place": "La rédaction",
       "kind": "document",
-      "intro": "¿Quién es ese «nuevo propietario»? Karim consulta el registro de la propiedad y te pasa la ficha del edificio.",
+      "intro": "¿Quién es ese «nuevo propietario»? Karim cruza el registro de la propiedad con los estatutos que las sociedades depositan en el greffe y te pasa sus notas.",
       "doc": {
-        "type": "Fiche du registre foncier",
+        "type": "Notes de Karim — fichier immobilier et statuts au greffe",
         "text": "Immeuble : 9, rue des Trois-Maries, Lyon 5e.\nPropriétaire actuel : SCI Trois-Maries.\nAssocié unique : Saône Horizon SAS.\nDate de la vente : 12 septembre.\nPropriétaire précédent : indivision Mercier."
       },
       "highlights": [
-        { "text": "Associé unique : Saône Horizon SAS", "clue": "saone-horizon" }
+        {
+          "text": "Associé unique : Saône Horizon SAS",
+          "clue": "saone-horizon"
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Qui est le nouveau propriétaire de l'immeuble ?",
         "answer": "Une société qui appartient à Saône Horizon",
-        "options": ["Une société qui appartient à Saône Horizon", "La famille Mercier", "La Ville de Lyon"],
+        "options": [
+          "Une société qui appartient à Saône Horizon",
+          "La famille Mercier, qui a gardé l'immeuble",
+          "La Ville de Lyon, qui gère les traboules"
+        ],
         "hint": "Mira el «propriétaire actuel» y quién es su «associé unique».",
         "explain": "El propietario es la SCI Trois-Maries, cuyo único socio es Saône Horizon: la misma empresa que dejó su tarjeta en la panadería de Paulin.",
-        "tags": ["comprehension-ecrite"],
+        "tags": [
+          "comprehension-ecrite"
+        ],
         "onFail": "Karim subraya dos líneas: «Propriétaire : SCI Trois-Maries. Associé unique : Saône Horizon. Ça te dit quelque chose ?».",
         "clue": "saone-horizon",
         "next": "s8"
@@ -221,54 +349,205 @@
       "intro": "Hélène quiere la nota antes de las seis. Solo lo comprobado: el titular y las frases que entran.",
       "headline": {
         "answer": "Vieux Lyon : la traboule des Trois-Maries fermera chaque soir à 20 h",
-        "tiles": ["Vieux", "Lyon", ":", "la", "traboule", "des", "Trois-Maries", "fermera", "chaque", "soir", "à", "20", "h"]
+        "tiles": [
+          "Vieux",
+          "Lyon",
+          ":",
+          "la",
+          "traboule",
+          "des",
+          "Trois-Maries",
+          "fermera",
+          "chaque",
+          "soir",
+          "à",
+          "20",
+          "h"
+        ]
       },
       "facts": [
-        { "id": "f1", "fr": "La traboule est désormais fermée de 20 h à 8 h.", "verified": true, "required": true },
-        { "id": "f2", "fr": "L'immeuble appartient depuis septembre à une société de Saône Horizon.", "verified": true },
-        { "id": "f3", "fr": "Des travaux de rénovation doivent commencer en janvier.", "verified": true },
-        { "id": "f4", "fr": "Ingrid Halvorsen, cliente de l'Hôtel des Trois Cours, a perdu son appareil photo.", "verified": true, "sensitive": true },
-        { "id": "f5", "fr": "Une touriste a été volée dans la traboule.", "verified": false }
+        {
+          "id": "f1",
+          "fr": "La traboule est désormais fermée de 20 h à 8 h.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "L'immeuble appartient depuis septembre à une société de Saône Horizon.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "Des travaux de rénovation doivent commencer en janvier.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Ingrid Halvorsen, cliente de l'Hôtel des Trois Cours, a perdu son appareil photo.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Une touriste s'est fait voler son appareil dans la traboule.",
+          "verified": false
+        }
       ],
       "next": "end"
     }
   ],
   "clues": {
-    "cadenas": { "fr": "La porte a été fermée avec un cadenas neuf.", "es": "La puerta se cerró con un candado nuevo." },
-    "hotel": { "fr": "Ingrid accuse l'hôtel de ne pas l'avoir prévenue.", "es": "Ingrid acusa al hotel de no avisarla." },
-    "syndic": { "fr": "M. Ravel est le syndic de l'immeuble.", "es": "M. Ravel administra la finca." },
-    "vingt-heures": { "fr": "La traboule ferme à 20 h depuis mardi.", "es": "La traboule cierra a las 20:00 desde el martes." },
-    "vendu": { "fr": "L'immeuble a été vendu cet automne.", "es": "El edificio se vendió este otoño." },
-    "bastien": { "fr": "M. Bastien passe ses journées sur le banc.", "es": "M. Bastien pasa el día en el banco del patio." },
-    "cafe": { "fr": "L'appareil a été donné au café d'en face.", "es": "La cámara se dejó en el café de enfrente." },
-    "appareil-retrouve": { "fr": "Un étudiant a trouvé l'appareil : il n'y a pas eu de vol.", "es": "Un estudiante encontró la cámara: no hubo robo." },
-    "proprietaire": { "fr": "Le nouveau propriétaire a demandé la fermeture.", "es": "El nuevo propietario pidió el cierre." },
-    "travaux": { "fr": "Des travaux commencent en janvier.", "es": "Hay obras previstas en enero." },
-    "saone-horizon": { "fr": "L'immeuble appartient à une société de Saône Horizon.", "es": "El edificio es de una sociedad de Saône Horizon." }
+    "cadenas": {
+      "fr": "La porte a été fermée avec un cadenas neuf.",
+      "es": "La puerta se cerró con un candado nuevo."
+    },
+    "hotel": {
+      "fr": "Ingrid accuse l'hôtel de ne pas l'avoir prévenue.",
+      "es": "Ingrid acusa al hotel de no avisarla."
+    },
+    "syndic": {
+      "fr": "M. Ravel est le syndic de l'immeuble.",
+      "es": "M. Ravel administra la finca."
+    },
+    "vingt-heures": {
+      "fr": "La traboule ferme à 20 h depuis mardi.",
+      "es": "La traboule cierra a las 20:00 desde el martes."
+    },
+    "vendu": {
+      "fr": "L'immeuble a été vendu cet automne.",
+      "es": "El edificio se vendió este otoño."
+    },
+    "bastien": {
+      "fr": "M. Bastien passe ses journées sur le banc.",
+      "es": "M. Bastien pasa el día en el banco del patio."
+    },
+    "cafe": {
+      "fr": "L'appareil a été donné au café d'en face.",
+      "es": "La cámara se dejó en el café de enfrente."
+    },
+    "appareil-retrouve": {
+      "fr": "Un étudiant a trouvé l'appareil : il n'y a pas eu de vol.",
+      "es": "Un estudiante encontró la cámara: no hubo robo."
+    },
+    "proprietaire": {
+      "fr": "Le nouveau propriétaire a demandé la fermeture.",
+      "es": "El nuevo propietario pidió el cierre."
+    },
+    "travaux": {
+      "fr": "Des travaux commencent en janvier.",
+      "es": "Hay obras previstas en enero."
+    },
+    "saone-horizon": {
+      "fr": "L'immeuble appartient à une société de Saône Horizon.",
+      "es": "El edificio es de una sociedad de Saône Horizon."
+    }
   },
   "ending": {
     "base": "Ingrid recoge su cámara en el café y deja una reseña amable del hotel: «Personnel attentionné, même quand la ville ferme ses portes». Lucas te llama para darte las gracias.",
     "discreet": "No has publicado el nombre de Ingrid: una turista que perdió una cámara no necesitaba salir en el periódico. Lucas lo agradece: «Tu as été correct. Repasse quand tu veux».",
     "indiscreet": "Ingrid escribe molesta al diario: no quería que su nombre apareciera en una noticia sobre una cámara que nunca le robaron. Lucas te sigue atendiendo, pero con más reserva.",
     "rumour": "Al día siguiente el diario rectifica: no hubo ningún robo. Hélène te lo recuerda sin levantar la voz: «Perdu n'est pas volé».",
-    "ifFact": { "f2": "Hélène lee la nota dos veces y se queda mirando el nombre de Saône Horizon: «Encore eux ? Note ça quelque part»." },
-    "ifClue": { "saone-horizon": "En el cuaderno de Mireille, debajo de «S.H. ??», escribes: «Saône Horizon — Trois-Maries, septembre»." }
+    "ifFact": {
+      "f2": "Hélène lee la nota dos veces y se queda mirando el nombre de Saône Horizon: «Encore eux ? Note ça quelque part»."
+    },
+    "ifClue": {
+      "saone-horizon": "En el cuaderno de Mireille, debajo de «S.H. ??», escribes: «Saône Horizon — Trois-Maries, septembre»."
+    }
   },
   "rewards": {
-    "tutoiement": ["lucas"],
+    "tutoiement": [
+      "lucas"
+    ],
     "notebookPage": {
       "id": "p2",
       "intro": "Cuando volvéis a devolver la cámara, M. Bastien te para: «Vous êtes du Courrier ? La journaliste aux cheveux gris, il y a deux ans, posait les mêmes questions». Saca de la cartera una hoja doblada que ella olvidó en el café. Es una página del cuaderno:",
       "text": "Traboules – S.H. ?\n✗ rue du Bœuf (2018)\n✗ quai Romain-Rolland (2018)\n✗ rue Juiverie (2019)\n· 9, rue des Trois-Maries\n· rue Saint-Jean"
     },
-    "unlocks": ["c3-pasteur"],
+    "unlocks": [
+      "c3-pasteur"
+    ],
     "vocab": [
-      ["la traboule", "pasaje que atraviesa edificios (Lyon)"], ["la cour", "el patio"], ["le cadenas", "el candado"],
-      ["le syndic", "el administrador de fincas"], ["le propriétaire", "el propietario"], ["l'immeuble", "el edificio"],
-      ["les travaux", "las obras"], ["prévenir", "avisar"], ["l'accueil", "la recepción"], ["l'affiche", "el cartel"],
-      ["le registre", "el registro"], ["retrouver", "encontrar (algo perdido)"], ["le tiroir", "el cajón"],
-      ["le banc", "el banco (asiento)"], ["d'en face", "de enfrente"], ["à partir de", "a partir de"],
-      ["pourriez-vous", "¿podría usted?"], ["voler", "robar"], ["la vente", "la venta"], ["désormais", "a partir de ahora"]
+      [
+        "la traboule",
+        "pasaje que atraviesa edificios (Lyon)"
+      ],
+      [
+        "la cour",
+        "el patio"
+      ],
+      [
+        "le cadenas",
+        "el candado"
+      ],
+      [
+        "le syndic",
+        "el administrador de fincas"
+      ],
+      [
+        "le propriétaire",
+        "el propietario"
+      ],
+      [
+        "l'immeuble",
+        "el edificio"
+      ],
+      [
+        "les travaux",
+        "las obras"
+      ],
+      [
+        "prévenir",
+        "avisar"
+      ],
+      [
+        "l'accueil",
+        "la recepción"
+      ],
+      [
+        "l'affiche",
+        "el cartel"
+      ],
+      [
+        "le registre",
+        "el registro"
+      ],
+      [
+        "retrouver",
+        "encontrar (algo perdido)"
+      ],
+      [
+        "le tiroir",
+        "el cajón"
+      ],
+      [
+        "le banc",
+        "el banco (asiento)"
+      ],
+      [
+        "d'en face",
+        "de enfrente"
+      ],
+      [
+        "à partir de",
+        "a partir de"
+      ],
+      [
+        "pourriez-vous",
+        "¿podría usted?"
+      ],
+      [
+        "voler",
+        "robar"
+      ],
+      [
+        "la vente",
+        "la venta"
+      ],
+      [
+        "désormais",
+        "a partir de ahora"
+      ]
     ]
   }
 }

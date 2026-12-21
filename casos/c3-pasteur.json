@@ -4,16 +4,48 @@
   "district": "guillotiere",
   "title": "Les locataires de la rue Pasteur",
   "premise": "Los inquilinos de un edificio de la rue Pasteur llevan tres semanas sin calefacción. El propietario habla de una avería; la asociación de inquilinos, de una maniobra para vaciar el inmueble. Hélène quiere un reportaje equilibrado: las dos versiones y citas fieles.",
-  "grammarTags": ["discours-indirect", "subjonctif", "relatifs"],
+  "grammarTags": [
+    "discours-indirect",
+    "subjonctif",
+    "relatifs"
+  ],
   "start": "s1",
   "characters": {
-    "aicha": { "name": "Aïcha Traoré", "role": "Mediadora de la asociación de inquilinos", "register": "vous" },
-    "diallo": { "name": "M. Diallo", "role": "Inquilino, segundo piso", "register": "vous" },
-    "nguyen": { "name": "Mme Nguyen", "role": "Inquilina, primer piso", "register": "vous" },
-    "vautrin": { "name": "Thierry Vautrin", "role": "Gérant de la SCI Pasteur Patrimoine", "register": "vous" },
-    "nadia": { "name": "Nadia Roche", "role": "Capitana de policía", "register": "vous" },
-    "odile": { "name": "Odile Dubreuil", "role": "Inquilina, tercer piso", "register": "vous" },
-    "karim": { "name": "Karim Benali", "role": "Fotógrafo del diario", "register": "tu" }
+    "aicha": {
+      "name": "Aïcha Traoré",
+      "role": "Mediadora de la asociación de inquilinos",
+      "register": "vous"
+    },
+    "diallo": {
+      "name": "M. Diallo",
+      "role": "Inquilino, segundo piso",
+      "register": "vous"
+    },
+    "nguyen": {
+      "name": "Mme Nguyen",
+      "role": "Inquilina, primer piso",
+      "register": "vous"
+    },
+    "vautrin": {
+      "name": "Thierry Vautrin",
+      "role": "Gérant de la SCI Pasteur Patrimoine",
+      "register": "vous"
+    },
+    "nadia": {
+      "name": "Nadia Roche",
+      "role": "Capitana de policía",
+      "register": "vous"
+    },
+    "odile": {
+      "name": "Odile Dubreuil",
+      "role": "Inquilina, tercer piso",
+      "register": "vous"
+    },
+    "karim": {
+      "name": "Karim Benali",
+      "role": "Fotógrafo del diario",
+      "register": "tu"
+    }
   },
   "scenes": [
     {
@@ -22,10 +54,22 @@
       "kind": "dialogue",
       "intro": "Jueves, 19:00. Una docena de vecinos con abrigo dentro del local. Aïcha modera; tú tomas notas al fondo.",
       "lines": [
-        { "who": "aicha", "fr": "Il faut que chacun puisse parler. Monsieur Diallo, vous commencez ?" },
-        { "who": "diallo", "fr": "Le chauffage ne marche plus depuis le 2 novembre. Le gérant m'a dit que la pièce arriverait la semaine prochaine. Ça fait trois semaines." },
-        { "who": "nguyen", "fr": "Moi, on m'a proposé 2 000 euros pour que je parte avant février. Je n'avais rien demandé !" },
-        { "who": "aicha", "fr": "Nous exigeons que le propriétaire répare avant le 1er décembre. Sinon, nous saisirons la commission de conciliation." }
+        {
+          "who": "aicha",
+          "fr": "Il faut que chacun puisse parler. Monsieur Diallo, vous commencez ?"
+        },
+        {
+          "who": "diallo",
+          "fr": "Le chauffage ne marche plus depuis le 2 novembre. Le gérant m'a dit que la pièce arriverait la semaine prochaine. Ça fait trois semaines."
+        },
+        {
+          "who": "nguyen",
+          "fr": "Moi, on m'a proposé 2 000 euros pour que je parte avant février. Je n'avais rien demandé ! Le gérant est revenu trois fois ; je suis allée au commissariat."
+        },
+        {
+          "who": "aicha",
+          "fr": "Nous exigeons que le propriétaire répare avant le 1er décembre. Sinon, nous saisirons la commission de conciliation."
+        }
       ],
       "gate": {
         "type": "gap",
@@ -33,11 +77,15 @@
         "source": "« Le gérant m'a dit que la pièce arriverait la semaine prochaine. »",
         "sentence": "Selon M. Diallo, le gérant lui avait dit que la pièce arriverait la semaine ___.",
         "answer": "suivante",
-        "accept": ["d'après"],
+        "accept": [
+          "d'après"
+        ],
         "tr": "Según M. Diallo, el administrador le había dicho que la pieza llegaría a la semana ___.",
         "hint": "Al contar algo dicho en otro momento, «la semaine prochaine» cambia de referencia temporal.",
         "explain": "En estilo indirecto en pasado, «la semaine prochaine» pasa a «la semaine suivante» (o «d'après»): la referencia ya no es el momento en que hablas.",
-        "tags": ["discours-indirect"],
+        "tags": [
+          "discours-indirect"
+        ],
         "onFail": "Karim, al oído: «Tu racontes ça plus tard, donc ce n'est plus la semaine prochaine… c'est la semaine suivante».",
         "next": "s1b"
       }
@@ -51,10 +99,16 @@
         "type": "choice",
         "prompt": "Qu'est-ce que l'association exige ?",
         "answer": "Que le chauffage soit réparé avant le 1er décembre",
-        "options": ["Que le chauffage soit réparé avant le 1er décembre", "Que chaque locataire reçoive 2 000 euros", "Que le gérant soit remplacé"],
+        "options": [
+          "Que le chauffage soit réparé avant le 1er décembre",
+          "Que chaque locataire reçoive 2 000 euros",
+          "Que le gérant soit remplacé"
+        ],
         "hint": "Aïcha lo dice con «nous exigeons que…», que exige subjuntivo.",
         "explain": "«Nous exigeons que le propriétaire répare avant le 1er décembre»: piden la reparación con fecha límite y anuncian la comisión de conciliación si no llega.",
-        "tags": ["subjonctif"],
+        "tags": [
+          "subjonctif"
+        ],
         "onFail": "Aïcha corrige tu nota con amabilidad: «Non, l'argent, c'est ce qu'on a proposé à Mme Nguyen. Nous, nous exigeons que le chauffage soit réparé».",
         "next": "s2"
       }
@@ -69,17 +123,30 @@
         "text": "Chers locataires,\nSuite à la panne de la chaudière collective, dont la réparation nécessite une pièce introuvable, nous envisageons des travaux de rénovation globale de l'immeuble. Les locataires qui le souhaitent peuvent bénéficier d'une aide au relogement.\nNous vous remercions de votre compréhension.\nLe gérant, pour le compte de la SCI Pasteur Patrimoine"
       },
       "highlights": [
-        { "text": "nous envisageons des travaux de rénovation globale", "clue": "renovation" },
-        { "text": "pour le compte de la SCI Pasteur Patrimoine", "clue": "sci-pasteur" }
+        {
+          "text": "nous envisageons des travaux de rénovation globale",
+          "clue": "renovation"
+        },
+        {
+          "text": "pour le compte de la SCI Pasteur Patrimoine",
+          "clue": "sci-pasteur"
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "¿Qué sugiere la carta sin decirlo?",
         "answer": "Le propriétaire préfère que les locataires partent",
-        "options": ["Le propriétaire préfère que les locataires partent", "La chaudière sera réparée la semaine prochaine", "Les loyers vont baisser pendant l'hiver"],
+        "options": [
+          "Le propriétaire préfère que les locataires partent",
+          "La chaudière sera réparée la semaine prochaine",
+          "Les loyers vont baisser pendant l'hiver"
+        ],
         "hint": "No promete reparar. ¿Qué ofrece a quien «lo desee»?",
         "explain": "La carta no fija fecha de reparación, anuncia una reforma integral y ofrece ayuda para mudarse: sin decirlo, invita a irse.",
-        "tags": ["comprehension-ecrite", "relatifs"],
+        "tags": [
+          "comprehension-ecrite",
+          "relatifs"
+        ],
         "onFail": "Karim lee en voz alta: «Aide au relogement… Ils ne parlent pas de réparer, ils parlent de partir».",
         "next": "s3"
       }
@@ -88,24 +155,33 @@
       "id": "s3",
       "place": "La rédaction",
       "kind": "document",
-      "intro": "¿Quién está detrás de la SCI Pasteur Patrimoine? Karim busca en el registro mercantil.",
-      "introNoClue": "Karim ha fotografiado la carta del portal y busca en el registro mercantil la sociedad que la firma.",
+      "intro": "¿Quién está detrás de la SCI Pasteur Patrimoine? Karim consulta los estatutos que las sociedades depositan en el greffe del tribunal de comercio.",
+      "introNoClue": "Karim ha fotografiado la carta del portal y busca en el greffe los estatutos de la sociedad que la firma.",
       "needsClue": "sci-pasteur",
       "doc": {
-        "type": "Extrait du registre du commerce",
+        "type": "Statuts déposés au greffe — extraits",
         "text": "SCI Pasteur Patrimoine — Lyon 7e.\nObjet : acquisition et gestion d'immeubles.\nGérant : Thierry Vautrin.\nAssocié majoritaire : Saône Horizon SAS.\n\nSCI Trois-Maries — Lyon 5e.\nGérant : Thierry Vautrin.\nAssocié unique : Saône Horizon SAS."
       },
       "highlights": [
-        { "text": "Gérant : Thierry Vautrin", "clue": "meme-gerant" }
+        {
+          "text": "Gérant : Thierry Vautrin",
+          "clue": "meme-gerant"
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Qu'est-ce que les deux sociétés ont en commun ?",
         "answer": "Le même gérant et le même associé, Saône Horizon",
-        "options": ["Le même gérant et le même associé, Saône Horizon", "La même adresse dans le 7e", "Rien : ce sont deux sociétés différentes"],
+        "options": [
+          "Le même gérant et le même associé, Saône Horizon",
+          "La même adresse dans le 7e",
+          "Rien : ce sont deux sociétés différentes"
+        ],
         "hint": "Compara las líneas «Gérant» y «Associé» de las dos fichas.",
         "explain": "Las dos sociedades tienen el mismo gerente, Thierry Vautrin, y detrás de ambas está Saône Horizon: la empresa de la panadería y de la traboule.",
-        "tags": ["comprehension-ecrite"],
+        "tags": [
+          "comprehension-ecrite"
+        ],
         "onFail": "Karim pone las dos fichas una al lado de la otra: «Regarde le nom du gérant. Et l'associé…».",
         "clue": "meme-gerant",
         "next": "s4"
@@ -117,13 +193,29 @@
       "kind": "dialogue",
       "intro": "Llamas al gerente para tener su versión. Responde con frases medidas.",
       "lines": [
-        { "who": "vautrin", "fr": "Je comprends l'inquiétude des locataires. La chaudière a plus de trente ans et la pièce n'est plus fabriquée." },
-        { "who": "vautrin", "fr": "Nous avons proposé des chauffages d'appoint à ceux qui le souhaitaient." }
+        {
+          "who": "vautrin",
+          "fr": "Je comprends l'inquiétude des locataires. La chaudière a plus de trente ans et la pièce n'est plus fabriquée."
+        },
+        {
+          "who": "vautrin",
+          "fr": "Nous avons proposé des chauffages d'appoint à ceux qui le souhaitaient."
+        }
       ],
       "questions": [
-        { "ask": "Quand est-ce que le chauffage sera réparé ?", "answer": "Je ne peux pas vous donner de date. Cela dépend du fournisseur." },
-        { "ask": "Pourquoi proposer de l'argent aux locataires pour qu'ils partent ?", "answer": "Il ne s'agit pas de les faire partir. C'est une aide, pour ceux qui préféreraient être relogés pendant les travaux.", "clue": "aide-depart" },
-        { "ask": "Vous êtes aussi le gérant de la SCI Trois-Maries ?", "answer": "Je gère plusieurs sociétés, oui. Je ne vois pas le rapport avec la rue Pasteur." }
+        {
+          "ask": "Quand est-ce que le chauffage sera réparé ?",
+          "answer": "Je ne peux pas vous donner de date. Cela dépend du fournisseur."
+        },
+        {
+          "ask": "Pourquoi proposer de l'argent aux locataires pour qu'ils partent ?",
+          "answer": "Il ne s'agit pas de les faire partir. C'est une aide, pour ceux qui préféreraient être relogés pendant les travaux.",
+          "clue": "aide-depart"
+        },
+        {
+          "ask": "Vous êtes aussi le gérant de la SCI Trois-Maries ?",
+          "answer": "Je gère plusieurs sociétés, oui. Je ne vois pas le rapport avec la rue Pasteur."
+        }
       ],
       "minQuestions": 2,
       "next": "s5"
@@ -132,19 +224,32 @@
       "id": "s5",
       "place": "Commissariat du 7e",
       "kind": "dialogue",
-      "intro": "Mme Nguyen ha contado que fue a la comisaría por las presiones. Pides confirmación a la capitana Roche.",
+      "intro": "En la reunión, Mme Nguyen contó que fue a la comisaría por las visitas del gerente. Pides confirmación a la capitana Roche.",
       "lines": [
-        { "who": "nadia", "fr": "Je ne peux ni confirmer ni démentir l'existence d'une main courante." },
-        { "who": "nadia", "fr": "Ce que je peux vous dire, c'est que tout locataire qui s'estime harcelé a le droit de porter plainte." }
+        {
+          "who": "nadia",
+          "fr": "Je ne peux ni confirmer ni démentir l'existence d'une main courante."
+        },
+        {
+          "who": "nadia",
+          "fr": "Ce que je peux vous dire, c'est que tout locataire qui s'estime harcelé a le droit de porter plainte."
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Qu'est-ce que tu peux écrire ?",
         "answer": "La police rappelle que les locataires peuvent porter plainte",
-        "options": ["La police rappelle que les locataires peuvent porter plainte", "La police a confirmé une plainte contre le propriétaire", "La police enquête sur le gérant"],
+        "options": [
+          "La police rappelle que les locataires peuvent porter plainte",
+          "La police a confirmé une plainte contre le propriétaire",
+          "La police enquête sur le gérant"
+        ],
         "hint": "Solo puedes atribuirle lo que ha dicho. ¿Ha confirmado algo?",
         "explain": "La capitana no confirma ni desmiente nada: solo recuerda un derecho general. Atribuirle una denuncia o una investigación sería inventar.",
-        "tags": ["comprehension-orale", "discours-indirect"],
+        "tags": [
+          "comprehension-orale",
+          "discours-indirect"
+        ],
         "onFail": "Hélène, al leer tu borrador: «Elle n'a rien confirmé. Elle a rappelé un droit. Ce n'est pas la même chose».",
         "next": "s6"
       }
@@ -158,10 +263,16 @@
         "type": "choice",
         "prompt": "Comment est-ce que tu commences ?",
         "answer": "Bonjour madame, je ne veux pas vous déranger. Comment vivez-vous ces semaines sans chauffage ?",
-        "options": ["Bonjour madame, je ne veux pas vous déranger. Comment vivez-vous ces semaines sans chauffage ?", "Bonjour, vous avez signé pour partir ? On vous a proposé combien ?", "Salut ! Tu peux me raconter ce qui se passe ici ?"],
+        "options": [
+          "Bonjour madame, je ne veux pas vous déranger. Comment vivez-vous ces semaines sans chauffage ?",
+          "Bonjour, vous avez signé pour partir ? On vous a proposé combien d'argent, exactement ?",
+          "Salut ! Tu peux me raconter ce qui se passe dans cet immeuble ? C'est pour le Courrier."
+        ],
         "hint": "Una persona mayor, desconfiada: vous, una pregunta abierta y nada de presión.",
         "explain": "Una pregunta abierta sobre su situación, con vous y sin presionar, invita a hablar. Preguntar de entrada por dinero cierra puertas.",
-        "tags": ["politesse"],
+        "tags": [
+          "politesse"
+        ],
         "onFail": "Odile cierra la puerta sin decir nada. Al día siguiente Karim vuelve contigo con un ramo de la florista de la Croix-Rousse, y esta vez la cadena se descorre.",
         "next": "s6b"
       }
@@ -172,13 +283,30 @@
       "kind": "dialogue",
       "intro": "Un piso lleno de libros, con una manta sobre cada sillón. Odile te ofrece té.",
       "lines": [
-        { "who": "odile", "fr": "Mon mari, Henri, était expert du patrimoine. En 2019, il a rédigé un rapport sur les ateliers de canuts de la Croix-Rousse." },
-        { "who": "odile", "fr": "Une journaliste est venue me voir après sa mort. Elle m'a demandé si j'avais gardé ses brouillons." },
-        { "who": "odile", "fr": "Je lui ai dit que oui… et elle n'est jamais revenue." }
+        {
+          "who": "odile",
+          "fr": "Mon mari, Henri, était expert du patrimoine. En 2019, il a rédigé un rapport sur les ateliers de canuts de la Croix-Rousse."
+        },
+        {
+          "who": "odile",
+          "fr": "Il a découvert que la version publiée n'était pas la sienne. Il a écrit, il a protesté… puis il est tombé malade. Il est mort l'année suivante."
+        },
+        {
+          "who": "odile",
+          "fr": "Il y a deux ans, une journaliste est venue me voir. Elle m'a demandé si j'avais gardé ses brouillons. Je lui ai dit que oui… et elle n'est jamais revenue."
+        }
       ],
       "questions": [
-        { "ask": "Vous vous souvenez de son nom ?", "answer": "Mireille. Mireille Vasseur. Une femme aux cheveux gris, très polie.", "clue": "mireille" },
-        { "ask": "Vous avez encore les brouillons de votre mari ?", "answer": "Dans une boîte, au fond du placard. Personne ne les a jamais lus.", "clue": "brouillons" }
+        {
+          "ask": "Vous vous souvenez de son nom ?",
+          "answer": "Mireille. Mireille Vasseur. Une femme aux cheveux gris, très polie.",
+          "clue": "mireille"
+        },
+        {
+          "ask": "Vous avez encore les brouillons de votre mari ?",
+          "answer": "Dans une boîte, au fond du placard. Personne ne les a jamais lus.",
+          "clue": "brouillons"
+        }
       ],
       "minQuestions": 1,
       "gate": {
@@ -186,11 +314,18 @@
         "prompt": "Completa tu nota con el pronombre relativo adecuado.",
         "sentence": "C'est le rapport ___ Mireille parlait dans ses notes.",
         "answer": "dont",
-        "options": ["dont", "que", "qui", "où"],
+        "options": [
+          "dont",
+          "que",
+          "qui",
+          "où"
+        ],
         "tr": "Es el informe del que Mireille hablaba en sus notas.",
         "hint": "Se dice «parler de quelque chose».",
         "explain": "«Dont» sustituye a un complemento con «de»: parler de ce rapport → le rapport dont elle parlait.",
-        "tags": ["relatifs"],
+        "tags": [
+          "relatifs"
+        ],
         "onFail": "Odile sonríe, antigua profesora: «On parle de quelque chose… donc c'est le rapport dont elle parlait».",
         "next": "s7"
       }
@@ -202,51 +337,193 @@
       "intro": "Hélène quiere un reportaje equilibrado: la voz de los inquilinos, la del propietario y nada que no puedas sostener.",
       "headline": {
         "answer": "Rue Pasteur : trois semaines sans chauffage, les locataires s'inquiètent",
-        "tiles": ["Rue", "Pasteur", ":", "trois", "semaines", "sans", "chauffage,", "les", "locataires", "s'inquiètent"]
+        "tiles": [
+          "Rue",
+          "Pasteur",
+          ":",
+          "trois",
+          "semaines",
+          "sans",
+          "chauffage,",
+          "les",
+          "locataires",
+          "s'inquiètent"
+        ]
       },
       "facts": [
-        { "id": "f1", "fr": "Les locataires sont sans chauffage depuis le 2 novembre.", "verified": true, "required": true },
-        { "id": "f2", "fr": "Selon le gérant, la pièce de la chaudière n'est plus fabriquée.", "verified": true },
-        { "id": "f3", "fr": "Une locataire affirme qu'on lui a proposé 2 000 euros pour partir.", "verified": true },
-        { "id": "f4", "fr": "La SCI propriétaire a le même gérant que celle qui a fermé la traboule des Trois-Maries.", "verified": true },
-        { "id": "f5", "fr": "Odile Dubreuil, 78 ans, veuve d'un expert du patrimoine, vit seule au troisième étage.", "verified": true, "sensitive": true },
-        { "id": "f6", "fr": "La police enquête sur le propriétaire.", "verified": false }
+        {
+          "id": "f1",
+          "fr": "Les locataires sont sans chauffage depuis le 2 novembre.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Selon le gérant, la pièce de la chaudière n'est plus fabriquée.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "Une locataire affirme qu'on lui a proposé 2 000 euros pour partir.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "La SCI propriétaire a le même gérant que celle qui a fermé la traboule des Trois-Maries.",
+          "verified": true
+        },
+        {
+          "id": "f5",
+          "fr": "Odile Dubreuil, 78 ans, veuve d'un expert du patrimoine, vit seule au troisième étage.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f6",
+          "fr": "La police enquête sur le propriétaire.",
+          "verified": false
+        }
       ],
       "next": "end"
     }
   ],
   "clues": {
-    "renovation": { "fr": "Le propriétaire envisage une rénovation globale.", "es": "El propietario plantea una reforma integral." },
-    "sci-pasteur": { "fr": "La lettre est signée pour la SCI Pasteur Patrimoine.", "es": "La carta la firma la SCI Pasteur Patrimoine." },
-    "meme-gerant": { "fr": "Thierry Vautrin gère la SCI Pasteur et la SCI Trois-Maries.", "es": "Thierry Vautrin gestiona la SCI Pasteur y la SCI Trois-Maries." },
-    "aide-depart": { "fr": "Le gérant parle d'« aide » et non de départ.", "es": "El gerente lo llama «ayuda», no salida." },
-    "mireille": { "fr": "Mireille Vasseur est venue voir Odile.", "es": "Mireille Vasseur visitó a Odile." },
-    "brouillons": { "fr": "Les brouillons d'Henri Dubreuil existent encore.", "es": "Los borradores de Henri Dubreuil siguen existiendo." }
+    "renovation": {
+      "fr": "Le propriétaire envisage une rénovation globale.",
+      "es": "El propietario plantea una reforma integral."
+    },
+    "sci-pasteur": {
+      "fr": "La lettre est signée pour la SCI Pasteur Patrimoine.",
+      "es": "La carta la firma la SCI Pasteur Patrimoine."
+    },
+    "meme-gerant": {
+      "fr": "Thierry Vautrin gère la SCI Pasteur et la SCI Trois-Maries.",
+      "es": "Thierry Vautrin gestiona la SCI Pasteur y la SCI Trois-Maries."
+    },
+    "aide-depart": {
+      "fr": "Le gérant parle d'« aide » et non de départ.",
+      "es": "El gerente lo llama «ayuda», no salida."
+    },
+    "mireille": {
+      "fr": "Mireille Vasseur est venue voir Odile.",
+      "es": "Mireille Vasseur visitó a Odile."
+    },
+    "brouillons": {
+      "fr": "Les brouillons d'Henri Dubreuil existent encore.",
+      "es": "Los borradores de Henri Dubreuil siguen existiendo."
+    }
   },
   "ending": {
     "base": "Tras la publicación, el propietario encuentra de pronto la pieza: la calefacción vuelve el 28 de noviembre. Aïcha te escribe: «Merci pour l'article. Tu peux m'appeler Aïcha, hein».",
     "discreet": "No has puesto a Odile en el artículo. Ella lo agradece y, antes de que te vayas, te da una caja con los borradores de Henri.",
     "indiscreet": "Odile ve su nombre y su edad en el periódico y no te abre la puerta durante una semana. Al final te deja la caja de los borradores en recepción, sin nota.",
     "rumour": "El gerente exige una rectificación: ninguna investigación policial está abierta. Anne-Sophie Garnier, la abogada del diario, te recuerda que eso no se escribe sin fuente.",
-    "ifFact": { "f4": "Hélène cierra la puerta de su despacho: «Boulangerie, traboule, immeuble… Saône Horizon partout. On ouvre un dossier»." },
-    "ifClue": { "brouillons": "Los borradores de Henri están escritos en lenguaje técnico de patrimonio: necesitarás más nivel para leerlos." }
+    "ifFact": {
+      "f4": "Hélène cierra la puerta de su despacho: «Boulangerie, traboule, immeuble… Saône Horizon partout. On ouvre un dossier»."
+    },
+    "ifClue": {
+      "brouillons": "Los borradores de Henri están escritos en lenguaje técnico de patrimonio: necesitarás más nivel para leerlos."
+    }
   },
   "rewards": {
-    "tutoiement": ["aicha"],
+    "tutoiement": [
+      "aicha"
+    ],
     "notebookPage": {
       "id": "p3",
-      "intro": "Dentro de la caja de Odile, entre los borradores, hay una página arrancada del cuaderno de Mireille. Ella se la dejó como recibo y nunca volvió a buscarla:",
+      "intro": "Dentro de la caja de Odile, entre los borradores, hay una página arrancada del cuaderno de Mireille, con un número de teléfono al dorso. Se la dejó a Odile por si se decidía a enseñarle los papeles. Odile nunca llamó.",
       "text": "Rapport Dubreuil 2019 : la version publiée n'est pas l'originale.\nComparer p. 12."
     },
     "unlocks": [],
     "vocab": [
-      ["le locataire", "el inquilino"], ["le gérant", "el gerente, el administrador"], ["le loyer", "el alquiler"],
-      ["la chaudière", "la caldera"], ["la panne", "la avería"], ["la pièce", "la pieza (de recambio)"],
-      ["le relogement", "el realojo"], ["exiger", "exigir"], ["envisager", "plantearse, prever"],
-      ["harceler", "acosar"], ["porter plainte", "denunciar"], ["la main courante", "el registro de incidencias policial"],
-      ["démentir", "desmentir"], ["le brouillon", "el borrador"], ["rédiger", "redactar"], ["selon", "según"],
-      ["dont", "del que, cuyo"], ["suite à", "a raíz de"], ["pour le compte de", "en nombre de"],
-      ["s'estimer", "considerarse"], ["le chauffage d'appoint", "la estufa auxiliar"], ["saisir", "recurrir a (un organismo)"]
+      [
+        "le locataire",
+        "el inquilino"
+      ],
+      [
+        "le gérant",
+        "el gerente, el administrador"
+      ],
+      [
+        "le loyer",
+        "el alquiler"
+      ],
+      [
+        "la chaudière",
+        "la caldera"
+      ],
+      [
+        "la panne",
+        "la avería"
+      ],
+      [
+        "la pièce",
+        "la pieza (de recambio)"
+      ],
+      [
+        "le relogement",
+        "el realojo"
+      ],
+      [
+        "exiger",
+        "exigir"
+      ],
+      [
+        "envisager",
+        "plantearse, prever"
+      ],
+      [
+        "harceler",
+        "acosar"
+      ],
+      [
+        "porter plainte",
+        "denunciar"
+      ],
+      [
+        "la main courante",
+        "el registro de incidencias policial"
+      ],
+      [
+        "démentir",
+        "desmentir"
+      ],
+      [
+        "le brouillon",
+        "el borrador"
+      ],
+      [
+        "rédiger",
+        "redactar"
+      ],
+      [
+        "selon",
+        "según"
+      ],
+      [
+        "dont",
+        "del que, cuyo"
+      ],
+      [
+        "suite à",
+        "a raíz de"
+      ],
+      [
+        "pour le compte de",
+        "en nombre de"
+      ],
+      [
+        "s'estimer",
+        "considerarse"
+      ],
+      [
+        "le chauffage d'appoint",
+        "la estufa auxiliar"
+      ],
+      [
+        "saisir",
+        "recurrir a (un organismo)"
+      ]
     ]
   }
 }

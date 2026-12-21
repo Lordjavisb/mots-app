@@ -2495,7 +2495,8 @@ function tapText(text, highlights = []) {
     if (i >= 0) marks.push({ start: i, end: i + h.text.length, h });
   }
   marks.sort((a, b) => a.start - b.start);
-  const words = s => esc(s).replace(/[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*/g, w => `<span class="w" data-w="${w}">${w}</span>`);
+  const WORD = /([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*)/;
+  const words = s => s.split(WORD).map((t, i) => i % 2 ? `<span class="w" data-w="${esc(t)}">${esc(t)}</span>` : esc(t)).join('');
   let out = '', pos = 0;
   for (const m of marks) {
     if (m.start < pos) continue;
@@ -2510,6 +2511,7 @@ function tapText(text, highlights = []) {
 function lookupWord(w) {
   setLang('fr');
   setView('search');
+  if (w === w.toUpperCase()) w = w.toLowerCase();
   $('#q').value = w.replace(/^(?:[ldjmnstcq]|qu|jusqu|lorsqu|puisqu)['’]/i, '');
   doSearch();
 }
@@ -2578,7 +2580,15 @@ function checkGate() {
     st.typed = v;
     st.result = grade(v, { answer: g.answer, accept: g.accept || [], _id: 'case/' + C.cur + '/' + sc.id });
   }
-  if (st.result === 'ko') setCaseProg(C.cur, p => { p.fails++; return p; });
+  if (st.result === 'ko') {
+    const given = g.type === 'order' ? st.built.map(id => st.pool.find(x => x.id === id).w).join(g.tiles ? ' → ' : ' ') : (st.order ? st.choice : st.typed);
+    setCaseProg(C.cur, p => {
+      p.fails++;
+      p.mistakes = (p.mistakes || []).filter(m => m.scene !== sc.id);
+      p.mistakes.push({ scene: sc.id, prompt: g.prompt, sentence: g.sentence || '', answer: g.answer, explain: g.explain || '', given });
+      return p;
+    });
+  }
   if (g.clue && st.result !== 'ko') addClue(g.clue);
   renderCases();
 }
@@ -2626,7 +2636,7 @@ function finishCase() {
   const pr = s.progress[C.cur];
   Object.assign(pr, { done: true, stars, best: Math.max(pr.best || 0, stars), outcome: { headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
   const rw = c.rewards || {};
-  for (const who of rw.tutoiement || []) s.tu[who] = true;
+  if (!rumour) for (const who of rw.tutoiement || []) s.tu[who] = true;
   if (rw.notebookPage) s.notebook[rw.notebookPage.id] = { case: C.cur, intro: rw.notebookPage.intro, text: rw.notebookPage.text };
   saveCases(s);
   C.vocabAdded = null;
@@ -2747,15 +2757,16 @@ function renderCases() {
     if (o.fails) notes.push(`${o.fails} ${o.fails === 1 ? 'pregunta de comprensión fallada' : 'preguntas de comprensión falladas'}`);
     if (!o.headlineOk) notes.push('el titular no era el esperado');
     if (o.rumour) notes.push('se publicó un rumor');
-    if (o.missing && o.missing.length) notes.push('faltó el dato principal: ' + o.missing.join(' '));
+    if (o.missing && o.missing.length) notes.push('faltó el dato principal (' + o.missing.map(t => '«' + t.replace(/\.$/, '') + '»').join(', ') + ')');
     box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← Casos</button></div>
       <article class="card result-card">
         <div class="stars" aria-label="${p.stars} de 3 estrellas">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</div>
         <h3 class="u-title">Caso cerrado</h3>
         <p class="sub">${notes.length ? 'A tener en cuenta: ' + esc(notes.join('; ')) + '.' : 'Nota impecable: todo comprobado y bien contado.'}</p>
         ${parts.map(t => `<p class="lesson-intro">${esc(t)}</p>`).join('')}
-        ${(c.rewards.tutoiement || []).map(w => `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
+        ${(c.rewards.tutoiement || []).map(w => o.rumour ? `<p class="sub">${esc((c.characters[w] || {}).name || w)} sigue tratándote de usted: un rumor publicado pesa.</p>` : `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
         <p class="sub" id="caseVocab">${vocabLine()}</p>
+        ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span lang="fr">${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span lang="fr">${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
       </article>
       ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">El cuaderno de Mireille</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" lang="fr">${esc(page.text)}</p></article>` : ''}
       <div class="actions"><button type="button" class="btn-ghost" data-case="${esc(C.cur)}">Jugar otra vez</button><button type="button" class="btn-primary" data-cact="exit">Ver los casos</button></div>`;
@@ -2892,8 +2903,20 @@ async function importBackup(file) {
   if (local[PROGRESS_KEY]) {
     try { saveProgress(mergeProgress(loadProgress(), JSON.parse(local[PROGRESS_KEY]))); } catch (e) { /* progreso ilegible: se ignora */ }
   }
+  if (local[CASES_KEY]) {
+    try {
+      const mine = loadCases(), theirs = Object.assign({ progress: {}, notebook: {}, tu: {} }, JSON.parse(local[CASES_KEY]));
+      for (const [id, pr] of Object.entries(theirs.progress)) {
+        const m = mine.progress[id];
+        if (!m || (pr.best || 0) > (m.best || 0) || (!m.done && pr.done)) mine.progress[id] = Object.assign({}, pr, { best: Math.max(pr.best || 0, (m && m.best) || 0) });
+      }
+      Object.assign(mine.notebook, theirs.notebook);
+      Object.assign(mine.tu, theirs.tu);
+      saveCases(mine);
+    } catch (e) { /* casos ilegibles: se ignoran */ }
+  }
   for (const [k, v] of Object.entries(local)) {
-    if (k === PROGRESS_KEY || !k.startsWith('mots.')) continue;
+    if (k === PROGRESS_KEY || k === CASES_KEY || !k.startsWith('mots.')) continue;
     try { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ }
   }
   await refreshSaved();

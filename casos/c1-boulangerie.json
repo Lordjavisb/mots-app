@@ -3,7 +3,7 @@
   "level": "A1",
   "district": "croix-rousse",
   "title": "La boulangerie fermée",
-  "premise": "Primer día en Le Courrier de Lyon. La panadería de Monsieur Paulin, abierta desde 1987, amanece cerrada un martes sin aviso y el barrio dice que ha cerrado para siempre. Tienes que averiguar qué ha pasado de verdad.",
+  "premise": "Primer día en Le Courrier de Lyon. La panadería de Monsieur Paulin, abierta desde 1987, amanece cerrada un martes sin que nadie lo supiera y el barrio dice que ha cerrado para siempre. Tienes que averiguar qué ha pasado de verdad.",
   "grammarTags": [
     "present",
     "neg",
@@ -14,7 +14,7 @@
     "helene": {
       "name": "Hélène Dumas",
       "role": "Jefa de la sección local",
-      "register": "vous"
+      "register": "tu"
     },
     "karim": {
       "name": "Karim Benali",
@@ -101,7 +101,7 @@
       "gate": {
         "type": "gap",
         "prompt": "Completa según el cartel.",
-        "sentence": "La boulangerie ouvre ___ à 7 heures.",
+        "sentence": "La boulangerie rouvre ___ à 7 heures.",
         "answer": "jeudi",
         "options": [
           "jeudi",
@@ -109,7 +109,7 @@
           "lundi",
           "demain"
         ],
-        "tr": "La panadería abre el ___ a las 7.",
+        "tr": "La panadería vuelve a abrir el ___ a las 7.",
         "hint": "«Réouverture» significa «reapertura». Busca el día que va justo detrás.",
         "explain": "«Réouverture jeudi à 7 h»: vuelve a abrir el jueves. «Demain» (mañana, miércoles) sigue cerrada.",
         "tags": [
@@ -164,8 +164,8 @@
         "answer": "Un homme vient souvent et prend des photos",
         "options": [
           "Un homme vient souvent et prend des photos",
-          "Paulin vend la boulangerie",
-          "Paulin est malade"
+          "Paulin vend la boulangerie à un homme en costume",
+          "Paulin est malade et ferme la boutique"
         ],
         "hint": "Separa lo que ha visto de lo que cree. «Je pense que…» introduce una opinión.",
         "explain": "Josiane ha visto a un hombre que viene y hace fotos. Que Paulin venda es lo que ella piensa («je pense que»), no un hecho.",
@@ -279,14 +279,14 @@
       "kind": "article",
       "intro": "De vuelta en la redacción. Escribe solo lo que has comprobado: el titular y las frases que entran en la nota.",
       "headline": {
-        "answer": "La boulangerie Paulin n'est pas fermée : réouverture jeudi",
+        "answer": "La boulangerie Paulin ne ferme pas : réouverture jeudi",
         "tiles": [
           "La",
           "boulangerie",
           "Paulin",
-          "n'est",
+          "ne",
+          "ferme",
           "pas",
-          "fermée",
           ":",
           "réouverture",
           "jeudi"
@@ -344,7 +344,7 @@
   "ending": {
     "base": "El jueves a las siete Paulin levanta la persiana con el segundo premio del concurso colgado en el escaparate.",
     "discreet": "Te da las gracias por no haber contado lo del concurso antes de tiempo: «Merci, tu es discret, toi».",
-    "indiscreet": "Lee tu nota y suspira: «Tout le quartier savait pour le concours… Enfin, c'est fait». Aun así, te invita a un cruasán.",
+    "indiscreet": "Lee tu nota y suspira: «Maintenant, tout le quartier sait, pour le concours… Enfin, c'est fait». Aun así, te invita a un cruasán.",
     "rumour": "Al día siguiente el diario publica una rectificación: la panadería no estaba vendida. Hélène te recuerda que un rumor no es una fuente.",
     "ifFact": {
       "f2": "Cuando ve la tarjeta de Saône Horizon se pone serio: «Ils viennent aussi chez moi, maintenant ?»."
@@ -359,7 +359,7 @@
     ],
     "notebookPage": {
       "id": "p1",
-      "intro": "Esa tarde abres el cajón bloqueado de tu mesa con una llave que Paulin reconoce: era de Mireille Vasseur, la periodista que ocupaba tu sitio. «Elle achetait son pain ici tous les jours». Dentro hay un cuaderno con páginas arrancadas. Solo una se lee:",
+      "intro": "Esa tarde, al recoger, encuentras una llave pegada con cinta bajo el tablero de tu mesa. Abre el cajón que estaba bloqueado. Dentro hay un cuaderno con páginas arrancadas y un nombre en la tapa: Mireille Vasseur, la periodista que ocupaba tu sitio. Solo una página se lee:",
       "text": "Paulin – rue d'Austerlitz – S.H. ??"
     },
     "unlocks": [

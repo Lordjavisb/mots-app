@@ -4,13 +4,34 @@
   "district": "confluence",
   "title": "Le rapport Dubreuil",
   "premise": "Saône Horizon presenta en su sede de Confluence «Les Ateliers de la Soie»: lofts de lujo donde hoy están los últimos talleres de canuts de la Croix-Rousse. El proyecto se apoya en un informe de patrimonio de 2019 que declaró los talleres irrecuperables. Tú tienes los borradores de su autor, Henri Dubreuil, y una nota de Mireille: «la version publiée n'est pas l'originale».",
-  "grammarTags": ["passif", "connecteurs", "euphemismes", "conditionnel"],
+  "grammarTags": [
+    "passif",
+    "connecteurs",
+    "euphemismes",
+    "conditionnel"
+  ],
   "start": "s1",
   "characters": {
-    "helene": { "name": "Hélène Dumas", "role": "Jefa de la sección local", "register": "tu" },
-    "karim": { "name": "Karim Benali", "role": "Fotógrafo del diario", "register": "tu" },
-    "lacombe": { "name": "Bertrand Lacombe", "role": "Director de comunicación de Saône Horizon", "register": "vous" },
-    "anne": { "name": "Anne-Sophie Garnier", "role": "Abogada del diario", "register": "vous" }
+    "helene": {
+      "name": "Hélène Dumas",
+      "role": "Jefa de la sección local",
+      "register": "tu"
+    },
+    "karim": {
+      "name": "Karim Benali",
+      "role": "Fotógrafo del diario",
+      "register": "tu"
+    },
+    "lacombe": {
+      "name": "Bertrand Lacombe",
+      "role": "Director de comunicación de Saône Horizon",
+      "register": "vous"
+    },
+    "anne": {
+      "name": "Anne-Sophie Garnier",
+      "role": "Abogada del diario",
+      "register": "vous"
+    }
   },
   "scenes": [
     {
@@ -23,17 +44,30 @@
         "text": "Saône Horizon dévoile « Les Ateliers de la Soie », un projet de valorisation du patrimoine de la Croix-Rousse.\nLes anciens ateliers de canuts de la rue d'Austerlitz, dont l'état a été jugé irrécupérable par une expertise indépendante en 2019, laisseront place à 48 logements haut de gamme. La mémoire du lieu sera préservée grâce à une fresque retraçant l'histoire de la soie.\nLe permis de démolir sera soumis au conseil municipal le mois prochain."
       },
       "highlights": [
-        { "text": "dont l'état a été jugé irrécupérable par une expertise indépendante en 2019", "clue": "expertise-2019" },
-        { "text": "Le permis de démolir sera soumis au conseil municipal le mois prochain", "clue": "permis" }
+        {
+          "text": "dont l'état a été jugé irrécupérable par une expertise indépendante en 2019",
+          "clue": "expertise-2019"
+        },
+        {
+          "text": "Le permis de démolir sera soumis au conseil municipal le mois prochain",
+          "clue": "permis"
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Selon le communiqué, pourquoi les ateliers vont-ils disparaître ?",
         "answer": "Parce qu'une expertise de 2019 les a jugés irrécupérables",
-        "options": ["Parce qu'une expertise de 2019 les a jugés irrécupérables", "Parce que les habitants du quartier l'ont demandé", "Parce que la Ville veut y construire un musée de la soie"],
+        "options": [
+          "Parce qu'une expertise de 2019 les a jugés irrécupérables",
+          "Parce que les habitants du quartier l'ont demandé",
+          "Parce que la Ville veut y construire un musée de la soie"
+        ],
         "hint": "Busca la relativa con «dont» y el agente de la pasiva («par…»).",
         "explain": "«Dont l'état a été jugé irrécupérable par une expertise indépendante»: toda la justificación del proyecto descansa en el informe de 2019. Si el informe cae, cae el argumento.",
-        "tags": ["passif", "relatifs"],
+        "tags": [
+          "passif",
+          "relatifs"
+        ],
         "onFail": "Karim señala la frase con el bolígrafo: «Tout repose là-dessus : une expertise de 2019. Celle de Dubreuil».",
         "next": "s2"
       }
@@ -44,24 +78,50 @@
       "kind": "dialogue",
       "intro": "Bertrand Lacombe toma la palabra. Habla sin pausas y no pronuncia nunca la palabra «demoler».",
       "lines": [
-        { "who": "lacombe", "fr": "Ce projet s'inscrit dans une démarche de requalification d'un site aujourd'hui en déshérence." },
-        { "who": "lacombe", "fr": "Il ne s'agit pas d'effacer le passé, mais de le valoriser. Une restructuration du site est simplement devenue incontournable." },
-        { "who": "lacombe", "fr": "Nous nous appuyons sur une expertise indépendante, réalisée à la demande de la Ville. Nous n'avons fait que suivre ses conclusions." }
+        {
+          "who": "lacombe",
+          "fr": "Ce projet s'inscrit dans une démarche de requalification d'un site aujourd'hui en déshérence."
+        },
+        {
+          "who": "lacombe",
+          "fr": "Il ne s'agit pas d'effacer le passé, mais de le valoriser. Une restructuration du site est simplement devenue incontournable."
+        },
+        {
+          "who": "lacombe",
+          "fr": "Nous nous appuyons sur une expertise indépendante, réalisée à la demande de la Ville. Nous n'avons fait que suivre ses conclusions."
+        }
       ],
       "questions": [
-        { "ask": "Qui a réalisé cette expertise ?", "answer": "Un expert reconnu, M. Henri Dubreuil, aujourd'hui décédé. Le rapport est consultable à la Maison du projet.", "clue": "maison-projet" },
-        { "ask": "Une restauration a-t-elle été étudiée ?", "answer": "Le rapport l'a écartée : le coût en aurait été disproportionné." },
-        { "ask": "Saône Horizon a-t-elle eu des contacts avec la Ville avant la publication du rapport ?", "answer": "Nous entretenons un dialogue constant avec toutes les parties prenantes. Je n'en dirai pas plus.", "clue": "contacts" }
+        {
+          "ask": "Qui a réalisé cette expertise ?",
+          "answer": "Un expert reconnu, M. Henri Dubreuil, aujourd'hui décédé. Le rapport est consultable à la Maison du projet.",
+          "clue": "maison-projet"
+        },
+        {
+          "ask": "Une restauration a-t-elle été étudiée ?",
+          "answer": "Le rapport l'a écartée : le coût en aurait été disproportionné."
+        },
+        {
+          "ask": "Saône Horizon a-t-elle eu des contacts avec la Ville avant la publication du rapport ?",
+          "answer": "Nous entretenons un dialogue constant avec toutes les parties prenantes. Je n'en dirai pas plus.",
+          "clue": "contacts"
+        }
       ],
       "minQuestions": 2,
       "gate": {
         "type": "choice",
         "prompt": "Dans la bouche de M. Lacombe, « une restructuration du site » veut dire concrètement…",
         "answer": "la démolition des ateliers",
-        "options": ["la démolition des ateliers", "la restauration des ateliers", "un changement de propriétaire"],
+        "options": [
+          "la démolition des ateliers",
+          "la restauration des ateliers",
+          "un changement de propriétaire"
+        ],
         "hint": "Compara con el comunicado: ¿qué permiso se va a pedir al ayuntamiento?",
         "explain": "El comunicado habla de un «permis de démolir»: «restructuration», «requalification» y «valorisation» son eufemismos para una demolición.",
-        "tags": ["euphemismes"],
+        "tags": [
+          "euphemismes"
+        ],
         "onFail": "Karim te susurra: «Restructuration… Permis de démolir. Traduis».",
         "next": "s3"
       }
@@ -78,7 +138,10 @@
         "text": "Les charpentes présentent des désordres structurels graves, étendus à l'ensemble des bâtiments. Compte tenu de l'ampleur des travaux nécessaires, la conservation des ateliers n'est pas envisageable sans un coût disproportionné.\nAvis : défavorable à toute mesure de protection.\nH. Dubreuil"
       },
       "highlights": [
-        { "text": "Avis : défavorable à toute mesure de protection", "clue": "avis-publie" }
+        {
+          "text": "Avis : défavorable à toute mesure de protection",
+          "clue": "avis-publie"
+        }
       ],
       "next": "s4"
     },
@@ -92,16 +155,26 @@
         "text": "Les charpentes présentent des désordres localisés, concentrés sur deux travées. Bien que des travaux soient nécessaires, une restauration est envisageable à un coût raisonnable, à condition d'intervenir avant l'hiver 2020.\nAvis : favorable à l'inscription des ateliers au titre des monuments historiques.\nH. D."
       },
       "highlights": [
-        { "text": "Avis : favorable à l'inscription des ateliers au titre des monuments historiques", "clue": "avis-brouillon" }
+        {
+          "text": "Avis : favorable à l'inscription des ateliers au titre des monuments historiques",
+          "clue": "avis-brouillon"
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Qu'est-ce qui distingue les deux versions de la page 12 ?",
         "answer": "Le brouillon recommande de protéger les ateliers ; la version publiée s'y oppose",
-        "options": ["Le brouillon recommande de protéger les ateliers ; la version publiée s'y oppose", "Les deux versions concluent que la restauration est trop chère", "Seule la date du rapport a été changée"],
+        "options": [
+          "Le brouillon recommande de protéger les ateliers ; la version publiée s'y oppose",
+          "Les deux versions concluent que la restauration coûterait beaucoup trop cher",
+          "Les deux versions sont identiques ; seule la date du rapport a été changée"
+        ],
         "hint": "Compara las dos líneas «Avis» y los adjetivos sobre los daños: «localisés» frente a «graves, étendus».",
         "explain": "El borrador habla de daños localizados, de una restauración a coste razonable y de un dictamen favorable a la protección. La versión publicada dice lo contrario, con la firma de Henri.",
-        "tags": ["comprehension-ecrite", "connecteurs"],
+        "tags": [
+          "comprehension-ecrite",
+          "connecteurs"
+        ],
         "onFail": "Hélène pone las dos páginas una junto a otra sobre la mesa: «Lis seulement les deux dernières lignes».",
         "next": "s5"
       }
@@ -116,19 +189,32 @@
         "text": "Monsieur Gilet,\nJe constate que les conclusions de mon rapport sur les ateliers de la rue d'Austerlitz ont été modifiées avant sa publication, sans que j'en aie été informé. La version diffusée le 17 juin ne correspond pas au document que je vous ai remis le 2 avril. Je vous demande de rétablir le texte original et de m'indiquer qui a procédé à ces modifications.\nH. Dubreuil\nCopie : Archives municipales (dépôt du 2 avril)"
       },
       "highlights": [
-        { "text": "Copie : Archives municipales (dépôt du 2 avril)", "clue": "depot-archives" },
-        { "text": "Monsieur Gilet", "clue": "gilet" }
+        {
+          "text": "Copie : Archives municipales (dépôt du 2 avril)",
+          "clue": "depot-archives"
+        },
+        {
+          "text": "Monsieur Gilet",
+          "clue": "gilet"
+        }
       ],
       "gate": {
         "type": "gap",
         "prompt": "Resume la carta en voz pasiva para tus notas.",
-        "sentence": "Selon Henri Dubreuil, les conclusions de son rapport ___ sans son accord.",
+        "sentence": "Henri Dubreuil écrit que les conclusions de son rapport ___ sans son accord.",
         "answer": "ont été modifiées",
-        "options": ["ont été modifiées", "ont modifié", "avaient modifié", "seraient modifiés"],
-        "tr": "Según Henri Dubreuil, las conclusiones de su informe fueron modificadas sin su consentimiento.",
+        "options": [
+          "ont été modifiées",
+          "ont modifié",
+          "avaient modifié",
+          "ont été modifiés"
+        ],
+        "tr": "Henri Dubreuil escribe que las conclusiones de su informe fueron modificadas sin su consentimiento.",
         "hint": "El sujeto son «les conclusions», que sufren la acción: pasiva con «être» y concordancia en femenino plural.",
-        "explain": "Pasiva en passé composé: ont été + participio concordado con «les conclusions» (femenino plural): «ont été modifiées».",
-        "tags": ["passif"],
+        "explain": "Pasiva en passé composé: ont été + participio concordado con «les conclusions», femenino plural: «ont été modifiées». Como se atribuye con «écrit que», no hace falta el condicional.",
+        "tags": [
+          "passif"
+        ],
         "onFail": "Karim: «Ce ne sont pas les conclusions qui ont modifié quelque chose. Elles ont été modifiées».",
         "next": "s6"
       }
@@ -143,16 +229,26 @@
         "text": "Pascal Gilet, chef du service Patrimoine bâti.\n12 juin 2019 — Comité technique, quartier de la Part-Dieu.\n14 juin 2019 — Réunion P. Gilet / Saône Horizon (projet Croix-Rousse).\n17 juin 2019 — Publication du rapport d'expertise « Ateliers d'Austerlitz »."
       },
       "highlights": [
-        { "text": "14 juin 2019 — Réunion P. Gilet / Saône Horizon (projet Croix-Rousse)", "clue": "reunion-14-juin" }
+        {
+          "text": "14 juin 2019 — Réunion P. Gilet / Saône Horizon (projet Croix-Rousse)",
+          "clue": "reunion-14-juin"
+        }
       ],
       "gate": {
         "type": "order",
         "prompt": "Reconstruye la cronología. Toca los hechos del más antiguo al más reciente.",
-        "tiles": ["2 avril 2019 : Henri remet son rapport et en dépose une copie aux Archives.", "14 juin 2019 : P. Gilet rencontre Saône Horizon.", "17 juin 2019 : une version modifiée du rapport est publiée.", "3 juillet 2019 : Henri proteste par écrit auprès de P. Gilet."],
+        "tiles": [
+          "2 avril 2019 : Henri remet son rapport et en dépose une copie aux Archives.",
+          "14 juin 2019 : P. Gilet rencontre Saône Horizon.",
+          "17 juin 2019 : une version modifiée du rapport est publiée.",
+          "3 juillet 2019 : Henri proteste par écrit auprès de P. Gilet."
+        ],
         "answer": "2 avril → 14 juin → 17 juin → 3 juillet",
         "hint": "Cruza las fechas de la carta de Henri con las de la agenda.",
         "explain": "El informe original se entrega el 2 de abril; tres días antes de publicarse la versión modificada, el responsable del servicio se reúne con la promotora; Henri protesta dos semanas después.",
-        "tags": ["chronologie"],
+        "tags": [
+          "chronologie"
+        ],
         "onFail": "Hélène dibuja una línea en la pizarra y coloca las fechas una a una. «Trois jours entre la réunion et la publication. Ça, c'est le cœur de l'article».",
         "clue": "reunion-14-juin",
         "next": "s7"
@@ -164,18 +260,33 @@
       "kind": "dialogue",
       "intro": "Antes de escribir, Hélène te manda a la abogada del diario. Anne-Sophie lee tus documentos sin prisa.",
       "lines": [
-        { "who": "anne", "fr": "Ce que vous avez est solide, mais ce n'est pas une preuve définitive. Le brouillon n'est pas signé et la lettre est une copie." },
-        { "who": "anne", "fr": "Vous pouvez écrire que les documents divergent. Vous ne pouvez pas écrire que quelqu'un a falsifié le rapport, tant que vous n'avez pas l'original déposé aux archives." },
-        { "who": "anne", "fr": "Et il faut que M. Gilet et Saône Horizon puissent répondre avant la publication." }
+        {
+          "who": "anne",
+          "fr": "Ce que vous avez est solide, mais ce n'est pas une preuve définitive. Le brouillon n'est pas signé et la lettre est une copie."
+        },
+        {
+          "who": "anne",
+          "fr": "Vous pouvez écrire que les documents divergent. Vous ne pouvez pas écrire que quelqu'un a falsifié le rapport, tant que vous n'avez pas l'original déposé aux archives."
+        },
+        {
+          "who": "anne",
+          "fr": "Et il faut que M. Gilet et Saône Horizon puissent répondre avant la publication."
+        }
       ],
       "gate": {
         "type": "choice",
         "prompt": "Quelle phrase peut-on publier aujourd'hui ?",
         "answer": "Selon des documents consultés par le Courrier, les conclusions du rapport auraient été modifiées avant sa publication.",
-        "options": ["Selon des documents consultés par le Courrier, les conclusions du rapport auraient été modifiées avant sa publication.", "Pascal Gilet a falsifié le rapport à la demande de Saône Horizon.", "Saône Horizon a payé la mairie pour obtenir un rapport favorable."],
+        "options": [
+          "Selon des documents consultés par le Courrier, les conclusions du rapport auraient été modifiées avant sa publication.",
+          "D'après nos informations, Pascal Gilet a falsifié le rapport à la demande de Saône Horizon.",
+          "Le Courrier peut affirmer que Saône Horizon a payé la mairie pour obtenir un rapport favorable."
+        ],
         "hint": "Lo no probado del todo se atribuye a una fuente y va en condicional.",
         "explain": "El condicional de la información («auraient été modifiées») y la atribución («selon des documents») permiten publicar un hecho grave sin afirmarlo como probado. Las otras dos frases acusan sin pruebas.",
-        "tags": ["conditionnel"],
+        "tags": [
+          "conditionnel"
+        ],
         "onFail": "Anne-Sophie tacha tu frase con un trazo limpio: «Ça, c'est une condamnation. Pas un article. Conditionnel, et source».",
         "next": "s8"
       }
@@ -187,53 +298,197 @@
       "intro": "Gilet no contesta; Saône Horizon remite a su comunicado. Montas el artículo con lo que puedes sostener.",
       "headline": {
         "answer": "Ateliers de la Soie : deux versions d'un même rapport",
-        "tiles": ["Ateliers", "de", "la", "Soie", ":", "deux", "versions", "d'un", "même", "rapport"]
+        "tiles": [
+          "Ateliers",
+          "de",
+          "la",
+          "Soie",
+          ":",
+          "deux",
+          "versions",
+          "d'un",
+          "même",
+          "rapport"
+        ]
       },
       "facts": [
-        { "id": "f1", "fr": "Le brouillon de l'expert et la version publiée du rapport concluent en sens opposés.", "verified": true, "required": true },
-        { "id": "f2", "fr": "Selon une lettre de l'expert, les conclusions auraient été modifiées sans son accord.", "verified": true },
-        { "id": "f3", "fr": "Un responsable municipal a rencontré Saône Horizon trois jours avant la publication.", "verified": true },
-        { "id": "f4", "fr": "Contactés, P. Gilet n'a pas répondu et Saône Horizon renvoie à son communiqué.", "verified": true },
-        { "id": "f5", "fr": "Les brouillons ont été confiés au Courrier par Odile Dubreuil, la veuve de l'expert.", "verified": true, "sensitive": true },
-        { "id": "f6", "fr": "Pascal Gilet a été payé par Saône Horizon.", "verified": false }
+        {
+          "id": "f1",
+          "fr": "Le brouillon de l'expert et la version publiée du rapport concluent en sens opposés.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Selon une lettre de l'expert, les conclusions auraient été modifiées sans son accord.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "Un responsable municipal a rencontré Saône Horizon trois jours avant la publication.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Sollicité, P. Gilet n'a pas donné suite ; Saône Horizon renvoie à son communiqué.",
+          "verified": true
+        },
+        {
+          "id": "f5",
+          "fr": "Les brouillons ont été confiés au Courrier par Odile Dubreuil, la veuve de l'expert.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f6",
+          "fr": "Pascal Gilet a été payé par Saône Horizon.",
+          "verified": false
+        }
       ],
       "next": "end"
     }
   ],
   "clues": {
-    "expertise-2019": { "fr": "Le projet repose sur l'expertise de 2019.", "es": "El proyecto se apoya en el informe de 2019." },
-    "permis": { "fr": "Le permis de démolir passe au conseil municipal le mois prochain.", "es": "El permiso de demolición se vota el mes que viene." },
-    "maison-projet": { "fr": "Le rapport publié est consultable à la Maison du projet.", "es": "El informe publicado se consulta en la Maison du projet." },
-    "contacts": { "fr": "Lacombe refuse de parler des contacts avec la Ville.", "es": "Lacombe no quiere hablar de contactos con el ayuntamiento." },
-    "avis-publie": { "fr": "Version publiée : avis défavorable à la protection.", "es": "Versión publicada: contraria a proteger los talleres." },
-    "avis-brouillon": { "fr": "Brouillon : avis favorable à la protection.", "es": "Borrador: favorable a proteger los talleres." },
-    "depot-archives": { "fr": "Henri a déposé une copie aux Archives le 2 avril 2019.", "es": "Henri depositó una copia en el Archivo el 2 de abril de 2019." },
-    "gilet": { "fr": "Henri a écrit à un certain Gilet.", "es": "Henri escribió a un tal Gilet." },
-    "reunion-14-juin": { "fr": "Réunion Gilet / Saône Horizon le 14 juin 2019.", "es": "Reunión Gilet / Saône Horizon el 14 de junio de 2019." }
+    "expertise-2019": {
+      "fr": "Le projet repose sur l'expertise de 2019.",
+      "es": "El proyecto se apoya en el informe de 2019."
+    },
+    "permis": {
+      "fr": "Le permis de démolir passe au conseil municipal le mois prochain.",
+      "es": "El permiso de demolición se vota el mes que viene."
+    },
+    "maison-projet": {
+      "fr": "Le rapport publié est consultable à la Maison du projet.",
+      "es": "El informe publicado se consulta en la Maison du projet."
+    },
+    "contacts": {
+      "fr": "Lacombe refuse de parler des contacts avec la Ville.",
+      "es": "Lacombe no quiere hablar de contactos con el ayuntamiento."
+    },
+    "avis-publie": {
+      "fr": "Version publiée : avis défavorable à la protection.",
+      "es": "Versión publicada: contraria a proteger los talleres."
+    },
+    "avis-brouillon": {
+      "fr": "Brouillon : avis favorable à la protection.",
+      "es": "Borrador: favorable a proteger los talleres."
+    },
+    "depot-archives": {
+      "fr": "Henri a déposé une copie aux Archives le 2 avril 2019.",
+      "es": "Henri depositó una copia en el Archivo el 2 de abril de 2019."
+    },
+    "gilet": {
+      "fr": "Henri a écrit à un certain Gilet.",
+      "es": "Henri escribió a un tal Gilet."
+    },
+    "reunion-14-juin": {
+      "fr": "Réunion Gilet / Saône Horizon le 14 juin 2019.",
+      "es": "Reunión Gilet / Saône Horizon el 14 de junio de 2019."
+    }
   },
   "ending": {
     "base": "El artículo sale en portada. Esa misma tarde Saône Horizon publica un desmentido de una línea y el ayuntamiento anuncia que «examinará el expediente».",
     "discreet": "No has nombrado a Odile. Cuando la llamas para contárselo, solo dice: «Henri aurait été content».",
     "indiscreet": "Al día siguiente un abogado de Saône Horizon llama a la puerta de Odile para «aclarar el origen de los documentos». Ella no te lo reprocha, pero ya no coge el teléfono.",
     "rumour": "Saône Horizon anuncia una querella por difamación por la frase sobre el pago a Gilet. Anne-Sophie tiene que negociar una rectificación urgente.",
-    "ifFact": { "f4": "Haber pedido la versión de Gilet y de la empresa antes de publicar protege al diario: Anne-Sophie lo subraya en su informe interno." },
-    "ifClue": { "depot-archives": "Una línea de la carta de Henri no se te va de la cabeza: «Copie : Archives municipales». Si el original sigue allí, es la prueba que falta." }
+    "ifFact": {
+      "f4": "Haber pedido la versión de Gilet y de la empresa antes de publicar protege al diario: Anne-Sophie lo subraya en su informe interno."
+    },
+    "ifClue": {
+      "depot-archives": "Una línea de la carta de Henri no se te va de la cabeza: «Copie : Archives municipales». Si el original sigue allí, es la prueba que falta."
+    }
   },
   "rewards": {
     "tutoiement": [],
     "notebookPage": {
       "id": "p4",
-      "intro": "Esa noche, al ordenar los papeles de Henri, aparece una hoja del cuaderno de Mireille doblada dentro de un sobre de las Archives municipales:",
+      "intro": "Esa noche, cuando ya no queda nadie en la redacción, Hélène deja un sobre sobre tu mesa: «Mireille me l'a laissé en partant. Elle m'a dit de le donner à celui qui arriverait jusque-là». Dentro, otra página del cuaderno:",
       "text": "14 juin 2019 : Gilet + S.H.\nL'original est aux Archives (dépôt 2 avril).\nDemander à Morand. Ne rien publier sans l'original."
     },
-    "unlocks": ["c5-archives"],
+    "unlocks": [
+      "c5-archives"
+    ],
     "vocab": [
-      ["le communiqué de presse", "el comunicado de prensa"], ["la valorisation", "la puesta en valor"], ["la requalification", "la reconversión"],
-      ["la restructuration", "la reestructuración"], ["le permis de démolir", "el permiso de demolición"], ["l'expertise", "el peritaje, el informe pericial"],
-      ["la charpente", "la armadura del tejado"], ["les désordres structurels", "los daños estructurales"], ["un coût disproportionné", "un coste desproporcionado"],
-      ["l'avis", "el dictamen"], ["défavorable", "desfavorable"], ["l'inscription aux monuments historiques", "la catalogación como monumento"],
-      ["incontournable", "ineludible"], ["s'appuyer sur", "apoyarse en"], ["la partie prenante", "la parte interesada"],
-      ["en déshérence", "abandonado"], ["procéder à", "llevar a cabo"], ["rétablir", "restablecer"], ["diverger", "discrepar"], ["la diffamation", "la difamación"]
+      [
+        "le communiqué de presse",
+        "el comunicado de prensa"
+      ],
+      [
+        "la valorisation",
+        "la puesta en valor"
+      ],
+      [
+        "la requalification",
+        "la reconversión"
+      ],
+      [
+        "la restructuration",
+        "la reestructuración"
+      ],
+      [
+        "le permis de démolir",
+        "el permiso de demolición"
+      ],
+      [
+        "l'expertise",
+        "el peritaje, el informe pericial"
+      ],
+      [
+        "la charpente",
+        "la armadura del tejado"
+      ],
+      [
+        "les désordres structurels",
+        "los daños estructurales"
+      ],
+      [
+        "un coût disproportionné",
+        "un coste desproporcionado"
+      ],
+      [
+        "l'avis",
+        "el dictamen"
+      ],
+      [
+        "défavorable",
+        "desfavorable"
+      ],
+      [
+        "l'inscription aux monuments historiques",
+        "la catalogación como monumento"
+      ],
+      [
+        "incontournable",
+        "ineludible"
+      ],
+      [
+        "s'appuyer sur",
+        "apoyarse en"
+      ],
+      [
+        "la partie prenante",
+        "la parte interesada"
+      ],
+      [
+        "en déshérence",
+        "abandonado"
+      ],
+      [
+        "procéder à",
+        "llevar a cabo"
+      ],
+      [
+        "rétablir",
+        "restablecer"
+      ],
+      [
+        "diverger",
+        "discrepar"
+      ],
+      [
+        "la diffamation",
+        "la difamación"
+      ]
     ]
   }
 }
