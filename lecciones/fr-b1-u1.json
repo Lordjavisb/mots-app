@@ -609,6 +609,78 @@
           "tr": "¿Tienes hermanos? — Sí, tengo dos."
         }
       ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : La lavande en danger",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Chaque été, des milliers de touristes viennent photographier les champs de lavande du plateau de Valensole. Pourtant, cette image de carte postale pourrait disparaître. Depuis quelques années, la sécheresse et un petit insecte, la cicadelle, abîment les plantes. Selon les producteurs, la récolte aurait diminué d'un tiers en dix ans. Certains ont décidé de planter des variétés plus résistantes ; d'autres pensent qu'il faudrait arroser davantage, mais l'eau manque. « Si rien ne change, nos enfants ne verront plus ces champs », explique Mathieu, agriculteur depuis vingt ans.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Pourquoi les champs de lavande sont-ils menacés ?",
+          "options": [
+            "À cause de la sécheresse et d'un insecte",
+            "À cause du tourisme",
+            "Parce que les prix baissent",
+            "Parce que les agriculteurs partent"
+          ],
+          "answer": "À cause de la sécheresse et d'un insecte"
+        },
+        {
+          "type": "choice",
+          "prompt": "Selon les producteurs, de combien la récolte a-t-elle diminué ?",
+          "options": [
+            "D'un tiers en dix ans",
+            "De moitié en un an",
+            "D'un quart en vingt ans",
+            "Elle n'a pas diminué"
+          ],
+          "answer": "D'un tiers en dix ans"
+        },
+        {
+          "type": "choice",
+          "prompt": "Pourquoi arroser davantage n'est-il pas une solution simple ?",
+          "options": [
+            "Parce que l'eau manque",
+            "Parce que c'est interdit",
+            "Parce que la lavande n'aime pas l'eau",
+            "Parce que les touristes s'y opposent"
+          ],
+          "answer": "Parce que l'eau manque"
+        },
+        {
+          "type": "choice",
+          "prompt": "À quel temps est « ne verront plus » ?",
+          "options": [
+            "Au futur simple",
+            "Au conditionnel",
+            "À l'imparfait",
+            "Au présent"
+          ],
+          "answer": "Au futur simple"
+        },
+        {
+          "type": "choice",
+          "prompt": "Dans le texte, « abîment » veut dire…",
+          "options": [
+            "endommagent",
+            "arrosent",
+            "protègent",
+            "cueillent"
+          ],
+          "answer": "endommagent"
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con el verbo del texto.",
+          "sentence": "Cette image de carte postale ___ disparaître. (pouvoir, conditionnel)",
+          "answer": "pourrait",
+          "tr": "Esta imagen de postal podría desaparecer.",
+          "explain": "Conditionnel de pouvoir: il pourrait."
+        }
+      ]
     }
   ]
 }

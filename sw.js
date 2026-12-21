@@ -1,17 +1,21 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v8';
-const SHELL = [
-  './', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  'lecciones/index.json',
-  'lecciones/fr-a1-u1.json', 'lecciones/fr-a2-u1.json', 'lecciones/fr-b1-u1.json',
-  'lecciones/fr-b2-u1.json', 'lecciones/fr-c1-u1.json',
-  'lecciones/fr-a1-u2.json', 'lecciones/fr-a2-u2.json', 'lecciones/fr-b1-u2.json',
-  'lecciones/fr-b2-u2.json', 'lecciones/fr-c1-u2.json'
-];
+const CACHE = PREFIX + 'v9';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'lecciones/index.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Las unidades se leen del índice: añadir una lección no obliga a tocar este archivo.
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await c.addAll(SHELL);
+    try {
+      const idx = await (await c.match('lecciones/index.json')).json();
+      const courses = idx.courses || [idx];
+      const units = courses.flatMap(k => k.levels.flatMap(l => l.units));
+      await c.addAll(units.map(u => 'lecciones/' + u));
+    } catch (err) { /* sin índice legible: las unidades se guardarán al abrirlas */ }
+    await self.skipWaiting();
+  })());
 });
 
 // Solo se borran las cachés antiguas de Mots: el dominio github.io lo comparten otros proyectos.

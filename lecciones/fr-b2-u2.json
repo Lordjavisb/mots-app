@@ -13,16 +13,117 @@
       "focus": "Indicativo o subjuntivo tras verbos de opinión",
       "intro": "Los verbos de opinión y certeza en forma afirmativa (je pense que, je crois que, il est certain que) van con indicativo. En forma negativa o interrogativa con inversión, expresan duda y suelen pedir subjuntivo: je ne pense pas qu'il ait raison; croyez-vous qu'il soit prêt ? Las expresiones de duda o posibilidad (je doute que, il est possible que, il se peut que) siempre llevan subjuntivo; il est probable que lleva indicativo.",
       "exercises": [
-        {"type": "choice", "sentence": "Je pense qu'il ___ raison.", "options": ["a", "ait", "aurait eu", "avoir"], "answer": "a", "tr": "Creo que tiene razón.", "explain": "Opinión afirmativa: indicativo."},
-        {"type": "choice", "sentence": "Je ne pense pas qu'il ___ raison.", "options": ["ait", "a", "aura", "avait"], "answer": "ait", "tr": "No creo que tenga razón.", "explain": "Opinión negativa: subjuntivo (qu'il ait)."},
-        {"type": "gap", "prompt": "Conjuga el verbo en el modo adecuado.", "sentence": "Je doute que le projet ___ prêt à temps. (être)", "answer": "soit", "tr": "Dudo que el proyecto esté listo a tiempo.", "explain": "Douter que siempre va con subjuntivo."},
-        {"type": "match", "pairs": [["il se peut que", "puede que"], ["il est probable que", "es probable que"], ["je doute que", "dudo que"], ["il me semble que", "me parece que"], ["rien ne prouve que", "nada demuestra que"]]},
-        {"type": "order", "answer": "Il est possible que le col soit fermé demain.", "tr": "Es posible que el puerto esté cerrado mañana."},
-        {"type": "gap", "prompt": "Conjuga el verbo en el modo adecuado.", "sentence": "Il est probable que la neige ___ cette nuit. (tomber)", "answer": "tombera", "accept": ["tombe"], "tr": "Es probable que nieve esta noche.", "explain": "Il est probable que admite indicativo (aquí futuro); es la excepción frente a il est possible que."},
-        {"type": "reformulate", "prompt": "Pásalo a negativo.", "source": "Je crois qu'elle viendra.", "answer": "Je ne crois pas qu'elle vienne.", "tr": "No creo que venga.", "explain": "La negación introduce duda: subjuntivo (qu'elle vienne)."},
-        {"type": "translate", "prompt": "No es seguro que podamos subir hasta el refugio.", "answer": "Il n'est pas sûr que nous puissions monter jusqu'au refuge.", "accept": ["il n'est pas {sûr|certain} que nous puissions {monter|grimper} jusqu'au refuge", "ce n'est pas {sûr|certain} que nous puissions {monter|grimper} jusqu'au refuge"], "explain": "Certeza negada: subjuntivo de pouvoir (nous puissions)."},
-        {"type": "choice", "sentence": "Croyez-vous qu'il ___ la vérité ?", "options": ["dise", "dit", "dira", "disait"], "answer": "dise", "tr": "¿Cree usted que diga la verdad?", "explain": "Interrogativa con inversión: el subjuntivo marca la duda."},
-        {"type": "listen", "answer": "Je ne suis pas certain qu'il fasse beau demain.", "tr": "No estoy seguro de que haga bueno mañana."}
+        {
+          "type": "choice",
+          "sentence": "Je pense qu'il ___ raison.",
+          "options": [
+            "a",
+            "ait",
+            "aurait eu",
+            "avoir"
+          ],
+          "answer": "a",
+          "tr": "Creo que tiene razón.",
+          "explain": "Opinión afirmativa: indicativo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Je ne pense pas qu'il ___ raison.",
+          "options": [
+            "ait",
+            "a",
+            "aura",
+            "avait"
+          ],
+          "answer": "ait",
+          "tr": "No creo que tenga razón.",
+          "explain": "Opinión negativa: subjuntivo (qu'il ait)."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo en el modo adecuado.",
+          "sentence": "Je doute que le projet ___ prêt à temps. (être)",
+          "answer": "soit",
+          "tr": "Dudo que el proyecto esté listo a tiempo.",
+          "explain": "Douter que siempre va con subjuntivo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "il se peut que",
+              "puede que"
+            ],
+            [
+              "il est probable que",
+              "es probable que"
+            ],
+            [
+              "je doute que",
+              "dudo que"
+            ],
+            [
+              "il me semble que",
+              "me parece que"
+            ],
+            [
+              "rien ne prouve que",
+              "nada demuestra que"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Il est possible que le col soit fermé demain.",
+          "tr": "Es posible que el puerto esté cerrado mañana."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo en el modo adecuado.",
+          "sentence": "Il est probable que la neige ___ cette nuit. (tomber)",
+          "answer": "tombera",
+          "accept": [
+            "tombe"
+          ],
+          "tr": "Es probable que nieve esta noche.",
+          "explain": "Il est probable que admite indicativo (aquí futuro); es la excepción frente a il est possible que."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a negativo.",
+          "source": "Je crois qu'elle viendra.",
+          "answer": "Je ne crois pas qu'elle vienne.",
+          "tr": "No creo que venga.",
+          "explain": "La negación introduce duda: subjuntivo (qu'elle vienne)."
+        },
+        {
+          "type": "translate",
+          "prompt": "No es seguro que podamos subir hasta el refugio.",
+          "answer": "Il n'est pas sûr que nous puissions monter jusqu'au refuge.",
+          "accept": [
+            "il n'est pas {sûr|certain} que nous puissions {monter|grimper} jusqu'au refuge",
+            "ce n'est pas {sûr|certain} que nous puissions {monter|grimper} jusqu'au refuge"
+          ],
+          "explain": "Certeza negada: subjuntivo de pouvoir (nous puissions)."
+        },
+        {
+          "type": "choice",
+          "sentence": "Croyez-vous qu'il ___ la vérité ?",
+          "options": [
+            "dise",
+            "dit",
+            "dira",
+            "disait"
+          ],
+          "answer": "dise",
+          "tr": "¿Cree usted que diga la verdad?",
+          "explain": "Interrogativa con inversión: el subjuntivo marca la duda."
+        },
+        {
+          "type": "listen",
+          "answer": "Je ne suis pas certain qu'il fasse beau demain.",
+          "tr": "No estoy seguro de que haga bueno mañana."
+        }
       ]
     },
     {
@@ -31,16 +132,121 @@
       "focus": "Bien que, même si, avoir beau",
       "intro": "La concesión admite un hecho que no impide lo principal. Bien que y quoique llevan subjuntivo: bien qu'il pleuve, nous sortons. Même si lleva indicativo: même s'il pleut, nous sortons. Avoir beau + infinitivo es muy idiomático: j'ai beau chercher, je ne trouve pas (por más que busco). Quand bien même lleva condicional. La oposición entre dos hechos se marca con alors que o tandis que + indicativo.",
       "exercises": [
-        {"type": "choice", "sentence": "Bien qu'il ___ froid, ils ont dormi dehors.", "options": ["fasse", "fait", "faisait", "ferait"], "answer": "fasse", "tr": "Aunque hace frío, durmieron fuera.", "explain": "Bien que + subjuntivo."},
-        {"type": "choice", "sentence": "Même s'il ___ froid, ils dormiront dehors.", "options": ["fait", "fasse", "ferait", "fera"], "answer": "fait", "tr": "Aunque haga frío, dormirán fuera.", "explain": "Même si + indicativo; tras si de condición no va futuro."},
-        {"type": "gap", "prompt": "Completa con avoir beau conjugado.", "sentence": "Nous ___ beau insister, il refuse.", "answer": "avons", "tr": "Por más que insistimos, se niega.", "explain": "Avoir beau + infinitivo; se conjuga avoir."},
-        {"type": "match", "pairs": [["bien que", "aunque (+ subj.)"], ["même si", "aunque, incluso si"], ["alors que", "mientras que"], ["avoir beau", "por más que"], ["quand bien même", "aun cuando"]]},
-        {"type": "order", "answer": "J'ai beau lui expliquer, il ne comprend pas.", "tr": "Por más que se lo explico, no lo entiende."},
-        {"type": "gap", "sentence": "Il fait beau sur la côte, ___ il neige en montagne.", "options": ["alors qu'", "bien qu'", "pour qu'", "puisqu'"], "answer": "alors qu'", "tr": "Hace bueno en la costa, mientras que nieva en la montaña.", "explain": "Oposición entre dos hechos: alors que + indicativo."},
-        {"type": "reformulate", "prompt": "Reformula con bien que.", "source": "Il est fatigué, mais il continue l'ascension.", "answer": "Bien qu'il soit fatigué, il continue l'ascension.", "accept": ["{bien qu'il|quoiqu'il} soit fatigué il continue l'ascension"], "tr": "Aunque está cansado, continúa la ascensión.", "explain": "Bien que + subjuntivo de être."},
-        {"type": "translate", "prompt": "Aunque llueva, haremos la excursión.", "answer": "Même s'il pleut, nous ferons la randonnée.", "accept": ["{même s'il pleut|bien qu'il pleuve|quoiqu'il pleuve} {nous ferons|on fera} {la randonnée|l'excursion|la balade}"], "explain": "Même si + indicativo, o bien que + subjuntivo."},
-        {"type": "choice", "sentence": "Quand bien même il ___ ses excuses, je ne lui pardonnerais pas.", "options": ["présenterait", "présente", "présentera", "présentât"], "answer": "présenterait", "tr": "Aun cuando presentara sus disculpas, no lo perdonaría.", "explain": "Quand bien même + condicional."},
-        {"type": "listen", "answer": "Quoiqu'il soit tard, le refuge est encore ouvert.", "tr": "Aunque es tarde, el refugio sigue abierto."}
+        {
+          "type": "choice",
+          "sentence": "Bien qu'il ___ froid, ils ont dormi dehors.",
+          "options": [
+            "fasse",
+            "fait",
+            "faisait",
+            "ferait"
+          ],
+          "answer": "fasse",
+          "tr": "Aunque hace frío, durmieron fuera.",
+          "explain": "Bien que + subjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Même s'il ___ froid, ils dormiront dehors.",
+          "options": [
+            "fait",
+            "fasse",
+            "ferait",
+            "fera"
+          ],
+          "answer": "fait",
+          "tr": "Aunque haga frío, dormirán fuera.",
+          "explain": "Même si + indicativo; tras si de condición no va futuro."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con avoir beau conjugado.",
+          "sentence": "Nous ___ beau insister, il refuse.",
+          "answer": "avons",
+          "tr": "Por más que insistimos, se niega.",
+          "explain": "Avoir beau + infinitivo; se conjuga avoir."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "bien que",
+              "aunque (+ subj.)"
+            ],
+            [
+              "même si",
+              "aunque, incluso si"
+            ],
+            [
+              "alors que",
+              "mientras que"
+            ],
+            [
+              "avoir beau",
+              "por más que"
+            ],
+            [
+              "quand bien même",
+              "aun cuando"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "J'ai beau lui expliquer, il ne comprend pas.",
+          "tr": "Por más que se lo explico, no lo entiende."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il fait beau sur la côte, ___ il neige en montagne.",
+          "options": [
+            "alors qu'",
+            "bien qu'",
+            "pour qu'",
+            "puisqu'"
+          ],
+          "answer": "alors qu'",
+          "tr": "Hace bueno en la costa, mientras que nieva en la montaña.",
+          "explain": "Oposición entre dos hechos: alors que + indicativo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Reformula con bien que.",
+          "source": "Il est fatigué, mais il continue l'ascension.",
+          "answer": "Bien qu'il soit fatigué, il continue l'ascension.",
+          "accept": [
+            "{bien qu'il|quoiqu'il} soit fatigué il continue l'ascension"
+          ],
+          "tr": "Aunque está cansado, continúa la ascensión.",
+          "explain": "Bien que + subjuntivo de être."
+        },
+        {
+          "type": "translate",
+          "prompt": "Aunque llueva, haremos la excursión.",
+          "answer": "Même s'il pleut, nous ferons la randonnée.",
+          "accept": [
+            "{même s'il pleut|bien qu'il pleuve|quoiqu'il pleuve} {nous ferons|on fera} {la randonnée|l'excursion|la balade}"
+          ],
+          "explain": "Même si + indicativo, o bien que + subjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Quand bien même il ___ ses excuses, je ne lui pardonnerais pas.",
+          "options": [
+            "présenterait",
+            "présente",
+            "présentera",
+            "présentât"
+          ],
+          "answer": "présenterait",
+          "tr": "Aun cuando presentara sus disculpas, no lo perdonaría.",
+          "explain": "Quand bien même + condicional."
+        },
+        {
+          "type": "listen",
+          "answer": "Quoiqu'il soit tard, le refuge est encore ouvert.",
+          "tr": "Aunque es tarde, el refugio sigue abierto."
+        }
       ]
     },
     {
@@ -49,16 +255,114 @@
       "focus": "C'est… qui / que y ce qui… c'est",
       "intro": "Para destacar un elemento se usa c'est… qui (sujeto) o c'est… que (resto): c'est Marie qui a organisé la sortie; c'est demain que nous partons. Con pronombres se usan las formas tónicas: c'est moi qui ai raison (el verbo concuerda con moi). Para anunciar y luego revelar: ce qui me plaît, c'est le silence; ce que je regrette, c'est le temps perdu; ce dont j'ai besoin, c'est de repos.",
       "exercises": [
-        {"type": "choice", "sentence": "C'est moi qui ___ réservé le gîte.", "options": ["ai", "a", "avons", "est"], "answer": "ai", "tr": "Soy yo quien ha reservado el albergue.", "explain": "El verbo concuerda con el antecedente moi: j'ai → moi qui ai."},
-        {"type": "gap", "prompt": "Completa con qui o que.", "sentence": "C'est demain ___ nous partons.", "answer": "que", "tr": "Es mañana cuando salimos.", "explain": "Se destaca un complemento de tiempo: c'est… que."},
-        {"type": "choice", "sentence": "___ me plaît ici, c'est le calme.", "options": ["Ce qui", "Ce que", "Ce dont", "Qui"], "answer": "Ce qui", "tr": "Lo que me gusta aquí es la calma.", "explain": "Plaire tiene sujeto: ce qui."},
-        {"type": "match", "pairs": [["ce qui", "lo que (sujeto)"], ["ce que", "lo que (objeto)"], ["ce dont", "aquello de lo que"], ["ce à quoi", "aquello en lo que"], ["c'est… que", "es… donde / cuando / lo que"]]},
-        {"type": "order", "answer": "Ce dont nous avons besoin, c'est de patience.", "tr": "Lo que necesitamos es paciencia."},
-        {"type": "choice", "sentence": "___ je pense, c'est aux conséquences.", "options": ["Ce à quoi", "Ce que", "Ce dont", "Ce qui"], "answer": "Ce à quoi", "tr": "En lo que pienso es en las consecuencias.", "explain": "Penser à: ce à quoi."},
-        {"type": "reformulate", "prompt": "Destaca el sujeto con c'est… qui.", "source": "Le guide a trouvé le chemin.", "answer": "C'est le guide qui a trouvé le chemin.", "tr": "Fue el guía quien encontró el camino.", "explain": "C'est + sujeto + qui + verbo."},
-        {"type": "translate", "prompt": "Lo que me sorprende es su silencio.", "answer": "Ce qui me surprend, c'est son silence.", "accept": ["ce qui me {surprend|étonne} c'est son silence", "ce qui m'étonne c'est son silence"], "explain": "Surprendre tiene sujeto: ce qui… c'est."},
-        {"type": "gap", "prompt": "Completa con el relativo neutro.", "sentence": "___ je regrette, c'est de ne pas être venu plus tôt.", "answer": "Ce que", "tr": "Lo que lamento es no haber venido antes.", "explain": "Regretter quelque chose: objeto directo → ce que."},
-        {"type": "listen", "answer": "C'est en montagne que je me sens libre.", "tr": "Es en la montaña donde me siento libre."}
+        {
+          "type": "choice",
+          "sentence": "C'est moi qui ___ réservé le gîte.",
+          "options": [
+            "ai",
+            "a",
+            "avons",
+            "est"
+          ],
+          "answer": "ai",
+          "tr": "Soy yo quien ha reservado el albergue.",
+          "explain": "El verbo concuerda con el antecedente moi: j'ai → moi qui ai."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con qui o que.",
+          "sentence": "C'est demain ___ nous partons.",
+          "answer": "que",
+          "tr": "Es mañana cuando salimos.",
+          "explain": "Se destaca un complemento de tiempo: c'est… que."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ me plaît ici, c'est le calme.",
+          "options": [
+            "Ce qui",
+            "Ce que",
+            "Ce dont",
+            "Qui"
+          ],
+          "answer": "Ce qui",
+          "tr": "Lo que me gusta aquí es la calma.",
+          "explain": "Plaire tiene sujeto: ce qui."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ce qui",
+              "lo que (sujeto)"
+            ],
+            [
+              "ce que",
+              "lo que (objeto)"
+            ],
+            [
+              "ce dont",
+              "aquello de lo que"
+            ],
+            [
+              "ce à quoi",
+              "aquello en lo que"
+            ],
+            [
+              "c'est… que",
+              "es… donde / cuando / lo que"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Ce dont nous avons besoin, c'est de patience.",
+          "tr": "Lo que necesitamos es paciencia."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ je pense, c'est aux conséquences.",
+          "options": [
+            "Ce à quoi",
+            "Ce que",
+            "Ce dont",
+            "Ce qui"
+          ],
+          "answer": "Ce à quoi",
+          "tr": "En lo que pienso es en las consecuencias.",
+          "explain": "Penser à: ce à quoi."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Destaca el sujeto con c'est… qui.",
+          "source": "Le guide a trouvé le chemin.",
+          "answer": "C'est le guide qui a trouvé le chemin.",
+          "tr": "Fue el guía quien encontró el camino.",
+          "explain": "C'est + sujeto + qui + verbo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Lo que me sorprende es su silencio.",
+          "answer": "Ce qui me surprend, c'est son silence.",
+          "accept": [
+            "ce qui me {surprend|étonne} c'est son silence",
+            "ce qui m'étonne c'est son silence"
+          ],
+          "explain": "Surprendre tiene sujeto: ce qui… c'est."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con el relativo neutro.",
+          "sentence": "___ je regrette, c'est de ne pas être venu plus tôt.",
+          "answer": "Ce que",
+          "tr": "Lo que lamento es no haber venido antes.",
+          "explain": "Regretter quelque chose: objeto directo → ce que."
+        },
+        {
+          "type": "listen",
+          "answer": "C'est en montagne que je me sens libre.",
+          "tr": "Es en la montaña donde me siento libre."
+        }
       ]
     },
     {
@@ -67,16 +371,116 @@
       "focus": "Conjunciones temporales y su modo",
       "intro": "Las conjunciones de anterioridad llevan subjuntivo porque el hecho aún no se ha producido: avant que, jusqu'à ce que, en attendant que (partons avant qu'il fasse nuit). Las de simultaneidad y posterioridad llevan indicativo: quand, lorsque, dès que, pendant que, après que (après qu'il est parti, aunque en el uso se oye a menudo el subjuntivo). Con dès que, quand y lorsque referidos al futuro se usa el futuro, no el presente.",
       "exercises": [
-        {"type": "choice", "sentence": "Rentrons avant qu'il ___ nuit.", "options": ["fasse", "fait", "fera", "faisait"], "answer": "fasse", "tr": "Volvamos antes de que anochezca.", "explain": "Avant que + subjuntivo."},
-        {"type": "choice", "sentence": "Je t'appellerai dès que j'___ au sommet.", "options": ["arriverai", "arrive", "arrivais", "arrivasse"], "answer": "arriverai", "tr": "Te llamaré en cuanto llegue a la cima.", "explain": "Dès que referido al futuro: futuro."},
-        {"type": "gap", "prompt": "Conjuga en subjuntivo.", "sentence": "Attendons ici jusqu'à ce que l'orage ___. (finir)", "answer": "finisse", "tr": "Esperemos aquí hasta que termine la tormenta.", "explain": "Jusqu'à ce que + subjuntivo."},
-        {"type": "match", "pairs": [["dès que", "en cuanto"], ["avant que", "antes de que"], ["jusqu'à ce que", "hasta que"], ["en attendant que", "mientras (esperando a que)"], ["lorsque", "cuando"]]},
-        {"type": "order", "answer": "Lorsque nous sommes arrivés, le refuge était plein.", "tr": "Cuando llegamos, el refugio estaba lleno."},
-        {"type": "choice", "sentence": "Prépare le feu pendant que je ___ l'eau.", "options": ["vais chercher", "aille chercher", "irai chercher", "allasse chercher"], "answer": "vais chercher", "tr": "Prepara el fuego mientras yo voy a por agua.", "explain": "Pendant que: simultaneidad, indicativo."},
-        {"type": "reformulate", "prompt": "Reformula con avant que.", "source": "Partons avant le retour des nuages.", "answer": "Partons avant que les nuages reviennent.", "accept": ["partons avant que les nuages {ne|} reviennent"], "tr": "Salgamos antes de que vuelvan las nubes.", "explain": "Avant que + subjuntivo; el ne expletivo es opcional y propio del registro cuidado."},
-        {"type": "translate", "prompt": "Saldremos en cuanto deje de llover.", "answer": "Nous partirons dès qu'il arrêtera de pleuvoir.", "accept": ["{nous partirons|on partira} dès qu'il {arrêtera|cessera} de pleuvoir"], "explain": "Dès que + futuro cuando se refiere al futuro."},
-        {"type": "gap", "prompt": "Conjuga en subjuntivo.", "sentence": "Je resterai avec toi en attendant que le médecin ___. (venir)", "answer": "vienne", "tr": "Me quedaré contigo mientras llega el médico.", "explain": "En attendant que + subjuntivo."},
-        {"type": "listen", "answer": "Dès que le soleil se lèvera, nous commencerons la montée.", "tr": "En cuanto salga el sol, empezaremos la subida."}
+        {
+          "type": "choice",
+          "sentence": "Rentrons avant qu'il ___ nuit.",
+          "options": [
+            "fasse",
+            "fait",
+            "fera",
+            "faisait"
+          ],
+          "answer": "fasse",
+          "tr": "Volvamos antes de que anochezca.",
+          "explain": "Avant que + subjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Je t'appellerai dès que j'___ au sommet.",
+          "options": [
+            "arriverai",
+            "arrive",
+            "arrivais",
+            "arrivasse"
+          ],
+          "answer": "arriverai",
+          "tr": "Te llamaré en cuanto llegue a la cima.",
+          "explain": "Dès que referido al futuro: futuro."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga en subjuntivo.",
+          "sentence": "Attendons ici jusqu'à ce que l'orage ___. (finir)",
+          "answer": "finisse",
+          "tr": "Esperemos aquí hasta que termine la tormenta.",
+          "explain": "Jusqu'à ce que + subjuntivo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "dès que",
+              "en cuanto"
+            ],
+            [
+              "avant que",
+              "antes de que"
+            ],
+            [
+              "jusqu'à ce que",
+              "hasta que"
+            ],
+            [
+              "en attendant que",
+              "mientras (esperando a que)"
+            ],
+            [
+              "lorsque",
+              "cuando"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Lorsque nous sommes arrivés, le refuge était plein.",
+          "tr": "Cuando llegamos, el refugio estaba lleno."
+        },
+        {
+          "type": "choice",
+          "sentence": "Prépare le feu pendant que je ___ l'eau.",
+          "options": [
+            "vais chercher",
+            "aille chercher",
+            "irai chercher",
+            "allasse chercher"
+          ],
+          "answer": "vais chercher",
+          "tr": "Prepara el fuego mientras yo voy a por agua.",
+          "explain": "Pendant que: simultaneidad, indicativo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Reformula con avant que.",
+          "source": "Partons avant le retour des nuages.",
+          "answer": "Partons avant que les nuages reviennent.",
+          "accept": [
+            "partons avant que les nuages {ne|} reviennent"
+          ],
+          "tr": "Salgamos antes de que vuelvan las nubes.",
+          "explain": "Avant que + subjuntivo; el ne expletivo es opcional y propio del registro cuidado."
+        },
+        {
+          "type": "translate",
+          "prompt": "Saldremos en cuanto deje de llover.",
+          "answer": "Nous partirons dès qu'il arrêtera de pleuvoir.",
+          "accept": [
+            "{nous partirons|on partira} dès qu'il {arrêtera|cessera} de pleuvoir"
+          ],
+          "explain": "Dès que + futuro cuando se refiere al futuro."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga en subjuntivo.",
+          "sentence": "Je resterai avec toi en attendant que le médecin ___. (venir)",
+          "answer": "vienne",
+          "tr": "Me quedaré contigo mientras llega el médico.",
+          "explain": "En attendant que + subjuntivo."
+        },
+        {
+          "type": "listen",
+          "answer": "Dès que le soleil se lèvera, nous commencerons la montée.",
+          "tr": "En cuanto salga el sol, empezaremos la subida."
+        }
       ]
     },
     {
@@ -85,16 +489,121 @@
       "focus": "À condition que, au cas où, à moins que",
       "intro": "Varias locuciones expresan condición. Con subjuntivo: à condition que, pourvu que, à moins que (a menos que). Con infinitivo si el sujeto es el mismo: à condition de, à moins de. Au cas où lleva condicional: au cas où il pleuvrait (por si lloviera). Con nombre: en cas de pluie, sauf en cas d'urgence. Si sigue siendo la conjunción básica: si + presente / futuro; si + imparfait / condicional.",
       "exercises": [
-        {"type": "choice", "sentence": "Je viendrai à condition que tu ___ la voiture.", "options": ["prennes", "prends", "prendras", "prendrais"], "answer": "prennes", "tr": "Iré con la condición de que cojas el coche.", "explain": "À condition que + subjuntivo."},
-        {"type": "choice", "sentence": "Prends un pull au cas où il ___ froid.", "options": ["ferait", "fasse", "fera", "fait"], "answer": "ferait", "tr": "Coge un jersey por si hace frío.", "explain": "Au cas où + condicional."},
-        {"type": "gap", "prompt": "Conjuga en subjuntivo.", "sentence": "Nous partirons à sept heures, à moins qu'il ___ trop de neige. (y avoir)", "answer": "n'y ait", "accept": ["y ait"], "tr": "Saldremos a las siete, a menos que haya demasiada nieve.", "explain": "À moins que + subjuntivo, a menudo con ne expletivo: à moins qu'il n'y ait."},
-        {"type": "match", "pairs": [["pourvu que", "con tal de que / ojalá"], ["au cas où", "por si"], ["à moins que", "a menos que"], ["en cas de", "en caso de"], ["à condition de", "a condición de"]]},
-        {"type": "order", "answer": "En cas d'orage, restez à l'intérieur du refuge.", "tr": "En caso de tormenta, quédense dentro del refugio."},
-        {"type": "gap", "sentence": "Tu peux venir ___ prévenir la veille.", "options": ["à condition de", "à condition que", "au cas où", "pourvu que"], "answer": "à condition de", "tr": "Puedes venir con la condición de avisar el día anterior.", "explain": "Mismo sujeto: à condition de + infinitivo."},
-        {"type": "reformulate", "prompt": "Reformula con en cas de.", "source": "S'il y a un problème, appelez ce numéro.", "answer": "En cas de problème, appelez ce numéro.", "tr": "En caso de problema, llame a este número.", "explain": "En cas de + nombre sin artículo."},
-        {"type": "translate", "prompt": "Te presto el coche con tal de que me lo devuelvas mañana.", "answer": "Je te prête la voiture pourvu que tu me la rendes demain.", "accept": ["je te prête {la voiture|ma voiture} {pourvu que|à condition que} tu me la rendes demain"], "explain": "Pourvu que + subjuntivo (que tu rendes)."},
-        {"type": "choice", "sentence": "___il fait beau, nous irons au lac.", "options": ["S'", "Au cas où", "À condition qu'", "Pourvu qu'"], "answer": "S'", "tr": "Si hace bueno, iremos al lago.", "explain": "El indicativo presente solo es posible tras si."},
-        {"type": "listen", "answer": "Au cas où tu arriverais tard, la clé est sous le pot.", "tr": "Por si llegas tarde, la llave está debajo de la maceta."}
+        {
+          "type": "choice",
+          "sentence": "Je viendrai à condition que tu ___ la voiture.",
+          "options": [
+            "prennes",
+            "prends",
+            "prendras",
+            "prendrais"
+          ],
+          "answer": "prennes",
+          "tr": "Iré con la condición de que cojas el coche.",
+          "explain": "À condition que + subjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Prends un pull au cas où il ___ froid.",
+          "options": [
+            "ferait",
+            "fasse",
+            "fera",
+            "fait"
+          ],
+          "answer": "ferait",
+          "tr": "Coge un jersey por si hace frío.",
+          "explain": "Au cas où + condicional."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga en subjuntivo.",
+          "sentence": "Nous partirons à sept heures, à moins qu'il ___ trop de neige. (y avoir)",
+          "answer": "n'y ait",
+          "accept": [
+            "y ait"
+          ],
+          "tr": "Saldremos a las siete, a menos que haya demasiada nieve.",
+          "explain": "À moins que + subjuntivo, a menudo con ne expletivo: à moins qu'il n'y ait."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "pourvu que",
+              "con tal de que / ojalá"
+            ],
+            [
+              "au cas où",
+              "por si"
+            ],
+            [
+              "à moins que",
+              "a menos que"
+            ],
+            [
+              "en cas de",
+              "en caso de"
+            ],
+            [
+              "à condition de",
+              "a condición de"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "En cas d'orage, restez à l'intérieur du refuge.",
+          "tr": "En caso de tormenta, quédense dentro del refugio."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu peux venir ___ prévenir la veille.",
+          "options": [
+            "à condition de",
+            "à condition que",
+            "au cas où",
+            "pourvu que"
+          ],
+          "answer": "à condition de",
+          "tr": "Puedes venir con la condición de avisar el día anterior.",
+          "explain": "Mismo sujeto: à condition de + infinitivo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Reformula con en cas de.",
+          "source": "S'il y a un problème, appelez ce numéro.",
+          "answer": "En cas de problème, appelez ce numéro.",
+          "tr": "En caso de problema, llame a este número.",
+          "explain": "En cas de + nombre sin artículo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Te presto el coche con tal de que me lo devuelvas mañana.",
+          "answer": "Je te prête la voiture pourvu que tu me la rendes demain.",
+          "accept": [
+            "je te prête {la voiture|ma voiture} {pourvu que|à condition que} tu me la rendes demain"
+          ],
+          "explain": "Pourvu que + subjuntivo (que tu rendes)."
+        },
+        {
+          "type": "choice",
+          "sentence": "___il fait beau, nous irons au lac.",
+          "options": [
+            "S'",
+            "Au cas où",
+            "À condition qu'",
+            "Pourvu qu'"
+          ],
+          "answer": "S'",
+          "tr": "Si hace bueno, iremos al lago.",
+          "explain": "El indicativo presente solo es posible tras si."
+        },
+        {
+          "type": "listen",
+          "answer": "Au cas où tu arriverais tard, la clé est sous le pot.",
+          "tr": "Por si llegas tarde, la llave está debajo de la maceta."
+        }
       ]
     },
     {
@@ -103,16 +612,188 @@
       "focus": "Concordancia con avoir, être y pronominales",
       "intro": "Con être, el participio concuerda con el sujeto: elles sont parties. Con avoir no concuerda con el sujeto, pero sí con el complemento directo si va delante: la lettre que j'ai écrite; ces photos, je les ai prises. Con en no hay concordancia. En los pronominales, se concuerda con el pronombre si es complemento directo (elle s'est lavée), pero no si es indirecto (elle s'est lavé les mains; ils se sont parlé).",
       "exercises": [
-        {"type": "choice", "sentence": "Les photos que j'ai ___ sont magnifiques.", "options": ["prises", "pris", "prise", "prit"], "answer": "prises", "tr": "Las fotos que hice son magníficas.", "explain": "El COD que (= les photos) va delante: concordancia en femenino plural."},
-        {"type": "choice", "sentence": "Elles se sont ___ pendant des heures.", "options": ["parlé", "parlées", "parlés", "parlée"], "answer": "parlé", "tr": "Se hablaron durante horas.", "explain": "Parler à quelqu'un: se es indirecto, no hay concordancia."},
-        {"type": "gap", "prompt": "Escribe el participio con la concordancia correcta.", "sentence": "Ces montagnes, nous les avons ___ l'an dernier. (gravir)", "answer": "gravies", "tr": "Estas montañas las escalamos el año pasado.", "explain": "Les (= montagnes) es COD antepuesto: gravies."},
-        {"type": "match", "pairs": [["elle s'est lavée", "se lavó (ella misma)"], ["elle s'est lavé les mains", "se lavó las manos"], ["la lettre que j'ai écrite", "la carta que escribí"], ["des fraises, j'en ai mangé", "fresas, he comido"], ["elles sont arrivées", "llegaron (ellas)"]]},
-        {"type": "order", "answer": "Les randonneurs se sont perdus dans le brouillard.", "tr": "Los excursionistas se perdieron en la niebla."},
-        {"type": "choice", "sentence": "Des myrtilles ? Oui, j'en ai ___ beaucoup.", "options": ["cueilli", "cueillies", "cueillis", "cueillie"], "answer": "cueilli", "tr": "¿Arándanos? Sí, he cogido muchos.", "explain": "Con en no hay concordancia."},
-        {"type": "reformulate", "prompt": "Sustituye el complemento por un pronombre.", "source": "Nous avons vu ces cascades.", "answer": "Nous les avons vues.", "tr": "Las hemos visto.", "explain": "Les (= cascades, f. pl.) antepuesto: vues."},
-        {"type": "translate", "prompt": "Se ha roto la pierna esquiando.", "answer": "Elle s'est cassé la jambe en skiant.", "accept": ["{elle|il} s'est cassé la jambe en {skiant|faisant du ski}"], "explain": "La jambe es COD pospuesto; se es indirecto: cassé, sin concordancia."},
-        {"type": "gap", "prompt": "Escribe el participio con la concordancia correcta.", "sentence": "Quelle route avez-vous ___ ? (prendre)", "answer": "prise", "tr": "¿Qué carretera han tomado?", "explain": "Quelle route es COD antepuesto: prise."},
-        {"type": "listen", "answer": "La cabane que nous avons construite résiste au vent.", "tr": "La cabaña que construimos resiste al viento."}
+        {
+          "type": "choice",
+          "sentence": "Les photos que j'ai ___ sont magnifiques.",
+          "options": [
+            "prises",
+            "pris",
+            "prise",
+            "prit"
+          ],
+          "answer": "prises",
+          "tr": "Las fotos que hice son magníficas.",
+          "explain": "El COD que (= les photos) va delante: concordancia en femenino plural."
+        },
+        {
+          "type": "choice",
+          "sentence": "Elles se sont ___ pendant des heures.",
+          "options": [
+            "parlé",
+            "parlées",
+            "parlés",
+            "parlée"
+          ],
+          "answer": "parlé",
+          "tr": "Se hablaron durante horas.",
+          "explain": "Parler à quelqu'un: se es indirecto, no hay concordancia."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el participio con la concordancia correcta.",
+          "sentence": "Ces montagnes, nous les avons ___ l'an dernier. (gravir)",
+          "answer": "gravies",
+          "tr": "Estas montañas las escalamos el año pasado.",
+          "explain": "Les (= montagnes) es COD antepuesto: gravies."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "elle s'est lavée",
+              "se lavó (ella misma)"
+            ],
+            [
+              "elle s'est lavé les mains",
+              "se lavó las manos"
+            ],
+            [
+              "la lettre que j'ai écrite",
+              "la carta que escribí"
+            ],
+            [
+              "des fraises, j'en ai mangé",
+              "fresas, he comido"
+            ],
+            [
+              "elles sont arrivées",
+              "llegaron (ellas)"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Les randonneurs se sont perdus dans le brouillard.",
+          "tr": "Los excursionistas se perdieron en la niebla."
+        },
+        {
+          "type": "choice",
+          "sentence": "Des myrtilles ? Oui, j'en ai ___ beaucoup.",
+          "options": [
+            "cueilli",
+            "cueillies",
+            "cueillis",
+            "cueillie"
+          ],
+          "answer": "cueilli",
+          "tr": "¿Arándanos? Sí, he cogido muchos.",
+          "explain": "Con en no hay concordancia."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye el complemento por un pronombre.",
+          "source": "Nous avons vu ces cascades.",
+          "answer": "Nous les avons vues.",
+          "tr": "Las hemos visto.",
+          "explain": "Les (= cascades, f. pl.) antepuesto: vues."
+        },
+        {
+          "type": "translate",
+          "prompt": "Se ha roto la pierna esquiando.",
+          "answer": "Elle s'est cassé la jambe en skiant.",
+          "accept": [
+            "{elle|il} s'est cassé la jambe en {skiant|faisant du ski}"
+          ],
+          "explain": "La jambe es COD pospuesto; se es indirecto: cassé, sin concordancia."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el participio con la concordancia correcta.",
+          "sentence": "Quelle route avez-vous ___ ? (prendre)",
+          "answer": "prise",
+          "tr": "¿Qué carretera han tomado?",
+          "explain": "Quelle route es COD antepuesto: prise."
+        },
+        {
+          "type": "listen",
+          "answer": "La cabane que nous avons construite résiste au vent.",
+          "tr": "La cabaña que construimos resiste al viento."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Le retour de l'ours",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Depuis la réintroduction de quelques ours venus de Slovénie dans les années 1990, la population d'ours des Pyrénées a nettement augmenté. C'est une réussite pour les associations écologistes, qui y voient la preuve qu'une espèce menacée peut revenir pourvu qu'on lui laisse de la place. Les éleveurs, en revanche, ont beau recevoir des indemnités, ils dénoncent les attaques contre leurs troupeaux. Ce qui les inquiète surtout, c'est l'avenir du pastoralisme en montagne. Entre protection de la nature et défense d'un mode de vie, l'État cherche un équilibre qui ne satisfait personne.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "D'où venaient les ours réintroduits ?",
+          "options": [
+            "De Slovénie",
+            "Des Alpes",
+            "D'Espagne",
+            "Du Canada"
+          ],
+          "answer": "De Slovénie"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que pensent les associations écologistes ?",
+          "options": [
+            "Que c'est une réussite",
+            "Que c'est un échec",
+            "Qu'il faut arrêter la réintroduction",
+            "Qu'il faut supprimer les indemnités"
+          ],
+          "answer": "Que c'est une réussite"
+        },
+        {
+          "type": "choice",
+          "prompt": "« Ils ont beau recevoir des indemnités » signifie que…",
+          "options": [
+            "malgré les indemnités, ils restent mécontents",
+            "grâce aux indemnités, ils sont satisfaits",
+            "ils ne reçoivent aucune indemnité",
+            "ils refusent les indemnités"
+          ],
+          "answer": "malgré les indemnités, ils restent mécontents"
+        },
+        {
+          "type": "choice",
+          "prompt": "Qu'est-ce qui inquiète le plus les éleveurs ?",
+          "options": [
+            "L'avenir du pastoralisme",
+            "Le prix de la viande",
+            "Le tourisme",
+            "La chasse"
+          ],
+          "answer": "L'avenir du pastoralisme"
+        },
+        {
+          "type": "choice",
+          "prompt": "« Pourvu qu'on lui laisse de la place » exprime…",
+          "options": [
+            "une condition",
+            "une cause",
+            "une conséquence",
+            "une opposition"
+          ],
+          "answer": "une condition"
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Mets en relief avec « ce qui… c'est ».",
+          "source": "L'avenir du pastoralisme inquiète surtout les éleveurs.",
+          "answer": "Ce qui inquiète surtout les éleveurs, c'est l'avenir du pastoralisme.",
+          "accept": [
+            "ce qui {inquiète surtout les éleveurs|inquiète les éleveurs surtout|inquiète le plus les éleveurs} c'est l'avenir du pastoralisme"
+          ],
+          "tr": "Lo que más preocupa a los ganaderos es el futuro del pastoreo.",
+          "explain": "Ce qui + verbo… c'est + elemento destacado."
+        }
       ]
     }
   ]

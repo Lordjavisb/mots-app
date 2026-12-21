@@ -692,6 +692,79 @@
           "tr": "Querría pan, por favor."
         }
       ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Un nouveau travail",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Le mois dernier, Karim a commencé un nouveau travail à Lyon. Il se lève à six heures et demie, il se douche et il prend un café rapide. Il va au bureau à vélo, parce que c'est plus pratique que la voiture. Le premier jour, il était un peu stressé, mais ses collègues ont été très gentils. À midi, ils déjeunent souvent ensemble dans un bouchon du Vieux-Lyon. Ce week-end, Karim va inviter sa famille pour leur montrer la ville.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Quand Karim a-t-il commencé son travail ?",
+          "options": [
+            "Le mois dernier",
+            "La semaine dernière",
+            "L'année dernière",
+            "Hier"
+          ],
+          "answer": "Le mois dernier"
+        },
+        {
+          "type": "choice",
+          "prompt": "Comment va-t-il au bureau ?",
+          "options": [
+            "À vélo",
+            "En voiture",
+            "En métro",
+            "À pied"
+          ],
+          "answer": "À vélo"
+        },
+        {
+          "type": "choice",
+          "prompt": "Pourquoi ?",
+          "options": [
+            "Parce que c'est plus pratique que la voiture",
+            "Parce qu'il n'a pas de voiture",
+            "Parce que le bureau est loin",
+            "Parce que c'est moins cher"
+          ],
+          "answer": "Parce que c'est plus pratique que la voiture"
+        },
+        {
+          "type": "choice",
+          "prompt": "Comment était-il le premier jour ?",
+          "options": [
+            "Un peu stressé",
+            "Très content",
+            "Malade",
+            "En retard"
+          ],
+          "answer": "Un peu stressé"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que va-t-il faire ce week-end ?",
+          "options": [
+            "Inviter sa famille pour lui montrer Lyon",
+            "Partir en vacances",
+            "Travailler",
+            "Chercher un autre travail"
+          ],
+          "answer": "Inviter sa famille pour lui montrer Lyon",
+          "explain": "Va inviter: futur proche."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con el verbo del texto.",
+          "sentence": "Ses collègues ___ très gentils. (être, passé composé)",
+          "answer": "ont été",
+          "tr": "Sus compañeros fueron muy amables.",
+          "explain": "Être en passé composé: ils ont été."
+        }
+      ]
     }
   ]
 }

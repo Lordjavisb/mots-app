@@ -696,6 +696,79 @@
           "tr": "Vamos a la estación."
         }
       ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Une journée de Lucie",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Je m'appelle Lucie. J'ai vingt-cinq ans et j'habite à Paris, dans un petit appartement près de la gare de Lyon. Je suis infirmière. Le matin, je prends le métro à sept heures. Le soir, je rentre à la maison et je mange avec mon frère, Hugo. Il est étudiant. Le samedi, nous allons au parc ou au cinéma. J'aime beaucoup ma ville, mais elle est chère.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Dónde vive Lucie?",
+          "options": [
+            "En un piso pequeño cerca de la estación de Lyon",
+            "En una casa grande en el centro",
+            "Con sus padres, fuera de París",
+            "En una residencia de estudiantes"
+          ],
+          "answer": "En un piso pequeño cerca de la estación de Lyon"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es su profesión?",
+          "options": [
+            "Enfermera",
+            "Estudiante",
+            "Profesora",
+            "Médica"
+          ],
+          "answer": "Enfermera",
+          "explain": "Infirmière = enfermera."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿A qué hora coge el metro?",
+          "options": [
+            "A las siete",
+            "A las ocho",
+            "A las seis",
+            "A las nueve"
+          ],
+          "answer": "A las siete"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Quién es Hugo?",
+          "options": [
+            "Su hermano, que es estudiante",
+            "Su novio, que es enfermero",
+            "Su hijo",
+            "Un compañero de trabajo"
+          ],
+          "answer": "Su hermano, que es estudiante"
+        },
+        {
+          "type": "choice",
+          "prompt": "Según el texto, ¿le gusta París a Lucie?",
+          "options": [
+            "Sí, mucho, aunque es cara",
+            "No, porque es cara",
+            "No lo dice",
+            "Solo los sábados"
+          ],
+          "answer": "Sí, mucho, aunque es cara"
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con el verbo del texto.",
+          "sentence": "Le samedi, nous ___ au parc ou au cinéma. (aller)",
+          "answer": "allons",
+          "tr": "Los sábados vamos al parque o al cine.",
+          "explain": "Aller: nous allons."
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,693 @@
+{
+  "id": "ar-alif-u1",
+  "lang": "ar",
+  "level": "Alif",
+  "title": "El alfabeto (I)",
+  "description": "Las primeras veinte letras, sus nombres, sus sonidos y cómo se unen.",
+  "region": "Fez",
+  "theme": "medina",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Alif, bāʾ, tāʾ, thāʾ",
+      "focus": "Las letras de la familia de bāʾ",
+      "intro": "El árabe se escribe de derecha a izquierda y casi todas las letras se unen a la siguiente. Bāʾ (ب), tāʾ (ت) y thāʾ (ث) comparten forma y solo se distinguen por los puntos: uno debajo (b), dos encima (t) y tres encima (th, como en el inglés «think»). Alif (ا) es un trazo vertical: marca la vocal larga ā o sirve de soporte de la hamza, y nunca se une a la letra que la sigue.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra suena como la b?",
+          "options": [
+            "ب",
+            "ت",
+            "ث",
+            "ا"
+          ],
+          "answer": "ب",
+          "explain": "Bāʾ lleva un punto debajo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se llama esta letra?",
+          "options": [
+            "tāʾ",
+            "bāʾ",
+            "thāʾ",
+            "alif"
+          ],
+          "answer": "tāʾ",
+          "sentence": "ت",
+          "explain": "Dos puntos encima: tāʾ."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ا",
+              "alif"
+            ],
+            [
+              "ب",
+              "bāʾ"
+            ],
+            [
+              "ت",
+              "tāʾ"
+            ],
+            [
+              "ث",
+              "thāʾ"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuántos puntos tiene thāʾ y dónde?",
+          "options": [
+            "Tres, encima",
+            "Dos, encima",
+            "Uno, debajo",
+            "Tres, debajo"
+          ],
+          "answer": "Tres, encima"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra no se une nunca a la letra siguiente?",
+          "options": [
+            "ا",
+            "ب",
+            "ت",
+            "ث"
+          ],
+          "answer": "ا",
+          "explain": "Alif se une a la anterior, pero no a la siguiente."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "bāb",
+            "tāb",
+            "bāt",
+            "thāb"
+          ],
+          "answer": "bāb",
+          "sentence": "بَاب",
+          "tr": "puerta",
+          "explain": "Bāʾ + alif (ā) + bāʾ."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es la forma inicial de bāʾ (al principio de palabra)?",
+          "options": [
+            "بـ",
+            "ـب",
+            "ا",
+            "ث"
+          ],
+          "answer": "بـ",
+          "explain": "Al principio de palabra la letra se acorta y se une por la izquierda: بـ."
+        },
+        {
+          "type": "listen",
+          "answer": "بَاب",
+          "options": [
+            "بَاب",
+            "تَاب",
+            "ثَاب",
+            "بَات"
+          ],
+          "tr": "puerta"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Jīm, ḥāʾ, khāʾ",
+      "focus": "Tres letras con la misma forma",
+      "intro": "Jīm (ج) tiene un punto debajo y suena como la j inglesa de «jam». Ḥāʾ (ح) no tiene punto: es una h fuerte y áspera que sale de la garganta, sin equivalente en castellano. Khāʾ (خ) lleva un punto encima y suena como la j española de «jamón». Las tres se distinguen solo por el punto.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra suena como la j española de «jamón»?",
+          "options": [
+            "خ",
+            "ح",
+            "ج",
+            "ث"
+          ],
+          "answer": "خ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se llama esta letra?",
+          "options": [
+            "ḥāʾ",
+            "jīm",
+            "khāʾ",
+            "hāʾ"
+          ],
+          "answer": "ḥāʾ",
+          "sentence": "ح",
+          "explain": "Sin punto: ḥāʾ."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ج",
+              "jīm"
+            ],
+            [
+              "ح",
+              "ḥāʾ"
+            ],
+            [
+              "خ",
+              "khāʾ"
+            ],
+            [
+              "ث",
+              "thāʾ"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué distingue a ج, ح y خ entre sí?",
+          "options": [
+            "Los puntos",
+            "La longitud",
+            "La inclinación",
+            "El tamaño"
+          ],
+          "answer": "Los puntos"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "ḥubb",
+            "jubb",
+            "khubb",
+            "ḥabb"
+          ],
+          "answer": "ḥubb",
+          "sentence": "حُبّ",
+          "tr": "amor",
+          "explain": "Ḍamma (u) sobre ḥāʾ y bāʾ doble (shadda)."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "tāj",
+            "tāḥ",
+            "bāj",
+            "tākh"
+          ],
+          "answer": "tāj",
+          "sentence": "تَاج",
+          "tr": "corona"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es la forma final de jīm, unida a la letra anterior?",
+          "options": [
+            "ـج",
+            "جـ",
+            "ـجـ",
+            "ح"
+          ],
+          "answer": "ـج"
+        },
+        {
+          "type": "listen",
+          "answer": "تَاج",
+          "options": [
+            "تَاج",
+            "بَاب",
+            "حُبّ",
+            "ثَاب"
+          ],
+          "tr": "corona"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Dāl, dhāl, rāʾ, zāy",
+      "focus": "Letras que no se unen por la izquierda",
+      "intro": "Dāl (د) suena d; dhāl (ذ), con un punto, suena como la th del inglés «this» o la d suave de «nada». Rāʾ (ر) es una r simple y zāy (ز), con punto, una z sonora como la del inglés «zoo». Ninguna de las cuatro se une a la letra que las sigue, igual que alif.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra suena como la z inglesa de «zoo»?",
+          "options": [
+            "ز",
+            "ر",
+            "ذ",
+            "د"
+          ],
+          "answer": "ز"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se llama esta letra?",
+          "options": [
+            "dhāl",
+            "dāl",
+            "zāy",
+            "rāʾ"
+          ],
+          "answer": "dhāl",
+          "sentence": "ذ"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "د",
+              "dāl"
+            ],
+            [
+              "ذ",
+              "dhāl"
+            ],
+            [
+              "ر",
+              "rāʾ"
+            ],
+            [
+              "ز",
+              "zāy"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál de estas letras sí se une a la letra siguiente?",
+          "options": [
+            "ب",
+            "د",
+            "ر",
+            "ا"
+          ],
+          "answer": "ب"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "dār",
+            "dhār",
+            "rād",
+            "zār"
+          ],
+          "answer": "dār",
+          "sentence": "دَار",
+          "tr": "casa"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "bard",
+            "bazd",
+            "burd",
+            "tard"
+          ],
+          "answer": "bard",
+          "sentence": "بَرْد",
+          "tr": "frío",
+          "explain": "El sukūn sobre rāʾ indica que no lleva vocal."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "khubz",
+            "ḥubz",
+            "khubr",
+            "jubz"
+          ],
+          "answer": "khubz",
+          "sentence": "خُبْز",
+          "tr": "pan"
+        },
+        {
+          "type": "listen",
+          "answer": "دَار",
+          "options": [
+            "دَار",
+            "زَار",
+            "رَاد",
+            "دُور"
+          ],
+          "tr": "casa"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Sīn, shīn, ṣād, ḍād",
+      "focus": "Sibilantes y enfáticas",
+      "intro": "Sīn (س) es una s y shīn (ش), con tres puntos, suena como «sh» en inglés. Ṣād (ص) y ḍād (ض) son enfáticas: se pronuncian con la lengua retraída y dan un timbre más grave a la vocal. Al árabe se le llama «la lengua de la ḍād» porque los gramáticos antiguos consideraban ese sonido propio de él.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra suena como «sh» en inglés?",
+          "options": [
+            "ش",
+            "س",
+            "ص",
+            "ض"
+          ],
+          "answer": "ش"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se llama esta letra?",
+          "options": [
+            "ṣād",
+            "sīn",
+            "ḍād",
+            "shīn"
+          ],
+          "answer": "ṣād",
+          "sentence": "ص"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "س",
+              "sīn"
+            ],
+            [
+              "ش",
+              "shīn"
+            ],
+            [
+              "ص",
+              "ṣād"
+            ],
+            [
+              "ض",
+              "ḍād"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué se llama al árabe «la lengua de la ḍād»?",
+          "options": [
+            "Porque ese sonido se consideraba propio del árabe",
+            "Porque es la primera letra del alfabeto",
+            "Porque es la letra más frecuente",
+            "Porque no tiene forma final"
+          ],
+          "answer": "Porque ese sonido se consideraba propio del árabe"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "sabt",
+            "shabt",
+            "ṣabt",
+            "sibt"
+          ],
+          "answer": "sabt",
+          "sentence": "سَبْت",
+          "tr": "sábado"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "dars",
+            "dirs",
+            "ḍars",
+            "dash"
+          ],
+          "answer": "dars",
+          "sentence": "دَرْس",
+          "tr": "lección"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "shajar",
+            "sajar",
+            "shaḥar",
+            "ṣajar"
+          ],
+          "answer": "shajar",
+          "sentence": "شَجَر",
+          "tr": "árboles"
+        },
+        {
+          "type": "listen",
+          "answer": "دَرْس",
+          "options": [
+            "دَرْس",
+            "ضِرْس",
+            "تُرْس",
+            "دُرُوس"
+          ],
+          "tr": "lección"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Ṭāʾ, ẓāʾ, ʿayn, ghayn",
+      "focus": "Enfáticas y sonidos de garganta",
+      "intro": "Ṭāʾ (ط) es una t enfática y ẓāʾ (ظ), con punto, una dh enfática. ʿAyn (ع) es una contracción de la garganta sin equivalente en castellano; ghayn (غ), con punto, se parece a la r francesa de «Paris». Sus formas cambian mucho según la posición: عـ ـعـ ـع.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra se parece a la r francesa de «Paris»?",
+          "options": [
+            "غ",
+            "ع",
+            "ر",
+            "خ"
+          ],
+          "answer": "غ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se llama esta letra?",
+          "options": [
+            "ʿayn",
+            "ghayn",
+            "ṭāʾ",
+            "ẓāʾ"
+          ],
+          "answer": "ʿayn",
+          "sentence": "ع"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ط",
+              "ṭāʾ"
+            ],
+            [
+              "ظ",
+              "ẓāʾ"
+            ],
+            [
+              "ع",
+              "ʿayn"
+            ],
+            [
+              "غ",
+              "ghayn"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra se distingue de ع solo por un punto encima?",
+          "options": [
+            "غ",
+            "ظ",
+            "ط",
+            "خ"
+          ],
+          "answer": "غ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "ʿarab",
+            "gharab",
+            "ʿarib",
+            "ḥarab"
+          ],
+          "answer": "ʿarab",
+          "sentence": "عَرَب",
+          "tr": "árabes"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "baṭṭ",
+            "batt",
+            "baẓẓ",
+            "baḍḍ"
+          ],
+          "answer": "baṭṭ",
+          "sentence": "بَطّ",
+          "tr": "patos"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "gharb",
+            "ʿarb",
+            "kharb",
+            "gharib"
+          ],
+          "answer": "gharb",
+          "sentence": "غَرْب",
+          "tr": "oeste"
+        },
+        {
+          "type": "listen",
+          "answer": "عَرَب",
+          "options": [
+            "عَرَب",
+            "غَرْب",
+            "حَرْب",
+            "ضَرْب"
+          ],
+          "tr": "árabes"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Fāʾ, qāf, kāf, lām",
+      "focus": "Cuatro consonantes muy frecuentes",
+      "intro": "Fāʾ (ف) tiene un punto encima y suena f. Qāf (ق), con dos puntos, es una k pronunciada muy atrás, en la úvula. Kāf (ك) es una k normal y lām (ل) una l. Lām seguida de alif se escribe con una ligadura obligatoria: لا (lā, «no»).",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra es una k pronunciada muy atrás, en la úvula?",
+          "options": [
+            "ق",
+            "ك",
+            "ف",
+            "غ"
+          ],
+          "answer": "ق"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se llama esta letra?",
+          "options": [
+            "fāʾ",
+            "qāf",
+            "ghayn",
+            "wāw"
+          ],
+          "answer": "fāʾ",
+          "sentence": "ف"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ف",
+              "fāʾ"
+            ],
+            [
+              "ق",
+              "qāf"
+            ],
+            [
+              "ك",
+              "kāf"
+            ],
+            [
+              "ل",
+              "lām"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué combinación se escribe con una ligadura obligatoria?",
+          "options": [
+            "لا",
+            "با",
+            "كا",
+            "فا"
+          ],
+          "answer": "لا",
+          "explain": "Lām + alif = لا."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "kitāb",
+            "qitāb",
+            "kutub",
+            "katab"
+          ],
+          "answer": "kitāb",
+          "sentence": "كِتَاب",
+          "tr": "libro"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "qalb",
+            "kalb",
+            "qabl",
+            "galb"
+          ],
+          "answer": "qalb",
+          "sentence": "قَلْب",
+          "tr": "corazón",
+          "explain": "Cuidado: كَلْب (kalb) es «perro»."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "ṭifl",
+            "tifl",
+            "ṭafl",
+            "ẓifl"
+          ],
+          "answer": "ṭifl",
+          "sentence": "طِفْل",
+          "tr": "niño"
+        },
+        {
+          "type": "listen",
+          "answer": "كَلْب",
+          "options": [
+            "كَلْب",
+            "قَلْب",
+            "قَبْل",
+            "كُتُب"
+          ],
+          "tr": "perro"
+        }
+      ]
+    }
+  ]
+}

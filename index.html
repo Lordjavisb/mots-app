@@ -214,6 +214,42 @@ html,body{overflow-x:clip}
 .toast button{border:0;background:none;color:#E9C46A;font:600 14px 'Instrument Sans',sans-serif;cursor:pointer;padding:6px}
 .fb .override{margin-top:10px;border:0;background:none;padding:0;color:var(--accent);font:600 14px 'Instrument Sans',sans-serif;text-decoration:underline;cursor:pointer}
 .node-lbl .resume{display:block;color:var(--accent);font-weight:600}
+.course-seg{margin:6px 0 12px}
+.node.skip{background:var(--surface);color:var(--accent);box-shadow:0 0 0 3px var(--accent) inset;border:2px dashed transparent}
+.node.skip::after{content:'';position:absolute;inset:-7px;border:2px dashed var(--accent);border-radius:30px;opacity:.6}
+.week{display:flex;gap:14px;align-items:center;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.ring{position:relative;flex:none;width:58px;height:58px}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 14px 'Instrument Sans',sans-serif}
+.wk-main{flex:1;min-width:0}
+.goal-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 14px 'Instrument Sans',sans-serif}
+.goal-sel select{font:500 13px 'Instrument Sans',sans-serif;border:1px solid var(--chip-line);border-radius:10px;padding:4px 8px;background:var(--ground);color:var(--ink)}
+.wk-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.wk-bars{position:relative;display:flex;gap:6px;height:56px;margin-top:8px;align-items:flex-end}
+.wk-bars::before{content:'';position:absolute;left:0;right:0;bottom:calc(14px + (100% - 14px) * var(--goal) / 100%);border-top:1px dashed var(--chip-line)}
+.wk-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%}
+.wk-bar{flex:1;width:100%;display:flex;align-items:flex-end;background:var(--ground);border-radius:5px;overflow:hidden}
+.wk-bar i{display:block;width:100%;background:var(--accent);opacity:.55;border-radius:5px 5px 0 0}
+.wk-bar i.hit{background:#2E6B4F;opacity:.85}
+.wk-col span{font-size:10px;color:var(--muted);line-height:12px}
+.wk-col.today span{color:var(--ink);font-weight:600}
+.rev-card{width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--muted);font:inherit;cursor:default}
+.rev-card.due{border-color:#D8C28E;background:#FBF4E2;color:#8C6516;cursor:pointer}
+.rev-txt{flex:1;display:flex;flex-direction:column}
+.rev-txt b{color:var(--ink);font:600 15px 'Instrument Sans',sans-serif}
+.rev-txt small{font-size:12px;color:var(--muted)}
+.rev-go{font:600 14px 'Instrument Sans',sans-serif;color:var(--accent)}
+.passage{margin:0 0 14px;padding:10px 14px;background:var(--ground);border-radius:14px}
+.passage summary{cursor:pointer;font:600 13px 'Instrument Sans',sans-serif;color:var(--muted)}
+.passage p{font-size:16px;line-height:1.6;margin:8px 0 4px}
+.passage .btn-link{font-size:14px}
+.goal-hit{color:#2E6B4F;font-weight:600;margin:10px 0 0}
+#lessonBox [lang="ar"]{font-family:'Amiri',serif}
+.l-sentence[lang="ar"]{font-size:36px;line-height:1.7;text-align:center}
+.opt[lang="ar"],.mbtn[lang="ar"],.tile[lang="ar"]{font-size:24px;line-height:1.4}
+.opt[lang="ar"]{text-align:center}
+#lessonBox [lang="ar-Latn"].t,#lessonBox .u-title[lang="ar-Latn"]{font-family:'Instrument Sans',sans-serif;font-weight:600}
+.l-input[lang="ar"]{font-family:'Amiri',serif;font-size:22px}
+.node-lbl .t[lang="ar"]{font-size:17px}
 .hidden{display:none !important}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
@@ -664,13 +700,24 @@ async function renderList() {
 }
 
 /* ---------- Repaso ---------- */
-async function startReview() {
+/* Repaso espaciado: primero las palabras cuya fecha ha llegado (y las nuevas); el resto espera su turno */
+async function startReview(free) {
   const all = await dbAll(LANGS[S.lang].store);
   if (!all.length) {
     $('#reviewBox').innerHTML = '<p class="msg">Guarda palabras desde la búsqueda para empezar a repasar.</p>';
     return;
   }
-  S.review = shuffle(all).slice(0, 12);
+  const today = dayStr(new Date());
+  const due = all.filter(r => !r.due || r.due <= today).sort((a, b) => (a.due || '').localeCompare(b.due || ''));
+  if (!due.length && !free) {
+    const next = all.map(r => r.due).sort()[0];
+    const [y, m, d] = next.split('-').map(Number);
+    const when = new Date(y, m - 1, d).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('#reviewBox').innerHTML = `<p class="msg">No tienes palabras pendientes hoy. El próximo repaso es el ${esc(when)}.</p>
+      <button type="button" class="btn-ghost" data-action="free">Repasar igualmente</button>`;
+    return;
+  }
+  S.review = free ? shuffle(all).slice(0, 12) : shuffle(due.slice(0, 20)).slice(0, 12);
   S.ri = 0;
   S.revealed = false;
   drawReview();
@@ -686,7 +733,7 @@ function drawReview() {
   const rtl = LANGS[S.lang].rtl;
   const tl = rtl ? translit(r.term) : null;
   box.innerHTML = `
-    <div class="tag">${S.ri + 1} de ${S.review.length}</div>
+    <div class="tag">${S.ri + 1} de ${S.review.length}${r.box ? ` · nivel ${r.box} de ${SRS_DAYS.length}` : ' · nueva'}</div>
     <article class="card review-card">
       <div class="h-term" ${rtl ? 'dir="rtl" lang="ar"' : ''}>${esc(r.term)}</div>
       ${tl ? `<div class="tr">/${esc(tl)}/</div>` : ''}
@@ -695,7 +742,7 @@ function drawReview() {
         : '<button type="button" class="btn-ghost" data-action="reveal" style="margin-top:18px">Mostrar traducción</button>'}
     </article>
     ${S.revealed ? `<div class="actions">
-      <button type="button" class="btn-ghost" data-action="know" data-ok="0">Repetir</button>
+      <button type="button" class="btn-ghost" data-action="know" data-ok="0">No la sabía</button>
       <button type="button" class="btn-primary" data-action="know" data-ok="1">La sabía</button>
     </div>` : ''}`;
 }
@@ -703,6 +750,8 @@ async function answer(ok) {
   const r = S.review[S.ri];
   r.reviews = (r.reviews || 0) + 1;
   if (ok) r.known = (r.known || 0) + 1;
+  r.box = ok ? Math.min((r.box || 0) + 1, SRS_DAYS.length) : 0;
+  r.due = addDays(ok ? SRS_DAYS[r.box - 1] : 1);
   await dbPut(LANGS[S.lang].store, r);
   S.ri++;
   S.revealed = false;
@@ -757,7 +806,7 @@ $('#wordList').addEventListener('click', async e => {
   updateCount();
   renderList();
 });
-$('#startReview2').addEventListener('click', startReview);
+$('#startReview2').addEventListener('click', () => { setView('review'); });
 $('#reviewBox').addEventListener('click', e => {
   const b = e.target.closest('[data-action]');
   if (!b) return;
@@ -765,6 +814,7 @@ $('#reviewBox').addEventListener('click', e => {
   if (a === 'reveal') { S.revealed = true; drawReview(); }
   else if (a === 'know') answer(b.dataset.ok === '1');
   else if (a === 'again') startReview();
+  else if (a === 'free') startReview(true);
 });
 
 /* ---------- Lecciones ---------- */
@@ -782,24 +832,34 @@ const LABELS = {
 };
 /* ---------- Voz (dictados) ---------- */
 const TTS = 'speechSynthesis' in window ? window.speechSynthesis : null;
-function frVoice() {
+const curLang = () => (L.phase !== 'list' && L.unit && L.unit.lang) || (L.index && L.index.lang) || 'fr';
+const VOICE_PREF = { fr: [/^fr[-_]FR/i, /^fr/i], ar: [/^ar[-_](SA|EG|AE)/i, /^ar/i] };
+function voiceFor(lang) {
   if (!TTS) return null;
   const vs = TTS.getVoices();
-  return vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null;
+  for (const re of VOICE_PREF[lang] || [new RegExp('^' + lang, 'i')]) { const v = vs.find(x => re.test(x.lang)); if (v) return v; }
+  return null;
 }
-/* Si el dispositivo no tiene voz francesa, el dictado se convierte en una traducción */
-const canListen = () => !!TTS && (TTS.getVoices().length === 0 || !!frVoice());
-if (TTS) TTS.addEventListener?.('voiceschanged', () => {});
-function speak(text, slow) {
+/* Mientras las voces cargan se da por buena la voz; si al final no hay voz del idioma, el dictado pasa a ser traducción */
+let VOICES_LOADED = false;
+if (TTS) {
+  TTS.getVoices();
+  TTS.addEventListener?.('voiceschanged', () => { VOICES_LOADED = true; });
+  setTimeout(() => { VOICES_LOADED = true; }, 2500);
+}
+const canListen = (lang = curLang()) => !!TTS && (TTS.getVoices().length === 0 ? !VOICES_LOADED : !!voiceFor(lang));
+function speak(text, slow, lang = curLang()) {
   if (!TTS) return;
   TTS.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  const v = frVoice();
+  const v = voiceFor(lang);
   if (v) u.voice = v;
-  u.lang = v ? v.lang : 'fr-FR';
+  u.lang = v ? v.lang : (lang === 'ar' ? 'ar-SA' : 'fr-FR');
   u.rate = slow ? 0.6 : 0.95;
   TTS.speak(u);
 }
+/* Atributos de idioma de un texto: el árabe va de derecha a izquierda */
+const la = t => hasAr(String(t ?? '')) ? 'lang="ar" dir="rtl"' : (curLang() === 'ar' ? 'lang="ar-Latn"' : 'lang="fr"');
 /* Fichas de «ordenar»: la puntuación suelta se une a la palabra anterior */
 function orderTokens(text) {
   const out = [];
@@ -819,7 +879,7 @@ const POINTS = { ok: 1, accents: 0.75, partial: 0.5, ko: 0 };
 function loadProgress() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(PROGRESS_KEY)); } catch (e) { p = null; }
-  return Object.assign({ lessons: {}, xp: 0, streak: { count: 0, last: null } }, p || {});
+  return Object.assign({ lessons: {}, xp: 0, streak: { count: 0, last: null }, days: {}, goal: 30, srs: {}, accepted: {} }, p || {});
 }
 function saveProgress(p) {
   try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) { /* sin almacenamiento: el progreso dura la sesión */ }
@@ -835,23 +895,89 @@ function starsFor(ratio) {
   if (ratio >= 0.95) return 3;
   return ratio >= 0.75 ? 2 : 1;
 }
+const SKIP_RATIO = 0.75;                      /* aciertos para saltar una unidad con su control */
+const SRS_DAYS = [1, 3, 7, 16, 35];          /* intervalos del repaso espaciado (días) */
+function addDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return dayStr(d); }
+function srsMiss(p, id) { p.srs[id] = { box: 0, due: addDays(1) }; }
+function srsHit(p, id) {
+  const cur = p.srs[id];
+  if (!cur) return;
+  const box = cur.box + 1;
+  if (box >= SRS_DAYS.length) delete p.srs[id];
+  else p.srs[id] = { box, due: addDays(SRS_DAYS[box]) };
+}
+const inCourse = id => id.startsWith((L.course || 'fr') + '-') && !!L.exById[id];
+function dueIds(p) {
+  const t = dayStr(new Date());
+  return Object.entries(p.srs || {}).filter(([id, v]) => v.due <= t && inCourse(id))
+    .sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([id]) => id);
+}
+const queuedIds = p => Object.keys(p.srs || {}).filter(inCourse);
 function finishLesson() {
-  const total = L.lesson.exercises.length;
+  const lesson = L.lesson;
+  const total = lesson.exercises.length;
   const ratio = total ? L.score / total : 0;
-  const stars = starsFor(ratio);
   const p = loadProgress();
-  const prev = p.lessons[L.key] || { stars: 0, best: 0, plays: 0 };
-  let xp = Math.round(L.score * 10) + 15 * Math.max(0, stars - prev.stars);
-  if (L.lesson.id === 'control' && stars && !prev.stars) xp += 50;
-  p.lessons[L.key] = { stars: Math.max(prev.stars, stars), best: Math.max(prev.best, ratio), plays: prev.plays + 1 };
+  const review = lesson.kind === 'review';
+  const boss = lesson.id === 'control';
+  /* Los fallos entran en el repaso espaciado; en el repaso, cada acierto aleja la siguiente cita */
+  lesson.exercises.forEach((ex, i) => {
+    const r = L.results[i];
+    if (!ex._id || r === undefined) return;
+    if (r === 'ok') { if (review) srsHit(p, ex._id); }
+    else srsMiss(p, ex._id);
+  });
+  let stars = 0, prevStars = 0, xp, skipped = 0, needSkip = false;
+  if (review) {
+    xp = Math.round(L.score * 10);
+  } else {
+    stars = starsFor(ratio);
+    const prev = p.lessons[L.key] || { stars: 0, best: 0, plays: 0 };
+    prevStars = prev.stars;
+    if (boss) {
+      const pending = L.unit.lessons.filter(l => !(p.lessons[L.unit.id + '/' + l.id] || {}).stars);
+      if (pending.length) {
+        if (ratio >= SKIP_RATIO) {
+          pending.forEach(l => { p.lessons[L.unit.id + '/' + l.id] = { stars: 1, best: 0, plays: 0, skipped: true }; });
+          skipped = pending.length;
+        } else { needSkip = true; stars = 0; }
+      }
+    }
+    xp = Math.round(L.score * 10) + 15 * Math.max(0, stars - prev.stars);
+    if (boss && stars && !prev.stars) xp += 50;
+    p.lessons[L.key] = { stars: Math.max(prev.stars, stars), best: Math.max(prev.best, ratio), plays: prev.plays + 1 };
+  }
   p.xp += xp;
   const today = dayStr(new Date());
+  const before = p.days[today] || 0;
+  p.days[today] = before + xp;
+  const cutoff = addDays(-60);
+  for (const d of Object.keys(p.days)) if (d < cutoff) delete p.days[d];
   if (p.streak.last !== today) {
     const y = new Date(); y.setDate(y.getDate() - 1);
     p.streak = { count: p.streak.last === dayStr(y) ? p.streak.count + 1 : 1, last: today };
   }
   saveProgress(p);
-  L.outcome = { ratio, stars, prevStars: prev.stars, xp, hits: L.score, total, streak: p.streak.count, boss: L.lesson.id === 'control' };
+  L.outcome = {
+    ratio, stars, prevStars, xp, hits: L.score, total, streak: p.streak.count, boss, review, skipped, needSkip,
+    goalHit: before < p.goal && p.days[today] >= p.goal, goal: p.goal, queue: queuedIds(p).length
+  };
+}
+function startReviewLesson() {
+  const ids = dueIds(loadProgress()).slice(0, 12);
+  if (!ids.length) return;
+  L.unit = { id: 'repaso', file: null, lang: L.index.lang, title: 'Repaso', lessons: [] };
+  L.idx = 'review';
+  L.lesson = {
+    id: 'repaso', kind: 'review', title: 'Repaso de errores', focus: 'Ejercicios que fallaste',
+    intro: `${ids.length} ${ids.length === 1 ? 'ejercicio que fallaste' : 'ejercicios que fallaste'} en otras lecciones. Cada acierto aplaza su próxima aparición (1, 3, 7, 16 y 35 días) y, tras el último, sale de la cola; cada fallo lo devuelve a mañana.`,
+    exercises: shuffle(ids.map(id => L.exById[id]))
+  };
+  L.key = 'repaso';
+  L.phase = 'intro';
+  L.mistakes = []; L.results = []; L.score = 0; L.outcome = null;
+  renderLessons();
+  window.scrollTo(0, 0);
 }
 /* La parada de control mezcla dos ejercicios al azar de cada lección de la unidad */
 function buildControl(u, exIds) {
@@ -859,7 +985,7 @@ function buildControl(u, exIds) {
     : shuffle(u.lessons.filter(l => !l.passage).flatMap(l => shuffle([...l.exercises]).slice(0, 2)));
   return {
     id: 'control',
-    title: 'Contrôle de l’unité',
+    title: UI().controlTitle,
     focus: 'Repaso mixto · ' + u.title,
     intro: `${exercises.length} ejercicios mezclados de todas las lecciones de la unidad. Supera al menos la mitad para ganar el trofeo y abrir el camino a la unidad siguiente.`,
     exercises
@@ -902,7 +1028,7 @@ function grade(value, ex) {
 
 const curLesson = () => L.lesson;
 const curEx = () => curLesson().exercises[L.ei];
-const usesOptions = ex => ex.type === 'choice' || (ex.type === 'gap' && Array.isArray(ex.options));
+const usesOptions = ex => ex.type === 'choice' || ((ex.type === 'gap' || ex.type === 'listen') && Array.isArray(ex.options));
 
 function blankify(sentence, answer) {
   const chunks = sentence.split('___');
@@ -928,6 +1054,7 @@ function annotateUnit(u, file) {
   u.file = file;
   u.lessons.forEach(l => l.exercises.forEach((ex, i) => {
     ex._id = `${u.id}/${l.id}/${i}`;
+    ex._passage = l.passage || null;
     L.exById[ex._id] = ex;
   }));
   return u;
@@ -938,6 +1065,28 @@ async function fetchJson(path) {
   return r.json();
 }
 const currentLevel = () => L.index.levels.find(l => l.id === L.level) || L.index.levels[0];
+const COURSE_KEY = 'mots.course';
+const COURSE_UI = {
+  fr: { stage: 'Étape', start: 'Départ', end: 'Arrivée', control: 'Contrôle', controlTitle: 'Contrôle de l’unité' },
+  ar: { stage: 'Etapa', start: 'Salida', end: 'Llegada', control: 'Examen', controlTitle: 'Examen de la unidad' }
+};
+const UI = () => COURSE_UI[L.index && L.index.lang] || COURSE_UI.fr;
+const levelKey = () => L.course === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + L.course;
+function useCourse(id) {
+  const c = L.catalog.courses.find(x => x.id === id) || L.catalog.courses[0];
+  L.course = c.id;
+  L.index = c;
+  let saved = null;
+  try { saved = localStorage.getItem(levelKey()); } catch (e) { saved = null; }
+  L.level = c.levels.some(l => l.id === saved) ? saved : (c.defaultLevel || c.levels[0].id);
+}
+function setCourse(id) {
+  useCourse(id);
+  L.unit = null;
+  try { localStorage.setItem(COURSE_KEY, L.course); } catch (e) { /* sin almacenamiento */ }
+  L.phase = 'list';
+  showLessons();
+}
 function levelProgress(lv) {
   const P = loadProgress();
   let total = 0, done = 0;
@@ -952,23 +1101,26 @@ function levelProgress(lv) {
 }
 function levelsHtml() {
   const cur = currentLevel();
-  return `<div class="lvls" role="group" aria-label="Nivel">${L.index.levels.map(l => {
+  const courses = L.catalog.courses.length > 1 ? `<div class="seg course-seg" role="group" aria-label="Curso">${L.catalog.courses.map(c =>
+    `<button type="button" data-course="${esc(c.id)}" aria-pressed="${c.id === L.course}"${c.id === 'ar' ? ' class="ar"' : ''}>${esc(c.label || c.name)}</button>`).join('')}</div>` : '';
+  return `${courses}<div class="lvls" role="group" aria-label="Nivel">${L.index.levels.map(l => {
     const pct = Math.round(100 * levelProgress(l));
     return `<button type="button" class="lvl" data-level="${esc(l.id)}" aria-pressed="${l.id === L.level}" aria-label="${esc(l.id)} · ${esc(l.name)} · ${pct} %">${esc(l.id)}<span class="lvl-mini" aria-hidden="true"><i style="width:${pct}%"></i></span></button>`;
-  }).join('')}</div><p class="lvl-name">Francés · ${esc(cur.id)} · ${esc(cur.name)}</p>`;
+  }).join('')}</div><p class="lvl-name">${esc(L.index.name)} · ${esc(cur.id)} · ${esc(cur.name)}</p>`;
 }
 async function showLessons() {
   const box = $('#lessonBox');
   try {
-    if (!L.index) {
+    if (!L.catalog) {
       box.innerHTML = '<p class="msg">Cargando lecciones…</p>';
-      L.index = await fetchJson('index.json');
+      const raw = await fetchJson('index.json');
+      L.catalog = raw.courses ? raw : { courses: [{ id: raw.lang || 'fr', name: 'Francés', ...raw }] };
       let saved = null;
-      try { saved = localStorage.getItem(LEVEL_KEY); } catch (e) { saved = null; }
-      L.level = L.index.levels.some(l => l.id === saved) ? saved : (L.index.defaultLevel || L.index.levels[0].id);
+      try { saved = localStorage.getItem(COURSE_KEY); } catch (e) { saved = null; }
+      useCourse(saved || L.catalog.defaultCourse || L.catalog.courses[0].id);
     }
-    /* Se cargan todas las unidades para mostrar el progreso de cada nivel */
-    const missing = L.index.levels.flatMap(l => l.units).filter(f => !L.units[f]);
+    /* Se cargan todas las unidades para mostrar el progreso de cada nivel y preparar el repaso */
+    const missing = L.catalog.courses.flatMap(c => c.levels.flatMap(l => l.units)).filter(f => !L.units[f]);
     if (missing.length) {
       if (L.phase === 'list') box.innerHTML = '<p class="msg">Cargando…</p>';
       const got = await Promise.all(missing.map(f => fetchJson(f).catch(() => null)));
@@ -982,7 +1134,7 @@ async function showLessons() {
 }
 function setLevel(id) {
   L.level = id;
-  try { localStorage.setItem(LEVEL_KEY, id); } catch (e) { /* sin almacenamiento: se usa el nivel por defecto */ }
+  try { localStorage.setItem(levelKey(), id); } catch (e) { /* sin almacenamiento: se usa el nivel por defecto */ }
   L.phase = 'list';
   showLessons();
 }
@@ -1001,7 +1153,7 @@ function setupExercise() {
     if (pool.length > 2 && pool.map(t => t.w).join(' ') === words.join(' ')) pool = [...pool.slice(1), pool[0]];
     L.tiles = { pool, built: [] };
   } else L.tiles = null;
-  if (L.listenMode === 'audio') setTimeout(() => speak(ex.answer), 250);
+  if (L.listenMode === 'audio') speak(ex.answer);
   L.match = ex.type === 'match'
     ? { left: shuffle(ex.pairs.map(p => p[0])), right: shuffle(ex.pairs.map(p => p[1])), map: Object.fromEntries(ex.pairs), done: new Set(), sel: null, bad: null, errors: 0 }
     : null;
@@ -1047,20 +1199,20 @@ function optionsHtml(ex, checked) {
     let cls = 'opt';
     if (checked && o === ex.answer) cls += ' right';
     else if (checked && o === L.choice) cls += ' wrong';
-    return `<button type="button" class="${cls}" data-opt="${i}" aria-pressed="${L.choice === o}" lang="fr" ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
+    return `<button type="button" class="${cls}" data-opt="${i}" aria-pressed="${L.choice === o}" ${la(o)} ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
   }).join('')}</div>`;
 }
 function inputHtml(checked) {
   return `<form data-form="answer" autocomplete="off">
     <label class="lbl" for="lin">Tu respuesta</label>
-    <input id="lin" class="l-input" type="text" lang="fr" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(L.typed)}" ${checked ? 'disabled' : ''}>
-    ${checked ? '' : `<div class="acc" role="group" aria-label="Letras francesas">${ACCENTS.map(c => `<button type="button" data-acc="${c}" aria-label="Insertar ${c}">${c}</button>`).join('')}</div>`}
+    <input id="lin" class="l-input" type="text" lang="${curLang()}" dir="auto" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(L.typed)}" ${checked ? 'disabled' : ''}>
+    ${checked || curLang() !== 'fr' ? '' : `<div class="acc" role="group" aria-label="Letras francesas">${ACCENTS.map(c => `<button type="button" data-acc="${c}" aria-label="Insertar ${c}">${c}</button>`).join('')}</div>`}
   </form>`;
 }
 function matchHtml() {
   const m = L.match;
   const doneEs = new Set([...m.done].map(fr => m.map[fr]));
-  const left = m.left.map(fr => `<button type="button" class="mbtn${m.done.has(fr) ? ' done' : ''}${m.sel === fr ? ' sel' : ''}" data-ml="${esc(fr)}" lang="fr" aria-pressed="${m.sel === fr}" ${m.done.has(fr) ? 'disabled' : ''}>${esc(fr)}</button>`).join('');
+  const left = m.left.map(fr => `<button type="button" class="mbtn${m.done.has(fr) ? ' done' : ''}${m.sel === fr ? ' sel' : ''}" data-ml="${esc(fr)}" ${la(fr)} aria-pressed="${m.sel === fr}" ${m.done.has(fr) ? 'disabled' : ''}>${esc(fr)}</button>`).join('');
   const right = m.right.map(es => `<button type="button" class="mbtn${doneEs.has(es) ? ' done' : ''}${m.bad === es ? ' bad' : ''}" data-mr="${esc(es)}" ${doneEs.has(es) ? 'disabled' : ''}>${esc(es)}</button>`).join('');
   return `<div class="match"><div class="mcol">${left}</div><div class="mcol">${right}</div></div>`;
 }
@@ -1068,29 +1220,39 @@ const SPEAKER = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 
 function orderHtml(ex, checked) {
   const t = L.tiles;
   const byId = Object.fromEntries(t.pool.map(x => [x.id, x]));
-  const built = t.built.map(id => `<button type="button" class="tile" data-tb="${id}" lang="fr" ${checked ? 'disabled' : ''}>${esc(byId[id].w)}</button>`).join('');
+  const built = t.built.map(id => `<button type="button" class="tile" data-tb="${id}" ${la(byId[id].w)} ${checked ? 'disabled' : ''}>${esc(byId[id].w)}</button>`).join('');
   const pool = t.pool.map(x => {
     const used = t.built.includes(x.id);
-    return `<button type="button" class="tile${used ? ' used' : ''}" data-tp="${x.id}" lang="fr" ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
+    return `<button type="button" class="tile${used ? ' used' : ''}" data-tp="${x.id}" ${la(x.w)} ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
   }).join('');
   return `<p class="l-source">${esc(ex.tr)}</p>
-    <div class="tiles-line${checked ? ' ' + (L.result === 'ok' ? 'ok' : 'ko') : ''}" aria-label="Tu frase">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
-    <div class="tiles-pool">${pool}</div>`;
+    <div class="tiles-line${checked ? ' ' + (L.result === 'ok' ? 'ok' : 'ko') : ''}" dir="${curLang() === 'ar' ? 'rtl' : 'ltr'}" aria-label="Tu frase">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
+    <div class="tiles-pool" dir="${curLang() === 'ar' ? 'rtl' : 'ltr'}">${pool}</div>`;
 }
 function listenHtml(ex, checked) {
-  if (L.listenMode === 'translate') return `<p class="l-source">${esc(ex.tr)}</p>` + inputHtml(checked);
+  const answer = usesOptions(ex) ? optionsHtml(ex, checked) : inputHtml(checked);
+  if (L.listenMode === 'translate') return `<p class="l-source">${esc(ex.tr)}</p>` + answer;
   return `<div class="listen">
       <button type="button" class="play" data-say="0" aria-label="Escuchar">${SPEAKER}</button>
       <button type="button" class="play slow" data-say="1" aria-label="Escuchar despacio"><span>🐢</span></button>
-    </div>` + inputHtml(checked);
+    </div>` + answer;
+}
+function passageHtml(text, open) {
+  return `<details class="passage"${open ? ' open' : ''}><summary>Texto de la lectura</summary>
+      <p ${la(text)}>${esc(text)}</p>
+      <button type="button" class="btn-link" data-say-text="1">Escuchar el texto</button>
+    </details>`;
 }
 function exerciseHtml(ex) {
   const checked = L.result !== null;
-  const label = ex.type === 'translate' || (ex.type === 'listen' && L.listenMode === 'translate') ? LABELS.translate : (ex.prompt || LABELS[ex.type]);
-  let html = `<p class="l-label">${esc(label)}</p>`;
-  if (ex.sentence) html += `<p class="l-sentence" lang="fr">${blankify(ex.sentence, checked ? ex.answer : null)}</p>`;
+  const label = ex.type === 'listen' && L.listenMode === 'translate' ? (usesOptions(ex) ? 'Elige la opción que corresponde a esta traducción.' : LABELS.translate)
+    : ex.type === 'translate' ? LABELS.translate
+    : ex.type === 'listen' && usesOptions(ex) ? 'Escucha y elige lo que oyes.'
+    : ex.type === 'match' && curLang() === 'ar' ? 'Toca un elemento en árabe y después su pareja.' : (ex.prompt || LABELS[ex.type]);
+  let html = (ex._passage ? passageHtml(ex._passage, false) : '') + `<p class="l-label">${esc(label)}</p>`;
+  if (ex.sentence) html += `<p class="l-sentence" ${la(ex.sentence)}>${blankify(ex.sentence, checked ? ex.answer : null)}</p>`;
   if (ex.type === 'translate') html += `<p class="l-source">${esc(ex.prompt)}</p>`;
-  if (ex.type === 'reformulate') html += `<p class="l-source" lang="fr">${esc(ex.source)}</p>`;
+  if (ex.type === 'reformulate') html += `<p class="l-source" ${la(ex.source)}>${esc(ex.source)}</p>`;
   if (ex.type === 'match') return html + matchHtml();
   if (ex.type === 'order') return html + orderHtml(ex, checked);
   if (ex.type === 'listen') return html + listenHtml(ex, checked);
@@ -1108,7 +1270,7 @@ function feedbackHtml(ex) {
   else title = 'No es correcto.';
   let html = `<div class="fb ${cls}" role="status"><strong>${title}</strong>`;
   if (ex.type !== 'match' && (r !== 'ok' || ex.type === 'translate' || ex.type === 'reformulate' || ex.type === 'listen')) {
-    html += `<div class="ans">${r === 'ok' ? 'Respuesta modelo' : 'Respuesta'}: <span lang="fr">${esc(ex.answer)}</span></div>`;
+    html += `<div class="ans">${r === 'ok' ? 'Respuesta modelo' : 'Respuesta'}: <span ${la(ex.answer)}>${esc(ex.answer)}</span></div>`;
   }
   if (ex.tr && ex.type !== 'translate' && ex.type !== 'order') html += `<div class="why es-tr">Traducción: «${esc(ex.tr)}»</div>`;
   if (ex.explain) html += `<div class="why">${esc(ex.explain)}</div>`;
@@ -1128,14 +1290,14 @@ function actionHtml(ex) {
 }
 function reviewItem(m) {
   const ex = m.ex;
-  if (ex.type === 'match') return `<li>${ex.pairs.map(p => `<span lang="fr">${esc(p[0])}</span> = ${esc(p[1])}`).join(' · ')}</li>`;
+  if (ex.type === 'match') return `<li>${ex.pairs.map(p => `<span ${la(p[0])}>${esc(p[0])}</span> = ${esc(p[1])}`).join(' · ')}</li>`;
   let ctx;
-  if (ex.sentence) ctx = `<span lang="fr">${blankify(ex.sentence, ex.answer)}</span>`;
-  else if (ex.type === 'translate') ctx = `${esc(ex.prompt)} → <strong lang="fr">${esc(ex.answer)}</strong>`;
-  else if (ex.type === 'reformulate') ctx = `<span lang="fr">${esc(ex.source)}</span> → <strong lang="fr">${esc(ex.answer)}</strong>`;
-  else if (ex.type === 'order' || ex.type === 'listen') ctx = `<strong lang="fr">${esc(ex.answer)}</strong>`;
-  else ctx = `${esc(ex.prompt || '')} → <strong lang="fr">${esc(ex.answer)}</strong>`;
-  const given = m.given ? `<div class="sub">Tu respuesta: <span lang="fr">${esc(m.given)}</span></div>` : '';
+  if (ex.sentence) ctx = `<span ${la(ex.sentence)}>${blankify(ex.sentence, ex.answer)}</span>`;
+  else if (ex.type === 'translate') ctx = `${esc(ex.prompt)} → <strong ${la(ex.answer)}>${esc(ex.answer)}</strong>`;
+  else if (ex.type === 'reformulate') ctx = `<span ${la(ex.source)}>${esc(ex.source)}</span> → <strong ${la(ex.answer)}>${esc(ex.answer)}</strong>`;
+  else if (ex.type === 'order' || ex.type === 'listen') ctx = `<strong ${la(ex.answer)}>${esc(ex.answer)}</strong>`;
+  else ctx = `${esc(ex.prompt || '')} → <strong ${la(ex.answer)}>${esc(ex.answer)}</strong>`;
+  const given = m.given ? `<div class="sub">Tu respuesta: <span ${la(m.given)}>${esc(m.given)}</span></div>` : '';
   const tr = ex.tr && ex.type !== 'translate' ? `<div class="sub es-tr">«${esc(ex.tr)}»</div>` : '';
   return `<li>${ctx}${tr}${given}</li>`;
 }
@@ -1148,6 +1310,8 @@ const ICON = {
   pin: '<svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C17 43 3 27 3 17a14 14 0 0 1 28 0c0 10-14 26-14 26z" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="17" r="5.5" fill="#fff"/></svg>',
   flame: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#D9772B"/></svg>',
   xp: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="var(--accent)"/></svg>',
+  book: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>',
+  repeat: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>',
   star: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#C9952B"/></svg>'
 };
 /* Paisajes: cada unidad es una etapa del viaje por Francia con su color de fondo, su hito y su decorado */
@@ -1172,6 +1336,11 @@ const DECOS = {
   barrel: SV(34, 30, '<ellipse cx="17" cy="15" rx="14" ry="13" fill="#A2734F"/><path d="M5 8h24M5 22h24" stroke="#5E4434" stroke-width="2.5"/><ellipse cx="17" cy="15" rx="5" ry="13" fill="none" stroke="#8C5E3E" stroke-width="1.5"/>'),
   sheep: SV(40, 28, '<rect x="11" y="18" width="3" height="9" fill="#3F3A33"/><rect x="24" y="18" width="3" height="9" fill="#3F3A33"/><ellipse cx="19" cy="14" rx="14" ry="9" fill="#FFFDF8" stroke="#D8CFBD"/><ellipse cx="33" cy="12" rx="5" ry="4" fill="#3F3A33"/>'),
   timber: SV(40, 46, '<rect x="6" y="18" width="28" height="26" fill="#F3E1C0"/><path d="M2 20 20 2l18 18" fill="#B4553C"/><g stroke="#7A5A44" stroke-width="2.2"><path d="M6 18h28M6 31h28M6 44h28M6 18v26M34 18v26M6 18l14 13M34 18 20 31M20 31v13"/></g><rect x="11" y="34" width="5" height="6" fill="#C9D3E6"/>'),
+  palm: SV(38, 50, '<path d="M19 48c0-14 1-22 4-30" stroke="#8C6A4E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M23 16c-6-6-14-6-19-2 6-1 12 0 17 4zM23 16c4-7 12-9 17-6-6 0-11 2-15 7zM23 16c-2-7-8-11-14-10 6 2 9 6 12 11zM23 16c7-3 13 0 15 5-5-3-11-3-15-3z" fill="#7F9A78"/>'),
+  dune: SV(60, 24, '<path d="M2 22q14-17 30-7t26 7z" fill="#E3C79B"/><path d="M10 22q10-9 22-4" stroke="#D2B07D" stroke-width="2" fill="none"/>'),
+  lantern: SV(24, 40, '<path d="M12 2v6" stroke="#7A5A44" stroke-width="2"/><path d="M6 10h12l-2 4H8z" fill="#B4866A"/><path d="M7 14h10l2 14H5z" fill="#E9C46A" stroke="#B4866A" stroke-width="1.5"/><path d="M5 28h14l-3 5H8z" fill="#B4866A"/>'),
+  arch: SV(40, 44, '<rect x="2" y="8" width="36" height="34" fill="#EADCC3"/><path d="M10 42V24a10 10 0 0 1 20 0v18z" fill="#4E6BB0"/><path d="M10 24a10 10 0 0 1 20 0" stroke="#C9952B" stroke-width="2" fill="none"/><rect x="2" y="4" width="36" height="4" fill="#B4866A"/>'),
+  camel: SV(52, 38, '<path d="M10 36V24M18 36V24M33 36V24M41 36V24" stroke="#A2734F" stroke-width="3"/><path d="M7 24q2-10 10-8 4-8 10 0 4-8 10 0 6 0 7 8z" fill="#C9A06A"/><path d="M43 20q5-10 3-15h5q2 7-3 15" fill="#C9A06A"/>'),
   stork: SV(34, 34, '<ellipse cx="17" cy="28" rx="12" ry="4" fill="#9C8B6E"/><ellipse cx="16" cy="16" rx="8" ry="5" fill="#FFFDF8" stroke="#CFC5B1"/><path d="M22 14q4-6 2-10" stroke="#FFFDF8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M25 4l6 1" stroke="#C8553D" stroke-width="2"/><path d="M10 17h-4" stroke="#3F3A33" stroke-width="3"/>')
 };
 const THEMES = {
@@ -1181,7 +1350,10 @@ const THEMES = {
   lavande:  { bg: '#ECE6F0', decos: ['lavender', 'olive', 'sun', 'lavender'] },
   mer:      { bg: '#E0E9F0', decos: ['boat', 'waves', 'olive', 'rocks'] },
   vignes:   { bg: '#EEE3DF', decos: ['vines', 'barrel', 'vines', 'tree'] },
-  village:  { bg: '#F0E6D6', decos: ['timber', 'tree', 'stork', 'bush'] }
+  village:  { bg: '#F0E6D6', decos: ['timber', 'tree', 'stork', 'bush'] },
+  medina:   { bg: '#F1E3D3', decos: ['lantern', 'arch', 'palm', 'lantern'] },
+  desierto: { bg: '#F3E4CC', decos: ['dune', 'camel', 'palm', 'dune'] },
+  nilo:     { bg: '#E3EAE6', decos: ['palm', 'dune', 'camel', 'palm'] }
 };
 const LANDMARKS = {
   'Paris': '<circle cx="62" cy="14" r="7" fill="#E9C46A"/><path d="M40 4 42 20 46 38 55 58H47L44 48H36L33 58H25L34 38 38 20Z" fill="#7A6A55"/><rect x="35" y="19" width="10" height="3" fill="#5E5040"/><rect x="31" y="37" width="18" height="3" fill="#5E5040"/><path d="M35.5 58q4.5-9 9 0" fill="var(--surface)"/>',
@@ -1193,6 +1365,9 @@ const LANDMARKS = {
   'Bordeaux': '<rect x="18" y="20" width="44" height="22" fill="#EADCC3"/><rect x="12" y="16" width="10" height="26" fill="#E3D2B4"/><rect x="58" y="16" width="10" height="26" fill="#E3D2B4"/><path d="M11 17l6-10 6 10zM57 17l6-10 6 10z" fill="#5E6B7A"/><rect x="36" y="30" width="8" height="12" fill="#8C6A4E"/><g stroke="#7A9A6A" stroke-width="4" stroke-linecap="round"><path d="M4 50h72M4 57h72"/></g><g fill="#7B3F61"><circle cx="16" cy="53" r="2"/><circle cx="40" cy="53" r="2"/><circle cx="64" cy="53" r="2"/></g>',
   'Pyrénées': '<path d="M0 60 22 18 36 38 52 14 80 60Z" fill="#8FA585"/><path d="M52 14l6 10-4-1-3 3-3-2-2 1Z" fill="#fff"/><path d="M22 18l5 9-4-1-3 2-3-2Z" fill="#fff"/><ellipse cx="30" cy="54" rx="7" ry="4.5" fill="#FFFDF8" stroke="#D8CFBD"/><circle cx="37" cy="52" r="2.5" fill="#3F3A33"/>',
   'Bretagne': '<rect y="48" width="80" height="12" fill="#9DB8C9"/><path d="M18 50l6-10h20l8 10z" fill="#8F877A"/><path d="M30 42l3-32h6l3 32z" fill="#F4EFE6"/><path d="M31.2 18h7.6M30.6 28h8.8M30 38h10" stroke="#C8553D" stroke-width="4"/><path d="M30 10h12l-6-7z" fill="#C8553D"/><path d="M42 12l22-6v12z" fill="#E9C46A" opacity=".6"/><path d="M4 55q5-3 10 0t10 0 10 0M52 55q5-3 10 0t10 0" stroke="#fff" stroke-width="1.5" fill="none"/>',
+  'Fez': '<rect x="8" y="14" width="64" height="46" fill="#EADCC3"/><rect x="8" y="10" width="64" height="5" fill="#B4866A"/><g fill="#4E6BB0"><path d="M15 60V42a7 7 0 0 1 14 0v18z"/><path d="M51 60V42a7 7 0 0 1 14 0v18z"/></g><path d="M31 60V35a9 9 0 0 1 18 0v25z" fill="#2F4B8C"/><rect x="12" y="18" width="56" height="4" fill="#2E6B4F"/><path d="M31 35a9 9 0 0 1 18 0" stroke="#C9952B" stroke-width="2" fill="none"/>',
+  'Wadi Rum': '<circle cx="66" cy="10" r="6" fill="#E9C46A"/><path d="M4 48V24q4-8 10-6l4-6q8-2 10 10v26z" fill="#C8743F"/><path d="M44 48V16q6-10 14-4 8 2 10 14v22z" fill="#B5612F"/><path d="M0 50q20-8 40 0t40-2v12H0z" fill="#D9B887"/>',
+  'El Cairo': '<circle cx="64" cy="12" r="6" fill="#E9C46A"/><rect y="50" width="80" height="10" fill="#9DB8C9"/><path d="M6 50 27 18 48 50z" fill="#D9B887"/><path d="M27 18 48 50H34z" fill="#C49A62"/><path d="M40 50 54 29 68 50z" fill="#D9B887"/><path d="M54 29 68 50H58z" fill="#C49A62"/><path d="M74 50c0-10 0-14 2-20" stroke="#8C6A4E" stroke-width="2" fill="none"/><path d="M76 30c-4-3-9-2-11 1 4-1 7 0 11 2zM76 30c2-4 7-5 9-3-4 0-6 1-8 4z" fill="#7F9A78"/>',
   'Alsace': '<rect x="16" y="24" width="34" height="34" fill="#F3E1C0"/><path d="M10 26 33 4l23 22" fill="#B4553C"/><g stroke="#7A5A44" stroke-width="2.4"><path d="M16 24h34M16 40h34M16 58h34M16 24v34M50 24v34M16 24l17 16M50 24 33 40M33 40v18"/></g><rect x="20" y="44" width="7" height="8" fill="#C9D3E6"/><rect x="39" y="44" width="7" height="8" fill="#C9D3E6"/><ellipse cx="32" cy="6" rx="7" ry="2.5" fill="#9C8B6E"/><ellipse cx="32" cy="2" rx="4" ry="2.5" fill="#FFFDF8" stroke="#CFC5B1"/><path d="M60 58V40" stroke="#9C8B6E" stroke-width="3"/><circle cx="60" cy="36" r="9" fill="#B9C7A5"/>'
 };
 const landmarkSvg = (u, size = 64) => `<svg class="lm" width="${size}" height="${Math.round(size * 0.75)}" viewBox="0 0 80 60" aria-hidden="true">${LANDMARKS[u.region] || LANDMARKS.Paris}</svg>`;
@@ -1212,18 +1387,21 @@ function mapModel() {
     const th = themeOf(u);
     const bossKey = u.id + '/control';
     const zoneTop = y - 34;
+    const reached = open;
     const banner = { u, num: ui + 1, y: y + 46, done: !!(P.lessons[bossKey] && P.lessons[bossKey].stars), total: u.lessons.length + 1, passed: 0 };
     banners.push(banner);
     y += 140;
-    const items = u.lessons.map((l, i) => ({ f, u, idx: String(i), key: u.id + '/' + l.id, title: l.title, sub: l.focus, num: i + 1, count: l.exercises.length }));
-    items.push({ f, u, idx: 'control', key: bossKey, title: 'Contrôle', sub: 'Repaso de la unidad', boss: true, count: Math.min(12, u.lessons.length * 2) });
+    const items = u.lessons.map((l, i) => ({ f, u, idx: String(i), key: u.id + '/' + l.id, title: l.title, sub: l.focus, num: i + 1, count: l.exercises.length, reading: !!l.passage }));
+    items.push({ f, u, idx: 'control', key: bossKey, title: UI().control, sub: 'Repaso de la unidad', boss: true, count: Math.min(12, u.lessons.filter(l => !l.passage).length * 2) });
     items.forEach((it, k) => {
       const off = OFFSETS[n % OFFSETS.length];
       it.x = MID + off;
       it.y = y + 34;
       const rec = P.lessons[it.key];
       it.stars = rec ? rec.stars : 0;
-      it.state = it.stars ? 'done' : (open ? 'current' : 'locked');
+      /* El control de una unidad ya alcanzada se puede intentar antes para saltarla */
+      it.state = it.stars ? 'done' : (open ? 'current' : (it.boss && reached ? 'skip' : 'locked'));
+      if (it.state === 'skip') it.sub = 'Saltar la unidad';
       if (it.state === 'current') open = false;
       if (it.stars) banner.passed++;
       if (k < items.length - 1) {
@@ -1257,6 +1435,33 @@ function zonePath(z) {
 function starsHtml(k) {
   return `<span class="stars" aria-label="${k} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= k ? '' : 'off'}">★</span>`).join('')}</span>`;
 }
+const WEEKDAYS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+const GOALS = [10, 20, 30, 50, 100];
+function weekHtml(P) {
+  const days = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  const vals = days.map(d => P.days[dayStr(d)] || 0);
+  const goal = P.goal || 30;
+  const max = Math.max(goal, ...vals);
+  const today = vals[6];
+  const pct = Math.min(1, today / goal);
+  const C = 2 * Math.PI * 22;
+  const bars = days.map((d, i) => `<div class="wk-col${i === 6 ? ' today' : ''}" title="${vals[i]} XP"><div class="wk-bar"><i class="${vals[i] >= goal ? 'hit' : ''}" style="height:${Math.round(100 * vals[i] / max)}%"></i></div><span>${WEEKDAYS[d.getDay()]}</span></div>`).join('');
+  return `<section class="week" aria-label="Meta diaria y semana">
+      <div class="ring" role="img" aria-label="Hoy ${today} de ${goal} XP">
+        <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="22" fill="none" stroke="var(--seg)" stroke-width="7"/>
+          <circle cx="29" cy="29" r="22" fill="none" stroke="${pct >= 1 ? '#2E6B4F' : 'var(--accent)'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 29 29)"/></svg>
+        <span>${pct >= 1 ? '✓' : Math.round(pct * 100) + '%'}</span>
+      </div>
+      <div class="wk-main">
+        <label class="goal-sel">Meta diaria
+          <select data-goal aria-label="Meta diaria de XP">${GOALS.map(g => `<option value="${g}"${g === goal ? ' selected' : ''}>${g} XP</option>`).join('')}</select>
+        </label>
+        <div class="wk-sub">Hoy ${today} XP${pct >= 1 ? ' · meta cumplida' : ` · faltan ${goal - today}`}</div>
+        <div class="wk-bars" style="--goal:${Math.round(100 * goal / max)}%">${bars}</div>
+      </div>
+    </section>`;
+}
 let RES = null;
 function mapHtml(m) {
   RES = loadResume();
@@ -1278,37 +1483,43 @@ function mapHtml(m) {
     <div class="lvl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progreso del nivel">
       <div class="lvl-prog-bar"><i style="width:${pct}%"></i></div><span>${passed}/${m.nodes.length} paradas</span>
     </div>`;
+  const due = dueIds(m.P).length, queued = queuedIds(m.P).length;
+  const review = queued ? `<button type="button" class="rev-card${due ? ' due' : ''}" data-act="review" ${due ? '' : 'disabled'}>
+      ${ICON.repeat}<span class="rev-txt"><b>Repaso de errores</b><small>${due ? `${due} ${due === 1 ? 'ejercicio pendiente' : 'ejercicios pendientes'} hoy` : `Nada pendiente hoy · ${queued} en la cola`}</small></span>
+      ${due ? '<span class="rev-go">Empezar</span>' : ''}
+    </button>` : '';
   const zones = m.zones.map(z => `<path d="${zonePath(z)}" fill="${z.bg}"/>`).join('');
   const decos = m.decos.map(d => `<div class="deco" style="left:${d.x}px;top:${d.y}px">${d.svg}</div>`).join('');
   const banners = m.banners.map(b => `<div class="banner${b.done ? ' done' : ''}" style="top:${b.y}px">
       ${landmarkSvg(b.u)}
-      <div class="b-txt"><p class="kicker">Étape ${b.num} · ${esc(b.u.region || '')}</p><h3 class="u-title">${esc(b.u.title)}</h3>
+      <div class="b-txt"><p class="kicker">${UI().stage} ${b.num} · ${esc(b.u.region || '')}</p><h3 class="u-title">${esc(b.u.title)}</h3>
         <span class="b-prog"><span class="b-bar"><i style="width:${Math.round(100 * b.passed / b.total)}%"></i></span>${b.passed}/${b.total}</span></div>
       ${b.done ? `<span class="b-trophy" aria-label="Unidad completada">${ICON.trophy('#C9952B', 26)}</span>` : ''}
     </div>`).join('');
   const nodes = m.nodes.map((it, i) => {
     const inner = it.state === 'locked' ? (it.boss ? ICON.flag : ICON.lock)
       : it.boss ? (it.state === 'done' ? ICON.trophy() : ICON.flag)
-      : it.state === 'done' ? ICON.check : it.num;
-    const label = `${it.boss ? 'Control de unidad' : 'Lección ' + it.num}: ${it.title}. ${it.state === 'locked' ? 'Bloqueada' : it.state === 'done' ? it.stars + ' de 3 estrellas' : 'Disponible'}`;
+      : it.state === 'done' ? ICON.check : it.reading ? ICON.book : it.num;
+    const kind = it.boss ? 'Control de unidad' : it.reading ? 'Lectura' : 'Lección ' + it.num;
+    const label = `${kind}: ${it.title}. ${it.state === 'locked' ? 'Bloqueada' : it.state === 'done' ? it.stars + ' de 3 estrellas' : it.state === 'skip' ? 'Permite saltar la unidad' : 'Disponible'}`;
     const half = it.boss ? 40 : 32;
     const left = it.x > MID;
     const lx = left ? it.x - half - 12 - 128 : it.x + half + 12;
     return `<button type="button" class="node ${it.state}${it.boss ? ' boss' : ''}" style="left:${it.x}px;top:${it.y}px" data-node="${i}" aria-label="${esc(label)}" aria-haspopup="dialog">${inner}</button>
       <div class="node-lbl ${it.state}${left ? ' r' : ''}" style="left:${lx}px;top:${it.y}px" aria-hidden="true">
         ${it.state === 'done' ? starsHtml(it.stars) : ''}
-        <span class="t" lang="fr">${esc(it.title)}</span>${esc(it.sub)}
+        <span class="t" ${la(it.title)}>${esc(it.title)}</span>${esc(it.sub)}
         ${RES && RES.key === it.key ? `<span class="resume">En curso · ${RES.ei + 1}/${RES.total}</span>` : ''}
       </div>`;
   }).join('');
   const pinNode = m.nodes[pinIdx];
   const pin = pinNode && m.cur >= 0 ? `<div class="pin${pinNode.boss ? ' boss-pin' : ''}" id="pin" style="left:${pinNode.x}px;top:${pinNode.y}px">${ICON.pin}</div>` : '';
-  const depart = start ? `<div class="signpost" style="left:${MID}px;top:20px">Départ</div>` : '';
+  const depart = start ? `<div class="signpost" style="left:${MID}px;top:20px">${UI().start}</div>` : '';
   const finish = end ? `<div class="finish${m.finish.done ? ' done' : ''}" style="top:${m.finish.y}px">
       <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M8 50V4" stroke="#5E574D" stroke-width="3" stroke-linecap="round"/><path d="M9 5h28l-6 9 6 9H9z" fill="${m.finish.done ? '#C9952B' : 'var(--seg)'}"/><g fill="${m.finish.done ? '#FFFDF8' : '#D8CFBD'}"><rect x="13" y="7" width="5" height="5"/><rect x="23" y="7" width="5" height="5"/><rect x="18" y="12" width="5" height="5"/><rect x="13" y="17" width="5" height="4"/><rect x="23" y="17" width="5" height="4"/></g></svg>
-      <div><p class="kicker" style="margin:0">Arrivée</p><strong>${m.finish.done ? `Nivel ${esc(lv.id)} completado` : `Fin del nivel ${esc(lv.id)}`}</strong></div>
+      <div><p class="kicker" style="margin:0">${UI().end}</p><strong>${m.finish.done ? `Nivel ${esc(lv.id)} completado` : `Fin del nivel ${esc(lv.id)}`}</strong></div>
     </div>` : '';
-  return stats + `<div class="map" style="height:${m.height}px">
+  return stats + weekHtml(m.P) + review + `<div class="map" style="height:${m.height}px">
       <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
         ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
       </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
@@ -1351,8 +1562,11 @@ function openSheet(i) {
   if (!it || !sheet) return;
   const prev = MAP.nodes[i - 1];
   let body;
-  if (it.state === 'locked') {
-    body = `<p class="sub">Supera antes <strong lang="fr">${esc(prev ? prev.title : '')}</strong> para abrir esta parada.</p>
+  if (it.state === 'skip') {
+    body = `<p class="sub">Si aciertas al menos el ${Math.round(SKIP_RATIO * 100)} % de este examen mixto, se dan por superadas las lecciones pendientes de la unidad y se abre la siguiente.</p>
+      <button type="button" class="btn-primary sheet-btn" data-unit="${esc(it.f)}" data-lesson="control">Intentar el salto</button>`;
+  } else if (it.state === 'locked') {
+    body = `<p class="sub">Supera antes <strong ${la(prev ? prev.title : '')}>${esc(prev ? prev.title : '')}</strong> para abrir esta parada.</p>
       <button type="button" class="btn-ghost sheet-btn" data-act="sheet-close">Entendido</button>`;
   } else {
     const rec = MAP.P.lessons[it.key];
@@ -1365,8 +1579,8 @@ function openSheet(i) {
   }
   sheet.innerHTML = `<div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head">${landmarkSvg(it.u, 52)}<div>
-      <p class="kicker" style="margin:0">${it.boss ? 'Control de unidad' : 'Lección ' + it.num} · ${it.count} ejercicios</p>
-      <h3 class="u-title" id="sheetTitle" lang="fr" style="margin:2px 0 0">${esc(it.title)}</h3>
+      <p class="kicker" style="margin:0">${it.boss ? 'Control de unidad' : it.reading ? 'Lectura' : 'Lección ' + it.num} · ${it.count} ejercicios</p>
+      <h3 class="u-title" id="sheetTitle" ${la(it.title)} style="margin:2px 0 0">${esc(it.title)}</h3>
       <p class="sub" style="margin:2px 0 0">${esc(it.sub)}</p></div></div>
     ${body}`;
   sheet.hidden = false;
@@ -1400,20 +1614,25 @@ function resultHtml() {
   const o = L.outcome;
   const passed = o.stars > 0;
   let title;
-  if (!passed) title = 'Parada no superada';
-  else if (o.boss) title = 'Unidad completada';
+  if (o.review) title = 'Repaso terminado';
+  else if (!passed) title = 'Parada no superada';
+  else if (o.boss) title = o.skipped ? 'Unidad superada' : 'Unidad completada';
   else title = o.stars === 3 ? 'Parada perfecta' : 'Parada superada';
   const hits = Number.isInteger(o.hits) ? o.hits : o.hits.toFixed(1).replace('.', ',');
   const big = [1, 2, 3].map(i => `<span class="${i <= o.stars ? '' : 'off'}" style="animation-delay:${0.15 + i * 0.25}s">★</span>`).join('');
   const colors = ['#C9952B', '#2F4B8C', '#2E6B4F', '#C8553D', '#9C88C4'];
-  const confetti = passed ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, i) =>
+  const confetti = passed || (o.review && o.ratio >= PASS_RATIO) || o.goalHit ? `<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, i) =>
     `<i style="left:${(i * 37) % 100}%;background:${colors[i % colors.length]};animation-delay:${(i % 7) * 0.08}s;animation-duration:${1.4 + (i % 5) * 0.25}s;transform:rotate(${i * 47}deg)"></i>`).join('')}</div>` : '';
   return `${confetti}<div class="result-head">
       ${o.boss && passed ? ICON.trophy('#C9952B', 56) : ''}
       <h3 class="u-title" style="margin-top:0">${title}</h3>
-      <div class="big-stars" aria-label="${o.stars} de 3 estrellas">${big}</div>
+      ${o.review ? '' : `<div class="big-stars" aria-label="${o.stars} de 3 estrellas">${big}</div>`}
       <div class="gain"><span>Aciertos <b>${hits}/${o.total}</b></span><span><b>+${o.xp}</b> XP</span><span>Racha <b>${o.streak}</b></span></div>
-      ${passed ? '' : `<p class="sub">Hace falta acertar al menos la mitad para avanzar en el mapa.</p>`}
+      ${o.review ? `<p class="sub">${o.queue ? `Quedan ${o.queue} ${o.queue === 1 ? 'ejercicio' : 'ejercicios'} en la cola del repaso.` : 'La cola del repaso está vacía.'}</p>`
+        : o.needSkip ? `<p class="sub">Para saltar la unidad hace falta acertar al menos el ${Math.round(SKIP_RATIO * 100)} %.</p>`
+        : passed ? '' : `<p class="sub">Hace falta acertar al menos la mitad para avanzar en el mapa.</p>`}
+      ${o.skipped ? `<p class="sub">Se dan por superadas ${o.skipped} ${o.skipped === 1 ? 'lección' : 'lecciones'} de la unidad.</p>` : ''}
+      ${o.goalHit ? `<p class="goal-hit">Meta diaria cumplida: ${o.goal} XP</p>` : ''}
       ${passed && o.prevStars && o.stars <= o.prevStars ? `<p class="sub">Tu mejor marca en esta parada sigue siendo de ${o.prevStars} ${o.prevStars === 1 ? 'estrella' : 'estrellas'}.</p>` : ''}
     </div>`;
 }
@@ -1426,8 +1645,9 @@ function renderLessons() {
     box.innerHTML = `${lessonTop()}
       <article class="card">
         <div class="kicker" style="margin-top:0">${esc(l.focus)}</div>
-        <h3 class="u-title" lang="fr">${esc(l.title)}</h3>
+        <h3 class="u-title" ${la(l.title)}>${esc(l.title)}</h3>
         <p class="lesson-intro">${esc(l.intro)}</p>
+        ${l.passage ? passageHtml(l.passage, true) : ''}
         <button type="button" class="btn-primary" data-act="begin">Empezar</button>
       </article>`;
     return;
@@ -1437,7 +1657,9 @@ function renderLessons() {
       <article class="card result-card">
         ${resultHtml()}
         <div class="actions">
-          ${L.outcome.stars
+          ${L.outcome.review
+            ? '<button type="button" class="btn-primary" data-act="exit">Ver el mapa</button>'
+            : L.outcome.stars
             ? '<button type="button" class="btn-ghost" data-act="restart">Repetir</button><button type="button" class="btn-primary" data-act="exit">Ver el mapa</button>'
             : '<button type="button" class="btn-ghost" data-act="exit">Mapa</button><button type="button" class="btn-primary" data-act="restart">Repetir</button>'}
         </div>
@@ -1532,16 +1754,27 @@ function insertAccent(ch) {
   if (e.target.closest('[data-acc]')) e.preventDefault();
 }));
 $('#lessonBox').addEventListener('submit', e => { e.preventDefault(); checkAnswer(); });
+$('#lessonBox').addEventListener('change', e => {
+  const sel = e.target.closest('[data-goal]');
+  if (!sel) return;
+  const p = loadProgress();
+  p.goal = +sel.value || 30;
+  saveProgress(p);
+  renderMap();
+});
 $('#lessonBox').addEventListener('click', e => {
   if (e.target.closest('.sheet-scrim')) { closeSheet(); return; }
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.node !== undefined) { openSheet(+t.dataset.node); return; }
   if (t.dataset.act === 'sheet-close') { closeSheet(); return; }
+  if (t.dataset.act === 'review') { startReviewLesson(); return; }
+  if (t.dataset.course) { if (t.dataset.course !== L.course) setCourse(t.dataset.course); return; }
   if (t.dataset.level) { if (t.dataset.level !== L.level) setLevel(t.dataset.level); return; }
   if (t.dataset.lesson !== undefined) { if (!t.classList.contains('locked')) startLesson(t.dataset.unit, t.dataset.lesson); return; }
   if (t.dataset.acc) { insertAccent(t.dataset.acc); return; }
   if (t.dataset.say !== undefined) { speak(curEx().answer, t.dataset.say === '1'); return; }
+  if (t.dataset.sayText !== undefined) { const ex = L.phase === 'ex' ? curEx() : null; speak((ex && ex._passage) || curLesson().passage || ''); return; }
   if (t.dataset.tp !== undefined) { if (L.result === null) { L.tiles.built.push(+t.dataset.tp); renderLessons(); } return; }
   if (t.dataset.tb !== undefined) { if (L.result === null) { L.tiles.built = L.tiles.built.filter(id => id !== +t.dataset.tb); renderLessons(); } return; }
   if (t.dataset.opt !== undefined) { if (L.result === null) { L.choice = L.order[+t.dataset.opt]; renderLessons(); } return; }

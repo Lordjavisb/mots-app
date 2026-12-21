@@ -727,6 +727,78 @@
           "tr": "Este es el barco en el que saldremos."
         }
       ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Incendie au Vieux-Port",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Samedi soir, vers vingt-trois heures, un voilier a pris feu dans le Vieux-Port de Marseille. Quand les pompiers sont arrivés, les propriétaires avaient déjà quitté le bateau et personne n'a été blessé. D'après un témoin, l'incendie avait commencé dans la cuisine, où quelqu'un préparait le dîner. Les pompiers ont travaillé pendant une heure pour que les flammes n'atteignent pas les bateaux voisins. Depuis cet accident, la mairie a demandé aux plaisanciers de vérifier leurs installations de gaz.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Que s'est-il passé samedi soir ?",
+          "options": [
+            "Un voilier a pris feu",
+            "Un bateau a coulé",
+            "Un restaurant a brûlé",
+            "Un touriste s'est perdu"
+          ],
+          "answer": "Un voilier a pris feu"
+        },
+        {
+          "type": "choice",
+          "prompt": "Où étaient les propriétaires à l'arrivée des pompiers ?",
+          "options": [
+            "Ils avaient déjà quitté le bateau",
+            "Ils dormaient à bord",
+            "Ils dînaient au restaurant",
+            "Ils appelaient la police"
+          ],
+          "answer": "Ils avaient déjà quitté le bateau"
+        },
+        {
+          "type": "choice",
+          "prompt": "Selon un témoin, où l'incendie a-t-il commencé ?",
+          "options": [
+            "Dans la cuisine",
+            "Dans le moteur",
+            "Sur le quai",
+            "Sur un bateau voisin"
+          ],
+          "answer": "Dans la cuisine"
+        },
+        {
+          "type": "choice",
+          "prompt": "Pourquoi les pompiers ont-ils travaillé une heure ?",
+          "options": [
+            "Pour que le feu n'atteigne pas les autres bateaux",
+            "Parce qu'ils sont arrivés en retard",
+            "Parce que l'eau manquait",
+            "Pour sauver les propriétaires"
+          ],
+          "answer": "Pour que le feu n'atteigne pas les autres bateaux"
+        },
+        {
+          "type": "choice",
+          "prompt": "« Avaient quitté » est au…",
+          "options": [
+            "plus-que-parfait",
+            "passé composé",
+            "imparfait",
+            "conditionnel passé"
+          ],
+          "answer": "plus-que-parfait"
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con el verbo del texto.",
+          "sentence": "La mairie ___ aux plaisanciers de vérifier leurs installations. (demander, passé composé)",
+          "answer": "a demandé",
+          "tr": "El ayuntamiento ha pedido a los navegantes que revisen sus instalaciones.",
+          "explain": "Passé composé con avoir: a demandé."
+        }
+      ]
     }
   ]
 }
