@@ -80,7 +80,7 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);b
 .doc-text{font-family:'Fraunces',Georgia,serif;font-size:20px;line-height:1.5;margin:8px 0 0}
 .w{cursor:pointer;border-radius:4px}
 .w:active{background:var(--accent-soft)}
-.hl{display:inline;border:0;padding:0 2px;margin:0;background:linear-gradient(transparent 55%,#F3D98B 55%);color:inherit;font:inherit;cursor:pointer;border-radius:2px;text-align:inherit}
+.hl{display:inline;padding:0 2px;background:linear-gradient(transparent 55%,#F3D98B 55%);color:inherit;font:inherit;cursor:pointer;border-radius:2px;text-align:inherit}
 .hl.got{background:linear-gradient(transparent 55%,#B9DCC8 55%)}
 .dialog .line{margin-top:10px}.dialog .line:first-child{margin-top:0}
 .who{font-size:13px;font-weight:600;color:var(--accent)}
@@ -95,6 +95,8 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);b
 .gate .override{display:block;margin:12px 0 0;border:0;background:none;padding:0;color:var(--accent);font:600 14px 'Instrument Sans',sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
 .case-detour{border-left:3px solid currentColor;padding-left:10px}
 .paper{background:#FFFDF8;box-shadow:0 2px 0 var(--line)}
+.steps{flex-direction:column;align-items:stretch}
+.steps + .tiles-pool{flex-direction:column;align-items:stretch}.steps + .tiles-pool .tile{text-align:left}.steps + .tiles-pool .tile.used{display:none}.steps .tile,.gate .tiles-pool .tile.step{text-align:left}
 .headline .tile{font-family:'Fraunces',Georgia,serif;font-weight:600}
 .facts{margin-top:10px;display:flex;flex-direction:column;gap:8px}
 .fact{text-align:left;min-height:48px;padding:10px 14px;border:1px solid var(--chip-line);border-radius:14px;background:var(--surface);color:var(--ink);font:500 15px 'Instrument Sans',sans-serif;cursor:pointer}
@@ -2499,7 +2501,7 @@ function tapText(text, highlights = []) {
     if (m.start < pos) continue;
     out += words(text.slice(pos, m.start));
     const got = hasClue(m.h.clue);
-    out += `<button type="button" class="hl${got ? ' got' : ''}" data-hl="${esc(m.h.clue)}" aria-label="Subrayar como pista: ${esc(m.h.text)}">${esc(m.h.text)}</button>`;
+    out += `<mark class="hl${got ? ' got' : ''}" role="button" tabindex="0" data-hl="${esc(m.h.clue)}" aria-label="Anotar como pista: ${esc(m.h.text)}">${esc(m.h.text)}</mark>`;
     pos = m.end;
   }
   out += words(text.slice(pos));
@@ -2515,7 +2517,7 @@ function lookupWord(w) {
 function gateInit(g) {
   const st = { result: null, choice: null, typed: '', hint: false, built: [], order: null, pool: null };
   if (g.options) st.order = shuffle([...g.options]);
-  if (g.type === 'order') st.pool = shuffle(g.answer.split(' ').map((w, id) => ({ id, w })));
+  if (g.type === 'order') st.pool = shuffle((g.tiles || g.answer.split(' ')).map((w, id) => ({ id, w })));
   return st;
 }
 function gateHtml(g) {
@@ -2531,7 +2533,7 @@ function gateHtml(g) {
       const used = st.built.includes(x.id);
       return `<button type="button" class="tile${used ? ' used' : ''}" data-cp="${x.id}" lang="fr" ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
     }).join('');
-    html += `${g.tr ? `<p class="l-source">${esc(g.tr)}</p>` : ''}<div class="tiles-line${checked ? ' ' + (st.result === 'ok' ? 'ok' : 'ko') : ''}" aria-label="Tu frase">${built || '<span class="sub">Toca las palabras en orden</span>'}</div><div class="tiles-pool">${pool}</div>`;
+    html += `${g.tr ? `<p class="l-source">${esc(g.tr)}</p>` : ''}<div class="tiles-line${g.tiles ? ' steps' : ''}${checked ? ' ' + (st.result === 'ok' ? 'ok' : 'ko') : ''}" aria-label="Tu orden">${built || '<span class="sub">Toca las palabras en orden</span>'}</div><div class="tiles-pool">${pool}</div>`;
   } else if (st.order) {
     html += `<div class="opts" role="group" aria-label="Opciones">${st.order.map((o, i) => {
       let cls = 'opt';
@@ -2564,7 +2566,8 @@ function checkGate() {
   if (g.type === 'order') {
     if (!st.built.length) return;
     const byId = Object.fromEntries(st.pool.map(x => [x.id, x.w]));
-    st.result = st.built.map(id => byId[id]).join(' ') === g.answer ? 'ok' : 'ko';
+    st.result = g.tiles ? (st.built.length === g.tiles.length && st.built.every((id, i) => id === i) ? 'ok' : 'ko')
+      : st.built.map(id => byId[id]).join(' ') === g.answer ? 'ok' : 'ko';
   } else if (st.order) {
     if (st.choice === null) return;
     st.result = st.choice === g.answer ? 'ok' : 'ko';
@@ -2715,7 +2718,7 @@ function caseListHtml() {
   }).join('');
   return `<p class="sub">Eres periodista en prácticas en <em>Le Courrier de Lyon</em>. Cada caso se resuelve entendiendo francés; cada barrio corresponde a un nivel.</p>
     ${districts}
-    <article class="card notebook"><p class="kicker" style="margin-top:0">El cuaderno de Mireille</p>
+    <article class="card notebook"><p class="kicker" style="margin-top:0">El cuaderno de Mireille${pages.length >= 5 ? ' · completo' : ` · ${pages.length}/5`}</p>
       ${pages.length ? pages.map(pg => `<p class="nb-page" lang="fr">${esc(pg.text)}</p>`).join('') : '<p class="sub">Resuelve casos para recuperar sus páginas.</p>'}
     </article>`;
 }
@@ -2766,15 +2769,17 @@ function renderCases() {
 }
 
 ['pointerdown', 'mousedown'].forEach(evt => $('#caseBox').addEventListener(evt, e => { if (e.target.closest('[data-cacc]')) e.preventDefault(); }));
+$('#caseBox').addEventListener('keydown', e => { const m = e.target.closest('[data-hl]'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); m.click(); } });
 $('#caseBox').addEventListener('submit', e => { e.preventDefault(); checkGate(); });
 $('#caseBox').addEventListener('input', e => { if (e.target.id === 'cin' && C.gate && C.gate.result === null) C.gate.typed = e.target.value; });
 $('#caseBox').addEventListener('click', e => {
+  const hl = e.target.closest('[data-hl]');
+  if (hl) { if (!addClue(hl.dataset.hl)) showToast('Esa pista ya está en la libreta.', null, null, 2000); renderCases(); return; }
   const w = e.target.closest('[data-w]');
   if (w) { lookupWord(w.dataset.w); return; }
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.case) { openCase(t.dataset.case); return; }
-  if (t.dataset.hl) { if (!addClue(t.dataset.hl)) showToast('Esa pista ya está en la libreta.', null, null, 2000); renderCases(); return; }
   const sc = C.phase === 'scene' ? curScene() : null;
   if (t.dataset.csay !== undefined && sc) { speak(t.dataset.csay === 'doc' ? sc.doc.text : sc.lines[+t.dataset.csay].fr, false, 'fr'); return; }
   if (t.dataset.cq !== undefined && sc) {
