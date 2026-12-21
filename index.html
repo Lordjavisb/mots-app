@@ -257,6 +257,16 @@ html,body{overflow-x:clip}
 .l-top-r{display:flex;align-items:center;gap:8px}
 .more-senses{margin-top:12px}
 .more-senses summary{cursor:pointer;font:600 13px 'Instrument Sans',sans-serif;color:var(--muted)}
+.rev-card.prac{border-color:var(--accent-soft);color:var(--accent);cursor:pointer}
+.topics{display:grid;gap:10px;margin-top:16px}
+.topic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--chip-line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.topic b{font:600 16px 'Instrument Sans',sans-serif}
+.topic span{font-size:13px;color:var(--muted)}
+.topic[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
+.topic .tp-due{color:#8C6516;font-weight:600}
+.tense-row{display:flex;flex-wrap:wrap;gap:8px}
+.tense{min-height:40px;padding:8px 14px;border:1px solid var(--chip-line);border-radius:20px;background:var(--surface);color:var(--ink);font:500 14px 'Instrument Sans',sans-serif;cursor:pointer}
+.tense[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .hidden{display:none !important}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
@@ -1040,7 +1050,8 @@ function finishLesson() {
   const total = lesson.exercises.length;
   const ratio = total ? L.score / total : 0;
   const p = loadProgress();
-  const review = lesson.kind === 'review';
+  const review = lesson.kind === 'review' || lesson.kind === 'practice';
+  const practice = lesson.kind === 'practice';
   const boss = lesson.id === 'control';
   /* Los fallos entran en el repaso espaciado; en el repaso, cada acierto aleja la siguiente cita */
   lesson.exercises.forEach((ex, i) => {
@@ -1081,7 +1092,7 @@ function finishLesson() {
   }
   saveProgress(p);
   L.outcome = {
-    ratio, stars, prevStars, xp, hits: L.score, total, streak: p.streak.count, boss, review, skipped, needSkip,
+    ratio, stars, prevStars, xp, hits: L.score, total, streak: p.streak.count, boss, review: review && !practice, practice, skipped, needSkip,
     goalHit: before < p.goal && p.days[today] >= p.goal, goal: p.goal, queue: queuedIds(p).length
   };
 }
@@ -1167,7 +1178,7 @@ function blankify(sentence, answer) {
       }
     }
     return html;
-  }).join('');
+  }).join('').replace(/([’'])<\/strong> /g, '$1</strong>');
 }
 
 /* Cada ejercicio recibe un identificador estable (unidad/lección/posición) para guardar variantes, repasos y lecciones a medias */
@@ -1177,6 +1188,7 @@ function annotateUnit(u, file) {
   u.lessons.forEach(l => l.exercises.forEach((ex, i) => {
     ex._id = `${u.id}/${l.id}/${i}`;
     ex._passage = l.passage || null;
+    ex._tags = l.tags || [];
     L.exById[ex._id] = ex;
   }));
   return u;
@@ -1285,7 +1297,7 @@ function loadResume() { try { return JSON.parse(localStorage.getItem(RESUME_KEY)
 function clearResume() { try { localStorage.removeItem(RESUME_KEY); } catch (e) { /* nada que borrar */ } }
 /* Se guarda el estado antes de cada ejercicio para poder retomar la lección donde se dejó */
 function saveResume() {
-  if (!L.unit || L.lesson.kind === 'review') return;
+  if (!L.unit || L.lesson.kind === 'review' || L.lesson.kind === 'practice') return;
   const r = {
     key: L.key, file: L.unit.file, idx: L.idx, ei: L.ei, score: L.score, results: L.results,
     mistakes: L.mistakes.map(m => ({ id: m.ex._id, given: m.given })),
@@ -1424,6 +1436,391 @@ function reviewItem(m) {
   const tr = ex.tr && ex.type !== 'translate' ? `<div class="sub es-tr">«${esc(ex.tr)}»</div>` : '';
   return `<li>${ctx}${tr}${given}</li>`;
 }
+/* ---------- Práctica a la carta: generadores por reglas ---------- */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const startsVowel = w => /^[aeiouyhàâäéèêëîïôöûùüœæ]/i.test(w);
+
+/* Personas: índice de conjugación, pronombre, género y número */
+const FR_SUBJ = [
+  { p: 0, s: 'je', g: 'm', n: 1 }, { p: 1, s: 'tu', g: 'm', n: 1 }, { p: 2, s: 'il', g: 'm', n: 1 },
+  { p: 2, s: 'elle', g: 'f', n: 1 }, { p: 3, s: 'nous', g: 'm', n: 2 }, { p: 4, s: 'vous', g: 'm', n: 2 },
+  { p: 5, s: 'ils', g: 'm', n: 2 }, { p: 5, s: 'elles', g: 'f', n: 2 }
+];
+const END = {
+  imp: ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'],
+  fut: ['ai', 'as', 'a', 'ons', 'ez', 'ont'],
+  cond: ['ais', 'ais', 'ait', 'ions', 'iez', 'aient']
+};
+/* Verbos irregulares: presente y subjuntivo completos; raíces de imparfait y futuro; participio */
+const IRR = {
+  'être': { pres: 'suis es est sommes êtes sont', imp: 'ét', fut: 'ser', subj: 'sois sois soit soyons soyez soient', pp: 'été', c: 'en retard' },
+  'avoir': { pres: 'ai as a avons avez ont', imp: 'av', fut: 'aur', subj: 'aie aies ait ayons ayez aient', pp: 'eu', c: 'de la chance' },
+  'aller': { pres: 'vais vas va allons allez vont', imp: 'all', fut: 'ir', subj: 'aille ailles aille allions alliez aillent', pp: 'allé', aux: 'être', c: 'au marché' },
+  'faire': { pres: 'fais fais fait faisons faites font', imp: 'fais', fut: 'fer', subj: 'fasse fasses fasse fassions fassiez fassent', pp: 'fait', c: 'les courses' },
+  'pouvoir': { pres: 'peux peux peut pouvons pouvez peuvent', imp: 'pouv', fut: 'pourr', subj: 'puisse puisses puisse puissions puissiez puissent', pp: 'pu', c: 'partir plus tôt' },
+  'vouloir': { pres: 'veux veux veut voulons voulez veulent', imp: 'voul', fut: 'voudr', subj: 'veuille veuilles veuille voulions vouliez veuillent', pp: 'voulu', c: 'un café' },
+  'devoir': { pres: 'dois dois doit devons devez doivent', imp: 'dev', fut: 'devr', subj: 'doive doives doive devions deviez doivent', pp: 'dû', c: 'travailler' },
+  'prendre': { pres: 'prends prends prend prenons prenez prennent', imp: 'pren', fut: 'prendr', subj: 'prenne prennes prenne prenions preniez prennent', pp: 'pris', c: 'le métro' },
+  'venir': { pres: 'viens viens vient venons venez viennent', imp: 'ven', fut: 'viendr', subj: 'vienne viennes vienne venions veniez viennent', pp: 'venu', aux: 'être', c: 'à la fête' },
+  'savoir': { pres: 'sais sais sait savons savez savent', imp: 'sav', fut: 'saur', subj: 'sache saches sache sachions sachiez sachent', pp: 'su', c: 'la réponse' },
+  'dire': { pres: 'dis dis dit disons dites disent', imp: 'dis', fut: 'dir', subj: 'dise dises dise disions disiez disent', pp: 'dit', c: 'la vérité' },
+  'voir': { pres: 'vois vois voit voyons voyez voient', imp: 'voy', fut: 'verr', subj: 'voie voies voie voyions voyiez voient', pp: 'vu', c: 'la mer' },
+  'mettre': { pres: 'mets mets met mettons mettez mettent', imp: 'mett', fut: 'mettr', subj: 'mette mettes mette mettions mettiez mettent', pp: 'mis', c: 'un manteau' },
+  'partir': { pres: 'pars pars part partons partez partent', imp: 'part', fut: 'partir', subj: 'parte partes parte partions partiez partent', pp: 'parti', aux: 'être', c: 'en vacances' },
+  'sortir': { pres: 'sors sors sort sortons sortez sortent', imp: 'sort', fut: 'sortir', subj: 'sorte sortes sorte sortions sortiez sortent', pp: 'sorti', aux: 'être', c: 'avec des amis' },
+  'lire': { pres: 'lis lis lit lisons lisez lisent', imp: 'lis', fut: 'lir', subj: 'lise lises lise lisions lisiez lisent', pp: 'lu', c: 'le journal' },
+  'écrire': { pres: 'écris écris écrit écrivons écrivez écrivent', imp: 'écriv', fut: 'écrir', subj: 'écrive écrives écrive écrivions écriviez écrivent', pp: 'écrit', c: 'une lettre' },
+  'boire': { pres: 'bois bois boit buvons buvez boivent', imp: 'buv', fut: 'boir', subj: 'boive boives boive buvions buviez boivent', pp: 'bu', c: 'un thé' },
+  'connaître': { pres: 'connais connais connaît connaissons connaissez connaissent', imp: 'connaiss', fut: 'connaîtr', subj: 'connaisse connaisses connaisse connaissions connaissiez connaissent', pp: 'connu', c: 'la ville' }
+};
+/* Verbos regulares sin cambios de raíz: grupo, complemento y auxiliar */
+const REG = {
+  'parler': { c: 'avec le voisin' }, 'aimer': { c: 'le cinéma' }, 'habiter': { c: 'à Lyon' }, 'travailler': { c: 'le samedi' },
+  'regarder': { c: 'un film' }, 'écouter': { c: 'la radio' }, 'chercher': { c: 'un appartement' }, 'donner': { c: 'un cours' },
+  'trouver': { c: 'la solution' }, 'arriver': { c: 'à la gare', aux: 'être' }, 'entrer': { c: 'dans le musée', aux: 'être' },
+  'rester': { c: 'à la maison', aux: 'être' }, 'monter': { c: 'au sommet', aux: 'être' },
+  'finir': { c: 'le travail' }, 'choisir': { c: 'le menu' }, 'réussir': { c: 'l\u2019examen' },
+  'attendre': { c: 'le bus' }, 'vendre': { c: 'la voiture' }, 'répondre': { c: 'au message' }, 'descendre': { c: 'à la plage', aux: 'être' }
+};
+const TENSES = {
+  pres: { name: 'présent', frames: ['Aujourd\u2019hui, ', 'D\u2019habitude, '], why: 'Presente de indicativo.' },
+  pc: { name: 'passé composé', frames: ['Hier, ', 'La semaine dernière, '], why: 'Passé composé: auxiliar en presente + participio.' },
+  imp: { name: 'imparfait', frames: ['Avant, ', 'À l\u2019époque, '], why: 'Imparfait: raíz de «nous» en presente + -ais, -ais, -ait, -ions, -iez, -aient.' },
+  fut: { name: 'futur simple', frames: ['Demain, ', 'L\u2019année prochaine, '], why: 'Futur simple: raíz de futuro (normalmente el infinitivo) + -ai, -as, -a, -ons, -ez, -ont.' },
+  cond: { name: 'conditionnel', frames: ['Avec plus de temps, ', 'Dans un monde idéal, '], why: 'Conditionnel: raíz de futuro + terminaciones del imparfait.' },
+  subj: { name: 'subjonctif', frames: ['Il faut que ', 'Il est important que '], why: 'Subjonctif presente tras una expresión de necesidad.' }
+};
+function frVerb(inf) {
+  if (IRR[inf]) return { inf, irr: true, aux: IRR[inf].aux || 'avoir', c: IRR[inf].c, ...IRR[inf] };
+  const r = REG[inf];
+  return { inf, irr: false, aux: r.aux || 'avoir', c: r.c };
+}
+/* Conjuga un verbo en un tiempo y una persona (0-5) */
+function conj(inf, t, p) {
+  const v = frVerb(inf);
+  const grp = v.irr ? 0 : inf.endsWith('er') ? 1 : inf.endsWith('ir') ? 2 : 3;
+  const stem = inf.slice(0, -2);
+  if (t === 'pres') {
+    if (v.irr) return v.pres.split(' ')[p];
+    if (grp === 1) return stem + ['e', 'es', 'e', 'ons', 'ez', 'ent'][p];
+    if (grp === 2) return stem + ['is', 'is', 'it', 'issons', 'issez', 'issent'][p];
+    return stem + ['s', 's', '', 'ons', 'ez', 'ent'][p];
+  }
+  if (t === 'imp') return (v.irr ? v.imp : grp === 2 ? stem + 'iss' : stem) + END.imp[p];
+  if (t === 'fut' || t === 'cond') {
+    const root = v.irr ? v.fut : grp === 3 ? inf.slice(0, -1) : inf;
+    return root + END[t][p];
+  }
+  if (t === 'subj') {
+    if (v.irr) return v.subj.split(' ')[p];
+    if (grp === 2) return stem + ['isse', 'isses', 'isse', 'issions', 'issiez', 'issent'][p];
+    return stem + ['e', 'es', 'e', 'ions', 'iez', 'ent'][p];
+  }
+  return null;
+}
+function participle(inf) {
+  const v = frVerb(inf);
+  if (v.irr) return v.pp;
+  const stem = inf.slice(0, -2);
+  return inf.endsWith('er') ? stem + 'é' : inf.endsWith('ir') ? stem + 'i' : stem + 'u';
+}
+/* Passé composé con todas las concordancias aceptables (je/tu/nous/vous admiten femenino) */
+function passeCompose(inf, subj) {
+  const v = frVerb(inf);
+  const aux = conj(v.aux, 'pres', subj.p);
+  const pp = participle(inf);
+  if (v.aux === 'avoir') return { main: aux + ' ' + pp, all: [aux + ' ' + pp] };
+  const plural = subj.n === 2 ? 's' : '';
+  const main = aux + ' ' + pp + (subj.g === 'f' ? 'e' : '') + plural;
+  const all = new Set([main]);
+  if (['je', 'tu', 'nous'].includes(subj.s)) all.add(aux + ' ' + pp + 'e' + plural);
+  if (subj.s === 'vous') ['', 'e', 's', 'es'].forEach(x => all.add(aux + ' ' + pp + x));
+  return { main, all: [...all] };
+}
+function formOf(inf, t, subj) {
+  return t === 'pc' ? passeCompose(inf, subj) : { main: conj(inf, t, subj.p), all: [conj(inf, t, subj.p)] };
+}
+/* Sujeto tras «que» o «si»: elisión qu'il, s'il */
+function afterQue(lead, s) {
+  if (/que $/.test(lead) && /^(il|elle|ils|elles|on)$/.test(s)) return lead.replace(/que $/, 'qu\u2019') + s;
+  if (/si $/.test(lead) && /^(il|ils)$/.test(s)) return lead.replace(/si $/, 's\u2019') + s;
+  return lead + s;
+}
+/* Si la forma empieza por vocal, «je» exigiría elisión dentro del hueco: se elige otra persona */
+function subjFor(form) {
+  const opts = FR_SUBJ.filter(x => !(x.s === 'je' && startsVowel(form(x))));
+  return pick(opts);
+}
+function genConj(tenses) {
+  const t = pick(tenses);
+  const inf = pick([...Object.keys(IRR), ...Object.keys(REG)]);
+  const v = frVerb(inf);
+  const subj = subjFor(x => formOf(inf, t, x).main);
+  const f = formOf(inf, t, subj);
+  const T = TENSES[t];
+  const frame = pick(T.frames);
+  const lead = t === 'subj' ? afterQue(frame, subj.s) : frame + subj.s;
+  const sentence = cap(lead) + ' ___ ' + v.c + '.';
+  const why = T.why + (v.irr ? ` «${inf}» es irregular.` : '') + (t === 'pc' && v.aux === 'être' ? ` «${inf}» lleva être y el participio concuerda con el sujeto.` : '');
+  const others = tenses.length > 1 ? tenses : Object.keys(TENSES);
+  if (Math.random() < 0.4) {
+    const opts = new Set([f.main]);
+    for (const o of Object.keys(TENSES).sort(() => Math.random() - 0.5)) {
+      if (opts.size >= 4) break;
+      if (o !== t) opts.add(formOf(inf, o, subj).main);
+    }
+    return { type: 'gap', prompt: `Elige la forma de «${inf}» en ${T.name}.`, sentence, options: [...opts], answer: f.main, explain: why, _gen: 'conj' };
+  }
+  return { type: 'gap', prompt: `Conjuga «${inf}» en ${T.name}.`, sentence: sentence + ` (${inf})`, answer: f.main, accept: f.all.filter(x => x !== f.main), explain: why, _gen: 'conj', _others: others };
+}
+
+/* Artículos y partitivos */
+const NOUNS = [
+  { w: 'pain', g: 'm', mass: 1, pl: null, es: 'pan' }, { w: 'fromage', g: 'm', mass: 1, pl: 'fromages' }, { w: 'eau', g: 'f', mass: 1 },
+  { w: 'huile', g: 'f', mass: 1 }, { w: 'lait', g: 'm', mass: 1 }, { w: 'viande', g: 'f', mass: 1 }, { w: 'salade', g: 'f', mass: 1, pl: 'salades' },
+  { w: 'sucre', g: 'm', mass: 1 }, { w: 'confiture', g: 'f', mass: 1 }, { w: 'riz', g: 'm', mass: 1 }, { w: 'farine', g: 'f', mass: 1 },
+  { w: 'beurre', g: 'm', mass: 1 }, { w: 'café', g: 'm', mass: 1 }, { w: 'soupe', g: 'f', mass: 1 }, { w: 'ail', g: 'm', mass: 1 },
+  { w: 'pomme', g: 'f', pl: 'pommes' }, { w: 'œuf', g: 'm', pl: 'œufs' }, { w: 'livre', g: 'm', pl: 'livres' },
+  { w: 'orange', g: 'f', pl: 'oranges' }, { w: 'croissant', g: 'm', pl: 'croissants' }, { w: 'billet', g: 'm', pl: 'billets' },
+  { w: 'enfant', g: 'm', pl: 'enfants' }, { w: 'tomate', g: 'f', pl: 'tomates' }, { w: 'oignon', g: 'm', pl: 'oignons' }
+];
+const PLACES = [
+  { w: 'marché', a: 'au' }, { w: 'gare', a: 'à la' }, { w: 'aéroport', a: 'à l\u2019' }, { w: 'hôpital', a: 'à l\u2019' },
+  { w: 'cinéma', a: 'au' }, { w: 'banque', a: 'à la' }, { w: 'école', a: 'à l\u2019' }, { w: 'toilettes', a: 'aux' },
+  { w: 'musée', a: 'au' }, { w: 'pharmacie', a: 'à la' }, { w: 'Halles', a: 'aux' }
+];
+const AP = '\u2019';
+const defArt = n => startsVowel(n.w) ? 'l' + AP : n.g === 'm' ? 'le' : 'la';
+const partArt = n => startsVowel(n.w) ? 'de l' + AP : n.g === 'm' ? 'du' : 'de la';
+const deArt = w => startsVowel(w) ? 'd' + AP : 'de';
+function artItem(sentence, answer, options, explain, tr) {
+  const opts = [...new Set([answer, ...options])].slice(0, 4);
+  return { type: 'gap', prompt: 'Elige el artículo o la preposición.', sentence, options: opts, answer, explain, tr, _gen: 'art' };
+}
+function genArt() {
+  const kind = pick(['def', 'part', 'neg', 'qty', 'indef', 'place', 'part']);
+  if (kind === 'def') {
+    const n = pick(NOUNS.filter(x => x.mass));
+    const v = pick(['J\u2019aime', 'Je déteste', 'Il préfère', 'Nous adorons']);
+    return artItem(`${v} ___ ${n.w}.`, defArt(n), ['le', 'la', 'l' + AP, 'du', 'de la'].sort(() => Math.random() - 0.5),
+      'Tras aimer, adorer, détester o préférer se usa el artículo definido: se habla del producto en general.');
+  }
+  if (kind === 'part') {
+    const n = pick(NOUNS.filter(x => x.mass));
+    const v = pick(['Je voudrais', 'Nous achetons', 'Il y a', 'Tu prends']);
+    return artItem(`${v} ___ ${n.w}.`, partArt(n), ['du', 'de la', 'de l' + AP, 'des', 'le'].sort(() => Math.random() - 0.5),
+      `Cantidad indeterminada de algo que no se cuenta: partitivo (${n.g === 'm' ? 'masculino' : 'femenino'}${startsVowel(n.w) ? ', ante vocal' : ''}).`);
+  }
+  if (kind === 'neg') {
+    const n = pick(NOUNS);
+    const w = n.pl && Math.random() < 0.5 ? n.pl : n.w;
+    const v = pick(['Il n\u2019y a plus', 'Nous n\u2019achetons pas', 'Tu ne veux pas', 'Je n\u2019ai pas']);
+    return artItem(`${v} ___ ${w}.`, deArt(w), ['de', 'd' + AP, 'du', 'des', 'de la'].sort(() => Math.random() - 0.5),
+      'Tras una negación, el partitivo y el indefinido pasan a «de» (d\u2019 ante vocal).');
+  }
+  if (kind === 'qty') {
+    const n = pick(NOUNS);
+    const w = n.pl && !n.mass ? n.pl : n.w;
+    const q = pick(n.mass ? ['beaucoup', 'un peu', 'un kilo', 'assez', 'trop'] : ['beaucoup', 'un kilo', 'assez', 'trop']);
+    return artItem(`J\u2019ai acheté ${q} ___ ${w}.`, deArt(w), ['de', 'd' + AP, 'des', 'du'].sort(() => Math.random() - 0.5),
+      'Tras una expresión de cantidad (beaucoup, un kilo, assez…) va «de» sin artículo.');
+  }
+  if (kind === 'indef') {
+    const n = pick(NOUNS.filter(x => !x.mass));
+    const plural = Math.random() < 0.4;
+    const ans = plural ? 'des' : n.g === 'm' ? 'un' : 'une';
+    return artItem(`Sur la table, il y a ___ ${plural ? n.pl : n.w}.`, ans, ['un', 'une', 'des', 'de'].sort(() => Math.random() - 0.5),
+      'Algo que se cuenta y aparece por primera vez: artículo indefinido.');
+  }
+  const pl = pick(PLACES);
+  return artItem(`Cet après-midi, je vais ___ ${pl.w}.`, pl.a, ['au', 'à la', 'à l' + AP, 'aux'].sort(() => Math.random() - 0.5),
+    'À + le = au; à + les = aux; à la y à l\u2019 no se contraen.');
+}
+
+/* Subjuntivo frente a indicativo */
+/* [delante, modo, explicación, detrás]: las subordinadas llevan una principal para que la frase sea completa */
+const MOOD_TRIGGERS = [
+  ['Il faut que ', 'subj', 'Il faut que + subjuntivo.', '.'], ['Bien que ', 'subj', 'Bien que + subjuntivo.', ', ce n\u2019est pas facile.'],
+  ['Partons avant que ', 'subj', 'Avant que + subjuntivo.', '.'], ['J\u2019explique tout pour que ', 'subj', 'Pour que + subjuntivo (sujetos distintos).', '.'],
+  ['Je doute que ', 'subj', 'La duda exige subjuntivo.', '.'], ['Il est possible que ', 'subj', 'La posibilidad exige subjuntivo.', '.'],
+  ['Je ne pense pas que ', 'subj', 'Opinión negada: subjuntivo.', '.'], ['Je pense que ', 'pres', 'Opinión afirmativa: indicativo.', '.'],
+  ['Je suis sûr que ', 'pres', 'La certeza va con indicativo.', '.'], ['Même si ', 'pres', 'Même si + indicativo.', ', ce n\u2019est pas grave.'],
+  ['Je reste ici parce que ', 'pres', 'Parce que + indicativo.', '.'], ['Il est évident que ', 'pres', 'Lo evidente va con indicativo.', '.']
+];
+function genSubj() {
+  for (let k = 0; k < 30; k++) {
+    const [lead, mood, why, tail] = pick(MOOD_TRIGGERS);
+    const inf = pick(Object.keys(IRR).filter(x => !['vouloir', 'savoir'].includes(x)).concat(['finir', 'choisir', 'attendre', 'vendre', 'répondre', 'parler', 'travailler']));
+    const subj = pick(FR_SUBJ.filter(x => x.s !== 'je' || !/^(Je |J)/.test(lead)));
+    if (subj.s === 'je' && /^Partons/.test(lead)) continue;
+    const ind = conj(inf, 'pres', subj.p), sub = conj(inf, 'subj', subj.p);
+    if (ind === sub) continue;
+    const ans = mood === 'subj' ? sub : ind;
+    const v = frVerb(inf);
+    const sentence = cap(afterQue(lead, subj.s)) + ' ___ ' + v.c + tail;
+    if (Math.random() < 0.5) {
+      /* Solo indicativo presente frente a subjuntivo: otro tiempo (futuro) podría ser también correcto */
+      return { type: 'gap', prompt: '¿Indicativo o subjuntivo?', sentence, options: [ind, sub], answer: ans, explain: why, _gen: 'subj' };
+    }
+    return { type: 'gap', prompt: `Conjuga «${inf}» en el modo que corresponda.`, sentence: sentence + ` (${inf})`, answer: ans, explain: why, _gen: 'subj' };
+  }
+  return genConj(['subj']);
+}
+
+/* Árabe: pronombres y posesivos */
+const AR_PRON = [
+  { ar: 'أَنَا', tr: 'anā', es: 'yo', suf: '\u0650ي', st: 'ī', pos: 'mi' },
+  { ar: 'أَنْتَ', tr: 'anta', es: 'tú (a un hombre)', suf: '\u064Fكَ', st: 'uka', pos: 'tu', note: ' (a un hombre)' },
+  { ar: 'أَنْتِ', tr: 'anti', es: 'tú (a una mujer)', suf: '\u064Fكِ', st: 'uki', pos: 'tu', note: ' (a una mujer)' },
+  { ar: 'هُوَ', tr: 'huwa', es: 'él', suf: '\u064Fهُ', st: 'uhu', pos: 'su', note: ' (de él)' },
+  { ar: 'هِيَ', tr: 'hiya', es: 'ella', suf: '\u064Fهَا', st: 'uhā', pos: 'su', note: ' (de ella)' },
+  { ar: 'نَحْنُ', tr: 'naḥnu', es: 'nosotros', suf: '\u064Fنَا', st: 'unā', pos: 'nuestr' },
+  { ar: 'أَنْتُمْ', tr: 'antum', es: 'vosotros', suf: '\u064Fكُمْ', st: 'ukum', pos: 'vuestr' },
+  { ar: 'هُمْ', tr: 'hum', es: 'ellos', suf: '\u064Fهُمْ', st: 'uhum', pos: 'su', note: ' (de ellos)' }
+];
+const AR_NOUNS = [
+  { ar: 'بَيْت', tr: 'bayt', es: 'casa', g: 'f' }, { ar: 'كِتَاب', tr: 'kitāb', es: 'libro', g: 'm' },
+  { ar: 'قَلَم', tr: 'qalam', es: 'bolígrafo', g: 'm' }, { ar: 'بَاب', tr: 'bāb', es: 'puerta', g: 'f' },
+  { ar: 'صَدِيق', tr: 'ṣadīq', es: 'amigo', g: 'm' }, { ar: 'مَدِينَة', tr: 'madīna', es: 'ciudad', g: 'f' },
+  { ar: 'سَيَّارَة', tr: 'sayyāra', es: 'coche', g: 'm' }, { ar: 'غُرْفَة', tr: 'ghurfa', es: 'habitación', g: 'f' },
+  { ar: 'مَدْرَسَة', tr: 'madrasa', es: 'escuela', g: 'f' }, { ar: 'حَقِيبَة', tr: 'ḥaqība', es: 'maleta', g: 'f' }
+];
+/* Nombre + sufijo posesivo en nominativo; la tāʾ marbūṭa pasa a tāʾ */
+function arPoss(n, pr) {
+  const fem = n.ar.endsWith('ة');
+  const stem = fem ? n.ar.slice(0, -1) + 'ت' : n.ar;
+  return { ar: stem + pr.suf, tr: (fem ? n.tr + 't' : n.tr) + pr.st };
+}
+function esPoss(n, pr) {
+  const det = pr.pos === 'nuestr' || pr.pos === 'vuestr' ? pr.pos + (n.g === 'f' ? 'a' : 'o') : pr.pos;
+  return `${det} ${n.es}${pr.note || ''}`;
+}
+function genArPron() {
+  const kind = pick(['form', 'form', 'meaning', 'pron', 'suffix', 'match']);
+  if (kind === 'match') {
+    const set = [...AR_PRON].sort(() => Math.random() - 0.5).slice(0, 5);
+    return { type: 'match', pairs: set.map(p => [p.ar, p.es]), _gen: 'pron' };
+  }
+  if (kind === 'pron') {
+    const pr = pick(AR_PRON);
+    const opts = [pr, ...AR_PRON.filter(x => x !== pr).sort(() => Math.random() - 0.5).slice(0, 3)];
+    return { type: 'choice', prompt: `¿Qué pronombre significa «${pr.es}»?`, options: opts.map(x => x.ar), answer: pr.ar, explain: `${pr.ar} (${pr.tr}) = ${pr.es}.`, _gen: 'pron' };
+  }
+  if (kind === 'suffix') {
+    const pr = pick(AR_PRON);
+    const show = p => 'ـ' + p.suf.replace(/^\u064F/, '');
+    const opts = [pr, ...AR_PRON.filter(x => x !== pr).sort(() => Math.random() - 0.5).slice(0, 3)];
+    return { type: 'choice', prompt: `¿Qué sufijo posesivo corresponde a este pronombre?`, sentence: pr.ar, options: opts.map(show), answer: show(pr), explain: `${pr.ar} (${pr.tr}) → -${pr.st.replace(/^u/, '')} como posesivo.`, _gen: 'pron' };
+  }
+  const n = pick(AR_NOUNS);
+  const pr = pick(AR_PRON);
+  const right = arPoss(n, pr);
+  const others = AR_PRON.filter(x => x !== pr && !(x.pos === pr.pos && x.note === pr.note)).sort(() => Math.random() - 0.5).slice(0, 3);
+  if (kind === 'meaning') {
+    return { type: 'choice', prompt: '¿Qué significa?', sentence: right.ar, options: [esPoss(n, pr), ...others.map(x => esPoss(n, x))], answer: esPoss(n, pr), tr: right.tr, explain: `${right.tr}: ${n.tr} + -${pr.st}.`, _gen: 'pron' };
+  }
+  return { type: 'choice', prompt: `¿Cómo se dice «${esPoss(n, pr)}»?`, options: [right.ar, ...others.map(x => arPoss(n, x).ar)], answer: right.ar, tr: right.tr,
+    explain: `${right.tr}: el sufijo -${pr.st} se une al nombre${n.ar.endsWith('ة') ? '; la tāʾ marbūṭa (ة) se convierte en ت' : ''}.`, _gen: 'pron' };
+}
+
+const PRACTICE_TOPICS = {
+  fr: [
+    { id: 'conj', name: 'Conjugación', desc: 'Seis tiempos con verbos regulares e irregulares', gen: cfg => genConj(cfg.tenses && cfg.tenses.length ? cfg.tenses : ['pres']) },
+    { id: 'art', name: 'Artículos y partitivos', desc: 'le, du, de, au… según el contexto', gen: () => genArt() },
+    { id: 'subj', name: 'Subjuntivo', desc: 'Cuándo se usa y cómo se forma', gen: () => genSubj() }
+  ],
+  ar: [
+    { id: 'pron', name: 'Pronombres y posesivos', desc: 'أَنَا، هُوَ… y los sufijos -ī, -uka, -uhā…', gen: () => genArPron() }
+  ]
+};
+
+/* ---------- Práctica a la carta: configuración, mezcla y sesión ---------- */
+const PRACTICE_KEY = 'mots.practice';
+const TENSE_ORDER = ['pres', 'pc', 'imp', 'fut', 'cond', 'subj'];
+function loadPractice() { try { return JSON.parse(localStorage.getItem(PRACTICE_KEY)) || {}; } catch (e) { return {}; } }
+function practiceCfg() {
+  const all = loadPractice();
+  const topics = PRACTICE_TOPICS[L.course] || [];
+  const cfg = Object.assign({ topic: topics[0] && topics[0].id, n: 10, tenses: ['pres', 'pc', 'imp', 'fut'] }, all[L.course] || {});
+  if (!topics.some(t => t.id === cfg.topic)) cfg.topic = topics[0] && topics[0].id;
+  return cfg;
+}
+function savePracticeCfg(cfg) {
+  const all = loadPractice();
+  all[L.course] = cfg;
+  try { localStorage.setItem(PRACTICE_KEY, JSON.stringify(all)); } catch (e) { /* sin almacenamiento */ }
+}
+const hasTag = (ex, tag) => (ex._tags || []).includes(tag);
+function practiceDue(tag) {
+  const p = loadProgress();
+  const today = dayStr(new Date());
+  return Object.entries(p.srs || {}).filter(([id, v]) => v.due <= today && inCourse(id) && hasTag(L.exById[id], tag)).map(([id]) => L.exById[id]);
+}
+/* Mezcla: hasta un 30 % de fallos pendientes del tema, hasta un 30 % de ejercicios de las lecciones y el resto generado */
+function buildPractice(cfg) {
+  const topic = PRACTICE_TOPICS[L.course].find(t => t.id === cfg.topic);
+  const n = cfg.n;
+  const errs = shuffle(practiceDue(topic.id)).slice(0, Math.round(n * 0.3));
+  /* Del banco solo entran ejercicios de gramática: el vocabulario de la lección (emparejar, dictados) no es del tema */
+  const bankAll = Object.values(L.exById).filter(ex => inCourse(ex._id) && hasTag(ex, topic.id) && !ex._passage && !errs.includes(ex)
+    && ['gap', 'choice', 'reformulate'].includes(ex.type));
+  const bank = shuffle(bankAll).slice(0, Math.round(n * 0.3));
+  const gen = [];
+  const seen = new Set();
+  for (let tries = 0; gen.length < n - errs.length - bank.length && tries < 200; tries++) {
+    const e = topic.gen(cfg);
+    const key = (e.sentence || e.prompt || '') + '|' + (e.answer || JSON.stringify(e.pairs));
+    if (seen.has(key)) continue;
+    seen.add(key);
+    gen.push(e);
+  }
+  return { topic, exercises: shuffle([...errs, ...bank, ...gen]), counts: { errs: errs.length, bank: bank.length, gen: gen.length } };
+}
+function startPractice() {
+  const cfg = practiceCfg();
+  const built = buildPractice(cfg);
+  if (!built.exercises.length) return;
+  L.unit = { id: 'practica', file: null, lang: L.index.lang, title: 'Práctica', lessons: [] };
+  L.idx = 'practice';
+  L.lesson = { id: 'practica', kind: 'practice', title: built.topic.name, focus: 'Práctica a la carta', intro: '', exercises: built.exercises, counts: built.counts };
+  L.key = 'practica';
+  L.mistakes = []; L.results = []; L.score = 0; L.outcome = null;
+  L.ei = -1;
+  nextExercise();
+  renderLessons();
+  window.scrollTo(0, 0);
+}
+function practiceSetupHtml() {
+  const cfg = practiceCfg();
+  const topics = PRACTICE_TOPICS[L.course] || [];
+  const tiles = topics.map(t => {
+    const due = practiceDue(t.id).length;
+    return `<button type="button" class="topic" data-topic="${t.id}" aria-pressed="${t.id === cfg.topic}">
+        <b>${esc(t.name)}</b><span ${la(t.desc)}>${esc(t.desc)}</span>
+        ${due ? `<span class="tp-due">${due} ${due === 1 ? 'fallo pendiente' : 'fallos pendientes'}</span>` : ''}
+      </button>`;
+  }).join('');
+  const tenses = cfg.topic === 'conj' ? `<p class="kicker">Tiempos</p>
+      <div class="tense-row">${TENSE_ORDER.map(t => `<button type="button" class="tense" data-tense="${t}" aria-pressed="${cfg.tenses.includes(t)}" lang="fr">${esc(TENSES[t].name)}</button>`).join('')}</div>` : '';
+  return `<div class="l-top"><button type="button" class="btn-link" data-act="exit">← Volver</button></div>
+    <article class="card">
+      <h3 class="u-title" style="margin-top:0">Práctica a la carta</h3>
+      <p class="sub" style="margin:4px 0 0">Elige un tema. Cada ronda mezcla ejercicios nuevos generados al momento, ejercicios de las lecciones sobre ese tema y tus fallos pendientes.</p>
+      <div class="topics">${tiles}</div>
+      ${tenses}
+      <p class="kicker">Ejercicios por ronda</p>
+      <div class="tense-row">${[10, 20].map(k => `<button type="button" class="tense" data-pn="${k}" aria-pressed="${cfg.n === k}">${k}</button>`).join('')}</div>
+      <button type="button" class="btn-primary" data-act="practice-start" style="width:100%;margin-top:18px">Empezar</button>
+    </article>`;
+}
+function openPractice() {
+  closeSheet();
+  L.phase = 'practice-setup';
+  renderLessons();
+  window.scrollTo(0, 0);
+}
+
 /* ---------- Mapa ---------- */
 const ICON = {
   check: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
@@ -1434,6 +1831,7 @@ const ICON = {
   flame: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#D9772B"/></svg>',
   xp: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="var(--accent)"/></svg>',
   book: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>',
+  target: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   repeat: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>',
   star: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#C9952B"/></svg>'
 };
@@ -1642,7 +2040,10 @@ function mapHtml(m) {
       <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M8 50V4" stroke="#5E574D" stroke-width="3" stroke-linecap="round"/><path d="M9 5h28l-6 9 6 9H9z" fill="${m.finish.done ? '#C9952B' : 'var(--seg)'}"/><g fill="${m.finish.done ? '#FFFDF8' : '#D8CFBD'}"><rect x="13" y="7" width="5" height="5"/><rect x="23" y="7" width="5" height="5"/><rect x="18" y="12" width="5" height="5"/><rect x="13" y="17" width="5" height="4"/><rect x="23" y="17" width="5" height="4"/></g></svg>
       <div><p class="kicker" style="margin:0">${UI().end}</p><strong>${m.finish.done ? `Nivel ${esc(lv.id)} completado` : `Fin del nivel ${esc(lv.id)}`}</strong></div>
     </div>` : '';
-  return stats + weekHtml(m.P) + review + `<div class="map" style="height:${m.height}px">
+  const practiceCard = (PRACTICE_TOPICS[L.course] || []).length ? `<button type="button" class="rev-card prac" data-act="practice">
+      ${ICON.target}<span class="rev-txt"><b>Práctica a la carta</b><small>Elige un tema y practica solo eso</small></span><span class="rev-go">Elegir</span>
+    </button>` : '';
+  return stats + weekHtml(m.P) + review + practiceCard + `<div class="map" style="height:${m.height}px">
       <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
         ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
       </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
@@ -1737,7 +2138,8 @@ function resultHtml() {
   const o = L.outcome;
   const passed = o.stars > 0;
   let title;
-  if (o.review) title = 'Repaso terminado';
+  if (o.practice) title = 'Práctica terminada';
+  else if (o.review) title = 'Repaso terminado';
   else if (!passed) title = 'Parada no superada';
   else if (o.boss) title = o.skipped ? 'Unidad superada' : 'Unidad completada';
   else title = o.stars === 3 ? 'Parada perfecta' : 'Parada superada';
@@ -1749,9 +2151,10 @@ function resultHtml() {
   return `${confetti}<div class="result-head">
       ${o.boss && passed ? ICON.trophy('#C9952B', 56) : ''}
       <h3 class="u-title" style="margin-top:0">${title}</h3>
-      ${o.review ? '' : `<div class="big-stars" aria-label="${o.stars} de 3 estrellas">${big}</div>`}
+      ${o.review || o.practice ? '' : `<div class="big-stars" aria-label="${o.stars} de 3 estrellas">${big}</div>`}
       <div class="gain"><span>Aciertos <b>${hits}/${o.total}</b></span><span><b>+${o.xp}</b> XP</span><span>Racha <b>${o.streak}</b></span></div>
       ${o.review ? `<p class="sub">${o.queue ? `Quedan ${o.queue} ${o.queue === 1 ? 'ejercicio' : 'ejercicios'} en la cola del repaso.` : 'La cola del repaso está vacía.'}</p>`
+        : o.practice ? `<p class="sub">${o.ratio >= 0.9 ? 'Dominas este tema: prueba con más ejercicios o con otros tiempos.' : 'Los fallos de ejercicios de las lecciones vuelven en el repaso espaciado; los generados se renuevan en cada ronda.'}</p>`
         : o.needSkip ? `<p class="sub">Para saltar la unidad hace falta acertar al menos el ${Math.round(SKIP_RATIO * 100)} %.</p>`
         : passed ? '' : `<p class="sub">Hace falta acertar al menos la mitad para avanzar en el mapa.</p>`}
       ${o.skipped ? `<p class="sub">Se dan por superadas ${o.skipped} ${o.skipped === 1 ? 'lección' : 'lecciones'} de la unidad.</p>` : ''}
@@ -1763,6 +2166,7 @@ function renderLessons() {
   const box = $('#lessonBox');
   if (!L.index) return;
   if (L.phase === 'list') { renderMap(); return; }
+  if (L.phase === 'practice-setup') { box.innerHTML = practiceSetupHtml(); return; }
   const l = curLesson();
   if (L.phase === 'intro') {
     box.innerHTML = `${lessonTop()}
@@ -1780,7 +2184,9 @@ function renderLessons() {
       <article class="card result-card">
         ${resultHtml()}
         <div class="actions">
-          ${L.outcome.review
+          ${L.outcome.practice
+            ? '<button type="button" class="btn-ghost" data-act="exit">Ver el mapa</button><button type="button" class="btn-primary" data-act="practice-again">Otra ronda</button>'
+            : L.outcome.review
             ? '<button type="button" class="btn-primary" data-act="exit">Ver el mapa</button>'
             : L.outcome.stars
             ? '<button type="button" class="btn-ghost" data-act="restart">Repetir</button><button type="button" class="btn-primary" data-act="exit">Ver el mapa</button>'
@@ -1894,6 +2300,17 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.node !== undefined) { openSheet(+t.dataset.node); return; }
   if (t.dataset.act === 'sheet-close') { closeSheet(); return; }
   if (t.dataset.act === 'review') { startReviewLesson(); return; }
+  if (t.dataset.act === 'practice') { openPractice(); return; }
+  if (t.dataset.act === 'practice-start' || t.dataset.act === 'practice-again') { startPractice(); return; }
+  if (t.dataset.topic) { const c = practiceCfg(); c.topic = t.dataset.topic; savePracticeCfg(c); renderLessons(); return; }
+  if (t.dataset.tense) {
+    const c = practiceCfg();
+    const on = c.tenses.includes(t.dataset.tense);
+    if (on && c.tenses.length === 1) return;
+    c.tenses = on ? c.tenses.filter(x => x !== t.dataset.tense) : TENSE_ORDER.filter(x => x === t.dataset.tense || c.tenses.includes(x));
+    savePracticeCfg(c); renderLessons(); return;
+  }
+  if (t.dataset.pn) { const c = practiceCfg(); c.n = +t.dataset.pn; savePracticeCfg(c); renderLessons(); return; }
   if (t.dataset.course) { if (t.dataset.course !== L.course) setCourse(t.dataset.course); return; }
   if (t.dataset.level) { if (t.dataset.level !== L.level) setLevel(t.dataset.level); return; }
   if (t.dataset.lesson !== undefined) { if (!t.classList.contains('locked')) startLesson(t.dataset.unit, t.dataset.lesson); return; }
