@@ -100,7 +100,7 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);b
 .fact[aria-pressed="true"]{border:2px solid var(--accent);padding:9px 13px;background:var(--accent-soft)}
 .notebook{background:#FBF6EA}
 .clues{margin:8px 0 0;padding-left:18px}.clues li{margin-top:6px}
-.nb-page{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:19px;margin:10px 0 0;padding:10px 14px;background:#FFFDF8;border:1px dashed var(--chip-line);border-radius:10px;transform:rotate(-.6deg)}
+.nb-page{white-space:pre-line;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:19px;margin:10px 0 0;padding:10px 14px;background:#FFFDF8;border:1px dashed var(--chip-line);border-radius:10px;transform:rotate(-.6deg)}
 .district{margin-top:18px}
 .d-head{display:flex;gap:12px;align-items:flex-start}
 .d-head .u-title{font-size:20px;margin:0}
@@ -2427,6 +2427,9 @@ const curCase = () => C.cur && C.data[C.cur];
 const curProg = () => caseProg(C.cur);
 const curScene = () => { const c = curCase(), p = curProg(); return c && p && c.scenes.find(s => s.id === p.scene); };
 const caseActive = () => !!(C.cur && C.phase === 'scene');
+const caseDistrict = id => (C.index && C.index.districts.find(d => d.cases.some(k => k.id === id))) || { name: '' };
+const caseEntry = id => C.index && C.index.districts.flatMap(d => d.cases).find(k => k.id === id);
+const caseLocked = k => (k.requires || []).some(r => !((loadCases().progress[r] || {}).best));
 
 async function showCases() {
   const box = $('#caseBox');
@@ -2592,7 +2595,7 @@ function articleHtml(sc) {
   }).join('');
   const facts = sc.facts.map(f => `<button type="button" class="fact" data-fact="${esc(f.id)}" aria-pressed="${a.facts.includes(f.id)}" lang="fr">${esc(f.fr)}</button>`).join('');
   return `<article class="card paper">
-      <p class="kicker" style="margin-top:0">Le Courrier de Lyon · Croix-Rousse</p>
+      <p class="kicker" style="margin-top:0">Le Courrier de Lyon · ${esc(caseDistrict(C.cur).name)}</p>
       <p class="l-label">Titular</p>
       <div class="tiles-line headline" aria-label="Tu titular">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
       ${a.built.length < a.pool.length ? `<div class="tiles-pool">${pool}</div>` : '<p class="sub">Toca una palabra del titular para quitarla.</p>'}
@@ -2616,7 +2619,7 @@ function finishCase() {
   const stars = pts >= 9 ? 3 : pts >= 6 ? 2 : 1;
   const s = loadCases();
   const pr = s.progress[C.cur];
-  Object.assign(pr, { done: true, stars, best: Math.max(pr.best || 0, stars), outcome: { headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, card: chosen.some(f => f.id === 'f2') || (p.clues || []).includes('saone-horizon') } });
+  Object.assign(pr, { done: true, stars, best: Math.max(pr.best || 0, stars), outcome: { headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
   const rw = c.rewards || {};
   for (const who of rw.tutoiement || []) s.tu[who] = true;
   if (rw.notebookPage) s.notebook[rw.notebookPage.id] = { case: C.cur, intro: rw.notebookPage.intro, text: rw.notebookPage.text };
@@ -2675,10 +2678,12 @@ function sceneHtml(sc) {
     if (sc.highlights && sc.highlights.length) html += '<p class="sub case-tip">Toca una frase marcada para anotarla en la libreta, o cualquier palabra para buscarla.</p>';
   }
   if (sc.lines) {
+    const hideText = sc.listenOnly && !(C.gate && C.gate.result !== null);
+    if (hideText) html += '<p class="sub case-tip">Solo se oye: escucha cada intervención (puedes repetirla). El texto aparece al contestar.</p>';
     html += `<article class="card dialog">${sc.lines.map((l, i) => {
       const ch = c.characters[l.who] || { name: l.who };
       const same = i > 0 && sc.lines[i - 1].who === l.who;
-      return `<div class="line${same ? ' cont' : ''}">${same ? '' : `<div class="who">${esc(ch.name)}${ch.role ? ` <span class="sub">· ${esc(ch.role)}</span>` : ''}</div>`}<p lang="fr">${tapText(l.fr)} <button type="button" class="say-mini" data-csay="${i}" aria-label="Escuchar">${SPEAKER}</button></p></div>`;
+      return `<div class="line${same ? ' cont' : ''}">${same ? '' : `<div class="who">${esc(ch.name)}${ch.role ? ` <span class="sub">· ${esc(ch.role)}</span>` : ''}</div>`}<p lang="fr">${hideText ? '<span class="sub">· · ·</span>' : tapText(l.fr)} <button type="button" class="say-mini" data-csay="${i}" aria-label="Escuchar">${SPEAKER}</button></p></div>`;
     }).join('')}`;
     if (sc.questions) {
       const asked = (p.asked && p.asked[sc.id]) || [];
@@ -2690,7 +2695,7 @@ function sceneHtml(sc) {
     html += '</article>';
   }
   if (sc.gate) html += gateReady ? `<article class="card">${gateHtml(sc.gate)}</article>` : '<p class="sub case-tip">Haz al menos una pregunta para seguir.</p>';
-  else html += `<button type="button" class="btn-primary" data-cact="go" data-to="${esc(sc.next)}">Continuar</button>`;
+  else html += gateReady ? `<button type="button" class="btn-primary" data-cact="go" data-to="${esc(sc.next)}">Continuar</button>` : '<p class="sub case-tip">Haz al menos una pregunta para seguir.</p>';
   return html;
 }
 function caseListHtml() {
@@ -2699,8 +2704,9 @@ function caseListHtml() {
   const districts = C.index.districts.map(d => {
     const items = d.cases.map(k => {
       const p = s.progress[k.id];
-      const st = k.status !== 'ready' ? 'Próximamente' : p && p.done ? `${'★'.repeat(p.best || p.stars)}${'☆'.repeat(3 - (p.best || p.stars))}` : p && p.scene ? 'En curso' : 'Nuevo';
-      return `<button type="button" class="case-item${k.status !== 'ready' ? ' locked' : ''}" ${k.status === 'ready' ? `data-case="${esc(k.id)}"` : 'disabled'}>
+      const locked = k.status !== 'ready' || caseLocked(k);
+      const st = k.status !== 'ready' ? 'Próximamente' : caseLocked(k) ? 'Resuelve antes el caso anterior' : p && p.done ? `${'★'.repeat(p.best || p.stars)}${'☆'.repeat(3 - (p.best || p.stars))}` : p && p.scene ? 'En curso' : 'Nuevo';
+      return `<button type="button" class="case-item${locked ? ' locked' : ''}" ${locked ? 'disabled' : `data-case="${esc(k.id)}"`}>
           <span class="ci-title" lang="fr">${esc(k.title)}</span><span class="sub">${esc(k.summary)}</span><span class="ci-state">${st}</span></button>`;
     }).join('');
     return `<section class="district d-${esc(d.id)}"><div class="d-head"><span class="lvl-badge">${esc(d.level)}</span><div><h3 class="u-title" lang="fr">${esc(d.name)}</h3><p class="sub">${esc(d.blurb)}</p></div></div>${items}</section>`;
@@ -2718,7 +2724,7 @@ function renderCases() {
   const c = curCase();
   if (C.phase === 'premise') {
     box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← Casos</button></div>
-      <article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · Croix-Rousse</p><h3 class="u-title" lang="fr">${esc(c.title)}</h3>
+      <article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · ${esc(caseDistrict(C.cur).name)}</p><h3 class="u-title" lang="fr">${esc(c.title)}</h3>
       <p class="lesson-intro">${esc(c.premise)}</p>
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
       <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">Empezar</button></article>`;
@@ -2728,7 +2734,10 @@ function renderCases() {
   if (C.phase === 'end') {
     const p = curProg(), o = p.outcome || {}, e = c.ending || {}, s = loadCases();
     const page = c.rewards && c.rewards.notebookPage;
-    const parts = [e.base, o.indiscreet ? e.indiscreet : e.discreet, o.card ? e.card : '', o.rumour ? e.rumour : ''].filter(Boolean);
+    const extra = [];
+    for (const [k, t] of Object.entries(e.ifFact || {})) if ((o.facts || []).includes(k) && !extra.includes(t)) extra.push(t);
+    for (const [k, t] of Object.entries(e.ifClue || {})) if ((o.clues || []).includes(k) && !extra.includes(t)) extra.push(t);
+    const parts = [e.base, o.hasSensitive ? (o.indiscreet ? e.indiscreet : e.discreet) : '', ...extra, o.rumour ? e.rumour : ''].filter(Boolean);
     const notes = [];
     if (o.fails) notes.push(`${o.fails} ${o.fails === 1 ? 'pregunta de comprensión fallada' : 'preguntas de comprensión falladas'}`);
     if (!o.headlineOk) notes.push('el titular no era el esperado');
