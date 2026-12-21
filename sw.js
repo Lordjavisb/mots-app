@@ -1,4 +1,5 @@
-const CACHE = 'mots-v7';
+const PREFIX = 'mots-';
+const CACHE = PREFIX + 'v8';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'lecciones/index.json',
@@ -7,28 +8,57 @@ const SHELL = [
   'lecciones/fr-a1-u2.json', 'lecciones/fr-a2-u2.json', 'lecciones/fr-b1-u2.json',
   'lecciones/fr-b2-u2.json', 'lecciones/fr-c1-u2.json'
 ];
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
+// Solo se borran las cachés antiguas de Mots: el dominio github.io lo comparten otros proyectos.
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// Solo se cachea la app; la API del diccionario y las fuentes siempre van a la red.
+async function put(req, res) {
+  if (res && (res.ok || res.type === 'opaque')) {
+    const c = await caches.open(CACHE);
+    await c.put(req, res.clone());
+  }
+  return res;
+}
+// Red primero (HTML y lecciones): siempre la última versión si hay conexión; caché sin ella.
+async function networkFirst(req) {
+  try {
+    const res = await fetch(req, { cache: 'no-cache' });
+    if (res.ok) return put(req, res);
+    const hit = await caches.match(req);
+    return hit || res;
+  } catch (err) {
+    const hit = await caches.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    if (req.mode === 'navigate') return caches.match('index.html');
+    throw err;
+  }
+}
+// Caché primero (iconos, fuentes): no cambian y así funcionan sin conexión.
+async function cacheFirst(req) {
+  const hit = await caches.match(req);
+  if (hit) return hit;
+  return put(req, await fetch(req));
+}
+
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
-      return res;
-    }))
-  );
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (FONT_HOSTS.includes(url.hostname)) { e.respondWith(cacheFirst(req)); return; }
+  // La API del diccionario va siempre a la red.
+  if (url.origin !== self.location.origin) return;
+  if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
+  const isDoc = req.mode === 'navigate' || /\.(html|json)$/.test(url.pathname) || url.pathname.endsWith('/');
+  e.respondWith(isDoc ? networkFirst(req) : cacheFirst(req));
 });

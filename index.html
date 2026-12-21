@@ -206,6 +206,14 @@ html,body{overflow-x:clip}
 .listen{display:flex;gap:12px;justify-content:center;margin:16px 0 6px}
 .play{width:76px;height:76px;border:0;border-radius:22px;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1F3363}
 .play.slow{width:56px;height:56px;margin-top:10px;border-radius:18px;background:var(--accent-soft);color:var(--accent);box-shadow:0 3px 0 var(--line);font-size:24px}
+.backup{margin-top:22px}
+.backup .sub{margin-top:8px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:8;max-width:488px;margin:0 auto;display:flex;align-items:center;gap:12px;background:#2B2721;color:#FFFDF8;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(30,27,23,.25);font-size:14px}
+.toast[hidden]{display:none}
+.toast span{flex:1}
+.toast button{border:0;background:none;color:#E9C46A;font:600 14px 'Instrument Sans',sans-serif;cursor:pointer;padding:6px}
+.fb .override{margin-top:10px;border:0;background:none;padding:0;color:var(--accent);font:600 14px 'Instrument Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.node-lbl .resume{display:block;color:var(--accent);font-weight:600}
 .hidden{display:none !important}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
@@ -243,6 +251,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     </div>
     <button type="button" class="btn-primary" id="startReview2">Repasar</button>
     <ul id="wordList" class="list"></ul>
+    <article class="card backup" aria-labelledby="bkTitle">
+      <h3 class="u-title" id="bkTitle" style="margin-top:0">Copia de seguridad</h3>
+      <p class="sub">Guarda en un archivo tu vocabulario, el progreso de las lecciones y las respuestas que hayas dado por buenas. Sirve para cambiar de móvil y, en iPhone, para pasar los datos entre Safari y la app instalada, que no los comparten.</p>
+      <div class="actions">
+        <button type="button" class="btn-ghost" id="bkImport">Importar</button>
+        <button type="button" class="btn-primary" id="bkExport">Exportar</button>
+      </div>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+      <p class="sub" id="bkStatus" aria-live="polite"></p>
+    </article>
   </section>
 
   <section id="view-review" class="hidden" aria-label="Repaso">
@@ -255,6 +273,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     <div id="lessonBox" style="margin-top:8px"></div>
   </section>
 </div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastBtn"></button></div>
 
 <nav aria-label="Principal">
   <div class="nav">
@@ -834,8 +854,9 @@ function finishLesson() {
   L.outcome = { ratio, stars, prevStars: prev.stars, xp, hits: L.score, total, streak: p.streak.count, boss: L.lesson.id === 'control' };
 }
 /* La parada de control mezcla dos ejercicios al azar de cada lección de la unidad */
-function buildControl(u) {
-  const exercises = shuffle(u.lessons.flatMap(l => shuffle([...l.exercises]).slice(0, 2)));
+function buildControl(u, exIds) {
+  const exercises = exIds ? exIds.map(id => L.exById[id]).filter(Boolean)
+    : shuffle(u.lessons.filter(l => !l.passage).flatMap(l => shuffle([...l.exercises]).slice(0, 2)));
   return {
     id: 'control',
     title: 'Contrôle de l’unité',
@@ -871,6 +892,8 @@ function patRegex(p, strip) {
 function grade(value, ex) {
   const pats = [ex.answer, ...(ex.accept || [])];
   const n = normFr(value);
+  const mine = (loadProgress().accepted || {})[ex._id] || [];
+  if (mine.includes(n)) return 'ok';
   if (pats.some(p => patRegex(p, false).test(n))) return 'ok';
   const ns = stripAcc(n);
   if (pats.some(p => patRegex(p, true).test(ns))) return 'accents';
@@ -899,6 +922,16 @@ function blankify(sentence, answer) {
   }).join('');
 }
 
+/* Cada ejercicio recibe un identificador estable (unidad/lección/posición) para guardar variantes, repasos y lecciones a medias */
+L.exById = {};
+function annotateUnit(u, file) {
+  u.file = file;
+  u.lessons.forEach(l => l.exercises.forEach((ex, i) => {
+    ex._id = `${u.id}/${l.id}/${i}`;
+    L.exById[ex._id] = ex;
+  }));
+  return u;
+}
 async function fetchJson(path) {
   const r = await fetch(LESSONS_DIR + path);
   if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -939,7 +972,7 @@ async function showLessons() {
     if (missing.length) {
       if (L.phase === 'list') box.innerHTML = '<p class="msg">Cargando…</p>';
       const got = await Promise.all(missing.map(f => fetchJson(f).catch(() => null)));
-      missing.forEach((f, i) => { if (got[i]) L.units[f] = got[i]; });
+      missing.forEach((f, i) => { if (got[i]) L.units[f] = annotateUnit(got[i], f); });
     }
   } catch (err) {
     box.innerHTML = `<p class="msg">No se pudieron cargar las lecciones (${esc(err.message)}).</p>`;
@@ -959,6 +992,7 @@ function setupExercise() {
   L.choice = null;
   L.result = null;
   L.typed = '';
+  L.overridden = false;
   L.order = usesOptions(ex) ? shuffle([...ex.options]) : null;
   L.listenMode = ex.type === 'listen' ? (canListen() ? 'audio' : 'translate') : null;
   if (ex.type === 'order') {
@@ -972,10 +1006,34 @@ function setupExercise() {
     ? { left: shuffle(ex.pairs.map(p => p[0])), right: shuffle(ex.pairs.map(p => p[1])), map: Object.fromEntries(ex.pairs), done: new Set(), sel: null, bad: null, errors: 0 }
     : null;
 }
+const RESUME_KEY = 'mots.resume';
+function loadResume() { try { return JSON.parse(localStorage.getItem(RESUME_KEY)); } catch (e) { return null; } }
+function clearResume() { try { localStorage.removeItem(RESUME_KEY); } catch (e) { /* nada que borrar */ } }
+/* Se guarda el estado antes de cada ejercicio para poder retomar la lección donde se dejó */
+function saveResume() {
+  if (!L.unit || L.lesson.kind === 'review') return;
+  const r = {
+    key: L.key, file: L.unit.file, idx: L.idx, ei: L.ei, score: L.score, results: L.results,
+    mistakes: L.mistakes.map(m => ({ id: m.ex._id, given: m.given })),
+    exIds: L.idx === 'control' ? L.lesson.exercises.map(e => e._id) : null,
+    total: L.lesson.exercises.length, at: Date.now()
+  };
+  try { localStorage.setItem(RESUME_KEY, JSON.stringify(r)); } catch (e) { /* sin almacenamiento: no se puede retomar */ }
+}
+function resumeLesson() {
+  const r = loadResume();
+  if (!r || !L.units[r.file]) return;
+  startLesson(r.file, r.idx, r.exIds);
+  L.score = r.score;
+  L.results = r.results || [];
+  L.mistakes = (r.mistakes || []).map(m => ({ ex: L.exById[m.id], given: m.given })).filter(m => m.ex);
+  L.ei = r.ei - 1;
+  nextExercise();
+}
 function nextExercise() {
   L.ei++;
-  if (L.ei >= curLesson().exercises.length) { L.phase = 'end'; finishLesson(); }
-  else { L.phase = 'ex'; setupExercise(); }
+  if (L.ei >= curLesson().exercises.length) { L.phase = 'end'; finishLesson(); clearResume(); }
+  else { L.phase = 'ex'; setupExercise(); saveResume(); }
   renderLessons();
   window.scrollTo(0, 0);
 }
@@ -1054,6 +1112,10 @@ function feedbackHtml(ex) {
   }
   if (ex.tr && ex.type !== 'translate' && ex.type !== 'order') html += `<div class="why es-tr">Traducción: «${esc(ex.tr)}»</div>`;
   if (ex.explain) html += `<div class="why">${esc(ex.explain)}</div>`;
+  if ((r === 'ko' || r === 'accents') && L.typed && !usesOptions(ex) && ex.type !== 'order' && ex.type !== 'match') {
+    html += '<button type="button" class="override" data-act="override">Mi respuesta era correcta</button>';
+  }
+  if (r === 'ok' && L.overridden) html += '<div class="why">Tu respuesta queda guardada como válida para este ejercicio.</div>';
   return html + '</div>';
 }
 function actionHtml(ex) {
@@ -1195,7 +1257,9 @@ function zonePath(z) {
 function starsHtml(k) {
   return `<span class="stars" aria-label="${k} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= k ? '' : 'off'}">★</span>`).join('')}</span>`;
 }
+let RES = null;
 function mapHtml(m) {
+  RES = loadResume();
   const lv = currentLevel();
   const pinIdx = m.cur >= 0 ? m.cur : m.nodes.length - 1;
   const totalStars = m.nodes.reduce((s, it) => s + it.stars, 0);
@@ -1234,6 +1298,7 @@ function mapHtml(m) {
       <div class="node-lbl ${it.state}${left ? ' r' : ''}" style="left:${lx}px;top:${it.y}px" aria-hidden="true">
         ${it.state === 'done' ? starsHtml(it.stars) : ''}
         <span class="t" lang="fr">${esc(it.title)}</span>${esc(it.sub)}
+        ${RES && RES.key === it.key ? `<span class="resume">En curso · ${RES.ei + 1}/${RES.total}</span>` : ''}
       </div>`;
   }).join('');
   const pinNode = m.nodes[pinIdx];
@@ -1291,8 +1356,12 @@ function openSheet(i) {
       <button type="button" class="btn-ghost sheet-btn" data-act="sheet-close">Entendido</button>`;
   } else {
     const rec = MAP.P.lessons[it.key];
+    const res = loadResume();
+    const canResume = res && res.key === it.key && L.units[res.file];
     body = `${it.stars ? `<div class="sheet-stars">${starsHtml(it.stars)}<span class="sub">Mejor marca: ${Math.round((rec.best || 0) * 100)} % de aciertos</span></div>` : ''}
-      <button type="button" class="btn-primary sheet-btn" data-unit="${esc(it.f)}" data-lesson="${it.idx}">${it.state === 'done' ? 'Repetir' : 'Empezar'}</button>`;
+      ${canResume ? `<button type="button" class="btn-primary sheet-btn" data-act="resume">Continuar · ejercicio ${res.ei + 1} de ${res.total}</button>
+        <button type="button" class="btn-ghost sheet-btn" style="margin-top:10px" data-unit="${esc(it.f)}" data-lesson="${it.idx}">Empezar de nuevo</button>`
+      : `<button type="button" class="btn-primary sheet-btn" data-unit="${esc(it.f)}" data-lesson="${it.idx}">${it.state === 'done' ? 'Repetir' : 'Empezar'}</button>`}`;
   }
   sheet.innerHTML = `<div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head">${landmarkSvg(it.u, 52)}<div>
@@ -1314,12 +1383,14 @@ function closeSheet() {
   setTimeout(() => { sheet.hidden = true; }, 220);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-function startLesson(f, idx) {
+function startLesson(f, idx, exIds) {
   L.unit = L.units[f];
-  L.lesson = idx === 'control' ? buildControl(L.unit) : L.unit.lessons[+idx];
+  L.idx = idx;
+  L.lesson = idx === 'control' ? buildControl(L.unit, exIds) : L.unit.lessons[+idx];
   L.key = L.unit.id + '/' + L.lesson.id;
   L.phase = 'intro';
   L.mistakes = [];
+  L.results = [];
   L.score = 0;
   L.outcome = null;
   renderLessons();
@@ -1380,6 +1451,28 @@ function renderLessons() {
   box.innerHTML = `${lessonTop()}<article class="card">${exerciseHtml(ex)}${feedbackHtml(ex)}${actionHtml(ex)}</article>`;
 }
 
+function recordResult(ex, result, given) {
+  L.result = result;
+  L.score += POINTS[result];
+  L.results[L.ei] = result;
+  if (result !== 'ok') L.mistakes.push({ ex, given });
+}
+/* «Mi respuesta era correcta»: cuenta el acierto y guarda la variante para la próxima vez */
+function overrideAnswer() {
+  const ex = curEx();
+  if (L.result !== 'ko' && L.result !== 'accents') return;
+  L.score += 1 - POINTS[L.result];
+  L.mistakes = L.mistakes.filter(m => m.ex !== ex);
+  L.result = 'ok';
+  L.results[L.ei] = 'ok';
+  L.overridden = true;
+  const p = loadProgress();
+  p.accepted = p.accepted || {};
+  const n = normFr(L.typed);
+  if (ex._id && n) p.accepted[ex._id] = [...new Set([...(p.accepted[ex._id] || []), n])];
+  saveProgress(p);
+  renderLessons();
+}
 function checkAnswer() {
   const ex = curEx();
   if (L.result !== null || ex.type === 'match') return;
@@ -1387,22 +1480,16 @@ function checkAnswer() {
     if (!L.tiles.built.length) return;
     const byId = Object.fromEntries(L.tiles.pool.map(x => [x.id, x.w]));
     const v = L.tiles.built.map(id => byId[id]).join(' ');
-    L.result = grade(v, ex) === 'ko' ? 'ko' : 'ok';
-    L.score += POINTS[L.result];
-    if (L.result !== 'ok') L.mistakes.push({ ex, given: v });
+    recordResult(ex, grade(v, ex) === 'ko' ? 'ko' : 'ok', v);
   } else if (usesOptions(ex)) {
     if (L.choice === null) return;
-    L.result = L.choice === ex.answer ? 'ok' : 'ko';
-    L.score += POINTS[L.result];
-    if (L.result !== 'ok') L.mistakes.push({ ex, given: L.choice });
+    recordResult(ex, L.choice === ex.answer ? 'ok' : 'ko', L.choice);
   } else {
     const inp = $('#lin');
     const v = inp ? inp.value : '';
     if (!v.trim()) { if (inp) inp.focus(); return; }
     L.typed = v;
-    L.result = grade(v, ex);
-    L.score += POINTS[L.result];
-    if (L.result !== 'ok') L.mistakes.push({ ex, given: v });
+    recordResult(ex, grade(v, ex), v);
   }
   renderLessons();
 }
@@ -1421,9 +1508,7 @@ function matchPick(side, value) {
     m.sel = null;
     m.bad = null;
     if (m.done.size === m.left.length) {
-      L.result = m.errors ? 'partial' : 'ok';
-      L.score += POINTS[L.result];
-      if (m.errors) L.mistakes.push({ ex: curEx(), given: null });
+      recordResult(curEx(), m.errors ? 'partial' : 'ok', null);
     }
   } else {
     m.errors++;
@@ -1464,10 +1549,107 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.mr !== undefined) { matchPick('r', t.dataset.mr); return; }
   const act = t.dataset.act;
   if (act === 'exit') { L.phase = 'list'; renderLessons(); }
-  else if (act === 'begin' || act === 'restart') { L.mistakes = []; L.score = 0; L.outcome = null; L.ei = -1; nextExercise(); }
+  else if (act === 'begin' || act === 'restart') { L.mistakes = []; L.results = []; L.score = 0; L.outcome = null; L.ei = -1; nextExercise(); }
+  else if (act === 'override') overrideAnswer();
+  else if (act === 'resume') { closeSheet(); resumeLesson(); }
   else if (act === 'check') checkAnswer();
   else if (act === 'next') nextExercise();
 });
+
+/* ---------- Aviso breve ---------- */
+function showToast(msg, action, fn) {
+  const t = $('#toast');
+  $('#toastMsg').textContent = msg;
+  const b = $('#toastBtn');
+  b.textContent = action || 'Cerrar';
+  b.onclick = () => { t.hidden = true; if (fn) fn(); };
+  t.hidden = false;
+}
+
+/* ---------- Copia de seguridad ---------- */
+function mergeProgress(a, b) {
+  const out = Object.assign({}, a, b);
+  out.lessons = Object.assign({}, a.lessons);
+  for (const [k, v] of Object.entries(b.lessons || {})) {
+    const o = out.lessons[k];
+    out.lessons[k] = o ? { ...o, ...v, stars: Math.max(o.stars || 0, v.stars || 0), best: Math.max(o.best || 0, v.best || 0), plays: Math.max(o.plays || 0, v.plays || 0) } : v;
+  }
+  out.xp = Math.max(a.xp || 0, b.xp || 0);
+  out.streak = (a.streak && b.streak && (a.streak.last || '') > (b.streak.last || '')) ? a.streak : (b.streak || a.streak);
+  out.accepted = { ...(a.accepted || {}) };
+  for (const [k, v] of Object.entries(b.accepted || {})) out.accepted[k] = [...new Set([...(out.accepted[k] || []), ...v])];
+  out.days = { ...(a.days || {}) };
+  for (const [k, v] of Object.entries(b.days || {})) out.days[k] = Math.max(out.days[k] || 0, v);
+  out.srs = { ...(b.srs || {}), ...(a.srs || {}) };
+  return out;
+}
+async function exportBackup() {
+  const vocab = {};
+  for (const [code, cfg] of Object.entries(LANGS)) vocab[code] = await dbAll(cfg.store);
+  const local = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('mots.')) local[k] = localStorage.getItem(k);
+    }
+  } catch (e) { /* sin almacenamiento local */ }
+  const data = { app: 'mots', version: 1, exportedAt: new Date().toISOString(), vocab, local };
+  const name = `mots-copia-${dayStr(new Date())}.json`;
+  const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
+  const total = Object.values(vocab).reduce((n, a) => n + a.length, 0);
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'Copia de Mots' }); $('#bkStatus').textContent = `Copia lista: ${total} palabras y el progreso de las lecciones.`; return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  $('#bkStatus').textContent = `Descargado ${name}: ${total} palabras y el progreso de las lecciones.`;
+}
+async function importBackup(file) {
+  const st = $('#bkStatus');
+  let data;
+  try { data = JSON.parse(await file.text()); } catch (e) { st.textContent = 'El archivo no es una copia válida de Mots.'; return; }
+  if (!data || data.app !== 'mots' || !data.vocab) { st.textContent = 'El archivo no es una copia válida de Mots.'; return; }
+  let added = 0;
+  for (const [code, cfg] of Object.entries(LANGS)) {
+    for (const rec of data.vocab[code] || []) {
+      if (!rec || !rec.id) continue;
+      if (!S.saved[code].has(rec.id)) added++;
+      await dbPut(cfg.store, rec);
+    }
+  }
+  /* El progreso se combina: se conserva lo mejor de cada lado (estrellas, XP, racha y variantes) */
+  const local = data.local || {};
+  if (local[PROGRESS_KEY]) {
+    try { saveProgress(mergeProgress(loadProgress(), JSON.parse(local[PROGRESS_KEY]))); } catch (e) { /* progreso ilegible: se ignora */ }
+  }
+  for (const [k, v] of Object.entries(local)) {
+    if (k === PROGRESS_KEY || !k.startsWith('mots.')) continue;
+    try { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ }
+  }
+  await refreshSaved();
+  L.pinAt = {};
+  if (S.view === 'list') renderList();
+  st.textContent = `Copia importada: ${added} ${added === 1 ? 'palabra nueva' : 'palabras nuevas'}; el progreso de las lecciones se ha combinado con el actual.`;
+}
+$('#bkExport').addEventListener('click', () => exportBackup().catch(err => { $('#bkStatus').textContent = 'No se pudo exportar (' + err.message + ').'; }));
+$('#bkImport').addEventListener('click', () => $('#bkFile').click());
+$('#bkFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) importBackup(f).catch(err => { $('#bkStatus').textContent = 'No se pudo importar (' + err.message + ').'; });
+  e.target.value = '';
+});
+/* Pide al navegador que no borre los datos de Mots cuando necesite espacio */
+async function askPersist() {
+  try {
+    if (!navigator.storage || !navigator.storage.persist) return null;
+    return (await navigator.storage.persisted()) || (await navigator.storage.persist());
+  } catch (e) { return null; }
+}
 
 /* ---------- Arranque ---------- */
 (async function init() {
@@ -1478,8 +1660,13 @@ $('#lessonBox').addEventListener('click', e => {
   }
   setLang('fr');
   setView('search');
+  askPersist();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController) showToast('Hay una versión nueva de Mots.', 'Actualizar', () => location.reload());
+    });
+    navigator.serviceWorker.register('sw.js').then(reg => reg.update()).catch(() => {});
   }
 })();
 </script>
