@@ -365,6 +365,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .stars-s{color:var(--ink);letter-spacing:1px;font-size:14px}
 .nb-front .nb-page{background:#F6F5EC}
 #view-cases > h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.say-ans{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.say-ans .btn-link{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:40px;padding:0}.say-ans svg{width:18px;height:18px}
 .words-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .words-head .btn-link{font-size:15px}
 </style>
@@ -1511,6 +1512,18 @@ function exerciseHtml(ex) {
   if (usesOptions(ex)) return html + optionsHtml(ex, checked);
   return html + inputHtml(checked);
 }
+/* Frase correcta completa, para escucharla después de corregir */
+function spokenAnswer(ex) {
+  const ans = String(ex.answer ?? '');
+  if (ex.sentence && ex.sentence.includes('___')) {
+    const chunks = ex.sentence.split('___'), gaps = chunks.length - 1, parts = ans.split(' … ');
+    return chunks.map((c, i) => c + (i < gaps ? (parts.length === gaps ? parts[i] : (i === 0 ? ans : '')) : '')).join('').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  }
+  return ans;
+}
+const answerLang = t => hasAr(t) ? 'ar' : 'fr';
+const canSayAnswer = ex => !!TTS && ex.type !== 'match' && !ex.tiles && (hasAr(ex.answer) || curLang() !== 'ar' || ex._case);
+const sayAnswerHtml = act => `<div class="say-ans"><button type="button" class="btn-link" ${act}="0">${SPEAKER} Escuchar la respuesta</button><button type="button" class="btn-link" ${act}="1">Despacio</button></div>`;
 function feedbackHtml(ex) {
   const r = L.result;
   if (r === null) return '';
@@ -1530,6 +1543,7 @@ function feedbackHtml(ex) {
     html += '<button type="button" class="override" data-act="override">Mi respuesta era correcta</button>';
   }
   if (r === 'ok' && L.overridden) html += '<div class="why">Tu respuesta queda guardada como válida para este ejercicio.</div>';
+  if (canSayAnswer(ex)) html += sayAnswerHtml('data-say-ans');
   return html + '</div>';
 }
 function actionHtml(ex) {
@@ -2434,6 +2448,7 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.lesson !== undefined) { if (!t.classList.contains('locked')) startLesson(t.dataset.unit, t.dataset.lesson); return; }
   if (t.dataset.acc) { insertAccent(t.dataset.acc); return; }
   if (t.dataset.say !== undefined) { speak(curEx().answer, t.dataset.say === '1'); return; }
+  if (t.dataset.sayAns !== undefined) { const txt = spokenAnswer(curEx()); speak(txt, t.dataset.sayAns === '1', answerLang(txt)); return; }
   if (t.dataset.sayText !== undefined) { const ex = L.phase === 'ex' ? curEx() : null; speak((ex && ex._passage) || curLesson().passage || ''); return; }
   if (t.dataset.tp !== undefined) { if (L.result === null) { L.tiles.built.push(+t.dataset.tp); renderLessons(); } return; }
   if (t.dataset.tb !== undefined) { if (L.result === null) { L.tiles.built = L.tiles.built.filter(id => id !== +t.dataset.tb); renderLessons(); } return; }
@@ -2625,6 +2640,7 @@ function gateHtml(g) {
     if (g.tr && g.type !== 'order') html += `<div class="why es-tr">«${esc(g.tr)}»</div>`;
     if (g.explain) html += `<div class="why">${esc(g.explain)}</div>`;
     if (!ok && g.onFail) html += `<div class="why case-detour">${esc(g.onFail)}</div>`;
+    if (TTS && !g.tiles) html += sayAnswerHtml('data-csayans');
     html += '</div><button type="button" class="btn-primary" data-cact="next">Continuar</button>';
   }
   return html + '</div>';
@@ -2965,6 +2981,7 @@ $('#caseBox').addEventListener('click', e => {
     speak(line.fr, false, 'fr', (curCase().characters[line.who] || {}).voice || {});
     return;
   }
+  if (t.dataset.csayans !== undefined && sc && sc.gate) { speak(spokenAnswer(sc.gate), t.dataset.csayans === '1', 'fr'); return; }
   if (t.dataset.cq !== undefined && sc) {
     const i = +t.dataset.cq, q = sc.questions[i];
     setCaseProg(C.cur, p => { p.asked = p.asked || {}; p.asked[sc.id] = [...new Set([...(p.asked[sc.id] || []), i])]; return p; });
