@@ -22,12 +22,12 @@ h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:600;letter-spacing:-.5p
 h1{font-size:24px}
 /* ---------- Inicio, modos y diccionario en panel ---------- */
 .modebar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1px solid var(--line);margin-bottom:4px}
-body[data-mode="home"] .modebar{display:none}
+body[data-mode="langs"] .modebar{display:none}
 .home-link{font-size:15px;padding:8px 0}
 .mode-name{font:600 18px 'Newsreader',Georgia,serif}
 .mode-name [lang="ar"]{font-family:'Amiri',serif;font-size:22px}
 nav[hidden]{display:none}
-body[data-mode="home"] .app{padding-bottom:40px}
+body[data-mode="home"] .app,body[data-mode="langs"] .app,body[data-mode="words"] .app{padding-bottom:48px}
 .home-top{padding-top:18px}
 .home-brand{margin:0;font:700 56px/1 'Newsreader',Georgia,serif;letter-spacing:-.03em;font-variation-settings:'opsz' 72}
 .home-seg{margin-top:18px}
@@ -415,23 +415,68 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .say-ans{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.say-ans .btn-link{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:40px;padding:0}.say-ans svg{width:18px;height:18px}
 .words-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .words-head .btn-link{font-size:15px}
+
+/* ---------- Idiomas ---------- */
+#view-langs{padding-top:22px}
+.langs-q{margin:10px 0 0;font:400 20px 'Newsreader',Georgia,serif;color:var(--muted)}
+.lang-list{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--rule)}
+.lang-list li{border-bottom:1px solid var(--line)}
+.lang-row{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;width:100%;padding:18px 4px 18px 18px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.lang-row::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:5px;background:transparent}
+.lang-last::before{background:var(--mark)}
+.lang-name{grid-column:1;font:600 34px/1.1 'Newsreader',Georgia,serif;letter-spacing:-.01em}
+.lang-name[lang="ar"]{font-family:'Amiri',serif;font-size:36px;justify-self:start}
+.lang-meta{grid-column:1;margin-top:4px;font:400 14px 'Archivo',sans-serif;color:var(--muted)}
+.lang-go{grid-column:2;grid-row:1/3;color:var(--muted)}
+.lang-row:focus-visible,.words-door:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.words-door{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;margin-top:28px;padding:16px 18px 16px 30px;background:var(--surface);border:1.5px solid var(--ink);border-radius:3px;color:var(--ink);text-align:left;cursor:pointer;font:inherit;overflow:hidden}
+.words-door::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;background:#D9534F;opacity:.55}
+.wd-title{font:600 22px 'Newsreader',Georgia,serif}
+.wd-sub{font:400 14px 'Archivo',sans-serif;color:var(--muted)}
+.wd-lines{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 23px,#DCE4EC 23px 24px);opacity:.6;z-index:-1}
+.list-seg{margin:12px 0 8px}
+/* ---------- Escritorio del idioma ---------- */
+.desk-title{margin:16px 0 0;font:600 40px/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;font-variation-settings:'opsz' 60}
+.desk-title[lang="ar"]{font-family:'Amiri',serif;font-size:42px}
+.desk-sub{margin:6px 0 0;font:400 15px 'Archivo',sans-serif;color:var(--muted)}
+.desk-sub [lang]{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:16px;color:var(--ink)}
+.folder{position:relative;margin-top:44px}
+.folder-tab{position:absolute;left:0;top:-27px;height:28px;padding:4px 16px 0;background:var(--surface);border:1.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;font:600 15px 'Newsreader',Georgia,serif;color:var(--ink);z-index:1}
+.folder-tab[lang="ar"]{font-family:'Amiri',serif;font-size:17px;padding-top:0}
+.folder-body{position:relative;padding:22px 18px 18px;background:var(--surface);border:1.5px solid var(--ink);border-radius:0 6px 6px 6px}
+.folder-lyon .folder-body{background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 290'%3E%3Cpath d='M58 -4C96 52 72 104 118 146S150 226 172 272L176 294' fill='none' stroke='%23C6D4DF' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M304 -4C256 56 244 118 234 166S200 238 174 272' fill='none' stroke='%23C6D4DF' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E") right -40px bottom -40px/190px auto no-repeat}
+.folder-off .folder-body,.folder-off .folder-tab{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.fiche{position:relative;margin:0 6px 16px 0;padding:12px 16px 14px;background:#FFFFFF;border:1px solid #CBD3DA;box-shadow:0 1px 0 #CBD3DA,0 6px 14px rgba(27,35,51,.08);transform:rotate(-1.2deg);background-image:linear-gradient(#E46D6A,#E46D6A),repeating-linear-gradient(transparent 0 25px,#DCE6F0 25px 26px);background-size:100% 1px,100% 100%;background-position:0 38px,0 38px;background-repeat:no-repeat,repeat}
+.fiche-clip{position:absolute;top:-16px;right:26px;transform:rotate(8deg)}
+.fiche-label{margin:0;font:600 13px 'Archivo',sans-serif;color:var(--muted)}
+.fiche-title{margin:16px 0 0;font:600 26px/1.15 'Newsreader',Georgia,serif;letter-spacing:-.01em}
+.fiche-title mark{background:linear-gradient(transparent 52%,var(--mark) 52%);color:inherit;padding:0 2px}
+.fiche-meta{margin:8px 0 0;font:400 14px 'Archivo',sans-serif;color:var(--muted)}
+.folder-meta{margin:0 0 14px;font:400 15px/1.45 'Archivo',sans-serif;color:var(--muted)}
+.folder-meta [lang]{font-family:'Newsreader',Georgia,serif;font-style:italic;color:var(--ink);font-size:16px}
+.folder .btn-primary,.folder .btn-ghost{margin-top:0;width:100%}
+.folder .btn-ghost{border:1.5px solid var(--ink);border-radius:10px}
+.level-line{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.level-big{flex:none;min-width:58px;padding:6px 8px;text-align:center;border:1.5px solid var(--ink);font:700 26px 'Archivo',sans-serif;font-stretch:80%}
+.level-name{flex:1;display:flex;flex-direction:column;gap:8px;font:600 17px 'Newsreader',Georgia,serif}
+.ruler{position:relative;display:block;height:10px;border:1px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--ink) calc(10% - 1px) 10%)}
+.ruler i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--mark);mix-blend-mode:multiply}
 </style>
 </head>
-<body data-view="home" data-mode="home">
+<body data-view="langs" data-mode="langs">
 <div class="app">
   <div class="modebar" id="modebar">
     <button type="button" class="btn-link home-link" id="goHome">← Inicio</button>
     <span class="mode-name" id="modeName"></span>
   </div>
 
-  <section id="view-home" aria-label="Inicio">
-    <div class="home-top">
-      <h1 class="home-brand">Mots</h1>
-      <div class="seg home-seg" role="group" aria-label="Idioma que estudias">
-        <button type="button" data-lang="fr" aria-pressed="true" lang="fr">Français</button>
-        <button type="button" data-lang="ar" class="ar" aria-pressed="false" lang="ar">العربية</button>
-      </div>
-    </div>
+  <section id="view-langs" aria-label="Idiomas">
+    <h1 class="home-brand">Mots</h1>
+    <p class="langs-q">¿Qué idioma practicas hoy?</p>
+    <div id="langsBox"></div>
+  </section>
+
+  <section id="view-home" class="hidden" aria-label="Menú del idioma">
     <div id="homeBox"></div>
   </section>
 
@@ -453,7 +498,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 
   <section id="view-list" class="hidden" aria-label="Mi vocabulario">
     <button type="button" class="btn-link" id="backWords" style="margin-top:16px">← Palabras</button>
-    <h2 style="margin-top:8px">Mi vocabulario</h2>
+    <h2 style="margin-top:8px">Palabras guardadas</h2>
+    <div class="seg list-seg" role="group" aria-label="Idioma de la lista">
+      <button type="button" data-lang="fr" aria-pressed="true" lang="fr">Français</button>
+      <button type="button" data-lang="ar" class="ar" aria-pressed="false" lang="ar">العربية</button>
+    </div>
     <div class="tag" id="listMeta"></div>
     <div class="field" style="margin-top:14px">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E574D" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1077,11 +1126,13 @@ function setView(v) {
   const mode = modeOf(v);
   document.body.dataset.view = v;
   document.body.dataset.mode = mode;
-  ['home', 'search', 'list', 'review', 'lessons', 'cases'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
-  if (mode !== 'home') saveLast(mode);
+  if (v !== 'list') S.listRoot = false;
+  ['langs', 'home', 'search', 'list', 'review', 'lessons', 'cases'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
+  if (mode === 'inv' || mode === 'study') saveLast(mode);
   renderNav();
+  if (v === 'langs') renderLangs();
   if (v === 'home') renderHome();
-  if (v === 'list') renderList();
+  if (v === 'list') { $('#backWords').hidden = !!S.listRoot; renderList(); }
   if (v === 'review') startReview();
   if (v === 'lessons') showLessons();
   if (v === 'cases') showCases();
@@ -1094,13 +1145,13 @@ function setView(v) {
    Para añadir un idioma nuevo basta con una entrada más y, si tiene casos, su índice. */
 const LANG_UI = {
   fr: {
-    name: 'Français', rtl: false, cases: 'casos/index.json', city: 'Lyon',
+    name: 'Français', rtl: false, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', paper: 'Le Courrier de Lyon',
     doors: { inv: "L'enquête", study: 'La formation' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
     study: { lessons: 'Parcours', review: 'Révisions', search: 'Mots' }
   },
   ar: {
-    name: 'العربية', rtl: true, cases: null, city: null,
+    name: 'العربية', rtl: true, cases: null, city: null, desk: 'مكتبك', paper: null,
     doors: { inv: 'التحقيق', study: 'الدراسة' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
     study: { lessons: 'المسار', review: 'المراجعة', search: 'الكلمات' }
@@ -1109,7 +1160,7 @@ const LANG_UI = {
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
 const ui = () => LANG_UI[S.lang] || LANG_UI.fr;
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
-const modeOf = v => v === 'home' ? 'home' : v === 'cases' ? 'inv' : 'study';
+const modeOf = v => v === 'langs' ? 'langs' : v === 'home' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) ? 'words' : 'study';
 function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function saveLast(mode) {
   const l = loadLast();
@@ -1132,14 +1183,15 @@ function navBtn(key, label, attrs, cur) {
 }
 function renderNav() {
   const mode = modeOf(S.view), box = $('#navBox');
-  $('#mainNav').hidden = mode === 'home';
+  $('#mainNav').hidden = mode === 'home' || mode === 'langs' || mode === 'words';
+  $('#goHome').innerHTML = mode === 'home' || mode === 'words' ? '← Idiomas' : `← <span ${uiAttr()}>${esc(ui().desk)}</span>`;
   if (mode === 'inv') {
     box.innerHTML = ['case', 'carnet', 'registre', 'plan'].map(t => navBtn(t, ui().inv[t], `data-view="cases" data-tab="${t}"`, C.tab === t)).join('');
   } else if (mode === 'study') {
     const cur = S.view === 'list' ? 'search' : S.view;
     box.innerHTML = ['lessons', 'review', 'search'].map(v => navBtn(v, ui().study[v], `data-view="${v}"`, cur === v)).join('');
   } else box.innerHTML = '';
-  $('#modeName').innerHTML = mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
+  $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mi libreta' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
   document.querySelectorAll('[data-title]').forEach(h => {
     const k = h.dataset.title;
     const t = k === 'cases' ? ui().inv[C.tab] : ui().study[k];
@@ -1147,56 +1199,111 @@ function renderNav() {
   });
 }
 
-/* ---------- Pantalla de inicio ---------- */
-function studyStats() {
-  const p = loadProgress();
-  const pre = S.lang + '-';
-  return Object.entries(p.lessons || {}).filter(([k, v]) => k.startsWith(pre) && v && v.stars).length;
+/* ---------- Pantalla de idiomas ---------- */
+function langCaseCount(code) {
+  const st = loadCases();
+  return Object.values(st.progress).filter(p => p.done && (p.lang || 'fr') === code).length;
 }
-function homeContinue() {
-  const last = loadLast()[S.lang];
-  if (!last) return '';
-  if (last.mode === 'inv' && C.index) {
-    const s = loadCases(), lead = leadCase(s);
-    if (lead && lead.st === 'going') {
-      const p = s.progress[lead.k.id] || {};
-      return `<button type="button" class="continue" data-home="continue-inv">
-          <span class="cont-label">Continuar</span>
-          <span class="cont-title" lang="${S.lang}">${esc(lead.k.title)}</span>
-          <span class="cont-sub">${esc(lead.d.name)}${p.step ? `, escena ${p.step} de ${p.total}` : ''}</span></button>`;
-    }
+function lessonsDone(code) {
+  const p = loadProgress();
+  return Object.entries(p.lessons || {}).filter(([k, v]) => k.startsWith(code + '-') && v && v.stars).length;
+}
+function agoText(t) {
+  if (!t) return 'Sin practicar todavía.';
+  const days = Math.floor((Date.now() - t) / 864e5);
+  return days <= 0 ? 'Practicado hoy.' : days === 1 ? 'Practicado ayer.' : `Practicado hace ${days} días.`;
+}
+function renderLangs() {
+  const last = loadLast();
+  const codes = Object.keys(LANG_UI).sort((a, b) => ((last[b] || {}).at || 0) - ((last[a] || {}).at || 0));
+  const rows = codes.map((code, i) => {
+    const u = LANG_UI[code], l = last[code];
+    const bits = [];
+    const nc = langCaseCount(code), nl = lessonsDone(code), nw = S.saved[code] ? S.saved[code].size : 0;
+    if (u.cases && nc) bits.push(`${nc} ${nc === 1 ? 'caso resuelto' : 'casos resueltos'}`);
+    if (nl) bits.push(`${nl} ${nl === 1 ? 'lección' : 'lecciones'}`);
+    if (nw) bits.push(`${nw} ${nw === 1 ? 'palabra guardada' : 'palabras guardadas'}`);
+    return `<li><button type="button" class="lang-row${i === 0 && l ? ' lang-last' : ''}" data-pick="${code}">
+        <span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span>
+        <span class="lang-meta">${esc(agoText(l && l.at))}${bits.length ? ' ' + esc(bits.join(', ')) + '.' : ''}</span>
+        <svg class="lang-go" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+      </button></li>`;
+  }).join('');
+  const counts = Object.keys(LANG_UI).map(c => ({ c, n: S.saved[c] ? S.saved[c].size : 0 })).filter(x => x.n);
+  const total = counts.reduce((a, x) => a + x.n, 0);
+  $('#langsBox').innerHTML = `<ul class="lang-list">${rows}</ul>
+    <button type="button" class="words-door" data-pick="words">
+      <span class="wd-title">Mi libreta de palabras</span>
+      <span class="wd-sub">${total ? counts.map(x => `${x.n} en ${x.c === 'fr' ? 'francés' : x.c === 'ar' ? 'árabe' : x.c}`).join(' y ') : 'Aún no has guardado ninguna palabra.'}</span>
+    </button>`;
+}
+$('#langsBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]');
+  if (!b) return;
+  if (b.dataset.pick === 'words') { S.listRoot = true; setView('list'); return; }
+  setLang(b.dataset.pick);
+  setView('home');
+});
+
+/* ---------- Menú del idioma: el escritorio con los dos expedientes ---------- */
+function nextLessonInfo() {
+  if (!L.index || L.course !== S.lang) return null;
+  const lv = currentLevel(), P = loadProgress();
+  for (const f of lv.units) {
+    const u = L.units[f];
+    if (!u) continue;
+    const l = u.lessons.find(x => !(P.lessons[u.id + '/' + x.id] || {}).stars);
+    if (l) return { level: lv, unit: u, lesson: l, pct: Math.round(100 * levelProgress(lv)) };
   }
-  if (last.mode === 'study') {
-    return `<button type="button" class="continue" data-home="continue-study">
-        <span class="cont-label">Continuar</span>
-        <span class="cont-title" ${uiAttr()}>${esc(ui().study.lessons)}</span>
-        <span class="cont-sub">Donde lo dejaste en las lecciones</span></button>`;
-  }
-  return '';
+  return { level: lv, unit: null, lesson: null, pct: Math.round(100 * levelProgress(lv)) };
 }
 async function renderHome() {
+  const box = $('#homeBox');
   if (ui().cases && !C.index) {
-    try { const r = await fetch(ui().cases); if (r.ok) C.index = await r.json(); } catch (e) { /* sin conexión: la puerta sigue disponible */ }
+    try { const r = await fetch(ui().cases); if (r.ok) C.index = await r.json(); } catch (e) { /* sin conexión */ }
   }
+  drawHome();
+  if (!L.index || L.course !== S.lang || !L.catalog) {
+    try { await ensureLessons(null); if (S.view === 'home') drawHome(); } catch (e) { /* sin conexión: el expediente sigue disponible */ }
+  }
+}
+function drawHome() {
   const has = !!ui().cases;
-  let invSub = 'Casos en preparación';
+  let inv;
   if (has && C.index) {
-    const s = loadCases(), all = C.index.districts.flatMap(d => d.cases).filter(k => k.status === 'ready');
+    const s = loadCases(), lead = leadCase(s);
+    const all = C.index.districts.flatMap(d => d.cases).filter(k => k.status === 'ready');
     const done = all.filter(k => (s.progress[k.id] || {}).done).length;
-    invSub = `${done} de ${all.length} casos resueltos${ui().city ? ' en ' + esc(ui().city) : ''}`;
+    const p = lead ? (s.progress[lead.k.id] || {}) : {};
+    const going = lead && lead.st === 'going';
+    inv = `<article class="folder folder-inv${ui().city === 'Lyon' ? ' folder-lyon' : ''}">
+        <span class="folder-tab" ${uiAttr()}>${esc(ui().doors.inv)}</span>
+        <div class="folder-body">
+          ${lead ? `<div class="fiche">
+            <svg class="fiche-clip" aria-hidden="true" viewBox="0 0 24 48" width="18" height="40"><path d="M8 34V9a4 4 0 0 1 8 0v27a6 6 0 0 1-12 0V12" fill="none" stroke="#7D8794" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <p class="fiche-label">${going ? 'Caso en curso' : lead.st === 'done' ? 'Todos los casos resueltos' : 'Siguiente caso'}</p>
+            <p class="fiche-title" lang="${S.lang}"><mark>${esc(lead.k.title)}</mark></p>
+            <p class="fiche-meta">${esc(lead.d.name)}, nivel ${esc(lead.d.level)}${going && p.step ? `. Escena ${p.step} de ${p.total}` : ''}</p>
+          </div>` : ''}
+          <p class="folder-meta">${done} de ${all.length} casos resueltos${ui().city ? ' en ' + esc(ui().city) : ''}</p>
+          <button type="button" class="btn-primary" data-home="inv">${going ? 'Continuar el caso' : lead && lead.st === 'open' ? 'Empezar el caso' : 'Abrir el expediente'}</button>
+        </div></article>`;
+  } else {
+    inv = `<article class="folder folder-inv folder-off">
+        <span class="folder-tab" ${uiAttr()}>${esc(ui().doors.inv)}</span>
+        <div class="folder-body"><p class="folder-meta">${has ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p></div></article>`;
   }
-  const n = studyStats();
-  $('#homeBox').innerHTML = `${homeContinue()}
-    <div class="doors">
-      <button type="button" class="door door-inv${ui().city === 'Lyon' ? ' door-lyon' : ''}" ${has ? 'data-home="inv"' : 'disabled'}>
-        <span class="door-name" ${uiAttr()}>${esc(ui().doors.inv)}</span>
-        <span class="door-sub">${has ? invSub : 'Próximamente'}</span>
-      </button>
-      <button type="button" class="door door-study" data-home="study">
-        <span class="door-name" ${uiAttr()}>${esc(ui().doors.study)}</span>
-        <span class="door-sub">${n ? `${n} ${n === 1 ? 'lección completada' : 'lecciones completadas'}` : 'Lecciones, repaso y vocabulario'}</span>
-      </button>
-    </div>`;
+  const nx = nextLessonInfo();
+  const study = `<article class="folder folder-study">
+      <span class="folder-tab" ${uiAttr()}>${esc(ui().doors.study)}</span>
+      <div class="folder-body">
+        ${nx ? `<div class="level-line"><span class="level-big">${esc(nx.level.id)}</span><span class="level-name">${esc(nx.level.name)}<span class="ruler" style="--p:${nx.pct}%" aria-label="${nx.pct} % del nivel"><i></i></span></span></div>
+          <p class="folder-meta">${nx.lesson ? `Siguiente lección: <span lang="${S.lang}">${esc(nx.lesson.title)}</span>` : 'Nivel completado.'}</p>` : '<p class="folder-meta">Lecciones, repaso de errores y vocabulario.</p>'}
+        <button type="button" class="btn-ghost" data-home="study">Seguir con las lecciones</button>
+      </div></article>`;
+  $('#homeBox').innerHTML = `<h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>
+    ${ui().paper ? `<p class="desk-sub">Becario de <span lang="${S.lang}">${esc(ui().paper)}</span></p>` : ''}
+    ${inv}${study}`;
 }
 function enterInv(tab) {
   if (!ui().cases) return;
@@ -1233,14 +1340,13 @@ $('#homeBox').addEventListener('click', e => {
   const a = b.dataset.home;
   if (a === 'inv') {
     const s = loadCases(), lead = C.index && leadCase(s);
-    if (lead && lead.st === 'going') { enterInv('case'); openCase(lead.k.id); } else enterInv('plan');
-  } else if (a === 'continue-inv') {
-    const lead = leadCase(loadCases());
-    enterInv('case');
-    if (lead) openCase(lead.k.id);
-  } else if (a === 'study' || a === 'continue-study') setView('lessons');
+    if (lead && (lead.st === 'going' || lead.st === 'open')) { enterInv('case'); openCase(lead.k.id); } else enterInv('plan');
+  } else if (a === 'study') setView('lessons');
 });
-$('#goHome').addEventListener('click', () => setView('home'));
+$('#goHome').addEventListener('click', () => {
+  const m = modeOf(S.view);
+  if (m === 'home' || m === 'words') { S.listRoot = false; setView('langs'); } else setView('home');
+});
 $('#navBox').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -1581,11 +1687,9 @@ function levelsHtml() {
     return `<button type="button" class="lvl" data-level="${esc(l.id)}" aria-pressed="${l.id === L.level}" aria-label="${esc(l.id)} · ${esc(l.name)} · ${pct} %">${esc(l.id)}<span class="lvl-mini" aria-hidden="true"><i style="width:${pct}%"></i></span></button>`;
   }).join('')}</div><p class="lvl-name">${esc(L.index.name)} · ${esc(cur.id)} · ${esc(cur.name)}</p>`;
 }
-async function showLessons() {
-  const box = $('#lessonBox');
-  try {
+async function ensureLessons(box) {
     if (!L.catalog) {
-      box.innerHTML = '<p class="msg">Cargando lecciones…</p>';
+      if (box) box.innerHTML = '<p class="msg">Cargando lecciones…</p>';
       const raw = await fetchJson('index.json');
       L.catalog = raw.courses ? raw : { courses: [{ id: raw.lang || 'fr', name: 'Francés', ...raw }] };
       let saved = null;
@@ -1596,10 +1700,15 @@ async function showLessons() {
     /* Se cargan todas las unidades para mostrar el progreso de cada nivel y preparar el repaso */
     const missing = L.catalog.courses.flatMap(c => c.levels.flatMap(l => l.units)).filter(f => !L.units[f]);
     if (missing.length) {
-      if (L.phase === 'list') box.innerHTML = '<p class="msg">Cargando…</p>';
+      if (box && L.phase === 'list') box.innerHTML = '<p class="msg">Cargando…</p>';
       const got = await Promise.all(missing.map(f => fetchJson(f).catch(() => null)));
       missing.forEach((f, i) => { if (got[i]) L.units[f] = annotateUnit(got[i], f); });
     }
+}
+async function showLessons() {
+  const box = $('#lessonBox');
+  try {
+    await ensureLessons(box);
   } catch (err) {
     box.innerHTML = `<p class="msg">No se pudieron cargar las lecciones (${esc(err.message)}).</p>`;
     return;
@@ -2694,7 +2803,7 @@ $('#lessonBox').addEventListener('click', e => {
 /* ---------- Lección en curso mientras se consulta el diccionario ---------- */
 function updateLessonReturn() {
   const b = $('#lessonReturn');
-  if (S.view === 'home') { b.hidden = true; return; }
+  if (['home', 'langs'].includes(S.view) || (S.view === 'list' && S.listRoot)) { b.hidden = true; return; }
   const active = typeof L !== 'undefined' && L.lesson && (L.phase === 'ex' || L.phase === 'intro');
   const caseOn = typeof C !== 'undefined' && caseActive();
   b.dataset.to = active ? 'lessons' : 'cases';
@@ -2968,7 +3077,7 @@ function finishCase() {
   const s = loadCases();
   const pr = s.progress[C.cur];
   const headline = art ? a.built.map(id => byId[id]).join(' ') : '';
-  Object.assign(pr, { done: true, stars, finishedAt: Date.now(), best: Math.max(pr.best || 0, stars), outcome: { headline, headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
+  Object.assign(pr, { done: true, stars, lang: S.lang, finishedAt: Date.now(), best: Math.max(pr.best || 0, stars), outcome: { headline, headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
   const rw = c.rewards || {};
   if (!rumour) for (const who of rw.tutoiement || []) s.tu[who] = true;
   if (rw.notebookPage) s.notebook[rw.notebookPage.id] = { case: C.cur, intro: rw.notebookPage.intro, text: rw.notebookPage.text };
@@ -3417,7 +3526,7 @@ async function askPersist() {
   let lang0 = 'fr';
   try { lang0 = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) { lang0 = 'fr'; }
   setLang(lang0);
-  setView('home');
+  setView('langs');
   askPersist();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     const hadController = !!navigator.serviceWorker.controller;
