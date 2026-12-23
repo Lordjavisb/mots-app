@@ -34,6 +34,10 @@ input[type=search]{box-sizing:border-box;width:100%;height:52px;border:1px solid
 input[dir=rtl]{font-family:'Amiri',serif;font-weight:700;font-size:20px}
 .hint{margin-top:6px;font-size:12px;color:var(--muted);min-height:16px}
 .card{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.save-word{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:12px;padding:11px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--surface);color:var(--ink);font:700 16px 'Archivo',sans-serif;text-align:left;cursor:pointer;min-height:48px}
+.save-word[aria-pressed="true"]{background:var(--mark)}
+.sw-gloss{font:400 14px 'Archivo',sans-serif;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.save-word[aria-pressed="true"] .sw-gloss{color:var(--ink)}
 .h-term{font-family:'Newsreader',Georgia,serif;font-size:32px;font-weight:600;letter-spacing:-.5px;overflow-wrap:anywhere}
 .h-term[dir=rtl]{font-family:'Amiri',serif;font-size:42px;font-weight:700;line-height:1.2;text-align:right}
 .pos{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 10px;white-space:nowrap}
@@ -810,6 +814,14 @@ function chipHtml({ label, term, gloss, ar, tr }) {
   const pressed = S.saved[S.lang].has(keyOf(term, gloss));
   return `<button type="button" class="chip${ar ? ' ar' : ''}" data-term="${esc(term)}" data-gloss="${esc(gloss)}" aria-pressed="${pressed}"${ar ? ' dir="rtl" lang="ar"' : ''}>${esc(label)}${tr ? `<span class="ctr" dir="ltr">${esc(tr)}</span>` : ''}</button>`;
 }
+/* Botón principal de cada resultado: guarda la palabra con sus traducciones más habituales */
+function saveWordHtml(term, gloss) {
+  if (!term || !gloss) return '';
+  const on = S.saved[S.lang].has(keyOf(term, gloss));
+  return `<button type="button" class="save-word" data-term="${esc(term)}" data-gloss="${esc(gloss)}" aria-pressed="${on}">
+      ${on ? '✓ Guardada en tu lista' : '+ Guardar en mi lista'}<span class="sw-gloss" dir="auto">${esc(gloss)}</span></button>`;
+}
+const glossOf = (list, n = 3) => [...new Set(list.filter(Boolean))].slice(0, n).join(', ');
 function lineHtml(text, lang, cls) {
   if (lang === 'ar') {
     const tl = translit(text);
@@ -821,8 +833,8 @@ function senseHtml(q, s) {
   const meta = [s.pos, s.gender ? (s.gender === 'm' ? 'masc.' : 'fem.') : ''].filter(Boolean).join(' · ');
   const defs = s.defs.length ? `<ol class="defs">${s.defs.map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : '';
   /* Solo se muestran las traducciones que existen: una acepción sin traducción queda en su definición */
-  const es = s.es.length ? `<div class="kicker">Castellano · toca para guardar</div><div class="chips">${s.es.map(t => chipHtml({ label: t, term: q, gloss: t, ar: false })).join('')}</div>` : '';
-  const ar = s.ar.length ? `<div class="kicker">Árabe · toca para guardar</div><div class="chips">${s.ar.map(a => chipHtml({ label: a.shown, term: q, gloss: a.shown, ar: true, tr: a.tr })).join('')}</div>` : '';
+  const es = s.es.length ? `<div class="kicker">Castellano: o guarda solo esta acepción</div><div class="chips">${s.es.map(t => chipHtml({ label: t, term: q, gloss: t, ar: false })).join('')}</div>` : '';
+  const ar = s.ar.length ? `<div class="kicker">Árabe: o guarda solo esta acepción</div><div class="chips">${s.ar.map(a => chipHtml({ label: a.shown, term: q, gloss: a.shown, ar: true, tr: a.tr })).join('')}</div>` : '';
   return `
     <div class="sense">
       ${meta ? `<span class="pos">${esc(meta)}</span>` : ''}
@@ -842,6 +854,7 @@ function wiktCard(g) {
       <div class="h-term" lang="fr" style="margin-top:6px">${esc(q)}</div>
       ${g.ipa ? `<div class="tr">[${esc(g.ipa)}]</div>` : ''}
       ${none ? '<p class="sub" style="margin-top:8px">Wiktionary no da traducción al castellano para esta entrada.</p>' : ''}
+      ${saveWordHtml(q, none ? (g.senses[0] && g.senses[0].defs[0] ? g.senses[0].defs[0].slice(0, 80) : '') : glossOf(senses.flatMap(x => x.es.length ? x.es : x.ar.map(a => a.shown))))}
       ${shown.map(x => senseHtml(q, x)).join('')}
       ${more.length ? `<details class="more-senses"><summary>${more.length} ${more.length === 1 ? 'acepción más' : 'acepciones más'}</summary>${more.map(x => senseHtml(q, x)).join('')}</details>` : ''}
       ${exs ? `<div class="kicker">Ejemplos (francés)</div>${exs}` : ''}
@@ -860,7 +873,8 @@ function wiktEsCard(g) {
     <article class="card">
       <div class="kicker" style="margin-top:0">Castellano → ${esc(NAMES[g.target])}</div>
       <div class="h-term" lang="es" style="margin-top:6px">${esc(q)}</div>
-      <div class="kicker">${esc(NAMES[g.target])} · toca para guardar</div>
+      ${g.trans.length ? saveWordHtml(g.trans[0].term, q) : ''}
+      <div class="kicker">${esc(NAMES[g.target])}: o guarda otra traducción</div>
       ${chips}
       ${senses}
     </article>`;
@@ -884,7 +898,8 @@ function mmCard(g) {
       <div class="kicker" style="margin-top:0">${esc(NAMES[g.from])} → ${esc(NAMES[g.to])}</div>
       <div class="h-term" ${qAr ? 'dir="rtl" lang="ar"' : ''} style="margin-top:6px">${esc(q)}</div>
       ${tl ? `<div class="tr">/${esc(tl)}/</div>` : ''}
-      <div class="kicker">Equivalentes · toca para guardar</div>
+      ${g.equivs.length ? (g.from === S.lang ? saveWordHtml(q, glossOf(g.equivs, 2)) : saveWordHtml(g.equivs[0], q)) : ''}
+      <div class="kicker">Equivalentes: o guarda solo uno</div>
       ${chips}
       ${exs ? `<div class="kicker">Ejemplos</div>${exs}` : ''}
     </article>`;
