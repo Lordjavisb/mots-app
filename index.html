@@ -20,8 +20,51 @@ html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Archiv
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px}
 h1,h2{font-family:'Newsreader',Georgia,serif;font-weight:600;letter-spacing:-.5px;margin:0}
 h1{font-size:24px}
-body[data-view="cases"] .app > header{display:none}
-body[data-view="cases"] .app{padding-top:max(14px,env(safe-area-inset-top))}h2{font-size:30px;margin-top:24px}
+/* ---------- Inicio, modos y diccionario en panel ---------- */
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1px solid var(--line);margin-bottom:4px}
+body[data-mode="home"] .modebar{display:none}
+.home-link{font-size:15px;padding:8px 0}
+.mode-name{font:600 18px 'Newsreader',Georgia,serif}
+.mode-name [lang="ar"]{font-family:'Amiri',serif;font-size:22px}
+nav[hidden]{display:none}
+body[data-mode="home"] .app{padding-bottom:40px}
+.home-top{padding-top:18px}
+.home-brand{margin:0;font:700 56px/1 'Newsreader',Georgia,serif;letter-spacing:-.03em;font-variation-settings:'opsz' 72}
+.home-seg{margin-top:18px}
+.continue{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:22px;padding:14px 16px;background:var(--mark);border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.cont-label{font:600 13px 'Archivo',sans-serif}
+.cont-title{font:600 24px/1.15 'Newsreader',Georgia,serif}
+.cont-title[lang="ar"]{font-family:'Amiri',serif}
+.cont-sub{font:400 14px 'Archivo',sans-serif}
+.doors{display:grid;gap:14px;margin-top:22px}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;min-height:150px;padding:18px;border:1.5px solid var(--ink);border-radius:4px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit;overflow:hidden}
+.door-lyon{background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 290'%3E%3Cpath d='M58 -4C96 52 72 104 118 146S150 226 172 272L176 294' fill='none' stroke='%23A9BFCF' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M304 -4C256 56 244 118 234 166S200 238 174 272' fill='none' stroke='%23A9BFCF' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E") right -30px top -20px/200px auto no-repeat}
+.door-study{background:var(--surface) repeating-linear-gradient(transparent 0 27px,#DCE2E8 27px 28px)}
+.door-name{font:600 38px/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;font-variation-settings:'opsz' 60}
+.door-name[lang="ar"]{font-family:'Amiri',serif;font-size:42px;align-self:flex-end}
+.door-sub{font:500 14px 'Archivo',sans-serif;color:var(--muted)}
+.door:disabled{cursor:default;border-style:dashed;border-color:var(--muted)}
+.door:disabled .door-name{color:var(--muted)}
+.door:focus-visible,.continue:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.nav [lang="ar"]{font-family:'Amiri',serif;font-size:15px}
+h2[lang="ar"]{font-family:'Amiri',serif}
+.dsheet[hidden]{display:none}
+.dsheet{position:fixed;inset:0;z-index:50}
+.dsheet-backdrop{position:absolute;inset:0;background:rgba(27,35,51,.35)}
+.dsheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--ground);border-top:3px solid var(--rule);border-radius:12px 12px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom))}
+@media (min-width:640px){.dsheet-panel{left:50%;right:auto;width:600px;transform:translateX(-50%)}}
+.dsheet-head{position:sticky;top:-8px;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:10px 0;background:var(--ground);border-bottom:1px solid var(--line)}
+.dsheet-head strong{font:600 20px 'Newsreader',Georgia,serif}
+body.sheet-open{overflow:hidden}
+.front-h .nbc-title{font:600 18px 'Newsreader',Georgia,serif;color:var(--ink)}
+.nb-case .clues{margin-top:10px}
+.clip{margin-top:20px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--rule)}
+.clip-meta{display:flex;justify-content:space-between;margin:0;font:500 13px 'Archivo',sans-serif;color:var(--muted)}
+.clip-head{margin:8px 0 0;font:600 24px/1.1 'Newsreader',Georgia,serif;letter-spacing:-.01em}
+.clip-body{margin:8px 0 0;font:400 16px/1.5 'Newsreader',Georgia,serif}
+@media (min-width:520px){.clip-body{columns:2;column-gap:18px;column-rule:1px solid var(--line)}}
+.clip .btn-ghost{margin-top:12px}
+.clip-more summary{cursor:pointer;font:600 14px 'Archivo',sans-serif;color:var(--pen);margin-top:8px}h2{font-size:30px;margin-top:24px}
 .tag{font-size:13px;color:var(--muted)}
 .seg{margin-top:18px;display:flex;background:var(--seg);border-radius:10px;padding:4px}
 .seg button{flex:1;height:42px;border:0;border-radius:11px;background:transparent;color:#4A4439;font:600 15px 'Archivo',sans-serif;cursor:pointer}
@@ -79,7 +122,7 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:var(--surface);b
 /* Lecciones */
 #view-lessons{--accent:#2F4B8C;--accent-soft:#E6EBF5}
 #view-cases{--accent:var(--pen);--accent-soft:#E3E8F4}
-.case-top .sub{font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 8px}
+.case-top .sub{font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
 .d-empty{margin:8px 0 0 52px}
 .case-intro{font-size:15px;line-height:1.5;color:var(--muted);font-style:italic;margin:6px 0 0}
 .case-tip{margin-top:10px}
@@ -374,22 +417,29 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .words-head .btn-link{font-size:15px}
 </style>
 </head>
-<body data-view="cases">
+<body data-view="home" data-mode="home">
 <div class="app">
-  <header>
-    <h1>Mots</h1>
-    <span class="tag">Francés en Lyon, caso a caso</span>
-  </header>
+  <div class="modebar" id="modebar">
+    <button type="button" class="btn-link home-link" id="goHome">← Inicio</button>
+    <span class="mode-name" id="modeName"></span>
+  </div>
+
+  <section id="view-home" aria-label="Inicio">
+    <div class="home-top">
+      <h1 class="home-brand">Mots</h1>
+      <div class="seg home-seg" role="group" aria-label="Idioma que estudias">
+        <button type="button" data-lang="fr" aria-pressed="true" lang="fr">Français</button>
+        <button type="button" data-lang="ar" class="ar" aria-pressed="false" lang="ar">العربية</button>
+      </div>
+    </div>
+    <div id="homeBox"></div>
+  </section>
 
 
   <button type="button" class="lesson-return" id="lessonReturn" hidden></button>
 
   <section id="view-search" class="hidden" aria-label="Palabras">
-    <div class="words-head"><h2 style="margin:0">Palabras</h2><button type="button" class="btn-link" id="openList">Mi lista (<span id="count">0</span>)</button></div>
-    <div class="seg" role="group" aria-label="Idioma de destino">
-    <button type="button" data-lang="fr" aria-pressed="true">Francés</button>
-    <button type="button" data-lang="ar" class="ar" aria-pressed="false">العربية</button>
-  </div>
+    <div class="words-head"><h2 style="margin:0" data-title="search">Palabras</h2><button type="button" class="btn-link" id="openList">Mi lista (<span id="count">0</span>)</button></div>
     <form id="searchForm" role="search">
       <label class="lbl" for="q" id="qLabel">Palabra o frase en francés o castellano</label>
       <div class="field">
@@ -424,43 +474,32 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
   </section>
 
   <section id="view-review" class="hidden" aria-label="Repaso">
-    <h2>Repaso</h2>
+    <h2 data-title="review">Repaso</h2>
     <div id="reviewBox" style="margin-top:14px"></div>
   </section>
 
   <section id="view-lessons" class="hidden" aria-label="Lecciones">
-    <h2>Lecciones</h2>
+    <h2 data-title="lessons">Lecciones</h2>
     <div id="lessonBox" style="margin-top:8px"></div>
   </section>
 
-  <section id="view-cases" aria-label="Casos">
-    <h2>Casos</h2>
+  <section id="view-cases" class="hidden" aria-label="Casos">
+    <h2 data-title="cases">Casos</h2>
     <div id="caseBox" style="margin-top:8px"></div>
   </section>
 </div>
 
+<div id="dictSheet" class="dsheet" hidden>
+  <div class="dsheet-backdrop" data-close-dict></div>
+  <div class="dsheet-panel" role="dialog" aria-modal="true" aria-labelledby="dictTitle">
+    <div class="dsheet-head"><strong id="dictTitle">Diccionario</strong><button type="button" class="btn-link" id="dictClose">Volver al caso</button></div>
+    <div id="dictSlot"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastBtn"></button></div>
 
-<nav aria-label="Principal">
-  <div class="nav">
-    <button type="button" data-view="cases" aria-current="page">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h15v14a2 2 0 0 0 2 2H5a2 2 0 0 1-2-2z"/><path d="M18 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>
-      Casos
-    </button>
-    <button type="button" data-view="lessons">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2V5z"/><path d="M4 20a2 2 0 0 0 2 1h14v-3"/></svg>
-      Lecciones
-    </button>
-    <button type="button" data-view="review">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v12"/></svg>
-      Repaso
-    </button>
-    <button type="button" data-view="search">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      Palabras
-    </button>
-  </div>
-</nav>
+<nav aria-label="Secciones" id="mainNav"><div class="nav" id="navBox"></div></nav>
 
 <script>
 /* ---------- Configuración ---------- */
@@ -475,7 +514,7 @@ const NAMES = { fr: 'Francés', ar: 'Árabe', es: 'Castellano' };
 const POS_ES = { nom: 'sustantivo', verbe: 'verbo', adjectif: 'adjetivo', adverbe: 'adverbio', 'préposition': 'preposición', conjonction: 'conjunción', pronom: 'pronombre', interjection: 'interjección', locution: 'locución' };
 
 const S = {
-  lang: 'fr', view: 'cases', groups: null, abort: null,
+  lang: 'fr', view: '', groups: null, abort: null,
   saved: { fr: new Set(), ar: new Set() },
   review: [], ri: 0, revealed: false
 };
@@ -1012,7 +1051,11 @@ async function answer(ok) {
 
 /* ---------- Idioma y vistas ---------- */
 function setLang(code) {
+  if (!LANGS[code]) code = 'fr';
   S.lang = code;
+  try { localStorage.setItem(LANG_KEY, code); localStorage.setItem(COURSE_KEY, code); } catch (e) { /* sin almacenamiento */ }
+  if (C.index && C.lang !== code) { C.index = null; C.cur = null; C.phase = 'list'; }
+  C.lang = code;
   document.documentElement.dataset.lang = code;
   document.documentElement.style.setProperty('--accent', LANGS[code].accent);
   document.querySelectorAll('.seg [data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === code)));
@@ -1025,14 +1068,19 @@ function setLang(code) {
   updateCount();
   if (S.view === 'list') renderList();
   if (S.view === 'review') startReview();
+  if (typeof renderNav === 'function' && S.view) { renderNav(); if (S.view === 'home') renderHome(); }
 }
 function setView(v) {
+  if (v === 'cases' && !ui().cases) v = 'home';
+  closeDict();
   S.view = v;
+  const mode = modeOf(v);
   document.body.dataset.view = v;
-  ['search', 'list', 'review', 'lessons', 'cases'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
-  document.querySelectorAll('nav [data-view]').forEach(b => {
-    if (b.dataset.view === (v === 'list' ? 'search' : v)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-  });
+  document.body.dataset.mode = mode;
+  ['home', 'search', 'list', 'review', 'lessons', 'cases'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
+  if (mode !== 'home') saveLast(mode);
+  renderNav();
+  if (v === 'home') renderHome();
   if (v === 'list') renderList();
   if (v === 'review') startReview();
   if (v === 'lessons') showLessons();
@@ -1040,6 +1088,165 @@ function setView(v) {
   updateLessonReturn();
   window.scrollTo(0, 0);
 }
+
+/* ---------- Estructura por idioma: inicio, puertas y pestañas ----------
+   Cada idioma declara aquí los nombres de sus secciones (en ese idioma) y dónde están sus casos.
+   Para añadir un idioma nuevo basta con una entrada más y, si tiene casos, su índice. */
+const LANG_UI = {
+  fr: {
+    name: 'Français', rtl: false, cases: 'casos/index.json', city: 'Lyon',
+    doors: { inv: "L'enquête", study: 'La formation' },
+    inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
+    study: { lessons: 'Parcours', review: 'Révisions', search: 'Mots' }
+  },
+  ar: {
+    name: 'العربية', rtl: true, cases: null, city: null,
+    doors: { inv: 'التحقيق', study: 'الدراسة' },
+    inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
+    study: { lessons: 'المسار', review: 'المراجعة', search: 'الكلمات' }
+  }
+};
+const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
+const ui = () => LANG_UI[S.lang] || LANG_UI.fr;
+const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
+const modeOf = v => v === 'home' ? 'home' : v === 'cases' ? 'inv' : 'study';
+function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function saveLast(mode) {
+  const l = loadLast();
+  l[S.lang] = { mode, at: Date.now() };
+  try { localStorage.setItem(LAST_KEY, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ }
+}
+const NAV_ICONS = {
+  case: '<path d="M3 5h15v14a2 2 0 0 0 2 2H5a2 2 0 0 1-2-2z"/><path d="M18 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/>',
+  carnet: '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4"/><path d="M11 8h5M11 12h5"/>',
+  registre: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/>',
+  plan: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  lessons: '<path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2V5z"/><path d="M4 20a2 2 0 0 0 2 1h14v-3"/>',
+  review: '<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v12"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+};
+function navBtn(key, label, attrs, cur) {
+  return `<button type="button" ${attrs}${cur ? ' aria-current="page"' : ''}>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[key]}</svg>
+      <span ${uiAttr()}>${esc(label)}</span></button>`;
+}
+function renderNav() {
+  const mode = modeOf(S.view), box = $('#navBox');
+  $('#mainNav').hidden = mode === 'home';
+  if (mode === 'inv') {
+    box.innerHTML = ['case', 'carnet', 'registre', 'plan'].map(t => navBtn(t, ui().inv[t], `data-view="cases" data-tab="${t}"`, C.tab === t)).join('');
+  } else if (mode === 'study') {
+    const cur = S.view === 'list' ? 'search' : S.view;
+    box.innerHTML = ['lessons', 'review', 'search'].map(v => navBtn(v, ui().study[v], `data-view="${v}"`, cur === v)).join('');
+  } else box.innerHTML = '';
+  $('#modeName').innerHTML = mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
+  document.querySelectorAll('[data-title]').forEach(h => {
+    const k = h.dataset.title;
+    const t = k === 'cases' ? ui().inv[C.tab] : ui().study[k];
+    if (t) { h.textContent = t; h.lang = S.lang; h.dir = ui().rtl ? 'rtl' : 'ltr'; }
+  });
+}
+
+/* ---------- Pantalla de inicio ---------- */
+function studyStats() {
+  const p = loadProgress();
+  const pre = S.lang + '-';
+  return Object.entries(p.lessons || {}).filter(([k, v]) => k.startsWith(pre) && v && v.stars).length;
+}
+function homeContinue() {
+  const last = loadLast()[S.lang];
+  if (!last) return '';
+  if (last.mode === 'inv' && C.index) {
+    const s = loadCases(), lead = leadCase(s);
+    if (lead && lead.st === 'going') {
+      const p = s.progress[lead.k.id] || {};
+      return `<button type="button" class="continue" data-home="continue-inv">
+          <span class="cont-label">Continuar</span>
+          <span class="cont-title" lang="${S.lang}">${esc(lead.k.title)}</span>
+          <span class="cont-sub">${esc(lead.d.name)}${p.step ? `, escena ${p.step} de ${p.total}` : ''}</span></button>`;
+    }
+  }
+  if (last.mode === 'study') {
+    return `<button type="button" class="continue" data-home="continue-study">
+        <span class="cont-label">Continuar</span>
+        <span class="cont-title" ${uiAttr()}>${esc(ui().study.lessons)}</span>
+        <span class="cont-sub">Donde lo dejaste en las lecciones</span></button>`;
+  }
+  return '';
+}
+async function renderHome() {
+  if (ui().cases && !C.index) {
+    try { const r = await fetch(ui().cases); if (r.ok) C.index = await r.json(); } catch (e) { /* sin conexión: la puerta sigue disponible */ }
+  }
+  const has = !!ui().cases;
+  let invSub = 'Casos en preparación';
+  if (has && C.index) {
+    const s = loadCases(), all = C.index.districts.flatMap(d => d.cases).filter(k => k.status === 'ready');
+    const done = all.filter(k => (s.progress[k.id] || {}).done).length;
+    invSub = `${done} de ${all.length} casos resueltos${ui().city ? ' en ' + esc(ui().city) : ''}`;
+  }
+  const n = studyStats();
+  $('#homeBox').innerHTML = `${homeContinue()}
+    <div class="doors">
+      <button type="button" class="door door-inv${ui().city === 'Lyon' ? ' door-lyon' : ''}" ${has ? 'data-home="inv"' : 'disabled'}>
+        <span class="door-name" ${uiAttr()}>${esc(ui().doors.inv)}</span>
+        <span class="door-sub">${has ? invSub : 'Próximamente'}</span>
+      </button>
+      <button type="button" class="door door-study" data-home="study">
+        <span class="door-name" ${uiAttr()}>${esc(ui().doors.study)}</span>
+        <span class="door-sub">${n ? `${n} ${n === 1 ? 'lección completada' : 'lecciones completadas'}` : 'Lecciones, repaso y vocabulario'}</span>
+      </button>
+    </div>`;
+}
+function enterInv(tab) {
+  if (!ui().cases) return;
+  C.tab = tab || 'plan';
+  setView('cases');
+}
+
+/* ---------- Diccionario en panel, sin salir del caso ---------- */
+const DICT = { home: null };
+function openDict(word) {
+  const sheet = $('#dictSheet'), slot = $('#dictSlot');
+  if (!DICT.home) DICT.home = { parent: $('#searchForm').parentNode, before: $('#results').nextSibling };
+  slot.append($('#searchForm'), $('#results'));
+  sheet.hidden = false;
+  document.body.classList.add('sheet-open');
+  $('#q').value = word;
+  doSearch();
+  $('#dictClose').focus();
+}
+function closeDict() {
+  const sheet = $('#dictSheet');
+  if (sheet.hidden) return;
+  if (DICT.home) DICT.home.parent.insertBefore($('#results'), DICT.home.before), DICT.home.parent.insertBefore($('#searchForm'), $('#results'));
+  sheet.hidden = true;
+  document.body.classList.remove('sheet-open');
+}
+$('#dictClose').addEventListener('click', closeDict);
+$('#dictSheet').addEventListener('click', e => { if (e.target.closest('[data-close-dict]')) closeDict(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDict(); });
+
+$('#homeBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-home]');
+  if (!b) return;
+  const a = b.dataset.home;
+  if (a === 'inv') {
+    const s = loadCases(), lead = C.index && leadCase(s);
+    if (lead && lead.st === 'going') { enterInv('case'); openCase(lead.k.id); } else enterInv('plan');
+  } else if (a === 'continue-inv') {
+    const lead = leadCase(loadCases());
+    enterInv('case');
+    if (lead) openCase(lead.k.id);
+  } else if (a === 'study' || a === 'continue-study') setView('lessons');
+});
+$('#goHome').addEventListener('click', () => setView('home'));
+$('#navBox').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.tab) { closeDict(); C.tab = b.dataset.tab; setView('cases'); }
+  else setView(b.dataset.view);
+});
 
 /* ---------- Eventos ---------- */
 document.querySelectorAll('.seg [data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -1368,8 +1575,7 @@ function levelProgress(lv) {
 }
 function levelsHtml() {
   const cur = currentLevel();
-  const courses = L.catalog.courses.length > 1 ? `<div class="seg course-seg" role="group" aria-label="Curso">${L.catalog.courses.map(c =>
-    `<button type="button" data-course="${esc(c.id)}" aria-pressed="${c.id === L.course}"${c.id === 'ar' ? ' class="ar"' : ''}>${esc(c.label || c.name)}</button>`).join('')}</div>` : '';
+  const courses = '';
   return `${courses}<div class="lvls" role="group" aria-label="Nivel">${L.index.levels.map(l => {
     const pct = Math.round(100 * levelProgress(l));
     return `<button type="button" class="lvl" data-level="${esc(l.id)}" aria-pressed="${l.id === L.level}" aria-label="${esc(l.id)} · ${esc(l.name)} · ${pct} %">${esc(l.id)}<span class="lvl-mini" aria-hidden="true"><i style="width:${pct}%"></i></span></button>`;
@@ -1386,6 +1592,7 @@ async function showLessons() {
       try { saved = localStorage.getItem(COURSE_KEY); } catch (e) { saved = null; }
       useCourse(saved || L.catalog.defaultCourse || L.catalog.courses[0].id);
     }
+    if (L.course !== S.lang && L.catalog.courses.some(c => c.id === S.lang)) { useCourse(S.lang); L.unit = null; L.phase = 'list'; }
     /* Se cargan todas las unidades para mostrar el progreso de cada nivel y preparar el repaso */
     const missing = L.catalog.courses.flatMap(c => c.levels.flatMap(l => l.units)).filter(f => !L.units[f]);
     if (missing.length) {
@@ -2487,6 +2694,7 @@ $('#lessonBox').addEventListener('click', e => {
 /* ---------- Lección en curso mientras se consulta el diccionario ---------- */
 function updateLessonReturn() {
   const b = $('#lessonReturn');
+  if (S.view === 'home') { b.hidden = true; return; }
   const active = typeof L !== 'undefined' && L.lesson && (L.phase === 'ex' || L.phase === 'intro');
   const caseOn = typeof C !== 'undefined' && caseActive();
   b.dataset.to = active ? 'lessons' : 'cases';
@@ -2500,11 +2708,11 @@ function updateLessonReturn() {
   b.innerHTML = `<span>Lección en curso: <strong ${la(L.lesson.title)}>${esc(L.lesson.title)}</strong>${pos}</span><span class="lr-go">Volver</span>`;
   b.hidden = false;
 }
-$('#lessonReturn').addEventListener('click', () => setView($('#lessonReturn').dataset.to || 'lessons'));
+$('#lessonReturn').addEventListener('click', () => { const to = $('#lessonReturn').dataset.to || 'lessons'; if (to === 'cases') C.tab = 'case'; setView(to); });
 /* ---------- Casos: juego narrativo sobre el motor de ejercicios ---------- */
 const CASES_DIR = 'casos/';
 const CASES_KEY = 'mots.cases';
-const C = { index: null, data: {}, cur: null, phase: 'list', gate: null, notebookOpen: false, err: null };
+const C = { index: null, data: {}, cur: null, phase: 'list', gate: null, notebookOpen: false, err: null, tab: 'plan', lang: 'fr' };
 function loadCases() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(CASES_KEY) || 'null'); } catch (e) { s = null; }
@@ -2534,7 +2742,7 @@ async function showCases() {
   if (!C.index) {
     box.innerHTML = '<p class="msg">Cargando casos…</p>';
     try {
-      const r = await fetch(CASES_DIR + 'index.json');
+      const r = await fetch(ui().cases);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       C.index = await r.json();
     } catch (err) {
@@ -2545,6 +2753,8 @@ async function showCases() {
   renderCases();
 }
 async function openCase(id) {
+  C.tab = 'case';
+  if (S.view === 'cases') renderNav();
   if (!C.data[id]) {
     try {
       const r = await fetch(CASES_DIR + id + '.json');
@@ -2578,7 +2788,7 @@ function addClue(key) {
   setCaseProg(C.cur, p => { if (!p.clues.includes(key)) { p.clues.push(key); added = true; } return p; });
   if (added) {
     const cl = curCase().clues[key];
-    showToast('Nueva pista en la libreta: ' + (cl ? cl.es : key), null, null, 2600);
+    showToast('Nueva pista en tu ' + ui().inv.carnet + ': ' + (cl ? cl.es : key), null, null, 2600);
   }
   return added;
 }
@@ -2606,11 +2816,8 @@ function tapText(text, highlights = []) {
   return out.replace(/\n/g, '<br>');
 }
 function lookupWord(w) {
-  setLang('fr');
-  setView('search');
   if (w === w.toUpperCase()) w = w.toLowerCase();
-  $('#q').value = w.replace(/^(?:[ldjmnstcq]|qu|jusqu|lorsqu|puisqu)['’]/i, '');
-  doSearch();
+  openDict(w.replace(/^(?:[ldjmnstcq]|qu|jusqu|lorsqu|puisqu)['’]/i, ''));
 }
 
 function gateInit(g) {
@@ -2760,7 +2967,8 @@ function finishCase() {
   const stars = pts >= 9 ? 3 : pts >= 6 ? 2 : 1;
   const s = loadCases();
   const pr = s.progress[C.cur];
-  Object.assign(pr, { done: true, stars, best: Math.max(pr.best || 0, stars), outcome: { headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
+  const headline = art ? a.built.map(id => byId[id]).join(' ') : '';
+  Object.assign(pr, { done: true, stars, finishedAt: Date.now(), best: Math.max(pr.best || 0, stars), outcome: { headline, headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
   const rw = c.rewards || {};
   if (!rumour) for (const who of rw.tutoiement || []) s.tu[who] = true;
   if (rw.notebookPage) s.notebook[rw.notebookPage.id] = { case: C.cur, intro: rw.notebookPage.intro, text: rw.notebookPage.text };
@@ -2791,8 +2999,8 @@ const vocabLine = () => C.vocabAdded == null ? 'Añadiendo las palabras del caso
 function notebookHtml() {
   const c = curCase(), p = curProg();
   const clues = (p.clues || []).map(k => c.clues[k]).filter(Boolean);
-  return `<aside class="card notebook" aria-label="Libreta">
-      <p class="kicker" style="margin-top:0">Libreta</p>
+  return `<aside class="card notebook" aria-label="${esc(ui().inv.carnet)}">
+      <p class="kicker" style="margin-top:0" ${uiAttr()}>${esc(ui().inv.carnet)}</p>
       ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span lang="fr">${esc(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">Aún no tienes pistas. Toca las frases subrayadas de los documentos para anotarlas.</p>'}
     </aside>`;
 }
@@ -2802,9 +3010,8 @@ function caseTop() {
   const i = Math.max(0, scenes.findIndex(s => s.id === p.scene));
   const n = (p.clues || []).length;
   return `<div class="l-top case-top">
-      <button type="button" class="btn-link" data-cact="exit">← Casos</button>
-      <span class="sub">${esc(c.title)} · ${i + 1}/${scenes.length}</span>
-      <button type="button" class="btn-link" data-cact="notebook" aria-expanded="${C.notebookOpen}">Libreta (${n})</button>
+      <span class="sub case-where"><span lang="fr">${esc(c.title)}</span>, escena ${i + 1} de ${scenes.length}</span>
+      <button type="button" class="btn-link" data-cact="notebook" aria-expanded="${C.notebookOpen}"><span ${uiAttr()}>${esc(ui().inv.carnet)}</span> (${n})</button>
     </div>${C.notebookOpen ? notebookHtml() : ''}`;
 }
 function sceneHtml(sc) {
@@ -2816,7 +3023,7 @@ function sceneHtml(sc) {
   if (sc.doc) {
     html += `<article class="card doc"><p class="kicker" style="margin-top:0" lang="fr">${esc(sc.doc.type)}</p><p class="doc-text" lang="fr">${tapText(sc.doc.text, sc.highlights)}</p>
       <button type="button" class="btn-link" data-csay="doc">Escuchar</button></article>`;
-    if (sc.highlights && sc.highlights.length) html += '<p class="sub case-tip">Toca una frase marcada para anotarla en la libreta, o cualquier palabra para buscarla.</p>';
+    if (sc.highlights && sc.highlights.length) html += '<p class="sub case-tip">Toca una frase marcada para anotarla en tu ' + esc(ui().inv.carnet) + ', o cualquier palabra para buscarla.</p>';
   }
   if (sc.lines) {
     const hideText = sc.listenOnly && !(C.gate && C.gate.result !== null);
@@ -2886,25 +3093,86 @@ function lyonMap(s, lead) {
       ${pins}
     </svg>`;
 }
-function caseListHtml() {
-  const s = loadCases();
-  const pages = Object.values(s.notebook);
-  const lead = leadCase(s);
-  const date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  let une = '';
-  if (lead) {
+function uneHtml(s, lead) {
+  if (!lead) return '';
     const p = s.progress[lead.k.id] || {};
     const btn = lead.st === 'going' ? 'Continuar el caso' : lead.st === 'done' ? 'Volver a jugar' : 'Empezar el caso';
     const step = lead.st === 'going' && p.step ? `<div class="une-progress"><div class="bar" style="--p:${Math.round(100 * p.step / p.total)}%"></div><span>Escena ${p.step} de ${p.total}</span></div>` : '';
     const done = C.index.districts.flatMap(d => d.cases).every(k => caseState(k, s) === 'done');
-    une = `<article class="une">
+    return `<article class="une">
         <p class="une-kicker">${done ? 'Todos los casos resueltos' : lead.st === 'going' ? 'Tu caso abierto' : 'Siguiente caso'} <span>${esc(lead.d.name)}, nivel ${esc(lead.d.level)}</span></p>
         <h3 class="une-title" lang="fr">${esc(lead.k.title)}</h3>
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
         <button type="button" class="btn-primary" data-case="${esc(lead.k.id)}">${btn}</button>
       </article>`;
-  }
+}
+function caseNotes(o) {
+  const notes = [];
+  if (o.fails) notes.push(`${o.fails} ${o.fails === 1 ? 'pregunta de comprensión fallada' : 'preguntas de comprensión falladas'}`);
+  if (o.headlineOk === false) notes.push('el titular no era el esperado');
+  if (o.rumour) notes.push('se publicó un rumor');
+  if (o.missing && o.missing.length) notes.push('faltó el dato principal (' + o.missing.map(t => '«' + t.replace(/\.$/, '') + '»').join(', ') + ')');
+  return notes;
+}
+/* Carga los datos de los casos que ya tienen progreso (para la libreta y el registro) */
+async function ensureCases(ids) {
+  const miss = ids.filter(id => !C.data[id]);
+  const got = await Promise.all(miss.map(id => fetch(CASES_DIR + id + '.json').then(r => r.ok ? r.json() : null).catch(() => null)));
+  miss.forEach((id, i) => { if (got[i]) C.data[id] = got[i]; });
+}
+const allCaseEntries = () => C.index.districts.flatMap(d => d.cases.map(k => ({ k, d })));
+async function renderCarnet(box) {
+  const s = loadCases();
+  const started = allCaseEntries().filter(x => s.progress[x.k.id] && ((s.progress[x.k.id].clues || []).length || s.progress[x.k.id].done));
+  if (started.some(x => !C.data[x.k.id])) { box.innerHTML = '<p class="msg">Abriendo tu ' + esc(ui().inv.carnet) + '…</p>'; await ensureCases(started.map(x => x.k.id)); if (C.tab !== 'carnet') return; }
+  const sections = started.map(x => {
+    const c = C.data[x.k.id], p = s.progress[x.k.id];
+    const clues = (p.clues || []).map(k => c && c.clues[k]).filter(Boolean);
+    return `<section class="nb-case"><h3 class="front-h"><span class="nbc-title" lang="fr">${esc(x.k.title)}</span><span>${esc(x.d.name)}</span></h3>
+        ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span lang="fr">${esc(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">No anotaste pistas en este caso.</p>'}</section>`;
+  }).join('');
+  const pages = Object.values(s.notebook);
+  box.innerHTML = `<div class="front">
+      ${sections || '<p class="msg">Aquí se irán guardando las pistas que anotes en cada caso: frases subrayadas, respuestas de los testigos y datos comprobados.</p>'}
+      <section class="nb-front" aria-labelledby="nbH">
+        <h3 class="front-h" id="nbH">El cuaderno de Mireille <span>${pages.length} de 5 páginas</span></h3>
+        ${pages.length ? pages.map(pg => `<p class="nb-page" lang="fr">${esc(pg.text)}</p>`).join('') : '<p class="sub">Cada caso resuelto te devuelve una página arrancada.</p>'}
+      </section></div>`;
+}
+async function renderRegistre(box) {
+  const s = loadCases();
+  const done = allCaseEntries().filter(x => (s.progress[x.k.id] || {}).done);
+  if (done.some(x => !C.data[x.k.id])) { box.innerHTML = '<p class="msg">Abriendo el registro…</p>'; await ensureCases(done.map(x => x.k.id)); if (C.tab !== 'registre') return; }
+  if (!done.length) { box.innerHTML = '<div class="front"><p class="msg">Aún no has cerrado ningún caso. Cuando publiques tu primer artículo, quedará aquí con tu titular, tu nota y lo que conviene repasar.</p></div>'; return; }
+  box.innerHTML = `<div class="front">${done.map(x => {
+    const p = s.progress[x.k.id], o = p.outcome || {}, c = C.data[x.k.id];
+    const art = c && c.scenes.find(sc => sc.kind === 'article');
+    const head = o.headline || (art ? art.headline.answer : x.k.title);
+    const facts = art ? art.facts.filter(f => (o.facts || []).includes(f.id)) : [];
+    const notes = caseNotes(o);
+    const when = p.finishedAt ? new Date(p.finishedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    return `<article class="clip">
+        <p class="clip-meta"><span>${esc(x.d.name)}, nivel ${esc(x.d.level)}</span><span class="stars-s" aria-label="${p.stars} de 3 estrellas">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</span></p>
+        <h3 class="clip-head" lang="fr">${esc(head)}</h3>
+        ${facts.length ? `<p class="clip-body" lang="fr">${facts.map(f => esc(f.fr)).join(' ')}</p>` : ''}
+        <p class="sub">${when ? `Publicado el ${esc(when)}. ` : ''}${notes.length ? 'A tener en cuenta: ' + esc(notes.join('; ')) + '.' : 'Nota impecable.'}</p>
+        ${(p.mistakes || []).length ? `<details class="clip-more"><summary>${p.mistakes.length} ${p.mistakes.length === 1 ? 'pregunta para repasar' : 'preguntas para repasar'}</summary><ul class="review-list">${p.mistakes.map(m => `<li><span lang="fr">${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul></details>` : ''}
+        <button type="button" class="btn-ghost" data-case="${esc(x.k.id)}">Volver a jugar</button>
+      </article>`;
+  }).join('')}</div>`;
+}
+/* Pestaña «Affaire» sin un caso abierto: el siguiente caso en portada */
+function noCaseHtml() {
+  const s = loadCases();
+  return `<div class="front">${uneHtml(s, leadCase(s))}
+      <button type="button" class="btn-link" data-cact="plan" style="margin-top:14px">Ver todos los casos en el plano</button></div>`;
+}
+function caseListHtml() {
+  const s = loadCases();
+  const pages = Object.values(s.notebook);
+  const lead = leadCase(s);
+  const date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const rows = C.index.districts.map(d => {
     const k = d.cases[0];
     if (!k) return `<li class="som-row som-soon"><span class="som-lvl">${esc(d.level)}</span><span class="som-main"><span class="som-title">${esc(d.name)}</span><span class="som-sub">Caso en preparación</span></span></li>`;
@@ -2919,22 +3187,20 @@ function caseListHtml() {
   return `<div class="front">
       <div class="nameplate"><p class="np-title" lang="fr">Le Courrier de Lyon</p><p class="np-date" lang="fr">${esc(date)}</p></div>
       ${lyonMap(s, lead)}
-      ${une}
       <h3 class="front-h">Los casos</h3>
       <ol class="sommaire">${rows}</ol>
-      <section class="nb-front" aria-labelledby="nbH">
-        <h3 class="front-h" id="nbH">El cuaderno de Mireille <span>${pages.length} de 5 páginas</span></h3>
-        ${pages.length ? pages.map(pg => `<p class="nb-page" lang="fr">${esc(pg.text)}</p>`).join('') : '<p class="sub">Cada caso resuelto te devuelve una página arrancada.</p>'}
-      </section>
     </div>`;
 }
 function renderCases() {
   const box = $('#caseBox');
   if (!C.index) return;
-  if (!C.cur || C.phase === 'list') { box.innerHTML = caseListHtml(); updateLessonReturn(); return; }
+  if (C.tab === 'plan') { box.innerHTML = caseListHtml(); updateLessonReturn(); return; }
+  if (C.tab === 'carnet') { renderCarnet(box); updateLessonReturn(); return; }
+  if (C.tab === 'registre') { renderRegistre(box); updateLessonReturn(); return; }
+  if (!C.cur || C.phase === 'list') { box.innerHTML = noCaseHtml(); updateLessonReturn(); return; }
   const c = curCase();
   if (C.phase === 'premise') {
-    box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← Casos</button></div>
+    box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← <span ${uiAttr()}>${esc(ui().inv.plan)}</span></button></div>
       <article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · ${esc(caseDistrict(C.cur).name)}</p><h3 class="u-title" lang="fr">${esc(c.title)}</h3>
       <p class="lesson-intro">${esc(c.premise)}</p>
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
@@ -2949,12 +3215,8 @@ function renderCases() {
     for (const [k, t] of Object.entries(e.ifFact || {})) if ((o.facts || []).includes(k) && !extra.includes(t)) extra.push(t);
     for (const [k, t] of Object.entries(e.ifClue || {})) if ((o.clues || []).includes(k) && !extra.includes(t)) extra.push(t);
     const parts = [e.base, o.hasSensitive ? (o.indiscreet ? e.indiscreet : e.discreet) : '', ...extra, o.rumour ? e.rumour : ''].filter(Boolean);
-    const notes = [];
-    if (o.fails) notes.push(`${o.fails} ${o.fails === 1 ? 'pregunta de comprensión fallada' : 'preguntas de comprensión falladas'}`);
-    if (!o.headlineOk) notes.push('el titular no era el esperado');
-    if (o.rumour) notes.push('se publicó un rumor');
-    if (o.missing && o.missing.length) notes.push('faltó el dato principal (' + o.missing.map(t => '«' + t.replace(/\.$/, '') + '»').join(', ') + ')');
-    box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← Casos</button></div>
+    const notes = caseNotes(o);
+    box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← <span ${uiAttr()}>${esc(ui().inv.plan)}</span></button></div>
       <article class="card result-card">
         <div class="stars" aria-label="${p.stars} de 3 estrellas">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</div>
         <h3 class="u-title">Caso cerrado</h3>
@@ -2981,7 +3243,7 @@ $('#caseBox').addEventListener('submit', e => { e.preventDefault(); checkGate();
 $('#caseBox').addEventListener('input', e => { if (e.target.id === 'cin' && C.gate && C.gate.result === null) C.gate.typed = e.target.value; });
 $('#caseBox').addEventListener('click', e => {
   const hl = e.target.closest('[data-hl]');
-  if (hl) { if (!addClue(hl.dataset.hl)) showToast('Esa pista ya está en la libreta.', null, null, 2000); renderCases(); return; }
+  if (hl) { if (!addClue(hl.dataset.hl)) showToast('Esa pista ya está en tu ' + ui().inv.carnet + '.', null, null, 2000); renderCases(); return; }
   const w = e.target.closest('[data-w]');
   if (w) { lookupWord(w.dataset.w); return; }
   const pin = e.target.closest('g[data-case]');
@@ -3025,7 +3287,8 @@ $('#caseBox').addEventListener('click', e => {
     return;
   }
   const act = t.dataset.cact;
-  if (act === 'exit') { C.phase = 'list'; C.cur = null; C.gate = null; renderCases(); window.scrollTo(0, 0); }
+  if (act === 'exit') { C.phase = 'list'; C.cur = null; C.gate = null; C.tab = 'plan'; renderNav(); renderCases(); window.scrollTo(0, 0); }
+  else if (act === 'plan') { C.tab = 'plan'; renderNav(); renderCases(); window.scrollTo(0, 0); }
   else if (act === 'go') goScene(t.dataset.to);
   else if (act === 'notebook') { C.notebookOpen = !C.notebookOpen; renderCases(); }
   else if (act === 'hint') { if (C.gate) { C.gate.hint = true; renderCases(); } }
@@ -3151,8 +3414,10 @@ async function askPersist() {
   } catch (err) {
     console.error('IndexedDB no disponible', err);
   }
-  setLang('fr');
-  setView('cases');
+  let lang0 = 'fr';
+  try { lang0 = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) { lang0 = 'fr'; }
+  setLang(lang0);
+  setView('home');
   askPersist();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     const hadController = !!navigator.serviceWorker.controller;

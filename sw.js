@@ -1,5 +1,5 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v20';
+const CACHE = PREFIX + 'v21';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'lecciones/index.json', 'casos/index.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
