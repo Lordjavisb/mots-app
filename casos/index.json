@@ -33,6 +33,21 @@
       ]
     },
     {
+      "id": "tete-dor",
+      "level": "A1",
+      "name": "Tête d'Or",
+      "blurb": "El gran parque de Lyon, con su lago, su rosaleda y sus barcas.",
+      "cases": [
+        {
+          "id": "d3-chien",
+          "title": "Le chien du parc",
+          "summary": "Tu primer día en la agencia: una perrita perdida en el parque más grande de Lyon.",
+          "status": "ready",
+          "role": "detective"
+        }
+      ]
+    },
+    {
       "id": "brotteaux",
       "level": "A2",
       "name": "Les Brotteaux",
@@ -83,6 +98,24 @@
       ]
     },
     {
+      "id": "part-dieu",
+      "level": "B2",
+      "name": "Part-Dieu",
+      "blurb": "La gran estación y el barrio de negocios, con su torre «el lápiz».",
+      "cases": [
+        {
+          "id": "d4-consignes",
+          "title": "Les consignes de la Part-Dieu",
+          "summary": "Desaparecen paquetes de unas taquillas que nadie ha forzado. Tres días para salvar a una pequeña empresa.",
+          "status": "ready",
+          "role": "detective",
+          "requires": [
+            "d2-violon"
+          ]
+        }
+      ]
+    },
+    {
       "id": "confluence",
       "level": "B2",
       "name": "Confluence",
@@ -112,6 +145,24 @@
           "status": "ready",
           "requires": [
             "c4-rapport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerland",
+      "level": "C1",
+      "name": "Gerland",
+      "blurb": "Antiguo barrio industrial al sur, entre naves de ladrillo y nuevas oficinas.",
+      "cases": [
+        {
+          "id": "d5-lettre",
+          "title": "La dernière lettre de Lucien Achard",
+          "summary": "Una carta póstuma decide el destino de un taller de tipografía. ¿La escribió de verdad el difunto?",
+          "status": "ready",
+          "role": "detective",
+          "requires": [
+            "d4-consignes"
           ]
         }
       ]

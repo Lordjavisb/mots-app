@@ -1,0 +1,854 @@
+{
+  "id": "d4-consignes",
+  "level": "B2",
+  "district": "part-dieu",
+  "role": "detective",
+  "title": "Les consignes de la Part-Dieu",
+  "premise": "Pli Express, una pequeña empresa lionesa de mensajería, deja paquetes en las taquillas automáticas de la estación de la Part-Dieu para que los clientes los recojan. En tres semanas han desaparecido once. Las taquillas no están forzadas y la SNCF culpa a los repartidores. Nadia Chérif, la fundadora, contrata a la Agence Morel antes de perder a su mayor cliente. Tienes tres días.",
+  "grammarTags": [
+    "questions",
+    "subjonctif",
+    "conditionnel",
+    "discours-indirect",
+    "connecteurs"
+  ],
+  "start": "s1",
+  "compose": [
+    "s12",
+    "s13"
+  ],
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Pli Express",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para Nadia Chérif?",
+    "factsHelp": "Toca para incluir o quitar. El informe irá también a la SNCF y quizá a la policía: solo lo comprobado y lo que sea pertinente.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "nadia": {
+      "name": "Nadia Chérif",
+      "role": "Fundadora de Pli Express",
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "vasseur": {
+      "name": "Éric Vasseur",
+      "role": "Técnico de mantenimiento de las taquillas",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "bruno": {
+      "name": "Bruno Lefaure",
+      "role": "Agente de seguridad nocturno de la estación",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 0.8,
+        "voice": 1
+      }
+    },
+    "samir": {
+      "name": "Samir Haddad",
+      "role": "Repartidor de Pli Express",
+      "register": "tu",
+      "voice": {
+        "rate": 1.15,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    }
+  },
+  "clues": {
+    "onze": {
+      "fr": "Onze colis ont disparu en trois semaines, toujours des colis de valeur.",
+      "es": "Han desaparecido once paquetes en tres semanas, siempre de valor."
+    },
+    "tech07": {
+      "fr": "Chaque disparition suit une ouverture en mode maintenance avec le code TECH-07, entre 2 h et 3 h du matin.",
+      "es": "Cada desaparición sigue a una apertura en modo mantenimiento con el código TECH-07, entre las 2:00 y las 3:00."
+    },
+    "vasseur-jour": {
+      "fr": "Vasseur affirme qu'il ne fait jamais de maintenance la nuit.",
+      "es": "Vasseur asegura que nunca hace mantenimiento de noche."
+    },
+    "post-it": {
+      "fr": "Le code TECH-07 était noté sur un post-it collé dans l'armoire électrique du niveau -1.",
+      "es": "El código TECH-07 estaba apuntado en un pósit pegado en el armario eléctrico del nivel -1."
+    },
+    "cle-armoire": {
+      "fr": "Seuls le technicien et la sécurité de nuit ont la clé de l'armoire.",
+      "es": "Solo el técnico y la seguridad nocturna tienen la llave del armario."
+    },
+    "video": {
+      "fr": "La caméra du niveau -1 est en panne depuis un mois ; personne ne l'a signalé.",
+      "es": "La cámara del nivel -1 está averiada desde hace un mes; nadie lo ha comunicado."
+    },
+    "bruno-pc": {
+      "fr": "Bruno affirme ne jamais quitter le PC sécurité entre minuit et 4 h.",
+      "es": "Bruno asegura que nunca sale del puesto de seguridad entre medianoche y las 4:00."
+    },
+    "bruno-ronde": {
+      "fr": "La main courante de Bruno indique une ronde au niveau -1 à 2 h 05 les nuits des vols.",
+      "es": "El libro de incidencias de Bruno indica una ronda en el nivel -1 a las 2:05 las noches de los robos."
+    },
+    "samir-retard": {
+      "fr": "Samir livre souvent vers 19 h ou 20 h : il a un second emploi le midi.",
+      "es": "Samir suele entregar hacia las 19:00 o las 20:00: tiene un segundo empleo al mediodía."
+    },
+    "annonces": {
+      "fr": "Des produits identiques aux colis volés sont vendus en ligne par un compte « BL69 ».",
+      "es": "Productos idénticos a los paquetes robados se venden en internet desde una cuenta «BL69»."
+    },
+    "aveu": {
+      "fr": "Bruno avoue : il a des dettes de jeu et revendait les colis.",
+      "es": "Bruno confiesa: tiene deudas de juego y revendía los paquetes."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "chapter": {
+        "title": "Jour 1 · Lundi",
+        "text": "Una clienta al borde de perder su empresa."
+      },
+      "place": "Agence Morel, quai de Serbie",
+      "kind": "dialogue",
+      "intro": "Nadia Chérif no se quita el abrigo. Pone sobre la mesa una carpeta llena de reclamaciones.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "Onze colis en trois semaines. Des téléphones, une montre, un appareil photo… toujours ce qui a de la valeur."
+        },
+        {
+          "who": "nadia",
+          "fr": "La SNCF dit que mes livreurs se servent. Mon plus gros client menace de partir si je ne trouve pas d'explication d'ici vendredi."
+        },
+        {
+          "who": "nadia",
+          "fr": "Je ne vous demande pas de me rassurer. Je veux savoir ce qui se passe, même si c'est l'un des miens."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que Nadia attend de l'agence ?",
+        "answer": "La vérité, même si elle met en cause un de ses employés",
+        "options": [
+          "La vérité, même si elle met en cause un de ses employés",
+          "Un rapport qui innocente ses livreurs",
+          "Qu'on porte plainte contre la SNCF à sa place"
+        ],
+        "hint": "Fíjate en la última frase: «même si c'est l'un des miens».",
+        "explain": "«Je veux savoir ce qui se passe, même si c'est l'un des miens»: quiere la verdad aunque implique a uno de sus empleados. No pide un informe a su favor.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Nadia te mira fijamente: «Je ne veux pas de rapport complaisant. Je veux la vérité».",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Agence Morel",
+      "kind": "document",
+      "intro": "La empresa de las taquillas ha enviado, a regañadientes, el registro de aperturas de las taquillas afectadas. Todas siguen el mismo patrón; este es el de la 214, la última que vaciaron.",
+      "doc": {
+        "type": "Journal d'ouverture, consigne 214",
+        "text": "Ven. 14:32  Dépôt colis (code livreur Pli Express)\nVen. 14:32  SMS envoyé au destinataire\nSam. 02:11  Ouverture MODE MAINTENANCE (code TECH-07)\nSam. 02:12  Fermeture\nSam. 10:05  Ouverture code destinataire : casier vide (réclamation)"
+      },
+      "highlights": [
+        {
+          "text": "Sam. 02:11  Ouverture MODE MAINTENANCE (code TECH-07)",
+          "clue": "tech07"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la conclusión provisional.",
+        "sentence": "Le colis a disparu ___ le dépôt et l'arrivée du destinataire, pendant une ouverture en mode maintenance.",
+        "answer": "entre",
+        "options": [
+          "entre",
+          "pendant",
+          "depuis",
+          "parmi"
+        ],
+        "tr": "El paquete desapareció entre la entrega y la llegada del destinatario, durante una apertura en modo mantenimiento.",
+        "hint": "Dos momentos: el depósito y la llegada.",
+        "explain": "«Entre… et…» delimita un intervalo entre dos momentos. «Parmi» se usa para elementos de un conjunto, no para fechas.",
+        "tags": [
+          "prepositions"
+        ],
+        "onFail": "Simone traza una línea en el registro: «14 h 32… 10 h 05. Et au milieu, 2 h 11».",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Gare Part-Dieu, niveau -1, les consignes",
+      "kind": "dialogue",
+      "intro": "Un pasillo de taquillas metálicas bajo luces de neón. Éric Vasseur, el técnico, cierra una puerta con el destornillador en la boca.",
+      "lines": [
+        {
+          "who": "vasseur",
+          "fr": "TECH-07, c'est mon code, oui. Mais je ne travaille jamais la nuit : je fais mes interventions entre 8 h et 16 h."
+        },
+        {
+          "who": "vasseur",
+          "fr": "Ce code, on aurait dû le changer depuis longtemps. Je l'ai signalé deux fois à ma hiérarchie."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Qui d'autre connaît le code ?",
+          "answer": "En théorie, personne. En pratique… il est noté sur un post-it dans l'armoire électrique, au fond du couloir. Au cas où je serais malade.",
+          "clue": "post-it"
+        },
+        {
+          "ask": "Qui a la clé de cette armoire ?",
+          "answer": "Moi, et la sécurité de nuit de la gare. C'est tout.",
+          "clue": "cle-armoire"
+        },
+        {
+          "ask": "Et la caméra du couloir ?",
+          "answer": "En panne depuis un mois. Je l'ai remarqué, mais ce n'est pas mon service, alors…",
+          "clue": "video"
+        },
+        {
+          "ask": "Où étiez-vous samedi à deux heures du matin ?",
+          "answer": "Chez moi, à Vaulx-en-Velin, avec ma femme et un bébé qui fait ses dents. Croyez-moi, je ne dormais pas, mais je n'étais pas ici."
+        }
+      ],
+      "minQuestions": 4,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de Vasseur.",
+        "sentence": "Le code est noté dans l'armoire au cas où le technicien ___ malade.",
+        "answer": "serait",
+        "options": [
+          "serait",
+          "sera",
+          "soit",
+          "est"
+        ],
+        "tr": "El código está apuntado en el armario por si el técnico se pusiera enfermo.",
+        "hint": "«Au cas où» siempre va con condicional.",
+        "explain": "«Au cas où» rige condicional: «au cas où je serais malade». No va con subjuntivo, a diferencia de «à condition que».",
+        "tags": [
+          "conditionnel"
+        ],
+        "onFail": "Vasseur lo repite: «Au cas où je serais malade. Conditionnel, toujours».",
+        "clue": "vasseur-jour",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Gare Part-Dieu, PC sécurité, 22 h",
+      "kind": "dialogue",
+      "intro": "El puesto de seguridad: veinte pantallas, una cafetera y Bruno Lefaure, el agente nocturno, que empieza su turno.",
+      "lines": [
+        {
+          "who": "bruno",
+          "fr": "Les consignes ? Ce n'est pas vraiment mon problème. Moi, je surveille les écrans."
+        },
+        {
+          "who": "bruno",
+          "fr": "La nuit, la gare est fermée de 1 h à 4 h 30. Il n'y a personne, à part moi et les rats."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Quieres saber si sale del puesto durante la noche, sin acusarle. Construye la pregunta.",
+        "tiles": [
+          "Vous",
+          "arrive-t-il",
+          "de",
+          "quitter",
+          "le",
+          "PC",
+          "pendant",
+          "la",
+          "nuit",
+          "?",
+          "Pourquoi",
+          "avez-vous",
+          "quitté"
+        ],
+        "answer": "Vous arrive-t-il de quitter le PC pendant la nuit ?",
+        "reply": {
+          "who": "bruno",
+          "fr": "Jamais entre minuit et quatre heures. C'est le règlement : un agent seul ne laisse pas les écrans sans surveillance."
+        },
+        "wrong": [
+          {
+            "match": "Pourquoi avez-vous quitté le PC pendant la nuit ?",
+            "fr": "Qui vous a dit que je l'avais quitté ? Vous m'accusez de quoi, exactement ?"
+          }
+        ],
+        "hint": "«Il arrive à quelqu'un de…» sirve para preguntar si algo ocurre a veces. Aquí, con inversión: «Vous arrive-t-il de…?».",
+        "explain": "«Vous arrive-t-il de quitter…?» pregunta por la costumbre sin dar nada por supuesto. «Pourquoi avez-vous quitté…?» presupone el hecho y pone al testigo a la defensiva.",
+        "tags": [
+          "questions"
+        ],
+        "onFail": "Bruno se cruza de brazos. Reformulas la pregunta sin acusar y por fin responde.",
+        "clue": "bruno-pc",
+        "next": "s5",
+        "confused": "Posez une vraie question. Je n'ai pas toute la nuit."
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Chez toi, lundi, 23 h 40",
+      "kind": "task",
+      "intro": "Un mensaje de voz de Samir, el repartidor que dejó el paquete de la taquilla 214. Habla deprisa; detrás se oye cómo recogen una cocina.",
+      "voicemail": {
+        "who": "samir",
+        "time": "Lundi, 23 h 40",
+        "fr": "Salut, c'est Samir, de Pli Express. Nadia m'a dit que tu voulais me parler. Je préfère être honnête tout de suite : le midi, je travaille dans un restaurant, alors je commence ma tournée tard et parfois je dépose les colis vers 19 h ou 20 h. Nadia n'est pas au courant. Mais je n'ai jamais rien pris, je te le jure. Rappelle-moi demain matin, avant dix heures."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "Samir dépose parfois les colis en retard parce qu'il travaille le midi dans un ___.",
+        "answer": "restaurant",
+        "accept": [
+          "resto"
+        ],
+        "tr": "Samir a veces deja los paquetes tarde porque trabaja al mediodía en un restaurante.",
+        "hint": "Escucha a qué se dedica al mediodía.",
+        "explain": "Samir trabaja al mediodía en un restaurante y empieza su ruta tarde. Su retraso no explica los robos: el registro muestra que los paquetes desaparecen de madrugada, horas después de la entrega.",
+        "tags": [
+          "ecoute"
+        ],
+        "onFail": "Vuelves a poner el mensaje: «je travaille dans un restaurant».",
+        "clue": "samir-retard",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "chapter": {
+        "title": "Jour 2 · Mardi",
+        "text": "Los papeles del puesto de seguridad."
+      },
+      "place": "Agence Morel, 9 h",
+      "kind": "document",
+      "intro": "Simone ha conseguido, a través de un contacto en la SNCF, la declaración de Bruno y una copia de su «main courante», el libro donde los agentes anotan su servicio.",
+      "doc": {
+        "type": "Déclaration de Bruno Lefaure (extrait)",
+        "text": "Je suis agent de sécurité de nuit à la gare depuis six ans. Je prends mon service à 22 h. Je ne quitte jamais le PC sécurité entre minuit et 4 h. Je n'ai jamais eu accès aux codes des consignes."
+      },
+      "doc2": {
+        "type": "Main courante, PC sécurité (extrait : trois nuits de disparitions)",
+        "text": "Sam. 3 : 02 h 05 ronde niveau -1, RAS. Retour PC 02 h 25.\nMer. 7 : 02 h 10 ronde niveau -1, RAS. Retour PC 02 h 30.\nSam. 10 : 02 h 05 ronde niveau -1, RAS. Retour PC 02 h 20.\nSignature : B. Lefaure"
+      },
+      "highlights": [
+        {
+          "text": "Sam. 10 : 02 h 05 ronde niveau -1, RAS. Retour PC 02 h 20.",
+          "clue": "bruno-ronde"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de la declaración contradice su propio libro de incidencias?",
+        "answer": "Je ne quitte jamais le PC sécurité entre minuit et 4 h.",
+        "hint": "Compara las horas de las rondas con lo que declara.",
+        "explain": "La «main courante», firmada por el propio Bruno, recoge una ronda por el nivel -1 hacia las 2:05 tres de las noches de los robos, justo cuando se abren las taquillas en modo mantenimiento. «RAS» significa «rien à signaler».",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Simone subraya «02 h 05 ronde niveau -1». «Il dit qu'il ne bouge jamais. Son propre cahier dit le contraire».",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Agence Morel, 11 h",
+      "kind": "document",
+      "intro": "Simone ha buscado en plataformas de segunda mano los objetos robados que figuran en las reclamaciones de Pli Express.",
+      "doc": {
+        "type": "Notes de Simone",
+        "text": "Montre Lumen S2, réclamée le 4 : en vente le 5, compte « BL69 », remise en main propre à Villeurbanne.\nAppareil photo Okto 300, réclamé le 11 : en vente le 12, même compte.\nLe compte BL69 a été créé il y a un mois. Profil : « Bruno, Lyon ».\nAttention : un prénom et deux chiffres ne prouvent rien."
+      },
+      "highlights": [
+        {
+          "text": "Appareil photo Okto 300, réclamé le 11 : en vente le 12, même compte.",
+          "clue": "annonces"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Que pense Simone de ces annonces ?",
+        "answer": "C'est un indice sérieux, mais pas encore une preuve",
+        "options": [
+          "C'est un indice sérieux, mais pas encore une preuve",
+          "C'est la preuve que Bruno est coupable",
+          "Cela n'a aucun rapport avec l'affaire"
+        ],
+        "hint": "Lee la última línea de sus notas.",
+        "explain": "«Un prénom et deux chiffres ne prouvent rien»: los anuncios refuerzan la sospecha (BL podrían ser las iniciales de Bruno Lefaure y 69 es el número del departamento del Ródano), pero todavía no prueban quién está detrás de la cuenta.",
+        "tags": [
+          "nuance"
+        ],
+        "onFail": "Simone da golpecitos en la última línea: «Indice, oui. Preuve, non».",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Gare Part-Dieu, PC sécurité, 22 h",
+      "kind": "dialogue",
+      "intro": "Vuelves al puesto al principio del turno de Bruno, con una copia de su libro de incidencias.",
+      "lines": [
+        {
+          "who": "bruno",
+          "fr": "Encore vous ? J'ai du travail."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Enséñale su libro de incidencias. Pregúntale qué hacía en el nivel -1 a las dos de la madrugada.",
+        "tiles": [
+          "Que",
+          "faisiez-vous",
+          "au",
+          "niveau",
+          "-1",
+          "à",
+          "deux",
+          "heures",
+          "du",
+          "matin",
+          "?",
+          "Pourquoi",
+          "étiez-vous"
+        ],
+        "answer": "Que faisiez-vous au niveau -1 à deux heures du matin ?",
+        "reply": {
+          "who": "bruno",
+          "fr": "… Une ronde. C'est écrit, non ? Les rondes, ça fait partie du travail. Je ne vois pas où est le problème."
+        },
+        "wrong": [
+          {
+            "match": "Pourquoi étiez-vous au niveau -1 à deux heures du matin ?",
+            "fr": "Parce que c'est mon travail. Et vous, pourquoi vous êtes là à dix heures du soir ?"
+          }
+        ],
+        "hint": "Pregunta abierta con «Que» + imperfecto con inversión.",
+        "explain": "«Que faisiez-vous…?» (imperfecto: acción en curso en un momento del pasado) obliga a describir. Bruno ya no niega haber salido: acaba de contradecir su propia declaración.",
+        "tags": [
+          "questions",
+          "imparfait"
+        ],
+        "onFail": "Bruno contesta con evasivas. Repites la pregunta y por fin admite la ronda.",
+        "next": "s9",
+        "confused": "Je ne comprends pas votre question. Et je n'ai pas que ça à faire."
+      }
+    },
+    {
+      "id": "s9",
+      "chapter": {
+        "title": "Jour 3 · Mercredi",
+        "text": "Antes de hablar con la SNCF."
+      },
+      "place": "Agence Morel, 9 h",
+      "kind": "task",
+      "intro": "Simone cierra la puerta. «Aujourd'hui, on présente quelque chose de solide à la SNCF, ou on ne présente rien».",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Comment les consignes sont-elles ouvertes ?",
+            "options": [
+              "Avec le code TECH-07",
+              "Avec le code des livreurs",
+              "En forçant la porte"
+            ],
+            "answer": "Avec le code TECH-07"
+          },
+          {
+            "label": "Où le voleur a-t-il trouvé le code ?",
+            "options": [
+              "Sur le post-it de l'armoire",
+              "Dans le téléphone de Vasseur",
+              "Auprès de Samir"
+            ],
+            "answer": "Sur le post-it de l'armoire"
+          },
+          {
+            "label": "Qui peut ouvrir l'armoire la nuit ?",
+            "options": [
+              "La sécurité de nuit",
+              "Les livreurs",
+              "N'importe qui"
+            ],
+            "answer": "La sécurité de nuit"
+          },
+          {
+            "label": "Pourquoi personne ne l'a vu ?",
+            "options": [
+              "La caméra du niveau -1 est en panne",
+              "Il portait un uniforme de livreur",
+              "La gare était ouverte"
+            ],
+            "answer": "La caméra du niveau -1 est en panne"
+          }
+        ],
+        "hint": "Repasa: el registro de la taquilla, lo que dijo Vasseur y el libro de incidencias.",
+        "explain": "El código estaba en un pósit dentro de un armario que solo abren el técnico y la seguridad nocturna. Vasseur no está de noche; Bruno sí, y anota una ronda en el nivel -1 justo a la hora de las aperturas, con la cámara averiada. Samir llega tarde, pero de tarde, no de madrugada.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige el tablero contigo. «Le retard de Samir est une fausse piste : les vols ont lieu à 2 h».",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Gare Part-Dieu, PC sécurité, 23 h",
+      "kind": "dialogue",
+      "intro": "Con Simone y un responsable de seguridad de la SNCF, vuelves al puesto. Le pones delante las capturas de los anuncios.",
+      "lines": [
+        {
+          "who": "bruno",
+          "fr": "Des annonces sur internet… Tout le monde s'appelle Bruno, à Lyon."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale quién le dio el código TECH-07, como si ya supieras que lo tiene.",
+        "tiles": [
+          "Qui",
+          "vous",
+          "a",
+          "donné",
+          "le",
+          "code",
+          "TECH-07",
+          "?",
+          "Est-ce",
+          "que",
+          "connaissez"
+        ],
+        "answer": "Qui vous a donné le code TECH-07 ?",
+        "reply": {
+          "who": "bruno",
+          "fr": "… Personne. Il était sur un post-it, dans l'armoire. N'importe qui l'aurait vu. J'ai des dettes de jeu, beaucoup trop. Je revendais les colis sur internet. Je me suis dit que ce serait la seule fois. Et puis j'ai continué."
+        },
+        "wrong": [
+          {
+            "match": "Est-ce que vous connaissez le code TECH-07 ?",
+            "fr": "Non. Je n'ai jamais eu accès aux codes des consignes. Je l'ai écrit dans ma déclaration."
+          }
+        ],
+        "hint": "Si le preguntas si lo conoce, le permites negar. Pregunta directamente quién se lo dio.",
+        "explain": "«Qui vous a donné…?» presupone que tiene el código: es una pregunta de confrontación. Con «Est-ce que vous connaissez…?» le dejas repetir su versión.",
+        "tags": [
+          "questions",
+          "passe-compose"
+        ],
+        "onFail": "Bruno vuelve a negar. Cambias la pregunta y deja de defenderse.",
+        "clue": "aveu",
+        "next": "s11",
+        "confused": "Posez une vraie question, ou laissez-moi travailler."
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Agence Morel, mercredi, 18 h",
+      "kind": "dialogue",
+      "intro": "Nadia llega con dos cafés. Ha hablado con la SNCF y con su cliente.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "La SNCF m'a appelée. Ils ont reconnu que leurs procédures posaient problème. Mon client reste."
+        },
+        {
+          "who": "nadia",
+          "fr": "Samir m'a tout raconté, à propos de son deuxième travail. Je vais revoir ses horaires. Je préfère qu'il me l'ait dit lui-même plutôt que de l'apprendre par un rapport."
+        },
+        {
+          "who": "nadia",
+          "fr": "Il faudrait que vous m'envoyiez le rapport écrit demain avant midi."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de Nadia.",
+        "sentence": "Il faudrait que vous m'___ le rapport demain avant midi.",
+        "answer": "envoyiez",
+        "options": [
+          "envoyiez",
+          "envoyez",
+          "enverriez",
+          "enverrez"
+        ],
+        "tr": "Necesitaría que me enviara el informe mañana antes de mediodía.",
+        "hint": "«Il faudrait que» exige subjuntivo.",
+        "explain": "«Il faut / il faudrait que» + subjuntivo. El subjuntivo de «envoyer» con «vous» es «envoyiez», con la «i» de la persona «nous/vous».",
+        "tags": [
+          "subjonctif"
+        ],
+        "onFail": "Nadia sonríe: «Que vous m'envoyiez. Subjonctif, comme à l'école».",
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Agence Morel, mercredi, 19 h",
+      "kind": "task",
+      "intro": "Empiezas el informe por la entradilla: cuatro tiras de papel que ordenar.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla del informe.",
+        "tiles": [
+          "Alors que la SNCF soupçonnait les livreurs,",
+          "les onze colis ont été retirés la nuit, entre 2 h et 3 h,",
+          "à l'aide d'un code de maintenance resté noté dans une armoire technique ;",
+          "c'est pourquoi nous recommandons de changer ce code sans délai."
+        ],
+        "answer": "Alors que la SNCF soupçonnait les livreurs, les onze colis ont été retirés la nuit, entre 2 h et 3 h, à l'aide d'un code de maintenance resté noté dans une armoire technique ; c'est pourquoi nous recommandons de changer ce code sans délai.",
+        "hint": "«Alors que» abre el contraste; «c'est pourquoi» introduce la consecuencia al final.",
+        "explain": "«Alors que» (mientras que) contrapone la sospecha inicial y el hecho; el punto y coma da paso a la consecuencia con «c'est pourquoi».",
+        "tags": [
+          "connecteurs"
+        ],
+        "onFail": "Simone reordena las tiras: «Le soupçon, le fait, le moyen, la conséquence».",
+        "next": "s13"
+      }
+    },
+    {
+      "id": "s13",
+      "place": "Agence Morel, mercredi, 19 h 30",
+      "kind": "task",
+      "intro": "Ahora la cita de Bruno, en estilo indirecto.",
+      "doc": {
+        "type": "Tes notes",
+        "text": "Bruno Lefaure : « Je me suis dit que ce serait la seule fois. »"
+      },
+      "gate": {
+        "type": "gap",
+        "kicker": "Redacción",
+        "prompt": "Pasa la cita a estilo indirecto.",
+        "sentence": "L'agent a reconnu qu'il s'était dit que ce ___ la seule fois.",
+        "answer": "serait",
+        "options": [
+          "serait",
+          "sera",
+          "soit",
+          "fut"
+        ],
+        "tr": "El agente reconoció que se había dicho que sería la única vez.",
+        "hint": "El condicional de la cita, que ya expresa un futuro visto desde el pasado, no cambia.",
+        "explain": "En estilo indirecto en pasado, el condicional se mantiene: «ce serait la seule fois» → «il s'était dit que ce serait la seule fois». El verbo introductor pasa a pluscuamperfecto («s'était dit») porque es anterior a «a reconnu».",
+        "tags": [
+          "discours-indirect",
+          "conditionnel"
+        ],
+        "onFail": "Simone corrige: «Conditionnel dans la phrase d'origine, conditionnel dans le rapport».",
+        "next": "s14"
+      }
+    },
+    {
+      "id": "s14",
+      "place": "Agence Morel, mercredi, 20 h",
+      "kind": "article",
+      "intro": "Queda la conclusión y decidir qué entra. El informe lo leerán Nadia, la SNCF y probablemente la policía.",
+      "headline": {
+        "answer": "Les colis disparaissaient la nuit à l'aide d'un code de maintenance",
+        "tiles": [
+          "Les",
+          "colis",
+          "disparaissaient",
+          "la",
+          "nuit",
+          "à",
+          "l'aide",
+          "d'un",
+          "code",
+          "de",
+          "maintenance"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Les onze colis ont été retirés entre 2 h et 3 h avec le code de maintenance TECH-07.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "L'agent de nuit Bruno Lefaure a reconnu avoir utilisé ce code et revendu les colis.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "La caméra du niveau -1 est en panne depuis un mois et le code doit être changé.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Le livreur Samir Haddad a un second emploi et livre parfois en retard.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Le technicien Éric Vasseur était complice de l'agent de nuit.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "Al día siguiente, la SNCF cambia todos los códigos de mantenimiento de la estación y repara la cámara del nivel -1. Nadia firma la renovación con su cliente y deja sobre tu mesa una caja vacía de Pli Express con una nota: «Celle-là, elle est arrivée».",
+    "discreet": "El informe no menciona el segundo empleo de Samir: no explicaba nada. Samir se entera por Nadia de que no salía en el papel y te manda un mensaje: «Merci. Vraiment».",
+    "indiscreet": "El informe contaba lo del segundo empleo de Samir. El cliente de Pli Express exige que no vuelva a repartir sus pedidos y Nadia tiene que cambiarlo de ruta. Simone: «C'était vrai. Mais ça ne répondait à aucune question du client».",
+    "rumour": "Además, el informe acusaba a Éric Vasseur sin pruebas. Su empresa lo suspende una semana mientras se aclara todo. Él había avisado dos veces de que había que cambiar el código.",
+    "ifClue": {
+      "video": "La cámara averiada figura como recomendación en el informe; la SNCF abre una revisión de todas las cámaras de la estación."
+    }
+  },
+  "rewards": {
+    "tutoiement": [
+      "samir"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "le colis",
+        "el paquete"
+      ],
+      [
+        "la consigne",
+        "la consigna, la taquilla"
+      ],
+      [
+        "le livreur",
+        "el repartidor"
+      ],
+      [
+        "le code de maintenance",
+        "el código de mantenimiento"
+      ],
+      [
+        "l'armoire électrique",
+        "el armario eléctrico"
+      ],
+      [
+        "la main courante",
+        "el libro de incidencias"
+      ],
+      [
+        "la ronde",
+        "la ronda"
+      ],
+      [
+        "RAS (rien à signaler)",
+        "sin novedad"
+      ],
+      [
+        "le PC sécurité",
+        "el puesto de seguridad"
+      ],
+      [
+        "la réclamation",
+        "la reclamación"
+      ],
+      [
+        "revendre",
+        "revender"
+      ],
+      [
+        "se servir",
+        "servirse, quedarse con algo"
+      ],
+      [
+        "au cas où",
+        "por si"
+      ],
+      [
+        "alors que",
+        "mientras que"
+      ],
+      [
+        "c'est pourquoi",
+        "por eso"
+      ],
+      [
+        "une fausse piste",
+        "una pista falsa"
+      ],
+      [
+        "mettre en cause",
+        "implicar, poner en entredicho"
+      ],
+      [
+        "sans délai",
+        "sin demora"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "retirés",
+      "retirados",
+      "retirer"
+    ],
+    [
+      "disparaissaient",
+      "desaparecían",
+      "disparaître"
+    ],
+    [
+      "soupçonnait",
+      "sospechaba",
+      "soupçonner"
+    ],
+    [
+      "envoyiez",
+      "enviara",
+      "envoyer"
+    ],
+    [
+      "serait",
+      "sería",
+      "être"
+    ],
+    [
+      "aurait",
+      "habría",
+      "avoir"
+    ],
+    [
+      "réclamée",
+      "reclamada",
+      "réclamer"
+    ]
+  ]
+}

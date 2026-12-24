@@ -3252,6 +3252,11 @@ function spotText(sc, g) {
   }).join('');
 }
 const looksEs = t => /[¿¡ñáíóú]|\b(?:el|los|las|del|y|con|por|una|esta|qué|cómo|dónde|cuándo|pregúntale|construye|completa|ordena|escucha|pasa|sales|enséñale|según|frase)\b/i.test(t);
+function askTip(sc) {
+  const n = sc.minQuestions || 1, done = ((curProg().asked || {})[sc.id] || []).length;
+  const left = Math.max(1, n - done);
+  return left === 1 ? (n === 1 ? 'Haz al menos una pregunta para seguir.' : 'Haz una pregunta más para seguir.') : `Haz ${left} preguntas más para seguir.`;
+}
 function gateHtml(g) {
   if (!C.gate) C.gate = gateInit(g);
   const st = C.gate, checked = st.result !== null;
@@ -3534,8 +3539,8 @@ function sceneHtml(sc) {
     }
     html += '</article>';
   }
-  if (sc.gate) html += gateReady ? `<article class="card">${gateHtml(sc.gate)}</article>` : '<p class="sub case-tip">Haz al menos una pregunta para seguir.</p>';
-  else html += gateReady ? `<button type="button" class="btn-primary" data-cact="go" data-to="${esc(sc.next)}">Continuar</button>` : '<p class="sub case-tip">Haz al menos una pregunta para seguir.</p>';
+  if (sc.gate) html += gateReady ? `<article class="card">${gateHtml(sc.gate)}</article>` : `<p class="sub case-tip">${askTip(sc)}</p>`;
+  else html += gateReady ? `<button type="button" class="btn-primary" data-cact="go" data-to="${esc(sc.next)}">Continuar</button>` : `<p class="sub case-tip">${askTip(sc)}</p>`;
   return html;
 }
 /* Portada: la «une» del Courrier con el plano de Lyon */
@@ -3546,7 +3551,10 @@ const MAP_PINS = {
   'brotteaux': { x: 282, y: 96, label: 'Brotteaux', lx: 0, ly: -26 },
   'fourviere': { x: 42, y: 100, label: 'Fourvière', lx: 8, ly: -26 },
   'confluence': { x: 176, y: 252, label: 'Confluence', lx: 0, ly: 30 },
-  'presquile': { x: 182, y: 150, label: "Presqu'île", lx: 0, ly: -26 }
+  'presquile': { x: 182, y: 150, label: "Presqu'île", lx: 0, ly: -26 },
+  'tete-dor': { x: 312, y: 40, label: "Tête d'Or", lx: -4, ly: -24 },
+  'part-dieu': { x: 316, y: 142, label: 'Part-Dieu', lx: -2, ly: -24 },
+  'gerland': { x: 248, y: 258, label: 'Gerland', lx: 0, ly: -24 }
 };
 function caseState(k, s) {
   const p = s.progress[k.id];

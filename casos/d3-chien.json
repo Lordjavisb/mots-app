@@ -1,0 +1,640 @@
+{
+  "id": "d3-chien",
+  "level": "A1",
+  "district": "tete-dor",
+  "role": "detective",
+  "title": "Le chien du parc",
+  "premise": "Tu primer día en la Agence Morel, una pequeña agencia de detectives de Lyon. El primer encargo es sencillo, pero urgente: Biscotte, la perrita de una vecina mayor, se ha perdido esta mañana en el parque de la Tête d'Or. El parque es enorme y cierra a las siete.",
+  "grammarTags": [
+    "presentations",
+    "couleurs",
+    "prepositions",
+    "heure",
+    "questions"
+  ],
+  "start": "s1",
+  "compose": [
+    "s8"
+  ],
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Mme Roux",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué pones en el informe para Mme Roux?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "roux": {
+      "name": "Mme Roux",
+      "role": "Dueña de Biscotte",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "leo": {
+      "name": "Léo",
+      "role": "Un niño en el parque",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.3,
+        "voice": 1
+      }
+    },
+    "nadia": {
+      "name": "Josette",
+      "role": "Vendedora de helados",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "gardien": {
+      "name": "M. Petit",
+      "role": "Guarda del parque",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    }
+  },
+  "clues": {
+    "collier-bleu": {
+      "fr": "Biscotte est petite, blanche et marron, avec un collier bleu.",
+      "es": "Biscotte es pequeña, blanca y marrón, con un collar azul."
+    },
+    "onze-heures": {
+      "fr": "Biscotte est partie à onze heures, près du lac.",
+      "es": "Biscotte se fue a las once, cerca del lago."
+    },
+    "velo": {
+      "fr": "Biscotte aime courir derrière les vélos.",
+      "es": "A Biscotte le gusta correr detrás de las bicis."
+    },
+    "leo-rouge": {
+      "fr": "Léo a vu un chien blanc avec un collier rouge.",
+      "es": "Léo vio un perro blanco con un collar rojo."
+    },
+    "pas-biscotte": {
+      "fr": "Le chien de Léo n'est pas Biscotte : le collier n'est pas bleu.",
+      "es": "El perro de Léo no es Biscotte: el collar no es azul."
+    },
+    "roseraie": {
+      "fr": "Nadia a vu Biscotte courir vers la roseraie derrière un vélo.",
+      "es": "Nadia vio a Biscotte correr hacia la rosaleda detrás de una bici."
+    },
+    "grille": {
+      "fr": "À midi, le gardien a fermé la grille de la roseraie.",
+      "es": "A mediodía, el guarda cerró la verja de la rosaleda."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Agence Morel, quai de Serbie",
+      "kind": "dialogue",
+      "intro": "Lunes, 14:00. Una oficina pequeña, dos mesas y un mapa de Lyon en la pared. Simone Morel te da la mano.",
+      "lines": [
+        {
+          "who": "simone",
+          "fr": "Bonjour ! Je m'appelle Simone. Bienvenue à l'agence."
+        },
+        {
+          "who": "simone",
+          "fr": "Aujourd'hui, c'est simple : une dame a perdu son chien au parc de la Tête d'Or."
+        },
+        {
+          "who": "simone",
+          "fr": "Le parc ferme à sept heures. Va voir Mme Roux, elle t'attend devant le lac."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que Mme Roux a perdu ?",
+        "answer": "Son chien",
+        "options": [
+          "Son chien",
+          "Son chat",
+          "Son vélo"
+        ],
+        "hint": "Escucha la segunda frase de Simone.",
+        "explain": "«Une dame a perdu son chien»: ha perdido a su perro. «Chien» es perro; «chat», gato.",
+        "tags": [
+          "vocabulaire"
+        ],
+        "onFail": "Simone sonríe: «Un chien. Ouaf, ouaf !».",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Parc de la Tête d'Or, devant le lac",
+      "kind": "document",
+      "intro": "Mme Roux ha pegado un cartel en un árbol, junto al lago. Lo lees antes de hablar con ella.",
+      "doc": {
+        "type": "Affiche",
+        "text": "CHIEN PERDU\nBiscotte, petite chienne de 4 ans.\nElle est blanche et marron.\nElle a un collier bleu.\nPerdue ce matin à 11 h, près du lac.\nTéléphone : 06 12 34 56 78"
+      },
+      "highlights": [
+        {
+          "text": "Elle a un collier bleu.",
+          "clue": "collier-bleu"
+        },
+        {
+          "text": "Perdue ce matin à 11 h, près du lac.",
+          "clue": "onze-heures"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la ficha de Biscotte.",
+        "sentence": "Biscotte a un collier ___.",
+        "answer": "bleu",
+        "options": [
+          "bleu",
+          "rouge",
+          "blanc",
+          "noir"
+        ],
+        "tr": "Biscotte tiene un collar azul.",
+        "hint": "Busca la palabra «collier» en el cartel.",
+        "explain": "«Elle a un collier bleu»: el collar es azul. Los colores van detrás del nombre: «un collier bleu».",
+        "tags": [
+          "couleurs"
+        ],
+        "onFail": "Vuelves a mirar el cartel: «collier bleu». Azul.",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Parc de la Tête d'Or, un banc près du lac",
+      "kind": "dialogue",
+      "intro": "Mme Roux está sentada en un banco con la correa vacía en la mano.",
+      "lines": [
+        {
+          "who": "roux",
+          "fr": "Bonjour. Merci, vous êtes rapide !"
+        },
+        {
+          "who": "roux",
+          "fr": "Ce matin, à onze heures, j'ai acheté un journal. Biscotte était à côté de moi. Elle adore courir derrière les vélos…"
+        },
+        {
+          "who": "roux",
+          "fr": "Et puis… elle n'était plus là."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Biscotte aime courir ?",
+          "answer": "Oh oui ! Elle adore courir derrière les vélos. C'est un problème.",
+          "clue": "velo"
+        },
+        {
+          "ask": "Biscotte a peur des gens ?",
+          "answer": "Non, elle est très gentille. Elle aime tout le monde."
+        },
+        {
+          "ask": "Vous avez cherché où ?",
+          "answer": "Autour du lac. Mais le parc est très grand, et j'ai mal aux jambes."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "Biscotte aime courir derrière les ___.",
+        "answer": "vélos",
+        "options": [
+          "vélos",
+          "chats",
+          "enfants",
+          "bateaux"
+        ],
+        "tr": "A Biscotte le gusta correr detrás de las bicis.",
+        "hint": "Pregúntale a Mme Roux si a Biscotte le gusta correr.",
+        "explain": "«Elle adore courir derrière les vélos»: le gusta correr detrás de las bicis. «Derrière» significa «detrás de».",
+        "tags": [
+          "prepositions"
+        ],
+        "onFail": "Mme Roux lo repite: «Derrière les vélos !».",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Parc de la Tête d'Or, l'embarcadère",
+      "kind": "dialogue",
+      "intro": "Junto a las barcas, un niño de unos ocho años da de comer a los patos. Le enseñas la foto del cartel.",
+      "lines": [
+        {
+          "who": "leo",
+          "fr": "Salut ! Tu es détective ? Pour de vrai ?"
+        },
+        {
+          "who": "leo",
+          "fr": "J'aime beaucoup les chiens. Moi, j'ai un poisson rouge."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale a Léo si ha visto un perro blanco.",
+        "tiles": [
+          "Tu",
+          "as",
+          "vu",
+          "un",
+          "chien",
+          "blanc",
+          "?",
+          "Où",
+          "rouge"
+        ],
+        "answer": "Tu as vu un chien blanc ?",
+        "reply": {
+          "who": "leo",
+          "fr": "Oui ! Un petit chien blanc, avec un collier rouge. Il est parti avec un monsieur."
+        },
+        "wrong": [
+          {
+            "match": "Tu as vu un chien rouge ?",
+            "fr": "Un chien rouge ? Ça n'existe pas ! Tu es drôle."
+          },
+          {
+            "match": "Où tu as vu un chien blanc ?",
+            "fr": "Un chien blanc ? Ici, près des bateaux !"
+          }
+        ],
+        "confused": "Hein ? Je ne comprends pas.",
+        "hint": "Pregunta de sí o no: sujeto + «as vu» + lo que buscas.",
+        "explain": "En francés hablado basta la entonación para preguntar: «Tu as vu un chien blanc ?». Con un niño se usa «tu».",
+        "tags": [
+          "questions",
+          "passe-compose"
+        ],
+        "onFail": "Léo se ríe. Lo preguntas otra vez, bien, y te contesta.",
+        "clue": "leo-rouge",
+        "next": "s5",
+        "accept": [
+          "Tu as vu un chien ?"
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Parc de la Tête d'Or, l'embarcadère",
+      "kind": "document",
+      "intro": "Lees tus notas al lado del cartel. Algo no cuadra.",
+      "doc": {
+        "type": "Tes notes",
+        "text": "Léo a vu un petit chien blanc. Le chien a un collier rouge. Il est parti avec un monsieur."
+      },
+      "doc2": {
+        "type": "Affiche",
+        "text": "Biscotte, petite chienne de 4 ans. Elle est blanche et marron. Elle a un collier bleu."
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de tus notas no encaja con el cartel?",
+        "answer": "Le chien a un collier rouge.",
+        "hint": "Compara los colores.",
+        "explain": "Biscotte lleva un collar azul. El perro que vio Léo lleva uno rojo y se fue con un señor: no es Biscotte.",
+        "tags": [
+          "couleurs"
+        ],
+        "onFail": "Pones el cartel al lado de tus notas: «bleu» y «rouge». No es el mismo perro.",
+        "clue": "pas-biscotte",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Parc de la Tête d'Or, le kiosque à glaces",
+      "kind": "dialogue",
+      "intro": "Un quiosco de helados entre los árboles. La vendedora, Nadia, está aquí desde las diez.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "Bonjour ! Une glace ? Vanille, chocolat, fraise ?"
+        },
+        {
+          "who": "nadia",
+          "fr": "Un chien perdu ? Attendez… montrez-moi la photo."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Vous avez vu ce chien ?",
+          "answer": "Oui ! Ce matin, vers onze heures et quart. Il courait derrière un vélo, vers la roseraie.",
+          "clue": "roseraie"
+        },
+        {
+          "ask": "Il est allé où ?",
+          "answer": "Par là, vers la roseraie. Le jardin des roses, à gauche du grand portail."
+        },
+        {
+          "ask": "Il avait un collier ?",
+          "answer": "Oui, un collier bleu. Je suis sûre."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Où est allée Biscotte ?",
+        "answer": "Vers la roseraie",
+        "options": [
+          "Vers la roseraie",
+          "Vers le lac",
+          "Vers le zoo"
+        ],
+        "hint": "La vendedora señala hacia el jardín de las rosas.",
+        "explain": "«Vers la roseraie»: hacia la rosaleda, el jardín de las rosas. «Vers» indica dirección.",
+        "tags": [
+          "prepositions"
+        ],
+        "onFail": "Nadia señala con el cucurucho: «Là-bas ! La roseraie !».",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Parc de la Tête d'Or, au téléphone avec Simone",
+      "kind": "task",
+      "intro": "Llamas a Simone. «Avant de courir partout, on réfléchit. Dis-moi ce que tu sais».",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero con Simone.",
+        "slots": [
+          {
+            "label": "Biscotte a un collier…",
+            "options": [
+              "bleu",
+              "rouge",
+              "vert"
+            ],
+            "answer": "bleu"
+          },
+          {
+            "label": "Elle est partie à…",
+            "options": [
+              "dix heures",
+              "onze heures",
+              "midi"
+            ],
+            "answer": "onze heures"
+          },
+          {
+            "label": "Elle a couru derrière…",
+            "options": [
+              "un vélo",
+              "un chat",
+              "un bus"
+            ],
+            "answer": "un vélo"
+          },
+          {
+            "label": "Elle est sans doute…",
+            "options": [
+              "dans la roseraie",
+              "avec Léo",
+              "au lac"
+            ],
+            "answer": "dans la roseraie"
+          }
+        ],
+        "hint": "Mira tu Carnet: el cartel, Mme Roux y Nadia.",
+        "explain": "Collar azul, se escapó a las once detrás de una bici y Nadia la vio ir hacia la rosaleda. El perro de Léo era otro.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige contigo cada casilla, despacio.",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Parc de la Tête d'Or, la roseraie",
+      "kind": "dialogue",
+      "intro": "La verja de la rosaleda está cerrada. Un guarda con gorra verde está al lado.",
+      "lines": [
+        {
+          "who": "gardien",
+          "fr": "La roseraie ? C'est fermé depuis midi. Il y a des travaux."
+        },
+        {
+          "who": "gardien",
+          "fr": "Un chien ? Non, je n'ai pas regardé… J'ai fermé la grille très vite."
+        },
+        {
+          "who": "gardien",
+          "fr": "Bon, j'ouvre. Venez avec moi."
+        },
+        {
+          "who": "gardien",
+          "fr": "Oh ! Regardez, là, sous le banc ! Elle dort !"
+        }
+      ],
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la frase para tu informe.",
+        "answer": "Biscotte dort sous le banc de la roseraie.",
+        "hint": "Sujeto + verbo + dónde.",
+        "explain": "Orden básico: sujeto («Biscotte»), verbo («dort») y lugar («sous le banc de la roseraie»). «Sous» significa «debajo de».",
+        "tags": [
+          "prepositions",
+          "ordre"
+        ],
+        "onFail": "El guarda señala: «Biscotte… dort… sous le banc».",
+        "clue": "grille",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Agence Morel, 18 h",
+      "kind": "article",
+      "intro": "Biscotte duerme en brazos de Mme Roux. Solo te falta el informe.",
+      "headline": {
+        "answer": "Biscotte était dans la roseraie",
+        "tiles": [
+          "Biscotte",
+          "était",
+          "dans",
+          "la",
+          "roseraie"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Biscotte a couru derrière un vélo jusqu'à la roseraie.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Biscotte va bien.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "Le gardien a fermé la grille sans regarder.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "Un monsieur a volé Biscotte.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "Mme Roux abraza a Biscotte, que no deja de mover la cola. Al día siguiente aparece en la agencia con una caja de bombones de la place Bellecour.",
+    "discreet": "El informe no dice nada del guarda. Cuando vuelves al parque, M. Petit te saluda desde lejos y te deja pasar por la puerta de servicio.",
+    "indiscreet": "El informe contaba lo de la verja. Mme Roux escribe al ayuntamiento y M. Petit recibe un aviso. Simone: «C'est vrai. Mais c'était utile ?».",
+    "rumour": "Además, el informe hablaba de un hombre que había robado a Biscotte. No era verdad: era el perro de otra persona. Mme Roux pasa una semana con miedo a salir.",
+    "ifClue": {
+      "pas-biscotte": "Gracias a que descartaste el perro de Léo, no perdiste la tarde buscando a un señor que solo paseaba a su perro."
+    }
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "le chien",
+        "el perro"
+      ],
+      [
+        "le collier",
+        "el collar"
+      ],
+      [
+        "perdu",
+        "perdido"
+      ],
+      [
+        "le lac",
+        "el lago"
+      ],
+      [
+        "le parc",
+        "el parque"
+      ],
+      [
+        "courir",
+        "correr"
+      ],
+      [
+        "derrière",
+        "detrás de"
+      ],
+      [
+        "devant",
+        "delante de"
+      ],
+      [
+        "sous",
+        "debajo de"
+      ],
+      [
+        "à côté de",
+        "al lado de"
+      ],
+      [
+        "le vélo",
+        "la bici"
+      ],
+      [
+        "la glace",
+        "el helado"
+      ],
+      [
+        "la grille",
+        "la verja"
+      ],
+      [
+        "le banc",
+        "el banco"
+      ],
+      [
+        "blanc",
+        "blanco"
+      ],
+      [
+        "marron",
+        "marrón"
+      ],
+      [
+        "bleu",
+        "azul"
+      ],
+      [
+        "rouge",
+        "rojo"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "chienne",
+      "perra",
+      "chien"
+    ],
+    [
+      "blanche",
+      "blanca",
+      "blanc"
+    ],
+    [
+      "perdue",
+      "perdida",
+      "perdu"
+    ],
+    [
+      "courait",
+      "corría",
+      "courir"
+    ],
+    [
+      "dort",
+      "duerme",
+      "dormir"
+    ],
+    [
+      "fermé",
+      "cerrado",
+      "fermer"
+    ],
+    [
+      "était",
+      "estaba",
+      "être"
+    ]
+  ]
+}

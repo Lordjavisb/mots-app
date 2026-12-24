@@ -1,0 +1,784 @@
+{
+  "id": "d5-lettre",
+  "level": "C1",
+  "district": "gerland",
+  "role": "detective",
+  "title": "La dernière lettre de Lucien Achard",
+  "premise": "Lucien Achard, el último tipógrafo de Gerland, murió a finales de septiembre de 2025. Su taller, una nave de ladrillo llena de cajas de tipos de plomo, vale ahora una fortuna: un promotor quiere construir viviendas en el solar. Su sobrino Grégoire presenta una carta, escrita a máquina y firmada, en la que Lucien habría aceptado vender. Su sobrina Inès no se la cree. El notario, Maître Perrin, encarga a la Agence Morel una verificación discreta antes de liquidar la herencia.",
+  "grammarTags": [
+    "subjonctif",
+    "conditionnel-passe",
+    "concession",
+    "discours-indirect",
+    "nuance"
+  ],
+  "start": "s1",
+  "compose": [
+    "s10",
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Agence Morel, note pour Maître Perrin",
+    "headline": "Conclusión de la nota",
+    "facts": "¿Qué incluyes en la nota para el notario?",
+    "factsHelp": "Toca para incluir o quitar. La leerán el notario y los dos herederos; solo lo establecido y lo pertinente.",
+    "button": "Entregar la nota",
+    "done": "Entregada",
+    "published": "Tu nota"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "perrin": {
+      "name": "Maître Perrin",
+      "role": "Notario",
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "ines": {
+      "name": "Inès Achard",
+      "role": "Sobrina de Lucien",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "gregoire": {
+      "name": "Grégoire Achard",
+      "role": "Sobrino de Lucien",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    },
+    "marthe": {
+      "name": "Marthe Billon",
+      "role": "Antigua ayudante del taller",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "valmont": {
+      "name": "Claire Valmont",
+      "role": "Directora de proyectos del promotor",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    }
+  },
+  "clues": {
+    "date": {
+      "fr": "La lettre est datée du 12 mars 2025.",
+      "es": "La carta está fechada el 12 de marzo de 2025."
+    },
+    "machine": {
+      "fr": "La lettre a été tapée sur l'Olivetti de l'atelier, restée accessible après la mort de Lucien.",
+      "es": "La carta se escribió con la Olivetti del taller, que siguió accesible tras la muerte de Lucien."
+    },
+    "coeur": {
+      "fr": "La lettre écrit « coeur » sans ligature ; Lucien composait toujours « cœur ».",
+      "es": "La carta escribe «coeur» sin ligadura; Lucien siempre componía «cœur»."
+    },
+    "retraite": {
+      "fr": "La lettre évoque la retraite de Marthe, qui a eu lieu début septembre 2025.",
+      "es": "La carta menciona la jubilación de Marthe, que fue a principios de septiembre de 2025."
+    },
+    "carte": {
+      "fr": "Carte d'adieu de l'atelier : « Pour ton départ, Marthe — septembre 2025 ».",
+      "es": "Tarjeta de despedida del taller: «Para tu despedida, Marthe — septiembre de 2025»."
+    },
+    "valmont-dit": {
+      "fr": "Claire Valmont affirme n'avoir rencontré Grégoire qu'après les obsèques.",
+      "es": "Claire Valmont asegura que no conoció a Grégoire hasta después del funeral."
+    },
+    "agenda": {
+      "fr": "L'agenda de Valmont mentionne un déjeuner avec « G. Achard » le 4 février.",
+      "es": "La agenda de Valmont recoge un almuerzo con «G. Achard» el 4 de febrero."
+    },
+    "memoire": {
+      "fr": "Les derniers mois, Lucien avait des trous de mémoire.",
+      "es": "Los últimos meses, Lucien tenía lagunas de memoria."
+    },
+    "aveu": {
+      "fr": "Grégoire reconnaît avoir tapé la lettre et imité la signature après la mort de Lucien.",
+      "es": "Grégoire reconoce haber escrito la carta e imitado la firma tras la muerte de Lucien."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Étude de Maître Perrin, rue de la République",
+      "kind": "dialogue",
+      "intro": "Un despacho con olor a cera y a papel viejo. El notario coloca la carta en una funda de plástico, como si quemara.",
+      "lines": [
+        {
+          "who": "perrin",
+          "fr": "Je ne vous demande pas de prendre parti. Je vous demande d'établir, autant que faire se peut, si cette lettre émane bien de Lucien Achard."
+        },
+        {
+          "who": "perrin",
+          "fr": "Si elle est authentique, sa volonté s'impose, quoi qu'en pense sa nièce. Si elle ne l'est pas, les conséquences seront d'un tout autre ordre."
+        },
+        {
+          "who": "perrin",
+          "fr": "J'insiste sur la discrétion : c'est une famille, avant d'être un dossier."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Quelle est exactement la mission confiée par le notaire ?",
+        "answer": "Vérifier l'authenticité de la lettre sans prendre parti",
+        "options": [
+          "Vérifier l'authenticité de la lettre sans prendre parti",
+          "Aider Inès à empêcher la vente de l'atelier",
+          "Négocier un meilleur prix avec le promoteur"
+        ],
+        "hint": "«Je ne vous demande pas de prendre parti».",
+        "explain": "El notario pide establecer si la carta es auténtica, sin tomar partido por ninguno de los sobrinos. «Autant que faire se peut» significa «en la medida de lo posible».",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Maître Perrin repite, despacio: «Établir les faits. Rien de plus».",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Étude de Maître Perrin",
+      "kind": "document",
+      "intro": "Lees la carta. Está escrita a máquina, con la firma de Lucien a pluma.",
+      "doc": {
+        "type": "Lettre attribuée à Lucien Achard",
+        "text": "Lyon, le 12 mars 2025\nMon cher Grégoire,\nJe me fais vieux, et l'atelier me pèse. Depuis que Marthe a pris sa retraite, je n'ai plus le coeur à composer seul.\nSi M. Valmont maintient son offre, j'accepte de lui vendre le bâtiment. Je te charge de conclure à ma place, le moment venu.\nTon oncle qui t'embrasse,\nLucien"
+      },
+      "highlights": [
+        {
+          "text": "Lyon, le 12 mars 2025",
+          "clue": "date"
+        },
+        {
+          "text": "je n'ai plus le coeur à composer seul.",
+          "clue": "coeur"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tu primera nota de lectura.",
+        "sentence": "D'après cette lettre, Lucien ___ accepté la vente six mois avant sa mort.",
+        "answer": "aurait",
+        "options": [
+          "aurait",
+          "avait",
+          "ait",
+          "aura"
+        ],
+        "tr": "Según esta carta, Lucien habría aceptado la venta seis meses antes de su muerte.",
+        "hint": "Un hecho no comprobado, presentado con distancia: el condicional de la prensa y de los informes.",
+        "explain": "El condicional pasado («aurait accepté») presenta un hecho como no confirmado, con reserva. Es el uso habitual en informes y prensa: «selon cette lettre, il aurait accepté».",
+        "tags": [
+          "conditionnel-passe"
+        ],
+        "onFail": "Simone, por teléfono: «Conditionnel. Tant qu'on n'a rien prouvé, on prend ses distances».",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Atelier Achard, rue de Gerland",
+      "kind": "dialogue",
+      "intro": "La nave está helada. Inès Achard te enseña las cajas de tipos, los cajones etiquetados a mano, la vieja Olivetti sobre un banco de trabajo.",
+      "lines": [
+        {
+          "who": "ines",
+          "fr": "Mon oncle aurait préféré voir l'atelier brûler plutôt que de le voir vendu à un promoteur. Il le répétait à qui voulait l'entendre."
+        },
+        {
+          "who": "ines",
+          "fr": "Je ne prétends pas que Grégoire soit un faussaire. Je dis seulement que cette lettre ne ressemble pas à Lucien."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Sur quelle machine la lettre a-t-elle été tapée ?",
+          "answer": "Sur cette Olivetti, sans aucun doute : le « e » est un peu décalé, comme sur la lettre. Mais tout le monde avait accès à l'atelier après sa mort. Grégoire avait un double des clés.",
+          "clue": "machine"
+        },
+        {
+          "ask": "Qu'est-ce qui ne ressemble pas à votre oncle ?",
+          "answer": "Lisez « coeur ». Lucien était typographe. Il n'aurait jamais écrit « coeur » sans le o et le e liés. Il nous reprenait, enfants, quand on l'écrivait mal.",
+          "clue": "coeur"
+        },
+        {
+          "ask": "Votre oncle allait-il bien, ces derniers mois ?",
+          "answer": "… Il oubliait des choses. Des noms, parfois des rendez-vous. Je préférerais que cela ne sorte pas de la famille.",
+          "clue": "memoire"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Pourquoi la graphie « coeur » est-elle un indice ?",
+        "answer": "Parce qu'un typographe comme Lucien utilisait toujours la ligature œ",
+        "options": [
+          "Parce qu'un typographe comme Lucien utilisait toujours la ligature œ",
+          "Parce que l'Olivetti ne permet pas de taper la lettre o",
+          "Parce que Lucien ne connaissait pas ce mot"
+        ],
+        "hint": "Piensa en el oficio de Lucien.",
+        "explain": "La ligadura «œ» es la grafía correcta de «cœur». Una máquina de escribir no siempre la tiene, pero un tipógrafo maniático la habría compuesto o corregido a mano. Es un indicio, no una prueba: por sí solo no basta.",
+        "tags": [
+          "nuance"
+        ],
+        "onFail": "Inès te enseña un cajón: las piezas «œ» y «Œ», gastadas de tanto uso.",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Croix-Rousse, chez Marthe Billon",
+      "kind": "dialogue",
+      "intro": "Marthe trabajó treinta años con Lucien. Sirve el té en tazas desparejadas y te enseña una tarjeta enmarcada sobre el aparador.",
+      "lines": [
+        {
+          "who": "marthe",
+          "fr": "Lucien ? Il était têtu comme une mule, et adorable avec ça."
+        },
+        {
+          "who": "marthe",
+          "fr": "Cette carte, c'est l'atelier qui me l'a offerte pour mon départ. Lucien l'avait composée lui-même, au plomb : la dernière qu'il ait faite."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale cuándo se jubiló exactamente.",
+        "tiles": [
+          "Quand",
+          "avez-vous",
+          "pris",
+          "votre",
+          "retraite",
+          "exactement",
+          "?",
+          "Pourquoi",
+          "si"
+        ],
+        "answer": "Quand avez-vous pris votre retraite exactement ?",
+        "reply": {
+          "who": "marthe",
+          "fr": "Début septembre 2025. Deux semaines avant qu'il nous quitte. Il disait que c'était moi qui partais la première, pour une fois."
+        },
+        "wrong": [
+          {
+            "match": "Pourquoi avez-vous pris votre retraite ?",
+            "fr": "Parce que j'avais soixante-sept ans et des mains qui tremblent, jeune homme… ou jeune femme. Mais ce n'est pas ce que vous voulez savoir, n'est-ce pas ?"
+          },
+          {
+            "match": "Pourquoi avez-vous pris votre retraite exactement ?",
+            "fr": "Exactement ? Parce que j'avais soixante-sept ans et des mains qui tremblent. Mais ce n'est pas ce que vous voulez savoir, n'est-ce pas ?"
+          }
+        ],
+        "hint": "Necesitas una fecha: «Quand» + passé composé con inversión.",
+        "explain": "«Quand avez-vous pris votre retraite ?» pide una fecha concreta. La respuesta es clave: si Marthe se jubiló en septiembre de 2025, una carta de marzo de 2025 no puede hablar de su jubilación en pasado.",
+        "tags": [
+          "questions",
+          "passe-compose"
+        ],
+        "onFail": "Marthe responde a lo que preguntas, no a lo que quieres saber. Lo reformulas y te da la fecha.",
+        "clue": "retraite",
+        "next": "s5",
+        "accept": [
+          "Quand avez-vous pris votre retraite ?"
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Chez Marthe Billon",
+      "kind": "document",
+      "intro": "Comparas la carta con la tarjeta de despedida.",
+      "doc": {
+        "type": "Lettre attribuée à Lucien (extrait)",
+        "text": "Lyon, le 12 mars 2025. Je me fais vieux, et l'atelier me pèse. Depuis que Marthe a pris sa retraite, je n'ai plus le coeur à composer seul. Si M. Valmont maintient son offre, j'accepte de lui vendre le bâtiment."
+      },
+      "doc2": {
+        "type": "Carte composée au plomb",
+        "text": "Pour ton départ, Marthe,\ntrente ans de cœur à l'ouvrage.\nL'atelier Achard, septembre 2025."
+      },
+      "highlights": [
+        {
+          "text": "L'atelier Achard, septembre 2025.",
+          "clue": "carte"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase no pudo escribirse en la fecha que lleva la carta?",
+        "answer": "Depuis que Marthe a pris sa retraite, je n'ai plus le coeur à composer seul.",
+        "hint": "Compara las fechas. Y fíjate en cómo escribe Lucien «cœur» en la tarjeta.",
+        "explain": "En marzo de 2025, Lucien no podía escribir «depuis que Marthe a pris sa retraite»: Marthe se jubiló en septiembre de 2025. La carta se redactó después, probablemente tras la muerte de Lucien. Y en la tarjeta, compuesta por él, «cœur» lleva ligadura.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Marthe pone el dedo en la fecha de la tarjeta: «Septembre. Pas mars».",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Bureaux de Valmont Immobilier, Confluence",
+      "kind": "dialogue",
+      "intro": "Una oficina de cristal sobre la Saona. Claire Valmont, directora de proyectos e hija del fundador, te recibe con una sonrisa de quince segundos exactos.",
+      "lines": [
+        {
+          "who": "valmont",
+          "fr": "Notre offre sur l'atelier Achard est publique et parfaitement légale."
+        },
+        {
+          "who": "valmont",
+          "fr": "M. Grégoire Achard ? Je l'ai rencontré pour la première fois après les obsèques de son oncle, quand il nous a contactés avec cette lettre. Pas avant."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Votre père connaissait-il Lucien Achard ?",
+          "answer": "Ils se sont vus une fois, il y a deux ans. M. Achard l'a mis à la porte en dix minutes. Mon père en rit encore."
+        },
+        {
+          "ask": "Qui a fixé le prix proposé ?",
+          "answer": "Nous, sur la base d'une estimation indépendante. Je peux vous la transmettre, si cela vous rassure."
+        },
+        {
+          "ask": "Vous n'aviez jamais parlé à Grégoire avant le décès ?",
+          "answer": "Jamais. Je vous l'ai dit.",
+          "clue": "valmont-dit"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de tu nota.",
+        "sentence": "Bien que Mme Valmont le ___, il est possible qu'elle ait rencontré Grégoire plus tôt.",
+        "answer": "nie",
+        "options": [
+          "nie",
+          "nier",
+          "niait",
+          "niera"
+        ],
+        "tr": "Aunque la Sra. Valmont lo niegue, es posible que conociera a Grégoire antes.",
+        "hint": "«Bien que» exige subjuntivo.",
+        "explain": "«Bien que» + subjuntivo: «bien qu'elle le nie». También «il est possible que» rige subjuntivo («qu'elle ait rencontré»).",
+        "tags": [
+          "subjonctif",
+          "concession"
+        ],
+        "onFail": "Simone: «Bien que… subjonctif. Toujours».",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Chez toi, le soir",
+      "kind": "task",
+      "intro": "Una antigua empleada de Valmont ha enviado a Simone una captura de la agenda de Claire Valmont de febrero. Simone te deja un mensaje de voz.",
+      "voicemail": {
+        "who": "simone",
+        "label": "Messagerie · 1 nouveau message",
+        "time": "Mardi, 19 h 02",
+        "fr": "C'est Simone. J'ai reçu la capture. Mardi 4 février, treize heures, « déjeuner G. Achard, Brasserie Georges ». Presque huit mois avant la mort de Lucien, donc. Attention : une capture, ça se fabrique aussi. Je vais demander à la brasserie s'ils gardent leurs réservations. Ne dis rien à personne pour l'instant."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "Selon l'agenda, Claire Valmont a déjeuné avec G. Achard le 4 ___.",
+        "answer": "février",
+        "accept": [
+          "fevrier"
+        ],
+        "tr": "Según la agenda, Claire Valmont comió con G. Achard el 4 de febrero.",
+        "hint": "El mes de la comida que aparece en la agenda.",
+        "explain": "El 4 de febrero, ocho meses antes de la muerte de Lucien. Si se confirma, Claire Valmont ha mentido. Simone recuerda que una captura también puede falsificarse: hay que contrastarla.",
+        "tags": [
+          "ecoute"
+        ],
+        "onFail": "Vuelves a escuchar: «mardi 4 février».",
+        "clue": "agenda",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Agence Morel, mercredi",
+      "kind": "task",
+      "intro": "La brasserie conserva sus reservas: «Valmont, 2 couverts (avec M. Achard), 4 février, 13 h». Simone despeja la pizarra.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero antes de la reunión con el notario.",
+        "slots": [
+          {
+            "label": "La lettre a été rédigée…",
+            "options": [
+              "après le départ de Marthe",
+              "le 12 mars 2025",
+              "avant le départ de Marthe"
+            ],
+            "answer": "après le départ de Marthe"
+          },
+          {
+            "label": "Elle a été tapée…",
+            "options": [
+              "sur l'Olivetti de l'atelier",
+              "chez Valmont",
+              "par Marthe"
+            ],
+            "answer": "sur l'Olivetti de l'atelier"
+          },
+          {
+            "label": "Qui avait accès à l'atelier et intérêt à la vente ?",
+            "options": [
+              "Grégoire",
+              "Inès",
+              "Marthe"
+            ],
+            "answer": "Grégoire"
+          },
+          {
+            "label": "Que prouve le déjeuner du 4 février ?",
+            "options": [
+              "Que Valmont a menti sur ses contacts avec Grégoire",
+              "Que Lucien voulait vendre",
+              "Que la lettre est authentique"
+            ],
+            "answer": "Que Valmont a menti sur ses contacts avec Grégoire"
+          }
+        ],
+        "hint": "Repasa la fecha de la tarjeta, la Olivetti, las llaves y la agenda.",
+        "explain": "La carta menciona la jubilación de Marthe (principios de septiembre de 2025): no puede ser de marzo. Se tecleó en la Olivetti del taller, al que Grégoire tenía acceso. El almuerzo de febrero no prueba la falsificación, pero demuestra que Valmont mintió sobre la relación con Grégoire.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige contigo: «Le déjeuner ne prouve pas le faux. Il prouve un mensonge. Ce n'est pas la même chose».",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Étude de Maître Perrin",
+      "kind": "dialogue",
+      "intro": "El notario ha convocado a Grégoire. Le pones delante la tarjeta de Marthe y la reserva de la brasserie.",
+      "lines": [
+        {
+          "who": "gregoire",
+          "fr": "Vous n'allez tout de même pas me reprocher d'avoir déjeuné avec quelqu'un."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale cómo pudo Lucien escribir en marzo sobre una jubilación que tuvo lugar en septiembre.",
+        "tiles": [
+          "Comment",
+          "votre",
+          "oncle",
+          "aurait-il",
+          "pu",
+          "écrire",
+          "en",
+          "mars",
+          "ce",
+          "qui",
+          "s'est",
+          "passé",
+          "en",
+          "septembre",
+          "?",
+          "Pourquoi",
+          "avez-vous",
+          "écrit"
+        ],
+        "answer": "Comment votre oncle aurait-il pu écrire en mars ce qui s'est passé en septembre ?",
+        "reply": {
+          "who": "gregoire",
+          "fr": "… Il voulait vendre. Il me l'avait dit, cent fois, mais il n'a jamais voulu l'écrire. Après sa mort, j'ai pris la machine, j'ai écrit ce qu'il aurait dû écrire, et j'ai imité sa signature. Je n'ai rien inventé. J'ai seulement… mis par écrit."
+        },
+        "wrong": [
+          {
+            "match": "Pourquoi avez-vous écrit en mars ce qui s'est passé en septembre ?",
+            "fr": "Moi ? Je n'ai rien écrit du tout. C'est la lettre de mon oncle, et je ne vois pas de quoi vous parlez."
+          }
+        ],
+        "hint": "Usa el condicional pasado («aurait-il pu») para señalar la imposibilidad sin acusarle directamente.",
+        "explain": "«Comment aurait-il pu…?» (condicional pasado de «pouvoir») subraya que el hecho es imposible y deja que el interlocutor saque la conclusión. Acusarle directamente con «Pourquoi avez-vous écrit…?» le permite negar.",
+        "tags": [
+          "questions",
+          "conditionnel-passe"
+        ],
+        "onFail": "Grégoire niega. Reformulas la pregunta poniendo la contradicción por delante y se derrumba.",
+        "clue": "aveu",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Agence Morel",
+      "kind": "task",
+      "intro": "Redactas la nota para Maître Perrin. Primero, el párrafo central.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena el párrafo central de la nota.",
+        "tiles": [
+          "Si la lettre a bien été tapée sur la machine de l'atelier,",
+          "elle ne saurait pour autant dater du 12 mars 2025,",
+          "dans la mesure où elle évoque le départ à la retraite de Mme Billon, intervenu en septembre de la même année ;",
+          "M. Grégoire Achard a d'ailleurs reconnu l'avoir rédigée après le décès de son oncle."
+        ],
+        "answer": "Si la lettre a bien été tapée sur la machine de l'atelier, elle ne saurait pour autant dater du 12 mars 2025, dans la mesure où elle évoque le départ à la retraite de Mme Billon, intervenu en septembre de la même année ; M. Grégoire Achard a d'ailleurs reconnu l'avoir rédigée après le décès de son oncle.",
+        "hint": "Concesión («si… bien»), conclusión, justificación («dans la mesure où») y, al final, el dato que lo confirma («d'ailleurs»).",
+        "explain": "«Si la lettre a bien été tapée…» tiene aquí valor concesivo (es cierto que…), reforzado por «pour autant» (no por ello). «Ne saurait» es un condicional formal equivalente a «ne peut pas». «Dans la mesure où» introduce la justificación, y «d'ailleurs» añade un argumento que refuerza la conclusión.",
+        "tags": [
+          "connecteurs",
+          "registre"
+        ],
+        "onFail": "Simone reordena: «D'abord ce qu'on concède, puis ce qu'on conclut, puis pourquoi, puis la confirmation».",
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Agence Morel",
+      "kind": "task",
+      "intro": "La declaración de Grégoire, en estilo indirecto.",
+      "doc": {
+        "type": "Tes notes",
+        "text": "Grégoire Achard : « J'ai écrit ce qu'il aurait dû écrire. »"
+      },
+      "gate": {
+        "type": "gap",
+        "kicker": "Redacción",
+        "prompt": "Pasa la cita a estilo indirecto.",
+        "sentence": "M. Grégoire Achard a déclaré qu'il avait écrit ce que son oncle ___ dû écrire.",
+        "answer": "aurait",
+        "options": [
+          "aurait",
+          "avait",
+          "ait",
+          "aura"
+        ],
+        "tr": "El Sr. Grégoire Achard declaró que había escrito lo que su tío tendría que haber escrito.",
+        "hint": "El condicional pasado de la cita no cambia en estilo indirecto.",
+        "explain": "En estilo indirecto en pasado, el passé composé pasa a pluscuamperfecto («avait écrit»), pero el condicional pasado se mantiene («aurait dû»). La forma literaria «eût dû» (condicional pasado, segunda forma) también sería correcta, pero no encaja en una nota notarial actual.",
+        "tags": [
+          "discours-indirect",
+          "conditionnel-passe"
+        ],
+        "onFail": "Simone tacha «avait»: «Le conditionnel passé ne bouge pas».",
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Agence Morel",
+      "kind": "article",
+      "intro": "Falta la conclusión y decidir qué entra. La nota la leerán el notario y los dos herederos.",
+      "headline": {
+        "answer": "La lettre attribuée à Lucien Achard a été rédigée après sa mort",
+        "tiles": [
+          "La",
+          "lettre",
+          "attribuée",
+          "à",
+          "Lucien",
+          "Achard",
+          "a",
+          "été",
+          "rédigée",
+          "après",
+          "sa",
+          "mort"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "La lettre évoque un événement de septembre 2025 alors qu'elle est datée de mars 2025.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "M. Grégoire Achard a reconnu avoir tapé la lettre et imité la signature après le décès.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "Mme Valmont a déjeuné avec M. Grégoire Achard le 4 février 2025, contrairement à ce qu'elle a déclaré.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Dans ses derniers mois, Lucien Achard souffrait de troubles de la mémoire.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Valmont Immobilier a commandé la fausse lettre à M. Grégoire Achard.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "Maître Perrin declara la carta sin valor y sigue adelante con la herencia sin tenerla en cuenta. Un mes después, Inès te invita al taller: ha compuesto a mano, con los tipos de Lucien, una tarjeta para la agencia: «Merci, de tout cœur», con la «œ» bien compuesta.",
+    "discreet": "La nota no menciona la salud de Lucien. Inès lo agradece sin decirlo: te pide que vuelvas cuando quieras, «pour voir l'atelier vivant».",
+    "indiscreet": "La nota mencionaba las lagunas de memoria de Lucien. El abogado de Grégoire se agarra a ese detalle para insinuar que la verdadera voluntad de Lucien era confusa, y la sucesión se alarga meses. Inès no te lo reprocha. Simone sí: «Ce n'était pas la question posée».",
+    "rumour": "Además, la nota acusaba a Valmont Immobilier de haber encargado la falsificación. Nada lo probaba. La empresa amenaza con una demanda por difamación y la agencia tiene que rectificar por escrito ante el notario.",
+    "ifClue": {
+      "coeur": "Maître Perrin subraya «coeur» en su copia: «Le détail qui aurait dû suffire à me mettre en doute»."
+    }
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "la succession",
+        "la sucesión, la herencia"
+      ],
+      [
+        "le notaire",
+        "el notario"
+      ],
+      [
+        "le faussaire",
+        "el falsificador"
+      ],
+      [
+        "la ligature",
+        "la ligadura"
+      ],
+      [
+        "le typographe",
+        "el tipógrafo"
+      ],
+      [
+        "le promoteur",
+        "el promotor inmobiliario"
+      ],
+      [
+        "les obsèques",
+        "el funeral"
+      ],
+      [
+        "autant que faire se peut",
+        "en la medida de lo posible"
+      ],
+      [
+        "prendre parti",
+        "tomar partido"
+      ],
+      [
+        "bien que",
+        "aunque"
+      ],
+      [
+        "dans la mesure où",
+        "en la medida en que, puesto que"
+      ],
+      [
+        "ne saurait",
+        "no podría (formal)"
+      ],
+      [
+        "d'ailleurs",
+        "por otra parte, además"
+      ],
+      [
+        "il aurait dû",
+        "habría debido"
+      ],
+      [
+        "reprocher",
+        "reprochar"
+      ],
+      [
+        "le décès",
+        "el fallecimiento"
+      ],
+      [
+        "intervenir",
+        "producirse, tener lugar"
+      ],
+      [
+        "contrairement à",
+        "al contrario de"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "rédigée",
+      "redactada",
+      "rédiger"
+    ],
+    [
+      "attribuée",
+      "atribuida",
+      "attribuer"
+    ],
+    [
+      "nie",
+      "niegue",
+      "nier"
+    ],
+    [
+      "aurait",
+      "habría",
+      "avoir"
+    ],
+    [
+      "saurait",
+      "sabría, podría",
+      "savoir"
+    ],
+    [
+      "intervenu",
+      "producido",
+      "intervenir"
+    ],
+    [
+      "tapée",
+      "tecleada",
+      "taper"
+    ],
+    [
+      "composée",
+      "compuesta",
+      "composer"
+    ]
+  ]
+}
