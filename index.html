@@ -571,6 +571,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .tf-tabs:has(.tf-tab:only-child) .tf-tab{flex:0 1 auto}
 .tfolder .folder-body{border-radius:18px;margin-top:-1px}
 .tfolder .folder-body.first-active{border-top-left-radius:0}
+.tf-tabs.levels{padding-right:0;gap:4px}
+.tf-tabs.levels .tf-tab{max-width:none;padding-left:0;padding-right:0;text-align:center}
 .tfolder.folder-lyon .folder-body{background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 290'%3E%3Cpath d='M58 -4C96 52 72 104 118 146S150 226 172 272L176 294' fill='none' stroke='%23C6D4DF' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M304 -4C256 56 244 118 234 166S200 238 174 272' fill='none' stroke='%23C6D4DF' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E") right -40px bottom -40px/190px auto no-repeat}
 </style>
 </head>
@@ -1402,7 +1404,7 @@ async function renderHome() {
     try { await ensureLessons(null); if (S.view === 'home') drawHome(); } catch (e) { /* sin conexión: el expediente sigue disponible */ }
   }
 }
-/* Carpeta de formación: una pestaña por nivel (el actual y los siguientes); cada una abre su mapa */
+/* Carpeta de formación: una pestaña por nivel del curso; cada una abre su mapa */
 function levelInfo(lv) {
   const P = loadProgress();
   for (const f of lv.units) {
@@ -1418,13 +1420,12 @@ function studyFolderHtml() {
   if (!L.index || L.course !== S.lang) return `${label}<div class="tfolder"><div class="folder-body"><p class="folder-meta">Lecciones, repaso de errores y vocabulario.</p>
       <button type="button" class="btn-ghost" data-home="study">Abrir las lecciones</button></div></div>`;
   const lvls = L.index.levels, cur = Math.max(0, lvls.findIndex(l => l.id === L.level));
-  let from = Math.min(cur, Math.max(0, lvls.length - 3));
-  const tabs = lvls.slice(from, from + 3);
+  const tabs = lvls;
   if (!tabs.some(l => l.id === S.studyFront)) S.studyFront = lvls[cur].id;
   const front = tabs.find(l => l.id === S.studyFront) || tabs[0];
   const info = levelInfo(front), firstActive = tabs[0] === front;
   return `${label}<div class="tfolder">
-      <div class="tf-tabs" role="tablist" aria-label="Niveles">
+      <div class="tf-tabs levels" role="tablist" aria-label="Niveles">
         ${tabs.map(l => `<button type="button" role="tab" class="tf-tab${l === front ? ' active' : ''}" aria-selected="${l === front}" ${l === front ? '' : `data-sfront="${esc(l.id)}"`} aria-label="${esc(l.id)}, ${esc(l.name)}">${esc(l.id)}</button>`).join('')}
       </div>
       <div class="folder-body${firstActive ? ' first-active' : ''}" role="tabpanel">
