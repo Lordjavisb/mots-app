@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#EDEFEA">
+<meta name="theme-color" content="#DDE1D9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Mots</title>
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Archivo:wdth,wght@62..125,400..700&family=Amiri:wght@400;700&display=swap">
 <style>
-:root{--ground:#EDEFEA;--surface:#FAFBF8;--ink:#1B2333;--muted:#596170;--line:#D3D8D0;--accent:#1F3F94;--accent-soft:#E3E8F4;--chip-line:#BFC6BD;--seg:#DFE3DC;--pen:#1F3F94;--mark:#F4DB3A;--mark-soft:#FBF0A6;--red:#B8322A;--river:#A9BFCF;--rule:#1B2333;--hair:rgba(27,35,51,.09);--hair2:rgba(27,35,51,.16);--lift:0 1px 2px rgba(27,35,51,.04),0 8px 24px rgba(27,35,51,.06)}
+:root{--ground:#DDE1D9;--surface:#FCFDFB;--ink:#1B2333;--muted:#596170;--line:#D3D8D0;--accent:#1F3F94;--accent-soft:#E3E8F4;--chip-line:#BFC6BD;--seg:#DFE3DC;--pen:#1F3F94;--mark:#F4DB3A;--mark-soft:#FBF0A6;--red:#B8322A;--river:#A9BFCF;--rule:#1B2333;--hair:rgba(27,35,51,.09);--hair2:rgba(27,35,51,.16);--lift:0 1px 2px rgba(27,35,51,.07),0 8px 22px rgba(27,35,51,.09)}
 :root[data-lang="ar"]{--accent-soft:#E3EEE8}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -134,6 +134,8 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:rgba(250,251,248
 .doc{background:#FFFFFF}
 .doc-text{font-family:'Newsreader',Georgia,serif;font-size:20px;line-height:1.5;margin:8px 0 0}
 .w{cursor:pointer;border-radius:4px;-webkit-touch-callout:none}
+.app [lang^=fr]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.app [lang^=fr] input,.app [lang^=fr] textarea{-webkit-user-select:text;user-select:text}
 .w:active,.w.w-on{background:var(--mark-soft)}
 .chapter{margin:4px 0 14px;padding:14px 0 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair2)}
 .ch-title{font:600 24px/1.2 'Newsreader',Georgia,serif;margin:0}
@@ -535,7 +537,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .tfolder{margin-top:10px}
 .tfolder .btn-primary{margin-top:0;width:100%}
 .tf-tabs{display:flex;align-items:flex-end;gap:5px;padding-right:18px}
-.tf-tab{flex:1 1 0;min-width:0;max-width:62%;height:36px;margin:0;padding:7px 14px 0;border:0;border-radius:12px 12px 0 0;background:#E2E6DF;color:var(--muted);font:600 14px 'Newsreader',Georgia,serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.tf-tab{flex:1 1 0;min-width:0;max-width:62%;height:36px;margin:0;padding:7px 14px 0;border:0;border-radius:12px 12px 0 0;background:#ECEEE9;color:var(--muted);font:600 14px 'Newsreader',Georgia,serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .tf-tab.active{height:42px;padding-top:9px;background:var(--surface);color:var(--ink);font-size:16px;cursor:default;position:relative;z-index:1}
 .tf-tab:focus-visible{outline:3px solid var(--pen);outline-offset:-3px}
 .tf-tabs:has(.tf-tab:only-child) .tf-tab{flex:0 1 auto}
@@ -1514,13 +1516,13 @@ function wpopHtml() {
       <button type="button" class="btn-link" data-wp="dict">Diccionario</button>
     </div>`;
 }
-function placeWpop() { /* centrado en pantalla por CSS */ }
-async function openWordPop(span) {
+async function openWordPop(word, anchor) {
   closeWordPop();
-  const w = cleanWord(span.dataset.w);
-  WP.el = $('#wpop'); WP.word = w; WP.res = GLOSS.has(w) ? GLOSS.get(w) : undefined; WP.anchor = span;
-  span.classList.add('w-on');
-  WP.el.innerHTML = wpopHtml(); WP.el.hidden = false; placeWpop(span);
+  const w = cleanWord(word);
+  if (!w) return;
+  WP.el = $('#wpop'); WP.word = w; WP.res = GLOSS.has(w) ? GLOSS.get(w) : undefined; WP.anchor = anchor || null;
+  if (anchor) anchor.classList.add('w-on');
+  WP.el.innerHTML = wpopHtml(); WP.el.hidden = false;
   if (WP.res !== undefined) return;
   const ctl = new AbortController(); WP.ctl = ctl;
   const timer = setTimeout(() => ctl.abort(), 12000);
@@ -1528,7 +1530,7 @@ async function openWordPop(span) {
   try { r = await quickGloss(w, ctl.signal); } catch (e) { r = null; }
   clearTimeout(timer);
   if (WP.ctl !== ctl || WP.el.hidden) return;
-  WP.res = r; WP.el.innerHTML = wpopHtml(); placeWpop(span);
+  WP.res = r; WP.el.innerHTML = wpopHtml();
 }
 function closeWordPop() {
   if (WP.ctl) WP.ctl.abort(), WP.ctl = null;
@@ -1552,19 +1554,57 @@ $('#wpop').addEventListener('click', async e => {
   }
 });
 /* Tocar o mantener pulsada una palabra abre el recuadro; se cierra al tocar fuera, desplazarse o con Escape */
-const LP = { t: null, fired: false };
+/* Palabra bajo el dedo en cualquier texto francés (lang="fr"), esté o no preparada para tocarse */
+const WORD_G = /[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*/g;
+function frZone(el) {
+  const z = el && el.closest && el.closest('[lang]');
+  return z && /^fr/i.test(z.getAttribute('lang')) && !el.closest('#wpop,input,textarea,[contenteditable]') ? z : null;
+}
+function wordAt(x, y) {
+  let node, off;
+  if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(x, y); if (!c) return null; node = c.offsetNode; off = c.offset; }
+  else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (!r) return null; node = r.startContainer; off = r.startOffset; }
+  else return null;
+  if (!node || node.nodeType !== 3 || !frZone(node.parentElement)) return null;
+  const t = node.textContent;
+  WORD_G.lastIndex = 0;
+  let m;
+  while ((m = WORD_G.exec(t))) {
+    if (off < m.index || off > m.index + m[0].length) continue;
+    const rg = document.createRange(); rg.setStart(node, m.index); rg.setEnd(node, m.index + m[0].length);
+    const hit = [...rg.getClientRects()].some(q => x >= q.left - 6 && x <= q.right + 6 && y >= q.top - 6 && y <= q.bottom + 6);
+    return hit ? m[0] : null;
+  }
+  return null;
+}
+const LP = { t: null, fired: false, x: 0, y: 0 };
 document.addEventListener('pointerdown', e => {
-  const w = e.target.closest('[data-w]');
   LP.fired = false; clearTimeout(LP.t);
-  if (w) LP.t = setTimeout(() => { LP.fired = true; openWordPop(w); }, 450);
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (!frZone(e.target)) return;
+  LP.x = e.clientX; LP.y = e.clientY;
+  /* Mantener pulsado: funciona también sobre botones y opciones en francés */
+  LP.t = setTimeout(() => {
+    const sp = e.target.closest('[data-w]');
+    const w = sp ? sp.dataset.w : wordAt(LP.x, LP.y);
+    if (w) { LP.fired = true; openWordPop(w, sp); }
+  }, 480);
 }, true);
+document.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - LP.x, e.clientY - LP.y) > 10) clearTimeout(LP.t); }, true);
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => clearTimeout(LP.t), true));
 document.addEventListener('click', e => {
-  const w = e.target.closest('[data-w]');
-  if (w) { e.stopPropagation(); e.preventDefault(); if (!LP.fired) openWordPop(w); LP.fired = false; return; }
-  if (!e.target.closest('#wpop') && WP.el && !WP.el.hidden) closeWordPop();
+  if (LP.fired) { e.stopPropagation(); e.preventDefault(); LP.fired = false; return; }
+  const inPop = e.target.closest('#wpop');
+  const sp = e.target.closest('[data-w]');
+  if (sp) { e.stopPropagation(); e.preventDefault(); openWordPop(sp.dataset.w, sp); return; }
+  /* Toque corto sobre texto francés que no sea un control */
+  if (!inPop && frZone(e.target) && !e.target.closest('button,a,label,select,[role=button],[data-hl],[data-sent]')) {
+    const w = wordAt(e.clientX, e.clientY);
+    if (w) { e.stopPropagation(); e.preventDefault(); openWordPop(w, null); return; }
+  }
+  if (!inPop && WP.el && !WP.el.hidden) closeWordPop();
 }, true);
-document.addEventListener('contextmenu', e => { if (e.target.closest('[data-w]')) e.preventDefault(); });
+document.addEventListener('contextmenu', e => { if (frZone(e.target)) e.preventDefault(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWordPop(); });
 /* Palabras sueltas pulsables en cualquier texto francés */
 const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*)/;
@@ -3200,11 +3240,12 @@ function spotText(sc, g) {
     return `<span class="${cls}" ${checked ? '' : `role="button" tabindex="0" data-sent="${k}"`}>${esc(x.s)}</span>`;
   }).join('');
 }
+const looksEs = t => /[¿¡ñáíóú]|\b(?:el|los|las|del|y|con|por|una|esta|qué|cómo|dónde|cuándo|pregúntale|construye|completa|ordena|escucha|pasa|sales|enséñale|según|frase)\b/i.test(t);
 function gateHtml(g) {
   if (!C.gate) C.gate = gateInit(g);
   const st = C.gate, checked = st.result !== null;
   const sc0 = curScene();
-  let html = `<div class="gate"><p class="kicker" style="margin-top:0">${esc(g.kicker || GATE_KICKER[g.type] || 'Comprensión')}</p><p class="l-label" lang="fr">${esc(g.prompt)}</p>`;
+  let html = `<div class="gate"><p class="kicker" style="margin-top:0">${esc(g.kicker || GATE_KICKER[g.type] || 'Comprensión')}</p><p class="l-label" lang="${looksEs(g.prompt) ? 'es' : 'fr'}">${esc(g.prompt)}</p>`;
   if (g.sentence) html += `<p class="l-sentence" lang="fr">${blankify(g.sentence, checked ? g.answer : null)}</p>`;
   if (g.source) html += `<p class="l-source" lang="fr">${esc(g.source)}</p>`;
   if (g.type === 'spot') {
