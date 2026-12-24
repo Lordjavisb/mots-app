@@ -15,13 +15,12 @@
 :root{--ground:#DDE1D9;--surface:#FCFDFB;--ink:#1B2333;--muted:#596170;--line:#D3D8D0;--accent:#1F3F94;--accent-soft:#E3E8F4;--chip-line:#BFC6BD;--seg:#DFE3DC;--pen:#1F3F94;--mark:#F4DB3A;--mark-soft:#FBF0A6;--red:#B8322A;--river:#A9BFCF;--rule:#1B2333;--hair:rgba(27,35,51,.09);--hair2:rgba(27,35,51,.16);--lift:0 1px 2px rgba(27,35,51,.07),0 8px 22px rgba(27,35,51,.09)}
 :root[data-lang="ar"]{--accent-soft:#E3EEE8}
 *{box-sizing:border-box}
-/* Fondos pintados: uno por idioma en el escritorio; en la pantalla de idiomas se funden los dos */
+/* Fondos pintados: el cuadro va en el lienzo de la página (html), que también pinta bajo las barras del sistema.
+   Escritorio: uno por idioma. Pantalla de idiomas: árabe de fondo y el francés fundido encima. */
 body[data-view=langs],body[data-view=home]{background:transparent}
-html:has(body[data-view=langs]),html:has(body[data-view=home]){background:#D9D0C1}
-body[data-view=langs]::before,body[data-view=home]::before,body[data-view=langs]::after{content:'';position:fixed;left:0;right:0;top:calc(-1 * env(safe-area-inset-top) - 2px);height:calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom) + 4px);z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),var(--paint) center/cover no-repeat}
-body[data-view=home]::before,body[data-view=langs]::before{--paint:url(fondo-fr.webp)}
-html[data-lang=ar] body[data-view=home]::before{--paint:url(fondo-ar.webp)}
-body[data-view=langs]::after{--paint:url(fondo-ar.webp);-webkit-mask-image:linear-gradient(165deg,transparent 38%,#000 72%);mask-image:linear-gradient(165deg,transparent 38%,#000 72%)}
+html:has(body[data-view=langs]),html:has(body[data-view=home]){min-height:100lvh;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),var(--paint) center top/cover no-repeat,#D9D0C1;--paint:url(fondo-fr.webp)}
+html[data-lang=ar]:has(body[data-view=home]),html:has(body[data-view=langs]){--paint:url(fondo-ar.webp)}
+body[data-view=langs]::before{content:'';position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),url(fondo-fr.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(165deg,#000 38%,transparent 72%);mask-image:linear-gradient(165deg,#000 38%,transparent 72%)}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .app{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 120px;min-height:100dvh}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px}
