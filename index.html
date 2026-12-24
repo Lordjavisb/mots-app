@@ -517,7 +517,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .about .btn-primary{margin-top:20px}
 .about-open:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 /* ---------- Escritorio del idioma ---------- */
-.desk-title{margin:16px 0 0;font:600 40px/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;font-variation-settings:'opsz' 60}
+.desk-title{margin:44px 0 6px;font:600 40px/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;font-variation-settings:'opsz' 60}
 .desk-title[lang="ar"]{font-family:'Amiri',serif;font-size:42px}
 .folder{position:relative;margin-top:44px}
 .folder-tab{position:absolute;left:0;top:-30px;height:31px;padding:4px 16px 0;background:var(--surface);border:0;border-radius:12px 12px 0 0;color:var(--muted);font:600 15px 'Newsreader',Georgia,serif;color:var(--ink);z-index:1}
@@ -563,7 +563,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 
 /* ---------- Carpeta con pestañas de archivador ---------- */
 .tfolder{margin-top:10px}
-.tfolder .btn-primary{margin-top:0;width:100%}
+.tfolder .btn-primary,.tfolder .btn-ghost{margin-top:0;width:100%}
 .tf-tabs{display:flex;align-items:flex-end;gap:5px;padding-right:18px}
 .tf-tab{flex:1 1 0;min-width:0;max-width:62%;height:36px;margin:0;padding:7px 14px 0;border:0;border-radius:12px 12px 0 0;background:#ECEEE9;color:var(--muted);font:600 14px 'Newsreader',Georgia,serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .tf-tab.active{height:42px;padding-top:9px;background:var(--surface);color:var(--ink);font-size:16px;cursor:default;position:relative;z-index:1}
@@ -1402,6 +1402,38 @@ async function renderHome() {
     try { await ensureLessons(null); if (S.view === 'home') drawHome(); } catch (e) { /* sin conexión: el expediente sigue disponible */ }
   }
 }
+/* Carpeta de formación: una pestaña por nivel (el actual y los siguientes); cada una abre su mapa */
+function levelInfo(lv) {
+  const P = loadProgress();
+  for (const f of lv.units) {
+    const u = L.units[f];
+    if (!u) continue;
+    const l = u.lessons.find(x => !(P.lessons[u.id + '/' + x.id] || {}).stars);
+    if (l) return { lesson: l, pct: Math.round(100 * levelProgress(lv)) };
+  }
+  return { lesson: null, pct: Math.round(100 * levelProgress(lv)) };
+}
+function studyFolderHtml() {
+  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.study)}</p>`;
+  if (!L.index || L.course !== S.lang) return `${label}<div class="tfolder"><div class="folder-body"><p class="folder-meta">Lecciones, repaso de errores y vocabulario.</p>
+      <button type="button" class="btn-ghost" data-home="study">Abrir las lecciones</button></div></div>`;
+  const lvls = L.index.levels, cur = Math.max(0, lvls.findIndex(l => l.id === L.level));
+  let from = Math.min(cur, Math.max(0, lvls.length - 3));
+  const tabs = lvls.slice(from, from + 3);
+  if (!tabs.some(l => l.id === S.studyFront)) S.studyFront = lvls[cur].id;
+  const front = tabs.find(l => l.id === S.studyFront) || tabs[0];
+  const info = levelInfo(front), firstActive = tabs[0] === front;
+  return `${label}<div class="tfolder">
+      <div class="tf-tabs" role="tablist" aria-label="Niveles">
+        ${tabs.map(l => `<button type="button" role="tab" class="tf-tab${l === front ? ' active' : ''}" aria-selected="${l === front}" ${l === front ? '' : `data-sfront="${esc(l.id)}"`} aria-label="${esc(l.id)}, ${esc(l.name)}">${esc(l.id)}</button>`).join('')}
+      </div>
+      <div class="folder-body${firstActive ? ' first-active' : ''}" role="tabpanel">
+        <div class="level-line"><span class="level-big">${esc(front.id)}</span><span class="level-name">${esc(front.name)}<span class="ruler" style="--p:${info.pct}%" aria-label="${info.pct} % del nivel"><i></i></span></span></div>
+        <p class="folder-meta">${info.lesson ? `${info.pct ? 'Siguiente lección' : 'Primera lección'}: <span lang="${S.lang}">${esc(info.lesson.title)}</span>` : 'Nivel completado.'}</p>
+        <button type="button" class="btn-ghost" data-home="study" data-level="${esc(front.id)}">Abrir el mapa ${esc(front.id)}</button>
+      </div>
+    </div>`;
+}
 function drawHome() {
   const has = !!ui().cases;
   let inv;
@@ -1440,14 +1472,7 @@ function drawHome() {
         <span class="folder-tab" ${uiAttr()}>${esc(ui().doors.inv)}</span>
         <div class="folder-body"><p class="folder-meta">${has ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p></div></article>`;
   }
-  const nx = nextLessonInfo();
-  const study = `<article class="folder folder-study">
-      <span class="folder-tab" ${uiAttr()}>${esc(ui().doors.study)}</span>
-      <div class="folder-body">
-        ${nx ? `<div class="level-line"><span class="level-big">${esc(nx.level.id)}</span><span class="level-name">${esc(nx.level.name)}<span class="ruler" style="--p:${nx.pct}%" aria-label="${nx.pct} % del nivel"><i></i></span></span></div>
-          <p class="folder-meta">${nx.lesson ? `Siguiente lección: <span lang="${S.lang}">${esc(nx.lesson.title)}</span>` : 'Nivel completado.'}</p>` : '<p class="folder-meta">Lecciones, repaso de errores y vocabulario.</p>'}
-        <button type="button" class="btn-ghost" data-home="study">Seguir con las lecciones</button>
-      </div></article>`;
+  const study = studyFolderHtml();
   $('#homeBox').innerHTML = `<h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>
     ${inv}${study}`;
 }
@@ -1671,13 +1696,22 @@ const tapWords = s => String(s).split(WORD_RE).map((t, i) => i % 2 ? `<span clas
 $('#homeBox').addEventListener('click', e => {
   const pk = e.target.closest('[data-front]');
   if (pk) { S.deskFront = pk.dataset.front; drawHome(); return; }
+  const sf = e.target.closest('[data-sfront]');
+  if (sf) { S.studyFront = sf.dataset.sfront; drawHome(); return; }
   const b = e.target.closest('[data-home]');
   if (!b) return;
   const a = b.dataset.home;
   if (a === 'inv') {
     const id = b.dataset.caseId, st = id && C.index ? caseState(caseEntry(id), loadCases()) : null;
     if (id && (st === 'going' || st === 'open')) { enterInv('case'); openCase(id); } else enterInv('plan');
-  } else if (a === 'study') setView('lessons');
+  } else if (a === 'study') {
+    const lv = b.dataset.level;
+    if (lv && L.index && L.index.levels.some(l => l.id === lv)) {
+      L.level = lv; L.phase = 'list';
+      try { localStorage.setItem(levelKey(), lv); } catch (err) { /* sin almacenamiento */ }
+    }
+    setView('lessons');
+  }
 });
 /* «Atrás» retrocede siempre un solo paso: es el único botón de volver de la app */
 $('#goHome').addEventListener('click', () => {
