@@ -1,0 +1,993 @@
+{
+  "id": "d2-violon",
+  "level": "B1",
+  "district": "fourviere",
+  "role": "detective",
+  "title": "Le violon de Fourvière",
+  "premise": "Les Nuits de Fourvière, el festival de verano de Lyon, celebra sus conciertos en el teatro romano de la colina. El domingo por la noche, durante el concierto, alguien se llevó de su camerino el violín italiano de la solista Clara Ferrand. La cerradura está intacta. El miércoles Clara debe volver a tocar, y el festival encarga a la Agence Morel un informe discreto. Tienes tres días.",
+  "grammarTags": [
+    "questions",
+    "passe-compose",
+    "imparfait",
+    "plus-que-parfait",
+    "discours-indirect"
+  ],
+  "start": "s1",
+  "compose": [
+    "s13",
+    "s14"
+  ],
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Les Nuits de Fourvière",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para el festival?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "clara": {
+      "name": "Clara Ferrand",
+      "role": "Violinista solista",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 1.12,
+        "voice": 0
+      }
+    },
+    "paul": {
+      "name": "Paul Riva",
+      "role": "Vigilante de la entrada de artistas",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "julien": {
+      "name": "Julien Ardent",
+      "role": "Concertino de la orquesta",
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    },
+    "garnier": {
+      "name": "M. Garnier",
+      "role": "Lutier, rue du Bœuf",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    },
+    "hugo": {
+      "name": "Hugo Lenoir",
+      "role": "Agente de Clara Ferrand",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 1
+      }
+    }
+  },
+  "clues": {
+    "cles": {
+      "fr": "Seuls Clara et le régisseur, M. Mazet, ont une clé de la loge 3.",
+      "es": "Solo Clara y el regidor, M. Mazet, tienen llave del camerino 3."
+    },
+    "roses": {
+      "fr": "Un bouquet de roses était dans la loge. Personne ne sait qui l'a apporté.",
+      "es": "Había un ramo de rosas en el camerino. Nadie sabe quién lo trajo."
+    },
+    "rumeur-julien": {
+      "fr": "Rumeur : Julien Ardent voulait jouer le concert à la place de Clara.",
+      "es": "Rumor: Julien Ardent quería tocar el concierto en lugar de Clara."
+    },
+    "gardien-absent": {
+      "fr": "À 22 h, le régisseur n'a trouvé personne à l'entrée des artistes.",
+      "es": "A las 22:00, el regidor no encontró a nadie en la entrada de artistas."
+    },
+    "cle-mazet": {
+      "fr": "La clé du régisseur n'a pas quitté son tiroir.",
+      "es": "La llave del regidor no salió de su cajón."
+    },
+    "paul-dit": {
+      "fr": "Le gardien affirme qu'il n'a jamais quitté l'entrée.",
+      "es": "El vigilante asegura que nunca dejó la entrada."
+    },
+    "julien-alibi": {
+      "fr": "Julien jouait sur scène pendant toute la deuxième partie.",
+      "es": "Julien tocaba en el escenario durante toda la segunda parte."
+    },
+    "hugo-cle": {
+      "fr": "Samedi, Hugo, l'agent de Clara, a emprunté sa clé de loge.",
+      "es": "El sábado, Hugo, el agente de Clara, le pidió prestada la llave del camerino."
+    },
+    "badge7": {
+      "fr": "Un badge invité (n° 7) est entré à 21 h 52 et sorti à 22 h 06.",
+      "es": "Una acreditación de invitado (n.º 7) entró a las 21:52 y salió a las 22:06."
+    },
+    "paul-ment": {
+      "fr": "Le gardien a menti : il est sorti de 21 h 41 à 22 h 16.",
+      "es": "El vigilante mintió: salió de 21:41 a 22:16."
+    },
+    "paul-match": {
+      "fr": "Le gardien était au café pour voir la fin d'un match.",
+      "es": "El vigilante estaba en el bar viendo el final de un partido."
+    },
+    "carte": {
+      "fr": "L'homme a laissé la carte de Hugo Lenoir, agent artistique.",
+      "es": "El hombre dejó la tarjeta de Hugo Lenoir, agente artístico."
+    },
+    "costume": {
+      "fr": "La cinquantaine, costume gris, badge du festival.",
+      "es": "Unos cincuenta años, traje gris, acreditación del festival."
+    },
+    "rdv": {
+      "fr": "L'homme doit revenir mercredi à 10 h pour connaître le prix.",
+      "es": "El hombre volverá el miércoles a las 10:00 para saber el precio."
+    },
+    "aveu": {
+      "fr": "Hugo avoue : il a des dettes et voulait connaître le prix du violon.",
+      "es": "Hugo confiesa: tiene deudas y quería saber cuánto valía el violín."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "chapter": {
+        "title": "Jour 1 · Lundi",
+        "text": "El día después del concierto."
+      },
+      "place": "Agence Morel, quai de Serbie",
+      "kind": "dialogue",
+      "intro": "Lunes, 9:15. Simone deja el periódico sobre tu mesa: en portada, una foto del teatro romano iluminado.",
+      "lines": [
+        {
+          "who": "simone",
+          "fr": "Hier soir, aux Nuits de Fourvière, on a volé le violon de Clara Ferrand. Un violon italien de 1742."
+        },
+        {
+          "who": "simone",
+          "fr": "La police s'en occupe, mais le festival nous a appelés aussi : ils veulent un rapport discret, et vite."
+        },
+        {
+          "who": "simone",
+          "fr": "Mercredi soir, Clara doit rejouer au théâtre antique. Sans son violon, pas de concert. Tu as trois jours."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Pourquoi est-ce que le festival est pressé ?",
+        "answer": "Parce que Clara doit jouer mercredi soir",
+        "options": [
+          "Parce que Clara doit jouer mercredi soir",
+          "Parce que la police ne veut pas s'en occuper",
+          "Parce que le violon va être vendu mercredi"
+        ],
+        "hint": "Busca «mercredi soir» en lo que dice Simone.",
+        "explain": "«Mercredi soir, Clara doit rejouer»: el festival necesita el violín antes del concierto del miércoles. La policía sí se ocupa del caso.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Simone da un golpecito en el calendario: «Mercredi. Le concert. C'est ça, l'urgence».",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Théâtre antique, loge n° 3",
+      "kind": "dialogue",
+      "intro": "Detrás de las gradas de piedra, un pasillo de camerinos prefabricados. Clara Ferrand te espera con el estuche vacío sobre las rodillas.",
+      "lines": [
+        {
+          "who": "clara",
+          "fr": "J'ai joué la première partie, de neuf heures à neuf heures et demie."
+        },
+        {
+          "who": "clara",
+          "fr": "À l'entracte, j'ai rangé le violon dans son étui, ici, sur la table, et j'ai fermé la loge à clé."
+        },
+        {
+          "who": "clara",
+          "fr": "Pendant la deuxième partie, j'étais dans la salle pour écouter l'orchestre. À onze heures, la porte était toujours fermée… mais l'étui était vide."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Qui a une clé de cette loge ?",
+          "answer": "Moi, et le régisseur, M. Mazet. Il a les clés de toutes les loges.",
+          "clue": "cles"
+        },
+        {
+          "ask": "La porte a été forcée ?",
+          "answer": "Non. La police a regardé : la serrure est intacte."
+        },
+        {
+          "ask": "Vous avez remarqué quelque chose de bizarre ?",
+          "answer": "Il y avait un bouquet de roses sur ma table. Je ne sais pas qui l'a apporté.",
+          "clue": "roses"
+        },
+        {
+          "ask": "Quelqu'un voulait vous faire du mal ?",
+          "answer": "On dit que Julien Ardent, le premier violon de l'orchestre, voulait jouer ce concert à ma place… Mais je ne crois pas aux rumeurs.",
+          "clue": "rumeur-julien"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "Clara a fermé la loge à clé pendant l'___.",
+        "answer": "entracte",
+        "options": [
+          "entracte",
+          "après-midi",
+          "répétition",
+          "ouverture"
+        ],
+        "tr": "Clara cerró el camerino con llave durante el entreacto.",
+        "hint": "Es la pausa entre las dos partes del concierto.",
+        "explain": "«À l'entracte, j'ai rangé le violon… et j'ai fermé la loge à clé»: el violín estaba guardado y el camerino cerrado desde las 21:30.",
+        "tags": [
+          "passe-compose"
+        ],
+        "onFail": "Clara repite despacio: «À l'entracte. La pause entre les deux parties».",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Théâtre antique, bureau de la régie",
+      "kind": "document",
+      "intro": "El regidor, Antoine Mazet, te deja fotografiar su cuaderno de la noche del domingo. Escribe con letra apretada y anota la hora de todo.",
+      "doc": {
+        "type": "Cahier de régie, dimanche",
+        "text": "20 h 30 : ouverture des portes au public.\n21 h 00 : début du concert. Mme Ferrand en scène.\n21 h 30 : entracte (20 min). Mme Ferrand retourne en loge 3.\n21 h 50 : deuxième partie, orchestre seul.\n22 h 00 : je cherche le gardien à l'entrée des artistes, personne. — A. M.\n23 h 05 : Mme Ferrand signale le vol. Ma clé de la loge 3 est toujours dans mon tiroir."
+      },
+      "highlights": [
+        {
+          "text": "22 h 00 : je cherche le gardien à l'entrée des artistes, personne.",
+          "clue": "gardien-absent"
+        },
+        {
+          "text": "Ma clé de la loge 3 est toujours dans mon tiroir.",
+          "clue": "cle-mazet"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Según el cuaderno, ¿cuándo pudo desaparecer el violín?",
+        "sentence": "Le vol a eu lieu entre ___ heures cinquante et onze heures.",
+        "answer": "neuf",
+        "options": [
+          "neuf",
+          "huit",
+          "dix",
+          "onze"
+        ],
+        "tr": "El robo ocurrió entre las nueve y cincuenta y las once.",
+        "hint": "Clara volvió a la sala cuando empezó la segunda parte.",
+        "explain": "La segunda parte empieza a las 21:50 («neuf heures cinquante») y Clara descubre el robo a las 23:00. En la hora de 12 horas, 21:50 son «neuf heures cinquante» o «dix heures moins dix».",
+        "tags": [
+          "heure"
+        ],
+        "onFail": "Recorres el cuaderno con el dedo: «21 h 50 : deuxième partie». Ahí empieza la ventana del robo.",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Entrée des artistes",
+      "kind": "dialogue",
+      "intro": "Una garita junto a la verja trasera del teatro. Paul Riva, el vigilante, se levanta al verte llegar. Habla deprisa, sin mirarte mucho.",
+      "lines": [
+        {
+          "who": "paul",
+          "fr": "Gardien, oui. Je suis à l'entrée des artistes tous les soirs du festival."
+        },
+        {
+          "who": "paul",
+          "fr": "Ici, personne n'entre sans badge. Je vérifie tout le monde, et la machine enregistre chaque passage."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Construye la pregunta: quieres saber si dejó la entrada durante el concierto.",
+        "tiles": [
+          "est-ce",
+          "que",
+          "vous",
+          "avez",
+          "quitté",
+          "l'entrée",
+          "pendant",
+          "le",
+          "concert",
+          "?",
+          "Pourquoi",
+          "Quand"
+        ],
+        "answer": "Est-ce que vous avez quitté l'entrée pendant le concert ?",
+        "reply": {
+          "who": "paul",
+          "fr": "Non, jamais. Je suis resté ici de huit heures à minuit, comme tous les soirs."
+        },
+        "wrong": [
+          {
+            "match": "Pourquoi est-ce que vous avez quitté l'entrée pendant le concert ?",
+            "fr": "Pourquoi ? Mais je ne l'ai pas quittée ! Qui vous a dit ça ?"
+          },
+          {
+            "match": "Quand est-ce que vous avez quitté l'entrée ?",
+            "fr": "À minuit, quand le dernier musicien est parti. Comme d'habitude."
+          }
+        ],
+        "hint": "Es una pregunta de sí o no: «Est-ce que» + sujeto + passé composé.",
+        "explain": "«Est-ce que vous avez quitté…?» pregunta si ocurrió, sin dar nada por hecho. Con «Pourquoi» o «Quand» supones que salió, y le das una pista de lo que sabes.",
+        "tags": [
+          "questions",
+          "passe-compose"
+        ],
+        "onFail": "Paul se cruza de brazos. Reformulas sin suponer nada y él contesta lo mismo: que no se movió de allí.",
+        "clue": "paul-dit",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Coulisses, la tente de l'orchestre",
+      "kind": "dialogue",
+      "intro": "Bajo una carpa blanca, los músicos afinan. Julien Ardent guarda su violín y te sonríe sin alegría.",
+      "lines": [
+        {
+          "who": "julien",
+          "fr": "Vous êtes détective ? Laissez-moi deviner : on vous a parlé de moi."
+        },
+        {
+          "who": "julien",
+          "fr": "Oui, je voulais jouer ce concert. Ce n'est pas un secret. Mais je ne suis pas un voleur."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale dónde estaba entre las diez menos diez y las once.",
+        "tiles": [
+          "Où",
+          "étiez-vous",
+          "entre",
+          "dix",
+          "heures",
+          "moins",
+          "dix",
+          "et",
+          "onze",
+          "heures",
+          "?",
+          "Comment",
+          "Qui"
+        ],
+        "answer": "Où étiez-vous entre dix heures moins dix et onze heures ?",
+        "reply": {
+          "who": "julien",
+          "fr": "Sur scène, au premier rang de l'orchestre. Deux mille personnes m'ont vu jouer. Demandez au chef d'orchestre."
+        },
+        "wrong": [
+          {
+            "match": "Comment étiez-vous entre dix heures moins dix et onze heures ?",
+            "fr": "Fatigué, comme tout le monde. Mais ce n'est pas vraiment votre question, non ?"
+          }
+        ],
+        "confused": "Pardon ? Posez-moi une vraie question, et je vous répondrai.",
+        "hint": "«Où» + verbo en imperfecto con inversión: «étiez-vous».",
+        "explain": "Para preguntar dónde estaba alguien en un momento del pasado se usa el imperfecto: «Où étiez-vous…?». La inversión («étiez-vous») es el registro formal que corresponde a un interrogatorio.",
+        "tags": [
+          "questions",
+          "imparfait"
+        ],
+        "onFail": "Julien levanta una ceja. Lo intentas otra vez y por fin te responde.",
+        "clue": "julien-alibi",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Chez toi, lundi, 23 h 12",
+      "kind": "task",
+      "intro": "Ya en casa, el móvil vibra: un mensaje de voz de Clara Ferrand. No hay transcripción; tendrás que escucharlo.",
+      "voicemail": {
+        "who": "clara",
+        "time": "Lundi, 23 h 12",
+        "fr": "Bonsoir, c'est Clara Ferrand. Je n'arrive pas à dormir. Je viens de me souvenir d'une chose : samedi, Hugo, mon agent, m'a demandé la clé de ma loge. Il voulait y déposer des fleurs pour le concert. Il me l'a rendue dimanche midi. Ce n'est sans doute rien… Rappelez-moi demain."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha el mensaje y escribe la palabra que falta.",
+        "sentence": "Samedi, Hugo a emprunté la ___ de la loge pour y déposer des fleurs.",
+        "answer": "clé",
+        "accept": [
+          "clef"
+        ],
+        "tr": "El sábado, Hugo pidió prestada la llave del camerino para dejar allí unas flores.",
+        "hint": "Clara la tenía; Hugo se la devolvió el domingo a mediodía.",
+        "explain": "«Hugo m'a demandé la clé de ma loge… Il me l'a rendue dimanche midi». Durante casi un día, la llave estuvo en manos del agente.",
+        "tags": [
+          "pronoms",
+          "ecoute"
+        ],
+        "onFail": "Vuelves a poner el mensaje. «La clé de ma loge». Lo anotas dos veces.",
+        "clue": "hugo-cle",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "chapter": {
+        "title": "Jour 2 · Mardi",
+        "text": "Simone ha conseguido dos papeles de la policía."
+      },
+      "place": "Agence Morel, 9 h",
+      "kind": "document",
+      "intro": "Sobre la mesa, la declaración del vigilante y el registro de la máquina de acreditaciones de la entrada de artistas.",
+      "doc": {
+        "type": "Déposition de Paul Riva, gardien (extrait)",
+        "text": "Je m'appelle Paul Riva. Je suis gardien pour le festival depuis trois ans. Dimanche, je suis arrivé à vingt heures. Je n'ai pas quitté l'entrée des artistes entre vingt et une heures et vingt-trois heures. Je n'ai vu entrer personne de suspect."
+      },
+      "doc2": {
+        "type": "Relevé des badges, entrée des artistes, dimanche",
+        "text": "20:41 ENTRÉE J. Ardent (orchestre)\n21:41 SORTIE P. Riva (gardien)\n21:52 ENTRÉE badge invité n° 7\n22:06 SORTIE badge invité n° 7\n22:16 ENTRÉE P. Riva (gardien)\n23:20 SORTIE C. Ferrand (soliste)"
+      },
+      "highlights": [
+        {
+          "text": "21:52 ENTRÉE badge invité n° 7",
+          "clue": "badge7"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de la declaración contradice el registro de acreditaciones?",
+        "answer": "Je n'ai pas quitté l'entrée des artistes entre vingt et une heures et vingt-trois heures.",
+        "hint": "Busca «P. Riva» en el registro y compara las horas.",
+        "explain": "El registro muestra que Paul Riva salió a las 21:41 y volvió a las 22:16. Justo en ese hueco entró y salió una acreditación de invitado. El vigilante no es necesariamente el ladrón, pero ha mentido.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Simone pone el dedo en «21:41 SORTIE P. Riva». «Il n'est pas resté à sa place. Pourquoi il nous le cache ?».",
+        "clue": "paul-ment",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Entrée des artistes, 11 h",
+      "kind": "dialogue",
+      "intro": "Vuelves a la garita con una copia del registro. Paul la reconoce desde lejos.",
+      "lines": [
+        {
+          "who": "paul",
+          "fr": "Encore vous ? J'ai déjà tout dit à la police."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Enséñale el registro y pregúntale por qué salió durante el entreacto.",
+        "tiles": [
+          "Pourquoi",
+          "êtes-vous",
+          "sorti",
+          "pendant",
+          "l'entracte",
+          "?",
+          "Où",
+          "Combien",
+          "de",
+          "temps"
+        ],
+        "answer": "Pourquoi êtes-vous sorti pendant l'entracte ?",
+        "reply": {
+          "who": "paul",
+          "fr": "Bon… d'accord. Je suis descendu au café, en bas de la colline, pour voir la fin du match. Trente-cinq minutes, pas plus. S'il vous plaît, ne le dites pas à mon chef. Je vais perdre mon travail."
+        },
+        "wrong": [
+          {
+            "match": "Où êtes-vous sorti pendant l'entracte ?",
+            "fr": "Où ? Euh… dehors. J'avais besoin d'air, c'est tout."
+          },
+          {
+            "match": "Combien de temps êtes-vous sorti pendant l'entracte ?",
+            "fr": "Cinq minutes. Peut-être dix. Je ne regardais pas ma montre."
+          }
+        ],
+        "hint": "Quieres el motivo: «Pourquoi» + inversión con être en passé composé.",
+        "explain": "Con «sortir», el passé composé se forma con «être»: «êtes-vous sorti». Preguntar el motivo («Pourquoi») le obliga a explicar; «Où» o «Combien de temps» le dejan escapar con una respuesta vaga.",
+        "tags": [
+          "questions",
+          "passe-compose"
+        ],
+        "onFail": "Paul te da una respuesta vaga. Le pones el registro delante, preguntas por qué, y al final cede.",
+        "clue": "paul-match",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Atelier Garnier, rue du Bœuf (Vieux Lyon)",
+      "kind": "dialogue",
+      "intro": "Simone ha llamado a todos los lutieres de Lyon. Uno, en la rue du Bœuf, recibió ayer un violín italiano «para tasar». El taller huele a barniz y a madera.",
+      "lines": [
+        {
+          "who": "garnier",
+          "fr": "Un violon de Crémone, oui. Un homme me l'a apporté hier matin, à neuf heures."
+        },
+        {
+          "who": "garnier",
+          "fr": "Il voulait seulement une estimation. Il m'a dit que c'était le violon de sa sœur."
+        },
+        {
+          "who": "garnier",
+          "fr": "Quand j'ai lu le journal ce matin, j'ai tout de suite compris. Je l'ai mis dans mon coffre."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Comment était cet homme ?",
+          "answer": "La cinquantaine, un costume gris, très poli. Il avait un badge du festival autour du cou.",
+          "clue": "costume"
+        },
+        {
+          "ask": "Il vous a laissé un nom ?",
+          "answer": "Une carte de visite, oui. Tenez : « Hugo Lenoir, agent artistique ».",
+          "clue": "carte"
+        },
+        {
+          "ask": "Il doit revenir ?",
+          "answer": "Demain, mercredi, à dix heures, pour connaître le prix.",
+          "clue": "rdv"
+        },
+        {
+          "ask": "Le violon est abîmé ?",
+          "answer": "Non, il est en parfait état. Heureusement."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que l'homme a demandé au luthier ?",
+        "answer": "Combien vaut le violon",
+        "options": [
+          "Combien vaut le violon",
+          "De réparer une corde du violon",
+          "De lui vendre un violon pour sa sœur"
+        ],
+        "hint": "«Une estimation»: tasar algo es calcular su precio.",
+        "explain": "«Il voulait seulement une estimation»: quería saber cuánto vale el violín. La historia de «su hermana» era una excusa.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "M. Garnier sonríe: «Une estimation, c'est un prix. Il voulait savoir combien ça vaut».",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Agence Morel, mardi soir",
+      "kind": "task",
+      "intro": "Simone borra la pizarra y dibuja cuatro casillas. «Avant d'appeler la police, on met tout dans l'ordre. Une erreur, et on accuse un innocent».",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Qui a pris le violon ?",
+            "options": [
+              "Paul Riva",
+              "Julien Ardent",
+              "Hugo Lenoir"
+            ],
+            "answer": "Hugo Lenoir"
+          },
+          {
+            "label": "Quand ?",
+            "options": [
+              "Pendant l'entracte",
+              "Pendant la deuxième partie",
+              "Après le concert"
+            ],
+            "answer": "Pendant la deuxième partie"
+          },
+          {
+            "label": "Comment est-il entré dans la loge ?",
+            "options": [
+              "En forçant la serrure",
+              "Avec une copie de la clé de Clara",
+              "Avec la clé du régisseur"
+            ],
+            "answer": "Avec une copie de la clé de Clara"
+          },
+          {
+            "label": "Pourquoi personne ne l'a vu ?",
+            "options": [
+              "Le gardien était au café",
+              "Il est passé par la scène",
+              "Il portait un uniforme"
+            ],
+            "answer": "Le gardien était au café"
+          }
+        ],
+        "hint": "Repasa tu carnet: la llave prestada el sábado, la acreditación n.º 7 y la ausencia del vigilante.",
+        "explain": "La cerradura está intacta y la llave del regidor no salió del cajón: Hugo usó una copia de la llave que Clara le prestó el sábado. Entró con una acreditación de invitado a las 21:52, en plena segunda parte, mientras Paul Riva veía el partido. Julien estaba en el escenario.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige la pizarra en silencio y luego te explica cada casilla. «Demain, on vérifie tout ça en face de lui».",
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "chapter": {
+        "title": "Jour 3 · Mercredi",
+        "text": "El día del concierto."
+      },
+      "place": "Atelier Garnier, 10 h",
+      "kind": "dialogue",
+      "intro": "Esperas detrás de la cortina del taller. A las diez en punto suena la campanilla de la puerta.",
+      "lines": [
+        {
+          "who": "garnier",
+          "fr": "Il arrive. Restez derrière le rideau."
+        },
+        {
+          "who": "hugo",
+          "fr": "Bonjour, monsieur Garnier. Alors, vous avez un prix pour moi ?"
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Sales de detrás de la cortina. Pregúntale por qué ha traído aquí el violín de Clara.",
+        "tiles": [
+          "Pourquoi",
+          "avez-vous",
+          "apporté",
+          "le",
+          "violon",
+          "de",
+          "Clara",
+          "ici",
+          "?",
+          "Quand",
+          "sa",
+          "sœur"
+        ],
+        "answer": "Pourquoi avez-vous apporté le violon de Clara ici ?",
+        "reply": {
+          "who": "hugo",
+          "fr": "… Vous savez déjà tout, n'est-ce pas ? J'ai des dettes, de grosses dettes. Je voulais seulement savoir combien il valait. Je vous jure que j'allais le rapporter avant ce soir."
+        },
+        "wrong": [
+          {
+            "match": "Quand avez-vous apporté le violon de Clara ici ?",
+            "fr": "Lundi… Mais attendez, qui êtes-vous ? Monsieur Garnier, qui est cette personne ?"
+          },
+          {
+            "match": "Pourquoi avez-vous apporté le violon de sa sœur ici ?",
+            "fr": "Ma sœur ? Euh… oui, c'est le violon de ma sœur. Elle veut le vendre."
+          }
+        ],
+        "hint": "Nombra el violín de Clara: si le preguntas por «su hermana», le das la excusa.",
+        "explain": "Al decir «le violon de Clara» le muestras que sabes de quién es el violín. «Pourquoi avez-vous apporté…?» lleva inversión porque es un interrogatorio formal.",
+        "tags": [
+          "questions",
+          "passe-compose"
+        ],
+        "onFail": "Hugo se agarra a su mentira. Repites la pregunta nombrando a Clara y se le acaban las excusas.",
+        "clue": "aveu",
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Théâtre antique, 17 h",
+      "kind": "dialogue",
+      "intro": "Clara prueba el violín en el escenario vacío. Las gradas de piedra todavía guardan el calor de la tarde.",
+      "lines": [
+        {
+          "who": "clara",
+          "fr": "Hugo… Il travaille avec moi depuis dix ans. Je n'arrive pas à y croire."
+        },
+        {
+          "who": "clara",
+          "fr": "Il m'a appelée il y a une heure. Il m'a dit qu'il allait tout expliquer à la police."
+        },
+        {
+          "who": "clara",
+          "fr": "Ce soir, je jouerai. Pour le reste, je déciderai demain."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que Clara va faire ce soir ?",
+        "answer": "Elle va jouer le concert",
+        "options": [
+          "Elle va jouer le concert",
+          "Elle va porter plainte contre Hugo",
+          "Elle va annuler le concert"
+        ],
+        "hint": "«Ce soir, je…»",
+        "explain": "«Ce soir, je jouerai»: futuro simple de «jouer». Lo de la denuncia lo deja para mañana («je déciderai demain»).",
+        "tags": [
+          "futur"
+        ],
+        "onFail": "Clara levanta el arco: «Ce soir, je joue. Le reste attendra».",
+        "next": "s13"
+      }
+    },
+    {
+      "id": "s13",
+      "place": "Agence Morel, 19 h",
+      "kind": "task",
+      "intro": "Simone quiere el informe antes del concierto. Empiezas por la entradilla: dos o tres frases que cuenten lo esencial en orden.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla de tu informe.",
+        "tiles": [
+          "Dimanche soir, pendant la deuxième partie du concert,",
+          "le violon de Clara Ferrand a disparu de la loge n° 3.",
+          "Pourtant, il n'a jamais quitté Lyon :",
+          "lundi matin, son agent l'a apporté chez un luthier du Vieux Lyon",
+          "pour connaître son prix."
+        ],
+        "answer": "Dimanche soir, pendant la deuxième partie du concert, le violon de Clara Ferrand a disparu de la loge n° 3. Pourtant, il n'a jamais quitté Lyon : lundi matin, son agent l'a apporté chez un luthier du Vieux Lyon pour connaître son prix.",
+        "hint": "«Pourtant» introduce un contraste con lo anterior; «pour» introduce la finalidad, al final.",
+        "explain": "Primero el hecho (cuándo y qué), luego el giro con «pourtant» (sin embargo) y la explicación con los dos puntos; la finalidad («pour connaître son prix») cierra la frase.",
+        "tags": [
+          "connecteurs"
+        ],
+        "onFail": "Simone reordena tus tiras de papel: «D'abord le fait. Ensuite, pourtant. À la fin, pourquoi».",
+        "next": "s14"
+      }
+    },
+    {
+      "id": "s14",
+      "place": "Agence Morel, 19 h 20",
+      "kind": "task",
+      "intro": "Ahora la cita. En un informe no se copia lo que dijo Hugo en directo: se pasa a estilo indirecto.",
+      "doc": {
+        "type": "Tes notes",
+        "text": "Hugo Lenoir : « J'allais le rapporter avant ce soir. »"
+      },
+      "gate": {
+        "type": "gap",
+        "kicker": "Redacción",
+        "prompt": "Pasa la frase de Hugo a estilo indirecto.",
+        "sentence": "Hugo Lenoir a affirmé qu'il ___ rapporter le violon avant le concert.",
+        "answer": "allait",
+        "options": [
+          "allait",
+          "va",
+          "ira",
+          "est allé"
+        ],
+        "tr": "Hugo Lenoir afirmó que iba a devolver el violín antes del concierto.",
+        "hint": "El verbo introductor está en pasado («a affirmé»).",
+        "explain": "Con un verbo introductor en pasado, el imperfecto de la cita se mantiene: «J'allais le rapporter» → «il a affirmé qu'il allait le rapporter». Si Hugo hubiera dicho «je vais», también pasaría a «allait».",
+        "tags": [
+          "discours-indirect",
+          "imparfait"
+        ],
+        "onFail": "Simone subraya «a affirmé»: «Passé devant, passé derrière».",
+        "next": "s15"
+      }
+    },
+    {
+      "id": "s15",
+      "place": "Agence Morel, 19 h 40",
+      "kind": "article",
+      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la dirección del festival y, seguramente, la policía.",
+      "headline": {
+        "answer": "Le violon de Clara Ferrand a été retrouvé chez un luthier",
+        "tiles": [
+          "Le",
+          "violon",
+          "de",
+          "Clara",
+          "Ferrand",
+          "a",
+          "été",
+          "retrouvé",
+          "chez",
+          "un",
+          "luthier"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Le violon a été retrouvé intact chez M. Garnier, luthier, rue du Bœuf.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Hugo Lenoir, l'agent de Mme Ferrand, l'a pris pendant la deuxième partie avec une copie de sa clé.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "Le gardien a quitté son poste trente-cinq minutes pour voir un match au café.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "Julien Ardent voulait la place de Mme Ferrand et il a aidé Hugo Lenoir.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "Mme Ferrand pourra jouer ce soir avec son violon.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "El miércoles a las 21:00 el teatro romano está lleno. Clara Ferrand sale a escena con su violín de 1742. Desde la última fila, Simone te pasa el programa de mano con una palabra escrita a lápiz: «Merci».",
+    "discreet": "Tu informe explica cómo entró Hugo sin contar por qué la entrada se quedó vacía; el registro de acreditaciones bastaba. Paul Riva conserva su puesto. Esa noche, cuando pasas por la entrada de artistas, no te pide la acreditación: «Pour vous, c'est bon».",
+    "indiscreet": "Tu informe contaba lo del partido. Al día siguiente el festival despide a Paul Riva: no era el ladrón, pero su mentira ha quedado por escrito con el membrete de la agencia. Simone lo lee dos veces: «Tout est vrai. Mais tout n'avait pas besoin d'être là».",
+    "rumour": "Además, el informe acusaba a Julien Ardent sin ninguna prueba. El festival lo aparta de la gira hasta que la policía lo desmiente. Julien llama a la agencia; Simone escucha sin defenderte.",
+    "ifClue": {
+      "roses": "Las rosas del camerino eran de Hugo: la excusa para pedir la llave. Antes del concierto, Clara las tira a la papelera."
+    }
+  },
+  "rewards": {
+    "tutoiement": [
+      "julien"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "le violon",
+        "el violín"
+      ],
+      [
+        "l'étui",
+        "el estuche"
+      ],
+      [
+        "la loge",
+        "el camerino"
+      ],
+      [
+        "l'entracte",
+        "el entreacto"
+      ],
+      [
+        "le régisseur",
+        "el regidor (de escena)"
+      ],
+      [
+        "le gardien",
+        "el vigilante"
+      ],
+      [
+        "le badge",
+        "la acreditación"
+      ],
+      [
+        "la serrure",
+        "la cerradura"
+      ],
+      [
+        "emprunter",
+        "pedir prestado"
+      ],
+      [
+        "rendre",
+        "devolver"
+      ],
+      [
+        "le luthier",
+        "el lutier"
+      ],
+      [
+        "une estimation",
+        "una tasación"
+      ],
+      [
+        "le coffre",
+        "la caja fuerte"
+      ],
+      [
+        "les dettes",
+        "las deudas"
+      ],
+      [
+        "avouer",
+        "confesar"
+      ],
+      [
+        "porter plainte",
+        "denunciar"
+      ],
+      [
+        "mentir",
+        "mentir"
+      ],
+      [
+        "pourtant",
+        "sin embargo"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "rangé",
+      "guardado",
+      "ranger"
+    ],
+    [
+      "rejouer",
+      "volver a tocar"
+    ],
+    [
+      "emprunté",
+      "pedido prestado",
+      "emprunter"
+    ],
+    [
+      "rendue",
+      "devuelta",
+      "rendre"
+    ],
+    [
+      "déposer",
+      "dejar, depositar"
+    ],
+    [
+      "abîmé",
+      "estropeado, dañado"
+    ],
+    [
+      "valait",
+      "valía",
+      "valoir"
+    ],
+    [
+      "vaut",
+      "vale",
+      "valoir"
+    ],
+    [
+      "quittée",
+      "dejada, abandonada",
+      "quitter"
+    ],
+    [
+      "enregistre",
+      "registra",
+      "enregistrer"
+    ]
+  ]
+}

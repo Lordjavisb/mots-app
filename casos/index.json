@@ -65,6 +65,24 @@
       ]
     },
     {
+      "id": "fourviere",
+      "level": "B1",
+      "name": "Fourvière",
+      "blurb": "La colina de la basílica y del teatro romano, donde se celebran Les Nuits de Fourvière.",
+      "cases": [
+        {
+          "id": "d2-violon",
+          "title": "Le violon de Fourvière",
+          "summary": "El violín de una solista desaparece de un camerino cerrado durante el festival. Tres días para encontrarlo.",
+          "status": "ready",
+          "role": "detective",
+          "requires": [
+            "d1-horloge"
+          ]
+        }
+      ]
+    },
+    {
       "id": "confluence",
       "level": "B2",
       "name": "Confluence",
