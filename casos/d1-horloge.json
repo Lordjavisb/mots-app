@@ -1,0 +1,543 @@
+{
+  "id": "d1-horloge",
+  "level": "A2",
+  "district": "brotteaux",
+  "role": "detective",
+  "title": "L'horloge de la rue Vendôme",
+  "premise": "Además del periódico, haces horas en la Agence Morel, una pequeña agencia de detectives privados de Lyon. Una anticuaria de Les Brotteaux ha llegado por la mañana y su reloj más valioso ya no estaba. No hay cerradura forzada y solo dos personas tienen llaves. Antes de llamar al seguro, quiere saber qué ha pasado.",
+  "grammarTags": [
+    "passe-compose",
+    "imparfait",
+    "pronoms",
+    "description"
+  ],
+  "start": "s1",
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Mme Vial",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para la clienta?",
+    "factsHelp": "Toca para incluir o quitar. Escribe solo lo que hayas comprobado.",
+    "button": "Entregar el informe",
+    "done": "Entregado"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "vial": {
+      "name": "Odette Vial",
+      "role": "Anticuaria, rue Vendôme",
+      "register": "vous",
+      "voice": {
+        "rate": 0.88,
+        "pitch": 1.08,
+        "voice": 0
+      }
+    },
+    "theo": {
+      "name": "Théo Ducret",
+      "role": "Aprendiz de la tienda",
+      "register": "vous",
+      "voice": {
+        "rate": 1.12,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    },
+    "lin": {
+      "name": "Mme Lin",
+      "role": "Camarera del café de enfrente",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.18,
+        "voice": 0
+      }
+    },
+    "bouvier": {
+      "name": "M. Bouvier",
+      "role": "Relojero",
+      "register": "vous",
+      "voice": {
+        "rate": 0.82,
+        "pitch": 0.82,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Agence Morel, quai de Serbie",
+      "kind": "dialogue",
+      "intro": "Jueves, 9:40. Una oficina pequeña con vistas al Ródano. Simone Morel cuelga el teléfono y te tiende una tarjeta.",
+      "lines": [
+        {
+          "who": "simone",
+          "fr": "Une cliente, Mme Vial. Elle est antiquaire, rue Vendôme."
+        },
+        {
+          "who": "simone",
+          "fr": "Une horloge ancienne a disparu de sa boutique cette nuit. Il n'y a pas d'effraction."
+        },
+        {
+          "who": "simone",
+          "fr": "Elle veut savoir qui l'a prise avant d'appeler son assurance. Tu y vas, et tu fais attention à ce que les gens disent… et à ce qu'ils ne disent pas."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que Mme Vial veut savoir ?",
+        "answer": "Qui a pris l'horloge de sa boutique",
+        "options": [
+          "Qui a pris l'horloge de sa boutique",
+          "Combien coûte une horloge ancienne",
+          "Quand son assurance va la payer"
+        ],
+        "hint": "Busca el verbo «savoir»: «elle veut savoir qui…».",
+        "explain": "«Elle veut savoir qui l'a prise»: la clienta quiere saber quién se llevó el reloj antes de llamar al seguro. «L'» es el reloj (l'horloge, femenino).",
+        "tags": [
+          "pronoms"
+        ],
+        "onFail": "Simone repite sin impacientarse: «Qui a pris l'horloge. C'est tout ce qu'elle veut savoir».",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Vial Antiquités, rue Vendôme",
+      "kind": "dialogue",
+      "intro": "Una tienda estrecha llena de muebles oscuros. Junto a la ventana, en la tarima, solo queda la marca del polvo donde estaba el reloj.",
+      "lines": [
+        {
+          "who": "vial",
+          "fr": "Merci d'être venu si vite. C'est une horloge comtoise de 1850."
+        },
+        {
+          "who": "vial",
+          "fr": "Elle est grande, en bois foncé, avec un cadran blanc. Elle était là, près de la fenêtre."
+        },
+        {
+          "who": "vial",
+          "fr": "Hier soir, j'ai fermé la boutique à 19 heures. Ce matin, à 9 heures, elle n'était plus là."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Qui a les clés de la boutique ?",
+          "answer": "Seulement moi et Théo, mon apprenti. Il travaille ici depuis un an.",
+          "clue": "cles"
+        },
+        {
+          "ask": "La porte était fermée à clé ce matin ?",
+          "answer": "Oui, et rien n'est cassé. Je ne comprends pas."
+        },
+        {
+          "ask": "Quelqu'un d'autre est venu cette semaine ?",
+          "answer": "Des déménageurs, mardi, pour livrer un buffet. Ils sont restés dix minutes.",
+          "clue": "demenageurs"
+        },
+        {
+          "ask": "L'horloge marchait bien ?",
+          "answer": "Non, elle ne marchait plus depuis des années. Mais elle est très belle, et c'était l'horloge de mon père.",
+          "clue": "en-panne"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Quelle horloge est-ce que tu cherches ?",
+        "answer": "Une grande horloge en bois foncé avec un cadran blanc",
+        "options": [
+          "Une grande horloge en bois foncé avec un cadran blanc",
+          "Une petite horloge en bois clair avec un cadran noir",
+          "Une grande horloge en métal avec un cadran doré"
+        ],
+        "hint": "Mme Vial la describe en su segunda frase: tamaño, material y esfera.",
+        "explain": "«Grande, en bois foncé, avec un cadran blanc»: grande y de madera oscura, con la esfera blanca. Los adjetivos de color van detrás del nombre.",
+        "tags": [
+          "description"
+        ],
+        "onFail": "Mme Vial te enseña una foto en el móvil: «Grande, foncée, avec le cadran blanc. Vous voyez ?».",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Vial Antiquités, le comptoir",
+      "kind": "document",
+      "intro": "Sobre el mostrador hay una agenda de papel abierta por esta semana. La comparten Mme Vial y su aprendiz.",
+      "doc": {
+        "type": "Agenda de la boutique",
+        "text": "Mardi : livraison du buffet (Déménagements Rhône Express), 10 h.\nMercredi : M. Bouvier, horloger, a téléphoné. « La pièce est arrivée. » — T.\nJeudi : anniversaire de Mme V. !! Ne rien dire. — T.\nVendredi : client pour la commode, 15 h."
+      },
+      "highlights": [
+        {
+          "text": "M. Bouvier, horloger, a téléphoné. « La pièce est arrivée. »",
+          "clue": "bouvier"
+        },
+        {
+          "text": "anniversaire de Mme V. !! Ne rien dire.",
+          "clue": "anniversaire"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa según la agenda.",
+        "sentence": "Les déménageurs sont venus ___, pas hier soir.",
+        "answer": "mardi",
+        "options": [
+          "mardi",
+          "mercredi",
+          "jeudi",
+          "vendredi"
+        ],
+        "tr": "Los de la mudanza vinieron el ___, no anoche.",
+        "hint": "Busca «Déménagements» en la agenda.",
+        "explain": "La mudanza fue el martes a las 10: el reloj seguía en la tienda el miércoles por la noche, así que los transportistas no pudieron llevárselo.",
+        "tags": [
+          "jours",
+          "passe-compose"
+        ],
+        "onFail": "Repasas la agenda con el dedo: «Mardi : livraison du buffet». Los transportistas quedan descartados.",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "L'arrière-boutique",
+      "kind": "dialogue",
+      "intro": "Théo, el aprendiz, limpia un espejo en la trastienda. Tiene veinte años y no te mira a los ojos.",
+      "lines": [
+        {
+          "who": "theo",
+          "fr": "Hier soir ? Je suis rentré chez moi à 19 h 30. J'ai regardé un match et je me suis couché tôt."
+        },
+        {
+          "who": "theo",
+          "fr": "Ce matin, je suis arrivé à 9 h 15, après Mme Vial. L'horloge n'était plus là."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Vous avez prêté vos clés à quelqu'un ?",
+          "answer": "Non, jamais. Elles sont toujours dans ma poche."
+        },
+        {
+          "ask": "Vous connaissez M. Bouvier ?",
+          "answer": "Euh… oui, c'est un horloger. Pourquoi vous me demandez ça ?",
+          "clue": "theo-hesite"
+        },
+        {
+          "ask": "Qu'est-ce que vous avez fait ce matin avant 9 heures ?",
+          "answer": "Rien de spécial. J'ai… j'ai pris un café.",
+          "clue": "theo-matin"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce qui est bizarre dans les réponses de Théo ?",
+        "answer": "Il hésite quand on parle de l'horloger et de sa matinée",
+        "options": [
+          "Il hésite quand on parle de l'horloger et de sa matinée",
+          "Il dit qu'il a prêté ses clés à un déménageur",
+          "Il raconte qu'il a passé la nuit dans la boutique"
+        ],
+        "hint": "Fíjate en las respuestas con «euh…» y puntos suspensivos.",
+        "explain": "Sobre la noche responde con seguridad, pero duda con el relojero y con lo que hizo antes de las nueve. Las dudas no prueban nada, pero dicen dónde mirar.",
+        "tags": [
+          "comprehension-orale"
+        ],
+        "onFail": "Repasas tus notas: «Euh…», «J'ai… j'ai pris un café». Théo dudó dos veces, y en las dos se trataba de esta mañana.",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Café Vendôme, en face",
+      "kind": "dialogue",
+      "listenOnly": true,
+      "intro": "En el café de enfrente, la camarera abre a las siete y media. Mientras seca vasos, recuerda algo de esta mañana.",
+      "lines": [
+        {
+          "who": "lin",
+          "fr": "Ce matin, vers 7 h 30, j'ouvrais le café."
+        },
+        {
+          "who": "lin",
+          "fr": "J'ai vu un jeune homme sortir de la boutique avec un grand objet sous une couverture."
+        },
+        {
+          "who": "lin",
+          "fr": "Il l'a mis dans une camionnette blanche. Sur la camionnette, il y avait écrit « Bouvier, horloger »."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que Mme Lin a vu ce matin ?",
+        "answer": "Un jeune homme mettre un grand objet dans la camionnette d'un horloger",
+        "options": [
+          "Un jeune homme mettre un grand objet dans la camionnette d'un horloger",
+          "Deux déménageurs sortir un buffet de la boutique pendant la nuit",
+          "Mme Vial fermer la boutique avec un jeune homme vers 7 h 30"
+        ],
+        "hint": "Escucha la última intervención: qué había escrito en la furgoneta.",
+        "explain": "A las 7:30 un joven sacó un objeto grande tapado con una manta y lo metió en la furgoneta de un relojero, «Bouvier, horloger». El mismo nombre que en la agenda.",
+        "tags": [
+          "comprehension-orale",
+          "imparfait"
+        ],
+        "onFail": "Mme Lin lo repite despacio: «Un jeune homme… un grand objet… la camionnette de l'horloger, Bouvier».",
+        "clue": "camionnette",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Horlogerie Bouvier, rue Garibaldi",
+      "kind": "task",
+      "intro": "La relojería está a diez minutos andando. Detrás del mostrador, un señor mayor con lupa trabaja sobre un mecanismo. Hay que preguntar con tacto: todavía no sabes nada seguro.",
+      "introNoClue": "En la agenda aparecía un relojero, M. Bouvier. Su taller está a diez minutos. Hay que preguntar con tacto: todavía no sabes nada seguro.",
+      "needsClue": "bouvier",
+      "gate": {
+        "type": "order",
+        "prompt": "Ordena la pregunta para el relojero.",
+        "answer": "Bonjour monsieur, est-ce que quelqu'un vous a apporté une horloge comtoise ce matin ?",
+        "tr": "Buenos días, señor, ¿alguien le ha traído un reloj de pie comtois esta mañana?",
+        "hint": "«Vous» va delante del verbo: «quelqu'un vous a apporté…».",
+        "tags": [
+          "pronoms",
+          "questions"
+        ],
+        "onFail": "M. Bouvier levanta la lupa y espera. Lo intentas de nuevo, más despacio, y te entiende.",
+        "next": "s6b"
+      }
+    },
+    {
+      "id": "s6b",
+      "place": "Horlogerie Bouvier",
+      "kind": "dialogue",
+      "lines": [
+        {
+          "who": "bouvier",
+          "fr": "Oui, elle est là, au fond de l'atelier. Le jeune Théo me l'a apportée ce matin."
+        },
+        {
+          "who": "bouvier",
+          "fr": "Elle ne marchait plus depuis des années. Il voulait la faire réparer pour l'anniversaire de sa patronne."
+        },
+        {
+          "who": "bouvier",
+          "fr": "Il a payé avec son argent. Il m'a demandé de ne rien dire : c'est une surprise."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de tus notas.",
+        "sentence": "Théo a apporté l'horloge chez M. Bouvier pour la faire ___.",
+        "answer": "réparer",
+        "options": [
+          "réparer",
+          "vendre",
+          "cacher",
+          "copier"
+        ],
+        "tr": "Théo llevó el reloj al taller de M. Bouvier para que lo arreglaran.",
+        "hint": "El reloj no funcionaba desde hacía años.",
+        "explain": "«Faire réparer» es mandar arreglar algo. Théo no robó el reloj: lo sacó de la tienda para que lo arreglaran como regalo de cumpleaños.",
+        "tags": [
+          "pronoms"
+        ],
+        "onFail": "M. Bouvier abre la caja del reloj y te enseña el mecanismo nuevo: «Réparer, mon ami. Pas voler».",
+        "clue": "surprise",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Agence Morel, 13 h",
+      "kind": "article",
+      "intro": "Simone quiere el informe para la clienta antes de las dos. Solo lo comprobado, y piensa bien qué le cuentas a Mme Vial.",
+      "headline": {
+        "answer": "L'horloge n'a pas été volée : elle est chez l'horloger",
+        "tiles": [
+          "L'horloge",
+          "n'a",
+          "pas",
+          "été",
+          "volée",
+          ":",
+          "elle",
+          "est",
+          "chez",
+          "l'horloger"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "L'horloge est en réparation chez M. Bouvier, horloger, rue Garibaldi.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Elle sera prête et rapportée à la boutique jeudi.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "Théo l'a apportée ce matin pour vous l'offrir réparée pour votre anniversaire.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "Les déménageurs de mardi ont pris l'horloge.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "cles": {
+      "fr": "Seuls Mme Vial et Théo ont les clés.",
+      "es": "Solo Mme Vial y Théo tienen llaves."
+    },
+    "demenageurs": {
+      "fr": "Des déménageurs sont venus mardi.",
+      "es": "Unos transportistas vinieron el martes."
+    },
+    "en-panne": {
+      "fr": "L'horloge ne marchait plus depuis des années.",
+      "es": "El reloj no funcionaba desde hacía años."
+    },
+    "bouvier": {
+      "fr": "Un horloger, M. Bouvier, a téléphoné mercredi.",
+      "es": "Un relojero, M. Bouvier, llamó el miércoles."
+    },
+    "anniversaire": {
+      "fr": "Jeudi, c'est l'anniversaire de Mme Vial. « Ne rien dire. »",
+      "es": "El jueves es el cumpleaños de Mme Vial. «No decir nada»."
+    },
+    "theo-hesite": {
+      "fr": "Théo hésite quand on parle de l'horloger.",
+      "es": "Théo duda cuando se habla del relojero."
+    },
+    "theo-matin": {
+      "fr": "Théo ne dit pas ce qu'il a fait avant 9 h.",
+      "es": "Théo no cuenta qué hizo antes de las 9."
+    },
+    "camionnette": {
+      "fr": "À 7 h 30, l'horloge est partie dans la camionnette de Bouvier.",
+      "es": "A las 7:30 el reloj salió en la furgoneta de Bouvier."
+    },
+    "surprise": {
+      "fr": "Théo fait réparer l'horloge pour l'anniversaire de Mme Vial.",
+      "es": "Théo manda arreglar el reloj por el cumpleaños de Mme Vial."
+    }
+  },
+  "ending": {
+    "base": "Mme Vial no llama al seguro. El jueves por la mañana, la furgoneta blanca de M. Bouvier aparca delante de la tienda.",
+    "discreet": "En tu informe no aparece la sorpresa. Théo entra con el reloj funcionando, Mme Vial oye su tic-tac por primera vez en veinte años y se echa a llorar. Simone te da una palmada en el hombro: «Tu as su te taire. C'est la moitié du métier».",
+    "indiscreet": "Tu informe le contaba a Mme Vial que era un regalo. Ella se emociona igual, pero Théo, al verla esperándolo en la puerta, entiende que la sorpresa se ha perdido. Simone no dice nada; solo tacha esa línea de tu informe y lo guarda en el archivo.",
+    "rumour": "Mme Vial llama a Déménagements Rhône Express para reclamar y la empresa amenaza con denunciar a la agencia. Simone tiene que disculparse por teléfono: «Une hypothèse n'est pas une preuve»."
+  },
+  "rewards": {
+    "tutoiement": [
+      "theo"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "une horloge comtoise",
+        "un reloj de pie comtois"
+      ],
+      [
+        "le cadran",
+        "la esfera"
+      ],
+      [
+        "foncé",
+        "oscuro"
+      ],
+      [
+        "l'antiquaire",
+        "el anticuario"
+      ],
+      [
+        "l'apprenti",
+        "el aprendiz"
+      ],
+      [
+        "l'effraction",
+        "el allanamiento, la cerradura forzada"
+      ],
+      [
+        "l'assurance",
+        "el seguro"
+      ],
+      [
+        "le déménageur",
+        "el transportista de mudanzas"
+      ],
+      [
+        "le buffet",
+        "el aparador"
+      ],
+      [
+        "l'horloger",
+        "el relojero"
+      ],
+      [
+        "la camionnette",
+        "la furgoneta"
+      ],
+      [
+        "la couverture",
+        "la manta"
+      ],
+      [
+        "faire réparer",
+        "mandar arreglar"
+      ],
+      [
+        "la patronne",
+        "la jefa"
+      ],
+      [
+        "l'anniversaire",
+        "el cumpleaños"
+      ],
+      [
+        "se taire",
+        "callarse"
+      ],
+      [
+        "prêter",
+        "prestar"
+      ],
+      [
+        "la pièce",
+        "la pieza"
+      ],
+      [
+        "hésiter",
+        "dudar"
+      ],
+      [
+        "le rapport",
+        "el informe"
+      ]
+    ]
+  }
+}
