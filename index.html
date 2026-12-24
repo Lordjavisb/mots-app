@@ -16,6 +16,12 @@
 :root{--ground:#DDE1D9;--surface:#FCFDFB;--ink:#1B2333;--muted:#596170;--line:#D3D8D0;--accent:#1F3F94;--accent-soft:#E3E8F4;--chip-line:#BFC6BD;--seg:#DFE3DC;--pen:#1F3F94;--mark:#F4DB3A;--mark-soft:#FBF0A6;--red:#B8322A;--river:#A9BFCF;--rule:#1B2333;--hair:rgba(27,35,51,.09);--hair2:rgba(27,35,51,.16);--lift:0 1px 2px rgba(27,35,51,.07),0 8px 22px rgba(27,35,51,.09)}
 :root[data-lang="ar"]{--accent-soft:#E3EEE8}
 *{box-sizing:border-box}
+/* Casos en árabe */
+#caseBox [lang="ar"],#homeBox [lang="ar"],.wpop [lang="ar"]{font-family:'Amiri',serif;line-height:1.85}
+#caseBox :is(.doc-text,.line>p,.qa .q,.qa .a,.clues li>span,.pub-body,.pub-head,.l-sentence,.ch-title,.u-title,.une-title,.som-title,.np-title)[lang="ar"]{font-size:23px}
+#caseBox :is(.opt,.b-opt,.fact,.tile)[lang="ar"]{font-size:21px;text-align:right}
+#caseBox .clues li>span[lang="ar"],#caseBox .line>p[lang="ar"],#caseBox .qa p[lang="ar"]{display:block;text-align:right}
+.wpop-term[lang="ar"]{font-size:28px;text-align:right}
 /* Fondos pintados: el cuadro va en el lienzo de la página (html), que también pinta bajo las barras del sistema.
    Escritorio: uno por idioma. Pantalla de idiomas: árabe de fondo y el francés fundido encima. */
 body[data-view=langs],body[data-view=home]{background:transparent}
@@ -434,6 +440,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .lp{cursor:pointer}
 .lp .lp-dot{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
 .lp .lp-lvl{font:700 12px 'Archivo',sans-serif;font-stretch:80%;fill:var(--ink);text-anchor:middle}
+.lp .lp-name[lang=ar],.river-name[lang=ar]{font-family:'Amiri',serif;font-size:16px;font-weight:700}
+.tf-tab[lang=ar],.fiche-title[lang=ar]{font-family:'Amiri',serif;direction:rtl;text-align:right}
+.fiche-title[lang=ar]{font-size:30px}
 .lp .lp-name{font:600 13px 'Archivo',sans-serif;font-stretch:85%;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--ground);stroke-width:4px;stroke-linejoin:round}
 .lp-done .lp-dot{fill:var(--ink)}.lp-done .lp-lvl{fill:var(--surface)}
 .lp-cur .lp-dot{fill:var(--mark)}
@@ -738,7 +747,7 @@ async function wiktEs(term, target, signal) {
   const c = await wiktRaw(WIKT_ES_API, term, signal);
   return c ? parseEsWikitext(c, target) : null;
 }
-const fold = t => stripAcc(String(t).toLowerCase()).replace(/[’']/g, "'");
+const fold = t => stripAcc(String(t).toLowerCase()).replace(/[’']/g, "'").replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا');
 /* Si no hay entrada exacta, se busca la misma palabra con tildes o mayúsculas distintas (ecole → école) */
 async function suggestTitles(api, term, signal) {
   const url = `${api}?action=opensearch&search=${encodeURIComponent(term)}&limit=8&namespace=0&format=json&origin=*`;
@@ -1249,7 +1258,7 @@ const LANG_UI = {
     study: { lessons: 'Parcours', review: 'Révisions', search: 'Mots' }
   },
   ar: {
-    name: 'العربية', rtl: true, cases: null, city: null, desk: 'مكتبك', tint: '#E6F1EA', paper: null,
+    name: 'العربية', rtl: true, cases: 'casos-ar/index.json', city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
     doors: { inv: 'التحقيق', study: 'الدراسة' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
     study: { lessons: 'المسار', review: 'المراجعة', search: 'الكلمات' }
@@ -1444,7 +1453,7 @@ $('#dictSheet').addEventListener('click', e => { if (e.target.closest('[data-clo
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDict(); });
 
 /* ---------- Traducción rápida al tocar una palabra ---------- */
-const WP = { el: null, ctl: null, res: null, word: null };
+const WP = { el: null, ctl: null, res: null, word: null, lang: 'fr' };
 const GLOSS = new Map();
 const ELISION = /^(?:[ldjmnstc]|qu|jusqu|lorsqu|puisqu)['’]/i;
 const stripArt = t => String(t).replace(/^(?:le|la|les|un|une|des|du|se)\s+|^(?:l|s)['’]/i, '');
@@ -1465,14 +1474,18 @@ function frLemma(sec) {
   if (h) { const d = /^#(?![*:#])[^\n]*?\[\[([^\]|#]+)/m.exec(sec.slice(h.index)); if (d) return d[1].trim(); }
   return null;
 }
+const AR_PREFIX = /^(?:وَ?|فَ?)?(?:ال|بِ?ال|لِ?ل|كَ?ال)/;
 function localGloss(w, all) {
-  const f = fold(w);
+  const f = fold(w), fa = f.replace(/^[وف]/, '');
+  const keys = WP.lang === 'ar' ? [f, fa, fa.replace(/^(ال|بال|لل|كال|ب|ل|ك)/, ''), f.replace(AR_PREFIX, '')] : [f];
+  const hit = t => keys.includes(fold(t)) || keys.includes(fold(stripArt(t))) || (WP.lang === 'ar' && keys.includes(fold(t).replace(/^ال/, '')));
   for (const c of Object.values(C.data || {})) {
+    if ((c.lang || 'fr') !== WP.lang) continue;
     for (const [t, g, lemma] of [...(c.glossary || []), ...((c.rewards || {}).vocab || [])]) {
-      if (fold(stripArt(t)) === f || fold(t) === f) return lemma ? { term: lemma, gloss: g, form: w } : { term: t, gloss: g };
+      if (hit(t)) return lemma ? { term: lemma, gloss: g, form: w } : { term: t, gloss: g };
     }
   }
-  const r = (all || []).find(x => fold(stripArt(x.term)) === f || fold(x.term) === f);
+  const r = (all || []).find(x => hit(x.term));
   return r ? { term: r.term, gloss: r.gloss } : null;
 }
 async function wiktGloss(w, sig, depth = 0) {
@@ -1495,43 +1508,48 @@ async function wiktGloss(w, sig, depth = 0) {
   return def ? { term: lemma || w, def, form: lemma && lemma !== w ? w : null } : null;
 }
 async function quickGloss(w, sig) {
-  if (GLOSS.has(w)) return GLOSS.get(w);
+  const gk = WP.lang + ':' + w;
+  if (GLOSS.has(gk)) return GLOSS.get(gk);
+  const lg = WP.lang;
   let all = [];
-  try { all = await dbAll(LANGS.fr.store); } catch (e) { /* sin IndexedDB */ }
+  try { all = await dbAll(LANGS[lg].store); } catch (e) { /* sin IndexedDB */ }
   let r = localGloss(w, all);
-  if (!r) r = await wiktGloss(w, sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
+  if (!r && lg === 'fr') r = await wiktGloss(w, sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
   if (r && !r.gloss) {
-    const m = await mm(r.term, 'fr', 'es', sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
+    const m = await mm(r.term, lg, 'es', sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
     if (m && m.equivs.length) r.gloss = glossOf(m.equivs, 2);
   }
   if (!r) {
-    const m = await mm(w, 'fr', 'es', sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
+    const m = await mm(w, lg, 'es', sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
     if (m && m.equivs.length && fold(m.equivs[0]) !== fold(w)) r = { term: w, gloss: glossOf(m.equivs, 2) };
   }
-  if (r) GLOSS.set(w, r);
+  if (r) GLOSS.set(gk, r);
   return r;
 }
 function wpopHtml() {
   const w = WP.word, r = WP.res;
   const term = r ? r.term : w;
-  const on = r && r.gloss && S.saved.fr.has(keyOf(r.term, r.gloss));
+  const on = r && r.gloss && S.saved[WP.lang].has(keyOf(r.term, r.gloss));
+  const LA = WP.lang === 'ar' ? 'lang="ar" dir="rtl"' : 'lang="fr"';
   let body;
   if (r === undefined) body = '<p class="wpop-gloss wait">Buscando…</p>';
   else if (!r) body = '<p class="wpop-gloss wait">No encuentro una traducción rápida. Prueba en el diccionario.</p>';
-  else body = `${r.form ? `<p class="wpop-form">Forma de «<span lang="fr">${esc(r.term)}</span>»</p>` : ''}
-      ${r.gloss ? `<p class="wpop-gloss">${esc(r.gloss)}</p>` : ''}${r.def ? `<p class="wpop-def" lang="fr">${esc(r.def)}</p>` : ''}`;
-  return `<p class="wpop-term" lang="fr">${esc(r && r.form ? w : term)}</p>${body}
+  else body = `${r.form ? `<p class="wpop-form">Forma de «<span ${LA}>${esc(r.term)}</span>»</p>` : ''}
+      ${r.gloss ? `<p class="wpop-gloss">${esc(r.gloss)}</p>` : ''}${r.def ? `<p class="wpop-def" ${LA}>${esc(r.def)}</p>` : ''}`;
+  return `<p class="wpop-term" ${LA}>${esc(r && r.form ? w : term)}</p>${body}
     <div class="wpop-acts">
       <button type="button" class="wp-save" data-wp="save" aria-pressed="${!!on}" ${r && r.gloss ? '' : 'disabled'}>${on ? '✓ Guardada' : '+ Guardar'}</button>
       ${TTS ? `<button type="button" class="say-mini" data-wp="say" aria-label="Escuchar">${SPEAKER}</button>` : ''}
       <button type="button" class="btn-link" data-wp="dict">Diccionario</button>
     </div>`;
 }
-async function openWordPop(word, anchor) {
+async function openWordPop(word, anchor, zoneEl) {
   closeWordPop();
-  const w = cleanWord(word);
+  const z = frZone(zoneEl || anchor || document.body);
+  WP.lang = z && /^ar/i.test(z.getAttribute('lang')) ? 'ar' : 'fr';
+  const w = WP.lang === 'ar' ? word : cleanWord(word);
   if (!w) return;
-  WP.el = $('#wpop'); WP.word = w; WP.res = GLOSS.has(w) ? GLOSS.get(w) : undefined; WP.anchor = anchor || null;
+  WP.el = $('#wpop'); WP.word = w; WP.res = GLOSS.has(WP.lang + ':' + w) ? GLOSS.get(WP.lang + ':' + w) : undefined; WP.anchor = anchor || null;
   if (anchor) anchor.classList.add('w-on');
   WP.el.innerHTML = wpopHtml(); WP.el.hidden = false;
   if (WP.res !== undefined) return;
@@ -1552,24 +1570,25 @@ $('#wpop').addEventListener('click', async e => {
   const b = e.target.closest('[data-wp]');
   if (!b) return;
   const r = WP.res, act = b.dataset.wp;
-  if (act === 'say') { speak(r && r.form ? WP.word : (r ? r.term : WP.word), false, 'fr'); return; }
+  if (act === 'say') { speak(r && r.form ? WP.word : (r ? r.term : WP.word), false, WP.lang); return; }
   if (act === 'dict') { const t = r ? r.term : WP.word; closeWordPop(); openDict(t); return; }
   if (act === 'save' && r && r.gloss) {
     const id = keyOf(r.term, r.gloss);
     try {
-      if (S.saved.fr.has(id)) { await dbDel(LANGS.fr.store, id); S.saved.fr.delete(id); }
-      else { await dbPut(LANGS.fr.store, { id, term: r.term, gloss: r.gloss, savedAt: Date.now(), reviews: 0, known: 0, source: 'texto' }); S.saved.fr.add(id); }
+      const lg = WP.lang;
+      if (S.saved[lg].has(id)) { await dbDel(LANGS[lg].store, id); S.saved[lg].delete(id); }
+      else { await dbPut(LANGS[lg].store, { id, term: r.term, gloss: r.gloss, savedAt: Date.now(), reviews: 0, known: 0, source: 'texto' }); S.saved[lg].add(id); }
     } catch (err) { showToast('No se pudo guardar la palabra.', null, null, 2500); return; }
-    if (S.lang === 'fr') updateCount();
+    if (S.lang === WP.lang) updateCount();
     WP.el.innerHTML = wpopHtml();
   }
 });
 /* Tocar o mantener pulsada una palabra abre el recuadro; se cierra al tocar fuera, desplazarse o con Escape */
 /* Palabra bajo el dedo en cualquier texto francés (lang="fr"), esté o no preparada para tocarse */
-const WORD_G = /[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*/g;
+const WORD_G = /[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*|[\u0621-\u064A\u064B-\u0652\u0670\u0640]+/g;
 function frZone(el) {
   const z = el && el.closest && el.closest('[lang]');
-  return z && /^fr/i.test(z.getAttribute('lang')) && !el.closest('#wpop,input,textarea,[contenteditable]') ? z : null;
+  return z && /^(fr|ar)$/i.test(z.getAttribute('lang')) && !el.closest('#wpop,input,textarea,[contenteditable]') ? z : null;
 }
 function wordAt(x, y) {
   let node, off;
@@ -1598,7 +1617,7 @@ document.addEventListener('pointerdown', e => {
   LP.t = setTimeout(() => {
     const sp = e.target.closest('[data-w]');
     const w = sp ? sp.dataset.w : wordAt(LP.x, LP.y);
-    if (w) { LP.fired = true; openWordPop(w, sp); }
+    if (w) { LP.fired = true; openWordPop(w, sp, e.target); }
   }, 480);
 }, true);
 document.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - LP.x, e.clientY - LP.y) > 10) clearTimeout(LP.t); }, true);
@@ -1607,18 +1626,18 @@ document.addEventListener('click', e => {
   if (LP.fired) { e.stopPropagation(); e.preventDefault(); LP.fired = false; return; }
   const inPop = e.target.closest('#wpop');
   const sp = e.target.closest('[data-w]');
-  if (sp) { e.stopPropagation(); e.preventDefault(); openWordPop(sp.dataset.w, sp); return; }
+  if (sp) { e.stopPropagation(); e.preventDefault(); openWordPop(sp.dataset.w, sp, sp); return; }
   /* Toque corto sobre texto francés que no sea un control */
   if (!inPop && frZone(e.target) && !e.target.closest('button,a,label,select,[role=button],[data-hl],[data-sent]')) {
     const w = wordAt(e.clientX, e.clientY);
-    if (w) { e.stopPropagation(); e.preventDefault(); openWordPop(w, null); return; }
+    if (w) { e.stopPropagation(); e.preventDefault(); openWordPop(w, null, e.target); return; }
   }
   if (!inPop && WP.el && !WP.el.hidden) closeWordPop();
 }, true);
 document.addEventListener('contextmenu', e => { if (frZone(e.target)) e.preventDefault(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWordPop(); });
 /* Palabras sueltas pulsables en cualquier texto francés */
-const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*)/;
+const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*|[\u0621-\u064A\u064B-\u0652\u0670\u0640]+)/;
 const tapWords = s => String(s).split(WORD_RE).map((t, i) => i % 2 ? `<span class="w" data-w="${esc(t)}">${esc(t)}</span>` : esc(t)).join('');
 
 $('#homeBox').addEventListener('click', e => {
@@ -2640,6 +2659,8 @@ const LANDMARKS = {
   'Bretagne': '<rect y="48" width="80" height="12" fill="#9DB8C9"/><path d="M18 50l6-10h20l8 10z" fill="#8F877A"/><path d="M30 42l3-32h6l3 32z" fill="#F4EFE6"/><path d="M31.2 18h7.6M30.6 28h8.8M30 38h10" stroke="#C8553D" stroke-width="4"/><path d="M30 10h12l-6-7z" fill="#C8553D"/><path d="M42 12l22-6v12z" fill="#E9C46A" opacity=".6"/><path d="M4 55q5-3 10 0t10 0 10 0M52 55q5-3 10 0t10 0" stroke="#fff" stroke-width="1.5" fill="none"/>',
   'Fez': '<rect x="8" y="14" width="64" height="46" fill="#EADCC3"/><rect x="8" y="10" width="64" height="5" fill="#B4866A"/><g fill="#4E6BB0"><path d="M15 60V42a7 7 0 0 1 14 0v18z"/><path d="M51 60V42a7 7 0 0 1 14 0v18z"/></g><path d="M31 60V35a9 9 0 0 1 18 0v25z" fill="#2F4B8C"/><rect x="12" y="18" width="56" height="4" fill="#2E6B4F"/><path d="M31 35a9 9 0 0 1 18 0" stroke="#C9952B" stroke-width="2" fill="none"/>',
   'Wadi Rum': '<circle cx="66" cy="10" r="6" fill="#E9C46A"/><path d="M4 48V24q4-8 10-6l4-6q8-2 10 10v26z" fill="#C8743F"/><path d="M44 48V16q6-10 14-4 8 2 10 14v22z" fill="#B5612F"/><path d="M0 50q20-8 40 0t40-2v12H0z" fill="#D9B887"/>',
+  'Amán': '<circle cx="66" cy="11" r="6" fill="#E9C46A"/><path d="M0 60Q40 30 80 60Z" fill="#E6D6BC"/><g fill="none" stroke="#B49C78" stroke-width="2.2"><path d="M12 58a28 22 0 0 1 56 0"/><path d="M19 58a21 16 0 0 1 42 0"/><path d="M26 58a14 10 0 0 1 28 0"/></g><g fill="#CDB892"><rect x="12" y="14" width="4" height="22"/><rect x="20" y="14" width="4" height="22"/><rect x="28" y="14" width="4" height="22"/></g><rect x="10" y="11" width="24" height="4" fill="#B49C78"/>',
+  'Petra': '<rect width="80" height="60" fill="#E7B9A0"/><path d="M0 0h14v60H0zM66 0h14v60H66z" fill="#C98E72"/><rect x="22" y="30" width="36" height="30" fill="#D9A188"/><rect x="26" y="34" width="4" height="26" fill="#C98E72"/><rect x="36" y="34" width="4" height="26" fill="#C98E72"/><rect x="46" y="34" width="4" height="26" fill="#C98E72"/><path d="M20 30h40l-20-8z" fill="#C98E72"/><rect x="30" y="6" width="20" height="14" fill="#D9A188"/><path d="M34 6a6 5 0 0 1 12 0" fill="#C98E72"/><rect x="37" y="46" width="6" height="14" fill="#8F5A45"/>',
   'El Cairo': '<circle cx="64" cy="12" r="6" fill="#E9C46A"/><rect y="50" width="80" height="10" fill="#9DB8C9"/><path d="M6 50 27 18 48 50z" fill="#D9B887"/><path d="M27 18 48 50H34z" fill="#C49A62"/><path d="M40 50 54 29 68 50z" fill="#D9B887"/><path d="M54 29 68 50H58z" fill="#C49A62"/><path d="M74 50c0-10 0-14 2-20" stroke="#8C6A4E" stroke-width="2" fill="none"/><path d="M76 30c-4-3-9-2-11 1 4-1 7 0 11 2zM76 30c2-4 7-5 9-3-4 0-6 1-8 4z" fill="#7F9A78"/>',
   'Alsace': '<rect x="16" y="24" width="34" height="34" fill="#F3E1C0"/><path d="M10 26 33 4l23 22" fill="#B4553C"/><g stroke="#7A5A44" stroke-width="2.4"><path d="M16 24h34M16 40h34M16 58h34M16 24v34M50 24v34M16 24l17 16M50 24 33 40M33 40v18"/></g><rect x="20" y="44" width="7" height="8" fill="#C9D3E6"/><rect x="39" y="44" width="7" height="8" fill="#C9D3E6"/><ellipse cx="32" cy="6" rx="7" ry="2.5" fill="#9C8B6E"/><ellipse cx="32" cy="2" rx="4" ry="2.5" fill="#FFFDF8" stroke="#CFC5B1"/><path d="M60 58V40" stroke="#9C8B6E" stroke-width="3"/><circle cx="60" cy="36" r="9" fill="#B9C7A5"/>'
 };
@@ -3108,7 +3129,10 @@ function updateLessonReturn() {
 }
 $('#lessonReturn').addEventListener('click', () => { const to = $('#lessonReturn').dataset.to || 'lessons'; if (to === 'cases') C.tab = 'case'; setView(to); });
 /* ---------- Casos: juego narrativo sobre el motor de ejercicios ---------- */
-const CASES_DIR = 'casos/';
+const casesDir = () => (ui().cases || 'casos/index.json').replace(/[^/]*$/, '');
+/* Idioma de los textos del caso: atributos lang/dir y código para la voz */
+const cl = () => C.lang || 'fr';
+const cla = () => cl() === 'ar' ? 'lang="ar" dir="rtl"' : 'lang="' + cl() + '"';
 const CASES_KEY = 'mots.cases';
 const C = { index: null, data: {}, cur: null, phase: 'list', gate: null, notebookOpen: false, err: null, tab: 'plan', lang: 'fr' };
 function loadCases() {
@@ -3155,7 +3179,7 @@ async function openCase(id) {
   if (S.view === 'cases') renderNav();
   if (!C.data[id]) {
     try {
-      const r = await fetch(CASES_DIR + id + '.json');
+      const r = await fetch(casesDir() + id + '.json');
       if (!r.ok) throw new Error('HTTP ' + r.status);
       C.data[id] = await r.json();
     } catch (err) { showToast('No se ha podido abrir el caso.'); return; }
@@ -3226,10 +3250,10 @@ function gateInit(g) {
   return st;
 }
 const GATE_KICKER = { ask: 'Interrogatorio', spot: 'Contradicción', board: 'Deducción' };
-const askNorm = t => fold(String(t)).replace(/\s+([?!.,])/g, '$1').replace(/\s+/g, ' ').trim();
+const askNorm = t => fold(String(t)).replace(/\s+([?!.,؟،])/g, '$1').replace(/\s+/g, ' ').trim();
 /* Frases de un documento para la prueba de contradicción: se conservan los saltos de línea */
 function sentencesOf(text) {
-  const parts = String(text).split(/((?<=[.!?…])\s+|\n+)/);
+  const parts = String(text).split(/((?<=[.!?…؟])\s+|\n+)/);
   const out = [];
   for (let i = 0; i < parts.length; i++) {
     if (i % 2) out.push({ sep: parts[i] });
@@ -3261,37 +3285,37 @@ function gateHtml(g) {
   if (!C.gate) C.gate = gateInit(g);
   const st = C.gate, checked = st.result !== null;
   const sc0 = curScene();
-  let html = `<div class="gate"><p class="kicker" style="margin-top:0">${esc(g.kicker || GATE_KICKER[g.type] || 'Comprensión')}</p><p class="l-label" lang="${looksEs(g.prompt) ? 'es' : 'fr'}">${esc(g.prompt)}</p>`;
-  if (g.sentence) html += `<p class="l-sentence" lang="fr">${blankify(g.sentence, checked ? g.answer : null)}</p>`;
-  if (g.source) html += `<p class="l-source" lang="fr">${esc(g.source)}</p>`;
+  let html = `<div class="gate"><p class="kicker" style="margin-top:0">${esc(g.kicker || GATE_KICKER[g.type] || 'Comprensión')}</p><p class="l-label" lang="${hasAr(g.prompt) ? 'ar' : looksEs(g.prompt) ? 'es' : cl()}">${esc(g.prompt)}</p>`;
+  if (g.sentence) html += `<p class="l-sentence" ${cla()}>${blankify(g.sentence, checked ? g.answer : null)}</p>`;
+  if (g.source) html += `<p class="l-source" ${cla()}>${esc(g.source)}</p>`;
   if (g.type === 'spot') {
     const pick = st.pick !== null ? spotList(sc0, g)[st.pick] : null;
-    html += `<p class="sub">${checked ? '' : 'Toca en el documento la frase que no encaja. '}${pick ? `Has marcado: «<span lang="fr">${esc(pick)}</span>»` : ''}</p>`;
+    html += `<p class="sub">${checked ? '' : 'Toca en el documento la frase que no encaja. '}${pick ? `Has marcado: «<span ${cla()}>${esc(pick)}</span>»` : ''}</p>`;
   } else if (g.type === 'board') {
-    html += `<div class="board">${g.slots.map((sl, i) => `<div class="b-slot"><p class="b-label" lang="fr">${esc(sl.label)}</p><div class="b-opts">${sl.options.map((o, j) => {
+    html += `<div class="board">${g.slots.map((sl, i) => `<div class="b-slot"><p class="b-label" ${cla()}>${esc(sl.label)}</p><div class="b-opts">${sl.options.map((o, j) => {
       let cls = 'b-opt';
       if (checked && o === sl.answer) cls += ' right';
       else if (checked && st.picks[i] === o) cls += ' wrong';
-      return `<button type="button" class="${cls}" data-bslot="${i}" data-bopt="${j}" aria-pressed="${st.picks[i] === o}" lang="fr" ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
+      return `<button type="button" class="${cls}" data-bslot="${i}" data-bopt="${j}" aria-pressed="${st.picks[i] === o}" ${cla()} ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
     }).join('')}</div></div>`).join('')}</div>`;
   } else if (g.type === 'order' || g.type === 'ask') {
     const byId = Object.fromEntries(st.pool.map(x => [x.id, x]));
-    const built = st.built.map(id => `<button type="button" class="tile" data-cb="${id}" lang="fr" ${checked ? 'disabled' : ''}>${esc(byId[id].w)}</button>`).join('');
+    const built = st.built.map(id => `<button type="button" class="tile" data-cb="${id}" ${cla()} ${checked ? 'disabled' : ''}>${esc(byId[id].w)}</button>`).join('');
     const pool = st.pool.map(x => {
       const used = st.built.includes(x.id);
-      return `<button type="button" class="tile${used ? ' used' : ''}" data-cp="${x.id}" lang="fr" ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
+      return `<button type="button" class="tile${used ? ' used' : ''}" data-cp="${x.id}" ${cla()} ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
     }).join('');
-    html += `${g.tr ? `<p class="l-source">${esc(g.tr)}</p>` : ''}<div class="tiles-line${g.tiles && g.type === 'order' ? ' steps' : ''}${checked ? ' ' + (st.result === 'ok' ? 'ok' : 'ko') : ''}" aria-label="Tu orden">${built || `<span class="sub">${g.type === 'ask' ? 'Construye tu pregunta' : 'Toca las palabras en orden'}</span>`}</div>${checked && g.type === 'ask' ? '' : `<div class="tiles-pool">${pool}</div>`}`;
+    html += `${g.tr ? `<p class="l-source">${esc(g.tr)}</p>` : ''}<div class="tiles-line${g.tiles && g.type === 'order' ? ' steps' : ''}${checked ? ' ' + (st.result === 'ok' ? 'ok' : 'ko') : ''}" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}" aria-label="Tu orden">${built || `<span class="sub">${g.type === 'ask' ? 'Construye tu pregunta' : 'Toca las palabras en orden'}</span>`}</div>${checked && g.type === 'ask' ? '' : `<div class="tiles-pool" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}">${pool}</div>`}`;
   } else if (st.order) {
     html += `<div class="opts" role="group" aria-label="Opciones">${st.order.map((o, i) => {
       let cls = 'opt';
       if (checked && o === g.answer) cls += ' right';
       else if (checked && o === st.choice) cls += ' wrong';
-      return `<button type="button" class="${cls}" data-copt="${i}" aria-pressed="${st.choice === o}" lang="fr" ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
+      return `<button type="button" class="${cls}" data-copt="${i}" aria-pressed="${st.choice === o}" ${cla()} ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
     }).join('')}</div>`;
   } else {
     html += `<form data-form="case" autocomplete="off"><label class="lbl" for="cin">Tu respuesta</label>
-      <input id="cin" class="l-input" type="text" lang="fr" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(st.typed)}" ${checked ? 'disabled' : ''}>
+      <input id="cin" class="l-input" type="text" ${cla()} autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(st.typed)}" ${checked ? 'disabled' : ''}>
       ${checked ? '' : `<div class="acc" role="group" aria-label="Letras francesas">${ACCENTS.map(c => `<button type="button" data-cacc="${c}" aria-label="Insertar ${c}">${c}</button>`).join('')}</div>`}</form>`;
   }
   if (checked && g.type === 'ask') html += askReplyHtml(g, st);
@@ -3302,9 +3326,9 @@ function gateHtml(g) {
   } else {
     const ok = st.result === 'ok' || st.result === 'accents';
     html += `<div class="fb ${ok ? 'ok' : 'ko'}" role="status"><strong>${ok ? (st.result === 'accents' ? 'Bien, pero revisa los acentos.' : 'Lo has entendido.') : 'No era eso.'}</strong>`;
-    if (g.type === 'board') { if (!ok) html += `<div class="ans">${g.slots.map(sl => `${esc(sl.label)} <span lang="fr">${esc(sl.answer)}</span>`).join('<br>')}</div>`; }
-    else if (g.type === 'spot') { if (!ok) html += `<div class="ans">La frase era: «<span lang="fr">${esc(g.answer)}</span>»</div>`; }
-    else if (!ok || g.type === 'order') html += `<div class="ans">${g.type === 'ask' ? 'Pregunta correcta' : 'Respuesta'}: <span lang="fr">${esc(g.answer)}</span></div>`;
+    if (g.type === 'board') { if (!ok) html += `<div class="ans">${g.slots.map(sl => `${esc(sl.label)} <span ${cla()}>${esc(sl.answer)}</span>`).join('<br>')}</div>`; }
+    else if (g.type === 'spot') { if (!ok) html += `<div class="ans">La frase era: «<span ${cla()}>${esc(g.answer)}</span>»</div>`; }
+    else if (!ok || g.type === 'order') html += `<div class="ans">${g.type === 'ask' ? 'Pregunta correcta' : 'Respuesta'}: <span ${cla()}>${esc(g.answer)}</span></div>`;
     if (g.tr && g.type !== 'order') html += `<div class="why es-tr">«${esc(g.tr)}»</div>`;
     if (g.explain) html += `<div class="why">${esc(g.explain)}</div>`;
     if (!ok && g.onFail) html += `<div class="why case-detour">${esc(g.onFail)}</div>`;
@@ -3313,20 +3337,20 @@ function gateHtml(g) {
   }
   return html + '</div>';
 }
-function askBuilt(st) { const byId = Object.fromEntries(st.pool.map(x => [x.id, x.w])); const q = st.built.map(id => byId[id]).join(' ').replace(/\s+([?!])/g, '\u00a0$1'); return q.charAt(0).toUpperCase() + q.slice(1); }
+function askBuilt(st) { const byId = Object.fromEntries(st.pool.map(x => [x.id, x.w])); const q = st.built.map(id => byId[id]).join(' ').replace(/\s+([?!])/g, cl() === 'ar' ? '$1' : '\u00a0$1').replace(/\s+([؟،])/g, '$1'); return q.charAt(0).toUpperCase() + q.slice(1); }
 /* Respuesta del testigo a la pregunta que has construido: la buena da el dato; una pregunta mal hecha recibe otra respuesta */
 function askReplyHtml(g, st) {
   const c = curCase(), q = askBuilt(st), ok = st.result === 'ok';
   const w = ok ? null : (g.wrong || []).find(x => askNorm(x.match) === askNorm(q));
-  const r = ok ? g.reply : w ? { who: w.who || g.reply.who, fr: w.fr } : { who: g.reply.who, fr: g.confused || 'Pardon ? Je ne comprends pas votre question.' };
+  const r = ok ? g.reply : w ? { who: w.who || g.reply.who, fr: w.fr } : { who: g.reply.who, fr: g.confused || (cl() === 'ar' ? 'عَفْواً؟ لا أَفْهَمُ السُّؤالَ.' : 'Pardon ? Je ne comprends pas votre question.') };
   const ch = c.characters[r.who] || { name: r.who };
-  const good = ok ? '' : (() => { const gc = c.characters[g.reply.who] || { name: g.reply.who }; return `<div class="qa ask-qa ask-retry"><p class="sub">Lo vuelves a intentar:</p><p class="q" lang="fr">— ${esc(g.answer)}</p><p class="a" lang="fr"><span class="who-inline">${esc(gc.name)}:</span> — ${tapText(g.reply.fr)} <button type="button" class="say-mini" data-csay="reply-ok" aria-label="Escuchar">${SPEAKER}</button></p></div>`; })();
-  return `<div class="qa ask-qa"><p class="q" lang="fr">— ${esc(q)}</p><p class="a" lang="fr"><span class="who-inline">${esc(ch.name)}:</span> — ${tapText(r.fr)} <button type="button" class="say-mini" data-csay="reply" aria-label="Escuchar">${SPEAKER}</button></p></div>` + good;
+  const good = ok ? '' : (() => { const gc = c.characters[g.reply.who] || { name: g.reply.who }; return `<div class="qa ask-qa ask-retry"><p class="sub">Lo vuelves a intentar:</p><p class="q" ${cla()}>— ${esc(g.answer)}</p><p class="a" ${cla()}><span class="who-inline">${esc(gc.name)}:</span> — ${tapText(g.reply.fr)} <button type="button" class="say-mini" data-csay="reply-ok" aria-label="Escuchar">${SPEAKER}</button></p></div>`; })();
+  return `<div class="qa ask-qa"><p class="q" ${cla()}>— ${esc(q)}</p><p class="a" ${cla()}><span class="who-inline">${esc(ch.name)}:</span> — ${tapText(r.fr)} <button type="button" class="say-mini" data-csay="reply" aria-label="Escuchar">${SPEAKER}</button></p></div>` + good;
 }
 function askReplyLine(g, st) {
   const q = askBuilt(st), ok = st.result === 'ok';
   const w = ok ? null : (g.wrong || []).find(x => askNorm(x.match) === askNorm(q));
-  return ok ? g.reply : w ? { who: w.who || g.reply.who, fr: w.fr } : { who: g.reply.who, fr: g.confused || 'Pardon ? Je ne comprends pas votre question.' };
+  return ok ? g.reply : w ? { who: w.who || g.reply.who, fr: w.fr } : { who: g.reply.who, fr: g.confused || (cl() === 'ar' ? 'عَفْواً؟ لا أَفْهَمُ السُّؤالَ.' : 'Pardon ? Je ne comprends pas votre question.') };
 }
 function checkGate() {
   const sc = curScene(), g = sc && sc.gate, st = C.gate;
@@ -3345,7 +3369,7 @@ function checkGate() {
     if (!st.built.length) return;
     const byId = Object.fromEntries(st.pool.map(x => [x.id, x.w]));
     st.result = g.tiles ? (st.built.length === g.tiles.length && st.built.every((id, i) => id === i) ? 'ok' : 'ko')
-      : st.built.map(id => byId[id]).join(' ') === g.answer ? 'ok' : 'ko';
+      : [g.answer, ...(g.accept || [])].includes(st.built.map(id => byId[id]).join(' ')) ? 'ok' : 'ko';
   } else if (st.order) {
     if (st.choice === null) return;
     st.result = st.choice === g.answer ? 'ok' : 'ko';
@@ -3374,14 +3398,14 @@ function checkGate() {
 function caseExercise(sc, g) {
   if (g.type === 'spot' || g.type === 'board') return null;
   if (g.type === 'ask') {
-    const id = 'fr-caso/' + C.cur + '/' + sc.id;
+    const id = cl() + '-caso/' + C.cur + '/' + sc.id;
     const ex = { type: 'order', answer: g.answer, prompt: g.prompt + ' (construye la pregunta)' };
     if (g.explain) ex.explain = g.explain;
     ex._case = { id: C.cur, title: curCase().title, context: null, tags: g.tags || [] };
     return { id, ex };
   }
   if (g.tiles) return null;
-  const id = 'fr-caso/' + C.cur + '/' + sc.id;
+  const id = cl() + '-caso/' + C.cur + '/' + sc.id;
   const context = sc.doc ? sc.doc.text : sc.lines ? sc.lines.map(l => '— ' + l.fr).join('\n') : null;
   const ex = { type: g.type === 'order' ? 'order' : g.type === 'choice' ? 'choice' : 'gap', answer: g.answer };
   for (const k of ['prompt', 'sentence', 'options', 'accept', 'tr', 'explain']) if (g[k] != null) ex[k] = g[k];
@@ -3417,17 +3441,17 @@ function articleHtml(sc) {
   const p = curProg();
   const a = p.article || (setCaseProg(C.cur, q => { q.article = { built: [], pool: shuffle(sc.headline.tiles.map((w, id) => ({ id, w }))), facts: [] }; return q; })).article;
   const byId = Object.fromEntries(a.pool.map(x => [x.id, x]));
-  const built = a.built.map(id => `<button type="button" class="tile" data-ab="${id}" lang="fr">${esc(byId[id].w)}</button>`).join('');
+  const built = a.built.map(id => `<button type="button" class="tile" data-ab="${id}" ${cla()}>${esc(byId[id].w)}</button>`).join('');
   const pool = a.pool.map(x => {
     const used = a.built.includes(x.id);
-    return `<button type="button" class="tile${used ? ' used' : ''}" data-ap="${x.id}" lang="fr" ${used ? 'disabled aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
+    return `<button type="button" class="tile${used ? ' used' : ''}" data-ap="${x.id}" ${cla()} ${used ? 'disabled aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
   }).join('');
-  const facts = sc.facts.map(f => `<button type="button" class="fact" data-fact="${esc(f.id)}" aria-pressed="${a.facts.includes(f.id)}" lang="fr">${esc(f.fr)}</button>`).join('');
+  const facts = sc.facts.map(f => `<button type="button" class="fact" data-fact="${esc(f.id)}" aria-pressed="${a.facts.includes(f.id)}" ${cla()}>${esc(f.fr)}</button>`).join('');
   return `<article class="card paper">
       <p class="kicker" style="margin-top:0">${esc(lb.kicker || 'Le Courrier de Lyon, ' + caseDistrict(C.cur).name)}</p>
       <p class="l-label">${esc(lb.headline || 'Titular')}</p>
-      <div class="tiles-line headline" aria-label="Tu titular">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
-      ${a.built.length < a.pool.length ? `<div class="tiles-pool">${pool}</div>` : '<p class="sub">Toca una palabra del titular para quitarla.</p>'}
+      <div class="tiles-line headline" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}" aria-label="Tu titular">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
+      ${a.built.length < a.pool.length ? `<div class="tiles-pool" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}">${pool}</div>` : '<p class="sub">Toca una palabra del titular para quitarla.</p>'}
       <p class="l-label" style="margin-top:20px">${esc(lb.facts || '¿Qué frases entran en la nota?')}</p>
       <p class="sub">${esc(lb.factsHelp || 'Toca para incluir o quitar. Publica solo lo que hayas comprobado.')}</p>
       <div class="facts">${facts}</div>
@@ -3439,7 +3463,7 @@ function finishCase() {
   const art = c.scenes.find(s => s.kind === 'article');
   const a = p.article || { built: [], pool: [], facts: [] };
   const byId = Object.fromEntries(a.pool.map(x => [x.id, x.w]));
-  const headlineOk = art ? a.built.map(id => byId[id]).join(' ') === art.headline.answer : true;
+  const headlineOk = art ? [art.headline.answer, ...(art.headline.accept || [])].map(fold).includes(fold(a.built.map(id => byId[id]).join(' '))) : true;
   const chosen = art ? art.facts.filter(f => a.facts.includes(f.id)) : [];
   const rumour = chosen.some(f => !f.verified);
   const indiscreet = chosen.some(f => f.sensitive);
@@ -3465,9 +3489,9 @@ async function addCaseVocab(pairs) {
   try {
     for (const [term, gloss] of pairs) {
       const id = keyOf(term, gloss);
-      if (S.saved.fr.has(id)) continue;
-      await dbPut(LANGS.fr.store, { id, term, gloss, savedAt: Date.now(), reviews: 0, known: 0, source: 'caso' });
-      S.saved.fr.add(id);
+      if (S.saved[cl()].has(id)) continue;
+      await dbPut(LANGS[cl()].store, { id, term, gloss, savedAt: Date.now(), reviews: 0, known: 0, source: 'caso' });
+      S.saved[cl()].add(id);
       n++;
     }
   } catch (e) { /* sin IndexedDB: el caso cuenta igualmente */ }
@@ -3482,7 +3506,7 @@ function notebookHtml() {
   const clues = (p.clues || []).map(k => c.clues[k]).filter(Boolean);
   return `<aside class="card notebook" aria-label="${esc(ui().inv.carnet)}">
       <p class="kicker" style="margin-top:0" ${uiAttr()}>${esc(ui().inv.carnet)}</p>
-      ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span lang="fr">${tapWords(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">Aún no tienes pistas. Toca las frases subrayadas de los documentos para anotarlas.</p>'}
+      ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span ${cla()}>${tapWords(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">Aún no tienes pistas. Toca las frases subrayadas de los documentos para anotarlas.</p>'}
     </aside>`;
 }
 function caseTop() {
@@ -3491,7 +3515,7 @@ function caseTop() {
   const i = Math.max(0, scenes.findIndex(s => s.id === p.scene));
   const n = (p.clues || []).length;
   return `<div class="l-top case-top">
-      <span class="sub case-where"><span lang="fr">${esc(c.title)}</span>, escena ${i + 1} de ${scenes.length}</span>
+      <span class="sub case-where"><span ${cla()}>${esc(c.title)}</span>, escena ${i + 1} de ${scenes.length}</span>
       <button type="button" class="btn-link" data-cact="notebook" aria-expanded="${C.notebookOpen}"><span ${uiAttr()}>${esc(ui().inv.carnet)}</span> (${n})</button>
     </div>${C.notebookOpen ? notebookHtml() : ''}`;
 }
@@ -3499,7 +3523,7 @@ function sceneHtml(sc) {
   const c = curCase(), p = curProg();
   const intro = sc.needsClue && !hasClue(sc.needsClue) && sc.introNoClue ? sc.introNoClue : sc.intro;
   if (sc.gate && !C.gate) C.gate = gateInit(sc.gate);
-  let html = sc.chapter ? `<div class="chapter"><p class="ch-title" lang="fr">${esc(sc.chapter.title)}</p>${sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
+  let html = sc.chapter ? `<div class="chapter"><p class="ch-title" ${cla()}>${esc(sc.chapter.title)}</p>${sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
   html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
   if (sc.kind === 'article') return html + articleHtml(sc);
   let gateReady = true;
@@ -3508,16 +3532,16 @@ function sceneHtml(sc) {
     const d = sc[k];
     if (!d) continue;
     const body = spot && (spot.in || 'doc') === k ? spotText(sc, spot) : tapText(d.text, sc.highlights);
-    html += `<article class="card doc${spot && (spot.in || 'doc') === k ? ' spotting' : ''}"><p class="kicker" style="margin-top:0" lang="fr">${esc(d.type)}</p><p class="doc-text" lang="fr">${body}</p>
+    html += `<article class="card doc${spot && (spot.in || 'doc') === k ? ' spotting' : ''}"><p class="kicker" style="margin-top:0" ${cla()}>${esc(d.type)}</p><p class="doc-text" ${cla()}>${body}</p>
       <button type="button" class="btn-link" data-csay="${k}">Escuchar</button></article>`;
   }
   if (sc.voicemail) {
     const vm = sc.voicemail, shown = C.gate && C.gate.result !== null;
     const ch = curCase().characters[vm.who] || { name: vm.who };
-    html += `<article class="card voicemail"><p class="kicker" style="margin-top:0" lang="fr">${esc(vm.label || 'Messagerie · 1 nouveau message')}</p>
+    html += `<article class="card voicemail"><p class="kicker" style="margin-top:0" ${cla()}>${esc(vm.label || 'Messagerie · 1 nouveau message')}</p>
       <p class="vm-from">${esc(ch.name)}${vm.time ? ` <span class="sub">${esc(vm.time)}</span>` : ''}</p>
       <div class="vm-play"><button type="button" class="btn-primary vm-btn" data-csay="vm">▶ Escuchar</button><button type="button" class="btn-ghost vm-btn" data-csay="vm-slow">Más despacio</button></div>
-      ${shown ? `<p class="doc-text" lang="fr">${tapText(vm.fr)}</p>` : '<p class="sub">El texto aparece cuando contestes.</p>'}</article>`;
+      ${shown ? `<p class="doc-text" ${cla()}>${tapText(vm.fr)}</p>` : '<p class="sub">El texto aparece cuando contestes.</p>'}</article>`;
   }
   if (sc.doc) {
     if (sc.highlights && sc.highlights.length) html += '<p class="sub case-tip">Toca una frase marcada para anotarla en tu ' + esc(ui().inv.carnet) + ', o cualquier palabra para ver su traducción.</p>';
@@ -3528,13 +3552,13 @@ function sceneHtml(sc) {
     html += `<article class="card dialog">${sc.lines.map((l, i) => {
       const ch = c.characters[l.who] || { name: l.who };
       const same = i > 0 && sc.lines[i - 1].who === l.who;
-      return `<div class="line${same ? ' cont' : ''}">${same ? '' : `<div class="who">${esc(ch.name)}${ch.role ? ` <span class="sub">· ${esc(ch.role)}</span>` : ''}</div>`}<p lang="fr">${hideText ? '<span class="sub">· · ·</span>' : tapText(l.fr)} <button type="button" class="say-mini" data-csay="${i}" aria-label="Escuchar">${SPEAKER}</button></p></div>`;
+      return `<div class="line${same ? ' cont' : ''}">${same ? '' : `<div class="who">${esc(ch.name)}${ch.role ? ` <span class="sub">· ${esc(ch.role)}</span>` : ''}</div>`}<p ${cla()}>${hideText ? '<span class="sub">· · ·</span>' : tapText(l.fr)} <button type="button" class="say-mini" data-csay="${i}" aria-label="Escuchar">${SPEAKER}</button></p></div>`;
     }).join('')}`;
     if (sc.questions) {
       const asked = (p.asked && p.asked[sc.id]) || [];
       html += `<p class="kicker">Tus preguntas</p><div class="qs">${sc.questions.map((q, i) => asked.includes(i)
-        ? `<div class="qa"><p class="q" lang="fr">— ${esc(q.ask)}</p><p class="a" lang="fr">— ${tapText(q.answer)}</p></div>`
-        : `<button type="button" class="opt" data-cq="${i}" lang="fr">${esc(q.ask)}</button>`).join('')}</div>`;
+        ? `<div class="qa"><p class="q" ${cla()}>— ${esc(q.ask)}</p><p class="a" ${cla()}>— ${tapText(q.answer)}</p></div>`
+        : `<button type="button" class="opt" data-cq="${i}" ${cla()}>${esc(q.ask)}</button>`).join('')}</div>`;
       gateReady = asked.length >= (sc.minQuestions || 0);
     }
     html += '</article>';
@@ -3570,7 +3594,7 @@ function leadCase(s) {
 }
 function lyonMap(s, lead) {
   const pins = C.index.districts.map(d => {
-    const k = d.cases[0], m = MAP_PINS[d.id];
+    const k = d.cases[0], m = d.pin || MAP_PINS[d.id];
     if (!k || !m) return '';
     const st = caseState(k, s), cur = lead && lead.k.id === k.id && st !== 'done';
     const cls = `lp lp-${st}${cur ? ' lp-cur' : ''}`;
@@ -3580,11 +3604,18 @@ function lyonMap(s, lead) {
         ${cur ? `<circle cx="${m.x}" cy="${m.y}" r="24" class="lp-halo"/>` : ''}
         <circle cx="${m.x}" cy="${m.y}" r="17" class="lp-dot"/>
         <text x="${m.x}" y="${m.y + 4.5}" class="lp-lvl">${esc(d.level)}</text>
-        <text x="${m.x + m.lx}" y="${m.y + m.ly}" class="lp-name">${esc(m.label)}</text>
+        <text x="${m.x + (m.lx || 0)}" y="${m.y + (m.ly || 0)}" class="lp-name"${hasAr(m.label) ? ' lang="ar"' : ''}>${esc(m.label)}</text>
       </g>`;
   }).join('');
-  const order = C.index.districts.filter(d => d.cases[0] && d.cases[0].role !== 'detective').map(d => MAP_PINS[d.id]).filter(Boolean);
+  const order = C.index.districts.filter(d => d.cases[0] && d.cases[0].role !== 'detective').map(d => d.pin || MAP_PINS[d.id]).filter(Boolean);
   const route = order.map((m, i) => (i ? 'L' : 'M') + m.x + ' ' + m.y).join(' ');
+  if (C.index.map === 'amman') return `<svg class="lyon-map" viewBox="0 0 340 290" role="group" aria-label="Plano de Amán con los barrios del juego">
+      <g class="hill"><path d="M18 70q40-36 80 0"/><path d="M10 92q52-50 104 0"/><path d="M200 40q44-32 88 0"/><path d="M190 62q56-46 112 0"/><path d="M40 230q44-34 88 0"/><path d="M220 236q40-30 80 0"/><path d="M212 256q48-40 96 0"/></g>
+      <path class="river" style="stroke-width:6;opacity:.55" d="M-4 170C70 160 120 186 170 172S260 140 344 150"/>
+      <text x="292" y="140" class="river-name" lang="ar">وادي عمّان</text>
+      <path class="route" d="${route}"/>
+      ${pins}
+    </svg>`;
   return `<svg class="lyon-map" viewBox="0 0 340 290" role="group" aria-label="Plano de Lyon con los barrios del juego">
       <g class="hill"><path d="M120 40q46-30 92 0"/><path d="M110 58q56-40 112 0"/><path d="M30 120q20-34 40-6"/><path d="M22 140q30-48 58-6"/></g>
       <path class="river" d="M58 -4C96 52 72 104 118 146S150 226 172 272L176 294"/>
@@ -3603,7 +3634,7 @@ function uneHtml(s, lead) {
     const done = C.index.districts.flatMap(d => d.cases).every(k => caseState(k, s) === 'done');
     return `<article class="une">
         <p class="une-kicker">${done ? 'Todos los casos resueltos' : lead.st === 'going' ? 'Tu caso abierto' : 'Siguiente caso'} <span>${esc(lead.d.name)}, nivel ${esc(lead.d.level)}</span></p>
-        <h3 class="une-title" lang="fr">${esc(lead.k.title)}</h3>
+        <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
         <button type="button" class="btn-primary" data-case="${esc(lead.k.id)}">${btn}</button>
@@ -3620,7 +3651,7 @@ function caseNotes(o) {
 /* Carga los datos de los casos que ya tienen progreso (para la libreta y el registro) */
 async function ensureCases(ids) {
   const miss = ids.filter(id => !C.data[id]);
-  const got = await Promise.all(miss.map(id => fetch(CASES_DIR + id + '.json').then(r => r.ok ? r.json() : null).catch(() => null)));
+  const got = await Promise.all(miss.map(id => fetch(casesDir() + id + '.json').then(r => r.ok ? r.json() : null).catch(() => null)));
   miss.forEach((id, i) => { if (got[i]) C.data[id] = got[i]; });
 }
 const allCaseEntries = () => C.index.districts.flatMap(d => d.cases.map(k => ({ k, d })));
@@ -3631,15 +3662,15 @@ async function renderCarnet(box) {
   const sections = started.map(x => {
     const c = C.data[x.k.id], p = s.progress[x.k.id];
     const clues = (p.clues || []).map(k => c && c.clues[k]).filter(Boolean);
-    return `<section class="nb-case"><h3 class="front-h"><span class="nbc-title" lang="fr">${esc(x.k.title)}</span><span>${esc(x.d.name)}</span></h3>
-        ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span lang="fr">${tapWords(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">No anotaste pistas en este caso.</p>'}</section>`;
+    return `<section class="nb-case"><h3 class="front-h"><span class="nbc-title" ${cla()}>${esc(x.k.title)}</span><span>${esc(x.d.name)}</span></h3>
+        ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span ${cla()}>${tapWords(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">No anotaste pistas en este caso.</p>'}</section>`;
   }).join('');
   const pages = Object.values(s.notebook);
   box.innerHTML = `<div class="front">
       ${sections || '<p class="msg">Aquí se irán guardando las pistas que anotes en cada caso: frases subrayadas, respuestas de los testigos y datos comprobados.</p>'}
       <section class="nb-front" aria-labelledby="nbH">
         <h3 class="front-h" id="nbH">El cuaderno de Mireille <span>${pages.length} de 5 páginas</span></h3>
-        ${pages.length ? pages.map(pg => `<p class="nb-page" lang="fr">${tapWords(pg.text)}</p>`).join('') : '<p class="sub">Cada caso resuelto te devuelve una página arrancada.</p>'}
+        ${pages.length ? pages.map(pg => `<p class="nb-page" ${cla()}>${tapWords(pg.text)}</p>`).join('') : '<p class="sub">Cada caso resuelto te devuelve una página arrancada.</p>'}
       </section></div>`;
 }
 async function renderRegistre(box) {
@@ -3656,10 +3687,10 @@ async function renderRegistre(box) {
     const when = p.finishedAt ? new Date(p.finishedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     return `<article class="clip">
         <p class="clip-meta"><span>${esc(x.d.name)}, nivel ${esc(x.d.level)}</span><span class="stars-s" aria-label="${p.stars} de 3 estrellas">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</span></p>
-        <h3 class="clip-head" lang="fr">${esc(head)}</h3>
-        ${facts.length ? `<p class="clip-body" lang="fr">${facts.map(f => esc(f.fr)).join(' ')}</p>` : ''}
+        <h3 class="clip-head" ${cla()}>${esc(head)}</h3>
+        ${facts.length ? `<p class="clip-body" ${cla()}>${facts.map(f => esc(f.fr)).join(' ')}</p>` : ''}
         <p class="sub">${when ? `${c && c.labels && c.labels.done ? esc(c.labels.done) : 'Publicado'} el ${esc(when)}. ` : ''}${notes.length ? 'A tener en cuenta: ' + esc(notes.join('; ')) + '.' : 'Nota impecable.'}</p>
-        ${(p.mistakes || []).length ? `<details class="clip-more"><summary>${p.mistakes.length} ${p.mistakes.length === 1 ? 'pregunta para repasar' : 'preguntas para repasar'}</summary><ul class="review-list">${p.mistakes.map(m => `<li><span lang="fr">${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul></details>` : ''}
+        ${(p.mistakes || []).length ? `<details class="clip-more"><summary>${p.mistakes.length} ${p.mistakes.length === 1 ? 'pregunta para repasar' : 'preguntas para repasar'}</summary><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul></details>` : ''}
         <button type="button" class="btn-ghost" data-case="${esc(x.k.id)}">Volver a jugar</button>
       </article>`;
   }).join('')}</div>`;
@@ -3674,7 +3705,7 @@ function caseListHtml() {
   const s = loadCases();
   const pages = Object.values(s.notebook);
   const lead = leadCase(s);
-  const date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const date = new Date().toLocaleDateString(cl() === 'ar' ? 'ar' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const rows = C.index.districts.map(d => {
     const k = d.cases[0];
     if (!k) return `<li class="som-row som-soon"><span class="som-lvl">${esc(d.level)}</span><span class="som-main"><span class="som-title">${esc(d.name)}</span><span class="som-sub">Caso en preparación</span></span></li>`;
@@ -3683,11 +3714,11 @@ function caseListHtml() {
     const act = st === 'open' || st === 'going' || st === 'done';
     return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : 'disabled'}>
         <span class="som-lvl">${esc(d.level)}</span>
-        <span class="som-main"><span class="som-title" lang="fr">${esc(k.title)}</span><span class="som-sub">${esc(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
+        <span class="som-main"><span class="som-title" ${cla()}>${esc(k.title)}</span><span class="som-sub">${esc(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">
-      <div class="nameplate"><p class="np-title" lang="fr">Le Courrier de Lyon</p><p class="np-date" lang="fr">${esc(date)}</p></div>
+      <div class="nameplate"><p class="np-title" ${cla()}>${esc(ui().paper || '')}</p><p class="np-date" ${cla()}>${esc(date)}</p></div>
       ${lyonMap(s, lead)}
       <h3 class="front-h">Los casos</h3>
       <ol class="sommaire">${rows}</ol>
@@ -3703,7 +3734,7 @@ function renderCases() {
   const c = curCase();
   if (C.phase === 'premise') {
     box.innerHTML = `<div class="l-top case-top"><button type="button" class="btn-link" data-cact="exit">← <span ${uiAttr()}>${esc(ui().inv.plan)}</span></button></div>
-      <article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · ${esc(caseDistrict(C.cur).name)}</p><h3 class="u-title" lang="fr">${esc(c.title)}</h3>
+      <article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · ${esc(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>
       <p class="lesson-intro">${esc(c.premise)}</p>
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
       <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">Empezar</button></article>`;
@@ -3725,11 +3756,11 @@ function renderCases() {
         <p class="sub">${notes.length ? 'A tener en cuenta: ' + esc(notes.join('; ')) + '.' : 'Nota impecable: todo comprobado y bien contado.'}</p>
         ${parts.map(t => `<p class="lesson-intro">${esc(t)}</p>`).join('')}
         ${(c.rewards.tutoiement || []).map(w => o.rumour ? `<p class="sub">${esc((c.characters[w] || {}).name || w)} sigue tratándote de usted: un rumor publicado pesa.</p>` : `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
-        ${c.compose ? `<div class="published"><p class="kicker" style="margin-top:0">${esc((c.labels || {}).published || 'La nota publicada')}</p><p class="pub-head" lang="fr">${esc(o.headline || '')}</p>${c.compose.map(k => { const g = (c.scenes.find(x => x.id === k) || {}).gate; if (!g) return ''; const t = g.type === 'order' && g.tiles ? g.tiles.join(' ') : g.sentence ? g.sentence.replace(/_{3,}/, g.answer) : g.answer; return `<p class="pub-body" lang="fr">${tapWords(t)}</p>`; }).join('')}</div>` : ''}
+        ${c.compose ? `<div class="published"><p class="kicker" style="margin-top:0">${esc((c.labels || {}).published || 'La nota publicada')}</p><p class="pub-head" ${cla()}>${esc(o.headline || '')}</p>${c.compose.map(k => { const g = (c.scenes.find(x => x.id === k) || {}).gate; if (!g) return ''; const t = g.type === 'order' && g.tiles ? g.tiles.join(' ') : g.sentence ? g.sentence.replace(/_{3,}/, g.answer) : g.answer; return `<p class="pub-body" ${cla()}>${tapWords(t)}</p>`; }).join('')}</div>` : ''}
         <p class="sub" id="caseVocab">${vocabLine()}</p>
-        ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span lang="fr">${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span lang="fr">${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
+        ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span ${cla()}>${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
       </article>
-      ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">El cuaderno de Mireille</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" lang="fr">${tapWords(page.text)}</p></article>` : ''}
+      ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">El cuaderno de Mireille</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" ${cla()}>${tapWords(page.text)}</p></article>` : ''}
       <div class="actions"><button type="button" class="btn-ghost" data-case="${esc(C.cur)}">Jugar otra vez</button><button type="button" class="btn-primary" data-cact="exit">Ver los casos</button></div>`;
     updateLessonReturn();
     return;
@@ -3756,15 +3787,15 @@ $('#caseBox').addEventListener('click', e => {
   if (t.dataset.case) { openCase(t.dataset.case); return; }
   const sc = C.phase === 'scene' ? curScene() : null;
   if (t.dataset.csay !== undefined && sc) {
-    if (t.dataset.csay === 'doc' || t.dataset.csay === 'doc2') { speak(sc[t.dataset.csay].text, false, 'fr'); return; }
-    if (t.dataset.csay === 'vm' || t.dataset.csay === 'vm-slow') { speak(sc.voicemail.fr, t.dataset.csay === 'vm-slow', 'fr', (curCase().characters[sc.voicemail.who] || {}).voice || {}); return; }
-    if (t.dataset.csay === 'reply-ok') { const r = sc.gate.reply; speak(r.fr, false, 'fr', (curCase().characters[r.who] || {}).voice || {}); return; }
-    if (t.dataset.csay === 'reply') { const r = askReplyLine(sc.gate, C.gate); speak(r.fr, false, 'fr', (curCase().characters[r.who] || {}).voice || {}); return; }
+    if (t.dataset.csay === 'doc' || t.dataset.csay === 'doc2') { speak(sc[t.dataset.csay].text, false, cl()); return; }
+    if (t.dataset.csay === 'vm' || t.dataset.csay === 'vm-slow') { speak(sc.voicemail.fr, t.dataset.csay === 'vm-slow', cl(), (curCase().characters[sc.voicemail.who] || {}).voice || {}); return; }
+    if (t.dataset.csay === 'reply-ok') { const r = sc.gate.reply; speak(r.fr, false, cl(), (curCase().characters[r.who] || {}).voice || {}); return; }
+    if (t.dataset.csay === 'reply') { const r = askReplyLine(sc.gate, C.gate); speak(r.fr, false, cl(), (curCase().characters[r.who] || {}).voice || {}); return; }
     const line = sc.lines[+t.dataset.csay];
-    speak(line.fr, false, 'fr', (curCase().characters[line.who] || {}).voice || {});
+    speak(line.fr, false, cl(), (curCase().characters[line.who] || {}).voice || {});
     return;
   }
-  if (t.dataset.csayans !== undefined && sc && sc.gate) { speak(spokenAnswer(sc.gate), t.dataset.csayans === '1', 'fr'); return; }
+  if (t.dataset.csayans !== undefined && sc && sc.gate) { speak(spokenAnswer(sc.gate), t.dataset.csayans === '1', cl()); return; }
   if (t.dataset.cq !== undefined && sc) {
     const i = +t.dataset.cq, q = sc.questions[i];
     setCaseProg(C.cur, p => { p.asked = p.asked || {}; p.asked[sc.id] = [...new Set([...(p.asked[sc.id] || []), i])]; return p; });

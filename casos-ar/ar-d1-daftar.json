@@ -1,0 +1,732 @@
+{
+  "id": "ar-d1-daftar",
+  "lang": "ar",
+  "level": "A2",
+  "district": "luweibdeh",
+  "role": "detective",
+  "title": "دَفْتَرُ الوَصَفاتِ",
+  "premise": "En Yabal al-Luweibdeh, uno de los barrios más antiguos de Amán, Umm Samer lleva cuarenta años haciendo los mejores ka'ak (rosquillas de sésamo) de la zona. Esta mañana ha echado en falta en su despacho el cuaderno de recetas de su madre. Umm Samer es amiga de Laila, que te pide que eches una mano, con discreción.",
+  "grammarTags": [
+    "madi",
+    "kana",
+    "asila",
+    "nafy-lam"
+  ],
+  "start": "s1",
+  "compose": [
+    "s9"
+  ],
+  "helper": "Laila",
+  "labels": {
+    "kicker": "صحيفة الصباح · informe para أُمّ سامِر",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué pones en el informe para Umm Samer?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa en lo que no hace falta contar.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "umziad": {
+      "name": "أُمّ سامِر",
+      "role": "Dueña de la panadería",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "tareq": {
+      "name": "طارِق",
+      "role": "Panadero, empleado nuevo",
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    },
+    "nabil": {
+      "name": "نَبيل",
+      "role": "Panadero de la competencia",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "ziad": {
+      "name": "زِياد",
+      "role": "Nieto de Umm Samer, estudiante",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    }
+  },
+  "clues": {
+    "masa2": {
+      "fr": "أَمْسِ في المَساءِ كانَ الدَّفْتَرُ في المَكْتَبِ.",
+      "es": "Ayer por la tarde-noche el cuaderno estaba en el despacho."
+    },
+    "mafatih": {
+      "fr": "عِنْدَ ثَلاثَةِ أَشْخاصٍ مَفاتيحُ: أُمُّ سامِرٍ وَطارِقٌ وَزِيادٌ.",
+      "es": "Tres personas tienen llaves: Umm Samer, Tareq y Ziad."
+    },
+    "khamisa": {
+      "fr": "في السّاعَةِ الخامِسَةِ صَباحًا لَمْ يَكُنِ الدَّفْتَرُ عَلى الطّاوِلَةِ.",
+      "es": "A las cinco de la mañana el cuaderno ya no estaba en la mesa."
+    },
+    "zarqa": {
+      "fr": "كانَ نَبيلٌ في عُرْسِ أَخيهِ في الزَّرْقاءِ حَتّى مُنْتَصَفِ اللَّيْلِ.",
+      "es": "Nabil estuvo en la boda de su hermano en Zarqa hasta medianoche."
+    },
+    "tareq-3amal": {
+      "fr": "طارِقٌ سَأَلَ نَبيلًا عَنْ عَمَلٍ الأُسْبوعَ الماضي.",
+      "es": "Tareq le preguntó a Nabil por trabajo la semana pasada."
+    },
+    "ziad-bayt": {
+      "fr": "زِيادٌ يَقولُ: كُنْتُ في البَيْتِ في المَساءِ.",
+      "es": "Ziad dice que estaba en casa por la tarde-noche."
+    },
+    "wasl": {
+      "fr": "إيصالٌ مِنْ مَكْتَبَةِ النّورِ: تَصْويرُ 120 صَفْحَةً، أَمْسِ، 8:30 مَساءً، باسْمِ زِياد.",
+      "es": "Recibo de la papelería Al-Nur: 120 páginas fotocopiadas, ayer a las 20:30, a nombre de Ziad."
+    },
+    "mufaja2a": {
+      "fr": "زِيادٌ يُحَضِّرُ لِجَدَّتِهِ كِتابًا، مُفاجَأَةً لِعيدِ مِيلادِها.",
+      "es": "Ziad prepara un libro sorpresa para el cumpleaños de su abuela."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "جَبَلُ اللُّوَيْبِدَةِ · مَخْبَزُ أُمِّ سامِرٍ",
+      "kind": "dialogue",
+      "intro": "Huele a sésamo tostado. Umm Samer te recibe en la trastienda, con las manos todavía llenas de harina.",
+      "lines": [
+        {
+          "who": "umziad",
+          "fr": "أَمْسِ في المَساءِ، كانَ الدَّفْتَرُ هُنا، في المَكْتَبِ."
+        },
+        {
+          "who": "umziad",
+          "fr": "اليَوْمَ في الصَّباحِ، لَمْ أَجِدْهُ."
+        },
+        {
+          "who": "umziad",
+          "fr": "في الدَّفْتَرِ وَصَفاتُ أُمّي، عُمْرُها خَمْسونَ سَنَةً. لا أُريدُ الشُّرْطَةَ، أُريدُ الدَّفْتَرَ فَقَطْ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "ماذا في الدَّفْتَرِ؟",
+        "answer": "وَصَفاتُ أُمِّها",
+        "options": [
+          "وَصَفاتُ أُمِّها",
+          "حِساباتُ المَخْبَزِ",
+          "أَرْقامُ هَواتِفِ الزَّبائِنِ"
+        ],
+        "hint": "«وَصَفاتُ أُمّي»: las recetas de mi madre.",
+        "explain": "«في الدَّفْتَرِ وَصَفاتُ أُمّي»: en el cuaderno están las recetas de mi madre. Dicho por otra persona: «وَصَفاتُ أُمِّها», las recetas de su madre (de ella). «ي» es «mi»; «ها», «su (de ella)».",
+        "tags": [
+          "comprehension",
+          "idafa"
+        ],
+        "onFail": "Umm Samer abraza una bandeja vacía: «وَصَفاتُ أُمّي!».",
+        "clue": "masa2",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "مَخْبَزُ أُمِّ سامِرٍ · el despacho",
+      "kind": "document",
+      "intro": "Junto a la puerta del despacho hay una nota que indica quién tiene llave.",
+      "doc": {
+        "type": "مَفاتيحُ المَخْبَزِ",
+        "text": "أُمُّ سامِرٍ\nطارِق: يَفْتَحُ المَخْبَزَ السّاعَةَ الخامِسَةَ صَباحًا.\nزِياد: لِلطَّوارِئِ فَقَطْ."
+      },
+      "highlights": [
+        {
+          "text": "زِياد: لِلطَّوارِئِ فَقَطْ.",
+          "clue": "mafatih"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase.",
+        "sentence": "طارِقٌ يَفْتَحُ المَخْبَزَ السّاعَةَ ___ صَباحًا.",
+        "answer": "الخامِسَةَ",
+        "options": [
+          "الخامِسَةَ",
+          "الثّامِنَةَ",
+          "العاشِرَةَ",
+          "الواحِدَةَ"
+        ],
+        "tr": "Tareq abre la panadería a las cinco de la mañana.",
+        "hint": "Busca la línea de Tareq.",
+        "explain": "Para la hora se usa el ordinal femenino con artículo: «السّاعَةَ الخامِسَةَ», «la hora quinta»; salvo la una: «السّاعَةَ الواحِدَةَ».",
+        "tags": [
+          "sa3a"
+        ],
+        "onFail": "Vuelves a leer la nota: «الخامِسَةَ صَباحًا».",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "مَخْبَزُ أُمِّ سامِرٍ · delante del horno",
+      "kind": "dialogue",
+      "intro": "Tareq saca una bandeja de ka'ak del horno. Te mira con desconfianza.",
+      "lines": [
+        {
+          "who": "tareq",
+          "fr": "أَنا هُنا مُنْذُ ثَلاثَةِ أَشْهُرٍ فَقَطْ. لٰكِنّي لَسْتُ لِصًّا."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale si entró en el despacho hoy.",
+        "tiles": [
+          "هَلْ",
+          "دَخَلْتَ",
+          "المَكْتَبَ",
+          "اليَوْمَ",
+          "؟",
+          "لِماذا",
+          "مَتى"
+        ],
+        "answer": "هَلْ دَخَلْتَ المَكْتَبَ اليَوْمَ؟",
+        "accept": [
+          "هَلْ دَخَلْتَ المَكْتَبَ؟",
+          "هَلْ دَخَلْتَ اليَوْمَ المَكْتَبَ؟"
+        ],
+        "reply": {
+          "who": "tareq",
+          "fr": "نَعَمْ، في السّاعَةِ الخامِسَةِ، لِآخُذَ مِفْتاحَ المَخْزَنِ. لَمْ يَكُنِ الدَّفْتَرُ عَلى الطّاوِلَةِ. أَنا مُتَأَكِّدٌ."
+        },
+        "wrong": [
+          {
+            "match": "لِماذا دَخَلْتَ المَكْتَبَ اليَوْمَ؟",
+            "fr": "لِآخُذَ مِفْتاحَ المَخْزَنِ، كَكُلِّ يَوْمٍ. لِماذا هٰذا السُّؤالُ؟"
+          },
+          {
+            "match": "مَتى دَخَلْتَ المَكْتَبَ اليَوْمَ؟",
+            "fr": "في الخامِسَةِ، كَكُلِّ يَوْمٍ."
+          },
+          {
+            "match": "لِماذا دَخَلْتَ المَكْتَبَ؟",
+            "fr": "لِآخُذَ مِفْتاحَ المَخْزَنِ، كَكُلِّ يَوْمٍ. لِماذا هٰذا السُّؤالُ؟"
+          },
+          {
+            "match": "مَتى دَخَلْتَ المَكْتَبَ؟",
+            "fr": "في الخامِسَةِ، كَكُلِّ يَوْمٍ."
+          }
+        ],
+        "confused": "عَفْوًا؟ ماذا تَقْصِدونَ؟",
+        "hint": "Pregunta de sí o no: «هَلْ» + verbo en pasado.",
+        "explain": "«هَلْ» convierte una frase en pregunta de sí o no. «دَخَلْتَ» es el pasado de «دَخَلَ» (entrar) con «tú». Con «لِماذا» o «مَتى» das por hecho que entró.",
+        "tags": [
+          "asila",
+          "madi"
+        ],
+        "onFail": "Tareq contesta con desgana. Le preguntas con «هَلْ» y te da el dato importante.",
+        "clue": "khamisa",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "جَبَلُ اللُّوَيْبِدَةِ · la panadería de enfrente",
+      "kind": "dialogue",
+      "intro": "Al otro lado de la calle, Nabil tiene una panadería moderna. Todo el barrio sabe que quiere la receta del ka'ak de Umm Samer.",
+      "lines": [
+        {
+          "who": "nabil",
+          "fr": "أَنا لا أَحْتاجُ إِلى وَصَفاتِ أَحَدٍ. عِنْدي وَصَفاتي."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "أَيْنَ كُنْتَ أَمْسِ في المَساءِ؟",
+          "answer": "في عُرْسِ أَخي في الزَّرْقاءِ، حَتّى مُنْتَصَفِ اللَّيْلِ. عِنْدي صُوَرٌ، وَمِئَتا شاهِدٍ.",
+          "clue": "zarqa"
+        },
+        {
+          "ask": "هَلْ تَعْرِفُ طارِقًا؟",
+          "answer": "طَبْعًا. جاءَ إِلَيَّ الأُسْبوعَ الماضي، وَسَأَلَني عَنْ عَمَلٍ عِنْدي. لا تَقولوا لِأُمِّ سامِرٍ.",
+          "clue": "tareq-3amal"
+        },
+        {
+          "ask": "هَلْ تُريدُ وَصْفَةَ الكَعْكِ؟",
+          "answer": "كُلُّ عَمّانَ تُريدُها! لٰكِنّي لا أَسْرِقُ."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "كانَ نَبيلٌ في ___ أَمْسِ في المَساءِ.",
+        "answer": "الزَّرْقاءِ",
+        "options": [
+          "الزَّرْقاءِ",
+          "المَخْبَزِ",
+          "البَيْتِ",
+          "الجامِعَةِ"
+        ],
+        "tr": "Nabil estaba ayer por la noche en Zarqa.",
+        "hint": "Pregúntale dónde estaba anoche.",
+        "explain": "«كانَ» (estaba/era) sitúa la frase en pasado: «كانَ نَبيلٌ في الزَّرْقاءِ». Zarqa es una ciudad a media hora de Amán.",
+        "tags": [
+          "kana"
+        ],
+        "onFail": "Nabil te enseña una foto de la boda en el móvil: «الزَّرْقاءُ!».",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "جَبَلُ اللُّوَيْبِدَةِ · un café cerca de la panadería",
+      "kind": "dialogue",
+      "intro": "Ziad, el nieto, estudia diseño en la universidad. Llega con una mochila enorme y aspecto de haber dormido poco.",
+      "lines": [
+        {
+          "who": "ziad",
+          "fr": "جَدَّتي قَلِقَةٌ جِدًّا. هٰذا الدَّفْتَرُ كُلُّ حَياتِها."
+        },
+        {
+          "who": "ziad",
+          "fr": "أَمْسِ كُنْتُ في الجامِعَةِ كُلَّ النَّهارِ، وَفي المَساءِ كُنْتُ في البَيْتِ."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "هَلْ عِنْدَكَ مِفْتاحُ المَخْبَزِ؟",
+          "answer": "نَعَمْ، لِلطَّوارِئِ. لٰكِنّي لَمْ أَسْتَعْمِلْهُ."
+        },
+        {
+          "ask": "ماذا في حَقيبَتِكَ؟",
+          "answer": "كُتُبٌ لِلْجامِعَةِ… فَقَطْ كُتُبٌ."
+        },
+        {
+          "ask": "مَتى عيدُ مِيلادِ جَدَّتِكَ؟",
+          "answer": "بَعْدَ أُسْبوعٍ… لِماذا هٰذا السُّؤالُ؟"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Según Ziad, ¿dónde estuvo ayer por la tarde-noche?",
+        "answer": "في البَيْتِ",
+        "options": [
+          "في البَيْتِ",
+          "في الجامِعَةِ",
+          "في المَخْبَزِ"
+        ],
+        "hint": "Escucha su segunda frase: «وَفي المَساءِ…».",
+        "explain": "«وَفي المَساءِ كُنْتُ في البَيْتِ»: por la tarde-noche, dice, estaba en casa. «كُنْتُ» es «كانَ» con «yo».",
+        "tags": [
+          "kana"
+        ],
+        "onFail": "Ziad lo repite: «في البَيْتِ».",
+        "clue": "ziad-bayt",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "مَخْبَزُ أُمِّ سامِرٍ",
+      "kind": "document",
+      "intro": "Al despedirte de Ziad en el café, ves un papel que se le ha caído de la mochila. Lo comparas con lo que te dijo.",
+      "doc": {
+        "type": "كَلامُ زِيادٍ",
+        "text": "كُنْتُ في الجامِعَةِ كُلَّ النَّهارِ. كُنْتُ في البَيْتِ في المَساءِ. لَمْ أَسْتَعْمِلْ مِفْتاحَ المَخْبَزِ."
+      },
+      "doc2": {
+        "type": "إيصالٌ",
+        "text": "مَكْتَبَةُ النّورِ · تَصْويرٌ وَتَجْليدٌ\nأَمْسِ، السّاعَةُ 8:30 مَساءً\nتَصْويرُ 120 صَفْحَةً\nالاِسْمُ: زِياد"
+      },
+      "highlights": [
+        {
+          "text": "أَمْسِ، السّاعَةُ 8:30 مَساءً",
+          "clue": "wasl"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de Ziad contradice el recibo?",
+        "answer": "كُنْتُ في البَيْتِ في المَساءِ.",
+        "hint": "Mira la hora del recibo.",
+        "explain": "A las 20:30 Ziad estaba en una papelería fotocopiando 120 páginas, no en casa. Y tiene llave: es probable que el cuaderno pasara por sus manos.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Umm Samer lee el recibo y suspira: «زِياد؟».",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "مَخْبَزُ أُمِّ سامِرٍ",
+      "kind": "task",
+      "intro": "Antes de hablar con Ziad, ordenas lo que sabes.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero.",
+        "slots": [
+          {
+            "label": "مَنْ أَخَذَ الدَّفْتَرَ؟",
+            "options": [
+              "زِياد",
+              "طارِق",
+              "نَبيل"
+            ],
+            "answer": "زِياد"
+          },
+          {
+            "label": "مَتى؟",
+            "options": [
+              "أَمْسِ في المَساءِ",
+              "اليَوْمَ في الصَّباحِ",
+              "أَمْسِ في الصَّباحِ"
+            ],
+            "answer": "أَمْسِ في المَساءِ"
+          },
+          {
+            "label": "لِماذا ذَهَبَ إِلى مَكْتَبَةِ النّورِ؟",
+            "options": [
+              "لِيُصَوِّرَ الدَّفْتَرَ",
+              "لِيَشْتَرِيَ كُتُبًا",
+              "لِيَدْرُسَ"
+            ],
+            "answer": "لِيُصَوِّرَ الدَّفْتَرَ"
+          },
+          {
+            "label": "أَيْنَ كانَ نَبيلٌ؟",
+            "options": [
+              "في الزَّرْقاءِ",
+              "في المَخْبَزِ",
+              "في الجامِعَةِ"
+            ],
+            "answer": "في الزَّرْقاءِ"
+          }
+        ],
+        "hint": "Repasa el Carnet: la hora de Tareq, la coartada de Nabil y el recibo.",
+        "explain": "A las cinco de la mañana el cuaderno ya no estaba: desapareció la noche anterior. Nabil estaba en Zarqa y, además, no tiene llave. Ziad tiene llave, mintió sobre la noche y fotocopió 120 páginas a las 20:30.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Laila, por teléfono, corrige contigo cada casilla.",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "جَبَلُ اللُّوَيْبِدَةِ · el café",
+      "kind": "dialogue",
+      "intro": "Le enseñas el recibo a Ziad. Se pone rojo.",
+      "lines": [
+        {
+          "who": "ziad",
+          "fr": "… مِنْ أَيْنَ هٰذا؟"
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale por qué fotocopió el cuaderno.",
+        "tiles": [
+          "لِماذا",
+          "صَوَّرْتَ",
+          "الدَّفْتَرَ",
+          "؟",
+          "أَيْنَ",
+          "هَلْ"
+        ],
+        "answer": "لِماذا صَوَّرْتَ الدَّفْتَرَ؟",
+        "reply": {
+          "who": "ziad",
+          "fr": "كانَ سِرًّا! أَرَدْتُ أَنْ أَصْنَعَ كِتابًا لِجَدَّتي، لِعيدِ مِيلادِها. الدَّفْتَرُ هُنا، في حَقيبَتي. أَرْجوكُمْ، لا تَقولوا لَها شَيْئًا عَنِ الكِتابِ."
+        },
+        "wrong": [
+          {
+            "match": "أَيْنَ صَوَّرْتَ الدَّفْتَرَ؟",
+            "fr": "في مَكْتَبَةِ النّورِ… كَيْفَ عَرَفْتُمْ؟"
+          },
+          {
+            "match": "هَلْ صَوَّرْتَ الدَّفْتَرَ؟",
+            "fr": "… نَعَمْ."
+          },
+          {
+            "match": "أَيْنَ الدَّفْتَرُ؟",
+            "fr": "… هُنا، في حَقيبَتي."
+          }
+        ],
+        "hint": "Quieres el motivo: «لِماذا».",
+        "explain": "«لِماذا» pide el motivo. «صَوَّرْتَ» es el pasado de «صَوَّرَ» (fotografiar, fotocopiar) con «tú».",
+        "tags": [
+          "asila",
+          "madi"
+        ],
+        "onFail": "Ziad responde a medias. Le preguntas por el motivo y te lo cuenta todo.",
+        "clue": "mufaja2a",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "صحيفة الصباح",
+      "kind": "task",
+      "intro": "Escribes la frase principal del informe.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la frase.",
+        "answer": "أَخَذَ زِيادٌ الدَّفْتَرَ لِيُصَوِّرَهُ.",
+        "accept": [
+          "زِيادٌ أَخَذَ الدَّفْتَرَ لِيُصَوِّرَهُ."
+        ],
+        "hint": "Verbo + sujeto + objeto + para qué.",
+        "explain": "La oración verbal árabe suele empezar por el verbo: «أَخَذَ زِيادٌ الدَّفْتَرَ». También es correcto empezar por el sujeto («زِيادٌ أَخَذَ…»). «لِـ» + subjuntivo expresa finalidad: «لِيُصَوِّرَهُ», para fotocopiarlo.",
+        "tags": [
+          "jumla-fi3liyya"
+        ],
+        "onFail": "Laila ordena las palabras: «أَخَذَ… زِيادٌ… الدَّفْتَرَ… لِيُصَوِّرَهُ».",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "صحيفة الصباح",
+      "kind": "article",
+      "intro": "Umm Samer leerá el informe esta tarde, con toda la familia delante.",
+      "headline": {
+        "answer": "دَفْتَرُ الوَصَفاتِ لَمْ يُسْرَقْ",
+        "accept": [
+          "لَمْ يُسْرَقْ دَفْتَرُ الوَصَفاتِ"
+        ],
+        "tiles": [
+          "دَفْتَرُ",
+          "الوَصَفاتِ",
+          "لَمْ",
+          "يُسْرَقْ"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "أَخَذَ زِيادٌ الدَّفْتَرَ أَمْسِ في المَساءِ لِسَبَبٍ طَيِّبٍ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f6",
+          "fr": "لَمْ يَأْخُذْ أَحَدٌ مِنْ خارِجِ العائِلَةِ الدَّفْتَرَ.",
+          "verified": true
+        },
+        {
+          "id": "f2",
+          "fr": "الدَّفْتَرُ سَليمٌ، وَسَيَرْجِعُ اليَوْمَ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "كانَ نَبيلٌ في الزَّرْقاءِ تِلْكَ اللَّيْلَةَ.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "زِيادٌ يُحَضِّرُ لِجَدَّتِهِ كِتابًا، مُفاجَأَةً لِعيدِ مِيلادِها.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "ساعَدَ طارِقٌ نَبيلًا عَلى سَرِقَةِ الوَصَفاتِ.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "Esa tarde, el cuaderno vuelve a su cajón. Umm Samer te despide con una bolsa de ka'ak todavía caliente y una frase que repite a todo el que entra: «الدَّفْتَرُ رَجَعَ».",
+    "discreet": "Una semana después, en su cumpleaños, Umm Samer abre un libro encuadernado con las recetas de su madre, ilustrado por su nieto. Llora delante de toda la familia. Ziad te manda una foto: «شُكْرًا لِأَنَّكُمْ لَمْ تَقولوا شَيْئًا».",
+    "indiscreet": "El informe contaba lo del libro. Umm Samer lo leyó delante de toda la familia: la sorpresa de Ziad se acabó antes de tiempo. Ella no se enfada, pero Ziad no vuelve a contarte nada. Laila: «الحَقيقَةُ مُهِمَّةٌ… وَلَيْسَ كُلُّ شَيْءٍ لِلتَّقْريرِ».",
+    "rumour": "Además, el informe insinuaba que Tareq había ayudado a Nabil. No había ninguna prueba. Tareq deja la panadería esa misma semana.",
+    "ifClue": {
+      "tareq-3amal": "Sabías que Tareq buscaba otro trabajo y te lo guardaste. Era asunto suyo."
+    }
+  },
+  "rewards": {
+    "tutoiement": [
+      "ziad"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "دَفْتَرٌ",
+        "cuaderno"
+      ],
+      [
+        "وَصْفَةٌ (وَصَفاتٌ)",
+        "receta (recetas)"
+      ],
+      [
+        "مَخْبَزٌ",
+        "panadería"
+      ],
+      [
+        "مَكْتَبٌ",
+        "despacho, oficina"
+      ],
+      [
+        "مِفْتاحٌ (مَفاتيحُ)",
+        "llave (llaves)"
+      ],
+      [
+        "أَمْسِ",
+        "ayer"
+      ],
+      [
+        "المَساءُ",
+        "la tarde-noche"
+      ],
+      [
+        "صَباحًا",
+        "de la mañana (a. m.)"
+      ],
+      [
+        "كانَ",
+        "estaba, era"
+      ],
+      [
+        "لَمْ",
+        "no (en pasado)"
+      ],
+      [
+        "دَخَلَ",
+        "entrar"
+      ],
+      [
+        "أَخَذَ",
+        "coger, llevarse"
+      ],
+      [
+        "صَوَّرَ",
+        "fotografiar, fotocopiar"
+      ],
+      [
+        "عُرْسٌ",
+        "boda"
+      ],
+      [
+        "إيصالٌ",
+        "recibo"
+      ],
+      [
+        "عيدُ مِيلادٍ",
+        "cumpleaños"
+      ],
+      [
+        "مُفاجَأَةٌ",
+        "sorpresa"
+      ],
+      [
+        "سِرٌّ",
+        "secreto"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "أَجِدْهُ",
+      "lo encontré (tras لَمْ)",
+      "وَجَدَ"
+    ],
+    [
+      "كُنْتُ",
+      "estaba, era (yo)",
+      "كانَ"
+    ],
+    [
+      "كُنْتَ",
+      "estabas (tú)",
+      "كانَ"
+    ],
+    [
+      "دَخَلْتَ",
+      "entraste",
+      "دَخَلَ"
+    ],
+    [
+      "صَوَّرْتَ",
+      "fotocopiaste",
+      "صَوَّرَ"
+    ],
+    [
+      "لِآخُذَ",
+      "para coger",
+      "أَخَذَ"
+    ],
+    [
+      "المَخْزَنِ",
+      "el almacén",
+      "مَخْزَنٌ"
+    ],
+    [
+      "يَكُنِ",
+      "estaba (tras لَمْ)",
+      "كانَ"
+    ],
+    [
+      "أَسْتَعْمِلْهُ",
+      "lo usé (tras لَمْ)",
+      "اِسْتَعْمَلَ"
+    ],
+    [
+      "جَدَّتي",
+      "mi abuela",
+      "جَدَّةٌ"
+    ],
+    [
+      "قَلِقَةٌ",
+      "preocupada",
+      "قَلِقٌ"
+    ],
+    [
+      "أَرَدْتُ",
+      "quise",
+      "أَرادَ"
+    ],
+    [
+      "أَصْنَعَ",
+      "hacer, fabricar",
+      "صَنَعَ"
+    ],
+    [
+      "لِيُصَوِّرَهُ",
+      "para fotocopiarlo",
+      "صَوَّرَ"
+    ],
+    [
+      "يُسْرَقْ",
+      "fue robado (tras لَمْ)",
+      "سَرَقَ"
+    ],
+    [
+      "سَليمٌ",
+      "intacto, sano"
+    ],
+    [
+      "الطَّوارِئِ",
+      "emergencias",
+      "طَوارِئُ"
+    ]
+  ]
+}

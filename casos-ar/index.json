@@ -1,0 +1,73 @@
+{
+  "lang": "ar",
+  "city": "عمّان",
+  "map": "amman",
+  "districts": [
+    {
+      "id": "wasat",
+      "level": "A1",
+      "name": "وَسَطُ البَلَدِ",
+      "blurb": "El centro histórico de Amán: zocos, cafés y el teatro romano.",
+      "pin": {
+        "x": 150,
+        "y": 176,
+        "label": "وسط البلد",
+        "lx": 0,
+        "ly": 32
+      },
+      "cases": [
+        {
+          "id": "ar-c1-mataam",
+          "title": "مَطْعَمُ أَبي خَليلٍ مُغْلَقٌ",
+          "summary": "El restaurante de hummus más famoso del centro no ha abierto hoy. ¿Cierra para siempre?",
+          "status": "ready",
+          "role": "periodista"
+        }
+      ]
+    },
+    {
+      "id": "luweibdeh",
+      "level": "A2",
+      "name": "جَبَلُ اللُّوَيْبِدَةِ",
+      "blurb": "Colina de casas de piedra, galerías y panaderías de toda la vida.",
+      "pin": {
+        "x": 96,
+        "y": 92,
+        "label": "جبل اللويبدة",
+        "lx": 0,
+        "ly": -26
+      },
+      "cases": [
+        {
+          "id": "ar-d1-daftar",
+          "title": "دَفْتَرُ الوَصَفاتِ",
+          "summary": "Desaparece el cuaderno de recetas de una panadera. Tres personas tenían llave.",
+          "status": "ready",
+          "role": "detective"
+        }
+      ]
+    },
+    {
+      "id": "jabal-amman",
+      "level": "B1",
+      "name": "جَبَلُ عَمّانَ",
+      "blurb": "La calle Rainbow y los primeros círculos de la ciudad.",
+      "pin": {
+        "x": 250,
+        "y": 82,
+        "label": "جبل عمّان",
+        "lx": 0,
+        "ly": -26
+      },
+      "cases": [
+        {
+          "id": "ar-c2",
+          "title": "قَريباً",
+          "summary": "Próximamente.",
+          "status": "soon",
+          "role": "periodista"
+        }
+      ]
+    }
+  ]
+}

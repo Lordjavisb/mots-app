@@ -1,5 +1,5 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v37';
+const CACHE = PREFIX + 'v38';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'marca.svg', 'favicon-48.png', 'icono-180.png', 'icono-192.png', 'icono-512.png', 'icono-mono-512.png', 'fondo-fr.webp', 'fondo-ar.webp', 'lecciones/index.json', 'casos/index.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -14,11 +14,14 @@ self.addEventListener('install', e => {
       const units = courses.flatMap(k => k.levels.flatMap(l => l.units));
       await c.addAll(units.map(u => 'lecciones/' + u));
     } catch (err) { /* sin índice legible: las unidades se guardarán al abrirlas */ }
-    try {
-      const ci = await (await c.match('casos/index.json')).json();
-      const ids = ci.districts.flatMap(d => d.cases.filter(k => k.status === 'ready').map(k => 'casos/' + k.id + '.json'));
-      await c.addAll(ids);
-    } catch (err) { /* los casos se guardarán al abrirlos */ }
+    for (const dir of ['casos/', 'casos-ar/']) {
+      try {
+        if (dir !== 'casos/') await c.add(dir + 'index.json');
+        const ci = await (await c.match(dir + 'index.json')).json();
+        const ids = ci.districts.flatMap(d => d.cases.filter(k => k.status === 'ready').map(k => dir + k.id + '.json'));
+        await c.addAll(ids);
+      } catch (err) { /* los casos se guardarán al abrirlos */ }
+    }
     await self.skipWaiting();
   })());
 });

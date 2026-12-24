@@ -1,0 +1,674 @@
+{
+ "id": "ar-a2-u1",
+ "lang": "ar",
+ "level": "A2",
+ "title": "Lo que pasó",
+ "description": "El pasado regular, كانَ, la negación del pasado, el futuro y los conectores para contar una historia.",
+ "region": "Petra",
+ "theme": "desierto",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "El pasado (I)",
+   "focus": "Conjugar verbos regulares en pasado",
+   "intro": "El pasado se forma con terminaciones detrás de la raíz. Con كَتَبَ (escribir): كَتَبْتُ (yo escribí), كَتَبْتَ (tú, m.), كَتَبْتِ (tú, f.), كَتَبَ (él), كَتَبَتْ (ella), كَتَبْنا (nosotros), كَتَبوا (ellos). La forma de diccionario es la de «él»: كَتَبَ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "كَتَبْتُ",
+       "escribí"
+      ],
+      [
+       "كَتَبَتْ",
+       "(ella) escribió"
+      ],
+      [
+       "كَتَبْنا",
+       "escribimos"
+      ],
+      [
+       "كَتَبوا",
+       "(ellos) escribieron"
+      ],
+      [
+       "كَتَبْتَ",
+       "(tú, m.) escribiste"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "أَنا ___ رِسالَةً إِلى أُمّي أَمْسِ.",
+     "options": [
+      "كَتَبْتُ",
+      "كَتَبَتْ",
+      "كَتَبوا",
+      "يَكْتُبُ"
+     ],
+     "answer": "كَتَبْتُ",
+     "tr": "Ayer escribí una carta a mi madre.",
+     "explain": "Con «yo» la terminación es ـْتُ."
+    },
+    {
+     "type": "gap",
+     "sentence": "سارَةُ ___ إِلى السّوقِ.",
+     "options": [
+      "ذَهَبَتْ",
+      "ذَهَبَ",
+      "ذَهَبْتُ",
+      "ذَهَبوا"
+     ],
+     "answer": "ذَهَبَتْ",
+     "tr": "Sara fue al mercado.",
+     "explain": "Con «ella» se añade ـَتْ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «دَخَلْنا»?",
+     "options": [
+      "entramos",
+      "entré",
+      "entraron",
+      "entró"
+     ],
+     "answer": "entramos"
+    },
+    {
+     "type": "order",
+     "answer": "شَرِبْنا الشّايَ في المَقْهى",
+     "tr": "Tomamos té en el café.",
+     "accept": [
+      "في المَقْهى شَرِبْنا الشّايَ"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "فَتَحوا البابَ",
+     "options": [
+      "فَتَحوا البابَ",
+      "فَتَحْتُ البابَ",
+      "فَتَحَتِ البابَ",
+      "يَفْتَحُ البابَ"
+     ],
+     "tr": "Abrieron la puerta."
+    },
+    {
+     "type": "gap",
+     "sentence": "هَلْ ___ الدَّرْسَ يا أَحْمَدُ؟",
+     "options": [
+      "فَهِمْتَ",
+      "فَهِمْتِ",
+      "فَهِمَتْ",
+      "فَهِمْنا"
+     ],
+     "answer": "فَهِمْتَ",
+     "tr": "¿Has entendido la lección, Ahmad?",
+     "explain": "Ahmad es un hombre: «tú» masculino, ـْتَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es la forma de diccionario (él, pasado) de «سَكَنْتُ»?",
+     "options": [
+      "سَكَنَ",
+      "سَكَنْتَ",
+      "يَسْكُنُ",
+      "ساكِن"
+     ],
+     "answer": "سَكَنَ",
+     "explain": "Los diccionarios citan el verbo en pasado, 3.ª persona masculina singular."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "كانَ: era, estaba",
+   "focus": "Situar descripciones en el pasado",
+   "intro": "كانَ hace pasada una oración nominal y pone el atributo en acusativo: الجَوُّ جَميلٌ → كانَ الجَوُّ جَميلًا (hacía buen tiempo). Se conjuga como un verbo hueco: كُنْتُ, كُنْتَ, كُنْتِ, كانَ, كانَتْ, كُنّا, كانوا. «Estaba en…» con lugar no cambia nada: كُنْتُ في البَيْتِ.",
+   "exercises": [
+    {
+     "type": "gap",
+     "sentence": "كانَ المَطْعَمُ ___.",
+     "options": [
+      "مُغْلَقًا",
+      "مُغْلَقٌ",
+      "المُغْلَقُ",
+      "مُغْلَقَةً"
+     ],
+     "answer": "مُغْلَقًا",
+     "tr": "El restaurante estaba cerrado.",
+     "explain": "Tras كانَ el atributo va en acusativo: مُغْلَقًا."
+    },
+    {
+     "type": "gap",
+     "sentence": "أَنا ___ في البَيْتِ أَمْسِ.",
+     "options": [
+      "كُنْتُ",
+      "كانَ",
+      "كانوا",
+      "كانَتْ"
+     ],
+     "answer": "كُنْتُ",
+     "tr": "Ayer estaba (yo) en casa.",
+     "explain": "Con «yo», كانَ se convierte en كُنْتُ."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "كُنْتُ",
+       "yo estaba"
+      ],
+      [
+       "كانَتْ",
+       "ella estaba"
+      ],
+      [
+       "كُنّا",
+       "estábamos"
+      ],
+      [
+       "كانوا",
+       "ellos estaban"
+      ],
+      [
+       "كُنْتَ",
+       "tú (m.) estabas"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "Hacía mucho calor.",
+      "Hace mucho calor.",
+      "Hará mucho calor.",
+      "No hacía calor."
+     ],
+     "answer": "Hacía mucho calor.",
+     "sentence": "كانَ الجَوُّ حارًّا جِدًّا."
+    },
+    {
+     "type": "order",
+     "answer": "كانَتِ المَدينَةُ جَميلَةً",
+     "tr": "La ciudad era bonita."
+    },
+    {
+     "type": "listen",
+     "answer": "كُنّا في البَتْراءِ",
+     "options": [
+      "كُنّا في البَتْراءِ",
+      "كانوا في البَتْراءِ",
+      "نَحْنُ في البَتْراءِ",
+      "كُنْتُ في البَتْراءِ"
+     ],
+     "tr": "Estábamos en Petra."
+    },
+    {
+     "type": "gap",
+     "sentence": "كانَتِ الرِّحْلَةُ ___.",
+     "options": [
+      "طَويلَةً",
+      "طَويلَةٌ",
+      "طَويلًا",
+      "الطَّويلَةُ"
+     ],
+     "answer": "طَويلَةً",
+     "tr": "El viaje fue largo.",
+     "explain": "رِحْلَة es femenino; tras كانَ, acusativo: طَويلَةً."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál está bien?",
+     "options": [
+      "كانَ الطَّقْسُ بارِدًا.",
+      "كانَ الطَّقْسُ بارِدٌ.",
+      "الطَّقْسُ كانَ بارِدٍ.",
+      "كانَتِ الطَّقْسُ بارِدًا."
+     ],
+     "answer": "كانَ الطَّقْسُ بارِدًا.",
+     "explain": "طَقْس es masculino; el atributo, en acusativo."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "No: la negación del pasado",
+   "focus": "Decir lo que no pasó",
+   "intro": "Hay dos formas, las dos correctas en árabe estándar. لَمْ + yusivo, la más frecuente por escrito: ذَهَبْتُ → لَمْ أَذْهَبْ (no fui). El yusivo es el presente sin la -u final; en los verbos huecos se acorta la vocal larga (يَكونُ → لَمْ يَكُنْ) y con ـونَ se pierde la -na (يَكْتُبونَ → لَمْ يَكْتُبوا). La otra forma, ما + pasado (ما ذَهَبْتُ), es más habitual en el habla. «Todavía no» es لَمْ… بَعْدُ: لَمْ أَكْتُبْ بَعْدُ. Con كانَ: لَمْ يَكُنْ (no estaba).",
+   "exercises": [
+    {
+     "type": "gap",
+     "sentence": "أَمْسِ لَمْ ___ إِلى العَمَلِ.",
+     "options": [
+      "أَذْهَبْ",
+      "ذَهَبْتُ",
+      "أَذْهَبُ",
+      "يَذْهَبُ"
+     ],
+     "answer": "أَذْهَبْ",
+     "tr": "Ayer no fui al trabajo.",
+     "explain": "Tras لَمْ, el presente en yusivo: أَذْهَبْ, con sukún."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لَمْ أَفْهَمْ»?",
+     "options": [
+      "No entendí.",
+      "No entiendo.",
+      "No entenderé.",
+      "¿No entendiste?"
+     ],
+     "answer": "No entendí.",
+     "explain": "لَمْ + yusivo tiene sentido de pasado."
+    },
+    {
+     "type": "gap",
+     "sentence": "هِيَ لَمْ ___ الرِّسالَةَ.",
+     "options": [
+      "تَكْتُبْ",
+      "كَتَبَتْ",
+      "تَكْتُبُ",
+      "يَكْتُبْ"
+     ],
+     "answer": "تَكْتُبْ",
+     "tr": "Ella no escribió la carta.",
+     "explain": "Con «ella», تَكْتُبْ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál significa lo mismo que «ما ذَهَبْنا»?",
+     "options": [
+      "لَمْ نَذْهَبْ",
+      "لا نَذْهَبُ",
+      "لَنْ نَذْهَبَ",
+      "لَيْسَ نَذْهَبُ"
+     ],
+     "answer": "لَمْ نَذْهَبْ",
+     "explain": "Las dos niegan el pasado y son correctas; لَمْ + yusivo es la más frecuente por escrito y ما + pasado, en el habla."
+    },
+    {
+     "type": "order",
+     "answer": "لَمْ يَكُنْ في البَيْتِ",
+     "tr": "No estaba en casa."
+    },
+    {
+     "type": "listen",
+     "answer": "لَمْ أَجِدِ المِفْتاحَ",
+     "options": [
+      "لَمْ أَجِدِ المِفْتاحَ",
+      "لا أَجِدُ المِفْتاحَ",
+      "وَجَدْتُ المِفْتاحَ",
+      "لَنْ أَجِدَ المِفْتاحَ"
+     ],
+     "tr": "No encontré la llave."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَمْ نَأْكُلْ ___.",
+     "options": [
+      "بَعْدُ",
+      "كُلَّ يَوْمٍ",
+      "غَدًا",
+      "الآنَ"
+     ],
+     "answer": "بَعْدُ",
+     "tr": "Todavía no hemos comido.",
+     "explain": "لَمْ… بَعْدُ = todavía no."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué se escribe «لَمْ أَجِدِ المِفْتاحَ» con kasra en أَجِدِ?",
+     "options": [
+      "Para evitar dos sukún seguidos ante el artículo",
+      "Porque es femenino",
+      "Porque es una pregunta",
+      "Es un error"
+     ],
+     "answer": "Para evitar dos sukún seguidos ante el artículo",
+     "explain": "El yusivo أَجِدْ termina en sukún; ante ال se añade una kasra de enlace."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "El futuro",
+   "focus": "Hablar de planes",
+   "intro": "El futuro es el presente con سَـ delante (pegado) o سَوْفَ (separado): سَأَذْهَبُ / سَوْفَ أَذْهَبُ (iré). Se niega con لَنْ + subjuntivo (presente con -a final): لَنْ أَذْهَبَ (no iré). «Mañana» es غَدًا; «la semana que viene», الأُسْبوعَ القادِمَ.",
+   "exercises": [
+    {
+     "type": "gap",
+     "sentence": "غَدًا ___ إِلى البَتْراءِ.",
+     "options": [
+      "سَنُسافِرُ",
+      "سافَرْنا",
+      "لَمْ نُسافِرْ",
+      "كُنّا"
+     ],
+     "answer": "سَنُسافِرُ",
+     "tr": "Mañana viajaremos a Petra.",
+     "explain": "Futuro: سَـ + presente."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «سَوْفَ أَتَّصِلُ بِكَ»?",
+     "options": [
+      "Te llamaré.",
+      "Te llamé.",
+      "No te llamaré.",
+      "Te estoy llamando."
+     ],
+     "answer": "Te llamaré."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَنْ ___ اليَوْمَ.",
+     "options": [
+      "أَعْمَلَ",
+      "أَعْمَلُ",
+      "أَعْمَلْ",
+      "عَمِلْتُ"
+     ],
+     "answer": "أَعْمَلَ",
+     "tr": "Hoy no trabajaré.",
+     "explain": "Tras لَنْ, subjuntivo: أَعْمَلَ, con fatha."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "سَأَكْتُبُ",
+       "escribiré"
+      ],
+      [
+       "كَتَبْتُ",
+       "escribí"
+      ],
+      [
+       "أَكْتُبُ",
+       "escribo"
+      ],
+      [
+       "لَنْ أَكْتُبَ",
+       "no escribiré"
+      ],
+      [
+       "لَمْ أَكْتُبْ",
+       "no escribí"
+      ]
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "سَيَفْتَحُ المَطْعَمُ يَوْمَ السَّبْتِ",
+     "tr": "El restaurante abrirá el sábado.",
+     "accept": [
+      "المَطْعَمُ سَيَفْتَحُ يَوْمَ السَّبْتِ"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "سَنَلْتَقي الأُسْبوعَ القادِمَ",
+     "options": [
+      "سَنَلْتَقي الأُسْبوعَ القادِمَ",
+      "اِلْتَقَيْنا الأُسْبوعَ الماضي",
+      "لَنْ نَلْتَقِيَ الأُسْبوعَ القادِمَ",
+      "نَلْتَقي كُلَّ أُسْبوعٍ"
+     ],
+     "tr": "Nos veremos la semana que viene."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es la negación de «سَأَذْهَبُ»?",
+     "options": [
+      "لَنْ أَذْهَبَ",
+      "لَمْ أَذْهَبْ",
+      "لا ذَهَبْتُ",
+      "لَيْسَ سَأَذْهَبُ"
+     ],
+     "answer": "لَنْ أَذْهَبَ",
+     "explain": "El futuro se niega con لَنْ, no con لا ni لَمْ."
+    },
+    {
+     "type": "gap",
+     "sentence": "هَلْ ___ مَعَنا غَدًا؟",
+     "options": [
+      "سَتَأْتي",
+      "أَتَيْتَ",
+      "لَمْ تَأْتِ",
+      "كُنْتَ"
+     ],
+     "answer": "سَتَأْتي",
+     "tr": "¿Vendrás con nosotros mañana?",
+     "explain": "«Mañana» pide futuro: سَتَأْتي."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Preguntar por el pasado",
+   "focus": "Interrogar sobre lo ocurrido",
+   "intro": "Las preguntas se forman igual que en presente, con el verbo en pasado: مَتى وَصَلْتَ؟ (¿cuándo llegaste?), أَيْنَ كُنْتَ؟ (¿dónde estabas?), ماذا فَعَلْتَ؟ (¿qué hiciste?), مَعَ مَنْ ذَهَبْتَ؟ (¿con quién fuiste?), لِماذا…؟ (¿por qué?). هَلْ convierte cualquier frase en pregunta de sí o no.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se pregunta «¿Qué hiciste ayer?» a un hombre?",
+     "options": [
+      "ماذا فَعَلْتَ أَمْسِ؟",
+      "ماذا تَفْعَلُ غَدًا؟",
+      "ماذا فَعَلْتِ أَمْسِ؟",
+      "أَيْنَ كُنْتَ أَمْسِ؟"
+     ],
+     "answer": "ماذا فَعَلْتَ أَمْسِ؟",
+     "explain": "Hombre: ـْتَ; mujer: ـْتِ."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ وَصَلْتِ يا مَرْيَمُ؟",
+     "options": [
+      "مَتى",
+      "ماذا",
+      "مَنْ",
+      "كَمْ"
+     ],
+     "answer": "مَتى",
+     "tr": "¿Cuándo llegaste, Maryam?"
+    },
+    {
+     "type": "gap",
+     "sentence": "___ ذَهَبْتَ إِلى البَتْراءِ؟",
+     "options": [
+      "مَعَ مَنْ",
+      "ماذا",
+      "كَمْ",
+      "هَلْ لا"
+     ],
+     "answer": "مَعَ مَنْ",
+     "tr": "¿Con quién fuiste a Petra?"
+    },
+    {
+     "type": "order",
+     "answer": "أَيْنَ كُنْتَ يَوْمَ الخَميسِ؟",
+     "tr": "¿Dónde estabas el jueves?",
+     "accept": [
+      "يَوْمَ الخَميسِ أَيْنَ كُنْتَ؟"
+     ]
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "مَتى",
+       "¿cuándo?"
+      ],
+      [
+       "أَيْنَ",
+       "¿dónde?"
+      ],
+      [
+       "ماذا",
+       "¿qué? (con verbo)"
+      ],
+      [
+       "لِماذا",
+       "¿por qué?"
+      ],
+      [
+       "كَيْفَ",
+       "¿cómo?"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "هَلْ رَأَيْتَ المِفْتاحَ؟",
+     "options": [
+      "هَلْ رَأَيْتَ المِفْتاحَ؟",
+      "أَيْنَ المِفْتاحُ؟",
+      "رَأَيْتُ المِفْتاحَ.",
+      "هَلْ تَرى المِفْتاحَ؟"
+     ],
+     "tr": "¿Has visto la llave?"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué diferencia hay entre «ما» y «ماذا» al preguntar «qué»?",
+     "options": [
+      "ماذا va con verbos; ما, sobre todo, ante nombres",
+      "Son lo mismo siempre",
+      "ما es del pasado y ماذا del futuro",
+      "ماذا es dialectal"
+     ],
+     "answer": "ماذا va con verbos; ما, sobre todo, ante nombres",
+     "explain": "ما اسْمُكَ؟ (¿cuál es tu nombre?) frente a ماذا تُريدُ؟ (¿qué quieres?)."
+    },
+    {
+     "type": "gap",
+     "sentence": "كَيْفَ ___ الرِّحْلَةُ؟",
+     "options": [
+      "كانَتِ",
+      "كانَ",
+      "كُنْتُ",
+      "كانوا"
+     ],
+     "answer": "كانَتِ",
+     "tr": "¿Qué tal fue el viaje?",
+     "explain": "رِحْلَة es femenino: كانَتْ, con kasra de enlace ante el artículo."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Contar una historia",
+   "focus": "Enlazar acciones con conectores",
+   "intro": "Para encadenar acciones: وَ (y), ثُمَّ (luego, después), بَعْدَ ذٰلِكَ (después de eso), فَـ (y entonces, inmediatamente). Para contrastar: لٰكِنَّ ante nombre o pronombre pegado (con acusativo) y لٰكِنْ ante verbo (pero). Para explicar: لِأَنَّ (porque), que exige acusativo o pronombre pegado: لِأَنَّ الطَّريقَ طَويلٌ, لِأَنَّهُ مُتْعَبٌ. «Por la mañana» es في الصَّباحِ; «al final», في النِّهايَةِ.",
+   "exercises": [
+    {
+     "type": "gap",
+     "sentence": "اِسْتَيْقَظْتُ، ___ شَرِبْتُ القَهْوَةَ.",
+     "options": [
+      "ثُمَّ",
+      "لِأَنَّ",
+      "لٰكِنَّ",
+      "هَلْ"
+     ],
+     "answer": "ثُمَّ",
+     "tr": "Me desperté y luego tomé café.",
+     "explain": "ثُمَّ indica que una acción sigue a otra."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَمْ أَذْهَبْ ___ كُنْتُ مَريضًا.",
+     "options": [
+      "لِأَنَّني",
+      "ثُمَّ",
+      "هَلْ",
+      "لٰكِنْ"
+     ],
+     "answer": "لِأَنَّني",
+     "tr": "No fui porque estaba enfermo.",
+     "explain": "لِأَنَّ + pronombre pegado: لِأَنَّني (porque yo)."
+    },
+    {
+     "type": "gap",
+     "sentence": "المَطْعَمُ صَغيرٌ ___ الطَّعامَ لَذيذٌ.",
+     "options": [
+      "لٰكِنَّ",
+      "لِأَنَّ",
+      "ثُمَّ",
+      "فَـ"
+     ],
+     "answer": "لٰكِنَّ",
+     "tr": "El restaurante es pequeño, pero la comida está rica.",
+     "explain": "لٰكِنَّ, como إِنَّ, pone el sujeto en acusativo: لٰكِنَّ الطَّعامَ."
+    },
+    {
+     "type": "order",
+     "answer": "وَصَلْنا إِلى البَتْراءِ ثُمَّ أَكَلْنا",
+     "tr": "Llegamos a Petra y después comimos."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «في النِّهايَةِ»?",
+     "options": [
+      "al final",
+      "al principio",
+      "después de eso",
+      "por la mañana"
+     ],
+     "answer": "al final"
+    },
+    {
+     "type": "listen",
+     "answer": "ذَهَبْنا إِلى السّوقِ، لٰكِنَّهُ كانَ مُغْلَقًا",
+     "options": [
+      "ذَهَبْنا إِلى السّوقِ، لٰكِنَّهُ كانَ مُغْلَقًا",
+      "ذَهَبْنا إِلى السّوقِ لِأَنَّهُ كانَ مَفْتوحًا",
+      "السّوقُ مُغْلَقٌ اليَوْمَ",
+      "لَمْ نَذْهَبْ إِلى السّوقِ"
+     ],
+     "tr": "Fuimos al mercado, pero estaba cerrado."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "ثُمَّ",
+       "luego"
+      ],
+      [
+       "لٰكِنَّ",
+       "pero"
+      ],
+      [
+       "لِأَنَّ",
+       "porque"
+      ],
+      [
+       "بَعْدَ ذٰلِكَ",
+       "después de eso"
+      ],
+      [
+       "في النِّهايَةِ",
+       "al final"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál está bien?",
+     "options": [
+      "تَعِبْتُ لِأَنَّ الطَّريقَ كانَ طَويلًا.",
+      "تَعِبْتُ لِأَنَّ الطَّريقُ كانَ طَويلًا.",
+      "تَعِبْتُ لِأَنَّ الطَّريقَ كانَ طَويلٌ.",
+      "تَعِبْتُ لِأَنَّ كانَ الطَّريقُ طَويلًا."
+     ],
+     "answer": "تَعِبْتُ لِأَنَّ الطَّريقَ كانَ طَويلًا.",
+     "explain": "لِأَنَّ pone el sujeto en acusativo (الطَّريقَ) y كانَ pone el atributo en acusativo (طَويلًا)."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,670 @@
+{
+ "id": "ar-a1-u2",
+ "lang": "ar",
+ "level": "A1",
+ "title": "Por la ciudad",
+ "description": "Lugares, días de la semana, la hora, comida, adjetivos con concordancia y la negación del presente.",
+ "region": "Amán",
+ "theme": "medina",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Lugares de la ciudad",
+   "focus": "Nombrar sitios y decir dónde está algo",
+   "intro": "Para decir dónde está algo basta una oración sin verbo: المَطْعَمُ هُنا (el restaurante está aquí). Lugares útiles: مَطْعَم (restaurante), مَقْهى (café), سوق (mercado), مَدْرَسَة (escuela), بَيْت (casa), مَسْجِد (mezquita), شارِع (calle). «En» es فِي; «cerca de», قُرْبَ; «al lado de», بِجانِبِ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "مَطْعَم",
+       "restaurante"
+      ],
+      [
+       "سوق",
+       "mercado"
+      ],
+      [
+       "مَدْرَسَة",
+       "escuela"
+      ],
+      [
+       "شارِع",
+       "calle"
+      ],
+      [
+       "بَيْت",
+       "casa"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «مَقْهى»?",
+     "options": [
+      "café (local)",
+      "calle",
+      "escuela",
+      "mercado"
+     ],
+     "answer": "café (local)"
+    },
+    {
+     "type": "gap",
+     "sentence": "المَقْهى ___ المَطْعَمِ.",
+     "options": [
+      "بِجانِبِ",
+      "أَنا",
+      "هُوَ",
+      "مِنْ أَيْنَ"
+     ],
+     "answer": "بِجانِبِ",
+     "tr": "El café está al lado del restaurante.",
+     "explain": "Tras بِجانِبِ el nombre va en genitivo: بِجانِبِ المَطْعَمِ."
+    },
+    {
+     "type": "order",
+     "answer": "السّوقُ في وَسَطِ البَلَدِ",
+     "tr": "El mercado está en el centro."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «¿Dónde está la escuela?»?",
+     "options": [
+      "أَيْنَ المَدْرَسَةُ؟",
+      "مَتى المَدْرَسَةُ؟",
+      "مَنِ المَدْرَسَةُ؟",
+      "ما المَدْرَسَةُ؟"
+     ],
+     "answer": "أَيْنَ المَدْرَسَةُ؟",
+     "explain": "«أَيْنَ» pregunta por el lugar."
+    },
+    {
+     "type": "listen",
+     "answer": "المَطْعَمُ قُرْبَ البَيْتِ",
+     "options": [
+      "المَطْعَمُ قُرْبَ البَيْتِ",
+      "المَطْعَمُ في البَيْتِ",
+      "المَقْهى قُرْبَ البَيْتِ",
+      "البَيْتُ قُرْبَ السّوقِ"
+     ],
+     "tr": "El restaurante está cerca de casa."
+    },
+    {
+     "type": "gap",
+     "sentence": "البَيْتُ ___ هٰذا الشّارِعِ.",
+     "options": [
+      "في",
+      "هَلْ",
+      "لا",
+      "مَعَ السَّلامَةِ"
+     ],
+     "answer": "في",
+     "tr": "La casa está en esta calle.",
+     "explain": "«في» significa «en»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "La mezquita está cerca del mercado.",
+      "El mercado está en la mezquita.",
+      "La mezquita es grande.",
+      "¿Dónde está la mezquita?"
+     ],
+     "answer": "La mezquita está cerca del mercado.",
+     "sentence": "المَسْجِدُ قُرْبَ السّوقِ."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Los días de la semana",
+   "focus": "Decir qué día es y cuándo pasa algo",
+   "intro": "Los días casi todos se forman con números: الأَحَد (domingo, «el uno»), الِاثْنَيْن (lunes), الثُّلاثاء (martes), الأَرْبِعاء (miércoles), الخَميس (jueves), الجُمُعَة (viernes, el día de reunión) y السَّبْت (sábado). Para decir «el lunes» se usa يَوْمَ: يَوْمَ الِاثْنَيْنِ. «Hoy» es اليَوْمَ; «mañana», غَدًا; «ayer», أَمْسِ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "الأَحَد",
+       "domingo"
+      ],
+      [
+       "الِاثْنَيْن",
+       "lunes"
+      ],
+      [
+       "الخَميس",
+       "jueves"
+      ],
+      [
+       "الجُمُعَة",
+       "viernes"
+      ],
+      [
+       "السَّبْت",
+       "sábado"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué día va después de الثُّلاثاء?",
+     "options": [
+      "الأَرْبِعاء",
+      "الِاثْنَيْن",
+      "الخَميس",
+      "السَّبْت"
+     ],
+     "answer": "الأَرْبِعاء",
+     "explain": "Martes → miércoles: الثُّلاثاء → الأَرْبِعاء."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «غَدًا»?",
+     "options": [
+      "mañana",
+      "ayer",
+      "hoy",
+      "la semana"
+     ],
+     "answer": "mañana"
+    },
+    {
+     "type": "gap",
+     "sentence": "اليَوْمُ الخَميسُ، وَغَدًا ___.",
+     "options": [
+      "الجُمُعَةُ",
+      "الأَرْبِعاءُ",
+      "الأَحَدُ",
+      "السَّبْتُ"
+     ],
+     "answer": "الجُمُعَةُ",
+     "tr": "Hoy es jueves y mañana, viernes.",
+     "explain": "Después del jueves viene el viernes."
+    },
+    {
+     "type": "order",
+     "answer": "المَطْعَمُ مُغْلَقٌ يَوْمَ الجُمُعَةِ",
+     "tr": "El restaurante cierra (está cerrado) el viernes.",
+     "accept": [
+      "يَوْمَ الجُمُعَةِ المَطْعَمُ مُغْلَقٌ"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "يَوْمَ السَّبْتِ",
+     "options": [
+      "يَوْمَ السَّبْتِ",
+      "يَوْمَ الأَحَدِ",
+      "يَوْمَ الِاثْنَيْنِ",
+      "يَوْمَ الخَميسِ"
+     ],
+     "tr": "el sábado"
+    },
+    {
+     "type": "choice",
+     "prompt": "«الأَحَد» viene de la raíz de…",
+     "options": [
+      "uno (أَحَد)",
+      "cinco (خَمْسَة)",
+      "reunión (جَمَعَ)",
+      "descanso (سَبَتَ)"
+     ],
+     "answer": "uno (أَحَد)",
+     "explain": "Domingo es «el primer día»: comparte raíz con أَحَد/واحِد, uno."
+    },
+    {
+     "type": "gap",
+     "sentence": "بَعْدَ الأَرْبِعاءِ يَأْتي ___.",
+     "options": [
+      "الخَميسُ",
+      "الثُّلاثاءُ",
+      "السَّبْتُ",
+      "الأَحَدُ"
+     ],
+     "answer": "الخَميسُ",
+     "tr": "Después del miércoles viene el jueves."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "La hora",
+   "focus": "Preguntar y decir la hora",
+   "intro": "«¿Qué hora es?»: كَمِ السّاعَةُ؟ Se responde con el ordinal femenino: السّاعَةُ الثّالِثَةُ (son las tres), salvo la una: السّاعَةُ الواحِدَةُ. «Y media» es وَالنِّصْفُ; «y cuarto», وَالرُّبْعُ; «menos cuarto», إِلّا رُبْعًا. «A las tres» se dice في السّاعَةِ الثّالِثَةِ. صَباحًا es «de la mañana» y مَساءً, «de la tarde-noche».",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se pregunta «¿Qué hora es?»?",
+     "options": [
+      "كَمِ السّاعَةُ؟",
+      "أَيْنَ السّاعَةُ؟",
+      "مَتى السّاعَةُ؟",
+      "مَنِ السّاعَةُ؟"
+     ],
+     "answer": "كَمِ السّاعَةُ؟"
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "الواحِدَةُ",
+       "la una"
+      ],
+      [
+       "الثّانِيَةُ",
+       "las dos"
+      ],
+      [
+       "الثّالِثَةُ",
+       "las tres"
+      ],
+      [
+       "الخامِسَةُ",
+       "las cinco"
+      ],
+      [
+       "العاشِرَةُ",
+       "las diez"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "السّاعَةُ الرّابِعَةُ ___.",
+     "options": [
+      "وَالنِّصْفُ",
+      "وَالسَّبْتُ",
+      "وَاليَوْمُ",
+      "وَأَمْسِ"
+     ],
+     "answer": "وَالنِّصْفُ",
+     "tr": "Son las cuatro y media."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "Son las ocho de la mañana.",
+      "Son las ocho de la tarde.",
+      "Son las ocho y media.",
+      "A las ocho mañana."
+     ],
+     "answer": "Son las ocho de la mañana.",
+     "sentence": "السّاعَةُ الثّامِنَةُ صَباحًا."
+    },
+    {
+     "type": "order",
+     "answer": "يَفْتَحُ المَقْهى في السّاعَةِ السّابِعَةِ",
+     "tr": "El café abre a las siete.",
+     "accept": [
+      "المَقْهى يَفْتَحُ في السّاعَةِ السّابِعَةِ"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "السّاعَةُ التّاسِعَةُ وَالرُّبْعُ",
+     "options": [
+      "السّاعَةُ التّاسِعَةُ وَالرُّبْعُ",
+      "السّاعَةُ التّاسِعَةُ وَالنِّصْفُ",
+      "السّاعَةُ السّابِعَةُ وَالرُّبْعُ",
+      "السّاعَةُ العاشِرَةُ إِلّا رُبْعًا"
+     ],
+     "tr": "Son las nueve y cuarto."
+    },
+    {
+     "type": "gap",
+     "sentence": "السّاعَةُ ___ إِلّا رُبْعًا.",
+     "options": [
+      "الحادِيَةَ عَشْرَةَ",
+      "خَمْسَةٌ",
+      "يَوْمٌ",
+      "النِّصْفُ"
+     ],
+     "answer": "الحادِيَةَ عَشْرَةَ",
+     "tr": "Son las once menos cuarto.",
+     "explain": "«Las once» es الحادِيَةَ عَشْرَةَ, un ordinal compuesto que no declina."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué se dice «السّاعَةُ الثّالِثَةُ» y no «السّاعَةُ ثَلاثَةٌ»?",
+     "options": [
+      "Porque la hora se dice con el ordinal femenino",
+      "Porque ثَلاثَةٌ es masculino plural",
+      "Porque ثَلاثَةٌ significa «trece»",
+      "No hay diferencia"
+     ],
+     "answer": "Porque la hora se dice con el ordinal femenino",
+     "explain": "Literalmente «la hora tercera»: ordinal (ثالِث) en femenino, como السّاعَة."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Comer y beber",
+   "focus": "Pedir en un café o restaurante",
+   "intro": "Comida básica: خُبْز (pan), حُمُّص (hummus), فَلافِل, جُبْن (queso), زَيْتون (aceitunas). Bebida: ماء (agua), قَهْوَة (café), شاي (té), عَصير (zumo). Para pedir: أُريدُ… (quiero…) o مِنْ فَضْلِكَ (por favor, a un hombre) / مِنْ فَضْلِكِ (a una mujer). La cuenta: الحِساب.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "خُبْز",
+       "pan"
+      ],
+      [
+       "ماء",
+       "agua"
+      ],
+      [
+       "شاي",
+       "té"
+      ],
+      [
+       "جُبْن",
+       "queso"
+      ],
+      [
+       "عَصير",
+       "zumo"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «Quiero un café, por favor» (a un camarero)?",
+     "options": [
+      "أُريدُ قَهْوَةً مِنْ فَضْلِكَ.",
+      "أُريدُ قَهْوَةً مِنْ فَضْلِكِ.",
+      "أَيْنَ القَهْوَةُ؟",
+      "القَهْوَةُ مُغْلَقَةٌ."
+     ],
+     "answer": "أُريدُ قَهْوَةً مِنْ فَضْلِكَ.",
+     "explain": "مِنْ فَضْلِكَ (-ka) para un hombre; مِنْ فَضْلِكِ (-ki) para una mujer."
+    },
+    {
+     "type": "gap",
+     "sentence": "أُريدُ ___ مِنْ فَضْلِكَ.",
+     "options": [
+      "الحِسابَ",
+      "المَدْرَسَةَ",
+      "الشّارِعَ",
+      "الأَحَدَ"
+     ],
+     "answer": "الحِسابَ",
+     "tr": "Quiero la cuenta, por favor.",
+     "explain": "Tras أُريدُ el objeto va en acusativo: الحِسابَ."
+    },
+    {
+     "type": "order",
+     "answer": "أُريدُ شايًا بِالنَّعْناعِ",
+     "tr": "Quiero un té con hierbabuena."
+    },
+    {
+     "type": "listen",
+     "answer": "صَحْنُ حُمُّصٍ وَخُبْزٌ",
+     "options": [
+      "صَحْنُ حُمُّصٍ وَخُبْزٌ",
+      "صَحْنُ فَلافِلَ وَماءٌ",
+      "قَهْوَةٌ وَخُبْزٌ",
+      "حُمُّصٌ بِلا خُبْزٍ"
+     ],
+     "tr": "Un plato de hummus y pan."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «بِدونِ سُكَّرٍ»?",
+     "options": [
+      "sin azúcar",
+      "con azúcar",
+      "mucho azúcar",
+      "azúcar, por favor"
+     ],
+     "answer": "sin azúcar"
+    },
+    {
+     "type": "gap",
+     "sentence": "القَهْوَةُ ___ جِدًّا!",
+     "options": [
+      "لَذيذَةٌ",
+      "لَذيذٌ",
+      "لَذيذونَ",
+      "لَذيذاتٌ"
+     ],
+     "answer": "لَذيذَةٌ",
+     "tr": "¡El café está riquísimo!",
+     "explain": "قَهْوَة es femenino (ة), así que el adjetivo también: لَذيذَة."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "¿Tenéis falafel?",
+      "¿Dónde está el falafel?",
+      "No hay falafel.",
+      "Quiero falafel."
+     ],
+     "answer": "¿Tenéis falafel?",
+     "sentence": "هَلْ عِنْدَكُمْ فَلافِلُ؟"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Adjetivos y concordancia",
+   "focus": "Describir con el género correcto",
+   "intro": "El adjetivo va detrás del nombre y concuerda en género, número, caso y determinación: بَيْتٌ كَبيرٌ (una casa grande), البَيْتُ الكَبيرُ (la casa grande). En femenino se añade ة: مَدْرَسَةٌ كَبيرَةٌ. Si el adjetivo no lleva artículo y el nombre sí, es una oración: البَيْتُ كَبيرٌ (la casa es grande). Los plurales de cosas se tratan como femenino singular: بُيوتٌ كَبيرَةٌ.",
+   "exercises": [
+    {
+     "type": "gap",
+     "sentence": "مَدْرَسَةٌ ___",
+     "options": [
+      "جَديدَةٌ",
+      "جَديدٌ",
+      "الجَديدُ",
+      "الجَديدَةُ"
+     ],
+     "answer": "جَديدَةٌ",
+     "tr": "una escuela nueva",
+     "explain": "مَدْرَسَة es femenino e indeterminado: جَديدَةٌ, sin artículo."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «البَيْتُ قَديمٌ»?",
+     "options": [
+      "La casa es vieja.",
+      "La casa vieja",
+      "Una casa vieja",
+      "Las casas viejas"
+     ],
+     "answer": "La casa es vieja.",
+     "explain": "Nombre con artículo + adjetivo sin artículo = oración: «la casa es vieja»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «البَيْتُ القَديمُ»?",
+     "options": [
+      "la casa vieja",
+      "La casa es vieja.",
+      "una casa vieja",
+      "¿Es vieja la casa?"
+     ],
+     "answer": "la casa vieja",
+     "explain": "Los dos con artículo: es un sintagma, no una oración."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "كَبير",
+       "grande"
+      ],
+      [
+       "صَغير",
+       "pequeño"
+      ],
+      [
+       "جَديد",
+       "nuevo"
+      ],
+      [
+       "قَديم",
+       "viejo"
+      ],
+      [
+       "جَميل",
+       "bonito"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "السَّيّارَةُ ___.",
+     "options": [
+      "صَغيرَةٌ",
+      "صَغيرٌ",
+      "الصَّغيرُ",
+      "صِغارٌ"
+     ],
+     "answer": "صَغيرَةٌ",
+     "tr": "El coche es pequeño.",
+     "explain": "سَيّارَة es femenino: صَغيرَةٌ."
+    },
+    {
+     "type": "order",
+     "answer": "الشّارِعُ طَويلٌ وَجَميلٌ",
+     "tr": "La calle es larga y bonita.",
+     "accept": [
+      "الشّارِعُ جَميلٌ وَطَويلٌ"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "المَطْعَمُ الجَديدُ",
+     "options": [
+      "المَطْعَمُ الجَديدُ",
+      "المَطْعَمُ جَديدٌ",
+      "مَطْعَمٌ جَديدٌ",
+      "المَطاعِمُ الجَديدَةُ"
+     ],
+     "tr": "el restaurante nuevo"
+    },
+    {
+     "type": "gap",
+     "sentence": "الكُتُبُ ___.",
+     "options": [
+      "جَديدَةٌ",
+      "جَديدٌ",
+      "جَديدونَ",
+      "الجَديدُ"
+     ],
+     "answer": "جَديدَةٌ",
+     "tr": "Los libros son nuevos.",
+     "explain": "Los plurales de cosas concuerdan en femenino singular: الكُتُبُ جَديدَةٌ."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "No: la negación",
+   "focus": "Negar en presente",
+   "intro": "La oración sin verbo se niega con لَيْسَ, que concuerda con el sujeto (لَيْسَ, لَيْسَتْ, لَسْتُ, لَسْتَ…) y pone el atributo en acusativo: المَطْعَمُ لَيْسَ مَفْتوحًا. El verbo en presente se niega con لا: لا أَعْرِفُ (no sé). «No» a secas, como respuesta, es لا; «sí», نَعَمْ.",
+   "exercises": [
+    {
+     "type": "gap",
+     "sentence": "أَنا ___ مِنْ عَمّانَ.",
+     "options": [
+      "لَسْتُ",
+      "لَيْسَ",
+      "لَيْسَتْ",
+      "لا"
+     ],
+     "answer": "لَسْتُ",
+     "tr": "No soy de Amán.",
+     "explain": "Con «yo», لَيْسَ se conjuga لَسْتُ."
+    },
+    {
+     "type": "gap",
+     "sentence": "المَقْهى لَيْسَ ___ اليَوْمَ.",
+     "options": [
+      "مَفْتوحًا",
+      "مَفْتوحٌ",
+      "مَفْتوحَةٌ",
+      "المَفْتوحُ"
+     ],
+     "answer": "مَفْتوحًا",
+     "tr": "El café no está abierto hoy.",
+     "explain": "Tras لَيْسَ el atributo va en acusativo: مَفْتوحًا."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ أَعْرِفُ.",
+     "options": [
+      "لا",
+      "لَيْسَ",
+      "لَسْتُ",
+      "لَيْسَتْ"
+     ],
+     "answer": "لا",
+     "tr": "No (lo) sé.",
+     "explain": "El verbo en presente se niega con لا."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál está bien?",
+     "options": [
+      "هِيَ لَيْسَتْ طالِبَةً.",
+      "هِيَ لَيْسَ طالِبَةً.",
+      "هِيَ لا طالِبَةٌ.",
+      "هِيَ لَسْتُ طالِبَةً."
+     ],
+     "answer": "هِيَ لَيْسَتْ طالِبَةً.",
+     "explain": "Con «ella», لَيْسَتْ, y el atributo en acusativo: طالِبَةً."
+    },
+    {
+     "type": "order",
+     "answer": "أَنا لا أَشْرَبُ القَهْوَةَ",
+     "tr": "No bebo café."
+    },
+    {
+     "type": "listen",
+     "answer": "لا، لَسْتُ مِصْرِيًّا",
+     "options": [
+      "لا، لَسْتُ مِصْرِيًّا",
+      "نَعَمْ، أَنا مِصْرِيٌّ",
+      "لا، هُوَ لَيْسَ مِصْرِيًّا",
+      "لا أَعْرِفُ"
+     ],
+     "tr": "No, no soy egipcio."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "Yusuf no trabaja hoy.",
+      "Yusuf trabaja hoy.",
+      "Yusuf no está aquí hoy.",
+      "¿Trabaja Yusuf hoy?"
+     ],
+     "answer": "Yusuf no trabaja hoy.",
+     "sentence": "يوسُفُ لا يَعْمَلُ اليَوْمَ."
+    },
+    {
+     "type": "gap",
+     "sentence": "الطَّعامُ ___ غالِيًا.",
+     "options": [
+      "لَيْسَ",
+      "لَيْسَتْ",
+      "لا",
+      "لَسْتُ"
+     ],
+     "answer": "لَيْسَ",
+     "tr": "La comida no es cara.",
+     "explain": "طَعام es masculino: لَيْسَ."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,572 @@
+{
+  "id": "ar-c1-mataam",
+  "lang": "ar",
+  "level": "A1",
+  "district": "wasat",
+  "role": "periodista",
+  "title": "مَطْعَمُ أَبي خَليلٍ مُغْلَقٌ",
+  "premise": "Primer día en «صَحيفَةُ الصَّباحِ», un pequeño periódico de Amán. Abu Jalil tiene el restaurante de hummus más famoso del centro, y hoy no ha abierto. En el barrio ya corren rumores. La redactora jefe quiere una noticia breve antes de mediodía.",
+  "grammarTags": [
+    "jumla-ismiyya",
+    "ayyam",
+    "asila",
+    "nafy"
+  ],
+  "start": "s1",
+  "compose": [
+    "s7"
+  ],
+  "helper": "Laila",
+  "labels": {
+    "kicker": "صحيفة الصباح · noticia breve",
+    "headline": "Titular de la noticia",
+    "facts": "¿Qué publicas?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado.",
+    "button": "Publicar",
+    "done": "Publicada",
+    "published": "Tu noticia"
+  },
+  "characters": {
+    "laila": {
+      "name": "ليلى حدّاد",
+      "role": "Redactora jefe",
+      "register": "tu",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "umrami": {
+      "name": "أُمّ رامي",
+      "role": "Vecina, vende especias",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "yusuf": {
+      "name": "يوسُف",
+      "role": "Cocinero del restaurante",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    }
+  },
+  "clues": {
+    "waraqa": {
+      "fr": "المَطْعَمُ مُغْلَقٌ اليَوْمَ.",
+      "es": "El restaurante está cerrado hoy."
+    },
+    "isha3a": {
+      "fr": "النّاسُ يَقولونَ: المَطْعَمُ سَيُغْلِقُ إِلى الأَبَدِ.",
+      "es": "La gente dice que el restaurante va a cerrar para siempre."
+    },
+    "maqha": {
+      "fr": "الطَّبّاخُ يوسُفُ في المَقْهى.",
+      "es": "El cocinero, Yusuf, está en el café."
+    },
+    "sabt": {
+      "fr": "المَطْعَمُ يَفْتَحُ يَوْمَ السَّبْتِ.",
+      "es": "El restaurante abre el sábado."
+    },
+    "furn": {
+      "fr": "الفُرْنُ القَديمُ مُعَطَّلٌ.",
+      "es": "El horno viejo está averiado."
+    },
+    "zukam": {
+      "fr": "أَبو خَليلٍ مَريضٌ قَليلًا.",
+      "es": "Abu Jalil está un poco enfermo."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "صحيفة الصباح · la redacción",
+      "kind": "dialogue",
+      "intro": "Lunes, 9:00. Una sala pequeña con ventiladores en el techo. La redactora jefe te recibe con un café.",
+      "lines": [
+        {
+          "who": "laila",
+          "fr": "صَباحُ الخَيْرِ! أَنا لَيْلى."
+        },
+        {
+          "who": "laila",
+          "fr": "مَطْعَمُ أَبي خَليلٍ مُغْلَقٌ اليَوْمَ."
+        },
+        {
+          "who": "laila",
+          "fr": "المَطْلوبُ خَبَرٌ قَصيرٌ قَبْلَ الظُّهْرِ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "¿Qué te pide Laila?",
+        "answer": "خَبَرٌ قَصيرٌ قَبْلَ الظُّهْرِ",
+        "options": [
+          "خَبَرٌ قَصيرٌ قَبْلَ الظُّهْرِ",
+          "طَعامٌ مِنَ المَطْعَمِ",
+          "صورَةٌ لِلْمَطْعَمِ"
+        ],
+        "hint": "Escucha la última frase de Laila.",
+        "explain": "«المَطْلوبُ خَبَرٌ قَصيرٌ»: lo que se pide es una noticia breve. «قَبْلَ الظُّهْرِ» significa «antes de mediodía».",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Laila sonríe y repite despacio: «خَبَرٌ قَصيرٌ».",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "وَسَطُ البَلَدِ · la puerta del restaurante",
+      "kind": "document",
+      "intro": "El centro de Amán, calles en cuesta y olor a café con cardamomo. En la persiana metálica del restaurante hay una hoja pegada.",
+      "doc": {
+        "type": "وَرَقَةٌ عَلى البابِ",
+        "text": "المَطْعَمُ مُغْلَقٌ اليَوْمَ.\nنَحْنُ آسِفونَ.\nأَبو خَليلٍ"
+      },
+      "highlights": [
+        {
+          "text": "المَطْعَمُ مُغْلَقٌ اليَوْمَ.",
+          "clue": "waraqa"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase.",
+        "sentence": "المَطْعَمُ ___ اليَوْمَ.",
+        "answer": "مُغْلَقٌ",
+        "options": [
+          "مُغْلَقٌ",
+          "مَفْتوحٌ",
+          "جَديدٌ",
+          "كَبيرٌ"
+        ],
+        "tr": "El restaurante está cerrado hoy.",
+        "hint": "Lee la primera línea de la hoja.",
+        "explain": "En árabe, en presente no hace falta el verbo «estar»: «المَطْعَمُ مُغْلَقٌ» es literalmente «el restaurante, cerrado». Es una oración nominal.",
+        "tags": [
+          "jumla-ismiyya"
+        ],
+        "onFail": "Vuelves a leer la hoja: «مُغْلَقٌ», cerrado.",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "وَسَطُ البَلَدِ · la tienda de especias",
+      "kind": "dialogue",
+      "intro": "Al lado, una tienda llena de sacos de zaatar y comino. La dueña te mira con curiosidad.",
+      "lines": [
+        {
+          "who": "umrami",
+          "fr": "أَهْلًا وَسَهْلًا! أَنا أُمُّ رامي."
+        },
+        {
+          "who": "umrami",
+          "fr": "أَنا جارَةُ أَبي خَليلٍ. المَطْعَمُ مُغْلَقٌ مُنْذُ الصَّباحِ."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "أَيْنَ أَبو خَليلٍ؟",
+          "answer": "لا أَعْرِفُ. رُبَّما في البَيْتِ."
+        },
+        {
+          "ask": "هَلْ هُناكَ مُشْكِلَةٌ؟",
+          "answer": "النّاسُ يَقولونَ: المَطْعَمُ سَيُغْلِقُ إِلى الأَبَدِ! أَنا لا أُصَدِّقُ.",
+          "clue": "isha3a"
+        },
+        {
+          "ask": "مَنْ يَعْرِفُ؟",
+          "answer": "الطَّبّاخُ يوسُفُ يَعْرِفُ كُلَّ شَيْءٍ. هُوَ في المَقْهى الآنَ، هُناكَ.",
+          "clue": "maqha"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "الطَّبّاخُ في ___ الآنَ.",
+        "answer": "المَقْهى",
+        "options": [
+          "المَقْهى",
+          "المَطْعَمِ",
+          "البَيْتِ",
+          "السّوقِ"
+        ],
+        "tr": "El cocinero está ahora en el café.",
+        "hint": "Pregúntale a Umm Rami quién lo sabe.",
+        "explain": "«هُوَ في المَقْهى»: está en el café. Tras «في» el nombre va en genitivo; «المَقْهى» acaba en alif maqṣūra (ى): el caso no se ve.",
+        "tags": [
+          "huruf-jarr"
+        ],
+        "onFail": "Umm Rami señala la calle: «في المَقْهى!».",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "وَسَطُ البَلَدِ · el café de enfrente",
+      "kind": "dialogue",
+      "intro": "En una terraza, un hombre con delantal blanco juega al backgammon. Es Yusuf, el cocinero.",
+      "lines": [
+        {
+          "who": "yusuf",
+          "fr": "مَرْحَبًا. أَنا يوسُفُ، الطَّبّاخُ."
+        },
+        {
+          "who": "yusuf",
+          "fr": "أَنْتُمْ مِنَ الجَريدَةِ؟"
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale cuándo abre el restaurante.",
+        "tiles": [
+          "مَتى",
+          "يَفْتَحُ",
+          "المَطْعَمُ",
+          "؟",
+          "أَيْنَ",
+          "لِماذا"
+        ],
+        "answer": "مَتى يَفْتَحُ المَطْعَمُ؟",
+        "accept": [
+          "مَتى المَطْعَمُ يَفْتَحُ؟"
+        ],
+        "reply": {
+          "who": "yusuf",
+          "fr": "يَوْمَ السَّبْتِ، إِنْ شاءَ اللهُ."
+        },
+        "wrong": [
+          {
+            "match": "أَيْنَ يَفْتَحُ المَطْعَمُ؟",
+            "fr": "في مَكانِهِ، في وَسَطِ البَلَدِ!"
+          },
+          {
+            "match": "لِماذا يَفْتَحُ المَطْعَمُ؟",
+            "fr": "لِأَنَّ النّاسَ جائِعونَ، طَبْعًا!"
+          },
+          {
+            "match": "أَيْنَ المَطْعَمُ؟",
+            "fr": "هُناكَ، أَمامَكُمْ!"
+          }
+        ],
+        "confused": "عَفْوًا؟ لا أَفْهَمُ.",
+        "hint": "«مَتى» significa «cuándo».",
+        "explain": "«مَتى» pregunta por el tiempo; «أَيْنَ», por el lugar; «لِماذا», por el motivo. El orden es: palabra interrogativa + verbo + sujeto.",
+        "tags": [
+          "asila"
+        ],
+        "onFail": "Yusuf se ríe. Lo preguntas otra vez con «مَتى» y te contesta.",
+        "clue": "sabt",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "وَسَطُ البَلَدِ · el café de enfrente",
+      "kind": "dialogue",
+      "intro": "Yusuf pide dos cafés y baja la voz.",
+      "lines": [
+        {
+          "who": "yusuf",
+          "fr": "المَطْعَمُ لَيْسَ مُغْلَقًا إِلى الأَبَدِ. هٰذا كَلامُ النّاسِ فَقَطْ."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "لِماذا المَطْعَمُ مُغْلَقٌ؟",
+          "answer": "الفُرْنُ القَديمُ مُعَطَّلٌ. الفُرْنُ الجَديدُ يَصِلُ يَوْمَ الخَميسِ.",
+          "clue": "furn"
+        },
+        {
+          "ask": "هَلْ أَبو خَليلٍ بِخَيْرٍ؟",
+          "answer": "هُوَ مَريضٌ قَليلًا، عِنْدَهُ زُكامٌ. مِنْ فَضْلِكُمْ، لا تَكْتُبوا هٰذا في الجَريدَةِ.",
+          "clue": "zukam"
+        },
+        {
+          "ask": "هَلِ الحُمُّصُ جَيِّدٌ؟",
+          "answer": "الحُمُّصُ عِنْدَنا أَطْيَبُ حُمُّصٍ في عَمّانَ!"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "choice",
+        "prompt": "لِماذا المَطْعَمُ مُغْلَقٌ؟",
+        "answer": "لِأَنَّ الفُرْنَ مُعَطَّلٌ",
+        "options": [
+          "لِأَنَّ الفُرْنَ مُعَطَّلٌ",
+          "لِأَنَّ المَطْعَمَ لِلْبَيْعِ",
+          "لِأَنَّ اليَوْمَ عيدٌ"
+        ],
+        "hint": "Pregúntale a Yusuf por qué está cerrado.",
+        "explain": "«الفُرْنُ القَديمُ مُعَطَّلٌ»: el horno viejo está averiado. Tras «لِأَنَّ» el sujeto va en acusativo: «لِأَنَّ الفُرْنَ».",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Yusuf hace un gesto de horno con las manos: «الفُرْنُ!».",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "صحيفة الصباح",
+      "kind": "document",
+      "intro": "De vuelta en la redacción, comparas tus notas del barrio con la factura que Yusuf te ha dejado fotografiar.",
+      "doc": {
+        "type": "مُلاحَظاتي",
+        "text": "المَطْعَمُ مُغْلَقٌ اليَوْمَ. المَطْعَمُ سَيُغْلِقُ إِلى الأَبَدِ. الطَّبّاخُ في المَقْهى."
+      },
+      "doc2": {
+        "type": "فاتورَةٌ",
+        "text": "فُرْنٌ جَديدٌ لِمَطْعَمِ أَبي خَليلٍ.\nالتَّوْصيلُ: يَوْمَ الخَميسِ."
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de tus notas contradice la factura?",
+        "answer": "المَطْعَمُ سَيُغْلِقُ إِلى الأَبَدِ.",
+        "hint": "¿Quién compra un horno nuevo si va a cerrar?",
+        "explain": "Nadie compra un horno nuevo para cerrar el restaurante. Lo de «سَيُغْلِقُ إِلى الأَبَدِ» (va a cerrar para siempre: سَـ + presente = futuro) era un rumor del barrio.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Laila señala la factura: «فُرْنٌ جَديدٌ». No va a cerrar.",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "صحيفة الصباح",
+      "kind": "task",
+      "intro": "Empiezas la noticia con la frase más importante.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la frase de tu noticia.",
+        "answer": "المَطْعَمُ مُغْلَقٌ حَتّى السَّبْتِ.",
+        "hint": "Oración nominal: sujeto + cómo está + hasta cuándo.",
+        "explain": "«المَطْعَمُ مُغْلَقٌ»: sujeto y atributo, sin verbo. «حَتّى» significa «hasta» y va seguida de genitivo: «حَتّى السَّبْتِ» (el sábado ya abre).",
+        "tags": [
+          "jumla-ismiyya",
+          "ayyam"
+        ],
+        "onFail": "Laila ordena las palabras: «المَطْعَمُ… مُغْلَقٌ… حَتّى السَّبْتِ».",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "صحيفة الصباح · 11:30",
+      "kind": "article",
+      "intro": "Falta el titular y elegir qué publicas.",
+      "headline": {
+        "answer": "مَطْعَمُ أَبي خَليلٍ يَفْتَحُ يَوْمَ السَّبْتِ",
+        "accept": [
+          "يَفْتَحُ مَطْعَمُ أَبي خَليلٍ يَوْمَ السَّبْتِ",
+          "يَوْمَ السَّبْتِ يَفْتَحُ مَطْعَمُ أَبي خَليلٍ"
+        ],
+        "tiles": [
+          "مَطْعَمُ",
+          "أَبي",
+          "خَليلٍ",
+          "يَفْتَحُ",
+          "يَوْمَ",
+          "السَّبْتِ"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "الفُرْنُ القَديمُ مُعَطَّلٌ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "المَطْعَمُ يَفْتَحُ يَوْمَ السَّبْتِ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "الفُرْنُ الجَديدُ يَصِلُ يَوْمَ الخَميسِ.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "أَبو خَليلٍ مَريضٌ.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "المَطْعَمُ سَيُغْلِقُ إِلى الأَبَدِ.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "El sábado a las ocho hay cola delante del restaurante. Abu Jalil, todavía con la nariz roja, te sirve el primer plato de hummus del día y no te deja pagar.",
+    "discreet": "La noticia no decía nada de su resfriado. Yusuf te guiña un ojo desde la cocina.",
+    "indiscreet": "La noticia contaba que Abu Jalil estaba enfermo. Toda la calle pasa a preguntarle por su salud y él, que odia que hablen de él, te mira serio. Laila: «صَحيحٌ… لٰكِنْ هَلْ كانَ ضَرورِيًّا؟» (¿era necesario?).",
+    "rumour": "Además, la noticia repetía que el restaurante iba a cerrar para siempre. El jueves, varios clientes fijos ya se habían ido a otro sitio.",
+    "ifClue": {
+      "isha3a": "Como sabías de dónde venía el rumor, Laila te pide una columna sobre cómo corren los bulos en el barrio."
+    }
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "مَطْعَمٌ",
+        "restaurante"
+      ],
+      [
+        "مُغْلَقٌ",
+        "cerrado"
+      ],
+      [
+        "مَفْتوحٌ",
+        "abierto"
+      ],
+      [
+        "اليَوْمَ",
+        "hoy"
+      ],
+      [
+        "الصَّباحُ",
+        "la mañana"
+      ],
+      [
+        "الظُّهْرُ",
+        "mediodía"
+      ],
+      [
+        "خَبَرٌ",
+        "noticia"
+      ],
+      [
+        "جَريدَةٌ",
+        "periódico"
+      ],
+      [
+        "طَبّاخٌ",
+        "cocinero"
+      ],
+      [
+        "مَقْهًى",
+        "café (local)"
+      ],
+      [
+        "فُرْنٌ",
+        "horno"
+      ],
+      [
+        "مُعَطَّلٌ",
+        "averiado"
+      ],
+      [
+        "جَديدٌ",
+        "nuevo"
+      ],
+      [
+        "قَديمٌ",
+        "viejo"
+      ],
+      [
+        "يَوْمُ السَّبْتِ",
+        "el sábado"
+      ],
+      [
+        "يَوْمُ الخَميسِ",
+        "el jueves"
+      ],
+      [
+        "مَتى",
+        "¿cuándo?"
+      ],
+      [
+        "لِماذا",
+        "¿por qué?"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "يَفْتَحُ",
+      "abre",
+      "فَتَحَ"
+    ],
+    [
+      "سَيُغْلِقُ",
+      "va a cerrar",
+      "أَغْلَقَ"
+    ],
+    [
+      "يَصِلُ",
+      "llega",
+      "وَصَلَ"
+    ],
+    [
+      "آسِفونَ",
+      "lo sentimos (estamos apenados)",
+      "آسِفٌ"
+    ],
+    [
+      "جارَةُ",
+      "vecina",
+      "جارَةٌ"
+    ],
+    [
+      "أَعْرِفُ",
+      "sé, conozco",
+      "عَرَفَ"
+    ],
+    [
+      "يَقولونَ",
+      "dicen",
+      "قالَ"
+    ],
+    [
+      "زُكامٌ",
+      "resfriado"
+    ],
+    [
+      "مَريضٌ",
+      "enfermo"
+    ],
+    [
+      "أَطْيَبُ",
+      "el más rico",
+      "طَيِّبٌ"
+    ],
+    [
+      "كَلامُ",
+      "palabras, lo que dice",
+      "كَلامٌ"
+    ],
+    [
+      "فاتورَةٌ",
+      "factura"
+    ],
+    [
+      "التَّوْصيلُ",
+      "la entrega"
+    ],
+    [
+      "مُلاحَظاتي",
+      "mis notas"
+    ]
+  ]
+}
