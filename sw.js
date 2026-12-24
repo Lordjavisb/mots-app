@@ -1,5 +1,5 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v38';
+const CACHE = PREFIX + 'v39';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'marca.svg', 'favicon-48.png', 'icono-180.png', 'icono-192.png', 'icono-512.png', 'icono-mono-512.png', 'fondo-fr.webp', 'fondo-ar.webp', 'lecciones/index.json', 'casos/index.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
