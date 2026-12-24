@@ -163,7 +163,9 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:rgba(250,251,248
 .pub-head{font:700 21px/1.25 'Newsreader',Georgia,serif;margin:0}
 .pub-body{font:17px/1.5 'Newsreader',Georgia,serif;margin:8px 0 0}
 .wpop[hidden]{display:none}
-.wpop{position:fixed;z-index:45;width:min(320px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--hair2);border-radius:14px;box-shadow:0 10px 30px rgba(27,35,51,.18);padding:12px 14px 10px}
+@keyframes wpopIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.wpop{animation:none}}
+.wpop{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,calc(100vw - 32px));animation:wpopIn .16s ease-out;background:var(--surface);color:var(--ink);border:1px solid var(--hair2);border-radius:14px;box-shadow:0 10px 30px rgba(27,35,51,.18);padding:12px 14px 10px}
 .wpop-term{font:600 20px 'Newsreader',Georgia,serif;margin:0}
 .wpop-form{font:13px 'Archivo',sans-serif;color:var(--muted);margin:2px 0 0}
 .wpop-gloss{font:16px/1.4 'Archivo',sans-serif;margin:6px 0 0}
@@ -1512,16 +1514,7 @@ function wpopHtml() {
       <button type="button" class="btn-link" data-wp="dict">Diccionario</button>
     </div>`;
 }
-function placeWpop(anchor) {
-  const el = WP.el, a = anchor.getBoundingClientRect();
-  el.style.left = '0px'; el.style.top = '0px';
-  const wdt = el.offsetWidth, h = el.offsetHeight, vw = innerWidth, vh = innerHeight;
-  const navH = ($('.nav') && $('.nav').offsetHeight) || 0;
-  let top = a.bottom + 8;
-  if (top + h > vh - navH - 8 && a.top - h - 8 > 8) top = a.top - h - 8;
-  const left = Math.min(Math.max(12, a.left + a.width / 2 - wdt / 2), vw - wdt - 12);
-  el.style.left = left + 'px'; el.style.top = Math.max(8, top) + 'px';
-}
+function placeWpop() { /* centrado en pantalla por CSS */ }
 async function openWordPop(span) {
   closeWordPop();
   const w = cleanWord(span.dataset.w);
@@ -1572,7 +1565,6 @@ document.addEventListener('click', e => {
   if (!e.target.closest('#wpop') && WP.el && !WP.el.hidden) closeWordPop();
 }, true);
 document.addEventListener('contextmenu', e => { if (e.target.closest('[data-w]')) e.preventDefault(); });
-addEventListener('scroll', () => { if (WP.el && !WP.el.hidden) closeWordPop(); }, { passive: true });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWordPop(); });
 /* Palabras sueltas pulsables en cualquier texto francés */
 const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*)/;
