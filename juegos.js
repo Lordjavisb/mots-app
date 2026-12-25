@@ -223,7 +223,7 @@ function cruciHtml(st) {
 }
 function cruciAct(st, b) {
   const gk = b.dataset.gk;
-  if (gk === 'cwclue') { st.cur = +b.dataset.i; const cs = cruciCells(st.words[st.cur]); st.pos = Math.max(0, cs.findIndex(k => !st.fill[k])); return true; }
+  if (gk === 'cwclue') { st.cur = +b.dataset.i; st.pos = 0; return true; }
   if (gk === 'cw') {
     const k = b.dataset.k;
     const hits = st.words.map((w, i) => [i, cruciCells(w).indexOf(k)]).filter(x => x[1] >= 0);
@@ -240,12 +240,11 @@ function cruciAct(st, b) {
       delete st.fill[cs[st.pos]];
     } else {
       st.fill[cs[st.pos]] = b.dataset.key;
-      let nx = cs.findIndex((k2, i) => i > st.pos && !st.fill[k2]);
-      if (nx < 0 && st.pos < cs.length - 1 && cs.slice(st.pos + 1).every(k2 => st.fill[k2])) nx = -2;
-      if (nx >= 0) st.pos = nx;
+      /* Se escribe la palabra entera de corrido: el cursor avanza casilla a casilla, también sobre los cruces */
+      if (st.pos < cs.length - 1) st.pos++;
       else {
         const next = st.words.findIndex((w, i) => i !== st.cur && cruciCells(w).some(k2 => !st.fill[k2]));
-        if (next >= 0) { st.cur = next; st.pos = Math.max(0, cruciCells(st.words[next]).findIndex(k2 => !st.fill[k2])); }
+        if (next >= 0) { st.cur = next; st.pos = 0; }
       }
     }
     if (Object.keys(st.sol).every(k2 => st.fill[k2] === st.sol[k2])) st.solved = true;
