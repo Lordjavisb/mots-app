@@ -35,8 +35,8 @@ const GAME_DEFS = {
 };
 function gamesFor(lang, level, src) {
   if (src === 'mine') return ['sopa', 'parejas', 'letras'];
-  if (lang === 'fr') return ['sopa', 'cruci', 'parejas', 'oculta', 'reloj'];
-  return level === 'Alif' ? ['sopa', 'parejas', 'letras', 'solar'] : ['sopa', 'parejas', 'letras', 'solar', 'reloj'];
+  if (lang === 'fr') return ['cruci', 'letras', 'reloj', 'oculta', 'sopa', 'parejas'];
+  return level === 'Alif' ? ['letras', 'solar', 'sopa', 'parejas'] : ['letras', 'reloj', 'solar', 'sopa', 'parejas'];
 }
 function relojDesc(lang, level) {
   if (lang === 'ar') return level === 'A1' ? 'Un minuto de pronombres y posesivos: ¿cuántas aciertas?' : 'Un minuto de pasado: elige la forma correcta del verbo.';
@@ -51,7 +51,14 @@ async function gmWords(lang, level, src) {
   const d = await gmData(lang);
   const levels = Object.keys(d.themes);
   const lv = d.themes[level] ? level : levels[0];
-  return d.themes[lv].map(t => ({ name: t.name, words: t.words.map(([w, clue, g]) => ({ d: w, clue, g })) }));
+  /* Hasta un tercio de cada partida sale de tu libreta, para repasar lo que has guardado */
+  let mine = [];
+  try { mine = (await dbAll(LANGS[lang].store)).map(r => ({ d: r.term, clue: r.gloss, g: gridWord(r.term, lang), mine: true })).filter(x => x.clue && x.g && [...x.g].length >= 3 && [...x.g].length <= 10); } catch (e) { mine = []; }
+  return d.themes[lv].map(t => {
+    const base = t.words.map(([w, clue, g]) => ({ d: w, clue, g }));
+    const extra = sample(mine.filter(m => !base.some(b => fold(b.d) === fold(m.d))), Math.min(mine.length, Math.ceil(base.length / 3)));
+    return { name: extra.length ? t.name + ' + tu libreta' : t.name, words: [...base.slice(0, base.length - Math.floor(extra.length / 2)), ...extra] };
+  });
 }
 
 /* ---------- Sopa de letras ---------- */
@@ -329,7 +336,20 @@ function ocultaAct(st, b) {
 
 /* ---------- Contrarreloj ---------- */
 const RELOJ_TENSES = { A1: ['pres'], A2: ['pres', 'pc', 'imp'], B1: ['pres', 'pc', 'imp', 'fut', 'cond'], B2: ['pres', 'pc', 'imp', 'fut', 'cond', 'subj'], C1: ['pres', 'pc', 'imp', 'fut', 'cond', 'subj'] };
+/* Los fallos del contrarreloj se guardan y vuelven en las partidas siguientes hasta que los aciertas */
+function relojMissKey(lang, level) { return lang + '-' + level; }
 function relojQ(lang, level) {
+  const store = (gmLoad().relojMiss || {})[relojMissKey(lang, level)] || [];
+  if (store.length && Math.random() < 0.3) { const q = pick(store); return { ...q, options: shuffle([...q.options]), again: true }; }
+  return relojQNew(lang, level);
+}
+function relojRemember(st, q, ok) {
+  const g = gmLoad(); g.relojMiss = g.relojMiss || {};
+  const k = relojMissKey(st.lang, st.level), list = (g.relojMiss[k] || []).filter(x => x.answer !== q.answer || x.prompt !== q.prompt);
+  if (!ok) list.push({ prompt: q.prompt, options: q.options, answer: q.answer, lang: q.lang, show: q.show });
+  g.relojMiss[k] = list.slice(-40); gmSave(g);
+}
+function relojQNew(lang, level) {
   if (lang === 'fr') {
     const tenses = RELOJ_TENSES[level] || ['pres'];
     for (let t = 0; t < 30; t++) {
@@ -366,7 +386,7 @@ function relojHtml(st) {
     <div class="gm-row"><button type="button" class="btn-primary" data-gk="rgo">Otra vez</button><button type="button" class="btn-ghost" data-gm-menu>Otros juegos</button></div>`;
   const q = st.q;
   return `<div class="rl-top"><span class="rl-time" id="gmTimer">${Math.max(0, Math.ceil((st.end - Date.now()) / 1000))} s</span><span class="rl-score">${st.score} ✓</span></div>
-    <p class="rl-q">${q.prompt}</p>
+    <p class="rl-q">${q.again ? '<span class="rl-again">Repaso de un fallo</span> ' : ''}${q.prompt}</p>
     <div class="opts">${q.options.map((o, i) => {
       let cls = 'opt';
       if (st.fb) { if (o === q.answer) cls += ' right'; else if (i === st.fb.i) cls += ' wrong'; }
@@ -393,6 +413,7 @@ function relojAct(st, b) {
   if (gk === 'ropt' && st.phase === 'run' && !st.fb) {
     const i = +b.dataset.i, ok = st.q.options[i] === st.q.answer;
     st.total++; if (ok) st.score++; else st.misses.push(st.q.show);
+    relojRemember(st, st.q, ok);
     st.fb = { i, ok };
     setTimeout(() => { if (st.phase !== 'run') return; st.fb = null; st.q = relojQ(st.lang, st.level); st._rr && st._rr(); }, ok ? 350 : 1100);
     return true;
@@ -577,7 +598,14 @@ function gameXp(st) {
 function drawGame() {
   const { kind, st } = GM.view, d = GAME_DEFS[kind];
   const done = gmDone(st);
-  if (done && !st._paid && !(kind === 'oculta' && st.daily && st._restored)) { st._paid = true; const n = gameXp(st); if (n) xpToast(awardXp(n, 'game'), d.name.toLowerCase()); }
+  if (done && !st._paid && !(kind === 'oculta' && st.daily && st._restored)) {
+    st._paid = true;
+    if (kind === 'cruci' && !st.gaveUp) achFlag('cruci');
+    if (kind === 'oculta' && st.daily && st.won) achFlag('oculta');
+    if (kind === 'reloj' && st.score >= 20) achFlag('reloj');
+    const n = gameXp(st); if (n) xpToast(awardXp(n, 'game'), d.name.toLowerCase());
+    setTimeout(checkAch, 2800);
+  }
   const fk = gmFocusKey(document.activeElement);
   document.body.dataset.gm = kind;
   $('#gamesBox').innerHTML = `<div class="gm-head"><h3 class="u-title">${esc(d.name)}</h3>${st.theme ? `<span class="sub">${esc(st.theme)}</span>` : ''}</div>
@@ -668,3 +696,65 @@ document.addEventListener('pointerup', e => {
 });
 /* El clic que sigue a un arrastre no debe contar como toque */
 document.addEventListener('click', e => { if (WSD.moved && e.target.closest('.ws-c')) { WSD.moved = false; e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ---------- Logros ----------
+   Se calculan a partir del progreso guardado; una vez conseguidos, quedan anotados con su fecha. */
+const ACH_KEY = 'mots.logros';
+function achLoad() { try { return JSON.parse(localStorage.getItem(ACH_KEY)) || {}; } catch (e) { return {}; } }
+function achSave(o) { try { localStorage.setItem(ACH_KEY, JSON.stringify(o)); } catch (e) { /* sin almacenamiento */ } }
+function achFlag(id) { const g = gmLoad(); g.ach = g.ach || {}; if (!g.ach[id]) { g.ach[id] = 1; gmSave(g); } }
+function achList() {
+  const P = loadProgress(), cs = loadCases(), g = (gmLoad().ach) || {};
+  const done = Object.values(cs.progress).filter(p => p.done);
+  const words = Object.values(S.saved || {}).reduce((a, x) => a + (x ? x.size : 0), 0);
+  const bestStreak = Math.max(P.bestStreak || 0, P.streak.count || 0);
+  const goalDays = Object.values(P.days).filter(v => v >= (P.goal || 30)).length;
+  const L1 = [
+    { id: 'parada', name: 'Primera parada', desc: 'Supera tu primera lección.', ok: Object.values(P.lessons).some(x => x && x.stars) },
+    { id: 'meta', name: 'Meta cumplida', desc: 'Llega a tu meta diaria de XP.', ok: goalDays >= 1 },
+    { id: 'meta7', name: 'Semana redonda', desc: 'Cumple la meta diaria siete días.', ok: goalDays >= 7 },
+    { id: 'racha3', name: 'Tres días seguidos', desc: 'Una racha de 3 días.', ok: bestStreak >= 3 },
+    { id: 'racha7', name: 'Una semana', desc: 'Una racha de 7 días.', ok: bestStreak >= 7 },
+    { id: 'racha30', name: 'Un mes', desc: 'Una racha de 30 días.', ok: bestStreak >= 30 },
+    { id: 'xp500', name: '500 XP', desc: 'Suma 500 XP entre lecciones, casos y juegos.', ok: P.xp >= 500 },
+    { id: 'xp2000', name: '2.000 XP', desc: 'Suma 2.000 XP.', ok: P.xp >= 2000 },
+    { id: 'caso1', name: 'Primer caso', desc: 'Resuelve tu primer caso.', ok: done.length >= 1, big: true },
+    { id: 'caso5', name: 'Cinco casos', desc: 'Resuelve cinco casos.', ok: done.length >= 5 },
+    { id: 'estrellas', name: 'Sin un fallo', desc: 'Resuelve un caso con tres estrellas.', ok: done.some(p => (p.best || p.stars) >= 3) },
+    { id: 'libreta10', name: 'Libreta en marcha', desc: 'Guarda 10 palabras.', ok: words >= 10 },
+    { id: 'libreta50', name: 'Coleccionista', desc: 'Guarda 50 palabras.', ok: words >= 50 },
+    { id: 'cruci', name: 'Crucigramista', desc: 'Termina un crucigrama sin ver la solución.', ok: !!g.cruci },
+    { id: 'oculta', name: 'Palabra del día', desc: 'Acierta la palabra oculta del día.', ok: !!g.oculta },
+    { id: 'reloj', name: 'Contra el reloj', desc: '20 aciertos en un contrarreloj.', ok: !!g.reloj }
+  ];
+  /* Un logro por nivel de cada idioma */
+  for (const c of (L.catalog ? L.catalog.courses : [])) for (const lv of c.levels) {
+    if (!lv.units.every(f => L.units && L.units[f])) continue;
+    L1.push({ id: 'nivel-' + c.id + '-' + lv.id, name: `${c.name} ${lv.id} completado`, desc: `Supera todas las paradas de ${lv.id} · ${lv.name}.`, ok: levelProgress(lv) >= 1, big: true });
+  }
+  return L1;
+}
+/* Comprueba si hay logros nuevos y los celebra: los grandes con una tarjeta, el resto con un aviso */
+function checkAch() {
+  if (typeof S === 'undefined' || !S.saved) return;
+  const got = achLoad(), list = achList(), fresh = list.filter(a => a.ok && !got[a.id]);
+  if (!fresh.length) return;
+  const today = dayStr(new Date());
+  fresh.forEach(a => { got[a.id] = today; });
+  achSave(got);
+  const big = fresh.find(a => a.big);
+  if (big) celebrate(big.name, big.desc + (fresh.length > 1 ? ` Y ${fresh.length - 1} logro${fresh.length > 2 ? 's' : ''} más.` : ''));
+  else showToast(`Logro: ${fresh[0].name}${fresh.length > 1 ? ` (+${fresh.length - 1})` : ''}`, 'Ver', () => setView('logros'), 3500);
+}
+function celebrate(title, text) {
+  const d = $('#celebrate');
+  if (!d) return;
+  $('#celTitle').textContent = title; $('#celText').textContent = text;
+  if (!d.open) d.showModal();
+}
+function showLogros() {
+  const got = achLoad(), list = achList().sort((x, y) => (!!(got[y.id] || y.ok)) - (!!(got[x.id] || x.ok)));
+  const n = list.filter(a => got[a.id] || a.ok).length;
+  $('#logrosBox').innerHTML = `<p class="sub" style="margin-top:0">${n} de ${list.length} conseguidos.</p>
+    <ul class="ach-list">${list.map(a => { const ok = got[a.id] || a.ok; return `<li class="ach${ok ? ' ok' : ''}"><span class="ach-ic" aria-hidden="true">${ok ? '★' : '☆'}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc)}${ok && got[a.id] ? ` · ${esc(got[a.id].split('-').reverse().join('/'))}` : ''}</small></span></li>`; }).join('')}</ul>`;
+}
