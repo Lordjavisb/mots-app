@@ -641,6 +641,45 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .ruler i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--mark);mix-blend-mode:multiply}
 
 /* ---------- Pila de expedientes ---------- */
+.av{overflow:visible;display:block}
+.av .av-eyes{transform-origin:50px 53px;animation:avBlink 4.8s infinite}
+.av .av-pupils{animation:avLook 11s ease-in-out infinite}
+.av .av-head{transform-origin:50px 92px;animation:avBreath 4s ease-in-out infinite}
+.av .av-mouth>*{display:none}
+.av[data-mood=neutral] .m-neutral,.av[data-mood=ok] .m-ok,.av[data-mood=yay] .m-yay,.av[data-mood=ko] .m-ko{display:inline}
+.av[data-mood=ko] .av-brows{transform:translateY(-2px)}
+.av.hop{animation:avHop .7s ease-out}
+.av.shake{animation:avShake .5s}
+@keyframes avBlink{0%,92%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}96%{transform:scaleY(1)}}
+@keyframes avLook{0%,38%,62%,100%{transform:translateX(0)}42%,58%{transform:translateX(2px)}}
+@keyframes avBreath{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.2px) rotate(-1.5deg)}}
+@keyframes avHop{0%{transform:translateY(0)}35%{transform:translateY(-14%)}70%{transform:translateY(0)}85%{transform:translateY(-4%)}100%{transform:translateY(0)}}
+@keyframes avShake{20%,60%{transform:translateX(-6%)}40%,80%{transform:translateX(6%)}}
+@media (prefers-reduced-motion:reduce){.av .av-eyes,.av .av-pupils,.av .av-head,.av.hop,.av.shake{animation:none}}
+.av-btn{position:absolute;top:calc(max(20px,env(safe-area-inset-top)) - 2px);right:max(20px,calc(50% - 240px));width:46px;height:46px;border-radius:50%;border:2px solid var(--surface);background:var(--accent-soft);box-shadow:var(--lift);padding:2px;cursor:pointer;display:none;z-index:4}
+.av-btn .av{width:100%;height:100%}
+body[data-mode=home] .av-btn,body[data-mode=langs] .av-btn{display:block}
+body[data-view=avatar] .av-btn{display:none}
+body[data-mode=langs] .about-open{right:56px}
+body[data-mode=home] .modebar .mode-name{padding-right:56px}
+.av-stage{display:flex;justify-content:center;margin:6px 0 12px}
+.av-stage .av{width:150px;height:150px;background:var(--accent-soft);border-radius:50%;border:3px solid var(--surface);box-shadow:var(--lift)}
+.av-name{width:100%;height:46px;border:1px solid var(--chip-line);border-radius:10px;padding:0 12px;font:500 17px 'Archivo',sans-serif;background:var(--surface);color:var(--ink)}
+.av-row{margin-top:14px}.av-row .kicker{margin:0 0 6px}
+.av-sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:38px;height:38px;border-radius:50%;background:var(--c);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--hair2);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.av-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip-av{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--chip-line);background:var(--surface);color:var(--ink);font:500 14px 'Archivo',sans-serif;cursor:pointer}
+.chip-av[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fb.with-av{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}
+.fb.with-av>*:not(.fb-av){grid-column:2}
+.fb-av{grid-row:1/span 6;width:36px;height:36px;border-radius:50%;background:var(--surface);overflow:hidden}
+.q.with-av{display:flex;gap:8px;align-items:center}
+.q-av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);overflow:hidden}
+#celAv{display:flex;justify-content:center;margin-bottom:-6px}
+#celAv .av{width:88px;height:88px;background:var(--accent-soft);border-radius:50%}
+.byline{margin:-4px 0 8px;font:600 13px 'Archivo',sans-serif;color:var(--muted)}
 .desk-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:6px -20px 0;padding:0 20px 14px;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .desk-rail::-webkit-scrollbar{display:none}
 .desk-slot{flex:0 0 calc(100% - 26px);scroll-snap-align:start;min-width:0}
@@ -856,6 +895,10 @@ body[data-gm] #view-games>h2{display:none}
     <h2 data-title="theory">Teoría</h2>
     <div id="theoryBox" style="margin-top:8px"></div>
   </section>
+  <section id="view-avatar" class="hidden" aria-label="Tu avatar">
+    <h2>Tu ficha</h2>
+    <div id="avatarBox" style="margin-top:8px"></div>
+  </section>
   <section id="view-logros" class="hidden" aria-label="Logros">
     <h2>Logros</h2>
     <div id="logrosBox" style="margin-top:8px"></div>
@@ -900,6 +943,7 @@ body[data-gm] #view-games>h2{display:none}
 </dialog>
 
 <dialog id="celebrate" class="celebrate" aria-labelledby="celTitle">
+  <div id="celAv" aria-hidden="true"></div>
   <svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#C9952B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
   <h3 id="celTitle"></h3><p id="celText"></p>
   <div class="gm-row"><button type="button" class="btn-primary" id="celOk">¡Seguimos!</button><button type="button" class="btn-ghost" id="celAll">Ver logros</button></div>
@@ -1496,7 +1540,7 @@ function setView(v) {
   document.body.dataset.mode = mode;
   if (v !== 'list') S.listRoot = false;
   S.reviewFrom = null;
-  ['langs', 'home', 'search', 'list', 'review', 'lessons', 'theory', 'cases', 'games', 'logros'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
+  ['langs', 'home', 'search', 'list', 'review', 'lessons', 'theory', 'cases', 'games', 'logros', 'avatar'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
   if (mode === 'inv' || mode === 'study') saveLast(mode);
   renderNav();
   if (v === 'langs') renderLangs();
@@ -1506,6 +1550,7 @@ function setView(v) {
   if (v === 'lessons') showLessons();
   if (v === 'theory') showTheory();
   if (v === 'logros') showLogros();
+  if (v === 'avatar') showAvatar();
   if (v === 'games') showGames();
   else if (typeof gmLeave === 'function' && GM.view && GM.view.st.kind === 'reloj' && GM.view.st.phase === 'run') gmLeave();
   if (v !== 'games') delete document.body.dataset.gm;
@@ -1534,7 +1579,7 @@ const LANG_UI = {
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
 const ui = () => LANG_UI[S.lang] || LANG_UI.fr;
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
-const modeOf = v => v === 'langs' ? 'langs' : v === 'home' || v === 'logros' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) || (v === 'games' && typeof GM !== 'undefined' && GM.from === 'words') ? 'words' : 'study';
+const modeOf = v => v === 'langs' ? 'langs' : v === 'home' || v === 'logros' || v === 'avatar' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) || (v === 'games' && typeof GM !== 'undefined' && GM.from === 'words') ? 'words' : 'study';
 function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function saveLast(mode) {
   const l = loadLast();
@@ -2038,6 +2083,7 @@ $('#homeBox').addEventListener('click', e => {
 $('#goHome').addEventListener('click', () => {
   const m = modeOf(S.view);
   if (S.view === 'logros') { setView('home'); return; }
+  if (S.view === 'avatar') { setView(AV.from && AV.from !== 'avatar' ? AV.from : 'langs'); return; }
   if (S.view === 'games') {
     if (GM.view) { gmLeave(); showGames(); window.scrollTo(0, 0); return; }
     if (GM.from === 'words') { S.listRoot = true; setView('list'); return; }
@@ -2605,7 +2651,8 @@ function feedbackHtml(ex) {
   else if (r === 'accents') title = 'Correcto, pero revisa los acentos.';
   else if (r === 'partial') title = `Completado con ${L.match.errors} ${L.match.errors === 1 ? 'fallo' : 'fallos'}.`;
   else title = 'No es correcto.';
-  let html = `<div class="fb ${cls}" role="status"><strong>${title}</strong>`;
+  const av = typeof avatarSvg === 'function' && avLoad() ? `<span class="fb-av" aria-hidden="true">${avatarSvg(avCur(), r === 'ok' ? 'ok' : r === 'ko' ? 'ko' : 'neutral', 36, r === 'ok' ? 'hop' : r === 'ko' ? 'shake' : '')}</span>` : '';
+  let html = `<div class="fb ${cls}${av ? ' with-av' : ''}" role="status">${av}<strong>${title}</strong>`;
   if (ex.type !== 'match' && (r !== 'ok' || ex.type === 'translate' || ex.type === 'reformulate' || ex.type === 'listen')) {
     html += `<div class="ans">${r === 'ok' ? 'Respuesta modelo' : 'Respuesta'}: <span ${la(ex.answer)}>${esc(ex.answer)}</span></div>`;
   }
@@ -3776,7 +3823,8 @@ function gateHtml(g) {
     if (g.type !== 'game') html += '<button type="button" class="btn-primary" data-cact="check">Comprobar</button>';
   } else {
     const ok = st.result === 'ok' || st.result === 'accents';
-    html += `<div class="fb ${ok ? 'ok' : 'ko'}" role="status"><strong>${ok ? (st.result === 'accents' ? 'Bien, pero revisa los acentos.' : 'Lo has entendido.') : 'No era eso.'}</strong>`;
+    const cav = typeof avatarSvg === 'function' && avLoad() ? `<span class="fb-av" aria-hidden="true">${avatarSvg(avCur(), ok ? 'ok' : 'ko', 36, ok ? 'hop' : 'shake')}</span>` : '';
+    html += `<div class="fb ${ok ? 'ok' : 'ko'}${cav ? ' with-av' : ''}" role="status">${cav}<strong>${ok ? (st.result === 'accents' ? 'Bien, pero revisa los acentos.' : 'Lo has entendido.') : 'No era eso.'}</strong>`;
     if (g.type === 'board') { if (!ok) html += `<div class="ans">${g.slots.map(sl => `${esc(sl.label)} <span ${cla()}>${esc(sl.answer)}</span>`).join('<br>')}</div>`; }
     else if (g.type === 'spot') { if (!ok) html += `<div class="ans">La frase era: «<span ${cla()}>${esc(g.answer)}</span>»</div>`; }
     else if (g.type === 'game') { /* el propio juego muestra la solución */ }
@@ -3798,7 +3846,8 @@ function askReplyHtml(g, st) {
   const r = ok ? g.reply : w ? { who: w.who || g.reply.who, fr: w.fr } : { who: g.reply.who, fr: g.confused || (cl() === 'ar' ? 'عَفْواً؟ لا أَفْهَمُ السُّؤالَ.' : 'Pardon ? Je ne comprends pas votre question.') };
   const ch = c.characters[r.who] || { name: r.who };
   const good = ok ? '' : (() => { const gc = c.characters[g.reply.who] || { name: g.reply.who }; return `<div class="qa ask-qa ask-retry"><p class="sub">Lo vuelves a intentar:</p><p class="q" ${cla()}>— ${esc(g.answer)}</p><p class="a" ${cla()}><span class="who-inline">${esc(gc.name)}:</span> — ${tapText(g.reply.fr)} <button type="button" class="say-mini" data-csay="reply-ok" aria-label="Escuchar">${SPEAKER}</button></p></div>`; })();
-  return `<div class="qa ask-qa"><p class="q" ${cla()}>— ${esc(q)}</p><p class="a" ${cla()}><span class="who-inline">${esc(ch.name)}:</span> — ${tapText(r.fr)} <button type="button" class="say-mini" data-csay="reply" aria-label="Escuchar">${SPEAKER}</button></p></div>` + good;
+  const me = typeof avatarSvg === 'function' && avLoad() ? `<span class="q-av" aria-hidden="true">${avatarSvg(avCur(), 'neutral', 30)}</span>` : '';
+  return `<div class="qa ask-qa"><p class="q${me ? ' with-av' : ''}" ${cla()}>${me}— ${esc(q)}</p><p class="a" ${cla()}><span class="who-inline">${esc(ch.name)}:</span> — ${tapText(r.fr)} <button type="button" class="say-mini" data-csay="reply" aria-label="Escuchar">${SPEAKER}</button></p></div>` + good;
 }
 function askReplyLine(g, st) {
   const q = askBuilt(st), ok = st.result === 'ok';
@@ -3905,6 +3954,7 @@ function articleHtml(sc) {
   const facts = sc.facts.map(f => `<button type="button" class="fact" data-fact="${esc(f.id)}" aria-pressed="${a.facts.includes(f.id)}" ${cla()}>${esc(f.fr)}</button>`).join('');
   return `<article class="card paper">
       <p class="kicker" style="margin-top:0">${esc(lb.kicker || 'Le Courrier de Lyon, ' + caseDistrict(C.cur).name)}</p>
+      ${typeof avName === 'function' && avName() ? `<p class="byline">Por ${esc(avName())}</p>` : ''}
       <p class="l-label">${esc(lb.headline || 'Titular')}</p>
       <div class="tiles-line headline" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}" aria-label="Tu titular">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
       ${a.built.length < a.pool.length ? `<div class="tiles-pool" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}">${pool}</div>` : '<p class="sub">Toca una palabra del titular para quitarla.</p>'}
@@ -4634,6 +4684,9 @@ async function askPersist() {
   setLang(lang0);
   /* Si ya has usado Mots, se abre directamente tu escritorio; los idiomas quedan a un «Atrás» */
   setView(known ? 'home' : 'langs');
+  /* La primera vez se propone crear el avatar */
+  const askAv = () => { if (typeof avShouldAsk === 'function' && avShouldAsk()) openAvatar(true); };
+  if (typeof avShouldAsk === 'function') askAv(); else window.addEventListener('load', askAv, { once: true });
   askPersist();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     const hadController = !!navigator.serviceWorker.controller;
@@ -4645,5 +4698,6 @@ async function askPersist() {
 })();
 </script>
 <script src="juegos.js"></script>
+<script src="avatar.js"></script>
 </body>
 </html>

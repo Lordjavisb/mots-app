@@ -749,6 +749,7 @@ function celebrate(title, text) {
   const d = $('#celebrate');
   if (!d) return;
   $('#celTitle').textContent = title; $('#celText').textContent = text;
+  const ca = $('#celAv'); if (ca) ca.innerHTML = typeof avatarSvg === 'function' && avLoad() ? avatarSvg(avCur(), 'yay', 88, 'hop') : '';
   if (!d.open) d.showModal();
 }
 function showLogros() {
