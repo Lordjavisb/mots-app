@@ -602,6 +602,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .folder-meta{margin:0 0 14px;font:400 15px/1.45 'Archivo',sans-serif;color:var(--muted)}
 .folder-meta [lang]{font-family:'Newsreader',Georgia,serif;font-style:italic;color:var(--ink);font-size:16px}
 .folder .btn-primary,.folder .btn-ghost{margin-top:0;width:100%}
+.tf-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tf-more .btn-ghost{width:100%;margin-top:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;font-size:14px;border:1px solid var(--hair2);border-radius:12px}
+.tf-more .btn-ghost svg{width:18px;height:18px;flex:none}
+.tf-more .btn-ghost:only-child{grid-column:1/-1}
 .folder .btn-ghost{border:1px solid var(--hair2);border-radius:12px}
 .level-line{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .level-big{flex:none;min-width:58px;padding:6px 8px;text-align:center;border:0;border-radius:12px;background:var(--ground);font:700 26px 'Archivo',sans-serif;font-stretch:80%}
@@ -1618,6 +1622,10 @@ function studyFolderHtml() {
         <div class="level-line"><span class="level-big">${esc(front.id)}</span><span class="level-name">${esc(front.name)}<span class="ruler" style="--p:${info.pct}%" aria-label="${info.pct} % del nivel"><i></i></span></span></div>
         <p class="folder-meta">${info.lesson ? `${info.pct ? 'Siguiente lección' : 'Primera lección'}: <span lang="${S.lang}">${esc(info.lesson.title)}</span>` : 'Nivel completado.'}</p>
         <button type="button" class="btn-ghost" data-home="study" data-level="${esc(front.id)}">Abrir el mapa ${esc(front.id)}</button>
+        <div class="tf-more">
+          ${(PRACTICE_TOPICS[S.lang] || []).length ? `<button type="button" class="btn-ghost" data-home="practice" data-level="${esc(front.id)}">${ICON.target}<span>Práctica a la carta</span></button>` : ''}
+          <button type="button" class="btn-ghost" data-home="games" data-level="${esc(front.id)}">${ICON.games}<span>Juegos</span></button>
+        </div>
       </div>
     </div>`;
 }
@@ -1892,12 +1900,15 @@ $('#homeBox').addEventListener('click', e => {
   if (a === 'inv') {
     const id = b.dataset.caseId, st = id && C.index ? caseState(caseEntry(id), loadCases()) : null;
     if (id && (st === 'going' || st === 'open')) { enterInv('case'); openCase(id); } else enterInv('plan');
-  } else if (a === 'study') {
+  } else if (a === 'study' || a === 'practice' || a === 'games') {
     const lv = b.dataset.level;
     if (lv && L.index && L.index.levels.some(l => l.id === lv)) {
       L.level = lv; L.phase = 'list';
       try { localStorage.setItem(levelKey(), lv); } catch (err) { /* sin almacenamiento */ }
     }
+    L.fromHome = a === 'practice';
+    if (a === 'games') { openGames('level'); GM.from = 'home'; return; }
+    if (a === 'practice') { closeSheet(); L.phase = 'practice-setup'; }
     setView('lessons');
   }
 });
@@ -1907,9 +1918,10 @@ $('#goHome').addEventListener('click', () => {
   if (S.view === 'games') {
     if (GM.view) { gmLeave(); showGames(); window.scrollTo(0, 0); return; }
     if (GM.from === 'words') { S.listRoot = true; setView('list'); return; }
-    setView('lessons'); return;
+    setView(GM.from === 'home' ? 'home' : 'lessons'); return;
   }
   if (m === 'home' || m === 'words') { S.listRoot = false; setView('langs'); return; }
+  if (S.view === 'lessons' && L.phase !== 'list' && L.fromHome) { L.phase = 'list'; L.fromHome = false; setView('home'); return; }
   if (S.view === 'lessons' && L.phase !== 'list') { L.phase = 'list'; renderLessons(); window.scrollTo(0, 0); return; }
   if (S.view === 'cases' && C.tab === 'case' && C.cur && (C.phase === 'premise' || C.phase === 'end')) { exitCase(); return; }
   if (S.view === 'review' && S.reviewFrom) { S.listRoot = S.reviewFrom === 'words'; setView('list'); return; }
@@ -1920,7 +1932,7 @@ $('#navBox').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.tab) { closeDict(); C.tab = b.dataset.tab; setView('cases'); }
-  else setView(b.dataset.view);
+  else { if (b.dataset.view === 'lessons' && L.phase === 'practice-setup') { L.phase = 'list'; L.fromHome = false; } setView(b.dataset.view); }
 });
 
 /* ---------- Eventos ---------- */
@@ -3079,13 +3091,7 @@ function mapHtml(m, head = '') {
       <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M8 50V4" stroke="#5E574D" stroke-width="3" stroke-linecap="round"/><path d="M9 5h28l-6 9 6 9H9z" fill="${m.finish.done ? '#C9952B' : 'var(--seg)'}"/><g fill="${m.finish.done ? '#FFFDF8' : '#D8CFBD'}"><rect x="13" y="7" width="5" height="5"/><rect x="23" y="7" width="5" height="5"/><rect x="18" y="12" width="5" height="5"/><rect x="13" y="17" width="5" height="4"/><rect x="23" y="17" width="5" height="4"/></g></svg>
       <div><p class="kicker" style="margin:0">${UI().end}</p><strong>${m.finish.done ? `Nivel ${esc(lv.id)} completado` : `Fin del nivel ${esc(lv.id)}`}</strong></div>
     </div>` : '';
-  const practiceCard = (PRACTICE_TOPICS[L.course] || []).length ? `<button type="button" class="rev-card prac" data-act="practice">
-      ${ICON.target}<span class="rev-txt"><b>Práctica a la carta</b><small>Elige un tema y practica solo eso</small></span><span class="rev-go">Elegir</span>
-    </button>` : '';
-  const gamesCard = `<button type="button" class="rev-card prac" data-act="games">
-      ${ICON.games}<span class="rev-txt"><b>Juegos</b><small>${L.course === 'ar' ? 'Sopa de letras, parejas, letras desordenadas…' : 'Sopa de letras, crucigrama, palabra oculta…'}</small></span><span class="rev-go">Jugar</span>
-    </button>`;
-  return head + `<div class="map-head">${stats}${weekHtml(m.P)}</div>` + lvlProg + review + practiceCard + gamesCard + `<div class="map" style="height:${m.height}px">
+  return head + `<div class="map-head">${stats}${weekHtml(m.P)}</div>` + lvlProg + review + `<div class="map" style="height:${m.height}px">
       <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
         ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
       </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
