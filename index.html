@@ -17,8 +17,12 @@
 :root[data-lang="ar"]{--accent-soft:#E3EEE8}
 *{box-sizing:border-box}
 .scene-art{margin:0 0 14px;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--ground);box-shadow:var(--lift)}
+@media (max-height:760px){.scene-art{aspect-ratio:16/7}}
+@media (orientation:landscape) and (max-height:520px){.map-head{position:static}}
+.th-t{unicode-bidi:isolate}
+#thFicheTitle:focus{outline:none}
 .scene-art img{display:block;width:100%;height:100%;object-fit:cover}
-.dialog .line.past{opacity:.62}
+.dialog .line.past{color:var(--muted)}
 .dialog .line.fresh{animation:vnIn .22s ease-out}
 @keyframes vnIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .vn-next{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:14px 0 0;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 15px 'Archivo',sans-serif;cursor:pointer;text-align:left}
@@ -1304,6 +1308,7 @@ async function answer(ok) {
 /* ---------- Idioma y vistas ---------- */
 function setLang(code) {
   if (!LANGS[code]) code = 'fr';
+  if (S.lang !== code) S.studyFront = null;
   S.lang = code;
   try { localStorage.setItem(LANG_KEY, code); localStorage.setItem(COURSE_KEY, code); } catch (e) { /* sin almacenamiento */ }
   if (C.index && C.lang !== code) { C.index = null; C.cur = null; C.phase = 'list'; }
@@ -1568,7 +1573,7 @@ function openDict(word) {
   if (!DICT.home) DICT.home = { parent: $('#searchForm').parentNode, before: $('#results').nextSibling };
   slot.append($('#searchForm'), $('#results'));
   sheet.hidden = false;
-  document.body.classList.add('sheet-open');
+  syncSheetOpen();
   $('#q').value = word;
   doSearch();
   $('#dictClose').focus();
@@ -1578,7 +1583,7 @@ function closeDict() {
   if (sheet.hidden) return;
   if (DICT.home) DICT.home.parent.insertBefore($('#results'), DICT.home.before), DICT.home.parent.insertBefore($('#searchForm'), $('#results'));
   sheet.hidden = true;
-  document.body.classList.remove('sheet-open');
+  syncSheetOpen();
 }
 $('#dictClose').addEventListener('click', closeDict);
 $('#dictSheet').addEventListener('click', e => { if (e.target.closest('[data-close-dict]')) closeDict(); });
@@ -2161,7 +2166,7 @@ async function ensureLessons(box) {
 }
 async function showLessons() {
   const box = $('#lessonBox');
-  ensureTheory(S.lang).then(() => { if (S.view === 'lessons' && L.phase !== 'list') renderLessons(); });
+  if (!TH.data[S.lang]) ensureTheory(S.lang).then(() => { if (S.view === 'lessons' && L.phase !== 'list' && !document.activeElement.matches('input,textarea')) renderLessons(); });
   try {
     await ensureLessons(box);
   } catch (err) {
@@ -3308,7 +3313,7 @@ const caseEntry = id => C.index && C.index.districts.flatMap(d => d.cases).find(
 const caseLocked = k => (k.requires || []).some(r => !((loadCases().progress[r] || {}).best));
 
 async function showCases() {
-  ensureTheory(S.lang).then(() => { if (S.view === 'cases' && C.tab === 'case') renderCases(); });
+  if (!TH.data[S.lang]) ensureTheory(S.lang).then(() => { if (S.view === 'cases' && C.tab === 'case' && !document.activeElement.matches('input,textarea')) renderCases(); });
   const box = $('#caseBox');
   if (!C.index) {
     box.innerHTML = '<p class="msg">Cargando casos…</p>';
@@ -3469,7 +3474,7 @@ function gateHtml(g) {
       ${checked ? '' : `<div class="acc" role="group" aria-label="Letras francesas">${ACCENTS.map(c => `<button type="button" data-cacc="${c}" aria-label="Insertar ${c}">${c}</button>`).join('')}</div>`}</form>`;
   }
   if (checked && g.type === 'ask') html += askReplyHtml(g, st);
-  const thc = ficheForTags(g.tags, cl());
+  const thc = ficheForTags(g.tags, cl(), (curCase() || {}).level, g.fiche);
   if (thc) html += `<button type="button" class="th-link" data-theory="${esc(thc.id)}" data-th-lang="${cl()}">${BOOK} Teoría: ${esc(thc.title)}</button>`;
   if (!checked) {
     const helper = curCase().helper || (curCase().role === 'detective' ? 'Simone' : 'Karim');
@@ -3687,10 +3692,24 @@ function lessonFiche() {
   const key = L.unit.id + '/' + L.lesson.id;
   return d.fiches.find(f => (f.lessons || []).includes(key)) || null;
 }
-function ficheForTags(tags, lang) {
+/* Ficha de una prueba: la indicada en el caso (gate.fiche) o, por etiquetas, la ficha cuyo id
+   coincide con la etiqueta y, si no, la de nivel más cercano al del caso */
+function ficheForTags(tags, lang, level, explicit) {
   const d = TH.data[lang || S.lang];
-  if (!d || !tags) return null;
-  for (const t of tags) { const f = d.fiches.find(x => (x.tags || []).includes(t)); if (f) return f; }
+  if (!d) return null;
+  if (explicit) { const f = d.fiches.find(x => x.id === explicit); if (f) return f; }
+  if (!tags) return null;
+  const order = Object.keys(d.levels || {});
+  const li = l => { const i = order.indexOf(l); return i < 0 ? 0 : i; };
+  const lvl = level ? li(String(level).split(/[^A-Za-z0-9]/)[0]) : null;
+  for (const t of tags) {
+    const fs = d.fiches.filter(x => (x.tags || []).includes(t));
+    if (!fs.length) continue;
+    const same = fs.find(x => x.id === t);
+    if (same) return same;
+    if (lvl === null) return fs[0];
+    return fs.reduce((a, b) => Math.abs(li(b.level) - lvl) < Math.abs(li(a.level) - lvl) ? b : a);
+  }
   return null;
 }
 /* Formato de los textos: **negrita** y `palabra del idioma estudiado` */
@@ -3719,21 +3738,47 @@ async function openTheory(id, lang, push) {
   await ensureTheory(lang);
   const f = ficheById(id, lang);
   if (!f) return;
+  const panel = $('#thSheet .dsheet-panel');
   if (!push) TH.stack = [];
+  const top = TH.stack[TH.stack.length - 1];
+  if (top && top.id === id && top.lang === lang) return;
+  if (top) top.scroll = panel.scrollTop;
   TH.stack.push({ id, lang });
   closeWordPop();
+  showFiche(f, lang, 0);
+  const sh = $('#thSheet');
+  if (sh.hidden) {
+    TH.ret = document.activeElement;
+    sh.hidden = false; syncSheetOpen();
+    try { history.pushState({ sheet: 'th' }, ''); } catch (e) { /* sin historial */ }
+  }
+  const h = $('#thFicheTitle'); if (h) h.focus({ preventScroll: true });
+}
+function showFiche(f, lang, scroll) {
   $('#thBody').innerHTML = ficheHtml(f, lang);
   $('#thBack').hidden = TH.stack.length < 2;
-  const sh = $('#thSheet');
-  if (sh.hidden) { sh.hidden = false; document.body.classList.add('sheet-open'); }
-  $('#thSheet .dsheet-panel').scrollTop = 0;
+  const h = $('#thBody .th-title');
+  if (h) { h.id = 'thFicheTitle'; h.tabIndex = -1; }
+  $('#thSheet .dsheet-panel').setAttribute('aria-labelledby', h ? 'thFicheTitle' : 'thTitle');
+  $('#thSheet .dsheet-panel').scrollTop = scroll || 0;
+  if (h && !$('#thSheet').hidden) h.focus({ preventScroll: true });
 }
-function closeTheory() {
+function closeTheory(fromHistory) {
   const sh = $('#thSheet');
   if (sh.hidden) return;
   sh.hidden = true; TH.stack = [];
-  document.body.classList.remove('sheet-open');
+  syncSheetOpen();
+  if (!fromHistory && history.state && history.state.sheet === 'th') { try { history.back(); } catch (e) { /* sin historial */ } }
+  if (TH.ret && document.contains(TH.ret)) TH.ret.focus({ preventScroll: true });
+  TH.ret = null;
 }
+/* Bloqueo de scroll y fondo inerte mientras haya alguna hoja abierta */
+function syncSheetOpen() {
+  const open = !!document.querySelector('.dsheet:not([hidden])');
+  document.body.classList.toggle('sheet-open', open);
+  for (const el of [document.querySelector('.app'), $('#mainNav')]) if (el) el.inert = open;
+}
+window.addEventListener('popstate', () => { if (!$('#thSheet').hidden) closeTheory(true); });
 $('#thSheet').addEventListener('click', e => {
   if (e.target.closest('[data-th-close]')) { closeTheory(); return; }
   const sp = e.target.closest('[data-th-say]');
@@ -3741,8 +3786,9 @@ $('#thSheet').addEventListener('click', e => {
 });
 $('#thBack').addEventListener('click', () => {
   TH.stack.pop();
-  const top = TH.stack.pop();
-  if (top) openTheory(top.id, top.lang, true);
+  const top = TH.stack[TH.stack.length - 1];
+  const f = top && ficheById(top.id, top.lang);
+  if (f) showFiche(f, top.lang, top.scroll);
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-theory]');
@@ -3750,37 +3796,53 @@ document.addEventListener('click', e => {
   e.preventDefault(); e.stopPropagation();
   openTheory(b.dataset.theory, b.dataset.thLang || (S.view === 'lessons' ? L.course : S.lang), !!b.closest('#thSheet'));
 }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTheory(); });
+/* Escape cierra solo la capa de arriba: traducción, diccionario y, por último, la teoría */
+window.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const wp = $('#wpop');
+  if (wp && !wp.hidden) closeWordPop();
+  else if (!$('#dictSheet').hidden) closeDict();
+  else if (!$('#thSheet').hidden) closeTheory();
+  else return;
+  e.stopImmediatePropagation();
+}, true);
 /* Índice de la gramática: fichas por nivel, con buscador */
 async function showTheory() {
   const box = $('#theoryBox');
   if (TH.qLang !== S.lang) { TH.q = ''; TH.qLang = S.lang; }
-  box.innerHTML = '<p class="msg">Cargando…</p>';
+  if (!TH.data[S.lang]) { box.innerHTML = '<p class="msg">Cargando…</p>'; delete box.dataset.lang; }
   const d = await ensureTheory(S.lang);
   if (!d) { box.innerHTML = '<p class="msg">No se pudo cargar la teoría. Comprueba la conexión.</p>'; return; }
   drawTheory();
 }
+function ficheIndex(f) {
+  if (!f._ix) f._ix = fold([f.title, f.sub, f.keywords, ...(f.body || []).flatMap(b => b[0] === 'table' ? b[1].flat() : b.slice(1))].join(' ').replace(/[`*]/g, ''));
+  return f._ix;
+}
 function drawTheory() {
   const d = TH.data[S.lang], box = $('#theoryBox');
   if (!d) return;
+  if (!$('#thResults') || box.dataset.lang !== S.lang) {
+    box.dataset.lang = S.lang;
+    const ph = S.lang === 'ar' ? 'Buscar: iḍāfa, إِضافة, pasado…' : 'Buscar: subjuntivo, que je sois, artículo…';
+    box.innerHTML = `<p class="sub" style="margin-top:0">Fichas de teoría por nivel. También puedes abrirlas desde cada ejercicio con el enlace «Teoría».</p>
+      <input type="search" id="thQ" class="th-q" placeholder="${ph}" value="${esc(TH.q)}" aria-label="Buscar en la teoría" aria-controls="thResults">
+      <div id="thResults" aria-live="polite"></div>`;
+  }
   const q = fold(TH.q.trim());
   const levels = [...new Set(d.fiches.map(f => f.level))];
-  const hit = f => !q || fold(f.title + ' ' + (f.sub || '') + ' ' + (f.keywords || '')).includes(q);
+  const hit = f => !q || ficheIndex(f).includes(q);
   const groups = levels.map(lv => {
     const fs = d.fiches.filter(f => f.level === lv && hit(f));
     return fs.length ? `<p class="kicker">${esc(lv)}${d.levels && d.levels[lv] ? ' · ' + esc(d.levels[lv]) : ''}</p><div class="th-list">${fs.map(f => `<button type="button" class="th-item" data-theory="${esc(f.id)}"><span class="th-it" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</span><span class="th-is">${esc(f.sub || '')}</span></button>`).join('')}</div>` : '';
   }).join('');
-  box.innerHTML = `<p class="sub" style="margin-top:0">Fichas de teoría por nivel. También puedes abrirlas desde cada ejercicio con el enlace «Teoría».</p>
-    <input type="search" id="thQ" class="th-q" placeholder="Buscar: subjuntivo, artículo, pasado…" value="${esc(TH.q)}" aria-label="Buscar en la teoría">
-    ${groups || '<p class="msg">Ninguna ficha coincide con la búsqueda.</p>'}`;
+  $('#thResults').innerHTML = groups || '<p class="msg">Ninguna ficha coincide con la búsqueda.</p>';
 }
 document.addEventListener('input', e => {
-  if (e.target.id !== 'thQ') return;
-  TH.q = e.target.value;
-  const pos = e.target.selectionStart;
-  drawTheory();
-  const i = $('#thQ'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (err) { /* sin selección */ }
+  if (e.target.id !== 'thQ' || e.isComposing) return;
+  TH.q = e.target.value; drawTheory();
 });
+document.addEventListener('compositionend', e => { if (e.target.id === 'thQ') { TH.q = e.target.value; drawTheory(); } });
 /* Ilustraciones de escena: art/<clave>.svg (dibujos planos). Para cambiar una por una imagen
    generada con IA basta con subir art/<clave>.webp y anotar aquí su extensión. */
 const ART_EXT = {};
@@ -3791,7 +3853,8 @@ function revealCount(sc) {
   const started = (C.gate && C.gate.result !== null) || ((p.asked && p.asked[sc.id]) || []).length;
   if (started) return sc.lines.length;
   C.reveal = C.reveal || {};
-  return Math.min(sc.lines.length, C.reveal[k] || 1);
+  const saved = (p.reveal && p.reveal[sc.id]) || 1;
+  return Math.min(sc.lines.length, Math.max(C.reveal[k] || 1, saved));
 }
 function sceneHtml(sc) {
   const c = curCase(), p = curProg();
@@ -3826,13 +3889,13 @@ function sceneHtml(sc) {
     const hideText = sc.listenOnly && !(C.gate && C.gate.result !== null);
     if (hideText) html += '<p class="sub case-tip">Solo se oye: escucha cada intervención (puedes repetirla). El texto aparece al contestar.</p>';
     const n = hideText ? sc.lines.length : revealCount(sc), more = n < sc.lines.length;
-    html += `<article class="card dialog${more ? ' vn' : ''}">${sc.lines.slice(0, n).map((l, i) => {
+    html += `<article class="card dialog${more ? ' vn' : ''}" aria-live="polite">${sc.lines.slice(0, n).map((l, i) => {
       const ch = c.characters[l.who] || { name: l.who };
       const same = i > 0 && sc.lines[i - 1].who === l.who;
       return `<div class="line${same ? ' cont' : ''}${i === n - 1 && C.justRevealed ? ' fresh' : ''}${more && i < n - 1 ? ' past' : ''}">${same ? '' : `<div class="who">${esc(ch.name)}${ch.role ? ` <span class="sub">· ${esc(ch.role)}</span>` : ''}</div>`}<p ${cla()}>${hideText ? '<span class="sub">· · ·</span>' : tapText(l.fr)} <button type="button" class="say-mini" data-csay="${i}" aria-label="Escuchar">${SPEAKER}</button></p></div>`;
     }).join('')}`;
     if (more) {
-      html += `<button type="button" class="vn-next" data-vn="next" aria-label="Siguiente intervención"><span>Toca para continuar</span><span class="vn-count">${n} / ${sc.lines.length}</span><span class="vn-arrow" aria-hidden="true">▸</span></button>
+      html += `<button type="button" class="vn-next" data-vn="next"><span>Toca para continuar</span><span class="vn-count">${n} / ${sc.lines.length}</span><span class="vn-arrow" aria-hidden="true">▸</span></button>
         <button type="button" class="btn-link vn-all" data-vn="all">Ver toda la conversación</button></article>`;
       C.justRevealed = false;
       return html;
@@ -4089,8 +4152,11 @@ $('#caseBox').addEventListener('click', e => {
     const sc = curScene(), k = C.cur + '/' + sc.id;
     C.reveal = C.reveal || {};
     C.reveal[k] = t.dataset.vn === 'all' ? sc.lines.length : revealCount(sc) + 1;
+    setCaseProg(C.cur, p => { p.reveal = p.reveal || {}; p.reveal[sc.id] = C.reveal[k]; return p; });
     C.justRevealed = t.dataset.vn !== 'all';
     renderCases();
+    const fx = $('#caseBox .vn-next') || $('#caseBox .opt, #caseBox .qs button, #caseBox [data-cact=go]');
+    if (fx) fx.focus({ preventScroll: true });
     const last = $('#caseBox .line.fresh') || $('#caseBox .dialog .line:last-of-type');
     const nx = $('#caseBox .vn-next') || $('#caseBox .qs, #caseBox .gate, #caseBox [data-cact=go]');
     (nx || last) && (nx || last).scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
