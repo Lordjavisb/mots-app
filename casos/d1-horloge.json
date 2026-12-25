@@ -260,9 +260,40 @@
           "comprehension-orale"
         ],
         "onFail": "Repasas tus notas: «Euh…», «J'ai… j'ai pris un café». Théo dudó dos veces, y en las dos se trataba de esta mañana.",
-        "next": "s5"
+        "next": "s4c"
       },
       "art": "antiquaire"
+    },
+    {
+      "id": "s4c",
+      "place": "L'arrière-boutique",
+      "kind": "task",
+      "art": "antiquaire",
+      "intro": "Théo sale a atender a un cliente. En el marco del espejo ha dejado un pósit con letras revueltas. Mme Vial suspira: «Il écrit toujours ses notes comme ça. Un jeu à lui.»",
+      "gate": {
+        "type": "game",
+        "prompt": "Descifra las palabras desordenadas del pósit de Théo.",
+        "game": {
+          "kind": "cifra",
+          "title": "Post-it de Théo",
+          "text": "{0} : la {1} à 7 h. Ne rien dire à Mme V. !",
+          "words": [
+            [
+              "Bouvier",
+              "un apellido de la agenda"
+            ],
+            [
+              "camionnette",
+              "furgoneta"
+            ]
+          ]
+        },
+        "explain": "«Bouvier : la camionnette à 7 h.» Théo había quedado a las siete con la furgoneta del relojero, aunque dice que llegó a las nueve y cuarto. Y no quiere que Mme Vial se entere. Todavía no sabes por qué.",
+        "tags": [
+          "vocabulaire"
+        ],
+        "next": "s5"
+      }
     },
     {
       "id": "s5",

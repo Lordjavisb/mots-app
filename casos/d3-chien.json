@@ -297,12 +297,62 @@
         ],
         "onFail": "Léo se ríe. Lo preguntas otra vez, bien, y te contesta.",
         "clue": "leo-rouge",
-        "next": "s5",
+        "next": "s4w",
         "accept": [
           "Tu as vu un chien ?"
         ]
       },
       "art": "parc-lac"
+    },
+    {
+      "id": "s4w",
+      "place": "Parc de la Tête d'Or, l'embarcadère",
+      "kind": "dialogue",
+      "art": "parc-lac",
+      "intro": "Léo saca de la mochila un cuaderno de pasatiempos. Ha escondido en una sopa de letras las palabras de lo que vio esta mañana.",
+      "lines": [
+        {
+          "who": "leo",
+          "fr": "J'ai fait un jeu pour toi ! Les mots sont cachés. Cherche bien !"
+        }
+      ],
+      "gate": {
+        "type": "game",
+        "prompt": "Encuentra las cinco palabras de Léo.",
+        "game": {
+          "kind": "sopa",
+          "size": 8,
+          "words": [
+            [
+              "chien",
+              "perro"
+            ],
+            [
+              "blanc",
+              "blanco"
+            ],
+            [
+              "rouge",
+              "rojo"
+            ],
+            [
+              "collier",
+              "collar"
+            ],
+            [
+              "monsieur",
+              "señor"
+            ]
+          ],
+          "reveal": "Un chien blanc, un collier rouge, un monsieur.",
+          "revealTitle": "Le jeu de Léo"
+        },
+        "explain": "Léo repite lo que te ha contado: un perro blanco con un collar rojo, que se fue con un señor. En francés, el color va detrás del nombre: «un chien blanc», «un collier rouge».",
+        "tags": [
+          "couleurs"
+        ],
+        "next": "s5"
+      }
     },
     {
       "id": "s5",

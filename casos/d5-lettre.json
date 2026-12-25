@@ -255,9 +255,37 @@
           "orthographe"
         ],
         "onFail": "Inès te enseña un cajón: las piezas «œ» y «Œ», gastadas de tanto uso.",
-        "next": "s4"
+        "next": "s3t"
       },
       "art": "typo"
+    },
+    {
+      "id": "s3t",
+      "place": "Atelier Achard, rue de Gerland",
+      "kind": "task",
+      "art": "typo",
+      "intro": "Inès saca de un cajón cuatro trozos de papel. «La dernière lettre qu'il m'a écrite, en janvier. Je l'ai déchirée le jour de l'enterrement, et puis je l'ai gardée.»",
+      "gate": {
+        "type": "order",
+        "torn": true,
+        "kicker": "Documento roto",
+        "prompt": "Recompón la carta de Lucien a Inès.",
+        "tiles": [
+          "Ma chère Inès, je t'écris de l'atelier, où le poêle peine à chauffer la nef.",
+          "On me presse de vendre : un promoteur est encore passé hier, la bouche pleine de promesses.",
+          "Qu'il revienne autant qu'il voudra ; tant que je pourrai tenir un composteur, ces murs resteront les nôtres.",
+          "Je t'embrasse de tout cœur. Ton vieil oncle, Lucien."
+        ],
+        "answer": "Ma chère Inès, je t'écris de l'atelier, où le poêle peine à chauffer la nef. On me presse de vendre : un promoteur est encore passé hier, la bouche pleine de promesses. Qu'il revienne autant qu'il voudra ; tant que je pourrai tenir un composteur, ces murs resteront les nôtres. Je t'embrasse de tout cœur. Ton vieil oncle, Lucien.",
+        "hint": "Saludo, situación, respuesta de Lucien y despedida. «Qu'il revienne» retoma al promotor.",
+        "explain": "Saludo, contexto, la respuesta al promotor y la despedida. Dos detalles cuentan para la investigación: escribe «cœur» con la ligadura, y en enero se niega en redondo a vender, dos meses antes de la carta del notario. Es un indicio más, no una prueba: la gente cambia de opinión.",
+        "tags": [
+          "argumentation"
+        ],
+        "fiche": "argumenter",
+        "onFail": "Inès junta los trozos sobre el banco: «Il commençait toujours par “Ma chère Inès”, et finissait par “ton vieil oncle”.»",
+        "next": "s4"
+      }
     },
     {
       "id": "s4",

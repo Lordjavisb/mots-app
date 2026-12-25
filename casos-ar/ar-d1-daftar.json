@@ -139,9 +139,37 @@
         ],
         "onFail": "Umm Samer abraza una bandeja vacía: «وَصَفاتُ أُمّي!».",
         "clue": "masa2",
-        "next": "s2"
+        "next": "s1t"
       },
       "art": "makhbaz"
+    },
+    {
+      "id": "s1t",
+      "place": "مَخْبَزُ أُمِّ سامِرٍ",
+      "kind": "task",
+      "art": "makhbaz",
+      "intro": "Umm Samer te enseña la única página que no estaba en el cuaderno: se soltó hace años y está rota en cuatro trozos. «Así es todo el cuaderno», dice.",
+      "gate": {
+        "type": "order",
+        "torn": true,
+        "kicker": "Documento roto",
+        "prompt": "Ordena los trozos de la receta.",
+        "tiles": [
+          "أَوَّلًا، الطَّحينُ وَالماءُ وَالسُّكَّرُ في وِعاءٍ كَبيرٍ.",
+          "ثُمَّ العَجينُ في مَكانٍ دافِئٍ ساعَةً.",
+          "بَعْدَ ذٰلِكَ السِّمْسِمُ عَلى الكَعْكِ.",
+          "في النِّهايَةِ، الكَعْكُ في الفُرْنِ عِشْرينَ دَقيقَةً."
+        ],
+        "answer": "أَوَّلًا، الطَّحينُ وَالماءُ وَالسُّكَّرُ في وِعاءٍ كَبيرٍ. ثُمَّ العَجينُ في مَكانٍ دافِئٍ ساعَةً. بَعْدَ ذٰلِكَ السِّمْسِمُ عَلى الكَعْكِ. في النِّهايَةِ، الكَعْكُ في الفُرْنِ عِشْرينَ دَقيقَةً.",
+        "hint": "Fíjate en las primeras palabras de cada trozo.",
+        "explain": "Los conectores marcan el orden: أَوَّلًا (primero), ثُمَّ (luego), بَعْدَ ذٰلِكَ (después de eso), في النِّهايَةِ (al final). Primero, harina, agua y azúcar en un cuenco grande; luego, la masa en un sitio cálido durante una hora; después, el sésamo sobre el ka'ak; al final, veinte minutos de horno.",
+        "tags": [
+          "conectores"
+        ],
+        "fiche": "ar-conectores",
+        "onFail": "Umm Samer pone el dedo en cada trozo: «أَوَّلًا… ثُمَّ… بَعْدَ ذٰلِكَ… في النِّهايَةِ».",
+        "next": "s2"
+      }
     },
     {
       "id": "s2",

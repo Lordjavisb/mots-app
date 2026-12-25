@@ -210,9 +210,48 @@
           "huruf-jarr"
         ],
         "onFail": "Umm Rami señala la calle: «في المَقْهى!».",
-        "next": "s4"
+        "next": "s3w"
       },
       "art": "epices"
+    },
+    {
+      "id": "s3w",
+      "place": "وَسَطُ البَلَدِ · la tienda de especias",
+      "kind": "task",
+      "art": "epices",
+      "intro": "Mientras hablas con Umm Rami, su nieto hace los deberes en el mostrador: una sopa de letras con palabras del barrio. Te pide ayuda con la mirada.",
+      "gate": {
+        "type": "game",
+        "prompt": "Ayuda al nieto de Umm Rami: encuentra las cinco palabras.",
+        "game": {
+          "kind": "sopa",
+          "size": 7,
+          "words": [
+            [
+              "مَطْعَم",
+              "restaurante"
+            ],
+            [
+              "مَقْهى",
+              "café (local)"
+            ],
+            [
+              "سوق",
+              "mercado"
+            ],
+            [
+              "بَيْت",
+              "casa"
+            ],
+            [
+              "شارِع",
+              "calle"
+            ]
+          ]
+        },
+        "explain": "Son lugares del barrio: مَطْعَم (restaurante), مَقْهى (café), سوق (mercado), بَيْت (casa) y شارِع (calle). En la cuadrícula las letras aparecen sueltas; al escribir la palabra, se unen.",
+        "next": "s4"
+      }
     },
     {
       "id": "s4",

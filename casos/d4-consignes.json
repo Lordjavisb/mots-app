@@ -418,9 +418,36 @@
           "nuance"
         ],
         "onFail": "Simone da golpecitos en la última línea: «Indice, oui. Preuve, non».",
-        "next": "s8"
+        "next": "s7i"
       },
       "art": "agence"
+    },
+    {
+      "id": "s7i",
+      "place": "Agence Morel, 11 h 30",
+      "kind": "task",
+      "art": "agence",
+      "intro": "Simone ha escrito cuatro datos en la pizarra. «Trois vont dans le même sens. Le quatrième, on l'efface : il ne dit rien sur les ouvertures de nuit.»",
+      "gate": {
+        "type": "choice",
+        "style": "intruder",
+        "kicker": "El intruso",
+        "prompt": "¿Qué dato sobra en la pizarra?",
+        "answer": "Samir dépose parfois les colis en retard.",
+        "options": [
+          "Samir dépose parfois les colis en retard.",
+          "Les ouvertures de nuit utilisent le code TECH-07.",
+          "Bruno Lefaure prend son service à 22 h.",
+          "Le compte BL69 met les objets en vente le lendemain des réclamations."
+        ],
+        "hint": "Piensa en la hora a la que desaparecen los paquetes.",
+        "explain": "El retraso de Samir no explica nada: los paquetes desaparecen de madrugada, horas después de la entrega. Los otros tres datos encajan: alguien usa de noche el código de Vasseur, cuando la estación está cerrada y Bruno está de servicio, y los objetos salen a la venta al día siguiente.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone tacha la primera línea: «Samir livre en retard, d'accord. Mais les colis disparaissent à deux heures du matin.»",
+        "next": "s8"
+      }
     },
     {
       "id": "s8",

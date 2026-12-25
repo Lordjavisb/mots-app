@@ -641,6 +641,94 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .tf-tabs.levels{padding-right:0;gap:4px}
 .tf-tabs.levels .tf-tab{max-width:none;padding-left:0;padding-right:0;text-align:center}
 .tfolder.folder-lyon .folder-body{background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 290'%3E%3Cpath d='M58 -4C96 52 72 104 118 146S150 226 172 272L176 294' fill='none' stroke='%23C6D4DF' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M304 -4C256 56 244 118 234 166S200 238 174 272' fill='none' stroke='%23C6D4DF' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E") right -40px bottom -40px/190px auto no-repeat}
+
+/* Juegos */
+.gm-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.gm-card{width:100%;text-align:left;background:var(--surface);border:1px solid var(--hair2);border-radius:14px;padding:14px 16px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.gm-card b{display:block;font:600 19px 'Newsreader',Georgia,serif}
+.gm-card small{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.35}
+.gm-card:disabled{opacity:.55;cursor:default}
+.gm-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gm-head .u-title{margin:0}
+.gm-help{margin:6px 0 10px}
+.gm-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.gm-row>.btn-primary,.gm-row>.btn-ghost{flex:1;margin-top:0;min-width:140px}
+.gm-end{margin-top:16px}
+.shake{animation:gmShake .35s}
+@keyframes gmShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+/* sopa */
+.ws-grid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ws-c{aspect-ratio:1;border:0;background:var(--surface);color:var(--ink);font:600 clamp(14px,4.3vw,20px) 'Archivo',sans-serif;padding:0;cursor:pointer}
+.ws-c[lang=ar]{font:700 clamp(18px,5.4vw,25px) 'Amiri',serif}
+.ws-c.sel{background:var(--ink);color:#fff}
+.ws-c.f{color:var(--ink)}
+.f0{--hl:#F4DB3A}.f1{--hl:#A9D8B8}.f2{--hl:#B7C8F0}.f3{--hl:#F2B8A6}.f4{--hl:#D6C1EE}.f5{--hl:#F5CF8E}
+.ws-c.f{background:var(--hl)}
+.ws-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:15px}
+.ws-list li{padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--hair)}
+.ws-list li.got{background:var(--hl);border-color:transparent}
+.ws-list li.got [lang=ar]{font:700 19px 'Amiri',serif}
+/* crucigrama */
+.cw-foot,.gm-oculta .gm-kb{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:3;margin:12px -20px 0;padding:8px 20px 10px;background:var(--ground);box-shadow:0 -8px 12px -12px rgba(27,35,51,.35)}
+.cw-foot .gm-kb{margin-top:8px}
+.gm-oculta .gm-kb{z-index:3;margin:12px -20px 0;padding:8px 20px 10px;background:var(--ground)}
+.gm-oculta .wd-row{grid-template-columns:repeat(5,min(52px,13vw))}.gm-oculta .wd-t{height:min(52px,13vw)}
+.cw-bar{min-height:40px;margin:0;padding:10px 12px;border-radius:10px;background:var(--ink);color:#fff;font:500 15px 'Archivo',sans-serif}
+.cw-grid{display:grid;grid-template-columns:repeat(var(--w),minmax(0,40px));gap:2px;justify-content:center}
+.cw-x{aspect-ratio:1}
+.cw-c{position:relative;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:3px;background:var(--surface);font:700 clamp(14px,4.2vw,19px) 'Archivo',sans-serif;color:var(--ink);padding:0;cursor:pointer}
+.cw-c i{position:absolute;top:1px;left:2px;font:600 9px 'Archivo',sans-serif;font-style:normal;color:var(--muted)}
+.cw-c.on{background:var(--accent-soft)}.cw-c.act{background:var(--mark)}.cw-c.bad{color:var(--red);background:#F8DED9}.cw-c.ok{background:#DCEFE3}
+.cw-lists{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cw-lists ol{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:4px}
+.cw-clue{width:100%;text-align:left;border:0;background:transparent;padding:5px 4px;font:400 14px 'Archivo',sans-serif;color:var(--ink);border-radius:6px;cursor:pointer}
+.cw-clue.on{background:var(--accent-soft)}.cw-clue.done{color:var(--muted);text-decoration:line-through}
+@media (max-width:360px){.cw-lists{grid-template-columns:1fr}}
+/* teclado propio */
+.gm-kb{margin-top:12px;display:grid;gap:6px}
+.gm-kb>div{display:flex;gap:4px;justify-content:center}
+.gm-kb button{flex:1;max-width:38px;height:46px;border:0;border-radius:6px;background:var(--seg);color:var(--ink);font:600 15px 'Archivo',sans-serif;cursor:pointer;padding:0}
+.gm-kb button.wide{max-width:72px;flex:1.6;font-size:13px}
+.gm-kb .si{background:#3D8A5F;color:#fff}.gm-kb .casi{background:#D7AE2E;color:#1B2333}.gm-kb .no{background:#9AA0A8;color:#fff}
+/* parejas */
+.mem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mem{min-height:78px;border:1px solid var(--hair2);border-radius:12px;background:var(--accent);color:#fff;font:500 15px 'Archivo',sans-serif;padding:6px;cursor:pointer;box-shadow:0 3px 0 var(--line);overflow-wrap:anywhere}
+.mem.up{background:var(--surface);color:var(--ink)}
+.mem.got{background:#DCEFE3;border-color:transparent;box-shadow:none}
+.mem .ar{font:700 24px 'Amiri',serif}
+/* palabra oculta */
+.wd-board{display:grid;gap:5px;justify-content:center}
+.wd-row{display:grid;grid-template-columns:repeat(5,52px);gap:5px}
+.wd-t{height:52px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:6px;background:var(--surface);font:700 22px 'Archivo',sans-serif;text-transform:uppercase}
+.wd-t.typed{border-color:var(--muted)}
+.wd-t.si{background:#3D8A5F;border-color:#3D8A5F;color:#fff}.wd-t.casi{background:#D7AE2E;border-color:#D7AE2E}.wd-t.no{background:#9AA0A8;border-color:#9AA0A8;color:#fff}
+@media (max-width:360px){.wd-row{grid-template-columns:repeat(5,46px)}.wd-t{height:46px}}
+/* contrarreloj */
+.rl-top{display:flex;justify-content:space-between;align-items:center;font:700 20px 'Archivo',sans-serif}
+.rl-time{padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff;min-width:64px;text-align:center}
+.rl-q{font-size:18px;margin:14px 0 10px}
+.ar-big{font:700 24px 'Amiri',serif}
+.gm-miss{padding-left:18px;margin:6px 0 0;font-size:15px}
+/* letras desordenadas y mensaje cifrado */
+.lt-built{min-height:64px;display:flex;align-items:center;justify-content:center;padding:8px 12px;border:2px dashed var(--chip-line);border-radius:12px;background:var(--surface);font:700 28px 'Archivo',sans-serif;letter-spacing:.06em;text-align:center}
+.lt-built[lang=ar]{font:700 40px 'Amiri',serif;letter-spacing:0}
+.lt-built.ok{border-style:solid;border-color:#3D8A5F;background:#DCEFE3}
+.lt-built.ko{border-color:var(--red)}
+.lt-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.tile.lt{min-width:46px;font-size:20px;font-weight:700}
+.tile.lt[lang=ar]{font:700 26px 'Amiri',serif}
+.tile.lt.used{visibility:hidden}
+.ci-doc .doc-text{font-size:19px}
+.ci-w{background:var(--mark-soft);padding:0 3px;border-radius:3px;font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.05em}
+.ci-w.open{background:#DCEFE3;letter-spacing:0}
+/* solar o lunar */
+.sl-word{font:700 56px 'Amiri',serif;text-align:center;margin:10px 0}
+.sl-btns .btn-ghost{font-size:17px}
+/* documento roto e intruso en los casos */
+.tiles-line.torn .tile,.torn + .tiles-pool .tile{border-radius:2px;background:#FBF7EC;font-family:'Newsreader',Georgia,serif;font-size:17px;clip-path:polygon(0 4%,7% 0,18% 5%,31% 1%,46% 4%,60% 0,74% 4%,88% 1%,100% 3%,100% 96%,90% 100%,77% 96%,63% 100%,49% 97%,34% 100%,20% 96%,8% 100%,0 97%);box-shadow:none;border-color:#E3D9C2;padding:12px 14px}
+.opts.intruder{display:grid;grid-template-columns:1fr;gap:8px}
+.opts.intruder .opt{border-style:dashed}
 </style>
 </head>
 <body data-view="langs" data-mode="langs">
@@ -689,7 +777,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E574D" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="filterList" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar una palabra" aria-label="Buscar entre tus palabras o en el diccionario">
     </div>
-    <button type="button" class="btn-primary" id="startReview2">Repasar</button>
+    <div class="gm-row"><button type="button" class="btn-primary" id="startReview2">Repasar</button><button type="button" class="btn-ghost" id="playWords">Jugar con tus palabras</button></div>
     <ul id="wordList" class="list"></ul>
     <article class="card backup" aria-labelledby="bkTitle">
       <h3 class="u-title" id="bkTitle" style="margin-top:0">Copia de seguridad</h3>
@@ -716,6 +804,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
   <section id="view-theory" class="hidden" aria-label="Teoría">
     <h2 data-title="theory">Teoría</h2>
     <div id="theoryBox" style="margin-top:8px"></div>
+  </section>
+  <section id="view-games" class="hidden" aria-label="Juegos">
+    <h2>Juegos</h2>
+    <div id="gamesBox" style="margin-top:8px"></div>
   </section>
 
   <section id="view-cases" class="hidden" aria-label="Casos">
@@ -1343,7 +1435,7 @@ function setView(v) {
   document.body.dataset.mode = mode;
   if (v !== 'list') S.listRoot = false;
   S.reviewFrom = null;
-  ['langs', 'home', 'search', 'list', 'review', 'lessons', 'theory', 'cases'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
+  ['langs', 'home', 'search', 'list', 'review', 'lessons', 'theory', 'cases', 'games'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
   if (mode === 'inv' || mode === 'study') saveLast(mode);
   renderNav();
   if (v === 'langs') renderLangs();
@@ -1352,6 +1444,7 @@ function setView(v) {
   if (v === 'review') startReview();
   if (v === 'lessons') showLessons();
   if (v === 'theory') showTheory();
+  if (v === 'games') showGames();
   if (v === 'cases') showCases();
   updateLessonReturn();
   window.scrollTo(0, 0);
@@ -1377,7 +1470,7 @@ const LANG_UI = {
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
 const ui = () => LANG_UI[S.lang] || LANG_UI.fr;
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
-const modeOf = v => v === 'langs' ? 'langs' : v === 'home' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) ? 'words' : 'study';
+const modeOf = v => v === 'langs' ? 'langs' : v === 'home' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) || (v === 'games' && typeof GM !== 'undefined' && GM.from === 'words') ? 'words' : 'study';
 function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function saveLast(mode) {
   const l = loadLast();
@@ -1804,6 +1897,11 @@ $('#homeBox').addEventListener('click', e => {
 /* «Atrás» retrocede siempre un solo paso: es el único botón de volver de la app */
 $('#goHome').addEventListener('click', () => {
   const m = modeOf(S.view);
+  if (S.view === 'games') {
+    if (GM.view) { GM.view = null; showGames(); window.scrollTo(0, 0); return; }
+    if (GM.from === 'words') { S.listRoot = true; setView('list'); return; }
+    setView('lessons'); return;
+  }
   if (m === 'home' || m === 'words') { S.listRoot = false; setView('langs'); return; }
   if (S.view === 'lessons' && L.phase !== 'list') { L.phase = 'list'; renderLessons(); window.scrollTo(0, 0); return; }
   if (S.view === 'cases' && C.tab === 'case' && C.cur && (C.phase === 'premise' || C.phase === 'end')) { exitCase(); return; }
@@ -1841,6 +1939,7 @@ $('#wordList').addEventListener('click', async e => {
 });
 $('#startReview2').addEventListener('click', () => { const from = S.listRoot ? 'words' : 'list'; setView('review'); S.reviewFrom = from; });
 $('#openList').addEventListener('click', () => setView('list'));
+$('#playWords').addEventListener('click', () => openGames('mine'));
 $('#reviewBox').addEventListener('click', e => {
   const b = e.target.closest('[data-action]');
   if (!b) return;
@@ -2761,6 +2860,7 @@ const ICON = {
   flame: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#D9772B"/></svg>',
   xp: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="var(--accent)"/></svg>',
   book: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>',
+  games: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M15 15h4v4h-4z"/></svg>',
   target: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   repeat: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>',
   star: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#C9952B"/></svg>'
@@ -2975,7 +3075,10 @@ function mapHtml(m, head = '') {
   const practiceCard = (PRACTICE_TOPICS[L.course] || []).length ? `<button type="button" class="rev-card prac" data-act="practice">
       ${ICON.target}<span class="rev-txt"><b>Práctica a la carta</b><small>Elige un tema y practica solo eso</small></span><span class="rev-go">Elegir</span>
     </button>` : '';
-  return head + `<div class="map-head">${stats}${weekHtml(m.P)}</div>` + lvlProg + review + practiceCard + `<div class="map" style="height:${m.height}px">
+  const gamesCard = `<button type="button" class="rev-card prac" data-act="games">
+      ${ICON.games}<span class="rev-txt"><b>Juegos</b><small>${L.course === 'ar' ? 'Sopa de letras, parejas, letras desordenadas…' : 'Sopa de letras, crucigrama, palabra oculta…'}</small></span><span class="rev-go">Jugar</span>
+    </button>`;
+  return head + `<div class="map-head">${stats}${weekHtml(m.P)}</div>` + lvlProg + review + practiceCard + gamesCard + `<div class="map" style="height:${m.height}px">
       <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
         ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
       </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
@@ -3233,6 +3336,7 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.act === 'sheet-close') { closeSheet(); return; }
   if (t.dataset.act === 'review') { startReviewLesson(); return; }
   if (t.dataset.act === 'practice') { openPractice(); return; }
+  if (t.dataset.act === 'games') { openGames('level'); return; }
   if (t.dataset.act === 'practice-start' || t.dataset.act === 'practice-again') { startPractice(); return; }
   if (t.dataset.topic) { const c = practiceCfg(); c.topic = t.dataset.topic; savePracticeCfg(c); renderLessons(); return; }
   if (t.dataset.tense) {
@@ -3411,6 +3515,7 @@ function gateInit(g) {
   return st;
 }
 const GATE_KICKER = { ask: 'Interrogatorio', spot: 'Contradicción', board: 'Deducción' };
+const GAME_KICKER = { sopa: 'Sopa de letras', cifra: 'Mensaje cifrado' };
 const askNorm = t => fold(String(t)).replace(/\s+([?!.,؟،])/g, '$1').replace(/\s+/g, ' ').trim();
 /* Frases de un documento para la prueba de contradicción: se conservan los saltos de línea */
 function sentencesOf(text) {
@@ -3446,7 +3551,7 @@ function gateHtml(g) {
   if (!C.gate) C.gate = gateInit(g);
   const st = C.gate, checked = st.result !== null;
   const sc0 = curScene();
-  let html = `<div class="gate"><p class="kicker" style="margin-top:0">${esc(g.kicker || GATE_KICKER[g.type] || 'Comprensión')}</p><p class="l-label" lang="${hasAr(g.prompt) ? 'ar' : looksEs(g.prompt) ? 'es' : cl()}">${esc(g.prompt)}</p>`;
+  let html = `<div class="gate"><p class="kicker" style="margin-top:0">${esc(g.kicker || (g.type === 'game' ? GAME_KICKER[g.game.kind] : GATE_KICKER[g.type]) || 'Comprensión')}</p><p class="l-label" lang="${hasAr(g.prompt) ? 'ar' : looksEs(g.prompt) ? 'es' : cl()}">${esc(g.prompt)}</p>`;
   if (g.sentence) html += `<p class="l-sentence" ${cla()}>${blankify(g.sentence, checked ? g.answer : null)}</p>`;
   if (g.source) html += `<p class="l-source" ${cla()}>${esc(g.source)}</p>`;
   if (g.type === 'spot') {
@@ -3466,9 +3571,11 @@ function gateHtml(g) {
       const used = st.built.includes(x.id);
       return `<button type="button" class="tile${used ? ' used' : ''}" data-cp="${x.id}" ${cla()} ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
     }).join('');
-    html += `${g.tr ? `<p class="l-source">${esc(g.tr)}</p>` : ''}<div class="tiles-line${g.tiles && g.type === 'order' ? ' steps' : ''}${checked ? ' ' + (st.result === 'ok' ? 'ok' : 'ko') : ''}" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}" aria-label="Tu orden">${built || `<span class="sub">${g.type === 'ask' ? 'Construye tu pregunta' : 'Toca las palabras en orden'}</span>`}</div>${checked && g.type === 'ask' ? '' : `<div class="tiles-pool" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}">${pool}</div>`}`;
+    html += `${g.tr ? `<p class="l-source">${esc(g.tr)}</p>` : ''}<div class="tiles-line${g.tiles && g.type === 'order' ? ' steps' : ''}${g.torn ? ' torn' : ''}${checked ? ' ' + (st.result === 'ok' ? 'ok' : 'ko') : ''}" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}" aria-label="Tu orden">${built || `<span class="sub">${g.type === 'ask' ? 'Construye tu pregunta' : g.torn ? 'Toca los trozos en orden' : 'Toca las palabras en orden'}</span>`}</div>${checked && g.type === 'ask' ? '' : `<div class="tiles-pool" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}">${pool}</div>`}`;
+  } else if (g.type === 'game') {
+    html += caseGameHtml(g, st);
   } else if (st.order) {
-    html += `<div class="opts" role="group" aria-label="Opciones">${st.order.map((o, i) => {
+    html += `<div class="opts${g.style === 'intruder' ? ' intruder' : ''}" role="group" aria-label="Opciones">${st.order.map((o, i) => {
       let cls = 'opt';
       if (checked && o === g.answer) cls += ' right';
       else if (checked && o === st.choice) cls += ' wrong';
@@ -3485,17 +3592,18 @@ function gateHtml(g) {
   if (!checked) {
     const helper = curCase().helper || (curCase().role === 'detective' ? 'Simone' : 'Karim');
     html += st.hint && g.hint ? `<div class="fb warn"><strong>${esc(helper)}</strong><div class="why">${esc(g.hint)}</div></div>` : (g.hint ? `<button type="button" class="override" data-cact="hint">Pedir una pista a ${esc(helper)}</button>` : '');
-    html += '<button type="button" class="btn-primary" data-cact="check">Comprobar</button>';
+    if (g.type !== 'game') html += '<button type="button" class="btn-primary" data-cact="check">Comprobar</button>';
   } else {
     const ok = st.result === 'ok' || st.result === 'accents';
     html += `<div class="fb ${ok ? 'ok' : 'ko'}" role="status"><strong>${ok ? (st.result === 'accents' ? 'Bien, pero revisa los acentos.' : 'Lo has entendido.') : 'No era eso.'}</strong>`;
     if (g.type === 'board') { if (!ok) html += `<div class="ans">${g.slots.map(sl => `${esc(sl.label)} <span ${cla()}>${esc(sl.answer)}</span>`).join('<br>')}</div>`; }
     else if (g.type === 'spot') { if (!ok) html += `<div class="ans">La frase era: «<span ${cla()}>${esc(g.answer)}</span>»</div>`; }
+    else if (g.type === 'game') { /* el propio juego muestra la solución */ }
     else if (!ok || g.type === 'order') html += `<div class="ans">${g.type === 'ask' ? 'Pregunta correcta' : 'Respuesta'}: <span ${cla()}>${esc(g.answer)}</span></div>`;
     if (g.tr && g.type !== 'order') html += `<div class="why es-tr">«${esc(g.tr)}»</div>`;
     if (g.explain) html += `<div class="why">${esc(g.explain)}</div>`;
     if (!ok && g.onFail) html += `<div class="why case-detour">${esc(g.onFail)}</div>`;
-    if (TTS && !g.tiles && g.type !== 'board' && g.type !== 'spot') html += sayAnswerHtml('data-csayans');
+    if (TTS && !g.tiles && g.type !== 'board' && g.type !== 'spot' && g.type !== 'game') html += sayAnswerHtml('data-csayans');
     html += '</div><button type="button" class="btn-primary" data-cact="next">Continuar</button>';
   }
   return html + '</div>';
@@ -3559,7 +3667,7 @@ function checkGate() {
 }
 /* Una puerta fallada entra en el repaso espaciado de Mots como un ejercicio más, con su texto de contexto */
 function caseExercise(sc, g) {
-  if (g.type === 'spot' || g.type === 'board') return null;
+  if (g.type === 'spot' || g.type === 'board' || g.type === 'game') return null;
   if (g.type === 'ask') {
     const id = cl() + '-caso/' + C.cur + '/' + sc.id;
     const ex = { type: 'order', answer: g.answer, prompt: g.prompt + ' (construye la pregunta)' };
@@ -4189,7 +4297,12 @@ $('#caseBox').addEventListener('click', e => {
     renderCases();
     return;
   }
+  if (t.dataset.gk && C.gate && C.gate.game && C.gate.result === null) {
+    if (gmAct(C.gate.game, t)) { if (gmDone(C.gate.game)) caseGameFinish(true); renderCases(); }
+    return;
+  }
   const act = t.dataset.cact;
+  if (act === 'giveup') { caseGameFinish(false); renderCases(); return; }
   if (act === 'exit') exitCase();
   else if (act === 'plan') { C.tab = 'plan'; renderNav(); renderCases(); window.scrollTo(0, 0); }
   else if (act === 'go') goScene(t.dataset.to);
@@ -4331,5 +4444,6 @@ async function askPersist() {
   }
 })();
 </script>
+<script src="juegos.js"></script>
 </body>
 </html>
