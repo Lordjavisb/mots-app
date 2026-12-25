@@ -1,5 +1,5 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v51';
+const CACHE = PREFIX + 'v52';
 const ART = ["art/agence.svg", "art/amman-rue.svg", "art/antiquaire.svg", "art/archives.svg", "art/association.svg", "art/bureau.svg", "art/cafe.svg", "art/commissariat.svg", "art/conference.svg", "art/consignes.svg", "art/couloir.svg", "art/entree-artistes.svg", "art/epices.svg", "art/fleuriste.svg", "art/fourviere.svg", "art/hall.svg", "art/horlogerie.svg", "art/hotel.svg", "art/kiosque.svg", "art/loge.svg", "art/luthier.svg", "art/makhbaz-hadith.svg", "art/makhbaz-maktab.svg", "art/makhbaz.svg", "art/maquette.svg", "art/notaire.svg", "art/nuit.svg", "art/parc-lac.svg", "art/pc-securite.svg", "art/qahwa.svg", "art/redaction.svg", "art/regie.svg", "art/roseraie.svg", "art/rue-boulangerie.svg", "art/sabah.svg", "art/salon.svg", "art/siege.svg", "art/telephone.svg", "art/tente.svg", "art/theatre.svg", "art/traboule.svg", "art/typo.svg"];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'marca.svg', 'favicon-48.png', 'icono-180.png', 'icono-192.png', 'icono-512.png', 'icono-mono-512.png', 'fondo-fr.webp', 'fondo-ar.webp', 'lecciones/index.json', 'casos/index.json', 'teoria/fr.json', 'teoria/ar.json', 'juegos.js', 'juegos/fr.json', 'juegos/ar.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];

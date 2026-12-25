@@ -602,6 +602,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .folder-meta{margin:0 0 14px;font:400 15px/1.45 'Archivo',sans-serif;color:var(--muted)}
 .folder-meta [lang]{font-family:'Newsreader',Georgia,serif;font-style:italic;color:var(--ink);font-size:16px}
 .folder .btn-primary,.folder .btn-ghost{margin-top:0;width:100%}
+.desk-prog{margin:4px 0 18px}
+.desk-prog .stats{margin-top:0}
+.desk-prog .week{margin-top:8px}
+.continue-card{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-align:left;margin:0 0 12px;padding:14px 16px;border:0;border-radius:16px;background:var(--accent);color:#fff;box-shadow:var(--lift);cursor:pointer;font:inherit}
+.continue-card .cc-sub{grid-column:1;font:500 13px 'Archivo',sans-serif;opacity:.85}
+.continue-card .cc-title{grid-column:1;font:600 20px 'Newsreader',Georgia,serif;line-height:1.2}
+.continue-card .cc-title[lang=ar]{font:700 22px 'Amiri',serif}
+.continue-card .cc-go{grid-column:2;grid-row:1/3;padding:8px 14px;border-radius:999px;background:#fff;color:var(--accent);font:700 14px 'Archivo',sans-serif}
+.nav-es{font:500 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-3px}
+.nav button{gap:3px}
+.lbl-es{font:500 12px 'Archivo',sans-serif;color:var(--muted)}
+.lvl-stars{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}.lvl-stars svg{width:16px;height:16px}.lvl-stars b{color:var(--ink);font-size:14px}
 .tf-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .tf-more .btn-ghost{width:100%;margin-top:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;font-size:14px;border:1px solid var(--hair2);border-radius:12px}
 .tf-more .btn-ghost svg{width:18px;height:18px;flex:none}
@@ -1498,10 +1510,18 @@ const NAV_ICONS = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   theory: '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>'
 };
+/* Hasta A2, cada etiqueta en el idioma que estudias lleva debajo su traducción */
+const ES_LABEL = { case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', inv: 'Investigación', study: 'Formación' };
+function bilingual() {
+  if (S.lang === 'ar') return true;
+  let lv = L.course === S.lang ? L.level : null;
+  if (!lv) { try { lv = localStorage.getItem(levelKey()); } catch (e) { lv = null; } }
+  return !lv || ['A1', 'A2'].includes(lv);
+}
 function navBtn(key, label, attrs, cur) {
   return `<button type="button" ${attrs}${cur ? ' aria-current="page"' : ''}>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[key]}</svg>
-      <span ${uiAttr()}>${esc(label)}</span></button>`;
+      <span ${uiAttr()}>${esc(label)}</span>${bilingual() && ES_LABEL[key] ? `<small class="nav-es" lang="es">${ES_LABEL[key]}</small>` : ''}</button>`;
 }
 function renderNav() {
   const mode = modeOf(S.view), box = $('#navBox');
@@ -1606,7 +1626,7 @@ function levelInfo(lv) {
   return { lesson: null, pct: Math.round(100 * levelProgress(lv)) };
 }
 function studyFolderHtml() {
-  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.study)}</p>`;
+  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.study)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Formación</small>` : ''}</p>`;
   if (!L.index || L.course !== S.lang) return `${label}<div class="tfolder"><div class="folder-body"><p class="folder-meta">Lecciones, repaso de errores y vocabulario.</p>
       <button type="button" class="btn-ghost" data-home="study">Abrir las lecciones</button></div></div>`;
   const lvls = L.index.levels, cur = Math.max(0, lvls.findIndex(l => l.id === L.level));
@@ -1646,7 +1666,7 @@ function drawHome() {
     const p = front ? (s.progress[front.k.id] || {}) : {};
     const going = front && front.st === 'going';
     const firstActive = pile.length && pile[0] === front;
-    inv = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.inv)}</p>
+    inv = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.inv)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Investigación</small>` : ''}</p>
       <div class="tfolder${ui().city === 'Lyon' ? ' folder-lyon' : ''}">
         <div class="tf-tabs" role="tablist" aria-label="Casos abiertos">
           ${pile.map(x => `<button type="button" role="tab" class="tf-tab${x === front ? ' active' : ''}" aria-selected="${x === front}" ${x === front ? '' : `data-front="${esc(x.k.id)}"`} lang="${S.lang}">${esc(x.k.title)}</button>`).join('')}
@@ -1669,7 +1689,38 @@ function drawHome() {
   }
   const study = studyFolderHtml();
   $('#homeBox').innerHTML = `<h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>
-    ${inv}${study}`;
+    ${continueHtml()}${deskProgressHtml()}${inv}${study}`;
+}
+/* Progreso general, común a lecciones, casos y juegos */
+function deskProgressHtml() {
+  const P = loadProgress();
+  return `<section class="desk-prog" aria-label="Tu progreso">
+      <div class="stats">
+        <div class="stat">${ICON.flame}<div><b>${liveStreak(P)}</b><small>días de racha</small></div></div>
+        <div class="stat">${ICON.xp}<div><b>${P.xp}</b><small>XP total</small></div></div>
+      </div>${weekHtml(P)}</section>`;
+}
+/* La acción principal: retomar la lección a medias, seguir el caso en curso o empezar la siguiente lección */
+function continueTarget() {
+  const r = loadResume();
+  if (r && L.units && L.units[r.file] && (L.units[r.file].lang || r.file.slice(0, 2)) === S.lang && r.file.startsWith(S.lang + '-')) {
+    const u = L.units[r.file], les = r.idx === 'control' ? null : u.lessons[+r.idx];
+    return { kind: 'resume', title: les ? les.title : 'Control de unidad', sub: `Lección a medias · ejercicio ${r.ei + 1} de ${r.total}` };
+  }
+  if (ui().cases && C.index) {
+    const s = loadCases();
+    const going = C.index.districts.flatMap(d => d.cases).filter(k => k.status === 'ready' && caseState(k, s) === 'going');
+    if (going.length) { const k = going.sort((a, b) => ((s.progress[b.id] || {}).at || 0) - ((s.progress[a.id] || {}).at || 0))[0]; return { kind: 'case', id: k.id, title: k.title, sub: 'Caso en curso' }; }
+  }
+  const n = nextLessonInfo();
+  if (n && n.lesson) return { kind: 'next', file: n.unit.file, idx: n.unit.lessons.indexOf(n.lesson), title: n.lesson.title, sub: `Siguiente lección · ${n.level.id}` };
+  return null;
+}
+function continueHtml() {
+  const t = continueTarget();
+  S.cont = t;
+  if (!t) return '';
+  return `<button type="button" class="continue-card" data-home="continue"><span class="cc-sub">${esc(t.sub)}</span><span class="cc-title" lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}>${esc(t.title)}</span><span class="cc-go">Continuar</span></button>`;
 }
 function enterInv(tab) {
   if (!ui().cases) return;
@@ -1889,6 +1940,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWordPop
 const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*|[\u0621-\u064A\u064B-\u0652\u0670\u0640]+)/;
 const tapWords = s => String(s).split(WORD_RE).map((t, i) => i % 2 ? `<span class="w" data-w="${esc(t)}">${esc(t)}</span>` : esc(t)).join('');
 
+$('#homeBox').addEventListener('change', e => {
+  const sel = e.target.closest('[data-goal]');
+  if (!sel) return;
+  const p = loadProgress(); p.goal = +sel.value || 30; saveProgress(p); drawHome();
+});
 $('#homeBox').addEventListener('click', e => {
   const pk = e.target.closest('[data-front]');
   if (pk) { S.deskFront = pk.dataset.front; drawHome(); return; }
@@ -1900,6 +1956,12 @@ $('#homeBox').addEventListener('click', e => {
   if (a === 'inv') {
     const id = b.dataset.caseId, st = id && C.index ? caseState(caseEntry(id), loadCases()) : null;
     if (id && (st === 'going' || st === 'open')) { enterInv('case'); openCase(id); } else enterInv('plan');
+  } else if (a === 'continue') {
+    const t = S.cont;
+    if (!t) return;
+    if (t.kind === 'case') { enterInv('case'); openCase(t.id); return; }
+    L.pending = t; L.phase = 'list'; L.fromHome = true;
+    setView('lessons');
   } else if (a === 'study' || a === 'practice' || a === 'games') {
     const lv = b.dataset.level;
     if (lv && L.index && L.index.levels.some(l => l.id === lv)) {
@@ -2045,6 +2107,34 @@ function saveProgress(p) {
   try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) { /* sin almacenamiento: el progreso dura la sesión */ }
 }
 const dayStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/* XP común a lecciones, casos y juegos: suma a la meta del día y a la racha.
+   Los juegos tienen un tope diario para que no sustituyan a las lecciones */
+const GAME_XP_DAY = 60;
+function awardXp(xp, src) {
+  const p = loadProgress(), today = dayStr(new Date());
+  let capped = false;
+  if (src === 'game') {
+    const g = (p.gameXp && p.gameXp.day === today) ? p.gameXp : { day: today, xp: 0 };
+    const room = Math.max(0, GAME_XP_DAY - g.xp);
+    if (xp > room) { xp = room; capped = true; }
+    g.xp += xp; p.gameXp = g;
+  }
+  xp = Math.max(0, Math.round(xp));
+  const before = p.days[today] || 0;
+  if (xp > 0) {
+    p.xp += xp; p.days[today] = before + xp;
+    if (p.streak.last !== today) {
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      p.streak = { count: p.streak.last === dayStr(y) ? p.streak.count + 1 : 1, last: today };
+    }
+  }
+  saveProgress(p);
+  return { xp, capped, goalHit: before < p.goal && before + xp >= p.goal, streak: p.streak.count };
+}
+function xpToast(r, what) {
+  if (r.xp > 0) showToast(`+${r.xp} XP${what ? ' · ' + what : ''}${r.goalHit ? ' · ¡meta del día cumplida!' : ''}`, null, null, 2600);
+  else if (r.capped) showToast('Hoy ya has sumado el máximo de XP con juegos. Sigue jugando, pero el XP lo dan ya las lecciones y los casos.', null, null, 3500);
+}
 function liveStreak(p) {
   const today = new Date();
   const y = new Date(today); y.setDate(y.getDate() - 1);
@@ -2297,6 +2387,9 @@ async function showLessons() {
     box.innerHTML = `<p class="msg">No se pudieron cargar las lecciones (${esc(err.message)}).</p>`;
     return;
   }
+  const pend = L.pending; L.pending = null;
+  if (pend && pend.kind === 'resume') { resumeLesson(); return; }
+  if (pend && pend.kind === 'next' && L.units[pend.file]) { startLesson(pend.file, pend.idx); renderLessons(); window.scrollTo(0, 0); return; }
   renderLessons();
 }
 function setLevel(id) {
@@ -3053,7 +3146,7 @@ function mapHtml(m, head = '') {
       <div class="stat">${ICON.star}<div><b>${totalStars}<span class="of">/${m.nodes.length * 3}</span></b><small>estrellas ${esc(lv.id)}</small></div></div>
     </div>`;
   const lvlProg = `<div class="lvl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progreso del nivel">
-      <div class="lvl-prog-bar"><i style="width:${pct}%"></i></div><span>${passed}/${m.nodes.length} paradas</span>
+      <span class="lvl-stars">${ICON.star}<b>${totalStars}</b>/${m.nodes.length * 3}</span><div class="lvl-prog-bar"><i style="width:${pct}%"></i></div><span>${passed}/${m.nodes.length} paradas</span>
     </div>`;
   const due = dueIds(m.P).length, queued = queuedIds(m.P).length;
   const review = queued ? `<button type="button" class="rev-card${due ? ' due' : ''}" data-act="review" ${due ? '' : 'disabled'}>
@@ -3091,7 +3184,7 @@ function mapHtml(m, head = '') {
       <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><path d="M8 50V4" stroke="#5E574D" stroke-width="3" stroke-linecap="round"/><path d="M9 5h28l-6 9 6 9H9z" fill="${m.finish.done ? '#C9952B' : 'var(--seg)'}"/><g fill="${m.finish.done ? '#FFFDF8' : '#D8CFBD'}"><rect x="13" y="7" width="5" height="5"/><rect x="23" y="7" width="5" height="5"/><rect x="18" y="12" width="5" height="5"/><rect x="13" y="17" width="5" height="4"/><rect x="23" y="17" width="5" height="4"/></g></svg>
       <div><p class="kicker" style="margin:0">${UI().end}</p><strong>${m.finish.done ? `Nivel ${esc(lv.id)} completado` : `Fin del nivel ${esc(lv.id)}`}</strong></div>
     </div>` : '';
-  return head + `<div class="map-head">${stats}${weekHtml(m.P)}</div>` + lvlProg + review + `<div class="map" style="height:${m.height}px">
+  return head + lvlProg + review + `<div class="map" style="height:${m.height}px">
       <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
         ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
       </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
@@ -3757,6 +3850,8 @@ function finishCase() {
   const s = loadCases();
   const pr = s.progress[C.cur];
   const headline = art ? a.built.map(id => byId[id]).join(' ') : '';
+  const caseXp = !pr.done && !pr.best ? 20 + 10 * stars : 10 * Math.max(0, stars - (pr.best || 0));
+  if (caseXp) setTimeout(() => xpToast(awardXp(caseXp, 'case'), 'caso resuelto'), 400);
   Object.assign(pr, { done: true, stars, lang: S.lang, finishedAt: Date.now(), best: Math.max(pr.best || 0, stars), outcome: { headline, headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
   const rw = c.rewards || {};
   if (!rumour) for (const who of rw.tutoiement || []) s.tu[who] = true;
@@ -4445,10 +4540,11 @@ async function askPersist() {
   } catch (err) {
     console.error('IndexedDB no disponible', err);
   }
-  let lang0 = 'fr';
-  try { lang0 = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) { lang0 = 'fr'; }
+  let lang0 = 'fr', known = false;
+  try { known = !!localStorage.getItem(LANG_KEY); lang0 = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) { lang0 = 'fr'; }
   setLang(lang0);
-  setView('langs');
+  /* Si ya has usado Mots, se abre directamente tu escritorio; los idiomas quedan a un «Atrás» */
+  setView(known ? 'home' : 'langs');
   askPersist();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     const hadController = !!navigator.serviceWorker.controller;

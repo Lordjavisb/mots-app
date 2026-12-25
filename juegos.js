@@ -293,7 +293,7 @@ function ocultaInit(list, level, daily) {
   if (daily) { const k = dayKey(); let h = 0; for (const ch of k + level) h = (h * 31 + ch.charCodeAt(0)) >>> 0; i = h % list.length; }
   const [target, gloss] = list[i];
   const st = { kind: 'oculta', target, gloss, rows: [], cur: '', done: false, won: false, daily, level, msg: '' };
-  if (daily) { const s = gmLoad().oculta || {}; const prev = s[dayKey() + '-' + level]; if (prev && prev.target === target) Object.assign(st, { rows: prev.rows, done: prev.done, won: prev.won }); }
+  if (daily) { const s = gmLoad().oculta || {}; const prev = s[dayKey() + '-' + level]; if (prev && prev.target === target) Object.assign(st, { rows: prev.rows, done: prev.done, won: prev.won, _restored: prev.done }); }
   return st;
 }
 function ocultaHtml(st) {
@@ -389,7 +389,7 @@ function relojFinish(st) {
 }
 function relojAct(st, b) {
   const gk = b.dataset.gk;
-  if (gk === 'rgo') { Object.assign(st, { phase: 'run', score: 0, total: 0, misses: [], fb: null, end: Date.now() + 60000, q: relojQ(st.lang, st.level) }); relojTick(st); return true; }
+  if (gk === 'rgo') { Object.assign(st, { phase: 'run', score: 0, total: 0, misses: [], fb: null, end: Date.now() + 60000, q: relojQ(st.lang, st.level), _paid: false }); relojTick(st); return true; }
   if (gk === 'ropt' && st.phase === 'run' && !st.fb) {
     const i = +b.dataset.i, ok = st.q.options[i] === st.q.answer;
     st.total++; if (ok) st.score++; else st.misses.push(st.q.show);
@@ -562,9 +562,22 @@ function gmRefocus(box, sel) {
   const act = box.querySelector('.cw-c.act');
   if (act) { const r = act.getBoundingClientRect(), foot = box.querySelector('.cw-foot'); const lim = foot ? foot.getBoundingClientRect().top : innerHeight; if (r.top < 60 || r.bottom > lim - 8) act.scrollIntoView({ block: 'center' }); }
 }
+function gameXp(st) {
+  switch (st.kind) {
+    case 'sopa': return 2 * st.words.length;
+    case 'cruci': return st.gaveUp ? 0 : 20;
+    case 'parejas': return 10;
+    case 'oculta': return st.won ? (st.daily ? 15 : 5) : 0;
+    case 'reloj': return Math.min(30, st.score);
+    case 'letras': return 3 * st.score;
+    case 'solar': return st.score;
+  }
+  return 0;
+}
 function drawGame() {
   const { kind, st } = GM.view, d = GAME_DEFS[kind];
   const done = gmDone(st);
+  if (done && !st._paid && !(kind === 'oculta' && st.daily && st._restored)) { st._paid = true; const n = gameXp(st); if (n) xpToast(awardXp(n, 'game'), d.name.toLowerCase()); }
   const fk = gmFocusKey(document.activeElement);
   document.body.dataset.gm = kind;
   $('#gamesBox').innerHTML = `<div class="gm-head"><h3 class="u-title">${esc(d.name)}</h3>${st.theme ? `<span class="sub">${esc(st.theme)}</span>` : ''}</div>
