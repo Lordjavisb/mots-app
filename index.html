@@ -42,7 +42,7 @@
 .map-head .stat{padding:5px 8px;gap:6px}
 .map-head .stat b{font-size:17px}
 .map-head .stat small{font-size:10px}
-.map-head .lvl-prog{margin-top:6px}
+.map-lvl{margin:4px 0 6px}
 .map-head .week{margin-top:8px;padding:6px 10px;gap:10px;align-items:center}
 .map-head .ring{width:40px;height:40px}
 .map-head .ring span{font-size:11px}
@@ -2926,8 +2926,8 @@ function mapHtml(m, head = '') {
       <div class="stat">${ICON.flame}<div><b>${liveStreak(m.P)}</b><small>días de racha</small></div></div>
       <div class="stat">${ICON.xp}<div><b>${m.P.xp}</b><small>XP total</small></div></div>
       <div class="stat">${ICON.star}<div><b>${totalStars}<span class="of">/${m.nodes.length * 3}</span></b><small>estrellas ${esc(lv.id)}</small></div></div>
-    </div>
-    <div class="lvl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progreso del nivel">
+    </div>`;
+  const lvlProg = `<div class="lvl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progreso del nivel">
       <div class="lvl-prog-bar"><i style="width:${pct}%"></i></div><span>${passed}/${m.nodes.length} paradas</span>
     </div>`;
   const due = dueIds(m.P).length, queued = queuedIds(m.P).length;
@@ -2969,7 +2969,7 @@ function mapHtml(m, head = '') {
   const practiceCard = (PRACTICE_TOPICS[L.course] || []).length ? `<button type="button" class="rev-card prac" data-act="practice">
       ${ICON.target}<span class="rev-txt"><b>Práctica a la carta</b><small>Elige un tema y practica solo eso</small></span><span class="rev-go">Elegir</span>
     </button>` : '';
-  return `<div class="map-head">${head}${stats}${weekHtml(m.P)}</div>` + review + practiceCard + `<div class="map" style="height:${m.height}px">
+  return head + `<div class="map-head">${stats}${weekHtml(m.P)}</div>` + lvlProg + review + practiceCard + `<div class="map" style="height:${m.height}px">
       <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
         ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
       </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
@@ -2982,7 +2982,7 @@ function renderMap() {
   const box = $('#lessonBox');
   const lv = currentLevel();
   const m = MAP = mapModel();
-  box.innerHTML = mapHtml(m, levelsHtml());
+  box.innerHTML = mapHtml(m, `<p class="lvl-name map-lvl">${esc(L.index.name)} · ${esc(lv.id)} · ${esc(lv.name)}</p>`);
   const target = m.cur >= 0 ? m.cur : m.nodes.length - 1;
   const from = L.pinAt[lv.id];
   const pinEl = $('#pin');
