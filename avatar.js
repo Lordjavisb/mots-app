@@ -144,7 +144,7 @@ function avatarReact(mood) {
   });
 }
 /* Vida propia: cada pocos segundos, un gesto al azar en las cabezas a la vista */
-const avReact = mood => { setTimeout(() => avatarReact(mood), 20); try { if (navigator.vibrate) navigator.vibrate(mood === 'ko' ? [25, 40, 25] : 12); } catch (e) { /* sin vibración */ } };
+const avReact = mood => { setTimeout(() => avatarReact(mood), 20); try { if (navigator.vibrate) (mood !== 'ok') && navigator.vibrate(mood === 'ko' ? [25, 40, 25] : 15); } catch (e) { /* sin vibración */ } };
 const AV_IDLE = ['look-l', 'look-r', 'brows', 'smile', 'nod', 'tilt', 'look-up'];
 (function avIdle() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -182,7 +182,7 @@ function openAvatar(first) {
   AV.draft = avCur();
   setView('avatar');
 }
-function showAvatar() { if (AV.mode === 'menu') avMenu(); else avEditor(); }
+function showAvatar() { const t = $('#avTitle'); if (t) t.textContent = AV.mode === 'menu' ? 'Tu ficha' : 'Tu investigador'; if (AV.mode === 'menu') avMenu(); else avEditor(); }
 function avMenu() {
   const a = avCur(), P = loadProgress();
   const ach = typeof achList === 'function' ? (() => { const g = achLoad(), l = achList(); return `${l.filter(x => g[x.id] || x.ok).length} de ${l.length}`; })() : '';
@@ -238,13 +238,13 @@ $('#avatarBox').addEventListener('click', e => {
     return;
   }
   const act = b.dataset.avact;
-  if (act === 'edit') { AV.mode = 'edit'; AV.draft = avCur(); avEditor(); window.scrollTo(0, 0); }
+  if (act === 'edit') { AV.mode = 'edit'; AV.draft = avCur(); showAvatar(); window.scrollTo(0, 0); }
   else if (act === 'save') {
     AV.draft.name = $('#avName').value.trim();
     avSave(AV.draft); avButton();
     showToast(AV.draft.name ? `Encantado, ${AV.draft.name}.` : 'Avatar guardado.', null, null, 2200);
-    if (AV.first) avBack(); else { AV.mode = 'menu'; avMenu(); window.scrollTo(0, 0); }
-  } else if (act === 'cancel') { AV.mode = 'menu'; avMenu(); }
+    if (AV.first) avBack(); else { AV.mode = 'menu'; showAvatar(); window.scrollTo(0, 0); }
+  } else if (act === 'cancel') { AV.mode = 'menu'; showAvatar(); }
   else if (act === 'skip') { try { localStorage.setItem(AV_KEY + '.skip', '1'); } catch (err) { /* sin almacenamiento */ } avBack(); }
   else if (act === 'logros') setView('logros');
   else if (act === 'langs') setView('langs');

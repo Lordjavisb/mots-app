@@ -612,7 +612,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .ach b{display:block;color:var(--muted);font:600 16px 'Archivo',sans-serif}
 .ach small{display:block;font-size:13px;margin-top:2px}
 .ach.ok{border-color:#E6C46A;background:#FFF9E6}.ach.ok b{color:var(--ink)}
-.ach-ic{font-size:22px;line-height:1;color:#C9952B}
+.ach-ic{font-size:22px;line-height:1;color:#C9952B}.ach:not(.ok) .ach-ic{color:#B8B2A6}.ach:not(.ok){background:rgba(255,255,255,.55)}
 .celebrate{border:0;border-radius:20px;padding:24px 22px;max-width:340px;text-align:center;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(27,35,51,.35)}
 .celebrate::backdrop{background:rgba(27,35,51,.45)}
 .celebrate h3{font:600 24px 'Newsreader',Georgia,serif;margin:8px 0 6px}
@@ -944,7 +944,7 @@ body[data-gm] #view-games>h2{display:none}
     <div id="theoryBox" style="margin-top:8px"></div>
   </section>
   <section id="view-avatar" class="hidden" aria-label="Tu avatar">
-    <h2>Tu ficha</h2>
+    <h2 id="avTitle">Tu ficha</h2>
     <div id="avatarBox" style="margin-top:8px"></div>
   </section>
   <section id="view-logros" class="hidden" aria-label="Logros">
@@ -3538,9 +3538,19 @@ function renderLessons() {
   box.innerHTML = `${lessonTop()}<article class="card">${exerciseHtml(ex)}${feedbackHtml(ex)}${actionHtml(ex)}</article>`;
 }
 
+/* Tras comprobar, el botón para seguir queda a la vista aunque la corrección sea larga */
+function revealNext(sel) {
+  requestAnimationFrame(() => {
+    const b = document.querySelector(sel); if (!b) return;
+    const nav = $('#mainNav'), navH = nav && !nav.hidden ? nav.getBoundingClientRect().height : 0;
+    const r = b.getBoundingClientRect(), limit = innerHeight - navH - 12;
+    if (r.bottom > limit) window.scrollBy({ top: r.bottom - limit, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+}
 function recordResult(ex, result, given) {
   L.result = result;
   if (typeof avReact === 'function') avReact(result === 'ko' ? 'ko' : 'ok');
+  setTimeout(() => revealNext('#lessonBox [data-act="next"], [data-act="next"]'), 60);
   L.score += POINTS[result];
   L.results[L.ei] = result;
   if (result !== 'ok') L.mistakes.push({ ex, given });
@@ -3679,7 +3689,7 @@ $('#lessonBox').addEventListener('click', e => {
 function updateLessonReturn() {
   const b = $('#lessonReturn');
   if (['home', 'langs'].includes(S.view) || (S.view === 'list' && S.listRoot)) { b.hidden = true; return; }
-  const active = typeof L !== 'undefined' && L.lesson && (L.phase === 'ex' || L.phase === 'intro') && L.course === S.lang;
+  const active = typeof L !== 'undefined' && L.lesson && L.phase === 'ex' && L.course === S.lang;
   const caseOn = typeof C !== 'undefined' && caseActive() && (C.lang || 'fr') === S.lang;
   b.dataset.to = active ? 'lessons' : 'cases';
   if (!active && caseOn && S.view !== 'cases') {
@@ -3984,6 +3994,7 @@ function checkGate() {
   if (g.clue && st.result !== 'ko') addClue(g.clue);
   renderCases();
   if (typeof avReact === 'function') avReact(st.result === 'ko' ? 'ko' : 'ok');
+  revealNext('[data-cact="next"]');
 }
 /* Una puerta fallada entra en el repaso espaciado de Mots como un ejercicio más, con su texto de contexto */
 function caseExercise(sc, g) {
@@ -4262,7 +4273,7 @@ function drawTheory() {
   if (!d) return;
   if (!$('#thResults') || box.dataset.lang !== S.lang) {
     box.dataset.lang = S.lang;
-    const ph = S.lang === 'ar' ? 'Buscar: iḍāfa, إِضافة, pasado…' : 'Buscar: subjuntivo, que je sois, artículo…';
+    const ph = S.lang === 'ar' ? 'Buscar en la teoría' : 'Buscar en la teoría';
     box.innerHTML = `<p class="sub" style="margin-top:0">Fichas de teoría por nivel. También puedes abrirlas desde cada ejercicio con el enlace «Teoría».</p>
       <input type="search" id="thQ" class="th-q" placeholder="${ph}" value="${esc(TH.q)}" aria-label="Buscar en la teoría" aria-controls="thResults">
       <div id="thResults" aria-live="polite"></div>`;
@@ -4499,7 +4510,7 @@ function caseListHtml() {
     const act = st === 'open' || st === 'going' || st === 'done';
     return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : 'disabled'}>
         <span class="som-lvl">${esc(d.level)}</span>
-        <span class="som-main"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}<span class="som-sub">${esc(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
+        <span class="som-main"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}<span class="som-sub"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">
