@@ -628,6 +628,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .continue-card .cc-title{grid-column:1;font:600 20px 'Newsreader',Georgia,serif;line-height:1.2}
 .continue-card .cc-title[lang=ar]{font:700 22px 'Amiri',serif}
 .continue-card .cc-go{grid-column:2;grid-row:1/3;padding:8px 14px;border-radius:999px;background:#fff;color:var(--accent);font:700 14px 'Archivo',sans-serif}
+.rom{font:italic 400 max(.52em,12px) 'Archivo',sans-serif;letter-spacing:0;color:var(--muted);white-space:nowrap;vertical-align:middle}
+.lang-name .rom{font-size:15px}
+.fiche-rom,.cc-rom{margin:2px 0 0;font-size:24px;line-height:1}.cc-rom{display:block;font-size:22px;color:rgba(255,255,255,.75)}.cc-rom .rom{color:inherit}
+.rail-dot[aria-selected=true] .rom{color:inherit;opacity:.75}
+.nav-rom{display:block;font:italic 400 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-2px;white-space:nowrap}
 .nav-es{font:500 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-3px}
 .nav button{gap:3px}
 .lbl-es{font:500 12px 'Archivo',sans-serif;color:var(--muted)}
@@ -1607,13 +1612,22 @@ function setView(v) {
    Para añadir un idioma nuevo basta con una entrada más y, si tiene casos, su índice. */
 const LANG_UI = {
   fr: {
-    name: 'Français', rtl: false, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
+    name: 'Français', rtl: false, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
     doors: { inv: "L'enquête", study: 'La formation' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
     study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots' }
   },
   ar: {
-    name: 'العربية', rtl: true, cases: 'casos-ar/index.json', city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
+    name: 'العربية', rtl: true, roles: { periodista: 'صَحَفِيّ', detective: 'مُحَقِّق' }, cases: 'casos-ar/index.json',
+    /* Escritura no latina: hasta B1, cada rótulo lleva al lado su lectura en nuestro alfabeto */
+    rom: {
+      'العربية': 'al-ʿarabiyya', 'مكتبك': 'maktabuk', 'التحقيق': 'at-taḥqīq', 'الدراسة': 'ad-dirāsa',
+      'القضية': 'al-qaḍiyya', 'الدفتر': 'ad-daftar', 'السجل': 'as-sijill', 'الخريطة': 'al-kharīṭa',
+      'المسار': 'al-masār', 'القواعد': 'al-qawāʿid', 'المراجعة': 'al-murājaʿa', 'الكلمات': 'al-kalimāt',
+      'صحفي': 'ṣaḥafiyy', 'محقق': 'muḥaqqiq', 'صحيفة الصباح': 'ṣaḥīfat aṣ-ṣabāḥ', 'عمان': 'ʿammān',
+      'وسط البلد': 'wasaṭ al-balad', 'جبل اللويبدة': 'jabal al-luwaybida', 'جبل عمان': 'jabal ʿammān',
+      'مطعم أبي خليل مغلق': 'maṭʿam abī khalīl mughlaq', 'دفتر الوصفات': 'daftar al-waṣafāt', 'رسم شارع الرينبو': 'rasm shāriʿ ar-raynbū'
+    }, city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
     doors: { inv: 'التحقيق', study: 'الدراسة' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
     study: { lessons: 'المسار', theory: 'القواعد', review: 'المراجعة', search: 'الكلمات' }
@@ -1621,6 +1635,18 @@ const LANG_UI = {
 };
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
 const ui = () => LANG_UI[S.lang] || LANG_UI.fr;
+const arKey = t => String(t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, m => m).replace(/\s+/g, ' ').trim();
+function romOn() {
+  if (!ui().rom) return false;
+  let lv = L.course === S.lang ? L.level : null;
+  if (!lv) { try { lv = localStorage.getItem(levelKey()); } catch (e) { lv = null; } }
+  return !lv || ['Alif', 'A1', 'A2', 'B1'].includes(lv);
+}
+/* Lectura entre paréntesis de un rótulo en escritura no latina, o nada si no procede */
+function rom(text, force) {
+  const m = (LANG_UI[force || S.lang] || {}).rom; if (!m || (!force && !romOn())) return '';
+  const t = m[arKey(text)]; return t ? ` <span class="rom" lang="${force || S.lang}-Latn" dir="ltr">(${esc(t)})</span>` : '';
+}
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
 const modeOf = v => v === 'langs' ? 'langs' : v === 'home' || v === 'logros' || v === 'avatar' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) || (v === 'games' && typeof GM !== 'undefined' && GM.from === 'words') ? 'words' : 'study';
 function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -1650,7 +1676,7 @@ function bilingual() {
 function navBtn(key, label, attrs, cur) {
   return `<button type="button" ${attrs}${cur ? ' aria-current="page"' : ''}>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[key]}</svg>
-      <span ${uiAttr()}>${esc(label)}</span>${bilingual() && ES_LABEL[key] ? `<small class="nav-es" lang="es">${ES_LABEL[key]}</small>` : ''}</button>`;
+      <span ${uiAttr()}>${esc(label)}</span>${rom(label) ? `<small class="nav-rom" lang="${S.lang}-Latn">${esc(ui().rom[arKey(label)])}</small>` : ''}${bilingual() && ES_LABEL[key] ? `<small class="nav-es" lang="es">${ES_LABEL[key]}</small>` : ''}</button>`;
 }
 /* Respuesta visual al pulsar: una onda corta desde el punto de contacto, en cualquier botón */
 document.addEventListener('pointerdown', e => {
@@ -1680,7 +1706,7 @@ function renderNav() {
   document.querySelectorAll('[data-title]').forEach(h => {
     const k = h.dataset.title;
     const t = k === 'cases' ? ui().inv[C.tab] : ui().study[k];
-    if (t) { h.textContent = t; h.lang = S.lang; h.dir = ui().rtl ? 'rtl' : 'ltr'; }
+    if (t) { h.innerHTML = `<span ${uiAttr()}>${esc(t)}</span>${rom(t)}`; h.removeAttribute('lang'); h.dir = 'auto'; }
   });
 }
 
@@ -1708,7 +1734,7 @@ function renderLangs() {
     if (u.cases && nc) bits.push(`${nc} ${nc === 1 ? 'caso resuelto' : 'casos resueltos'}`);
     if (nl) bits.push(`${nl} ${nl === 1 ? 'lección' : 'lecciones'}`);
     return `<li style="--tint:${u.tint || 'var(--surface)'};--lc:${LANGS[code] ? LANGS[code].accent : 'var(--pen)'}"><button type="button" class="lang-row${i === 0 && l ? ' lang-last' : ''}" data-pick="${code}">
-        <span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span>
+        <span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}${rom(u.name, u.rom ? code : '')}</span>
         <span class="lang-meta">${esc(agoText(l && l.at))}${bits.length ? ' ' + esc(bits.join(', ')) + '.' : ''}</span>
         <svg class="lang-go" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
       </button></li>`;
@@ -1773,7 +1799,7 @@ function levelInfo(lv) {
   return { lesson: null, pct: Math.round(100 * levelProgress(lv)) };
 }
 function studyFolderHtml() {
-  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.study)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Formación</small>` : ''}</p>`;
+  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.study)}${rom(ui().doors.study)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Formación</small>` : ''}</p>`;
   if (!L.index || L.course !== S.lang) return `${label}<div class="tfolder"><div class="folder-body"><p class="folder-meta">Lecciones, repaso de errores y vocabulario.</p>
       <button type="button" class="btn-ghost" data-home="study">Abrir las lecciones</button></div></div>`;
   const lvls = L.index.levels, cur = Math.max(0, lvls.findIndex(l => l.id === L.level));
@@ -1809,11 +1835,11 @@ function drawHome() {
     if (!pile.length) pile = [entries.filter(x => x.st === 'done').pop()].filter(Boolean);
     if (!pile.some(x => x.k.id === S.deskFront)) S.deskFront = pile.length ? pile[0].k.id : null;
     const front = pile.find(x => x.k.id === S.deskFront);
-    const role = x => x.k.role === 'detective' ? 'Detective' : 'Periodista';
+    const role = x => { const r = (ui().roles || {})[x.k.role === 'detective' ? 'detective' : 'periodista'] || ''; return `<span ${uiAttr()}>${esc(r)}</span>${rom(r)}`; };
     const p = front ? (s.progress[front.k.id] || {}) : {};
     const going = front && front.st === 'going';
     const firstActive = pile.length && pile[0] === front;
-    inv = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.inv)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Investigación</small>` : ''}</p>
+    inv = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.inv)}${rom(ui().doors.inv)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Investigación</small>` : ''}</p>
       <div class="tfolder${ui().city === 'Lyon' ? ' folder-lyon' : ''}">
         <div class="tf-tabs" role="tablist" aria-label="Casos abiertos">
           ${pile.map(x => `<button type="button" role="tab" class="tf-tab${x === front ? ' active' : ''}" aria-selected="${x === front}" ${x === front ? '' : `data-front="${esc(x.k.id)}"`} lang="${S.lang}">${esc(x.k.title)}</button>`).join('')}
@@ -1822,8 +1848,8 @@ function drawHome() {
             <div class="fiche">
               <svg class="fiche-clip" aria-hidden="true" viewBox="0 0 24 48" width="18" height="40"><path d="M8 34V9a4 4 0 0 1 8 0v27a6 6 0 0 1-12 0V12" fill="none" stroke="#7D8794" stroke-width="2.2" stroke-linecap="round"/></svg>
               <p class="fiche-label"><span>${going ? 'Caso en curso' : front.st === 'done' ? 'Todos los casos resueltos' : 'Caso disponible'}</span><span class="fiche-role">${role(front)}</span></p>
-              <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>
-              <p class="fiche-meta">${esc(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}${going && p.step ? `. Escena ${p.step} de ${p.total}` : ''}</p>
+              <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>${rom(front.k.title) ? `<p class="fiche-rom">${rom(front.k.title)}</p>` : ''}
+              <p class="fiche-meta"><span ${uiAttr()}>${esc(front.d.name)}</span>${rom(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}${going && p.step ? `. Escena ${p.step} de ${p.total}` : ''}</p>
             </div>
             <p class="folder-meta">${done} de ${all.length} casos resueltos${ui().city ? ' en ' + esc(ui().city) : ''}.</p>
             <button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}">${going ? 'Continuar el caso' : front.st === 'open' ? 'Empezar el caso' : 'Abrir el expediente'}</button>
@@ -1835,9 +1861,9 @@ function drawHome() {
         <div class="folder-body"><p class="folder-meta">${has ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p></div></article>`;
   }
   const study = studyFolderHtml();
-  $('#homeBox').innerHTML = `<h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>
+  $('#homeBox').innerHTML = `<h2 class="desk-title"><span ${uiAttr()}>${esc(ui().desk)}</span>${rom(ui().desk)}</h2>
     ${continueHtml()}${deskProgressHtml()}
-    <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}" ${uiAttr()}>${esc(t)}</button>`).join('')}</div>
+    <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}"><span ${uiAttr()}>${esc(t)}</span>${rom(t)}</button>`).join('')}</div>
     <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
   /* Los expedientes van uno al lado del otro y se pasan con el dedo; se recuerda cuál estaba a la vista */
   const rail = $('#deskRail');
@@ -1880,7 +1906,7 @@ function continueHtml() {
   const t = continueTarget();
   S.cont = t;
   if (!t) return '';
-  return `<button type="button" class="continue-card" data-home="continue"><span class="cc-sub">${esc(t.sub)}</span><span class="cc-title" lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}>${esc(t.title)}</span><span class="cc-go">Continuar</span></button>`;
+  return `<button type="button" class="continue-card" data-home="continue"><span class="cc-sub">${esc(t.sub)}</span><span class="cc-title" lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}>${esc(t.title)}</span>${rom(t.title) ? `<span class="cc-rom">${rom(t.title)}</span>` : ''}<span class="cc-go">Continuar</span></button>`;
 }
 function enterInv(tab) {
   if (!ui().cases) return;
@@ -4393,7 +4419,7 @@ function uneHtml(s, lead) {
     const done = C.index.districts.flatMap(d => d.cases).every(k => caseState(k, s) === 'done');
     return `<article class="une">
         <p class="une-kicker">${done ? 'Todos los casos resueltos' : lead.st === 'going' ? 'Tu caso abierto' : 'Siguiente caso'} <span>${esc(lead.d.name)}, nivel ${esc(lead.d.level)}</span></p>
-        <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>
+        <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom">${rom(lead.k.title)}</p>` : ''}
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
         <button type="button" class="btn-primary" data-case="${esc(lead.k.id)}">${btn}</button>
@@ -4473,7 +4499,7 @@ function caseListHtml() {
     const act = st === 'open' || st === 'going' || st === 'done';
     return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : 'disabled'}>
         <span class="som-lvl">${esc(d.level)}</span>
-        <span class="som-main"><span class="som-title" ${cla()}>${esc(k.title)}</span><span class="som-sub">${esc(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
+        <span class="som-main"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}<span class="som-sub">${esc(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">
@@ -4492,7 +4518,7 @@ function renderCases() {
   if (!C.cur || C.phase === 'list') { box.innerHTML = noCaseHtml(); updateLessonReturn(); return; }
   const c = curCase();
   if (C.phase === 'premise') {
-    box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · ${esc(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>
+    box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom">${rom(c.title)}</p>` : ''}
       <p class="lesson-intro">${esc(c.premise)}</p>
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
       <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">Empezar</button></article>`;
