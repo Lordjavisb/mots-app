@@ -29,6 +29,25 @@
 @media (prefers-reduced-motion:reduce){.dialog .line.fresh,.vn-arrow{animation:none}}
 /* Pestañas de nivel: ocupan todo el ancho, la carpeta no redondea las esquinas superiores */
 .tfolder:has(.tf-tabs.levels) .folder-body{border-top-left-radius:0;border-top-right-radius:0}
+/* Cabecera fija del mapa de formación: niveles, estadísticas y meta diaria */
+.map-head{position:sticky;top:0;z-index:6;margin:0 -20px;padding:8px 20px 10px;background:var(--ground);box-shadow:0 8px 12px -12px rgba(27,35,51,.35)}
+.map-head .lvls{margin-top:0;gap:6px}
+.map-head .lvl{height:38px;min-width:50px}
+.map-head .lvl-name{margin:8px 0 0}
+.map-head .stats{margin-top:8px;gap:6px}
+.map-head .stat{padding:5px 8px;gap:6px}
+.map-head .stat b{font-size:17px}
+.map-head .stat small{font-size:10px}
+.map-head .lvl-prog{margin-top:6px}
+.map-head .week{margin-top:8px;padding:6px 10px;gap:10px;align-items:center}
+.map-head .ring{width:40px;height:40px}
+.map-head .ring span{font-size:11px}
+.map-head .wk-main{flex:0 1 auto}
+.map-head .goal-sel{justify-content:flex-start;font-size:13px}
+.map-head .goal-sel select{padding:2px 6px;font-size:12px}
+.map-head .wk-sub{margin-top:1px;font-size:11px;white-space:nowrap}
+.map-head .wk-bars{flex:1;min-width:0;height:34px;margin-top:0;gap:3px}
+.map-head .wk-col span{font-size:9px;line-height:10px}
 /* Casos en árabe */
 #caseBox [lang="ar"],#homeBox [lang="ar"],.wpop [lang="ar"]{font-family:'Amiri',serif;line-height:1.85}
 #caseBox :is(.doc-text,.line>p,.qa .q,.qa .a,.clues li>span,.pub-body,.pub-head,.l-sentence,.ch-title,.u-title,.une-title,.som-title,.np-title)[lang="ar"]{font-size:23px}
@@ -2822,21 +2841,21 @@ function weekHtml(P) {
   const bars = days.map((d, i) => `<div class="wk-col${i === 6 ? ' today' : ''}" title="${vals[i]} XP"><div class="wk-bar"><i class="${vals[i] >= goal ? 'hit' : ''}" style="height:${Math.round(100 * vals[i] / max)}%"></i></div><span>${WEEKDAYS[d.getDay()]}</span></div>`).join('');
   return `<section class="week" aria-label="Meta diaria y semana">
       <div class="ring" role="img" aria-label="Hoy ${today} de ${goal} XP">
-        <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="22" fill="none" stroke="var(--seg)" stroke-width="7"/>
-          <circle cx="29" cy="29" r="22" fill="none" stroke="${pct >= 1 ? '#2E6B4F' : 'var(--accent)'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 29 29)"/></svg>
+        <svg width="40" height="40" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="22" fill="none" stroke="var(--seg)" stroke-width="8"/>
+          <circle cx="29" cy="29" r="22" fill="none" stroke="${pct >= 1 ? '#2E6B4F' : 'var(--accent)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 29 29)"/></svg>
         <span>${pct >= 1 ? '✓' : Math.round(pct * 100) + '%'}</span>
       </div>
       <div class="wk-main">
-        <label class="goal-sel">Meta diaria
+        <label class="goal-sel">Meta
           <select data-goal aria-label="Meta diaria de XP">${GOALS.map(g => `<option value="${g}"${g === goal ? ' selected' : ''}>${g} XP</option>`).join('')}</select>
         </label>
-        <div class="wk-sub">Hoy ${today} XP${pct >= 1 ? ' · meta cumplida' : ` · faltan ${goal - today}`}</div>
-        <div class="wk-bars" style="--goal:${Math.round(100 * goal / max)}%">${bars}</div>
+        <div class="wk-sub">Hoy ${today} XP${pct >= 1 ? ' · cumplida' : ` · faltan ${goal - today}`}</div>
       </div>
+      <div class="wk-bars" style="--goal:${Math.round(100 * goal / max)}%">${bars}</div>
     </section>`;
 }
 let RES = null;
-function mapHtml(m) {
+function mapHtml(m, head = '') {
   RES = loadResume();
   const lv = currentLevel();
   const pinIdx = m.cur >= 0 ? m.cur : m.nodes.length - 1;
@@ -2895,7 +2914,7 @@ function mapHtml(m) {
   const practiceCard = (PRACTICE_TOPICS[L.course] || []).length ? `<button type="button" class="rev-card prac" data-act="practice">
       ${ICON.target}<span class="rev-txt"><b>Práctica a la carta</b><small>Elige un tema y practica solo eso</small></span><span class="rev-go">Elegir</span>
     </button>` : '';
-  return stats + weekHtml(m.P) + review + practiceCard + `<div class="map" style="height:${m.height}px">
+  return `<div class="map-head">${head}${stats}${weekHtml(m.P)}</div>` + review + practiceCard + `<div class="map" style="height:${m.height}px">
       <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
         ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
       </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
@@ -2908,7 +2927,7 @@ function renderMap() {
   const box = $('#lessonBox');
   const lv = currentLevel();
   const m = MAP = mapModel();
-  box.innerHTML = levelsHtml() + mapHtml(m);
+  box.innerHTML = mapHtml(m, levelsHtml());
   const target = m.cur >= 0 ? m.cur : m.nodes.length - 1;
   const from = L.pinAt[lv.id];
   const pinEl = $('#pin');
