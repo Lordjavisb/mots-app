@@ -427,21 +427,21 @@
       "place": "Agence Morel, 11 h 30",
       "kind": "task",
       "art": "agence",
-      "intro": "Simone ha escrito cuatro datos en la pizarra. «Trois vont dans le même sens. Le quatrième, on l'efface : il ne dit rien sur les ouvertures de nuit.»",
+      "intro": "Simone ha escrito cuatro datos en la pizarra. «Trois nous aident à comprendre les disparitions. Le quatrième, on l'efface : il n'explique rien.»",
       "gate": {
         "type": "choice",
         "style": "intruder",
         "kicker": "El intruso",
         "prompt": "¿Qué dato sobra en la pizarra?",
-        "answer": "Samir dépose parfois les colis en retard.",
+        "answer": "Samir dépose parfois les colis tard, vers 19 h ou 20 h.",
         "options": [
-          "Samir dépose parfois les colis en retard.",
+          "Samir dépose parfois les colis tard, vers 19 h ou 20 h.",
           "Les ouvertures de nuit utilisent le code TECH-07.",
-          "Bruno Lefaure prend son service à 22 h.",
-          "Le compte BL69 met les objets en vente le lendemain des réclamations."
+          "Vasseur ne travaille jamais la nuit.",
+          "Le compte BL69 a mis deux objets volés en vente le lendemain de leur réclamation."
         ],
         "hint": "Piensa en la hora a la que desaparecen los paquetes.",
-        "explain": "El retraso de Samir no explica nada: los paquetes desaparecen de madrugada, horas después de la entrega. Los otros tres datos encajan: alguien usa de noche el código de Vasseur, cuando la estación está cerrada y Bruno está de servicio, y los objetos salen a la venta al día siguiente.",
+        "explain": "El retraso de Samir no explica nada: los paquetes desaparecen de madrugada, horas después de la entrega. Los otros tres datos encajan: alguien usa de noche el código TECH-07, aunque su titular, Vasseur, nunca trabaja de noche, y los objetos robados salen a la venta al día siguiente.",
         "tags": [
           "deduction"
         ],

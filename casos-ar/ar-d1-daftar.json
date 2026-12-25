@@ -148,21 +148,21 @@
       "place": "مَخْبَزُ أُمِّ سامِرٍ",
       "kind": "task",
       "art": "makhbaz",
-      "intro": "Umm Samer te enseña la única página que no estaba en el cuaderno: se soltó hace años y está rota en cuatro trozos. «Así es todo el cuaderno», dice.",
+      "intro": "Umm Samer te enseña la única página que no estaba dentro del cuaderno cuando desapareció: la receta de los manaquish de zaatar, que se soltó hace años y está rota en cuatro trozos. «Así es todo el cuaderno», dice.",
       "gate": {
         "type": "order",
         "torn": true,
         "kicker": "Documento roto",
         "prompt": "Ordena los trozos de la receta.",
         "tiles": [
-          "أَوَّلًا، الطَّحينُ وَالماءُ وَالسُّكَّرُ في وِعاءٍ كَبيرٍ.",
-          "ثُمَّ العَجينُ في مَكانٍ دافِئٍ ساعَةً.",
-          "بَعْدَ ذٰلِكَ السِّمْسِمُ عَلى الكَعْكِ.",
-          "في النِّهايَةِ، الكَعْكُ في الفُرْنِ عِشْرينَ دَقيقَةً."
+          "أَوَّلًا، خَلْطُ الطَّحينِ وَالخَميرَةِ وَالماءِ في وِعاءٍ كَبيرٍ.",
+          "ثُمَّ تَرْكُ العَجينِ في مَكانٍ دافِئٍ ساعَةً.",
+          "بَعْدَ ذٰلِكَ، وَضْعُ الزَّعْتَرِ وَالزَّيْتِ عَلى العَجينِ.",
+          "في النِّهايَةِ، خَبْزُ المَناقيشِ في الفُرْنِ عَشْرَ دَقائِقَ."
         ],
-        "answer": "أَوَّلًا، الطَّحينُ وَالماءُ وَالسُّكَّرُ في وِعاءٍ كَبيرٍ. ثُمَّ العَجينُ في مَكانٍ دافِئٍ ساعَةً. بَعْدَ ذٰلِكَ السِّمْسِمُ عَلى الكَعْكِ. في النِّهايَةِ، الكَعْكُ في الفُرْنِ عِشْرينَ دَقيقَةً.",
+        "answer": "أَوَّلًا، خَلْطُ الطَّحينِ وَالخَميرَةِ وَالماءِ في وِعاءٍ كَبيرٍ. ثُمَّ تَرْكُ العَجينِ في مَكانٍ دافِئٍ ساعَةً. بَعْدَ ذٰلِكَ، وَضْعُ الزَّعْتَرِ وَالزَّيْتِ عَلى العَجينِ. في النِّهايَةِ، خَبْزُ المَناقيشِ في الفُرْنِ عَشْرَ دَقائِقَ.",
         "hint": "Fíjate en las primeras palabras de cada trozo.",
-        "explain": "Los conectores marcan el orden: أَوَّلًا (primero), ثُمَّ (luego), بَعْدَ ذٰلِكَ (después de eso), في النِّهايَةِ (al final). Primero, harina, agua y azúcar en un cuenco grande; luego, la masa en un sitio cálido durante una hora; después, el sésamo sobre el ka'ak; al final, veinte minutos de horno.",
+        "explain": "Los conectores marcan el orden: أَوَّلًا (primero), ثُمَّ (luego), بَعْدَ ذٰلِكَ (después de eso), في النِّهايَةِ (al final). Primero, mezclar harina, levadura y agua en un cuenco grande; luego, dejar la masa en un sitio cálido una hora; después, poner el zaatar y el aceite sobre la masa; al final, hornear los manaquish diez minutos. Las notas usan el nombre del verbo (خَلْط, mezclar; تَرْك, dejar; وَضْع, poner; خَبْز, hornear).",
         "tags": [
           "conectores"
         ],
@@ -765,6 +765,46 @@
       "الطَّوارِئِ",
       "emergencias",
       "طَوارِئُ"
+    ],
+    [
+      "خَلْطُ",
+      "mezclar (el mezclado)",
+      "خَلْط"
+    ],
+    [
+      "تَرْكُ",
+      "dejar (el dejar)",
+      "تَرْك"
+    ],
+    [
+      "وَضْعُ",
+      "poner (el poner)",
+      "وَضْع"
+    ],
+    [
+      "خَبْزُ",
+      "hornear (el horneado)",
+      "خَبْز"
+    ],
+    [
+      "الخَميرَةِ",
+      "la levadura",
+      "خَميرَة"
+    ],
+    [
+      "الزَّعْتَرِ",
+      "el zaatar",
+      "زَعْتَر"
+    ],
+    [
+      "المَناقيشِ",
+      "los manaquish (tortas de zaatar)",
+      "مَناقيش"
+    ],
+    [
+      "العَجينِ",
+      "la masa",
+      "عَجين"
     ]
   ]
 }

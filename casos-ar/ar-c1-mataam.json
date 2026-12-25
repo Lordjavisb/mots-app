@@ -219,10 +219,10 @@
       "place": "وَسَطُ البَلَدِ · la tienda de especias",
       "kind": "task",
       "art": "epices",
-      "intro": "Mientras hablas con Umm Rami, su nieto hace los deberes en el mostrador: una sopa de letras con palabras del barrio. Te pide ayuda con la mirada.",
+      "intro": "Antes de irte, Umm Rami te enseña una revista de pasatiempos que su nieto dejó a medias en el mostrador: una sopa de letras con palabras del barrio. «Él no está y yo no veo bien las letras pequeñas…»",
       "gate": {
         "type": "game",
-        "prompt": "Ayuda al nieto de Umm Rami: encuentra las cinco palabras.",
+        "prompt": "Termina la sopa de letras del nieto de Umm Rami: encuentra las cinco palabras.",
         "game": {
           "kind": "sopa",
           "size": 7,
@@ -249,7 +249,7 @@
             ]
           ]
         },
-        "explain": "Son lugares del barrio: مَطْعَم (restaurante), مَقْهى (café), سوق (mercado), بَيْت (casa) y شارِع (calle). En la cuadrícula las letras aparecen sueltas; al escribir la palabra, se unen.",
+        "explain": "Son lugares del barrio: مَطْعَم (restaurante), مَقْهى (café), سوق (mercado), بَيْت (casa) y شارِع (calle). En la cuadrícula las letras aparecen sueltas; al escribir la palabra, se unen. Ojo: مَقْهى acaba en ى (alif maqṣūra), sin puntos; no es ي.",
         "next": "s4"
       }
     },

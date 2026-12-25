@@ -264,25 +264,24 @@
       "place": "Atelier Achard, rue de Gerland",
       "kind": "task",
       "art": "typo",
-      "intro": "Inès saca de un cajón cuatro trozos de papel. «La dernière lettre qu'il m'a écrite, en janvier. Je l'ai déchirée le jour de l'enterrement, et puis je l'ai gardée.»",
+      "intro": "Inès saca de un cajón cuatro trozos de una carta manuscrita. «La dernière lettre qu'il m'a écrite, en janvier. Je l'ai tant pliée et dépliée qu'elle a fini en morceaux. Je ne l'ai montrée à personne : ce n'est pas une preuve, c'est mon oncle.»",
       "gate": {
         "type": "order",
         "torn": true,
         "kicker": "Documento roto",
         "prompt": "Recompón la carta de Lucien a Inès.",
         "tiles": [
-          "Ma chère Inès, je t'écris de l'atelier, où le poêle peine à chauffer la nef.",
-          "On me presse de vendre : un promoteur est encore passé hier, la bouche pleine de promesses.",
-          "Qu'il revienne autant qu'il voudra ; tant que je pourrai tenir un composteur, ces murs resteront les nôtres.",
+          "Ma chère Inès, je t'écris de l'atelier, où le vieux poêle peine à chauffer la halle.",
+          "On me presse de vendre : un promoteur m'a encore écrit hier, la plume pleine de promesses.",
+          "Qu'il revienne tant qu'il lui plaira ; tant que ma main saura tenir un composteur, ces murs demeureront les nôtres.",
           "Je t'embrasse de tout cœur. Ton vieil oncle, Lucien."
         ],
-        "answer": "Ma chère Inès, je t'écris de l'atelier, où le poêle peine à chauffer la nef. On me presse de vendre : un promoteur est encore passé hier, la bouche pleine de promesses. Qu'il revienne autant qu'il voudra ; tant que je pourrai tenir un composteur, ces murs resteront les nôtres. Je t'embrasse de tout cœur. Ton vieil oncle, Lucien.",
+        "answer": "Ma chère Inès, je t'écris de l'atelier, où le vieux poêle peine à chauffer la halle. On me presse de vendre : un promoteur m'a encore écrit hier, la plume pleine de promesses. Qu'il revienne tant qu'il lui plaira ; tant que ma main saura tenir un composteur, ces murs demeureront les nôtres. Je t'embrasse de tout cœur. Ton vieil oncle, Lucien.",
         "hint": "Saludo, situación, respuesta de Lucien y despedida. «Qu'il revienne» retoma al promotor.",
-        "explain": "Saludo, contexto, la respuesta al promotor y la despedida. Dos detalles cuentan para la investigación: escribe «cœur» con la ligadura, y en enero se niega en redondo a vender, dos meses antes de la carta del notario. Es un indicio más, no una prueba: la gente cambia de opinión.",
+        "explain": "Saludo, contexto, la respuesta al promotor y la despedida. Dos detalles cuentan para la investigación: en una carta escrita a mano, Lucien pone «cœur» con la ligadura, y en enero se niega en redondo a vender, dos meses antes de la fecha que lleva la carta presentada por Grégoire (12 de marzo de 2025). Es un indicio más, no una prueba: la gente cambia de opinión.",
         "tags": [
-          "argumentation"
+          "cohesion"
         ],
-        "fiche": "argumenter",
         "onFail": "Inès junta los trozos sobre el banco: «Il commençait toujours par “Ma chère Inès”, et finissait par “ton vieil oncle”.»",
         "next": "s4"
       }
@@ -822,6 +821,11 @@
       "composée",
       "compuesta",
       "composer"
+    ],
+    [
+      "composteur",
+      "componedor (herramienta del tipógrafo)",
+      "composteur"
     ]
   ]
 }

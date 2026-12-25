@@ -46,7 +46,7 @@ function relojDesc(lang, level) {
 async function gmWords(lang, level, src) {
   if (src === 'mine') {
     const all = await dbAll(LANGS[lang].store);
-    return [{ name: 'Tus palabras', words: all.map(r => ({ d: r.term, clue: r.gloss, g: gridWord(r.term, lang) })).filter(x => x.clue) }];
+    return [{ name: 'Tus palabras', words: all.map(r => ({ d: r.term, clue: r.gloss, g: gridWord(r.term, lang) })).filter(x => x.clue).map(x => (x.g && ([...x.g].length < 3 || [...x.g].length > 10) ? { ...x, g: null } : x)) }];
   }
   const d = await gmData(lang);
   const levels = Object.keys(d.themes);
@@ -83,9 +83,9 @@ function sopaInit(words, opts) {
     if (!best || placed.length > best.placed.length) best = { grid, placed };
     if (placed.length === chosen.length) break;
   }
-  const fill = lang === 'ar' ? best.placed.map(p => p.g).join('') + 'ابتنملريوسعدهفقكحج' : FR_FILL;
+  const fill = lang === 'ar' ? 'ابتنملريوسعدهفقكحجشصطخ' : FR_FILL;
   best.grid = best.grid.map(row => row.map(ch => ch || fill[rint(fill.length)]));
-  return { kind: 'sopa', lang, n, grid: best.grid, words: best.placed, sel: null, show: !!opts.show, flash: null, title: opts.title };
+  return { kind: 'sopa', lang, n, grid: best.grid, words: best.placed, sel: null, show: !!opts.show, flash: null, title: opts.title, diag: !!opts.diag };
 }
 function sopaHtml(st) {
   const inWord = {}, done = st.words.every(w => w.found);
@@ -93,13 +93,17 @@ function sopaHtml(st) {
   const cells = st.grid.map((row, r) => row.map((ch, c) => {
     const k = r + ',' + c, f = inWord[k];
     const sel = st.sel && st.sel[0] === r && st.sel[1] === c;
-    return `<button type="button" class="ws-c${f !== undefined ? ' f f' + f : ''}${sel ? ' sel' : ''}" data-gk="cell" data-r="${r}" data-c="${c}" aria-label="Fila ${r + 1}, columna ${c + 1}: ${esc(ch)}" ${st.lang === 'ar' ? 'lang="ar"' : ''}>${esc(ch)}</button>`;
+    return `<button type="button" class="ws-c${f !== undefined ? ' f f' + f : ''}${sel ? ' sel' : ''}" data-gk="cell" data-r="${r}" data-c="${c}" aria-pressed="${sel}" aria-label="Fila ${r + 1}, columna ${c + 1}: ${esc(ch)}" ${st.lang === 'ar' ? 'lang="ar"' : ''}>${esc(ch)}</button>`;
   }).join('')).join('');
+  const found = st.words.filter(w => w.found).length;
   const list = st.words.map((w, i) => `<li class="${w.found ? 'got f' + (i % 6) : ''}">${w.found ? `<span ${LA(st.lang)}>${esc(w.d)}</span> <span class="sub">${esc(w.clue)}</span>`
     : `${esc(w.clue)} <span class="sub">(${[...w.g].length})</span>${st.show ? ` · <span ${LA(st.lang)}>${esc(st.lang === 'ar' ? w.g : w.g)}</span>` : ''}`}</li>`).join('');
-  return `<p class="sub gm-help">${done ? '' : st.lang === 'ar' ? 'Toca la primera y la última letra de cada palabra. Se leen de derecha a izquierda o de arriba abajo.' : 'Toca la primera y la última letra de cada palabra.'}</p>
-    <div class="ws-grid${st.flash ? ' shake' : ''}" style="--n:${st.n}" dir="ltr">${cells}</div>
+  const help = st.lang === 'ar' ? 'Arrastra el dedo, o toca la primera y la última letra. Se leen de derecha a izquierda o de arriba abajo.'
+    : `Arrastra el dedo, o toca la primera y la última letra. Se leen de izquierda a derecha${st.diag ? ', de arriba abajo y en diagonal' : ' o de arriba abajo'}.`;
+  return `<p class="sub gm-help">${done ? '' : help}</p>
     <ul class="ws-list">${list}</ul>
+    <p class="sr-only" aria-live="polite">${found} de ${st.words.length} encontradas</p>
+    <div class="ws-grid${st.flash ? ' shake' : ''}" style="--n:${st.n}" dir="ltr">${cells}</div>
     ${done ? '' : `<button type="button" class="btn-link" data-gk="show">${st.show ? 'Ocultar las palabras' : 'Ver qué palabras buscar'}</button>`}`;
 }
 function sopaAct(st, b) {
@@ -113,9 +117,11 @@ function sopaAct(st, b) {
   if (r1 === r && c1 === c) return true;
   const dr = Math.sign(r - r1), dc = Math.sign(c - c1), len = Math.max(Math.abs(r - r1), Math.abs(c - c1)) + 1;
   if (!(r1 === r || c1 === c || Math.abs(r - r1) === Math.abs(c - c1))) { st.sel = [r, c]; return true; }
-  const path = Array.from({ length: len }, (_, i) => (r1 + dr * i) + ',' + (c1 + dc * i)).join(' ');
-  const w = st.words.find(x => !x.found && (x.cells.map(q => q.join(',')).join(' ') === path || [...x.cells].reverse().map(q => q.join(',')).join(' ') === path));
-  if (w) w.found = true; else st.flash = Date.now();
+  const cells = Array.from({ length: len }, (_, i) => [r1 + dr * i, c1 + dc * i]);
+  const letters = cells.map(([y, x]) => st.grid[y][x]);
+  /* Vale cualquier recorrido recto con las letras de una palabra pendiente, en los dos sentidos (aunque esté repetida en otro sitio) */
+  const w = st.words.find(x => !x.found && ([...x.g].join('') === letters.join('') || [...x.g].join('') === [...letters].reverse().join('')));
+  if (w) { w.found = true; w.cells = cells; } else st.flash = Date.now();
   return true;
 }
 const sopaDone = st => st.words.length && st.words.every(w => w.found);
@@ -227,7 +233,9 @@ function cruciAct(st, b) {
       delete st.fill[cs[st.pos]];
     } else {
       st.fill[cs[st.pos]] = b.dataset.key;
-      if (st.pos < cs.length - 1) st.pos++;
+      let nx = cs.findIndex((k2, i) => i > st.pos && !st.fill[k2]);
+      if (nx < 0 && st.pos < cs.length - 1 && cs.slice(st.pos + 1).every(k2 => st.fill[k2])) nx = -2;
+      if (nx >= 0) st.pos = nx;
       else {
         const next = st.words.findIndex((w, i) => i !== st.cur && cruciCells(w).some(k2 => !st.fill[k2]));
         if (next >= 0) { st.cur = next; st.pos = Math.max(0, cruciCells(st.words[next]).findIndex(k2 => !st.fill[k2])); }
@@ -243,7 +251,9 @@ function cruciAct(st, b) {
 
 /* ---------- Parejas ---------- */
 function parejasInit(pairs, lang) {
-  const set = sample(pairs, Math.min(6, pairs.length));
+  const seen = new Set();
+  const uniq = shuffle([...pairs]).filter(p => { const k = fold(p.b), k2 = fold(p.a); if (seen.has(k) || seen.has(k2)) return false; seen.add(k); seen.add(k2); return true; });
+  const set = uniq.slice(0, 6);
   const cards = shuffle(set.flatMap((p, i) => [{ pair: i, text: p.a, lang: p.aLang || lang }, { pair: i, text: p.b, lang: 'es' }]));
   return { kind: 'parejas', cards, open: [], got: [], moves: 0, lock: false };
 }
@@ -308,6 +318,7 @@ function ocultaAct(st, b) {
   if (k === '⌫') st.cur = st.cur.slice(0, -1);
   else if (k === 'OK') {
     if (st.cur.length < 5) { st.msg = 'Faltan letras: la palabra tiene cinco.'; return true; }
+    if (!/[AEIOUY]/.test(st.cur) || !/[^AEIOUY]/.test(st.cur) || /(.)(?:.*\1){2}/.test(st.cur)) { st.msg = 'Eso no parece una palabra francesa. Prueba con otra.'; return true; }
     st.rows.push(st.cur); st.cur = '';
     st.won = st.rows[st.rows.length - 1] === st.target;
     st.done = st.won || st.rows.length >= 6;
@@ -352,7 +363,7 @@ function relojHtml(st) {
   if (st.phase === 'ready') return `<p class="sub gm-help">${esc(relojDesc(st.lang, st.level))} Tu mejor marca: ${best}.</p><button type="button" class="btn-primary" data-gk="rgo">Empezar</button>`;
   if (st.phase === 'end') return `<div class="fb ok" role="status"><strong>${st.score} ${st.score === 1 ? 'acierto' : 'aciertos'} en un minuto</strong><div class="why">${st.total} respondidas · mejor marca: ${Math.max(best, st.score)}${st.score > best ? ' (¡nueva!)' : ''}</div></div>
     ${st.misses.length ? `<p class="kicker">Para repasar</p><ul class="gm-miss">${st.misses.slice(0, 8).map(m => `<li ${hasAr(m) ? 'dir="auto"' : ''}>${esc(m)}</li>`).join('')}</ul>` : ''}
-    <button type="button" class="btn-primary" data-gk="rgo">Otra vez</button>`;
+    <div class="gm-row"><button type="button" class="btn-primary" data-gk="rgo">Otra vez</button><button type="button" class="btn-ghost" data-gm-menu>Otros juegos</button></div>`;
   const q = st.q;
   return `<div class="rl-top"><span class="rl-time" id="gmTimer">${Math.max(0, Math.ceil((st.end - Date.now()) / 1000))} s</span><span class="rl-score">${st.score} ✓</span></div>
     <p class="rl-q">${q.prompt}</p>
@@ -411,7 +422,7 @@ function letrasHtml(st) {
     <div class="lt-built${st.bad ? ' shake ko' : ''}${solved ? ' ok' : ''}" ${ar ? 'lang="ar" dir="rtl"' : 'lang="fr"'} aria-live="polite">${solved ? esc(it.d) : built ? esc(built) : '<span class="sub">Toca las letras en orden</span>'}</div>
     ${solved ? '' : `<div class="lt-pool" dir="${ar ? 'rtl' : 'ltr'}">${tiles}</div>`}
     <div class="gm-row">${solved ? `<button type="button" class="btn-primary" data-gk="ltnext">${st.i + 1 < st.items.length ? 'Siguiente' : st.cipher ? 'Leer el mensaje' : 'Terminar'}</button>`
-      : `<button type="button" class="btn-ghost" data-gk="ltclear" ${it.built.length ? '' : 'disabled'}>Borrar</button><button type="button" class="btn-link" data-gk="ltshow">Ver la palabra</button>`}</div>`;
+      : `<button type="button" class="btn-ghost" data-gk="ltclear" ${it.built.length ? '' : 'disabled'}>Borrar</button>${st.cipher ? '' : '<button type="button" class="btn-link" data-gk="ltshow">Ver la palabra</button>'}`}</div>`;
 }
 function letrasAct(st, b) {
   const it = st.items[st.i], gk = b.dataset.gk;
@@ -478,13 +489,20 @@ const gmDone = st => GM_IMPL[st.kind][2](st);
 function openGames(src) {
   GM.src = src === 'mine' ? 'mine' : 'level';
   GM.from = src === 'mine' ? 'words' : 'lessons';
-  GM.view = null;
+  gmLeave();
   setView('games');
 }
 function gamesLevel() { return GM.src === 'mine' ? null : (L.index && L.course === S.lang ? currentLevel().id : null); }
+/* Salir de una partida: el contrarreloj a medias no cuenta */
+function gmLeave() {
+  if (GM.view && GM.view.st.kind === 'reloj') { clearInterval(GM.view.st._iv); }
+  GM.view = null;
+  delete document.body.dataset.gm;
+}
 async function showGames() {
   const box = $('#gamesBox');
   if (GM.view) { drawGame(); return; }
+  delete document.body.dataset.gm;
   box.innerHTML = '<p class="msg">Cargando…</p>';
   const lang = S.lang;
   try { await gmData(lang); if (GM.src !== 'mine' && (!L.index || L.course !== lang)) await ensureLessons(null); } catch (e) { box.innerHTML = '<p class="msg">No se han podido cargar los juegos. Comprueba la conexión y vuelve a intentarlo.</p>'; return; }
@@ -492,7 +510,7 @@ async function showGames() {
   let note = '';
   if (GM.src === 'mine') {
     const mine = (await gmWords(lang, null, 'mine'))[0].words;
-    const fit = mine.filter(w => w.g).length;
+    const fit = mine.filter(w => w.g && [...w.g].length >= 3 && [...w.g].length <= 10).length;
     note = `<p class="sub">Con las palabras de tu libreta de ${lang === 'ar' ? 'árabe' : 'francés'}: ${mine.length} guardadas${mine.length !== fit ? `, ${fit} sirven para las letras (las expresiones de varias palabras no)` : ''}.</p>`;
     GM.mine = { all: mine.length, fit };
   }
@@ -512,7 +530,7 @@ async function startGame(kind) {
   let st;
   if (kind === 'sopa') {
     const big = lang === 'fr' && ['B1', 'B2', 'C1'].includes(level);
-    st = sopaInit(words, { lang, size: lang === 'ar' ? 8 : big ? 11 : 10, count: lang === 'ar' ? 6 : 7, diag: lang === 'fr' && big });
+    st = sopaInit(words, { lang, size: lang === 'ar' ? 8 : 10, count: lang === 'ar' ? 6 : 7, diag: lang === 'fr' && big });
   } else if (kind === 'cruci') {
     const all = src === 'mine' ? words : themes.flatMap(t => t.words);
     st = cruciInit(shuffle(all));
@@ -532,18 +550,33 @@ async function startGame(kind) {
   drawGame();
   window.scrollTo(0, 0);
 }
+function gmFocusKey(el) {
+  if (!el || !el.dataset) return null;
+  const d = el.dataset;
+  for (const k of ['r', 'k', 'i', 'id', 'key', 'gm']) if (d[k] !== undefined) return `[data-${k === 'gm' ? 'gm' : k}="${CSS.escape(d[k])}"]${d.r !== undefined && k === 'r' ? `[data-c="${d.c}"]` : ''}${d.gk ? `[data-gk="${d.gk}"]` : ''}`;
+  return d.gk ? `[data-gk="${d.gk}"]` : null;
+}
+function gmRefocus(box, sel) {
+  const el = sel && box.querySelector(sel);
+  if (el && !el.disabled) el.focus({ preventScroll: true });
+  const act = box.querySelector('.cw-c.act');
+  if (act) { const r = act.getBoundingClientRect(), foot = box.querySelector('.cw-foot'); const lim = foot ? foot.getBoundingClientRect().top : innerHeight; if (r.top < 60 || r.bottom > lim - 8) act.scrollIntoView({ block: 'center' }); }
+}
 function drawGame() {
   const { kind, st } = GM.view, d = GAME_DEFS[kind];
   const done = gmDone(st);
+  const fk = gmFocusKey(document.activeElement);
+  document.body.dataset.gm = kind;
   $('#gamesBox').innerHTML = `<div class="gm-head"><h3 class="u-title">${esc(d.name)}</h3>${st.theme ? `<span class="sub">${esc(st.theme)}</span>` : ''}</div>
     <div class="gm-body gm-${kind}">${gmHtml(st)}</div>
     ${done || kind === 'reloj' ? '' : ''}${done && kind !== 'reloj' ? `<div class="gm-row gm-end">${kind === 'oculta' ? '<button type="button" class="btn-primary" data-gm-again="random">Otra palabra</button>' : '<button type="button" class="btn-primary" data-gm-again="1">Jugar otra vez</button>'}<button type="button" class="btn-ghost" data-gm-menu>Otros juegos</button></div>` : ''}`;
+  gmRefocus($('#gamesBox'), fk);
 }
 $('#gamesBox').addEventListener('click', async e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.gm) { try { await startGame(b.dataset.gm); } catch (err) { showToast('No se ha podido abrir el juego.', null, null, 2500); } return; }
-  if (b.dataset.gmMenu !== undefined) { GM.view = null; showGames(); window.scrollTo(0, 0); return; }
+  if (b.dataset.gmMenu !== undefined) { gmLeave(); showGames(); window.scrollTo(0, 0); return; }
   if (b.dataset.gmAgain) {
     if (b.dataset.gmAgain === 'random' && GM.view.kind === 'oculta') {
       const st = ocultaInit(GM.data.fr.wordle[GM.view.st.level] || GM.data.fr.wordle.A1, GM.view.st.level, false);
@@ -585,3 +618,40 @@ function caseGameFinish(ok) {
   }
   if (g.clue && ok) addClue(g.clue);
 }
+
+/* Teclado físico en el crucigrama y la palabra oculta */
+document.addEventListener('keydown', e => {
+  if (S.view !== 'games' || !GM.view || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!['cruci', 'oculta'].includes(GM.view.kind) || e.target.closest('input,textarea')) return;
+  let key = null;
+  if (/^[a-zA-Z]$/.test(e.key)) key = e.key.toUpperCase();
+  else if (e.key === 'Backspace') key = '⌫';
+  else if (e.key === 'Enter' && GM.view.kind === 'oculta') key = 'OK';
+  if (!key) return;
+  e.preventDefault();
+  const fake = { dataset: { gk: GM.view.kind === 'cruci' ? 'key' : 'wkey', key } };
+  if (gmAct(GM.view.st, fake)) drawGame();
+});
+/* Sopa de letras: también se puede arrastrar el dedo de la primera a la última letra */
+const WSD = { start: null, moved: false };
+document.addEventListener('pointerdown', e => {
+  const c = e.target.closest('.ws-c');
+  WSD.start = c ? { r: +c.dataset.r, c: +c.dataset.c, box: c.closest('#gamesBox') ? 'games' : c.closest('#caseBox') ? 'case' : null } : null;
+  WSD.moved = false;
+});
+document.addEventListener('pointerup', e => {
+  const s0 = WSD.start; WSD.start = null;
+  if (!s0 || !s0.box) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const c = el && el.closest('.ws-c');
+  if (!c || (+c.dataset.r === s0.r && +c.dataset.c === s0.c)) return;
+  const st = s0.box === 'games' ? GM.view && GM.view.st : C.gate && C.gate.game;
+  if (!st || st.kind !== 'sopa') return;
+  WSD.moved = true;
+  st.sel = [s0.r, s0.c];
+  sopaAct(st, { dataset: { gk: 'cell', r: c.dataset.r, c: c.dataset.c } });
+  if (s0.box === 'games') drawGame();
+  else { if (gmDone(st) && C.gate.result === null) caseGameFinish(true); renderCases(); }
+});
+/* El clic que sigue a un arrastre no debe contar como toque */
+document.addEventListener('click', e => { if (WSD.moved && e.target.closest('.ws-c')) { WSD.moved = false; e.stopPropagation(); e.preventDefault(); } }, true);

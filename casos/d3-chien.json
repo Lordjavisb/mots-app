@@ -99,8 +99,8 @@
       "es": "El perro de Léo no es Biscotte: el collar no es azul."
     },
     "roseraie": {
-      "fr": "Nadia a vu Biscotte courir vers la roseraie derrière un vélo.",
-      "es": "Nadia vio a Biscotte correr hacia la rosaleda detrás de una bici."
+      "fr": "Josette a vu Biscotte courir vers la roseraie derrière un vélo.",
+      "es": "Josette vio a Biscotte correr hacia la rosaleda detrás de una bici."
     },
     "grille": {
       "fr": "À midi, le gardien a fermé la grille de la roseraie.",
@@ -309,11 +309,11 @@
       "place": "Parc de la Tête d'Or, l'embarcadère",
       "kind": "dialogue",
       "art": "parc-lac",
-      "intro": "Léo saca de la mochila un cuaderno de pasatiempos. Ha escondido en una sopa de letras las palabras de lo que vio esta mañana.",
+      "intro": "Léo arranca una hoja de su cuaderno de pasatiempos y, en un minuto, esconde en una sopa de letras lo que acaba de contarte.",
       "lines": [
         {
           "who": "leo",
-          "fr": "J'ai fait un jeu pour toi ! Les mots sont cachés. Cherche bien !"
+          "fr": "Attends ! Je fais un jeu pour toi. Les mots sont cachés. Cherche bien !"
         }
       ],
       "gate": {
@@ -386,7 +386,7 @@
       "id": "s6",
       "place": "Parc de la Tête d'Or, le kiosque à glaces",
       "kind": "dialogue",
-      "intro": "Un quiosco de helados entre los árboles. La vendedora, Nadia, está aquí desde las diez.",
+      "intro": "Un quiosco de helados entre los árboles. La vendedora, Josette, está aquí desde las diez.",
       "lines": [
         {
           "who": "nadia",
@@ -427,7 +427,7 @@
         "tags": [
           "prepositions"
         ],
-        "onFail": "Nadia señala con el cucurucho: «Là-bas ! La roseraie !».",
+        "onFail": "Josette señala con el cucurucho: «Là-bas ! La roseraie !».",
         "next": "s7"
       },
       "art": "kiosque"
@@ -478,8 +478,8 @@
             "answer": "dans la roseraie"
           }
         ],
-        "hint": "Mira tu Carnet: el cartel, Mme Roux y Nadia.",
-        "explain": "Collar azul, se escapó a las once detrás de una bici y Nadia la vio ir hacia la rosaleda. El perro de Léo era otro.",
+        "hint": "Mira tu Carnet: el cartel, Mme Roux y Josette.",
+        "explain": "Collar azul, se escapó a las once detrás de una bici y Josette la vio ir hacia la rosaleda. El perro de Léo era otro.",
         "tags": [
           "deduction"
         ],

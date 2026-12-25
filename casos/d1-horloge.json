@@ -269,26 +269,30 @@
       "place": "L'arrière-boutique",
       "kind": "task",
       "art": "antiquaire",
-      "intro": "Théo sale a atender a un cliente. En el marco del espejo ha dejado un pósit con letras revueltas. Mme Vial suspira: «Il écrit toujours ses notes comme ça. Un jeu à lui.»",
+      "intro": "Théo sale a atender a un cliente. En el marco del espejo se ha dejado un pósit con letras revueltas: lo que quiere esconder, lo cifra.",
       "gate": {
         "type": "game",
         "prompt": "Descifra las palabras desordenadas del pósit de Théo.",
         "game": {
           "kind": "cifra",
           "title": "Post-it de Théo",
-          "text": "{0} : la {1} à 7 h. Ne rien dire à Mme V. !",
+          "text": "7 h : la {0} et la {1}. Ne rien dire à la {2} !",
           "words": [
-            [
-              "Bouvier",
-              "un apellido de la agenda"
-            ],
             [
               "camionnette",
               "furgoneta"
+            ],
+            [
+              "couverture",
+              "manta"
+            ],
+            [
+              "patronne",
+              "jefa"
             ]
           ]
         },
-        "explain": "«Bouvier : la camionnette à 7 h.» Théo había quedado a las siete con la furgoneta del relojero, aunque dice que llegó a las nueve y cuarto. Y no quiere que Mme Vial se entere. Todavía no sabes por qué.",
+        "explain": "«7 h : la camionnette et la couverture. Ne rien dire à la patronne !» La nota apunta a una cita a las siete con una furgoneta, y eso que Théo asegura que esta mañana llegó a las nueve y cuarto. Tampoco quiere que su jefa, Mme Vial, se entere. Todavía no sabes por qué.",
         "tags": [
           "vocabulaire"
         ],
@@ -374,6 +378,10 @@
         {
           "who": "bouvier",
           "fr": "Il a payé avec son argent. Il m'a demandé de ne rien dire : c'est une surprise."
+        },
+        {
+          "who": "bouvier",
+          "fr": "Elle sera prête cet après-midi. Je la rapporterai moi-même à la boutique."
         }
       ],
       "gate": {
@@ -428,7 +436,7 @@
         },
         {
           "id": "f2",
-          "fr": "Elle sera prête et rapportée à la boutique jeudi.",
+          "fr": "Elle sera prête et rapportée à la boutique cet après-midi.",
           "verified": true
         },
         {
@@ -486,7 +494,7 @@
     }
   },
   "ending": {
-    "base": "Mme Vial no llama al seguro. El jueves por la mañana, la furgoneta blanca de M. Bouvier aparca delante de la tienda.",
+    "base": "Mme Vial no llama al seguro. Esa misma tarde, la furgoneta blanca de M. Bouvier aparca delante de la tienda.",
     "discreet": "En tu informe no aparece la sorpresa. Théo entra con el reloj funcionando, Mme Vial oye su tic-tac por primera vez en veinte años y se echa a llorar. Simone te da una palmada en el hombro: «Tu as su te taire. C'est la moitié du métier».",
     "indiscreet": "Tu informe le contaba a Mme Vial que era un regalo. Ella se emociona igual, pero Théo, al verla esperándolo en la puerta, entiende que la sorpresa se ha perdido. Simone no dice nada; solo tacha esa línea de tu informe y lo guarda en el archivo.",
     "rumour": "Mme Vial llama a Déménagements Rhône Express para reclamar y la empresa amenaza con denunciar a la agencia. Simone tiene que disculparse por teléfono: «Une hypothèse n'est pas une preuve»."
