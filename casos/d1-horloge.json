@@ -108,7 +108,8 @@
         ],
         "onFail": "Simone repite sin impacientarse: «Qui a pris l'horloge. C'est tout ce qu'elle veut savoir».",
         "next": "s2"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s2",
@@ -167,7 +168,8 @@
         ],
         "onFail": "Mme Vial te enseña una foto en el móvil: «Grande, foncée, avec le cadran blanc. Vous voyez ?».",
         "next": "s3"
-      }
+      },
+      "art": "antiquaire"
     },
     {
       "id": "s3",
@@ -208,7 +210,8 @@
         ],
         "onFail": "Repasas la agenda con el dedo: «Mardi : livraison du buffet». Los transportistas quedan descartados.",
         "next": "s4"
-      }
+      },
+      "art": "antiquaire"
     },
     {
       "id": "s4",
@@ -258,7 +261,8 @@
         ],
         "onFail": "Repasas tus notas: «Euh…», «J'ai… j'ai pris un café». Théo dudó dos veces, y en las dos se trataba de esta mañana.",
         "next": "s5"
-      }
+      },
+      "art": "antiquaire"
     },
     {
       "id": "s5",
@@ -298,7 +302,8 @@
         "onFail": "Mme Lin lo repite despacio: «Un jeune homme… un grand objet… la camionnette de l'horloger, Bouvier».",
         "clue": "camionnette",
         "next": "s6"
-      }
+      },
+      "art": "cafe"
     },
     {
       "id": "s6",
@@ -319,7 +324,8 @@
         ],
         "onFail": "M. Bouvier levanta la lupa y espera. Lo intentas de nuevo, más despacio, y te entiende.",
         "next": "s6b"
-      }
+      },
+      "art": "horlogerie"
     },
     {
       "id": "s6b",
@@ -359,7 +365,8 @@
         "onFail": "M. Bouvier abre la caja del reloj y te enseña el mecanismo nuevo: «Réparer, mon ami. Pas voler».",
         "clue": "surprise",
         "next": "s7"
-      }
+      },
+      "art": "horlogerie"
     },
     {
       "id": "s7",
@@ -405,7 +412,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "agence"
     }
   ],
   "clues": {

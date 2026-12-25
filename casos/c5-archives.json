@@ -100,7 +100,8 @@
         ],
         "onFail": "Hélène subraya dos frases con rotulador: «Aucun document authentique. Sous huit jours. Le reste, c'est de la politesse d'avocat».",
         "next": "s2"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s2",
@@ -139,7 +140,8 @@
         ],
         "onFail": "Anne-Sophie corrige al margen, sin levantar la vista: «Il faudrait qu'il puisse. Subjonctif, toujours».",
         "next": "s3"
-      }
+      },
+      "art": "bureau"
     },
     {
       "id": "s3",
@@ -173,7 +175,8 @@
         }
       ],
       "minQuestions": 1,
-      "next": "s4"
+      "next": "s4",
+      "art": "archives"
     },
     {
       "id": "s4",
@@ -200,7 +203,8 @@
         ],
         "onFail": "Morand, divertido: «Accueillirent, cher ami. Passé simple d'accueillir. Les métiers Jacquard étaient très hauts».",
         "next": "s5"
-      }
+      },
+      "art": "archives"
     },
     {
       "id": "s5",
@@ -238,7 +242,8 @@
         ],
         "onFail": "Anne-Sophie, al teléfono: «Signé, tamponné, daté du 2 avril ? Alors c'est notre document authentique. Ne dites rien de plus que ce qu'il dit».",
         "next": "s6"
-      }
+      },
+      "art": "archives"
     },
     {
       "id": "s6",
@@ -273,7 +278,8 @@
         ],
         "onFail": "Relees despacio la segunda frase. «Aurait perdu son poste»: no era falta de pruebas, era una persona.",
         "next": "s7"
-      }
+      },
+      "art": "archives"
     },
     {
       "id": "s7",
@@ -326,7 +332,8 @@
         ],
         "onFail": "Mireille sonríe: «Le document, rien que le document. Et le droit de réponse. Le reste ne vous appartient pas».",
         "next": "s8"
-      }
+      },
+      "art": "fourviere"
     },
     {
       "id": "s8",
@@ -359,7 +366,8 @@
         ],
         "onFail": "Hélène relee tu frase y la tacha: «Il n'a rien reconnu. Et il t'a reçu. Cite-le, exactement».",
         "next": "s9"
-      }
+      },
+      "art": "couloir"
     },
     {
       "id": "s9",
@@ -418,7 +426,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "redaction"
     }
   ],
   "clues": {

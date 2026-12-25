@@ -3599,6 +3599,10 @@ function caseTop() {
       <button type="button" class="btn-link" data-cact="notebook" aria-expanded="${C.notebookOpen}"><span ${uiAttr()}>${esc(ui().inv.carnet)}</span> (${n})</button>
     </div>${C.notebookOpen ? notebookHtml() : ''}`;
 }
+/* Ilustraciones de escena: art/<clave>.svg (dibujos planos). Para cambiar una por una imagen
+   generada con IA basta con subir art/<clave>.webp y anotar aquí su extensión. */
+const ART_EXT = {};
+const artSrc = a => /[/.]/.test(a) ? (/^(https?:|\/)/.test(a) ? a : casesDir() + a) : 'art/' + a + '.' + (ART_EXT[a] || 'svg');
 /* Diálogo por pasos, como en un videojuego: una intervención cada vez */
 function revealCount(sc) {
   const k = C.cur + '/' + sc.id, p = curProg();
@@ -3613,7 +3617,7 @@ function sceneHtml(sc) {
   if (sc.gate && !C.gate) C.gate = gateInit(sc.gate);
   let html = sc.chapter ? `<div class="chapter"><p class="ch-title" ${cla()}>${esc(sc.chapter.title)}</p>${sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
   const art = sc.art || (c.art && c.art[sc.place]);
-  if (art) html += `<figure class="scene-art"><img src="${esc(/^(https?:|\/)/.test(art) ? art : casesDir() + art)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></figure>`;
+  if (art) html += `<figure class="scene-art"><img src="${esc(artSrc(art))}" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>`;
   html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
   if (sc.kind === 'article') return html + articleHtml(sc);
   let gateReady = true;

@@ -190,7 +190,8 @@
         ],
         "onFail": "Simone da un golpecito en el calendario: «Mercredi. Le concert. C'est ça, l'urgence».",
         "next": "s2"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s2",
@@ -252,7 +253,8 @@
         ],
         "onFail": "Clara repite despacio: «À l'entracte. La pause entre les deux parties».",
         "next": "s3"
-      }
+      },
+      "art": "loge"
     },
     {
       "id": "s3",
@@ -292,7 +294,8 @@
         ],
         "onFail": "Recorres el cuaderno con el dedo: «21 h 50 : deuxième partie». Ahí empieza la ventana del robo.",
         "next": "s4"
-      }
+      },
+      "art": "regie"
     },
     {
       "id": "s4",
@@ -350,7 +353,8 @@
         "onFail": "Paul se cruza de brazos. Reformulas sin suponer nada y él contesta lo mismo: que no se movió de allí.",
         "clue": "paul-dit",
         "next": "s5"
-      }
+      },
+      "art": "entree-artistes"
     },
     {
       "id": "s5",
@@ -406,7 +410,8 @@
         "onFail": "Julien levanta una ceja. Lo intentas otra vez y por fin te responde.",
         "clue": "julien-alibi",
         "next": "s6"
-      }
+      },
+      "art": "tente"
     },
     {
       "id": "s6",
@@ -436,7 +441,8 @@
         "onFail": "Vuelves a poner el mensaje. «La clé de ma loge». Lo anotas dos veces.",
         "clue": "hugo-cle",
         "next": "s7"
-      }
+      },
+      "art": "nuit"
     },
     {
       "id": "s7",
@@ -473,7 +479,8 @@
         "onFail": "Simone pone el dedo en «21:41 SORTIE P. Riva». «Il n'est pas resté à sa place. Pourquoi il nous le cache ?».",
         "clue": "paul-ment",
         "next": "s8"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s8",
@@ -525,7 +532,8 @@
         "onFail": "Paul te da una respuesta vaga. Le pones el registro delante, preguntas por qué, y al final cede.",
         "clue": "paul-match",
         "next": "s9"
-      }
+      },
+      "art": "entree-artistes"
     },
     {
       "id": "s9",
@@ -584,7 +592,8 @@
         ],
         "onFail": "M. Garnier sonríe: «Une estimation, c'est un prix. Il voulait savoir combien ça vaut».",
         "next": "s10"
-      }
+      },
+      "art": "luthier"
     },
     {
       "id": "s10",
@@ -639,7 +648,8 @@
         ],
         "onFail": "Simone corrige la pizarra en silencio y luego te explica cada casilla. «Demain, on vérifie tout ça en face de lui».",
         "next": "s11"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s11",
@@ -701,7 +711,8 @@
         "onFail": "Hugo se agarra a su mentira. Repites la pregunta nombrando a Clara y se le acaban las excusas.",
         "clue": "aveu",
         "next": "s12"
-      }
+      },
+      "art": "luthier"
     },
     {
       "id": "s12",
@@ -738,7 +749,8 @@
         ],
         "onFail": "Clara levanta el arco: «Ce soir, je joue. Le reste attendra».",
         "next": "s13"
-      }
+      },
+      "art": "theatre"
     },
     {
       "id": "s13",
@@ -764,7 +776,8 @@
         ],
         "onFail": "Simone reordena tus tiras de papel: «D'abord le fait. Ensuite, pourtant. À la fin, pourquoi».",
         "next": "s14"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s14",
@@ -796,7 +809,8 @@
         ],
         "onFail": "Simone subraya «a affirmé»: «Passé devant, passé derrière».",
         "next": "s15"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s15",
@@ -849,7 +863,8 @@
           "verified": true
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "agence"
     }
   ],
   "ending": {

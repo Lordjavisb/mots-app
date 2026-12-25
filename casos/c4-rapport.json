@@ -90,7 +90,8 @@
         ],
         "onFail": "Karim señala la frase con el bolígrafo: «Tout repose là-dessus : une expertise de 2019. Celle de Dubreuil».",
         "next": "s2"
-      }
+      },
+      "art": "siege"
     },
     {
       "id": "s2",
@@ -144,7 +145,8 @@
         ],
         "onFail": "Karim te susurra: «Restructuration… Permis de démolir. Traduis».",
         "next": "s3"
-      }
+      },
+      "art": "conference"
     },
     {
       "id": "s3",
@@ -163,7 +165,8 @@
           "clue": "avis-publie"
         }
       ],
-      "next": "s4"
+      "next": "s4",
+      "art": "maquette"
     },
     {
       "id": "s4",
@@ -197,7 +200,8 @@
         ],
         "onFail": "Hélène pone las dos páginas una junto a otra sobre la mesa: «Lis seulement les deux dernières lignes».",
         "next": "s5"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s5",
@@ -237,7 +241,8 @@
         ],
         "onFail": "Karim: «Ce ne sont pas les conclusions qui ont modifié quelque chose. Elles ont été modifiées».",
         "next": "s6"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s6",
@@ -272,7 +277,8 @@
         "onFail": "Hélène dibuja una línea en la pizarra y coloca las fechas una a una. «Trois jours entre la réunion et la publication. Ça, c'est le cœur de l'article».",
         "clue": "reunion-14-juin",
         "next": "s7"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s7",
@@ -309,7 +315,8 @@
         ],
         "onFail": "Anne-Sophie tacha tu frase con un trazo limpio: «Ça, c'est une condamnation. Pas un article. Conditionnel, et source».",
         "next": "s8"
-      }
+      },
+      "art": "bureau"
     },
     {
       "id": "s8",
@@ -365,7 +372,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "redaction"
     }
   ],
   "clues": {

@@ -100,7 +100,8 @@
         ],
         "onFail": "Karim lee el correo por encima de tu hombro: «Il n'y avait pas de lumière, ça c'était déjà comme ça. Ce qui change, c'est le cadenas».",
         "next": "s2"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s2",
@@ -124,7 +125,8 @@
         ],
         "onFail": "Lucas levanta una ceja y responde seco: «Je vous écoute». Tarda un poco más en sacar el registro; habrá que ganárselo.",
         "next": "s3"
-      }
+      },
+      "art": "hotel"
     },
     {
       "id": "s3",
@@ -165,7 +167,8 @@
         ],
         "onFail": "Lucas pone el dedo en la primera línea: «Dix-huit heures quarante. C'est là».",
         "next": "s3b"
-      }
+      },
+      "art": "hotel"
     },
     {
       "id": "s3b",
@@ -202,7 +205,8 @@
         }
       ],
       "minQuestions": 1,
-      "next": "s4"
+      "next": "s4",
+      "art": "hotel"
     },
     {
       "id": "s4",
@@ -242,7 +246,8 @@
         "onFail": "M. Bastien lo repite despacio, señalando con el bastón: «Le jeune homme… l'appareil… il l'a apporté au café. Là, en face».",
         "clue": "cafe",
         "next": "s5"
-      }
+      },
+      "art": "traboule"
     },
     {
       "id": "s5",
@@ -263,7 +268,8 @@
         ],
         "onFail": "El camarero frunce el ceño, pero Karim lo arregla: «Un appareil photo, hier soir, quelqu'un vous l'a laissé ?».",
         "next": "s5b"
-      }
+      },
+      "art": "cafe"
     },
     {
       "id": "s5b",
@@ -297,7 +303,8 @@
         "onFail": "El camarero abre el cajón y te enseña la cámara: «Personne ne l'a volé. Un étudiant me l'a apporté».",
         "clue": "appareil-retrouve",
         "next": "s6"
-      }
+      },
+      "art": "cafe"
     },
     {
       "id": "s6",
@@ -331,7 +338,8 @@
         ],
         "onFail": "Karim señala el correo: «C'est écrit là : a demandé».",
         "next": "s7"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s7",
@@ -365,7 +373,8 @@
         "onFail": "Karim subraya dos líneas: «Propriétaire : SCI Trois-Maries. Associé unique : Saône Horizon. Ça te dit quelque chose ?».",
         "clue": "saone-horizon",
         "next": "s8"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s8",
@@ -419,7 +428,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "redaction"
     }
   ],
   "clues": {

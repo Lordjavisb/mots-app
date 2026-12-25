@@ -164,7 +164,8 @@
         ],
         "onFail": "Nadia te mira fijamente: «Je ne veux pas de rapport complaisant. Je veux la vérité».",
         "next": "s2"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s2",
@@ -200,7 +201,8 @@
         ],
         "onFail": "Simone traza una línea en el registro: «14 h 32… 10 h 05. Et au milieu, 2 h 11».",
         "next": "s3"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s3",
@@ -259,7 +261,8 @@
         "onFail": "Vasseur lo repite: «Au cas où je serais malade. Conditionnel, toujours».",
         "clue": "vasseur-jour",
         "next": "s4"
-      }
+      },
+      "art": "consignes"
     },
     {
       "id": "s4",
@@ -314,7 +317,8 @@
         "clue": "bruno-pc",
         "next": "s5",
         "confused": "Posez une vraie question. Je n'ai pas toute la nuit."
-      }
+      },
+      "art": "pc-securite"
     },
     {
       "id": "s5",
@@ -343,7 +347,8 @@
         "onFail": "Vuelves a poner el mensaje: «je travaille dans un restaurant».",
         "clue": "samir-retard",
         "next": "s6"
-      }
+      },
+      "art": "nuit"
     },
     {
       "id": "s6",
@@ -379,7 +384,8 @@
         ],
         "onFail": "Simone subraya «02 h 05 ronde niveau -1». «Il dit qu'il ne bouge jamais. Son propre cahier dit le contraire».",
         "next": "s7"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s7",
@@ -412,7 +418,8 @@
         ],
         "onFail": "Simone da golpecitos en la última línea: «Indice, oui. Preuve, non».",
         "next": "s8"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s8",
@@ -463,7 +470,8 @@
         "onFail": "Bruno contesta con evasivas. Repites la pregunta y por fin admite la ronda.",
         "next": "s9",
         "confused": "Je ne comprends pas votre question. Et je n'ai pas que ça à faire."
-      }
+      },
+      "art": "pc-securite"
     },
     {
       "id": "s9",
@@ -522,7 +530,8 @@
         ],
         "onFail": "Simone corrige el tablero contigo. «Le retard de Samir est une fausse piste : les vols ont lieu à 2 h».",
         "next": "s10"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s10",
@@ -572,7 +581,8 @@
         "clue": "aveu",
         "next": "s11",
         "confused": "Posez une vraie question, ou laissez-moi travailler."
-      }
+      },
+      "art": "pc-securite"
     },
     {
       "id": "s11",
@@ -612,7 +622,8 @@
         ],
         "onFail": "Nadia sonríe: «Que vous m'envoyiez. Subjonctif, comme à l'école».",
         "next": "s12"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s12",
@@ -637,7 +648,8 @@
         ],
         "onFail": "Simone reordena las tiras: «Le soupçon, le fait, le moyen, la conséquence».",
         "next": "s13"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s13",
@@ -669,7 +681,8 @@
         ],
         "onFail": "Simone corrige: «Conditionnel dans la phrase d'origine, conditionnel dans le rapport».",
         "next": "s14"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s14",
@@ -722,7 +735,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "agence"
     }
   ],
   "ending": {

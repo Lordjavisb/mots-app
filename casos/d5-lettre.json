@@ -162,7 +162,8 @@
         ],
         "onFail": "Maître Perrin repite, despacio: «Établir les faits. Rien de plus».",
         "next": "s2"
-      }
+      },
+      "art": "notaire"
     },
     {
       "id": "s2",
@@ -202,7 +203,8 @@
         ],
         "onFail": "Simone, por teléfono: «Conditionnel. Tant qu'on n'a rien prouvé, on prend ses distances».",
         "next": "s3"
-      }
+      },
+      "art": "notaire"
     },
     {
       "id": "s3",
@@ -253,7 +255,8 @@
         ],
         "onFail": "Inès te enseña un cajón: las piezas «œ» y «Œ», gastadas de tanto uso.",
         "next": "s4"
-      }
+      },
+      "art": "typo"
     },
     {
       "id": "s4",
@@ -311,7 +314,8 @@
         "accept": [
           "Quand avez-vous pris votre retraite ?"
         ]
-      }
+      },
+      "art": "salon"
     },
     {
       "id": "s5",
@@ -343,7 +347,8 @@
         ],
         "onFail": "Marthe pone el dedo en la fecha de la tarjeta: «Septembre. Pas mars».",
         "next": "s6"
-      }
+      },
+      "art": "salon"
     },
     {
       "id": "s6",
@@ -396,7 +401,8 @@
         ],
         "onFail": "Simone: «Bien que… subjonctif. Toujours».",
         "next": "s7"
-      }
+      },
+      "art": "siege"
     },
     {
       "id": "s7",
@@ -426,7 +432,8 @@
         "onFail": "Vuelves a escuchar: «mardi 4 février».",
         "clue": "agenda",
         "next": "s8"
-      }
+      },
+      "art": "nuit"
     },
     {
       "id": "s8",
@@ -481,7 +488,8 @@
         ],
         "onFail": "Simone corrige contigo: «Le déjeuner ne prouve pas le faux. Il prouve un mensonge. Ce n'est pas la même chose».",
         "next": "s9"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s9",
@@ -537,7 +545,8 @@
         "onFail": "Grégoire niega. Reformulas la pregunta poniendo la contradicción por delante y se derrumba.",
         "clue": "aveu",
         "next": "s10"
-      }
+      },
+      "art": "notaire"
     },
     {
       "id": "s10",
@@ -563,7 +572,8 @@
         ],
         "onFail": "Simone reordena: «D'abord ce qu'on concède, puis ce qu'on conclut, puis pourquoi, puis la confirmation».",
         "next": "s11"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s11",
@@ -595,7 +605,8 @@
         ],
         "onFail": "Simone tacha «avait»: «Le conditionnel passé ne bouge pas».",
         "next": "s12"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s12",
@@ -649,7 +660,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "agence"
     }
   ],
   "ending": {

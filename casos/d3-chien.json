@@ -143,7 +143,8 @@
         ],
         "onFail": "Simone sonríe: «Un chien. Ouaf, ouaf !».",
         "next": "s2"
-      }
+      },
+      "art": "agence"
     },
     {
       "id": "s2",
@@ -183,7 +184,8 @@
         ],
         "onFail": "Vuelves a mirar el cartel: «collier bleu». Azul.",
         "next": "s3"
-      }
+      },
+      "art": "parc-lac"
     },
     {
       "id": "s3",
@@ -239,7 +241,8 @@
         ],
         "onFail": "Mme Roux lo repite: «Derrière les vélos !».",
         "next": "s4"
-      }
+      },
+      "art": "parc-lac"
     },
     {
       "id": "s4",
@@ -298,7 +301,8 @@
         "accept": [
           "Tu as vu un chien ?"
         ]
-      }
+      },
+      "art": "parc-lac"
     },
     {
       "id": "s5",
@@ -325,7 +329,8 @@
         "onFail": "Pones el cartel al lado de tus notas: «bleu» y «rouge». No es el mismo perro.",
         "clue": "pas-biscotte",
         "next": "s6"
-      }
+      },
+      "art": "parc-lac"
     },
     {
       "id": "s6",
@@ -374,7 +379,8 @@
         ],
         "onFail": "Nadia señala con el cucurucho: «Là-bas ! La roseraie !».",
         "next": "s7"
-      }
+      },
+      "art": "kiosque"
     },
     {
       "id": "s7",
@@ -429,7 +435,8 @@
         ],
         "onFail": "Simone corrige contigo cada casilla, despacio.",
         "next": "s8"
-      }
+      },
+      "art": "telephone"
     },
     {
       "id": "s8",
@@ -468,7 +475,8 @@
         "onFail": "El guarda señala: «Biscotte… dort… sous le banc».",
         "clue": "grille",
         "next": "s9"
-      }
+      },
+      "art": "roseraie"
     },
     {
       "id": "s9",
@@ -510,7 +518,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "agence"
     }
   ],
   "ending": {

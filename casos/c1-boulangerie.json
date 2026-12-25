@@ -102,7 +102,8 @@
         ],
         "onFail": "Sales sin tener clara la hora límite. A las 11:30 Hélène llama a Karim: «C'est pour midi !». Toca darse prisa.",
         "next": "s2"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s2",
@@ -142,7 +143,8 @@
         ],
         "onFail": "Karim relee el cartel contigo: «Fermé aujourd'hui et demain… réouverture jeudi». Hoy es martes: abre el jueves.",
         "next": "s3"
-      }
+      },
+      "art": "rue-boulangerie"
     },
     {
       "id": "s3",
@@ -199,7 +201,8 @@
         ],
         "onFail": "Karim, en voz baja: «Elle a vu un homme, d'accord. Mais la vente, c'est ce qu'elle pense». Primera regla del oficio: lo visto no es lo supuesto.",
         "next": "s4"
-      }
+      },
+      "art": "rue-boulangerie"
     },
     {
       "id": "s4",
@@ -220,7 +223,8 @@
         ],
         "onFail": "La florista te mira sin entender. Karim lo repite despacio: «Bonjour madame, est-ce que vous connaissez monsieur Paulin ?». Sonríe.",
         "next": "s4b"
-      }
+      },
+      "art": "fleuriste"
     },
     {
       "id": "s4b",
@@ -261,7 +265,8 @@
         "onFail": "Élodie lo repite con paciencia: «Il est à Paris. Pour un concours. Le meilleur croissant !».",
         "clue": "concours",
         "next": "s5"
-      }
+      },
+      "art": "fleuriste"
     },
     {
       "id": "s5",
@@ -296,7 +301,8 @@
         ],
         "onFail": "Karim lee la tarjeta en voz alta y subraya «ateliers anciens» con el dedo: los viejos talleres de la colina.",
         "next": "s6"
-      }
+      },
+      "art": "rue-boulangerie"
     },
     {
       "id": "s6",
@@ -341,7 +347,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "redaction"
     }
   ],
   "clues": {

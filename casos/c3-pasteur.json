@@ -123,7 +123,8 @@
         ],
         "onFail": "Karim, al oído: «Tu racontes ça plus tard, donc ce n'est plus la semaine prochaine… c'est la semaine suivante».",
         "next": "s1b"
-      }
+      },
+      "art": "association"
     },
     {
       "id": "s1b",
@@ -146,7 +147,8 @@
         ],
         "onFail": "Aïcha corrige tu nota con amabilidad: «Non, l'argent, c'est ce qu'on a proposé à Mme Nguyen. Nous, nous exigeons que le chauffage soit réparé».",
         "next": "s2"
-      }
+      },
+      "art": "association"
     },
     {
       "id": "s2",
@@ -184,7 +186,8 @@
         ],
         "onFail": "Karim lee en voz alta: «Aide au relogement… Ils ne parlent pas de réparer, ils parlent de partir».",
         "next": "s3"
-      }
+      },
+      "art": "hall"
     },
     {
       "id": "s3",
@@ -220,7 +223,8 @@
         "onFail": "Karim pone las dos fichas una al lado de la otra: «Regarde le nom du gérant. Et l'associé…».",
         "clue": "meme-gerant",
         "next": "s4"
-      }
+      },
+      "art": "redaction"
     },
     {
       "id": "s4",
@@ -253,7 +257,8 @@
         }
       ],
       "minQuestions": 2,
-      "next": "s5"
+      "next": "s5",
+      "art": "telephone"
     },
     {
       "id": "s5",
@@ -287,7 +292,8 @@
         ],
         "onFail": "Hélène, al leer tu borrador: «Elle n'a rien confirmé. Elle a rappelé un droit. Ce n'est pas la même chose».",
         "next": "s6"
-      }
+      },
+      "art": "commissariat"
     },
     {
       "id": "s6",
@@ -310,7 +316,8 @@
         ],
         "onFail": "Odile cierra la puerta sin decir nada. Al día siguiente Karim vuelve contigo con un ramo de la florista de la Croix-Rousse, y esta vez la cadena se descorre.",
         "next": "s6b"
-      }
+      },
+      "art": "hall"
     },
     {
       "id": "s6b",
@@ -363,7 +370,8 @@
         ],
         "onFail": "Odile sonríe, antigua profesora: «On parle de quelque chose… donc c'est le rapport dont elle parlait».",
         "next": "s7"
-      }
+      },
+      "art": "salon"
     },
     {
       "id": "s7",
@@ -419,7 +427,8 @@
           "verified": false
         }
       ],
-      "next": "end"
+      "next": "end",
+      "art": "redaction"
     }
   ],
   "clues": {
