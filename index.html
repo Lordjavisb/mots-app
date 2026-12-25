@@ -105,7 +105,10 @@ body[data-mode="langs"] .modebar{display:none}
 .home-link{font-size:15px;padding:8px 0}
 .modebar{display:grid;grid-template-columns:1fr auto 1fr}
 .modebar .home-link{justify-self:start}
-.modebar .mode-name{justify-self:end;grid-column:3}
+.modebar .mode-av{justify-self:end;grid-column:3;grid-row:1;height:44px;display:flex;align-items:center}
+.modebar .mode-av .av-btn{width:46px;height:46px;border-width:2px}
+body[data-view="avatar"] .modebar .mode-av{visibility:hidden}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mode-brand{display:none;line-height:0}
 .mode-brand img{display:block;height:32px;width:auto}
 body[data-mode="home"] .mode-brand{display:block}
@@ -649,7 +652,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @keyframes avShoulders{50%{transform:scaleY(1.03)}}
 .av .av-mouth>*{display:none}
 .av[data-mood=neutral] .m-neutral,.av[data-mood=ok] .m-ok,.av[data-mood=yay] .m-yay,.av[data-mood=ko] .m-ko{display:inline}
-.av[data-mood=ko] .av-brows{transform:translateY(-2px)}
+.av .av-brows>g,.av .av-eyes-yay,.av .av-angry,.av .av-spark{display:none}
+.av .av-brows>.b-neutral,.av[data-mood=yay] .av-brows>.b-yay,.av[data-mood=ok] .av-brows>.b-yay,.av[data-mood=ko] .av-brows>.b-ko{display:inline}
+.av[data-mood=yay] .av-brows>.b-neutral,.av[data-mood=ok] .av-brows>.b-neutral,.av[data-mood=ko] .av-brows>.b-neutral{display:none}
+.av[data-mood=yay] .av-eyes{display:none}.av[data-mood=yay] .av-eyes-yay{display:inline}
+.av[data-mood=ko] .av-angry{display:inline;animation:avPop .9s ease-in-out infinite;transform-origin:79.5px 27.5px}
+.av[data-mood=yay] .av-spark{display:inline;animation:avTwinkle .8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.av[data-mood=ko] .av-flush{fill:#D2452F;opacity:.42;transition:opacity .2s}
+.av[data-mood=ko] .av-eyes{transform:scaleY(.8);animation:none}
+@keyframes avPop{50%{transform:scale(1.25)}}
+@keyframes avTwinkle{50%{transform:scale(.6) rotate(20deg);opacity:.6}}
 .av.hop{animation:avHop .7s ease-out}
 .av.shake{animation:avShake .5s}
 @keyframes avBlink{0%,92%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}96%{transform:scaleY(1)}}
@@ -657,9 +669,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @keyframes avBreath{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-1.5px) rotate(-2.5deg)}75%{transform:translateY(-1px) rotate(2deg)}}
 @keyframes avHop{0%{transform:translateY(0)}35%{transform:translateY(-14%)}70%{transform:translateY(0)}85%{transform:translateY(-4%)}100%{transform:translateY(0)}}
 @keyframes avShake{20%,60%{transform:translateX(-6%)}40%,80%{transform:translateX(6%)}}
-@media (prefers-reduced-motion:reduce){.av .av-eyes,.av .av-pupils,.av .av-head,.av.hop,.av.shake{animation:none}}
+@media (prefers-reduced-motion:reduce){.av .av-angry,.av .av-spark,.av .av-eyes,.av .av-pupils,.av .av-head,.av.hop,.av.shake{animation:none}}
 .av-btn{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--surface);background:transparent;box-shadow:var(--lift);padding:0;cursor:pointer;overflow:hidden}
 .av-btn .av{width:100%;height:100%;background:var(--avbg)}
+.rip-wrap{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+button,.btn-primary,.btn-ghost,[data-pick],[data-go]{transition:transform .12s ease}
+button:not(:disabled):active,[data-pick]:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.rip{animation-duration:.01s}button:not(:disabled):active{transform:none}}
 .desk-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .desk-head .desk-title{margin:0}
 .av-langs{position:absolute;left:0;top:0;z-index:2}
@@ -850,7 +868,8 @@ body[data-gm] #view-games>h2{display:none}
   <div class="modebar" id="modebar">
     <button type="button" class="btn-link home-link" id="goHome">← Atrás</button>
     <span class="mode-brand" aria-hidden="true"><img src="marca.svg" alt="" width="105" height="32"></span>
-    <span class="mode-name" id="modeName"></span>
+    <span class="mode-name sr-only" id="modeName"></span>
+    <span class="mode-av" id="modeAv"></span>
   </div>
 
   <section id="view-langs" aria-label="Idiomas">
@@ -1633,6 +1652,20 @@ function navBtn(key, label, attrs, cur) {
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[key]}</svg>
       <span ${uiAttr()}>${esc(label)}</span>${bilingual() && ES_LABEL[key] ? `<small class="nav-es" lang="es">${ES_LABEL[key]}</small>` : ''}</button>`;
 }
+/* Respuesta visual al pulsar: una onda corta desde el punto de contacto, en cualquier botón */
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('button,[data-pick],a.card,[role="button"]');
+  if (!el || el.disabled || el.closest('.sw') && false) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = el.getBoundingClientRect(); if (!r.width || r.width > 900) return;
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+  const d = Math.hypot(Math.max(e.clientX - r.left, r.right - e.clientX), Math.max(e.clientY - r.top, r.bottom - e.clientY)) * 2;
+  const w = document.createElement('span'); w.className = 'rip-wrap';
+  const c = document.createElement('span'); c.className = 'rip';
+  c.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  w.appendChild(c); el.appendChild(w);
+  setTimeout(() => w.remove(), 560);
+}, { passive: true });
 function renderNav() {
   const mode = modeOf(S.view), box = $('#navBox');
   $('#mainNav').hidden = mode === 'home' || mode === 'langs' || mode === 'words';
@@ -1642,6 +1675,7 @@ function renderNav() {
     const cur = S.view === 'list' ? 'search' : S.view;
     box.innerHTML = ['lessons', 'theory', 'review', 'search'].map(v => navBtn(v, ui().study[v], `data-view="${v}"`, cur === v)).join('');
   } else box.innerHTML = '';
+  const mav = $('#modeAv'); if (mav && typeof avBtnHtml === 'function' && !mav.firstChild) mav.innerHTML = avBtnHtml(46);
   $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mi libreta' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
   document.querySelectorAll('[data-title]').forEach(h => {
     const k = h.dataset.title;
@@ -1801,7 +1835,7 @@ function drawHome() {
         <div class="folder-body"><p class="folder-meta">${has ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p></div></article>`;
   }
   const study = studyFolderHtml();
-  $('#homeBox').innerHTML = `<div class="desk-head"><h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>${typeof avBtnHtml === 'function' ? avBtnHtml(58) : ''}</div>
+  $('#homeBox').innerHTML = `<h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>
     ${continueHtml()}${deskProgressHtml()}
     <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}" ${uiAttr()}>${esc(t)}</button>`).join('')}</div>
     <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
@@ -3480,6 +3514,7 @@ function renderLessons() {
 
 function recordResult(ex, result, given) {
   L.result = result;
+  if (typeof avReact === 'function') avReact(result === 'ko' ? 'ko' : 'ok');
   L.score += POINTS[result];
   L.results[L.ei] = result;
   if (result !== 'ok') L.mistakes.push({ ex, given });
@@ -3922,6 +3957,7 @@ function checkGate() {
   }
   if (g.clue && st.result !== 'ko') addClue(g.clue);
   renderCases();
+  if (typeof avReact === 'function') avReact(st.result === 'ko' ? 'ko' : 'ok');
 }
 /* Una puerta fallada entra en el repaso espaciado de Mots como un ejercicio más, con su texto de contexto */
 function caseExercise(sc, g) {

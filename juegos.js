@@ -128,7 +128,7 @@ function sopaAct(st, b) {
   const letters = cells.map(([y, x]) => st.grid[y][x]);
   /* Vale cualquier recorrido recto con las letras de una palabra pendiente, en los dos sentidos (aunque esté repetida en otro sitio) */
   const w = st.words.find(x => !x.found && ([...x.g].join('') === letters.join('') || [...x.g].join('') === [...letters].reverse().join('')));
-  if (w) { w.found = true; w.cells = cells; } else st.flash = Date.now();
+  if (w) { w.found = true; w.cells = cells; avReact('ok'); } else { st.flash = Date.now(); avReact('ko'); }
   return true;
 }
 const sopaDone = st => st.words.length && st.words.every(w => w.found);
@@ -326,7 +326,7 @@ function ocultaAct(st, b) {
     if (st.cur.length < 5) { st.msg = 'Faltan letras: la palabra tiene cinco.'; return true; }
     if (!/[AEIOUY]/.test(st.cur) || !/[^AEIOUY]/.test(st.cur) || /(.)(?:.*\1){2}/.test(st.cur)) { st.msg = 'Eso no parece una palabra francesa. Prueba con otra.'; return true; }
     st.rows.push(st.cur); st.cur = '';
-    st.won = st.rows[st.rows.length - 1] === st.target;
+    st.won = st.rows[st.rows.length - 1] === st.target; if (st.won) avReact('yay'); else if (st.rows.length >= (st.max || 6)) avReact('ko');
     st.done = st.won || st.rows.length >= 6;
     if (st.daily) { const s = gmLoad(); s.oculta = s.oculta || {}; s.oculta[dayKey() + '-' + st.level] = { target: st.target, rows: st.rows, done: st.done, won: st.won }; gmSave(s); }
   } else if (st.cur.length < 5) st.cur += k;
@@ -411,7 +411,7 @@ function relojAct(st, b) {
   if (gk === 'rgo') { Object.assign(st, { phase: 'run', score: 0, total: 0, misses: [], fb: null, end: Date.now() + 60000, q: relojQ(st.lang, st.level), _paid: false }); relojTick(st); return true; }
   if (gk === 'ropt' && st.phase === 'run' && !st.fb) {
     const i = +b.dataset.i, ok = st.q.options[i] === st.q.answer;
-    st.total++; if (ok) st.score++; else st.misses.push(st.q.show);
+    st.total++; if (ok) st.score++; else st.misses.push(st.q.show); avReact(ok ? 'ok' : 'ko');
     relojRemember(st, st.q, ok);
     st.fb = { i, ok };
     setTimeout(() => { if (st.phase !== 'run') return; st.fb = null; st.q = relojQ(st.lang, st.level); st._rr && st._rr(); }, ok ? 350 : 1100);
@@ -452,7 +452,7 @@ function letrasAct(st, b) {
     it.built.push(+b.dataset.id);
     if (it.built.length === it.tiles.length) {
       const w = it.built.map(id => it.tiles.find(x => x.id === id).ch).join('');
-      if (w === it.g) { it.ok = true; st.score++; } else { st.bad = true; }
+      if (w === it.g) { it.ok = true; st.score++; avReact('ok'); } else { st.bad = true; avReact('ko'); }
     }
     return true;
   }
@@ -489,7 +489,7 @@ function solarHtml(st) {
 }
 function solarAct(st, b) {
   const w = st.list[st.i], gk = b.dataset.gk;
-  if (gk === 'sans' && st.ans === null) { st.ans = b.dataset.v === '1'; if (st.ans === w.solar) st.score++; return true; }
+  if (gk === 'sans' && st.ans === null) { st.ans = b.dataset.v === '1'; if (st.ans === w.solar) st.score++; avReact(st.ans === w.solar ? 'ok' : 'ko'); return true; }
   if (gk === 'snext') { st.i++; st.ans = null; return true; }
   if (gk === 'ssay') { speak(w.al, false, 'ar'); return false; }
   return false;
@@ -602,7 +602,7 @@ function drawGame() {
     if (kind === 'cruci' && !st.gaveUp) achFlag('cruci');
     if (kind === 'oculta' && st.daily && st.won) achFlag('oculta');
     if (kind === 'reloj' && st.score >= 20) achFlag('reloj');
-    const n = gameXp(st); if (n) xpToast(awardXp(n, 'game'), d.name.toLowerCase());
+    const n = gameXp(st); if (n) xpToast(awardXp(n, 'game'), d.name.toLowerCase()); if (!st.gaveUp) avReact('yay');
     setTimeout(checkAch, 2800);
   }
   const fk = gmFocusKey(document.activeElement);
