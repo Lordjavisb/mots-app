@@ -144,7 +144,33 @@ function avatarReact(mood) {
   });
 }
 /* Vida propia: cada pocos segundos, un gesto al azar en las cabezas a la vista */
-const avReact = mood => {
+/* En los momentos importantes la cabeza sale de su círculo, se hace grande un instante y vuelve */
+function avPop(mood) {
+  if (motionOff() || !pref('avReact')) return;
+  const src = document.querySelector('#modeAv .av-btn');
+  if (!src || !src.offsetParent) return;
+  const off = src.getBoundingClientRect().bottom < 0;
+  const r = src.getBoundingClientRect(), S0 = 150, k = r.width / S0;
+  let el = document.getElementById('avPop');
+  if (!el) { el = document.createElement('div'); el.id = 'avPop'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+  if (el._anim) { el._anim.onfinish = el._anim.oncancel = null; el._anim.cancel(); }
+  el.innerHTML = avatarSvg(avCur(), mood, S0, 'av-still');
+  el.style.cssText = `left:${r.right - S0}px;top:${Math.max(8, r.top)}px;width:${S0}px;height:${S0}px;background:${avCur().bg}`;
+  if (!off) src.style.visibility = 'hidden';
+  const sc = x => `translate(0,0) scale(${x})`, big = `translate(-14px, 18px) scale(1)`;
+  el._anim = el.animate([
+    { transform: sc(k), offset: 0 },
+    { transform: `translate(-16px, 22px) scale(1.1)`, offset: 0.16, easing: 'ease-out' },
+    { transform: big, offset: 0.24 },
+    { transform: mood === 'ko' ? `translate(-22px, 18px) scale(1) rotate(-4deg)` : `translate(-14px, 10px) scale(1.03)`, offset: 0.4 },
+    { transform: mood === 'ko' ? `translate(-6px, 18px) scale(1) rotate(4deg)` : big, offset: 0.52 },
+    { transform: big, offset: 0.78 },
+    { transform: sc(k), offset: 1, easing: 'ease-in' }
+  ], { duration: 1900, fill: 'both' });
+  el._anim.onfinish = el._anim.oncancel = () => { src.style.visibility = ''; el.style.display = 'none'; };
+}
+const avReact = (mood, big) => {
+  if (big) avPop(mood);
   if (pref('avReact')) setTimeout(() => avatarReact(mood), 20);
   try { if (pref('vibra') && navigator.vibrate && mood !== 'ok') navigator.vibrate(mood === 'ko' ? [25, 40, 25] : 15); } catch (e) { /* sin vibración */ }
 };

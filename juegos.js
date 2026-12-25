@@ -326,7 +326,7 @@ function ocultaAct(st, b) {
     if (st.cur.length < 5) { st.msg = 'Faltan letras: la palabra tiene cinco.'; return true; }
     if (!/[AEIOUY]/.test(st.cur) || !/[^AEIOUY]/.test(st.cur) || /(.)(?:.*\1){2}/.test(st.cur)) { st.msg = 'Eso no parece una palabra francesa. Prueba con otra.'; return true; }
     st.rows.push(st.cur); st.cur = '';
-    st.won = st.rows[st.rows.length - 1] === st.target; if (st.won) avReact('yay'); else if (st.rows.length >= (st.max || 6)) avReact('ko');
+    st.won = st.rows[st.rows.length - 1] === st.target; if (st.won) avReact('yay', true); else if (st.rows.length >= (st.max || 6)) avReact('ko', true);
     st.done = st.won || st.rows.length >= 6;
     if (st.daily) { const s = gmLoad(); s.oculta = s.oculta || {}; s.oculta[dayKey() + '-' + st.level] = { target: st.target, rows: st.rows, done: st.done, won: st.won }; gmSave(s); }
   } else if (st.cur.length < 5) st.cur += k;
@@ -612,7 +612,7 @@ function drawGame() {
     if (kind === 'cruci' && !st.gaveUp) achFlag('cruci');
     if (kind === 'oculta' && st.daily && st.won) achFlag('oculta');
     if (kind === 'reloj' && st.score >= 20) achFlag('reloj');
-    const n = gameXp(st); if (n) xpToast(awardXp(n, 'game'), d.name.toLowerCase()); if (!st.gaveUp) avReact('yay');
+    const n = gameXp(st); if (n) xpToast(awardXp(n, 'game'), d.name.toLowerCase()); if (!st.gaveUp && kind !== 'oculta') avReact('yay', true);
     setTimeout(checkAch, 2800);
   }
   const fk = gmFocusKey(document.activeElement);
