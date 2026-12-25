@@ -176,8 +176,9 @@ input[dir=rtl]{font-family:'Amiri',serif;font-weight:700;font-size:20px}
 .kicker{margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
 .defs{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.45}
 .chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:transparent;font:500 15px 'Archivo',sans-serif;cursor:pointer;min-height:40px;text-align:center}
-.chip[aria-pressed="true"]{background:var(--accent);color:#fff}
+.chip{display:inline-block;cursor:default;padding:7px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:transparent;font:500 15px 'Archivo',sans-serif;cursor:pointer;min-height:40px;text-align:center}
+.lib-dict{justify-content:center}
+.lib-dict .btn-ghost{width:100%}
 .chip.ar{font:700 19px 'Amiri',serif}
 .chip .ctr{display:block;font:400 12px 'Archivo',sans-serif;margin-top:2px;opacity:.9}
 .ex{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
@@ -686,7 +687,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     <div class="tag" id="listMeta"></div>
     <div class="field" style="margin-top:14px">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E574D" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="filterList" type="search" placeholder="Filtrar mis palabras" aria-label="Filtrar mis palabras">
+      <input id="filterList" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar una palabra" aria-label="Buscar entre tus palabras o en el diccionario">
     </div>
     <button type="button" class="btn-primary" id="startReview2">Repasar</button>
     <ul id="wordList" class="list"></ul>
@@ -1105,9 +1106,9 @@ async function doSearch(e) {
 function showMsg(text) { $('#results').innerHTML = `<p class="msg">${esc(text)}</p>`; }
 
 /* ---------- Render ---------- */
-function chipHtml({ label, term, gloss, ar, tr }) {
-  const pressed = S.saved[S.lang].has(keyOf(term, gloss));
-  return `<button type="button" class="chip${ar ? ' ar' : ''}" data-term="${esc(term)}" data-gloss="${esc(gloss)}" aria-pressed="${pressed}"${ar ? ' dir="rtl" lang="ar"' : ''}>${esc(label)}${tr ? `<span class="ctr" dir="ltr">${esc(tr)}</span>` : ''}</button>`;
+/* Traducción mostrada como etiqueta: solo el botón «Guardar» guarda */
+function chipHtml({ label, ar, tr }) {
+  return `<span class="chip${ar ? ' ar' : ''}"${ar ? ' dir="rtl" lang="ar"' : ''}>${esc(label)}${tr ? `<span class="ctr" dir="ltr" lang="es">${esc(tr)}</span>` : ''}</span>`;
 }
 /* Botón principal de cada resultado: guarda la palabra con sus traducciones más habituales */
 function saveWordHtml(term, gloss) {
@@ -1128,8 +1129,8 @@ function senseHtml(q, s) {
   const meta = [s.pos, s.gender ? (s.gender === 'm' ? 'masc.' : 'fem.') : ''].filter(Boolean).join(' · ');
   const defs = s.defs.length ? `<ol class="defs">${s.defs.map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : '';
   /* Solo se muestran las traducciones que existen: una acepción sin traducción queda en su definición */
-  const es = s.es.length ? `<div class="kicker">Castellano: o guarda solo esta acepción</div><div class="chips">${s.es.map(t => chipHtml({ label: t, term: q, gloss: t, ar: false })).join('')}</div>` : '';
-  const ar = s.ar.length ? `<div class="kicker">Árabe: o guarda solo esta acepción</div><div class="chips">${s.ar.map(a => chipHtml({ label: a.shown, term: q, gloss: a.shown, ar: true, tr: a.tr })).join('')}</div>` : '';
+  const es = s.es.length ? `<div class="kicker">Castellano</div><div class="chips">${s.es.map(t => chipHtml({ label: t, term: q, gloss: t, ar: false })).join('')}</div>` : '';
+  const ar = s.ar.length ? `<div class="kicker">Árabe</div><div class="chips">${s.ar.map(a => chipHtml({ label: a.shown, term: q, gloss: a.shown, ar: true, tr: a.tr })).join('')}</div>` : '';
   return `
     <div class="sense">
       ${meta ? `<span class="pos">${esc(meta)}</span>` : ''}
@@ -1243,7 +1244,9 @@ async function renderList() {
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E574D" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
         </li>`).join('')
-    : `<li class="item sub">${all.length ? 'Ningún resultado para el filtro.' : `Aún no tienes palabras guardadas en ${cfg.label.toLowerCase()}.`}</li>`;
+    : `<li class="item sub">${f ? 'No la tienes guardada.' : `Aún no tienes palabras guardadas en ${cfg.label.toLowerCase()}.`}</li>`;
+  const q = $('#filterList').value.trim();
+  if (q) $('#wordList').insertAdjacentHTML('beforeend', `<li class="item lib-dict"><button type="button" class="btn-ghost" data-libdict>Buscar «<span dir="auto">${esc(q)}</span>» en el diccionario</button></li>`);
 }
 
 /* ---------- Repaso ---------- */
@@ -1584,6 +1587,7 @@ function closeDict() {
   if (DICT.home) DICT.home.parent.insertBefore($('#results'), DICT.home.before), DICT.home.parent.insertBefore($('#searchForm'), $('#results'));
   sheet.hidden = true;
   syncSheetOpen();
+  if (S.view === 'list') renderList();
 }
 $('#dictClose').addEventListener('click', closeDict);
 $('#dictSheet').addEventListener('click', e => { if (e.target.closest('[data-close-dict]')) closeDict(); });
@@ -1819,12 +1823,14 @@ document.querySelectorAll('.seg [data-lang]').forEach(b => b.addEventListener('c
 document.querySelectorAll('nav [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 $('#searchForm').addEventListener('submit', doSearch);
 $('#results').addEventListener('click', e => {
-  const b = e.target.closest('[data-term]');
+  const b = e.target.closest('.save-word[data-term]');
   if (!b) return;
   toggleSave(b.dataset.term, b.dataset.gloss);
 });
 $('#filterList').addEventListener('input', renderList);
+$('#filterList').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) { e.preventDefault(); e.target.blur(); openDict(e.target.value.trim()); } });
 $('#wordList').addEventListener('click', async e => {
+  if (e.target.closest('[data-libdict]')) { openDict($('#filterList').value.trim()); return; }
   const b = e.target.closest('[data-del]');
   if (!b) return;
   const id = b.dataset.del;
