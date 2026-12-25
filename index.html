@@ -639,6 +639,15 @@ html.no-anim button:active{transform:none!important}
 .set-sw input:checked{background:#2E6B4F}.set-sw input:checked::after{transform:translateX(18px)}
 .set-sw input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .set-h{margin:18px 0 6px}
+.daily-card{position:relative;display:block;width:100%;text-align:left;border:0;border-radius:14px;padding:14px 44px 14px 16px;background:#1B2333;color:#FAF6EE;font:inherit;cursor:pointer;margin-bottom:12px}
+.daily-card .dc-k{display:block;font:500 12px 'Archivo',sans-serif;color:#F4DB3A}
+.daily-card b{display:block;font:600 22px/1.15 'Newsreader',Georgia,serif;margin-top:2px}
+.daily-card small{display:block;font-size:13px;color:rgba(250,246,238,.78);margin-top:3px}
+.daily-card .dc-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:#F4DB3A}
+.daily-card.done{background:#2E3A4F}
+.gm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gm-grid .btn-ghost{min-height:48px;padding:8px 10px;font-size:15px;line-height:1.15}
+.gm-mine{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px}
 .rail-dot[aria-selected=true] .rom{color:inherit;opacity:.75}
 .nav-rom{display:block;font:italic 400 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-2px;white-space:nowrap}
 .nav-es{font:500 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-3px}
@@ -1621,7 +1630,7 @@ function setView(v) {
 const LANG_UI = {
   fr: {
     name: 'Français', rtl: false, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
-    doors: { inv: "L'enquête", study: 'La formation' },
+    doors: { inv: "L'enquête", study: 'La formation', games: 'Les jeux' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
     study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots' }
   },
@@ -1630,13 +1639,13 @@ const LANG_UI = {
     /* Escritura no latina: hasta B1, cada rótulo lleva al lado su lectura en nuestro alfabeto */
     rom: {
       'العربية': 'al-ʿarabiyya', 'مكتبك': 'maktabuk', 'التحقيق': 'at-taḥqīq', 'الدراسة': 'ad-dirāsa',
-      'القضية': 'al-qaḍiyya', 'الدفتر': 'ad-daftar', 'السجل': 'as-sijill', 'الخريطة': 'al-kharīṭa',
+      'القضية': 'al-qaḍiyya', 'الألعاب': 'al-alʿāb', 'الدفتر': 'ad-daftar', 'السجل': 'as-sijill', 'الخريطة': 'al-kharīṭa',
       'المسار': 'al-masār', 'القواعد': 'al-qawāʿid', 'المراجعة': 'al-murājaʿa', 'الكلمات': 'al-kalimāt',
       'صحفي': 'ṣaḥafiyy', 'محقق': 'muḥaqqiq', 'صحيفة الصباح': 'ṣaḥīfat aṣ-ṣabāḥ', 'عمان': 'ʿammān',
       'وسط البلد': 'wasaṭ al-balad', 'جبل اللويبدة': 'jabal al-luwaybida', 'جبل عمان': 'jabal ʿammān',
       'مطعم أبي خليل مغلق': 'maṭʿam abī khalīl mughlaq', 'دفتر الوصفات': 'daftar al-waṣafāt', 'رسم شارع الرينبو': 'rasm shāriʿ ar-raynbū'
     }, city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
-    doors: { inv: 'التحقيق', study: 'الدراسة' },
+    doors: { inv: 'التحقيق', study: 'الدراسة', games: 'الألعاب' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
     study: { lessons: 'المسار', theory: 'القواعد', review: 'المراجعة', search: 'الكلمات' }
   }
@@ -1682,7 +1691,7 @@ const NAV_ICONS = {
   theory: '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>'
 };
 /* Hasta A2, cada etiqueta en el idioma que estudias lleva debajo su traducción */
-const ES_LABEL = { case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', inv: 'Investigación', study: 'Formación' };
+const ES_LABEL = { games: 'Juegos', case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', inv: 'Investigación', study: 'Formación' };
 function bilingual() {
   if (!pref('trad')) return false;
   if (S.lang === 'ar') return true;
@@ -1834,8 +1843,36 @@ function studyFolderHtml() {
         <button type="button" class="btn-ghost" data-home="study" data-level="${esc(front.id)}">Abrir el mapa ${esc(front.id)}</button>
         <div class="tf-more">
           ${(PRACTICE_TOPICS[S.lang] || []).length ? `<button type="button" class="btn-ghost" data-home="practice" data-level="${esc(front.id)}">${ICON.target}<span>Práctica a la carta</span></button>` : ''}
-          <button type="button" class="btn-ghost" data-home="games" data-level="${esc(front.id)}">${ICON.games}<span>Juegos</span></button>
         </div>
+      </div>
+    </div>`;
+}
+/* Tercer expediente: los juegos, con el reto del día arriba */
+function gamesFolderHtml() {
+  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.games)}${rom(ui().doors.games)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Juegos</small>` : ''}</p>`;
+  if (typeof gamesFor !== 'function' || !L.index || L.course !== S.lang) return `${label}<div class="tfolder"><div class="folder-body"><p class="folder-meta">Sopas de letras, crucigramas y más, con el vocabulario de cada nivel.</p>
+      <button type="button" class="btn-ghost" data-home="gamelist">Ver los juegos</button></div></div>`;
+  const tabs = L.index.levels;
+  if (!tabs.some(l => l.id === S.gameFront)) S.gameFront = (tabs.find(l => l.id === L.level) || tabs[0]).id;
+  const lv = S.gameFront, firstActive = tabs[0].id === lv;
+  const kinds = gamesFor(S.lang, lv, 'level');
+  let daily = '';
+  if (kinds.includes('oculta')) {
+    const d = (gmLoad().oculta || {})[dayKey() + '-' + lv];
+    const status = d && d.done ? (d.won ? `Resuelta en ${d.rows.length} ${d.rows.length === 1 ? 'intento' : 'intentos'}. Mañana, otra.` : 'Hoy no ha salido. Mañana, otra.') : d && d.rows.length ? `Llevas ${d.rows.length} de 6 intentos.` : 'Una palabra de cinco letras en seis intentos. Cambia cada día.';
+    daily = `<button type="button" class="daily-card${d && d.done ? ' done' : ''}" data-home="game" data-gm="oculta"><span class="dc-k">Reto del día</span><b>Palabra oculta</b><small>${esc(status)}</small><span class="dc-go" aria-hidden="true">${d && d.done ? (d.won ? '★' : '') : '›'}</span></button>`;
+  }
+  const rest = kinds.filter(k => !(daily && k === 'oculta'));
+  const P = loadProgress(), n = (P.gameXp && P.gameXp.day === dayStr(new Date())) ? P.gameXp.xp : 0;
+  return `${label}<div class="tfolder">
+      <div class="tf-tabs levels" role="tablist" aria-label="Niveles">
+        ${tabs.map(l => `<button type="button" role="tab" class="tf-tab${l.id === lv ? ' active' : ''}" aria-selected="${l.id === lv}" ${l.id === lv ? '' : `data-gfront="${esc(l.id)}"`} aria-label="${esc(l.id)}, ${esc(l.name)}">${esc(l.id)}</button>`).join('')}
+      </div>
+      <div class="folder-body${firstActive ? ' first-active' : ''}" role="tabpanel">
+        ${daily}
+        <div class="gm-grid">${rest.map(k => `<button type="button" class="btn-ghost" data-home="game" data-gm="${k}">${esc(GAME_DEFS[k].name)}</button>`).join('')}</div>
+        <button type="button" class="btn-ghost gm-mine" data-home="gamemine">${ICON.games}<span>Con las palabras de tu libreta</span></button>
+        <p class="folder-meta">Hoy: ${n} de ${typeof GAME_XP_DAY !== 'undefined' ? GAME_XP_DAY : 60} XP de juegos.</p>
       </div>
     </div>`;
 }
@@ -1877,11 +1914,11 @@ function drawHome() {
         <span class="folder-tab" ${uiAttr()}>${esc(ui().doors.inv)}</span>
         <div class="folder-body"><p class="folder-meta">${has ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p></div></article>`;
   }
-  const study = studyFolderHtml();
+  const study = studyFolderHtml(), games = gamesFolderHtml();
   $('#homeBox').innerHTML = `<h2 class="desk-title"><span ${uiAttr()}>${esc(ui().desk)}</span>${rom(ui().desk)}</h2>
     ${continueHtml()}${deskProgressHtml()}
-    <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}"><span ${uiAttr()}>${esc(t)}</span>${rom(t)}</button>`).join('')}</div>
-    <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
+    <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study, ui().doors.games].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}"><span ${uiAttr()}>${esc(t)}</span>${rom(t)}</button>`).join('')}</div>
+    <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study, games].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
   /* Los expedientes van uno al lado del otro y se pasan con el dedo; se recuerda cuál estaba a la vista */
   const rail = $('#deskRail');
   if (rail) {
@@ -2153,6 +2190,8 @@ $('#homeBox').addEventListener('click', e => {
   if (pk) { S.deskFront = pk.dataset.front; drawHome(); return; }
   const rd = e.target.closest('[data-rail]');
   if (rd) { const i = +rd.dataset.rail, rail = $('#deskRail'), el = rail && rail.children[i]; if (el) rail.scrollTo({ left: el.offsetLeft - rail.offsetLeft - 20, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); S.railIdx = i; document.querySelectorAll('.rail-dot').forEach((d, k) => d.setAttribute('aria-selected', String(k === i))); return; }
+  const gf = e.target.closest('[data-gfront]');
+  if (gf) { S.gameFront = gf.dataset.gfront; drawHome(); return; }
   const sf = e.target.closest('[data-sfront]');
   if (sf) { S.studyFront = sf.dataset.sfront; drawHome(); return; }
   const b = e.target.closest('[data-home]');
@@ -2162,6 +2201,9 @@ $('#homeBox').addEventListener('click', e => {
     const id = b.dataset.caseId, st = id && C.index ? caseState(caseEntry(id), loadCases()) : null;
     if (id && (st === 'going' || st === 'open')) { enterInv('case'); openCase(id); } else enterInv('plan');
   } else if (a === 'logros') { setView('logros'); return;
+  } else if (a === 'game') { openGameDirect(b.dataset.gm, S.gameFront); return;
+  } else if (a === 'gamemine') { openGames('mine'); GM.from = 'home'; return;
+  } else if (a === 'gamelist') { GM.level = null; openGames('level'); GM.from = 'home'; return;
   } else if (a === 'continue') {
     const t = S.cont;
     if (!t) return;
@@ -2186,6 +2228,7 @@ $('#goHome').addEventListener('click', () => {
   if (S.view === 'logros') { setView('home'); return; }
   if (S.view === 'avatar') { if (AV.mode === 'edit' && avLoad() && !AV.first) { AV.mode = 'menu'; showAvatar(); return; } avBack(); return; }
   if (S.view === 'games') {
+    if (GM.view && GM.direct) { gmLeave(); GM.direct = false; setView('home'); return; }
     if (GM.view) { gmLeave(); showGames(); window.scrollTo(0, 0); return; }
     if (GM.from === 'words') { S.listRoot = true; setView('list'); return; }
     setView(GM.from === 'home' ? 'home' : 'lessons'); return;

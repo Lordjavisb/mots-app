@@ -382,7 +382,7 @@ function relojHtml(st) {
   if (st.phase === 'ready') return `<p class="sub gm-help">${esc(relojDesc(st.lang, st.level))} Tu mejor marca: ${best}.</p><button type="button" class="btn-primary" data-gk="rgo">Empezar</button>`;
   if (st.phase === 'end') return `<div class="fb ok" role="status"><strong>${st.score} ${st.score === 1 ? 'acierto' : 'aciertos'} en un minuto</strong><div class="why">${st.total} respondidas · mejor marca: ${Math.max(best, st.score)}${st.score > best ? ' (¡nueva!)' : ''}</div></div>
     ${st.misses.length ? `<p class="kicker">Para repasar</p><ul class="gm-miss">${st.misses.slice(0, 8).map(m => `<li ${hasAr(m) ? 'dir="auto"' : ''}>${esc(m)}</li>`).join('')}</ul>` : ''}
-    <div class="gm-row"><button type="button" class="btn-primary" data-gk="rgo">Otra vez</button><button type="button" class="btn-ghost" data-gm-menu>Otros juegos</button></div>`;
+    <div class="gm-row"><button type="button" class="btn-primary" data-gk="rgo">Otra vez</button><button type="button" class="btn-ghost" data-gm-menu>${GM.direct ? 'Volver al escritorio' : 'Otros juegos'}</button></div>`;
   const q = st.q;
   return `<div class="rl-top"><span class="rl-time" id="gmTimer">${Math.max(0, Math.ceil((st.end - Date.now()) / 1000))} s</span><span class="rl-score">${st.score} ✓</span></div>
     <p class="rl-q">${q.again ? '<span class="rl-again">Repaso de un fallo</span> ' : ''}${q.prompt}</p>
@@ -507,12 +507,21 @@ const gmDone = st => GM_IMPL[st.kind][2](st);
 
 /* ---------- Pantalla de juegos ---------- */
 function openGames(src) {
+  GM.direct = false; if (src === 'mine') GM.level = null;
   GM.src = src === 'mine' ? 'mine' : 'level';
   GM.from = src === 'mine' ? 'words' : 'lessons';
   gmLeave();
   setView('games');
 }
-function gamesLevel() { return GM.src === 'mine' ? null : (L.index && L.course === S.lang ? currentLevel().id : null); }
+function gamesLevel() { return GM.src === 'mine' ? null : GM.level || (L.index && L.course === S.lang ? currentLevel().id : null); }
+/* Desde el escritorio: abre un juego de un nivel directamente; «Atrás» vuelve al escritorio */
+async function openGameDirect(kind, level) {
+  gmLeave();
+  GM.src = 'level'; GM.level = level || null; GM.from = 'home'; GM.direct = true;
+  setView('games');
+  try { await gmData(S.lang); } catch (e) { return; }
+  if (S.view === 'games' && !GM.view) startGame(kind);
+}
 /* Salir de una partida: el contrarreloj a medias no cuenta */
 function gmLeave() {
   if (GM.view && GM.view.st.kind === 'reloj') { clearInterval(GM.view.st._iv); }
@@ -526,6 +535,7 @@ async function showGames() {
   box.innerHTML = '<p class="msg">Cargando…</p>';
   const lang = S.lang;
   try { await gmData(lang); if (GM.src !== 'mine' && (!L.index || L.course !== lang)) await ensureLessons(null); } catch (e) { box.innerHTML = '<p class="msg">No se han podido cargar los juegos. Comprueba la conexión y vuelve a intentarlo.</p>'; return; }
+  if (GM.view || GM.direct) { if (GM.view) drawGame(); return; }
   const level = gamesLevel();
   let note = '';
   if (GM.src === 'mine') {
@@ -609,14 +619,14 @@ function drawGame() {
   document.body.dataset.gm = kind;
   $('#gamesBox').innerHTML = `<div class="gm-head"><h3 class="u-title">${esc(d.name)}</h3>${st.theme ? `<span class="sub">${esc(st.theme)}</span>` : ''}</div>
     <div class="gm-body gm-${kind}">${gmHtml(st)}</div>
-    ${done || kind === 'reloj' ? '' : ''}${done && kind !== 'reloj' ? `<div class="gm-row gm-end">${kind === 'oculta' ? '<button type="button" class="btn-primary" data-gm-again="random">Otra palabra</button>' : '<button type="button" class="btn-primary" data-gm-again="1">Jugar otra vez</button>'}<button type="button" class="btn-ghost" data-gm-menu>Otros juegos</button></div>` : ''}`;
+    ${done || kind === 'reloj' ? '' : ''}${done && kind !== 'reloj' ? `<div class="gm-row gm-end">${kind === 'oculta' ? '<button type="button" class="btn-primary" data-gm-again="random">Otra palabra</button>' : '<button type="button" class="btn-primary" data-gm-again="1">Jugar otra vez</button>'}<button type="button" class="btn-ghost" data-gm-menu>${GM.direct ? 'Volver al escritorio' : 'Otros juegos'}</button></div>` : ''}`;
   gmRefocus($('#gamesBox'), fk);
 }
 $('#gamesBox').addEventListener('click', async e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.gm) { try { await startGame(b.dataset.gm); } catch (err) { showToast('No se ha podido abrir el juego.', null, null, 2500); } return; }
-  if (b.dataset.gmMenu !== undefined) { gmLeave(); showGames(); window.scrollTo(0, 0); return; }
+  if (b.dataset.gmMenu !== undefined) { const dir = GM.direct; gmLeave(); GM.direct = false; if (dir) { setView('home'); return; } showGames(); window.scrollTo(0, 0); return; }
   if (b.dataset.gmAgain) {
     if (b.dataset.gmAgain === 'random' && GM.view.kind === 'oculta') {
       const st = ocultaInit(GM.data.fr.wordle[GM.view.st.level] || GM.data.fr.wordle.A1, GM.view.st.level, false);
