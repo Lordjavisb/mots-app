@@ -144,10 +144,13 @@ function avatarReact(mood) {
   });
 }
 /* Vida propia: cada pocos segundos, un gesto al azar en las cabezas a la vista */
-const avReact = mood => { setTimeout(() => avatarReact(mood), 20); try { if (navigator.vibrate) (mood !== 'ok') && navigator.vibrate(mood === 'ko' ? [25, 40, 25] : 15); } catch (e) { /* sin vibración */ } };
+const avReact = mood => {
+  if (pref('avReact')) setTimeout(() => avatarReact(mood), 20);
+  try { if (pref('vibra') && navigator.vibrate && mood !== 'ok') navigator.vibrate(mood === 'ko' ? [25, 40, 25] : 15); } catch (e) { /* sin vibración */ }
+};
 const AV_IDLE = ['look-l', 'look-r', 'brows', 'smile', 'nod', 'tilt', 'look-up'];
 (function avIdle() {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = motionOff();
   if (!reduce && !document.hidden) {
     document.querySelectorAll('.av:not(.hop):not(.shake)').forEach(el => {
       if (Math.random() < 0.4 || el.dataset.mood !== 'neutral') return;
@@ -194,6 +197,15 @@ function avMenu() {
       <li><button type="button" class="set-item" data-avact="logros"><b>Logros</b><small>${ach}</small></button></li>
       <li class="set-item set-row"><label for="setGoal"><b>Meta diaria</b><small>XP que quieres sumar cada día</small></label>
         <select id="setGoal">${GOALS.map(g => `<option value="${g}"${g === (P.goal || 30) ? ' selected' : ''}>${g} XP</option>`).join('')}</select></li>
+    </ul>
+    <h3 class="kicker set-h">Ajustes</h3>
+    <ul class="set-list">
+      ${[['vibra', 'Vibración', 'Al fallar y al ganar un juego'], ['anim', 'Animaciones', 'Ondas al pulsar y movimiento del avatar'], ['avReact', 'Reacciones del avatar', 'Se alegra si aciertas y se enfada si fallas'],
+        ['trad', 'Traducción de los rótulos', 'Rótulos en castellano bajo los del idioma, hasta A2'], ['rom', 'Lectura en alfabeto latino', 'Junto al árabe, entre paréntesis, hasta B1']]
+        .map(([k, t, d]) => `<li class="set-item"><label class="set-sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-pref="${k}"${pref(k) ? ' checked' : ''}></label></li>`).join('')}
+    </ul>
+    <h3 class="kicker set-h">Más</h3>
+    <ul class="set-list">
       <li><button type="button" class="set-item" data-avact="langs"><b>Cambiar de idioma</b><small>Francés y árabe</small></button></li>
       <li><button type="button" class="set-item" data-avact="words"><b>Mi libreta de palabras</b><small>Tus palabras guardadas de todos los idiomas</small></button></li>
       <li class="set-item"><b>Copia de seguridad</b><small>Vocabulario y progreso en un archivo, para cambiar de móvil.</small>
@@ -255,6 +267,11 @@ $('#avatarBox').addEventListener('click', e => {
 });
 $('#avatarBox').addEventListener('input', e => { if (e.target.id === 'avName' && AV.draft) AV.draft.name = e.target.value; });
 $('#avatarBox').addEventListener('change', e => {
+  if (e.target.dataset.pref) {
+    setPref(e.target.dataset.pref, e.target.checked);
+    if (e.target.dataset.pref === 'vibra' && e.target.checked) try { navigator.vibrate && navigator.vibrate(15); } catch (err) { /* sin vibración */ }
+    return;
+  }
   if (e.target.id !== 'setGoal') return;
   const p = loadProgress(); p.goal = +e.target.value || 30; saveProgress(p);
   showToast(`Meta diaria: ${p.goal} XP.`, null, null, 1800);

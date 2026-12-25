@@ -631,6 +631,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .rom{font:italic 400 max(.52em,12px) 'Archivo',sans-serif;letter-spacing:0;color:var(--muted);white-space:nowrap;vertical-align:middle}
 .lang-name .rom{font-size:15px}
 .fiche-rom,.cc-rom{margin:2px 0 0;font-size:24px;line-height:1}.cc-rom{display:block;font-size:22px;color:rgba(255,255,255,.75)}.cc-rom .rom{color:inherit}
+html.no-anim .av *,html.no-anim .av{animation:none!important;transition:none!important}
+html.no-anim button:active{transform:none!important}
+.set-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;cursor:pointer}
+.set-sw input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:14px;background:#C9C4BA;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.set-sw input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.set-sw input:checked{background:#2E6B4F}.set-sw input:checked::after{transform:translateX(18px)}
+.set-sw input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.set-h{margin:18px 0 6px}
 .rail-dot[aria-selected=true] .rom{color:inherit;opacity:.75}
 .nav-rom{display:block;font:italic 400 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-2px;white-space:nowrap}
 .nav-es{font:500 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-3px}
@@ -1634,17 +1642,25 @@ const LANG_UI = {
   }
 };
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
+/* Ajustes de la app (desde la ficha del avatar) */
+const PREF_KEY = 'mots.prefs', PREF_DEF = { vibra: true, anim: true, avReact: true, rom: true, trad: true };
+function prefs() { try { return Object.assign({}, PREF_DEF, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch (e) { return Object.assign({}, PREF_DEF); } }
+const pref = k => prefs()[k];
+function setPref(k, v) { const p = prefs(); p[k] = v; try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch (e) { /* sin almacenamiento */ } applyPrefs(); }
+function applyPrefs() { document.documentElement.classList.toggle('no-anim', !pref('anim')); }
+const motionOff = () => !pref('anim') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+applyPrefs();
 const ui = () => LANG_UI[S.lang] || LANG_UI.fr;
 const arKey = t => String(t || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, m => m).replace(/\s+/g, ' ').trim();
 function romOn() {
-  if (!ui().rom) return false;
+  if (!ui().rom || !pref('rom')) return false;
   let lv = L.course === S.lang ? L.level : null;
   if (!lv) { try { lv = localStorage.getItem(levelKey()); } catch (e) { lv = null; } }
   return !lv || ['Alif', 'A1', 'A2', 'B1'].includes(lv);
 }
 /* Lectura entre paréntesis de un rótulo en escritura no latina, o nada si no procede */
 function rom(text, force) {
-  const m = (LANG_UI[force || S.lang] || {}).rom; if (!m || (!force && !romOn())) return '';
+  const m = (LANG_UI[force || S.lang] || {}).rom; if (!m || !pref('rom') || (!force && !romOn())) return '';
   const t = m[arKey(text)]; return t ? ` <span class="rom" lang="${force || S.lang}-Latn" dir="ltr">(${esc(t)})</span>` : '';
 }
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
@@ -1668,6 +1684,7 @@ const NAV_ICONS = {
 /* Hasta A2, cada etiqueta en el idioma que estudias lleva debajo su traducción */
 const ES_LABEL = { case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', inv: 'Investigación', study: 'Formación' };
 function bilingual() {
+  if (!pref('trad')) return false;
   if (S.lang === 'ar') return true;
   let lv = L.course === S.lang ? L.level : null;
   if (!lv) { try { lv = localStorage.getItem(levelKey()); } catch (e) { lv = null; } }
@@ -1682,7 +1699,7 @@ function navBtn(key, label, attrs, cur) {
 document.addEventListener('pointerdown', e => {
   const el = e.target.closest('button,[data-pick],a.card,[role="button"]');
   if (!el || el.disabled || el.closest('.sw') && false) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (motionOff()) return;
   const r = el.getBoundingClientRect(); if (!r.width || r.width > 900) return;
   if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
   const d = Math.hypot(Math.max(e.clientX - r.left, r.right - e.clientX), Math.max(e.clientY - r.top, r.bottom - e.clientY)) * 2;
@@ -1849,7 +1866,7 @@ function drawHome() {
               <svg class="fiche-clip" aria-hidden="true" viewBox="0 0 24 48" width="18" height="40"><path d="M8 34V9a4 4 0 0 1 8 0v27a6 6 0 0 1-12 0V12" fill="none" stroke="#7D8794" stroke-width="2.2" stroke-linecap="round"/></svg>
               <p class="fiche-label"><span>${going ? 'Caso en curso' : front.st === 'done' ? 'Todos los casos resueltos' : 'Caso disponible'}</span><span class="fiche-role">${role(front)}</span></p>
               <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>${rom(front.k.title) ? `<p class="fiche-rom">${rom(front.k.title)}</p>` : ''}
-              <p class="fiche-meta"><span ${uiAttr()}>${esc(front.d.name)}</span>${rom(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}${going && p.step ? `. Escena ${p.step} de ${p.total}` : ''}</p>
+              <p class="fiche-meta"><span ${uiAttr()}>${esc(front.d.name)}</span>${rom(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}</p>
             </div>
             <p class="folder-meta">${done} de ${all.length} casos resueltos${ui().city ? ' en ' + esc(ui().city) : ''}.</p>
             <button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}">${going ? 'Continuar el caso' : front.st === 'open' ? 'Empezar el caso' : 'Abrir el expediente'}</button>
