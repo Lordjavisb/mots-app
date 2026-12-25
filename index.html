@@ -641,6 +641,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .ruler i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--mark);mix-blend-mode:multiply}
 
 /* ---------- Pila de expedientes ---------- */
+.desk-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:6px -20px 0;padding:0 20px 14px;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.desk-rail::-webkit-scrollbar{display:none}
+.desk-slot{flex:0 0 calc(100% - 26px);scroll-snap-align:start;min-width:0}
+.desk-slot .stack-label{display:none}
+.desk-slot .tfolder,.desk-slot>.folder{margin-top:4px}
+.rail-dots{display:flex;justify-content:center;gap:8px;margin:4px 0 0}
+.rail-dot{border:1px solid var(--hair2);background:rgba(252,253,251,.75);color:var(--muted);border-radius:999px;padding:6px 14px;font:600 13px 'Archivo',sans-serif;cursor:pointer;min-height:36px}
+.rail-dot[lang=ar]{font:700 16px 'Amiri',serif}
+.rail-dot[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .stack-label{margin:30px 0 0;font:600 15px 'Archivo',sans-serif;color:var(--muted)}
 .stack-label[lang="ar"]{font-family:'Amiri',serif;font-size:18px}
 .stack{position:relative;margin-top:34px}
@@ -1724,7 +1733,19 @@ function drawHome() {
   }
   const study = studyFolderHtml();
   $('#homeBox').innerHTML = `<h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>
-    ${continueHtml()}${deskProgressHtml()}${inv}${study}`;
+    ${continueHtml()}${deskProgressHtml()}
+    <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}" ${uiAttr()}>${esc(t)}</button>`).join('')}</div>
+    <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
+  /* Los expedientes van uno al lado del otro y se pasan con el dedo; se recuerda cuál estaba a la vista */
+  const rail = $('#deskRail');
+  if (rail) {
+    rail.scrollLeft = (S.railIdx || 0) * rail.clientWidth * 0.9;
+    const slots = [...rail.children];
+    const snapTo = () => { const i = slots.reduce((b, el, k) => Math.abs(el.offsetLeft - rail.scrollLeft - rail.offsetLeft) < Math.abs(slots[b].offsetLeft - rail.scrollLeft - rail.offsetLeft) ? k : b, 0); if (i !== S.railIdx) { S.railIdx = i; document.querySelectorAll('.rail-dot').forEach((d, k) => d.setAttribute('aria-selected', String(k === i))); } };
+    let t = null;
+    rail.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(snapTo, 80); }, { passive: true });
+    requestAnimationFrame(() => { const el = slots[S.railIdx || 0]; if (el) rail.scrollLeft = el.offsetLeft - rail.offsetLeft - 20; });
+  }
 }
 /* Progreso general, común a lecciones, casos y juegos */
 function deskProgressHtml() {
@@ -1984,6 +2005,8 @@ $('#homeBox').addEventListener('change', e => {
 $('#homeBox').addEventListener('click', e => {
   const pk = e.target.closest('[data-front]');
   if (pk) { S.deskFront = pk.dataset.front; drawHome(); return; }
+  const rd = e.target.closest('[data-rail]');
+  if (rd) { const i = +rd.dataset.rail, rail = $('#deskRail'), el = rail && rail.children[i]; if (el) rail.scrollTo({ left: el.offsetLeft - rail.offsetLeft - 20, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); S.railIdx = i; document.querySelectorAll('.rail-dot').forEach((d, k) => d.setAttribute('aria-selected', String(k === i))); return; }
   const sf = e.target.closest('[data-sfront]');
   if (sf) { S.studyFront = sf.dataset.sfront; drawHome(); return; }
   const b = e.target.closest('[data-home]');
