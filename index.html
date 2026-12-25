@@ -644,7 +644,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .av{overflow:visible;display:block}
 .av .av-eyes{transform-origin:50px 53px;animation:avBlink 4.8s infinite}
 .av .av-pupils{animation:avLook 11s ease-in-out infinite}
-.av .av-head{transform-origin:50px 92px;animation:avBreath 4s ease-in-out infinite}
+.av .av-head{transform-origin:50px 92px;animation:avBreath 5s ease-in-out infinite}
+.av .av-body{transform-origin:50px 100px;animation:avShoulders 5s ease-in-out infinite}
+@keyframes avShoulders{50%{transform:scaleY(1.03)}}
 .av .av-mouth>*{display:none}
 .av[data-mood=neutral] .m-neutral,.av[data-mood=ok] .m-ok,.av[data-mood=yay] .m-yay,.av[data-mood=ko] .m-ko{display:inline}
 .av[data-mood=ko] .av-brows{transform:translateY(-2px)}
@@ -652,18 +654,39 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .av.shake{animation:avShake .5s}
 @keyframes avBlink{0%,92%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}96%{transform:scaleY(1)}}
 @keyframes avLook{0%,38%,62%,100%{transform:translateX(0)}42%,58%{transform:translateX(2px)}}
-@keyframes avBreath{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.2px) rotate(-1.5deg)}}
+@keyframes avBreath{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-1.5px) rotate(-2.5deg)}75%{transform:translateY(-1px) rotate(2deg)}}
 @keyframes avHop{0%{transform:translateY(0)}35%{transform:translateY(-14%)}70%{transform:translateY(0)}85%{transform:translateY(-4%)}100%{transform:translateY(0)}}
 @keyframes avShake{20%,60%{transform:translateX(-6%)}40%,80%{transform:translateX(6%)}}
 @media (prefers-reduced-motion:reduce){.av .av-eyes,.av .av-pupils,.av .av-head,.av.hop,.av.shake{animation:none}}
-.av-btn{position:absolute;top:calc(max(20px,env(safe-area-inset-top)) - 2px);right:max(20px,calc(50% - 240px));width:46px;height:46px;border-radius:50%;border:2px solid var(--surface);background:var(--accent-soft);box-shadow:var(--lift);padding:2px;cursor:pointer;display:none;z-index:4}
-.av-btn .av{width:100%;height:100%}
-body[data-mode=home] .av-btn,body[data-mode=langs] .av-btn{display:block}
-body[data-view=avatar] .av-btn{display:none}
-body[data-mode=langs] .about-open{right:56px}
-body[data-mode=home] .modebar .mode-name{padding-right:56px}
+.av-btn{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--surface);background:transparent;box-shadow:var(--lift);padding:0;cursor:pointer;overflow:hidden}
+.av-btn .av{width:100%;height:100%;background:var(--avbg)}
+.desk-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.desk-head .desk-title{margin:0}
+.av-langs{position:absolute;left:0;top:0;z-index:2}
+.av-langs .av-btn{width:48px;height:48px}
+#view-langs{position:relative}
+.av-card{display:flex;align-items:center;gap:16px}
+.av-hello{margin:0;font:600 24px 'Newsreader',Georgia,serif}
+.av-stage.small{margin:0}
+.av-stage.small .av{width:96px;height:96px}
+.set-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.set-item{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}
+button.set-item:after{content:'›';float:right;margin-top:-30px;font-size:22px;color:var(--muted)}
+.set-item b{display:block;font:600 16px 'Archivo',sans-serif}
+.set-item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:default}
+.set-row select{height:40px;border-radius:8px;border:1px solid var(--chip-line);background:var(--surface);font:500 15px 'Archivo',sans-serif;padding:0 8px}
+.av .av-brows{transition:transform .3s}
+.av.g-look-l .av-pupils{animation:none;transform:translateX(-2.4px);transition:transform .25s}
+.av.g-look-r .av-pupils{animation:none;transform:translateX(2.4px);transition:transform .25s}
+.av.g-look-up .av-pupils{animation:none;transform:translateY(-2px);transition:transform .25s}
+.av.g-brows .av-brows{transform:translateY(-3px)}
+.av.g-nod .av-head{animation:avNod 1.1s ease-in-out}
+.av.g-tilt .av-head{animation:avTilt 1.2s ease-in-out}
+@keyframes avNod{25%,75%{transform:translateY(2px) rotate(0)}50%{transform:translateY(-1px)}}
+@keyframes avTilt{30%,70%{transform:rotate(-7deg)}}
 .av-stage{display:flex;justify-content:center;margin:6px 0 12px}
-.av-stage .av{width:150px;height:150px;background:var(--accent-soft);border-radius:50%;border:3px solid var(--surface);box-shadow:var(--lift)}
+.av-stage .av{width:150px;height:150px;background:var(--avbg);border-radius:50%;border:3px solid var(--surface);box-shadow:var(--lift)}
 .av-name{width:100%;height:46px;border:1px solid var(--chip-line);border-radius:10px;padding:0 12px;font:500 17px 'Archivo',sans-serif;background:var(--surface);color:var(--ink)}
 .av-row{margin-top:14px}.av-row .kicker{margin:0 0 6px}
 .av-sw{display:flex;gap:10px;flex-wrap:wrap}
@@ -674,11 +697,12 @@ body[data-mode=home] .modebar .mode-name{padding-right:56px}
 .chip-av[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .fb.with-av{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}
 .fb.with-av>*:not(.fb-av){grid-column:2}
-.fb-av{grid-row:1/span 6;width:36px;height:36px;border-radius:50%;background:var(--surface);overflow:hidden}
+.fb-av{grid-row:1/span 6;width:36px;height:36px;border-radius:50%;overflow:hidden}
+.fb-av .av,.q-av .av{background:var(--avbg)}
 .q.with-av{display:flex;gap:8px;align-items:center}
 .q-av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);overflow:hidden}
 #celAv{display:flex;justify-content:center;margin-bottom:-6px}
-#celAv .av{width:88px;height:88px;background:var(--accent-soft);border-radius:50%}
+#celAv .av{width:88px;height:88px;background:var(--avbg);border-radius:50%}
 .byline{margin:-4px 0 8px;font:600 13px 'Archivo',sans-serif;color:var(--muted)}
 .desk-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:6px -20px 0;padding:0 20px 14px;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .desk-rail::-webkit-scrollbar{display:none}
@@ -1777,7 +1801,7 @@ function drawHome() {
         <div class="folder-body"><p class="folder-meta">${has ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p></div></article>`;
   }
   const study = studyFolderHtml();
-  $('#homeBox').innerHTML = `<h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>
+  $('#homeBox').innerHTML = `<div class="desk-head"><h2 class="desk-title" ${uiAttr()}>${esc(ui().desk)}</h2>${typeof avBtnHtml === 'function' ? avBtnHtml(58) : ''}</div>
     ${continueHtml()}${deskProgressHtml()}
     <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}" ${uiAttr()}>${esc(t)}</button>`).join('')}</div>
     <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
@@ -2083,7 +2107,7 @@ $('#homeBox').addEventListener('click', e => {
 $('#goHome').addEventListener('click', () => {
   const m = modeOf(S.view);
   if (S.view === 'logros') { setView('home'); return; }
-  if (S.view === 'avatar') { setView(AV.from && AV.from !== 'avatar' ? AV.from : 'langs'); return; }
+  if (S.view === 'avatar') { if (AV.mode === 'edit' && avLoad() && !AV.first) { AV.mode = 'menu'; showAvatar(); return; } avBack(); return; }
   if (S.view === 'games') {
     if (GM.view) { gmLeave(); showGames(); window.scrollTo(0, 0); return; }
     if (GM.from === 'words') { S.listRoot = true; setView('list'); return; }
