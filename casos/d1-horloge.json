@@ -403,9 +403,40 @@
         ],
         "onFail": "M. Bouvier abre la caja del reloj y te enseña el mecanismo nuevo: «Réparer, mon ami. Pas voler».",
         "clue": "surprise",
-        "next": "s7"
+        "next": "s6p"
       },
       "art": "horlogerie"
+    },
+    {
+      "id": "s6p",
+      "place": "Horlogerie Bouvier",
+      "kind": "task",
+      "art": "horlogerie",
+      "intro": "Antes de llamar a Simone, repasas tu Carnet. Una acusación sin pruebas haría mucho daño a Théo.",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "L'horloge n'a pas été volée : elle a été emportée chez l'horloger.",
+        "answer": [
+          "camionnette",
+          "surprise"
+        ],
+        "options": [
+          "camionnette",
+          "surprise",
+          "cles",
+          "demenageurs",
+          "theo-hesite",
+          "theo-matin"
+        ],
+        "hint": "Busca dónde fue el reloj y por qué.",
+        "explain": "La furgoneta de Bouvier se llevó el reloj a las 7:30 y Théo lo manda arreglar por el cumpleaños de Mme Vial: no hay robo. Las llaves, los transportistas o las dudas de Théo no prueban adónde fue el reloj.",
+        "onFail": "Simone repasa el Carnet contigo: «Où est partie l'horloge, et pourquoi ? Le reste, ce sont des soupçons.»",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s7"
+      }
     },
     {
       "id": "s7",

@@ -428,7 +428,8 @@
           "prepositions"
         ],
         "onFail": "Josette señala con el cucurucho: «Là-bas ! La roseraie !».",
-        "next": "s7"
+        "next": "s7",
+        "clue": "roseraie"
       },
       "art": "kiosque"
     },
@@ -484,9 +485,38 @@
           "deduction"
         ],
         "onFail": "Simone corrige contigo cada casilla, despacio.",
-        "next": "s8"
+        "next": "s7p"
       },
       "art": "parc-lac"
+    },
+    {
+      "id": "s7p",
+      "place": "Parc de la Tête d'Or, au téléphone avec Simone",
+      "kind": "task",
+      "art": "parc-lac",
+      "intro": "Simone sigue al teléfono. «Bon. Le monsieur de Léo, on l'oublie ? Dis-moi tes deux indices.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Biscotte n'est pas partie avec le monsieur : elle a couru vers la roseraie.",
+        "answer": [
+          "pas-biscotte",
+          "roseraie"
+        ],
+        "options": [
+          "pas-biscotte",
+          "roseraie",
+          "onze-heures",
+          "velo"
+        ],
+        "hint": "Una pista descarta al perro de Léo; otra dice hacia dónde corrió Biscotte.",
+        "explain": "El perro que se fue con el señor llevaba collar rojo, así que no era Biscotte; y Josette la vio correr hacia la rosaleda. La hora o su afición por las bicis no dicen adónde fue.",
+        "onFail": "Simone te ayuda: «Le chien de Léo a un collier rouge… Et Josette, qu'est-ce qu'elle a vu ?»",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s8"
+      }
     },
     {
       "id": "s8",

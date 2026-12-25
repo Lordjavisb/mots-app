@@ -171,7 +171,7 @@
       "id": "s2",
       "place": "Agence Morel",
       "kind": "document",
-      "intro": "La empresa de las taquillas ha enviado, a regañadientes, el registro de aperturas de las taquillas afectadas. Todas siguen el mismo patrón; este es el de la 214, la última que vaciaron.",
+      "intro": "La empresa de las taquillas ha enviado, a regañadientes, el registro de aperturas de las taquillas afectadas. Todas siguen el mismo patrón: una apertura en modo mantenimiento entre las 2 y las 3 de la madrugada; este es el de la 214, la última que vaciaron.",
       "doc": {
         "type": "Journal d'ouverture, consigne 214",
         "text": "Ven. 14:32  Dépôt colis (code livreur Pli Express)\nVen. 14:32  SMS envoyé au destinataire\nSam. 02:11  Ouverture MODE MAINTENANCE (code TECH-07)\nSam. 02:12  Fermeture\nSam. 10:05  Ouverture code destinataire : casier vide (réclamation)"
@@ -200,7 +200,8 @@
           "prepositions"
         ],
         "onFail": "Simone traza una línea en el registro: «14 h 32… 10 h 05. Et au milieu, 2 h 11».",
-        "next": "s3"
+        "next": "s3",
+        "clue": "tech07"
       },
       "art": "agence"
     },
@@ -384,7 +385,8 @@
           "comprehension"
         ],
         "onFail": "Simone subraya «02 h 05 ronde niveau -1». «Il dit qu'il ne bouge jamais. Son propre cahier dit le contraire».",
-        "next": "s7"
+        "next": "s7",
+        "clue": "bruno-ronde"
       },
       "art": "agence"
     },
@@ -557,9 +559,40 @@
           "deduction"
         ],
         "onFail": "Simone corrige el tablero contigo. «Le retard de Samir est une fausse piste : les vols ont lieu à 2 h».",
-        "next": "s10"
+        "next": "s9p"
       },
       "art": "agence"
+    },
+    {
+      "id": "s9p",
+      "place": "Agence Morel, 9 h 30",
+      "kind": "task",
+      "art": "agence",
+      "intro": "Simone deja el rotulador. «Avant de l'accuser, il faut le placer au niveau -1 à l'heure des ouvertures.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Bruno Lefaure était au niveau -1 au moment des ouvertures.",
+        "answer": [
+          "tech07",
+          "bruno-ronde"
+        ],
+        "options": [
+          "tech07",
+          "bruno-ronde",
+          "bruno-pc",
+          "samir-retard",
+          "annonces",
+          "video"
+        ],
+        "hint": "Una pista da la hora de las aperturas; otra, dónde estaba Bruno a esa hora.",
+        "explain": "Las aperturas son entre las 2 y las 3, y la propia libro de incidencias de Bruno lo sitúa en el nivel -1 a las 2:05 esas noches. Su declaración dice lo contrario, la cámara rota solo explica por qué no hay imágenes y los anuncios apuntan a la reventa, no a su presencia.",
+        "onFail": "Simone pone las dos hojas juntas: «Entre 2 h et 3 h, les ouvertures. Et à 2 h 05… sa propre main courante.»",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s10"
+      }
     },
     {
       "id": "s10",

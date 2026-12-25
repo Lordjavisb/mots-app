@@ -102,8 +102,8 @@
       "es": "La carta escribe «coeur» sin ligadura; Lucien siempre componía «cœur»."
     },
     "retraite": {
-      "fr": "La lettre évoque la retraite de Marthe, qui a eu lieu début septembre 2025.",
-      "es": "La carta menciona la jubilación de Marthe, que fue a principios de septiembre de 2025."
+      "fr": "La lettre évoque la retraite de Marthe comme déjà passée.",
+      "es": "La carta menciona la jubilación de Marthe como algo ya pasado."
     },
     "carte": {
       "fr": "Carte d'adieu de l'atelier : « Pour ton départ, Marthe — septembre 2025 ».",
@@ -374,7 +374,8 @@
           "comprehension"
         ],
         "onFail": "Marthe pone el dedo en la fecha de la tarjeta: «Septembre. Pas mars».",
-        "next": "s6"
+        "next": "s6",
+        "clue": "carte"
       },
       "art": "salon"
     },
@@ -515,9 +516,40 @@
           "deduction"
         ],
         "onFail": "Simone corrige contigo: «Le déjeuner ne prouve pas le faux. Il prouve un mensonge. Ce n'est pas la même chose».",
-        "next": "s9"
+        "next": "s8p"
       },
       "art": "agence"
+    },
+    {
+      "id": "s8p",
+      "place": "Agence Morel, mercredi",
+      "kind": "task",
+      "art": "agence",
+      "intro": "Simone quiere el argumento central del informe. «Une seule chose compte pour le notaire : la date est-elle possible ?»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "La lettre n'a pas pu être écrite le 12 mars 2025.",
+        "answer": [
+          "retraite",
+          "carte"
+        ],
+        "options": [
+          "retraite",
+          "carte",
+          "coeur",
+          "machine",
+          "memoire",
+          "agenda"
+        ],
+        "hint": "La carta menciona algo que aún no había pasado en marzo.",
+        "explain": "La carta habla de la jubilación de Marthe, y la tarjeta de despedida prueba que fue en septiembre de 2025, seis meses después de la fecha de la carta. La ligadura, la máquina o la comida con Valmont son indicios; la fecha imposible es la prueba.",
+        "onFail": "Simone subraya una línea de la carta: «La retraite de Marthe… Et la carte dit : septembre 2025.»",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s9"
+      }
     },
     {
       "id": "s9",

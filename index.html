@@ -763,6 +763,12 @@ body[data-gm] #view-games>h2{display:none}
 .sl-btns .btn-ghost{font-size:17px}
 /* documento roto e intruso en los casos */
 .tiles-line.torn .tile,.torn + .tiles-pool .tile{border-radius:2px;background:#FBF7EC;font-family:'Newsreader',Georgia,serif;font-size:17px;clip-path:polygon(0 4%,7% 0,18% 5%,31% 1%,46% 4%,60% 0,74% 4%,88% 1%,100% 3%,100% 96%,90% 100%,77% 96%,63% 100%,49% 97%,34% 100%,20% 96%,8% 100%,0 97%);box-shadow:none;border-color:#E3D9C2;padding:12px 14px}
+.proof-claim .doc-text{font-size:19px}
+.proof-opts{display:grid;gap:8px;margin-top:8px}
+.pf{text-align:left;padding:12px 14px;border:1px solid var(--hair2);border-radius:12px;background:#FBF7EC;color:var(--ink);font:500 15px 'Archivo',sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.pf span{display:block}.pf small{display:inline-block;margin-top:6px;font:600 11px 'Archivo',sans-serif;color:var(--accent)}
+.pf[aria-pressed=true]{border:2px solid var(--accent);background:var(--accent-soft)}
+.pf.right{border:2px solid #2F7A50;background:#DCEFE3}.pf.wrong{border:2px solid var(--red);background:#F8DED9}
 .opts.intruder{display:grid;grid-template-columns:1fr;gap:8px}
 .opts.intruder .opt{border-style:dashed}
 </style>
@@ -3653,9 +3659,10 @@ function gateInit(g) {
   if (g.type === 'order' || g.type === 'ask') st.pool = shuffle((g.tiles || g.answer.split(' ')).map((w, id) => ({ id, w })));
   if (g.type === 'board') st.picks = {};
   if (g.type === 'spot') st.pick = null;
+  if (g.type === 'proof') { st.pf = []; st.pfOrder = shuffle([...g.options]); }
   return st;
 }
-const GATE_KICKER = { ask: 'Interrogatorio', spot: 'Contradicción', board: 'Deducción' };
+const GATE_KICKER = { ask: 'Interrogatorio', spot: 'Contradicción', board: 'Deducción', proof: 'Pruebas' };
 const GAME_KICKER = { sopa: 'Sopa de letras', cifra: 'Mensaje cifrado' };
 const askNorm = t => fold(String(t)).replace(/\s+([?!.,؟،])/g, '$1').replace(/\s+/g, ' ').trim();
 /* Frases de un documento para la prueba de contradicción: se conservan los saltos de línea */
@@ -3713,6 +3720,16 @@ function gateHtml(g) {
       return `<button type="button" class="tile${used ? ' used' : ''}" data-cp="${x.id}" ${cla()} ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
     }).join('');
     html += `${g.tr ? `<p class="l-source">${esc(g.tr)}</p>` : ''}<div class="tiles-line${g.tiles && g.type === 'order' ? ' steps' : ''}${g.torn ? ' torn' : ''}${checked ? ' ' + (st.result === 'ok' ? 'ok' : 'ko') : ''}" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}" aria-label="Tu orden">${built || `<span class="sub">${g.type === 'ask' ? 'Construye tu pregunta' : g.torn ? 'Toca los trozos en orden' : 'Toca las palabras en orden'}</span>`}</div>${checked && g.type === 'ask' ? '' : `<div class="tiles-pool" dir="${cl() === 'ar' ? 'rtl' : 'ltr'}">${pool}</div>`}`;
+  } else if (g.type === 'proof') {
+    const c = curCase(), have = curProg().clues || [];
+    html += `<article class="card doc proof-claim"><p class="kicker" style="margin-top:0">Hay que demostrar</p><p class="doc-text" ${cla()}>${tapText(g.claim)}</p></article>
+      <p class="sub">Elige ${g.answer.length === 2 ? 'las dos pistas' : `las ${g.answer.length} pistas`} que lo demuestran. ${st.pf.length}/${g.answer.length}</p>
+      <div class="proof-opts">${st.pfOrder.map(id => {
+        const cl0 = c.clues[id] || { fr: id }, on = st.pf.includes(id);
+        let cls = 'pf';
+        if (checked && g.answer.includes(id)) cls += ' right'; else if (checked && on) cls += ' wrong';
+        return `<button type="button" class="${cls}" data-pf="${esc(id)}" aria-pressed="${on}" ${checked ? 'disabled' : ''}><span ${cla()}>${esc(cl0.fr)}</span>${have.includes(id) ? '<small>En tu Carnet</small>' : ''}</button>`;
+      }).join('')}</div>`;
   } else if (g.type === 'game') {
     html += caseGameHtml(g, st);
   } else if (st.order) {
@@ -3740,11 +3757,12 @@ function gateHtml(g) {
     if (g.type === 'board') { if (!ok) html += `<div class="ans">${g.slots.map(sl => `${esc(sl.label)} <span ${cla()}>${esc(sl.answer)}</span>`).join('<br>')}</div>`; }
     else if (g.type === 'spot') { if (!ok) html += `<div class="ans">La frase era: «<span ${cla()}>${esc(g.answer)}</span>»</div>`; }
     else if (g.type === 'game') { /* el propio juego muestra la solución */ }
+    else if (g.type === 'proof') { if (!ok) html += `<div class="ans">Las pistas eran: ${g.answer.map(id => `«<span ${cla()}>${esc((curCase().clues[id] || {}).fr || id)}</span>»`).join(' y ')}</div>`; }
     else if (!ok || g.type === 'order') html += `<div class="ans">${g.type === 'ask' ? 'Pregunta correcta' : 'Respuesta'}: <span ${cla()}>${esc(g.answer)}</span></div>`;
     if (g.tr && g.type !== 'order') html += `<div class="why es-tr">«${esc(g.tr)}»</div>`;
     if (g.explain) html += `<div class="why">${esc(g.explain)}</div>`;
     if (!ok && g.onFail) html += `<div class="why case-detour">${esc(g.onFail)}</div>`;
-    if (TTS && !g.tiles && g.type !== 'board' && g.type !== 'spot' && g.type !== 'game') html += sayAnswerHtml('data-csayans');
+    if (TTS && !g.tiles && !['board', 'spot', 'game', 'proof'].includes(g.type)) html += sayAnswerHtml('data-csayans');
     html += '</div><button type="button" class="btn-primary" data-cact="next">Continuar</button>';
   }
   return html + '</div>';
@@ -3770,6 +3788,9 @@ function checkGate() {
   if (g.type === 'spot') {
     if (st.pick === null) return;
     st.result = spotList(sc, g)[st.pick] === g.answer.trim() ? 'ok' : 'ko';
+  } else if (g.type === 'proof') {
+    if (st.pf.length < g.answer.length) { showToast(`Elige ${g.answer.length} pistas.`, null, null, 2000); return; }
+    st.result = st.pf.length === g.answer.length && g.answer.every(id => st.pf.includes(id)) ? 'ok' : 'ko';
   } else if (g.type === 'board') {
     if (g.slots.some((_, i) => !st.picks[i])) { showToast('Completa todas las casillas del tablero.', null, null, 2000); return; }
     st.result = g.slots.every((sl, i) => st.picks[i] === sl.answer) ? 'ok' : 'ko';
@@ -3793,13 +3814,13 @@ function checkGate() {
     st.result = grade(v, { answer: g.answer, accept: g.accept || [], _id: 'case/' + C.cur + '/' + sc.id });
   }
   if (st.result === 'ko') {
-    const given = g.type === 'ask' ? askBuilt(st) : g.type === 'spot' ? spotList(sc, g)[st.pick] : g.type === 'board' ? g.slots.map((sl, i) => st.picks[i]).join(' / ')
+    const given = g.type === 'proof' ? st.pf.map(id => (curCase().clues[id] || {}).fr || id).join(' / ') : g.type === 'ask' ? askBuilt(st) : g.type === 'spot' ? spotList(sc, g)[st.pick] : g.type === 'board' ? g.slots.map((sl, i) => st.picks[i]).join(' / ')
       : g.type === 'order' ? st.built.map(id => st.pool.find(x => x.id === id).w).join(g.tiles ? ' → ' : ' ') : (st.order ? st.choice : st.typed);
     queueCaseReview(sc, g);
     setCaseProg(C.cur, p => {
       p.fails++;
       p.mistakes = (p.mistakes || []).filter(m => m.scene !== sc.id);
-      p.mistakes.push({ scene: sc.id, prompt: g.prompt, sentence: g.sentence || '', answer: g.type === 'board' ? g.slots.map(sl => sl.answer).join(' / ') : g.answer, explain: g.explain || '', given });
+      p.mistakes.push({ scene: sc.id, prompt: g.prompt, sentence: g.sentence || g.claim || '', answer: g.type === 'proof' ? g.answer.map(id => (curCase().clues[id] || {}).fr || id).join(' / ') : g.type === 'board' ? g.slots.map(sl => sl.answer).join(' / ') : g.answer, explain: g.explain || '', given });
       return p;
     });
   }
@@ -3808,7 +3829,7 @@ function checkGate() {
 }
 /* Una puerta fallada entra en el repaso espaciado de Mots como un ejercicio más, con su texto de contexto */
 function caseExercise(sc, g) {
-  if (g.type === 'spot' || g.type === 'board' || g.type === 'game') return null;
+  if (['spot', 'board', 'game', 'proof'].includes(g.type)) return null;
   if (g.type === 'ask') {
     const id = cl() + '-caso/' + C.cur + '/' + sc.id;
     const ex = { type: 'order', answer: g.answer, prompt: g.prompt + ' (construye la pregunta)' };
@@ -4421,6 +4442,15 @@ $('#caseBox').addEventListener('click', e => {
     return;
   }
   if (t.dataset.bslot !== undefined) { if (C.gate && C.gate.result === null) { const sl = curScene().gate.slots[+t.dataset.bslot]; C.gate.picks[+t.dataset.bslot] = sl.options[+t.dataset.bopt]; renderCases(); } return; }
+  if (t.dataset.pf !== undefined) {
+    if (C.gate && C.gate.result === null) {
+      const id = t.dataset.pf, g = curScene().gate, st = C.gate;
+      if (st.pf.includes(id)) st.pf = st.pf.filter(x => x !== id);
+      else { st.pf.push(id); if (st.pf.length > g.answer.length) st.pf.shift(); }
+      renderCases();
+    }
+    return;
+  }
   if (t.dataset.copt !== undefined) { if (C.gate && C.gate.result === null) { C.gate.choice = C.gate.order[+t.dataset.copt]; renderCases(); } return; }
   if (t.dataset.cp !== undefined) { if (C.gate && C.gate.result === null) { C.gate.built.push(+t.dataset.cp); renderCases(); } return; }
   if (t.dataset.cb !== undefined) { if (C.gate && C.gate.result === null) { C.gate.built = C.gate.built.filter(id => id !== +t.dataset.cb); renderCases(); } return; }

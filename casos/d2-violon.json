@@ -647,9 +647,40 @@
           "deduction"
         ],
         "onFail": "Simone corrige la pizarra en silencio y luego te explica cada casilla. «Demain, on vérifie tout ça en face de lui».",
-        "next": "s11"
+        "next": "s10p"
       },
       "art": "agence"
+    },
+    {
+      "id": "s10p",
+      "place": "Agence Morel, mardi soir",
+      "kind": "task",
+      "art": "agence",
+      "intro": "Simone señala la tercera casilla del tablero. «D'accord pour la clé. Mais il faut le prouver avec ce qu'on a.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Le voleur a pu entrer avec une copie de la clé de Clara pendant que l'entrée des artistes n'était pas surveillée.",
+        "answer": [
+          "hugo-cle",
+          "paul-ment"
+        ],
+        "options": [
+          "hugo-cle",
+          "paul-ment",
+          "rumeur-julien",
+          "roses",
+          "julien-alibi",
+          "carte"
+        ],
+        "hint": "Una pista explica la llave; otra, por qué nadie lo vio entrar.",
+        "explain": "Hugo tuvo la llave de Clara el sábado, tiempo de sobra para copiarla, y el vigilante dejó la entrada de 21:41 a 22:16. El rumor sobre Julien, las rosas o la tarjeta del lutier no explican cómo se entró en el camerino.",
+        "onFail": "Simone tacha dos pistas: «La rumeur et les roses ne prouvent rien. La clé, et l'entrée vide : voilà.»",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s11"
+      }
     },
     {
       "id": "s11",
