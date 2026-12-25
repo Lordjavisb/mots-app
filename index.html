@@ -16,6 +16,19 @@
 :root{--ground:#DDE1D9;--surface:#FCFDFB;--ink:#1B2333;--muted:#596170;--line:#D3D8D0;--accent:#1F3F94;--accent-soft:#E3E8F4;--chip-line:#BFC6BD;--seg:#DFE3DC;--pen:#1F3F94;--mark:#F4DB3A;--mark-soft:#FBF0A6;--red:#B8322A;--river:#A9BFCF;--rule:#1B2333;--hair:rgba(27,35,51,.09);--hair2:rgba(27,35,51,.16);--lift:0 1px 2px rgba(27,35,51,.07),0 8px 22px rgba(27,35,51,.09)}
 :root[data-lang="ar"]{--accent-soft:#E3EEE8}
 *{box-sizing:border-box}
+.scene-art{margin:0 0 14px;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--ground);box-shadow:var(--lift)}
+.scene-art img{display:block;width:100%;height:100%;object-fit:cover}
+.dialog .line.past{opacity:.62}
+.dialog .line.fresh{animation:vnIn .22s ease-out}
+@keyframes vnIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vn-next{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:14px 0 0;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 15px 'Archivo',sans-serif;cursor:pointer;text-align:left}
+.vn-next .vn-count{margin-left:auto;font-weight:500;opacity:.7}
+.vn-arrow{animation:vnNudge 1.2s ease-in-out infinite}
+@keyframes vnNudge{50%{transform:translateX(3px)}}
+.vn-all{display:block;margin:8px auto 0;font-size:14px}
+@media (prefers-reduced-motion:reduce){.dialog .line.fresh,.vn-arrow{animation:none}}
+/* Pestañas de nivel: ocupan todo el ancho, la carpeta no redondea las esquinas superiores */
+.tfolder:has(.tf-tabs.levels) .folder-body{border-top-left-radius:0;border-top-right-radius:0}
 /* Casos en árabe */
 #caseBox [lang="ar"],#homeBox [lang="ar"],.wpop [lang="ar"]{font-family:'Amiri',serif;line-height:1.85}
 #caseBox :is(.doc-text,.line>p,.qa .q,.qa .a,.clues li>span,.pub-body,.pub-head,.l-sentence,.ch-title,.u-title,.une-title,.som-title,.np-title)[lang="ar"]{font-size:23px}
@@ -3586,11 +3599,21 @@ function caseTop() {
       <button type="button" class="btn-link" data-cact="notebook" aria-expanded="${C.notebookOpen}"><span ${uiAttr()}>${esc(ui().inv.carnet)}</span> (${n})</button>
     </div>${C.notebookOpen ? notebookHtml() : ''}`;
 }
+/* Diálogo por pasos, como en un videojuego: una intervención cada vez */
+function revealCount(sc) {
+  const k = C.cur + '/' + sc.id, p = curProg();
+  const started = (C.gate && C.gate.result !== null) || ((p.asked && p.asked[sc.id]) || []).length;
+  if (started) return sc.lines.length;
+  C.reveal = C.reveal || {};
+  return Math.min(sc.lines.length, C.reveal[k] || 1);
+}
 function sceneHtml(sc) {
   const c = curCase(), p = curProg();
   const intro = sc.needsClue && !hasClue(sc.needsClue) && sc.introNoClue ? sc.introNoClue : sc.intro;
   if (sc.gate && !C.gate) C.gate = gateInit(sc.gate);
   let html = sc.chapter ? `<div class="chapter"><p class="ch-title" ${cla()}>${esc(sc.chapter.title)}</p>${sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
+  const art = sc.art || (c.art && c.art[sc.place]);
+  if (art) html += `<figure class="scene-art"><img src="${esc(/^(https?:|\/)/.test(art) ? art : casesDir() + art)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></figure>`;
   html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
   if (sc.kind === 'article') return html + articleHtml(sc);
   let gateReady = true;
@@ -3616,11 +3639,19 @@ function sceneHtml(sc) {
   if (sc.lines) {
     const hideText = sc.listenOnly && !(C.gate && C.gate.result !== null);
     if (hideText) html += '<p class="sub case-tip">Solo se oye: escucha cada intervención (puedes repetirla). El texto aparece al contestar.</p>';
-    html += `<article class="card dialog">${sc.lines.map((l, i) => {
+    const n = hideText ? sc.lines.length : revealCount(sc), more = n < sc.lines.length;
+    html += `<article class="card dialog${more ? ' vn' : ''}">${sc.lines.slice(0, n).map((l, i) => {
       const ch = c.characters[l.who] || { name: l.who };
       const same = i > 0 && sc.lines[i - 1].who === l.who;
-      return `<div class="line${same ? ' cont' : ''}">${same ? '' : `<div class="who">${esc(ch.name)}${ch.role ? ` <span class="sub">· ${esc(ch.role)}</span>` : ''}</div>`}<p ${cla()}>${hideText ? '<span class="sub">· · ·</span>' : tapText(l.fr)} <button type="button" class="say-mini" data-csay="${i}" aria-label="Escuchar">${SPEAKER}</button></p></div>`;
+      return `<div class="line${same ? ' cont' : ''}${i === n - 1 && C.justRevealed ? ' fresh' : ''}${more && i < n - 1 ? ' past' : ''}">${same ? '' : `<div class="who">${esc(ch.name)}${ch.role ? ` <span class="sub">· ${esc(ch.role)}</span>` : ''}</div>`}<p ${cla()}>${hideText ? '<span class="sub">· · ·</span>' : tapText(l.fr)} <button type="button" class="say-mini" data-csay="${i}" aria-label="Escuchar">${SPEAKER}</button></p></div>`;
     }).join('')}`;
+    if (more) {
+      html += `<button type="button" class="vn-next" data-vn="next" aria-label="Siguiente intervención"><span>Toca para continuar</span><span class="vn-count">${n} / ${sc.lines.length}</span><span class="vn-arrow" aria-hidden="true">▸</span></button>
+        <button type="button" class="btn-link vn-all" data-vn="all">Ver toda la conversación</button></article>`;
+      C.justRevealed = false;
+      return html;
+    }
+    C.justRevealed = false;
     if (sc.questions) {
       const asked = (p.asked && p.asked[sc.id]) || [];
       html += `<p class="kicker">Tus preguntas</p><div class="qs">${sc.questions.map((q, i) => asked.includes(i)
@@ -3866,6 +3897,17 @@ $('#caseBox').addEventListener('click', e => {
     setCaseProg(C.cur, p => { p.asked = p.asked || {}; p.asked[sc.id] = [...new Set([...(p.asked[sc.id] || []), i])]; return p; });
     if (q.clue) addClue(q.clue);
     renderCases();
+    return;
+  }
+  if (t.dataset.vn) {
+    const sc = curScene(), k = C.cur + '/' + sc.id;
+    C.reveal = C.reveal || {};
+    C.reveal[k] = t.dataset.vn === 'all' ? sc.lines.length : revealCount(sc) + 1;
+    C.justRevealed = t.dataset.vn !== 'all';
+    renderCases();
+    const last = $('#caseBox .line.fresh') || $('#caseBox .dialog .line:last-of-type');
+    const nx = $('#caseBox .vn-next') || $('#caseBox .qs, #caseBox .gate, #caseBox [data-cact=go]');
+    (nx || last) && (nx || last).scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return;
   }
   if (t.dataset.bslot !== undefined) { if (C.gate && C.gate.result === null) { const sl = curScene().gate.slots[+t.dataset.bslot]; C.gate.picks[+t.dataset.bslot] = sl.options[+t.dataset.bopt]; renderCases(); } return; }
