@@ -48,6 +48,36 @@
 .map-head .wk-sub{margin-top:1px;font-size:11px;white-space:nowrap}
 .map-head .wk-bars{flex:1;min-width:0;height:34px;margin-top:0;gap:3px}
 .map-head .wk-col span{font-size:9px;line-height:10px}
+.th-link{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:4px 0;border:0;background:none;color:var(--pen);font:600 13px 'Archivo',sans-serif;cursor:pointer;text-align:left}
+.th-link svg{flex:none}
+.l-top{display:flex;align-items:center;gap:10px}
+.l-top .th-link{margin:0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.l-top .l-top-r{margin-left:auto}
+.th-fb{display:flex}
+.th-sheet .dsheet-head{gap:10px}
+.th-sheet .dsheet-head strong{margin-right:auto}
+.th-fiche p{font-size:16px;line-height:1.55;margin:10px 0 0}
+.th-title{font:600 26px/1.15 'Newsreader',Georgia,serif;margin:4px 0 4px}
+.th-fiche h4{font:600 17px 'Archivo',sans-serif;margin:18px 0 0}
+.th-t{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:1.05em}
+.th-t[lang="ar"]{font-family:'Amiri',serif;font-style:normal;font-size:1.25em}
+.th-tip{background:var(--mark-soft);padding:10px 12px;border-radius:10px}
+.th-warn{background:#FBEAE3;padding:10px 12px;border-radius:10px}
+.th-ex{margin-top:10px;padding:8px 12px;background:var(--surface);border-left:3px solid var(--pen);border-radius:0 10px 10px 0}
+.th-ex p{margin:0}
+.th-ex p[lang="ar"]{font-family:'Amiri',serif;font-size:22px;text-align:right}
+.th-ex .th-es{font-size:14px;color:var(--muted);margin-top:2px}
+.th-table-wrap{overflow-x:auto;margin-top:10px}
+.th-table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border-radius:10px;overflow:hidden}
+.th-table th,.th-table td{padding:7px 10px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+.th-table th{font:600 13px 'Archivo',sans-serif;color:var(--muted);background:var(--ground)}
+.th-see{display:flex;flex-direction:column}
+.th-q{width:100%;min-height:46px;margin:10px 0 4px;padding:0 14px;border:1px solid var(--hair2);border-radius:12px;background:var(--surface);font:16px 'Archivo',sans-serif;color:var(--ink)}
+.th-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.th-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 14px;border:0;border-radius:12px;background:var(--surface);box-shadow:var(--lift);text-align:left;cursor:pointer;color:var(--ink)}
+.th-it{font:600 17px 'Newsreader',Georgia,serif}
+.th-it[lang="ar"]{font-family:'Amiri',serif;font-size:20px;align-self:stretch;text-align:right}
+.th-is{font-size:13px;color:var(--muted)}
 /* Casos en árabe */
 #caseBox [lang="ar"],#homeBox [lang="ar"],.wpop [lang="ar"]{font-family:'Amiri',serif;line-height:1.85}
 #caseBox :is(.doc-text,.line>p,.qa .q,.qa .a,.clues li>span,.pub-body,.pub-head,.l-sentence,.ch-title,.u-title,.une-title,.som-title,.np-title)[lang="ar"]{font-size:23px}
@@ -678,10 +708,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
     <div id="lessonBox" style="margin-top:8px"></div>
   </section>
 
+  <section id="view-theory" class="hidden" aria-label="Teoría">
+    <h2 data-title="theory">Teoría</h2>
+    <div id="theoryBox" style="margin-top:8px"></div>
+  </section>
+
   <section id="view-cases" class="hidden" aria-label="Casos">
     <h2 data-title="cases">Casos</h2>
     <div id="caseBox" style="margin-top:8px"></div>
   </section>
+</div>
+
+<div id="thSheet" class="dsheet th-sheet" hidden>
+  <div class="dsheet-backdrop" data-th-close></div>
+  <div class="dsheet-panel" role="dialog" aria-modal="true" aria-labelledby="thTitle">
+    <div class="dsheet-head"><button type="button" class="btn-link" id="thBack" hidden>← Atrás</button><strong id="thTitle">Teoría</strong><button type="button" class="btn-link" id="thClose" data-th-close>Volver</button></div>
+    <div id="thBody"></div>
+  </div>
 </div>
 
 <div id="dictSheet" class="dsheet" hidden>
@@ -1281,6 +1324,7 @@ function setLang(code) {
 }
 function setView(v) {
   closeWordPop();
+  closeTheory();
   if (v === 'cases' && !ui().cases) v = 'home';
   closeDict();
   S.view = v;
@@ -1291,7 +1335,7 @@ function setView(v) {
   document.body.dataset.mode = mode;
   if (v !== 'list') S.listRoot = false;
   S.reviewFrom = null;
-  ['langs', 'home', 'search', 'list', 'review', 'lessons', 'cases'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
+  ['langs', 'home', 'search', 'list', 'review', 'lessons', 'theory', 'cases'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
   if (mode === 'inv' || mode === 'study') saveLast(mode);
   renderNav();
   if (v === 'langs') renderLangs();
@@ -1299,6 +1343,7 @@ function setView(v) {
   if (v === 'list') renderList();
   if (v === 'review') startReview();
   if (v === 'lessons') showLessons();
+  if (v === 'theory') showTheory();
   if (v === 'cases') showCases();
   updateLessonReturn();
   window.scrollTo(0, 0);
@@ -1312,13 +1357,13 @@ const LANG_UI = {
     name: 'Français', rtl: false, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
     doors: { inv: "L'enquête", study: 'La formation' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
-    study: { lessons: 'Parcours', review: 'Révisions', search: 'Mots' }
+    study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots' }
   },
   ar: {
     name: 'العربية', rtl: true, cases: 'casos-ar/index.json', city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
     doors: { inv: 'التحقيق', study: 'الدراسة' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
-    study: { lessons: 'المسار', review: 'المراجعة', search: 'الكلمات' }
+    study: { lessons: 'المسار', theory: 'القواعد', review: 'المراجعة', search: 'الكلمات' }
   }
 };
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
@@ -1338,7 +1383,8 @@ const NAV_ICONS = {
   plan: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   lessons: '<path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2V5z"/><path d="M4 20a2 2 0 0 0 2 1h14v-3"/>',
   review: '<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v12"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  theory: '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>'
 };
 function navBtn(key, label, attrs, cur) {
   return `<button type="button" ${attrs}${cur ? ' aria-current="page"' : ''}>
@@ -1352,7 +1398,7 @@ function renderNav() {
     box.innerHTML = ['case', 'carnet', 'registre', 'plan'].map(t => navBtn(t, ui().inv[t], `data-view="cases" data-tab="${t}"`, C.tab === t)).join('');
   } else if (mode === 'study') {
     const cur = S.view === 'list' ? 'search' : S.view;
-    box.innerHTML = ['lessons', 'review', 'search'].map(v => navBtn(v, ui().study[v], `data-view="${v}"`, cur === v)).join('');
+    box.innerHTML = ['lessons', 'theory', 'review', 'search'].map(v => navBtn(v, ui().study[v], `data-view="${v}"`, cur === v)).join('');
   } else box.innerHTML = '';
   $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mi libreta' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
   document.querySelectorAll('[data-title]').forEach(h => {
@@ -2115,6 +2161,7 @@ async function ensureLessons(box) {
 }
 async function showLessons() {
   const box = $('#lessonBox');
+  ensureTheory(S.lang).then(() => { if (S.view === 'lessons' && L.phase !== 'list') renderLessons(); });
   try {
     await ensureLessons(box);
   } catch (err) {
@@ -2183,7 +2230,8 @@ function nextExercise() {
 
 function lessonTop() {
   const counter = L.phase === 'ex' ? `${L.ei + 1} / ${curLesson().exercises.length}` : '';
-  return `<div class="l-top"><span class="l-top-r"><span class="tag">${counter}</span>${L.phase === 'ex' || L.phase === 'intro' ? `<button type="button" class="icon-btn" data-act="lookup" aria-label="Buscar una palabra en el diccionario"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>` : ''}</span></div>`;
+  const th = (L.phase === 'ex' || L.phase === 'intro') ? lessonFiche() : null;
+  return `<div class="l-top">${th ? `<button type="button" class="th-link" data-theory="${esc(th.id)}">${BOOK} Teoría: ${esc(th.title)}</button>` : ''}<span class="l-top-r"><span class="tag">${counter}</span>${L.phase === 'ex' || L.phase === 'intro' ? `<button type="button" class="icon-btn" data-act="lookup" aria-label="Buscar una palabra en el diccionario"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>` : ''}</span></div>`;
 }
 function optionsHtml(ex, checked) {
   return `<div class="opts" role="group" aria-label="Opciones">${L.order.map((o, i) => {
@@ -2282,6 +2330,8 @@ function feedbackHtml(ex) {
   }
   if (r === 'ok' && L.overridden) html += '<div class="why">Tu respuesta queda guardada como válida para este ejercicio.</div>';
   if (canSayAnswer(ex)) html += sayAnswerHtml('data-say-ans');
+  const th = r !== 'ok' ? lessonFiche() : null;
+  if (th) html += `<button type="button" class="th-link th-fb" data-theory="${esc(th.id)}">${BOOK} Repasar la teoría: ${esc(th.title)}</button>`;
   return html + '</div>';
 }
 function actionHtml(ex) {
@@ -3212,11 +3262,11 @@ $('#lessonBox').addEventListener('click', e => {
 function updateLessonReturn() {
   const b = $('#lessonReturn');
   if (['home', 'langs'].includes(S.view) || (S.view === 'list' && S.listRoot)) { b.hidden = true; return; }
-  const active = typeof L !== 'undefined' && L.lesson && (L.phase === 'ex' || L.phase === 'intro');
-  const caseOn = typeof C !== 'undefined' && caseActive();
+  const active = typeof L !== 'undefined' && L.lesson && (L.phase === 'ex' || L.phase === 'intro') && L.course === S.lang;
+  const caseOn = typeof C !== 'undefined' && caseActive() && (C.lang || 'fr') === S.lang;
   b.dataset.to = active ? 'lessons' : 'cases';
   if (!active && caseOn && S.view !== 'cases') {
-    b.innerHTML = `<span>Caso en curso: <strong lang="fr">${esc(curCase().title)}</strong></span><span class="lr-go">Volver</span>`;
+    b.innerHTML = `<span>Caso en curso: <strong ${cla()}>${esc(curCase().title)}</strong></span><span class="lr-go">Volver</span>`;
     b.hidden = false;
     return;
   }
@@ -3258,6 +3308,7 @@ const caseEntry = id => C.index && C.index.districts.flatMap(d => d.cases).find(
 const caseLocked = k => (k.requires || []).some(r => !((loadCases().progress[r] || {}).best));
 
 async function showCases() {
+  ensureTheory(S.lang).then(() => { if (S.view === 'cases' && C.tab === 'case') renderCases(); });
   const box = $('#caseBox');
   if (!C.index) {
     box.innerHTML = '<p class="msg">Cargando casos…</p>';
@@ -3418,6 +3469,8 @@ function gateHtml(g) {
       ${checked ? '' : `<div class="acc" role="group" aria-label="Letras francesas">${ACCENTS.map(c => `<button type="button" data-cacc="${c}" aria-label="Insertar ${c}">${c}</button>`).join('')}</div>`}</form>`;
   }
   if (checked && g.type === 'ask') html += askReplyHtml(g, st);
+  const thc = ficheForTags(g.tags, cl());
+  if (thc) html += `<button type="button" class="th-link" data-theory="${esc(thc.id)}" data-th-lang="${cl()}">${BOOK} Teoría: ${esc(thc.title)}</button>`;
   if (!checked) {
     const helper = curCase().helper || (curCase().role === 'detective' ? 'Simone' : 'Karim');
     html += st.hint && g.hint ? `<div class="fb warn"><strong>${esc(helper)}</strong><div class="why">${esc(g.hint)}</div></div>` : (g.hint ? `<button type="button" class="override" data-cact="hint">Pedir una pista a ${esc(helper)}</button>` : '');
@@ -3618,6 +3671,116 @@ function caseTop() {
       <button type="button" class="btn-link" data-cact="notebook" aria-expanded="${C.notebookOpen}"><span ${uiAttr()}>${esc(ui().inv.carnet)}</span> (${n})</button>
     </div>${C.notebookOpen ? notebookHtml() : ''}`;
 }
+/* ---------- Teoría: fichas por nivel, consultables desde cualquier ejercicio ---------- */
+const BOOK = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/></svg>';
+const TH = { data: {}, stack: [], q: '' };
+async function ensureTheory(lang) {
+  lang = lang || S.lang;
+  if (TH.data[lang]) return TH.data[lang];
+  try { const r = await fetch('teoria/' + lang + '.json'); if (r.ok) TH.data[lang] = await r.json(); } catch (e) { /* sin conexión */ }
+  return TH.data[lang] || null;
+}
+const ficheById = (id, lang) => { const d = TH.data[lang || S.lang]; return d ? d.fiches.find(f => f.id === id) : null; };
+function lessonFiche() {
+  const d = TH.data[L.course];
+  if (!d || !L.unit || !L.lesson || L.idx === 'control') return null;
+  const key = L.unit.id + '/' + L.lesson.id;
+  return d.fiches.find(f => (f.lessons || []).includes(key)) || null;
+}
+function ficheForTags(tags, lang) {
+  const d = TH.data[lang || S.lang];
+  if (!d || !tags) return null;
+  for (const t of tags) { const f = d.fiches.find(x => (x.tags || []).includes(t)); if (f) return f; }
+  return null;
+}
+/* Formato de los textos: **negrita** y `palabra del idioma estudiado` */
+function thText(t, lang) {
+  const la = lang === 'ar' ? 'lang="ar" dir="rtl"' : `lang="${lang}"`;
+  return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, `<span class="th-t" ${la}>$1</span>`);
+}
+function ficheHtml(f, lang) {
+  const la = lang === 'ar' ? 'lang="ar" dir="rtl"' : `lang="${lang}"`;
+  const body = (f.body || []).map(b => {
+    const [k, a, c] = b;
+    if (k === 'p') return `<p>${thText(a, lang)}</p>`;
+    if (k === 'h') return `<h4>${thText(a, lang)}</h4>`;
+    if (k === 'tip') return `<p class="th-tip">${thText(a, lang)}</p>`;
+    if (k === 'warn') return `<p class="th-warn"><b>Ojo:</b> ${thText(a, lang)}</p>`;
+    if (k === 'ex') return `<div class="th-ex"><p ${la}>${esc(a)} ${TTS ? `<button type="button" class="say-mini" data-th-say="${esc(a)}" aria-label="Escuchar">${SPEAKER}</button>` : ''}</p>${c ? `<p class="th-es">${esc(c)}</p>` : ''}</div>`;
+    if (k === 'table') return `<div class="th-table-wrap"><table class="th-table">${a.map((row, i) => `<tr>${row.map(cell => i === 0 ? `<th>${thText(cell, lang)}</th>` : `<td>${thText(cell, lang)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    return '';
+  }).join('');
+  const see = (f.see || []).map(id => ficheById(id, lang)).filter(Boolean);
+  return `<article class="th-fiche"><p class="kicker" style="margin-top:0">${esc(f.level)}${f.sub ? ' · ' + esc(f.sub) : ''}</p><h3 class="th-title" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</h3>${body}
+    ${see.length ? `<p class="kicker">Ver también</p><div class="th-see">${see.map(x => `<button type="button" class="th-link" data-theory="${esc(x.id)}" data-th-lang="${lang}">${BOOK} ${esc(x.title)}</button>`).join('')}</div>` : ''}</article>`;
+}
+async function openTheory(id, lang, push) {
+  lang = lang || S.lang;
+  await ensureTheory(lang);
+  const f = ficheById(id, lang);
+  if (!f) return;
+  if (!push) TH.stack = [];
+  TH.stack.push({ id, lang });
+  closeWordPop();
+  $('#thBody').innerHTML = ficheHtml(f, lang);
+  $('#thBack').hidden = TH.stack.length < 2;
+  const sh = $('#thSheet');
+  if (sh.hidden) { sh.hidden = false; document.body.classList.add('sheet-open'); }
+  $('#thSheet .dsheet-panel').scrollTop = 0;
+}
+function closeTheory() {
+  const sh = $('#thSheet');
+  if (sh.hidden) return;
+  sh.hidden = true; TH.stack = [];
+  document.body.classList.remove('sheet-open');
+}
+$('#thSheet').addEventListener('click', e => {
+  if (e.target.closest('[data-th-close]')) { closeTheory(); return; }
+  const sp = e.target.closest('[data-th-say]');
+  if (sp) { speak(sp.dataset.thSay, false, (TH.stack[TH.stack.length - 1] || {}).lang || S.lang); return; }
+});
+$('#thBack').addEventListener('click', () => {
+  TH.stack.pop();
+  const top = TH.stack.pop();
+  if (top) openTheory(top.id, top.lang, true);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-theory]');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  openTheory(b.dataset.theory, b.dataset.thLang || (S.view === 'lessons' ? L.course : S.lang), !!b.closest('#thSheet'));
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTheory(); });
+/* Índice de la gramática: fichas por nivel, con buscador */
+async function showTheory() {
+  const box = $('#theoryBox');
+  if (TH.qLang !== S.lang) { TH.q = ''; TH.qLang = S.lang; }
+  box.innerHTML = '<p class="msg">Cargando…</p>';
+  const d = await ensureTheory(S.lang);
+  if (!d) { box.innerHTML = '<p class="msg">No se pudo cargar la teoría. Comprueba la conexión.</p>'; return; }
+  drawTheory();
+}
+function drawTheory() {
+  const d = TH.data[S.lang], box = $('#theoryBox');
+  if (!d) return;
+  const q = fold(TH.q.trim());
+  const levels = [...new Set(d.fiches.map(f => f.level))];
+  const hit = f => !q || fold(f.title + ' ' + (f.sub || '') + ' ' + (f.keywords || '')).includes(q);
+  const groups = levels.map(lv => {
+    const fs = d.fiches.filter(f => f.level === lv && hit(f));
+    return fs.length ? `<p class="kicker">${esc(lv)}${d.levels && d.levels[lv] ? ' · ' + esc(d.levels[lv]) : ''}</p><div class="th-list">${fs.map(f => `<button type="button" class="th-item" data-theory="${esc(f.id)}"><span class="th-it" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</span><span class="th-is">${esc(f.sub || '')}</span></button>`).join('')}</div>` : '';
+  }).join('');
+  box.innerHTML = `<p class="sub" style="margin-top:0">Fichas de teoría por nivel. También puedes abrirlas desde cada ejercicio con el enlace «Teoría».</p>
+    <input type="search" id="thQ" class="th-q" placeholder="Buscar: subjuntivo, artículo, pasado…" value="${esc(TH.q)}" aria-label="Buscar en la teoría">
+    ${groups || '<p class="msg">Ninguna ficha coincide con la búsqueda.</p>'}`;
+}
+document.addEventListener('input', e => {
+  if (e.target.id !== 'thQ') return;
+  TH.q = e.target.value;
+  const pos = e.target.selectionStart;
+  drawTheory();
+  const i = $('#thQ'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (err) { /* sin selección */ }
+});
 /* Ilustraciones de escena: art/<clave>.svg (dibujos planos). Para cambiar una por una imagen
    generada con IA basta con subir art/<clave>.webp y anotar aquí su extensión. */
 const ART_EXT = {};
