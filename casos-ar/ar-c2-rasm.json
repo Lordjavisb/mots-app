@@ -1,0 +1,627 @@
+{
+  "id": "ar-c2-rasm",
+  "lang": "ar",
+  "level": "A2",
+  "district": "jabal-amman",
+  "role": "periodista",
+  "title": "رَسْمُ شارِعِ الرَّيْنبو",
+  "premise": "En la calle Rainbow, en Yabal Amán, había en una pared un gran mural de casas antiguas llenas de gatos. Esta mañana la pared está blanca y en internet todos culpan a la municipalidad, la Amana de Amán (أَمانَةُ عَمّانَ). Laila quiere saber qué ha pasado antes de publicar una sola línea.",
+  "grammarTags": [
+    "mudari3",
+    "nafy-mudari3",
+    "an-mansub",
+    "tafdil"
+  ],
+  "start": "s1",
+  "compose": [
+    "s7"
+  ],
+  "helper": "Laila",
+  "labels": {
+    "kicker": "صحيفة الصباح · noticia breve",
+    "headline": "Titular de la noticia",
+    "facts": "¿Qué publicas?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y respeta lo que te han pedido.",
+    "button": "Publicar",
+    "done": "Publicada",
+    "published": "Tu noticia"
+  },
+  "characters": {
+    "laila": {
+      "name": "ليلى حدّاد",
+      "role": "Redactora jefe",
+      "register": "tu",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "abufadi": {
+      "name": "أَبو فادي",
+      "role": "Florista de la calle",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "hani": {
+      "name": "هاني",
+      "role": "Empleado de la Amana",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 0.95,
+        "voice": 1
+      }
+    },
+    "rania": {
+      "name": "رانِيَة",
+      "role": "Pintora",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    }
+  },
+  "clues": {
+    "isha3a": {
+      "fr": "النّاسُ يَكْتُبونَ: الأَمانَةُ مَسَحَتِ الرَّسْمَ.",
+      "es": "La gente escribe que la Amana borró el dibujo."
+    },
+    "layl": {
+      "fr": "أَمْسِ لَيْلًا رَأى أَبو فادي امْرَأَةً وَرَجُلًا مَعَ دِهانٍ أَبْيَضَ.",
+      "es": "Anoche Abu Fadi vio a una mujer y a un hombre con pintura blanca."
+    },
+    "idhn": {
+      "fr": "الأَمانَةُ لا تَمْسَحُ الرُّسومَ في هٰذا الشّارِعِ: الفَنّانونَ عِنْدَهُمْ إِذْنٌ.",
+      "es": "La Amana no borra los dibujos de esta calle: los artistas tienen permiso."
+    },
+    "mihrajan": {
+      "fr": "رانِيَةُ تُريدُ أَنْ تَرْسُمَ رَسْمًا أَكْبَرَ لِمِهْرَجانِ يَوْمِ الجُمُعَةِ.",
+      "es": "Rania quiere pintar un dibujo más grande para el festival del viernes."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "صحيفة الصباح · la redacción",
+      "kind": "dialogue",
+      "art": "sabah",
+      "intro": "Lunes, 9:00. Laila tiene el móvil en la mano y el ceño fruncido.",
+      "lines": [
+        {
+          "who": "laila",
+          "fr": "صَباحَ الخَيْرِ! في شارِعِ الرَّيْنبو كانَ رَسْمٌ كَبيرٌ عَلى جِدارٍ."
+        },
+        {
+          "who": "laila",
+          "fr": "اليَوْمَ الجِدارُ أَبْيَضُ. النّاسُ يَكْتُبونَ: الأَمانَةُ مَسَحَتِ الرَّسْمَ."
+        },
+        {
+          "who": "laila",
+          "fr": "أُريدُ أَنْ نَعْرِفَ الحَقيقَةَ قَبْلَ أَنْ نَكْتُبَ أَيَّ شَيْءٍ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "ماذا يَكْتُبُ النّاسُ؟",
+        "answer": "الأَمانَةُ مَسَحَتِ الرَّسْمَ",
+        "options": [
+          "الأَمانَةُ مَسَحَتِ الرَّسْمَ",
+          "الرَّسّامَةُ باعَتِ الرَّسْمَ",
+          "المَطَرُ مَسَحَ الرَّسْمَ"
+        ],
+        "hint": "Escucha la segunda frase de Laila: «النّاسُ يَكْتُبونَ…».",
+        "explain": "«النّاسُ يَكْتُبونَ»: la gente escribe (presente, «ellos»). Lo que escriben es un rumor: que la Amana, la municipalidad, borró (مَسَحَتْ) el dibujo. Ante el artículo, مَسَحَتْ pasa a مَسَحَتِ.",
+        "tags": [
+          "comprehension",
+          "mudari3"
+        ],
+        "onFail": "Laila te enseña el móvil: «الأَمانَةُ مَسَحَتِ الرَّسْمَ!», dicen todos.",
+        "clue": "isha3a",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "صحيفة الصباح · en el móvil de Laila",
+      "kind": "document",
+      "art": "sabah",
+      "intro": "Laila te pasa el móvil. El mensaje más compartido de la mañana dice así.",
+      "doc": {
+        "type": "مَنْشورٌ عَلى الإِنْتَرْنِتِ",
+        "text": "رَسْمُ القِطَطِ في شارِعِ الرَّيْنبو اخْتَفى!\nكانَ أَجْمَلَ رَسْمٍ في عَمّانَ.\nالأَمانَةُ لا تُحِبُّ الفَنَّ."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase del mensaje.",
+        "sentence": "كانَ الرَّسْمُ ___ رَسْمٍ في عَمّانَ.",
+        "answer": "أَجْمَلَ",
+        "options": [
+          "أَجْمَلَ",
+          "أَقْدَمَ",
+          "أَصْغَرَ",
+          "جَميلًا"
+        ],
+        "tr": "Era el dibujo más bonito de Amán.",
+        "hint": "Busca la segunda línea del mensaje.",
+        "explain": "«أَجْمَلَ رَسْمٍ»: أَفْعَلُ + nombre indeterminado en genitivo es superlativo, «el dibujo más bonito». Tras كانَ el atributo va en acusativo, y أَفْعَلُ no lleva tanwīn: أَجْمَلَ.",
+        "tags": [
+          "tafdil"
+        ],
+        "fiche": "ar-comparativo",
+        "onFail": "Laila lee en voz alta: «أَجْمَلَ رَسْمٍ في عَمّانَ».",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "جَبَلُ عَمّانَ · la floristería de la calle",
+      "kind": "dialogue",
+      "art": "fleuriste",
+      "intro": "Enfrente de la pared blanca, Abu Fadi riega cubos de rosas y jazmines. Lleva treinta años en la calle.",
+      "lines": [
+        {
+          "who": "abufadi",
+          "fr": "أَنا أَفْتَحُ المَحَلَّ كُلَّ يَوْمٍ في السّاعَةِ الثّامِنَةِ."
+        },
+        {
+          "who": "abufadi",
+          "fr": "وَأَمْسِ أَغْلَقْتُ المَحَلَّ في السّاعَةِ الحادِيَةَ عَشْرَةَ لَيْلًا."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale qué vio anoche.",
+        "tiles": [
+          "ماذا",
+          "رَأَيْتَ",
+          "أَمْسِ",
+          "؟",
+          "أَيْنَ",
+          "هَلْ"
+        ],
+        "answer": "ماذا رَأَيْتَ أَمْسِ؟",
+        "accept": [
+          "ماذا رَأَيْتَ؟",
+          "أَمْسِ ماذا رَأَيْتَ؟"
+        ],
+        "reply": {
+          "who": "abufadi",
+          "fr": "رَأَيْتُ امْرَأَةً وَرَجُلًا مَعَ دِهانٍ أَبْيَضَ. كانا يَضْحَكانِ. لَمْ أَرَ سَيّارَةَ الأَمانَةِ."
+        },
+        "wrong": [
+          {
+            "match": "هَلْ رَأَيْتَ أَمْسِ؟",
+            "fr": "… نَعَمْ، رَأَيْتُ."
+          }
+        ],
+        "confused": "عَفْوًا؟ لا أَفْهَمُ السُّؤالَ.",
+        "hint": "Quieres saber qué: «ماذا» + verbo.",
+        "explain": "«ماذا» pregunta por una cosa delante de un verbo: «ماذا رَأَيْتَ؟», ¿qué viste? Con «هَلْ» solo te contesta sí o no.",
+        "tags": [
+          "asila",
+          "madi"
+        ],
+        "onFail": "Abu Fadi te mira sin entender. Le preguntas con «ماذا» y te lo cuenta.",
+        "clue": "layl",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "جَبَلُ عَمّانَ · oficina de la Amana",
+      "kind": "dialogue",
+      "art": "bureau",
+      "intro": "En la oficina de la Amana del barrio, Hani, un empleado joven, ya ha visto el mensaje. Está harto.",
+      "lines": [
+        {
+          "who": "hani",
+          "fr": "الأَمانَةُ لا تَمْسَحُ الرُّسومَ في هٰذا الشّارِعِ. الفَنّانونَ عِنْدَهُمْ إِذْنٌ مِنّا."
+        },
+        {
+          "who": "hani",
+          "fr": "وَأَمْسِ لَمْ يَعْمَلْ أَحَدٌ مِنّا هُناكَ. أَنا مُتَأَكِّدٌ."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "الأَمانَةُ ___ تَمْسَحُ الرُّسومَ في هٰذا الشّارِعِ.",
+        "answer": "لا",
+        "options": [
+          "لا",
+          "لَمْ",
+          "لَنْ",
+          "لَيْسَ"
+        ],
+        "tr": "La Amana no borra los dibujos de esta calle.",
+        "hint": "El verbo está en presente.",
+        "explain": "Presente negado: لا + verbo, que no cambia: «لا تَمْسَحُ». لَمْ va con el pasado, لَنْ con el futuro y لَيْسَ con las frases sin verbo.",
+        "tags": [
+          "nafy-mudari3"
+        ],
+        "onFail": "Hani lo repite: «الأَمانَةُ لا تَمْسَحُ الرُّسومَ».",
+        "clue": "idhn",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "جَبَلُ عَمّانَ · un café de la calle Rainbow",
+      "kind": "dialogue",
+      "art": "qahwa",
+      "intro": "Abu Fadi te ha dicho dónde desayuna la pintora del mural. Rania tiene pintura blanca en las manos y, antes de que preguntes nada, se ríe.",
+      "lines": [
+        {
+          "who": "rania",
+          "fr": "نَعَمْ، أَنا مَسَحْتُ الرَّسْمَ، مَعَ أَخي."
+        },
+        {
+          "who": "rania",
+          "fr": "أَنا لَسْتُ حَزينَةً، أَنا سَعيدَةٌ! أُريدُ أَنْ أَرْسُمَ رَسْمًا جَديدًا، أَكْبَرَ وَأَجْمَلَ، لِمِهْرَجانِ الشّارِعِ يَوْمَ الجُمُعَةِ."
+        },
+        {
+          "who": "rania",
+          "fr": "سَأَرْسُمُ قَوْسَ قُزَحٍ كَبيرًا فَوْقَ جِبالِ عَمّانَ… لٰكِنْ شَكْلُ الرَّسْمِ سِرٌّ! لا أُريدُ أَنْ تَكْتُبوا عَنْ شَكْلِهِ قَبْلَ الجُمُعَةِ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "لِماذا مَسَحَتْ رانِيَةُ الرَّسْمَ؟",
+        "answer": "لِأَنَّها تُريدُ أَنْ تَرْسُمَ رَسْمًا أَكْبَرَ",
+        "options": [
+          "لِأَنَّها تُريدُ أَنْ تَرْسُمَ رَسْمًا أَكْبَرَ",
+          "لِأَنَّ الأَمانَةَ طَلَبَتْ ذٰلِكَ",
+          "لِأَنَّها لا تُحِبُّ القِطَطَ"
+        ],
+        "hint": "Escucha la segunda frase de Rania: «أُريدُ أَنْ…».",
+        "explain": "«أُريدُ أَنْ أَرْسُمَ رَسْمًا جَديدًا، أَكْبَرَ وَأَجْمَلَ»: quiere pintar uno nuevo, más grande y más bonito. Tras أَنْ, el verbo acaba en -a: أَرْسُمَ, y contado por otra persona, تَرْسُمَ.",
+        "tags": [
+          "an-mansub",
+          "tafdil"
+        ],
+        "onFail": "Rania abre los brazos: «أَكْبَرَ! أَكْبَرَ وَأَجْمَلَ!».",
+        "clue": "mihrajan",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "صحيفة الصباح",
+      "kind": "document",
+      "art": "sabah",
+      "intro": "De vuelta en la redacción, repasas tus notas antes de escribir.",
+      "doc": {
+        "type": "مُلاحَظاتي",
+        "text": "الجِدارُ أَبْيَضُ اليَوْمَ. الأَمانَةُ مَسَحَتِ الرَّسْمَ. رانِيَةُ تَرْسُمُ رَسْمًا جَديدًا يَوْمَ الجُمُعَةِ."
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de tus notas ya sabes que es falsa?",
+        "answer": "الأَمانَةُ مَسَحَتِ الرَّسْمَ.",
+        "hint": "¿Quién borró el dibujo, según su propia autora?",
+        "explain": "Rania lo dice ella misma: «أَنا مَسَحْتُ الرَّسْمَ». Lo de la Amana era un rumor de internet: Hani lo desmiente, y Abu Fadi no vio ningún coche de la Amana.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Laila señala la línea: «مَنْ مَسَحَ الرَّسْمَ؟ رانِيَةُ، لا الأَمانَةُ».",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "صحيفة الصباح",
+      "kind": "task",
+      "art": "sabah",
+      "intro": "Empiezas la noticia con lo esencial.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la primera frase de tu noticia.",
+        "answer": "الرَّسّامَةُ مَسَحَتْ رَسْمَها القَديمَ.",
+        "hint": "Sujeto, verbo, qué y cómo era.",
+        "explain": "«الرَّسّامَةُ مَسَحَتْ رَسْمَها القَديمَ»: la pintora borró su dibujo antiguo. El adjetivo va detrás y concuerda en caso y en determinación: رَسْمَها القَديمَ (el posesivo -ها hace definido al nombre).",
+        "tags": [
+          "madi"
+        ],
+        "onFail": "Laila ordena las palabras: «الرَّسّامَةُ… مَسَحَتْ… رَسْمَها… القَديمَ».",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "صحيفة الصباح · 11:30",
+      "kind": "article",
+      "art": "sabah",
+      "intro": "Falta el titular y elegir qué publicas.",
+      "headline": {
+        "answer": "الأَمانَةُ لَمْ تَمْسَحْ رَسْمَ شارِعِ الرَّيْنبو",
+        "accept": [
+          "لَمْ تَمْسَحِ الأَمانَةُ رَسْمَ شارِعِ الرَّيْنبو"
+        ],
+        "tiles": [
+          "الأَمانَةُ",
+          "لَمْ",
+          "تَمْسَحْ",
+          "رَسْمَ",
+          "شارِعِ",
+          "الرَّيْنبو"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "الرَّسّامَةُ رانِيَةُ مَسَحَتِ الرَّسْمَ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "يَوْمَ الجُمُعَةِ رَسْمٌ جَديدٌ في مِهْرَجانِ الشّارِعِ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "هاني، مِنَ الأَمانَةِ: «لا نَمْسَحُ الرُّسومَ في هٰذا الشّارِعِ».",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "الرَّسْمُ الجَديدُ: قَوْسُ قُزَحٍ كَبيرٌ فَوْقَ جِبالِ عَمّانَ.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "الأَمانَةُ لا تُحِبُّ الفَنَّ.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "El viernes por la tarde la calle Rainbow está llena de gente. Rania, subida a una escalera, da los últimos toques a su mural nuevo, mucho más grande que el anterior.",
+    "discreet": "Tu noticia no desvelaba cómo iba a ser. Cuando da la última pincelada, Rania te busca entre la gente y te da las gracias con la mano llena de pintura.",
+    "indiscreet": "Tu noticia contaba cómo iba a ser el mural nuevo. Media ciudad ya lo sabía antes de verlo, y Rania, dolida, no te saluda. Laila: «صَحيحٌ… لٰكِنْ طَلَبَتْ مِنّا أَلّا نَكْتُبَ عَنْ شَكْلِهِ» (era verdad, pero nos pidió que no lo contáramos).",
+    "rumour": "Además, la noticia repetía que a la Amana no le gusta el arte. Hani llama a la redacción, muy enfadado, para pedir una rectificación.",
+    "ifClue": {}
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "رَسْمٌ",
+        "dibujo, pintura; mural"
+      ],
+      [
+        "جِدارِيَّةٌ",
+        "mural"
+      ],
+      [
+        "جِدارٌ",
+        "pared, muro"
+      ],
+      [
+        "أَبْيَضُ",
+        "blanco"
+      ],
+      [
+        "مَسَحَ",
+        "borrar"
+      ],
+      [
+        "رَسَمَ",
+        "dibujar, pintar"
+      ],
+      [
+        "دِهانٌ",
+        "pintura (para paredes)"
+      ],
+      [
+        "رَسّامَةٌ",
+        "pintora"
+      ],
+      [
+        "إِذْنٌ",
+        "permiso"
+      ],
+      [
+        "مِهْرَجانٌ",
+        "festival"
+      ],
+      [
+        "سِرٌّ",
+        "secreto"
+      ],
+      [
+        "أَجْمَلُ",
+        "más bonito"
+      ],
+      [
+        "أَكْبَرُ",
+        "más grande"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "مَسَحَتِ",
+      "borró (ella)",
+      "مَسَحَ"
+    ],
+    [
+      "مَسَحْتُ",
+      "borré",
+      "مَسَحَ"
+    ],
+    [
+      "تَمْسَحُ",
+      "borra (ella)",
+      "مَسَحَ"
+    ],
+    [
+      "تَمْسَحْ",
+      "(no) borró (ella), yusivo tras لَمْ",
+      "مَسَحَ"
+    ],
+    [
+      "اخْتَفى",
+      "desapareció",
+      "اِخْتَفى"
+    ],
+    [
+      "دِهانٍ",
+      "pintura (de paredes)",
+      "دِهان"
+    ],
+    [
+      "رَأَيْتُ",
+      "vi",
+      "رَأى"
+    ],
+    [
+      "أَرَ",
+      "vi (tras لَمْ)",
+      "رَأى"
+    ],
+    [
+      "رَأَيْتَ",
+      "viste",
+      "رَأى"
+    ],
+    [
+      "يَضْحَكانِ",
+      "se reían (los dos)",
+      "ضَحِكَ"
+    ],
+    [
+      "كانا",
+      "estaban (los dos)",
+      "كانَ"
+    ],
+    [
+      "إِذْنٌ",
+      "permiso",
+      "إِذْن"
+    ],
+    [
+      "مِهْرَجانِ",
+      "festival",
+      "مِهْرَجان"
+    ],
+    [
+      "سَطْحِ",
+      "tejado, azotea",
+      "سَطْح"
+    ],
+    [
+      "قِطَطًا",
+      "gatos",
+      "قِطّ"
+    ],
+    [
+      "القِطَطِ",
+      "los gatos",
+      "قِطّ"
+    ],
+    [
+      "حَزينَةً",
+      "triste",
+      "حَزين"
+    ],
+    [
+      "الأَمانَةُ",
+      "la Amana (municipalidad de Amán)",
+      "أَمانَة"
+    ],
+    [
+      "مُتَأَكِّدٌ",
+      "seguro",
+      "مُتَأَكِّد"
+    ],
+    [
+      "المَحَلَّ",
+      "la tienda",
+      "مَحَلّ"
+    ],
+    [
+      "الرَّسّامَةُ",
+      "la pintora",
+      "رَسّامَة"
+    ],
+    [
+      "أَغْلَقْتُ",
+      "cerré",
+      "أَغْلَقَ"
+    ],
+    [
+      "أَرْسُمَ",
+      "pintar (tras أَنْ)",
+      "رَسَمَ"
+    ],
+    [
+      "سَأَرْسُمُ",
+      "pintaré",
+      "رَسَمَ"
+    ],
+    [
+      "تَرْسُمَ",
+      "pinte, pintar (tras أَنْ)",
+      "رَسَمَ"
+    ],
+    [
+      "تَكْتُبوا",
+      "escribáis (tras أَنْ)",
+      "كَتَبَ"
+    ],
+    [
+      "أَحَدٌ",
+      "nadie (con negación)",
+      "أَحَد"
+    ],
+    [
+      "امْرَأَةً",
+      "una mujer",
+      "امْرَأَة"
+    ],
+    [
+      "أَخي",
+      "mi hermano",
+      "أَخ"
+    ],
+    [
+      "قَوْسَ قُزَحٍ",
+      "arcoíris",
+      "قَوْسُ قُزَح"
+    ],
+    [
+      "شَكْلُ",
+      "forma, aspecto",
+      "شَكْل"
+    ],
+    [
+      "شَكْلِهِ",
+      "su forma",
+      "شَكْل"
+    ],
+    [
+      "سَعيدَةٌ",
+      "contenta, feliz",
+      "سَعيد"
+    ],
+    [
+      "جِبالِ",
+      "montes, colinas",
+      "جَبَل"
+    ]
+  ]
+}

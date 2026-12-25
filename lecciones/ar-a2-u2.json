@@ -1,0 +1,575 @@
+{
+ "id": "ar-a2-u2",
+ "lang": "ar",
+ "level": "A2",
+ "title": "La vida en la ciudad",
+ "description": "El presente, su negación, querer y poder, los plurales rotos más frecuentes y el comparativo.",
+ "region": "Jerash",
+ "theme": "medina",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "El presente",
+   "focus": "Conjugar verbos regulares en presente",
+   "intro": "El presente se forma con prefijos (y a veces sufijos) alrededor de la raíz. Con كَتَبَ: أَكْتُبُ (escribo), تَكْتُبُ (escribes, a un hombre), تَكْتُبينَ (escribes, a una mujer), يَكْتُبُ (escribe, él), تَكْتُبُ (escribe, ella), نَكْتُبُ (escribimos), تَكْتُبونَ (escribís), يَكْتُبونَ (escriben). «Tú» masculino y «ella» comparten forma: تَكْتُبُ. La vocal del medio depende del verbo: يَكْتُبُ, يَشْرَبُ, يَجْلِسُ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "أَكْتُبُ",
+       "escribo"
+      ],
+      [
+       "نَكْتُبُ",
+       "escribimos"
+      ],
+      [
+       "يَكْتُبونَ",
+       "escriben"
+      ],
+      [
+       "تَكْتُبينَ",
+       "escribes (a una mujer)"
+      ],
+      [
+       "يَكْتُبُ",
+       "escribe (él)"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "أَنا ___ الشّايَ كُلَّ صَباحٍ.",
+     "options": [
+      "أَشْرَبُ",
+      "يَشْرَبُ",
+      "نَشْرَبُ",
+      "تَشْرَبينَ"
+     ],
+     "answer": "أَشْرَبُ",
+     "tr": "Bebo té cada mañana.",
+     "explain": "Con «yo» el prefijo es أَ: أَشْرَبُ."
+    },
+    {
+     "type": "gap",
+     "sentence": "هِيَ ___ في مَدْرَسَةٍ.",
+     "options": [
+      "تَعْمَلُ",
+      "يَعْمَلُ",
+      "أَعْمَلُ",
+      "يَعْمَلونَ"
+     ],
+     "answer": "تَعْمَلُ",
+     "tr": "Ella trabaja en una escuela.",
+     "explain": "Con «ella» el prefijo es تَـ, igual que con «tú» masculino."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «نَذْهَبُ»?",
+     "options": [
+      "vamos",
+      "voy",
+      "van",
+      "vas"
+     ],
+     "answer": "vamos",
+     "explain": "El prefijo نَـ es «nosotros»."
+    },
+    {
+     "type": "order",
+     "answer": "يَدْرُسونَ في الجامِعَةِ",
+     "tr": "Estudian en la universidad.",
+     "accept": [
+      "في الجامِعَةِ يَدْرُسونَ"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "تَسْكُنينَ في عَمّانَ",
+     "options": [
+      "تَسْكُنينَ في عَمّانَ",
+      "تَسْكُنُ في عَمّانَ",
+      "نَسْكُنُ في عَمّانَ",
+      "يَسْكُنونَ في عَمّانَ"
+     ],
+     "tr": "Vives en Amán (a una mujer)."
+    },
+    {
+     "type": "gap",
+     "sentence": "يا سارَةُ، هَلْ أَنْتِ ___ القَهْوَةَ؟",
+     "options": [
+      "تَشْرَبينَ",
+      "تَشْرَبُ",
+      "يَشْرَبُ",
+      "أَشْرَبُ"
+     ],
+     "answer": "تَشْرَبينَ",
+     "tr": "Sara, ¿tomas café?",
+     "explain": "Sara es una mujer: «tú» femenino lleva ـينَ: تَشْرَبينَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el presente de «ذَهَبَ» con «él»?",
+     "options": [
+      "يَذْهَبُ",
+      "ذَهَبَ",
+      "تَذْهَبُ",
+      "أَذْهَبُ"
+     ],
+     "answer": "يَذْهَبُ",
+     "explain": "يَـ es el prefijo de «él»; ذَهَبَ es el pasado."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "No: la negación del presente",
+   "focus": "Decir lo que no pasa o no se hace",
+   "intro": "Para negar el presente basta لا delante del verbo, que no cambia: لا أَعْرِفُ (no sé), لا يَعْمَلُ اليَوْمَ (hoy no trabaja). Cada tiempo tiene su negación: لَمْ + yusivo para el pasado (لَمْ أَذْهَبْ), لَنْ + subjuntivo para el futuro (لَنْ أَذْهَبَ) y لَيْسَ para las frases sin verbo (لَيْسَ هُنا).",
+   "exercises": [
+    {
+     "type": "gap",
+     "sentence": "أَنا ___ أَعْرِفُ الطَّريقَ.",
+     "options": [
+      "لا",
+      "لَمْ",
+      "لَنْ",
+      "لَيْسَ"
+     ],
+     "answer": "لا",
+     "tr": "No conozco el camino.",
+     "explain": "Presente negado: لا + verbo, sin cambios."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لا نَفْهَمُ»?",
+     "options": [
+      "no entendemos",
+      "no entendimos",
+      "no entenderemos",
+      "entendemos"
+     ],
+     "answer": "no entendemos"
+    },
+    {
+     "type": "gap",
+     "sentence": "المَطْعَمُ ___ يَفْتَحُ أَبْوابَهُ يَوْمَ الجُمُعَةِ.",
+     "options": [
+      "لا",
+      "لَمْ",
+      "لَيْسَ",
+      "لَنْ"
+     ],
+     "answer": "لا",
+     "tr": "El restaurante no abre los viernes.",
+     "explain": "Es una costumbre, en presente: لا يَفْتَحُ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué negación completa «هُوَ ___ في البَيْتِ»?",
+     "options": [
+      "لَيْسَ",
+      "لا",
+      "لَمْ",
+      "لَنْ"
+     ],
+     "answer": "لَيْسَ",
+     "explain": "Sin verbo, se niega con لَيْسَ: هُوَ لَيْسَ في البَيْتِ."
+    },
+    {
+     "type": "order",
+     "answer": "لا أَشْرَبُ القَهْوَةَ في المَساءِ",
+     "tr": "No tomo café por la tarde-noche.",
+     "accept": [
+      "في المَساءِ لا أَشْرَبُ القَهْوَةَ"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "لا يَسْكُنونَ هُنا",
+     "options": [
+      "لا يَسْكُنونَ هُنا",
+      "لَمْ يَسْكُنوا هُنا",
+      "لَنْ يَسْكُنوا هُنا",
+      "يَسْكُنونَ هُنا"
+     ],
+     "tr": "No viven aquí."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "لا أَعْرِفُ",
+       "no sé"
+      ],
+      [
+       "لَمْ أَعْرِفْ",
+       "no supe"
+      ],
+      [
+       "لَنْ أَعْرِفَ",
+       "no sabré"
+      ],
+      [
+       "لَسْتُ طالِبًا",
+       "no soy estudiante"
+      ],
+      [
+       "لا تَعْرِفينَ",
+       "no sabes (a una mujer)"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «Tareq no trabaja hoy»?",
+     "options": [
+      "طارِقٌ لا يَعْمَلُ اليَوْمَ",
+      "طارِقٌ لَنْ يَعْمَلَ غَدًا",
+      "طارِقٌ يَعْمَلُ اليَوْمَ",
+      "طارِقٌ لَمْ يَعْمَلْ أَمْسِ"
+     ],
+     "answer": "طارِقٌ لا يَعْمَلُ اليَوْمَ",
+     "explain": "Presente + لا. Las otras frases hablan de mañana, de ayer o son afirmativas."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Querer y poder",
+   "focus": "Decir lo que quieres o puedes hacer",
+   "intro": "Detrás de أُريدُ (quiero) y أَسْتَطيعُ (puedo) va أَنْ + presente terminado en -a (el subjuntivo): أُريدُ أَنْ أَشْرَبَ شايًا (quiero tomar un té), لا أَسْتَطيعُ أَنْ أَنامَ (no puedo dormir). Si cambia el sujeto, cambia el segundo verbo: أُريدُ أَنْ تَكْتُبَ (quiero que escribas). أُريدُ lleva u en el prefijo: أُريدُ, تُريدُ, تُريدينَ, يُريدُ, نُريدُ.",
+   "exercises": [
+    {
+     "type": "gap",
+     "sentence": "أُريدُ أَنْ ___ القَهْوَةَ.",
+     "options": [
+      "أَشْرَبَ",
+      "أَشْرَبُ",
+      "شَرِبْتُ",
+      "يَشْرَبُ"
+     ],
+     "answer": "أَشْرَبَ",
+     "tr": "Quiero tomar café.",
+     "explain": "Tras أَنْ el verbo termina en -a: أَشْرَبَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لا أَسْتَطيعُ أَنْ أَنامَ»?",
+     "options": [
+      "No puedo dormir.",
+      "No quiero dormir.",
+      "No dormí.",
+      "No dormiré."
+     ],
+     "answer": "No puedo dormir."
+    },
+    {
+     "type": "gap",
+     "sentence": "يا سامي، هَلْ ___ أَنْ تَذْهَبَ مَعَنا؟",
+     "options": [
+      "تُريدُ",
+      "تَريدُ",
+      "تُريدينَ",
+      "تُريدَ"
+     ],
+     "answer": "تُريدُ",
+     "tr": "Sami, ¿quieres venir con nosotros?",
+     "explain": "Sami es un hombre: تُريدُ, con u en el prefijo (nunca *تَريدُ) y con -u, porque no va detrás de أَنْ."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "أُريدُ",
+       "quiero"
+      ],
+      [
+       "تُريدينَ",
+       "quieres (a una mujer)"
+      ],
+      [
+       "نُريدُ",
+       "queremos"
+      ],
+      [
+       "أَسْتَطيعُ",
+       "puedo"
+      ],
+      [
+       "يَسْتَطيعُ",
+       "puede (él)"
+      ]
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "نُريدُ أَنْ نَزورَ جَرَشَ",
+     "tr": "Queremos visitar Jerash."
+    },
+    {
+     "type": "listen",
+     "answer": "تَسْتَطيعُ أَنْ تَكْتُبَ هُنا",
+     "options": [
+      "تَسْتَطيعُ أَنْ تَكْتُبَ هُنا",
+      "أَسْتَطيعُ أَنْ أَكْتُبَ هُنا",
+      "لا تَسْتَطيعُ أَنْ تَكْتُبَ هُنا",
+      "تُريدُ أَنْ تَكْتُبَ هُنا"
+     ],
+     "tr": "Puedes escribir aquí."
+    },
+    {
+     "type": "gap",
+     "sentence": "هِيَ تُريدُ أَنْ ___ في المَكْتَبَةِ.",
+     "options": [
+      "تَعْمَلَ",
+      "تَعْمَلُ",
+      "يَعْمَلونَ",
+      "عَمِلَتْ"
+     ],
+     "answer": "تَعْمَلَ",
+     "tr": "Ella quiere trabajar en la biblioteca.",
+     "explain": "Mismo sujeto, «ella»: تَـ… y -a tras أَنْ: تَعْمَلَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «Quiero que escribas la carta»?",
+     "options": [
+      "أُريدُ أَنْ تَكْتُبَ الرِّسالَةَ",
+      "أُريدُ أَنْ أَكْتُبَ الرِّسالَةَ",
+      "تُريدُ أَنْ تَكْتُبَ الرِّسالَةَ",
+      "أُريدُ الرِّسالَةَ"
+     ],
+     "answer": "أُريدُ أَنْ تَكْتُبَ الرِّسالَةَ",
+     "explain": "Quien quiere soy yo (أُريدُ) y quien escribe eres tú (تَكْتُبَ)."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Plurales rotos",
+   "focus": "Reconocer y usar los plurales más frecuentes",
+   "intro": "Muchos plurales árabes cambian la forma interior de la palabra: كِتاب → كُتُب (libros), بَيْت → بُيوت (casas), وَلَد → أَوْلاد (niños, hijos), شارِع → شَوارِع (calles), مَدينَة → مُدُن (ciudades), صَديق → أَصْدِقاء (amigos), قَلَم → أَقْلام (bolígrafos). Se aprenden con cada palabra. Con plurales que no son de personas (cosas, animales), el adjetivo y el demostrativo van en femenino singular: هٰذِهِ البُيوتُ قَديمَةٌ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "كُتُب",
+       "libros"
+      ],
+      [
+       "بُيوت",
+       "casas"
+      ],
+      [
+       "أَوْلاد",
+       "niños, hijos"
+      ],
+      [
+       "شَوارِع",
+       "calles"
+      ],
+      [
+       "مُدُن",
+       "ciudades"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el plural de «قَلَم» (bolígrafo)?",
+     "options": [
+      "أَقْلام",
+      "قَلَمات",
+      "قُلوم",
+      "قَلَمونَ"
+     ],
+     "answer": "أَقْلام",
+     "explain": "قَلَم → أَقْلام, como وَلَد → أَوْلاد."
+    },
+    {
+     "type": "gap",
+     "sentence": "في عَمّانَ ___ كَثيرَةٌ.",
+     "options": [
+      "شَوارِعُ",
+      "شارِعٌ",
+      "مَدينَةٌ",
+      "قَلَمٌ"
+     ],
+     "answer": "شَوارِعُ",
+     "tr": "En Amán hay muchas calles.",
+     "explain": "Plural de cosas → adjetivo en femenino singular: كَثيرَةٌ. شَوارِعُ no lleva tanwīn."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué frase es correcta?",
+     "options": [
+      "هٰذِهِ الكُتُبُ جَديدَةٌ",
+      "هٰذا الكُتُبُ جَديدٌ",
+      "هٰؤُلاءِ الكُتُبُ جَديدَةٌ",
+      "هٰذِهِ الكُتُبُ جَديدونَ"
+     ],
+     "answer": "هٰذِهِ الكُتُبُ جَديدَةٌ",
+     "explain": "Plural de cosas: demostrativo y adjetivo en femenino singular."
+    },
+    {
+     "type": "order",
+     "answer": "أَصْدِقائي يَدْرُسونَ في الجامِعَةِ",
+     "tr": "Mis amigos estudian en la universidad.",
+     "accept": [
+      "أَصْدِقائي في الجامِعَةِ يَدْرُسونَ"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "بُيوتُ هٰذا الشّارِعِ قَديمَةٌ",
+     "options": [
+      "بُيوتُ هٰذا الشّارِعِ قَديمَةٌ",
+      "بَيْتُ هٰذا الشّارِعِ قَديمٌ",
+      "بُيوتُ هٰذا الشّارِعِ جَديدَةٌ",
+      "شَوارِعُ هٰذِهِ المَدينَةِ قَديمَةٌ"
+     ],
+     "tr": "Las casas de esta calle son antiguas."
+    },
+    {
+     "type": "gap",
+     "sentence": "عِنْدي ثَلاثَةُ ___.",
+     "options": [
+      "أَوْلادٍ",
+      "وَلَدٌ",
+      "أَوْلادٌ",
+      "الأَوْلادُ"
+     ],
+     "answer": "أَوْلادٍ",
+     "tr": "Tengo tres hijos.",
+     "explain": "Del 3 al 10, el nombre va en plural y en genitivo: ثَلاثَةُ أَوْلادٍ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el singular de «مُدُن»?",
+     "options": [
+      "مَدينَة",
+      "مَدْرَسَة",
+      "مُدير",
+      "مَدْخَل"
+     ],
+     "answer": "مَدينَة"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Más que: el comparativo",
+   "focus": "Comparar personas, lugares y cosas",
+   "intro": "El comparativo tiene la forma أَفْعَلُ y no cambia con el género: كَبير → أَكْبَرُ (más grande), صَغير → أَصْغَرُ, جَميل → أَجْمَلُ, قَديم → أَقْدَمُ, قَريب → أَقْرَبُ, بَعيد → أَبْعَدُ. «Que» se dice مِنْ: عَمّانُ أَكْبَرُ مِنْ جَرَشَ. Seguido de un nombre indeterminado en genitivo es superlativo: أَكْبَرُ مَدينَةٍ (la ciudad más grande).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "أَكْبَرُ",
+       "más grande"
+      ],
+      [
+       "أَصْغَرُ",
+       "más pequeño"
+      ],
+      [
+       "أَجْمَلُ",
+       "más bonito"
+      ],
+      [
+       "أَقْرَبُ",
+       "más cerca"
+      ],
+      [
+       "أَقْدَمُ",
+       "más antiguo"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "عَمّانُ ___ مِنْ جَرَشَ.",
+     "options": [
+      "أَكْبَرُ",
+      "كَبيرٌ",
+      "الكَبيرُ",
+      "كَبيرَةٌ"
+     ],
+     "answer": "أَكْبَرُ",
+     "tr": "Amán es más grande que Jerash.",
+     "explain": "Comparativo: أَفْعَلُ + مِنْ."
+    },
+    {
+     "type": "gap",
+     "sentence": "سارَةُ ___ مِنْ أُخْتِها.",
+     "options": [
+      "أَصْغَرُ",
+      "أَصْغَرَةُ",
+      "صَغيرَةٌ",
+      "الصَّغيرَةُ"
+     ],
+     "answer": "أَصْغَرُ",
+     "tr": "Sara es menor que su hermana.",
+     "explain": "El comparativo no cambia en femenino: سارَةُ أَصْغَرُ, nunca *أَصْغَرَةُ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "La cafetería está más cerca que el restaurante.",
+      "La cafetería está cerca del restaurante.",
+      "El restaurante está más cerca que la cafetería.",
+      "La cafetería es más grande que el restaurante."
+     ],
+     "answer": "La cafetería está más cerca que el restaurante.",
+     "sentence": "المَقْهى أَقْرَبُ مِنَ المَطْعَمِ.",
+     "explain": "أَقْرَبُ مِنْ: más cerca que. مِنْ pasa a مِنَ delante del artículo."
+    },
+    {
+     "type": "order",
+     "answer": "البَتْراءُ أَبْعَدُ مِنْ جَرَشَ",
+     "tr": "Petra está más lejos que Jerash (desde Amán)."
+    },
+    {
+     "type": "listen",
+     "answer": "هٰذا أَجْمَلُ شارِعٍ في المَدينَةِ",
+     "options": [
+      "هٰذا أَجْمَلُ شارِعٍ في المَدينَةِ",
+      "هٰذا شارِعٌ جَميلٌ في المَدينَةِ",
+      "هٰذا أَكْبَرُ شارِعٍ في المَدينَةِ",
+      "هٰذِهِ أَجْمَلُ مَدينَةٍ"
+     ],
+     "tr": "Esta es la calle más bonita de la ciudad."
+    },
+    {
+     "type": "gap",
+     "sentence": "هٰذا ___ مَطْعَمٍ في عَمّانَ!",
+     "options": [
+      "أَقْدَمُ",
+      "قَديمٌ",
+      "القَديمُ",
+      "أَقْدَمَ"
+     ],
+     "answer": "أَقْدَمُ",
+     "tr": "¡Este es el restaurante más antiguo de Amán!",
+     "explain": "أَفْعَلُ + nombre indeterminado en genitivo = superlativo: أَقْدَمُ مَطْعَمٍ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el comparativo de «بَعيد» (lejos)?",
+     "options": [
+      "أَبْعَدُ",
+      "بَعيدَةٌ",
+      "أَبْعادٌ",
+      "بُعْدٌ"
+     ],
+     "answer": "أَبْعَدُ"
+    }
+   ]
+  }
+ ]
+}
