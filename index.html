@@ -622,7 +622,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @media (prefers-reduced-motion:reduce){.celebrate[open]{animation:none}}
 .rl-again{display:inline-block;font:600 11px 'Archivo',sans-serif;padding:2px 8px;border-radius:999px;background:var(--mark-soft);color:var(--ink);vertical-align:middle}
 .desk-prog .stats{margin-top:0}
-.desk-prog .week{margin-top:8px}
+.desk-prog .week{margin-top:8px;padding:8px 12px;gap:10px}
+.desk-prog .ring{display:none}
+.desk-prog .wk-bars{height:44px}
+.stat-daily{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.stat-daily b{font:600 15px/1.1 'Newsreader',Georgia,serif}.stat-daily>div{min-width:0}
+.stat-daily small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-daily.done{background:#F2F6F1;border-color:#CFE0D3}
 .continue-card{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-align:left;margin:0 0 12px;padding:14px 16px;border:0;border-radius:16px;background:var(--accent);color:#fff;box-shadow:var(--lift);cursor:pointer;font:inherit}
 .continue-card .cc-sub{grid-column:1;font:500 13px 'Archivo',sans-serif;opacity:.85}
 .continue-card .cc-title{grid-column:1;font:600 20px 'Newsreader',Georgia,serif;line-height:1.2}
@@ -1856,20 +1862,13 @@ function gamesFolderHtml() {
   if (!tabs.some(l => l.id === S.gameFront)) S.gameFront = (tabs.find(l => l.id === L.level) || tabs[0]).id;
   const lv = S.gameFront, firstActive = tabs[0].id === lv;
   const kinds = gamesFor(S.lang, lv, 'level');
-  let daily = '';
-  if (kinds.includes('oculta')) {
-    const d = (gmLoad().oculta || {})[dayKey() + '-' + lv];
-    const status = d && d.done ? (d.won ? `Resuelta en ${d.rows.length} ${d.rows.length === 1 ? 'intento' : 'intentos'}. Mañana, otra.` : 'Hoy no ha salido. Mañana, otra.') : d && d.rows.length ? `Llevas ${d.rows.length} de 6 intentos.` : 'Una palabra de cinco letras en seis intentos. Cambia cada día.';
-    daily = `<button type="button" class="daily-card${d && d.done ? ' done' : ''}" data-home="game" data-gm="oculta"><span class="dc-k">Reto del día</span><b>Palabra oculta</b><small>${esc(status)}</small><span class="dc-go" aria-hidden="true">${d && d.done ? (d.won ? '★' : '') : '›'}</span></button>`;
-  }
-  const rest = kinds.filter(k => !(daily && k === 'oculta'));
+  const rest = kinds;
   const P = loadProgress(), n = (P.gameXp && P.gameXp.day === dayStr(new Date())) ? P.gameXp.xp : 0;
   return `${label}<div class="tfolder">
       <div class="tf-tabs levels" role="tablist" aria-label="Niveles">
         ${tabs.map(l => `<button type="button" role="tab" class="tf-tab${l.id === lv ? ' active' : ''}" aria-selected="${l.id === lv}" ${l.id === lv ? '' : `data-gfront="${esc(l.id)}"`} aria-label="${esc(l.id)}, ${esc(l.name)}">${esc(l.id)}</button>`).join('')}
       </div>
       <div class="folder-body${firstActive ? ' first-active' : ''}" role="tabpanel">
-        ${daily}
         <div class="gm-grid">${rest.map(k => `<button type="button" class="btn-ghost" data-home="game" data-gm="${k}">${esc(GAME_DEFS[k].name)}</button>`).join('')}</div>
         <button type="button" class="btn-ghost gm-mine" data-home="gamemine">${ICON.games}<span>Con las palabras de tu libreta</span></button>
         <p class="folder-meta">Hoy: ${n} de ${typeof GAME_XP_DAY !== 'undefined' ? GAME_XP_DAY : 60} XP de juegos.</p>
@@ -1931,12 +1930,24 @@ function drawHome() {
   }
 }
 /* Progreso general, común a lecciones, casos y juegos */
+/* Acceso a la palabra del día junto a la racha (solo en los idiomas que tienen ese juego) */
+function dailyTileHtml() {
+  if (typeof gamesFor !== 'function' || typeof gmLoad !== 'function' || !L.index || L.course !== S.lang) return '';
+  const lv = L.level || L.index.levels[0].id;
+  if (!gamesFor(S.lang, lv, 'level').includes('oculta')) return '';
+  const d = (gmLoad().oculta || {})[dayKey() + '-' + lv];
+  const st = d && d.done ? (d.won ? `Hecha en ${d.rows.length}` : 'Mañana, otra') : d && d.rows.length ? `${d.rows.length} de 6` : 'Sin jugar';
+  return `<button type="button" class="stat stat-daily${d && d.done ? ' done' : ''}" data-home="game" data-gm="oculta" data-level="${esc(lv)}" aria-label="Palabra del día: ${esc(st)}">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="7" width="6" height="6" rx="1.2" fill="#2E6B4F"/><rect x="9" y="7" width="6" height="6" rx="1.2" fill="#D9A92E"/><rect x="16" y="7" width="6" height="6" rx="1.2" fill="#8A8F98"/><rect x="2" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/><rect x="9" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/><rect x="16" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/></svg>
+      <div><b>Palabra del día</b><small>${esc(st)}</small></div></button>`;
+}
 function deskProgressHtml() {
   const P = loadProgress();
   return `<section class="desk-prog" aria-label="Tu progreso">
       <div class="stats">
         <div class="stat">${ICON.flame}<div><b>${liveStreak(P)}</b><small>días de racha</small></div></div>
         <div class="stat">${ICON.xp}<div><b>${P.xp}</b><small>XP total</small></div></div>
+        ${dailyTileHtml()}
       </div>${weekHtml(P)}
       <button type="button" class="btn-link desk-ach" data-home="logros">${typeof achList === 'function' ? (() => { const g = achLoad(), l = achList(); return `Logros: ${l.filter(a => g[a.id] || a.ok).length} de ${l.length}`; })() : 'Logros'}</button></section>`;
 }
@@ -2201,7 +2212,7 @@ $('#homeBox').addEventListener('click', e => {
     const id = b.dataset.caseId, st = id && C.index ? caseState(caseEntry(id), loadCases()) : null;
     if (id && (st === 'going' || st === 'open')) { enterInv('case'); openCase(id); } else enterInv('plan');
   } else if (a === 'logros') { setView('logros'); return;
-  } else if (a === 'game') { openGameDirect(b.dataset.gm, S.gameFront); return;
+  } else if (a === 'game') { openGameDirect(b.dataset.gm, b.dataset.level || S.gameFront); return;
   } else if (a === 'gamemine') { openGames('mine'); GM.from = 'home'; return;
   } else if (a === 'gamelist') { GM.level = null; openGames('level'); GM.from = 'home'; return;
   } else if (a === 'continue') {
