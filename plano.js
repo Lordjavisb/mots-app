@@ -1,0 +1,254 @@
+/* Plano dinámico de los casos: franja plegada en la pestaña Plan que se abre a pantalla completa.
+   Coordenadas en píxeles de la imagen (1449 × 2576). Para una ciudad nueva: imagen art/plano-x.webp y una entrada aquí. */
+const PLANO_W = 1449, PLANO_H = 2576;
+const PLANOS = {
+  lyon: { img: 'art/plano-lyon.webp', name: 'Lyon', z: {
+    'croix-rousse': { p: [560, 650], l: 'Croix-Rousse', a: [470,270,600,430,700,440,860,480,940,600,880,800,860,1010,690,1030,600,985,430,975,360,960,300,870,225,750,225,640,290,500,370,330] },
+    'tete-dor': { p: [1225, 660], l: "Tête d'Or", a: [1385,395,1385,850,1270,850,1040,690,1090,570,1200,450] },
+    'brotteaux': { p: [1130, 980], l: 'Brotteaux', a: [1030,710,1270,860,1380,1010,1360,1175,965,1175,955,1000,975,830] },
+    'part-dieu': { p: [1185, 1350], l: 'Part-Dieu', a: [965,1190,1365,1190,1400,1650,1240,1590,940,1440,960,1330] },
+    'guillotiere': { p: [1050, 1660], l: 'Guillotière', a: [935,1465,1380,1680,1350,1900,1280,2010,1180,2020,1030,1870,780,1760,860,1590] },
+    'presquile': { p: [735, 1450], l: "Presqu'île", a: [730,1040,870,1020,870,1200,850,1390,770,1560,690,1690,540,1620,600,1450,690,1320,715,1180] },
+    'vieux-lyon': { p: [575, 1245], l: 'Vieux Lyon', a: [170,820,230,960,300,1070,440,1090,600,1060,650,1130,640,1270,560,1440,470,1580,345,1680,345,1600,400,1450,520,1330,560,1180,540,1090,300,1090,230,1000] },
+    'fourviere': { p: [300, 1210], l: 'Fourvière', a: [180,880,230,1010,290,1095,540,1100,555,1180,510,1320,400,1440,330,1560,200,1480,100,1300,100,1000] },
+    'confluence': { p: [470, 1870], l: 'Confluence', a: [480,1640,670,1720,620,1860,420,2160,425,2260,370,2200,320,2060,315,1900,360,1760] },
+    'gerland': { p: [800, 2080], l: 'Gerland', a: [740,1800,960,1870,1060,1990,1080,2350,960,2420,600,2420,560,2360,560,2100,640,1960] }
+  } },
+  amman: { img: 'art/plano-amman.webp', name: 'عمّان', z: {
+    'luweibdeh': { p: [440, 700], a: [310,480,480,440,640,480,650,620,590,740,590,870,540,970,420,1010,290,960,230,780,220,650] },
+    'qalaa': { p: [775, 890], a: [660,600,780,530,880,620,940,700,900,850,930,1000,920,1100,830,1170,740,1140,660,960,650,850,590,760] },
+    'wasat': { p: [850, 1390], a: [980,600,1090,620,1040,800,1060,1000,1160,1090,1040,1230,1080,1350,1030,1460,900,1560,800,1750,620,1850,560,2010,510,1980,530,1800,600,1680,720,1560,760,1350,640,1160,720,1150,850,1180,940,1080,910,860,940,700] },
+    'jabal-amman': { p: [420, 1370], a: [150,1160,330,1190,560,1190,750,1300,700,1430,620,1560,400,1600,480,1700,400,1900,330,2000,220,1880,210,1620,100,1500,80,1250] }
+  } }
+};
+/* Ilustración de la tarjeta: el sitio más propio de cada caso, no la redacción donde empiezan casi todos */
+const PLANO_ART = { 'c1-boulangerie': 'rue-boulangerie', 'c2-traboule': 'traboule', 'c3-pasteur': 'hall', 'c4-rapport': 'maquette', 'c5-archives': 'archives',
+  'd1-horloge': 'antiquaire', 'd2-violon': 'theatre', 'd3-chien': 'parc-lac', 'd4-consignes': 'consignes', 'd5-lettre': 'typo',
+  'ar-c1-mataam': 'amman-rue', 'ar-d2-haqiba': 'qahwa', 'ar-d1-daftar': 'makhbaz', 'ar-c2-rasm': 'zuhur', 'ar-c3-umla': 'amman-rue' };
+
+const Plano = (() => {
+  const M = { open: false, s: 1, x: 0, y: 0, fit: 1, el: null, canvas: null, sel: null, imgs: {} };
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const def = () => PLANOS[(C.index && C.index.map) || 'lyon'];
+  const loadImg = src => M.imgs[src] || (M.imgs[src] = new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete M.imgs[src]; ko(new Error(src)); }; i.src = src; }));
+  const zones = () => {
+    const s = loadCases(), z = def().z, lead = leadCase(s);
+    return C.index.districts.filter(d => z[d.id] && d.cases.length).map(d => {
+      const cs = d.cases.map(k => ({ k, st: caseState(k, s), p: s.progress[k.id] || {} }));
+      const st = cs.every(c => c.st === 'done') ? 'done' : cs.some(c => c.st !== 'locked' && c.st !== 'soon') ? 'open' : 'locked';
+      return { d, cs, st, ...z[d.id], label: z[d.id].l || (d.pin && d.pin.label) || d.name, cur: !!lead && lead.d.id === d.id && st !== 'done' };
+    });
+  };
+  /* Pinta el plano una vez: barrios bloqueados apagados, resueltos con el color más vivo */
+  function paint(img, zs) {
+    const cv = document.createElement('canvas'); cv.width = PLANO_W; cv.height = PLANO_H;
+    const c = cv.getContext('2d'); c.drawImage(img, 0, 0, PLANO_W, PLANO_H);
+    const fill = (a, op, color, blur) => { /* solo se ve la sombra: así el borde queda difuminado */
+      c.save(); c.globalCompositeOperation = op; c.shadowColor = color; c.shadowBlur = blur; c.shadowOffsetX = 4000;
+      c.fillStyle = '#000'; c.beginPath();
+      for (let i = 0; i < a.length; i += 2) c.lineTo(a[i] - 4000, a[i + 1]);
+      c.closePath(); c.fill(); c.restore();
+    };
+    zs.forEach(z => {
+      if (z.st === 'locked') { fill(z.a, 'saturation', 'rgba(128,128,128,.92)', 22); fill(z.a, 'source-over', 'rgba(230,226,216,.36)', 22); }
+      if (z.st === 'done') { fill(z.a, 'multiply', 'rgba(236,206,180,.62)', 22); }
+    });
+    return cv;
+  }
+  const pinHtml = (z, tag) => `<${tag} class="pl-pin pl-${z.st}${z.cur ? ' pl-cur' : ''}" data-z="${esc(z.d.id)}"${tag === 'button' ? ` type="button" aria-label="${esc(z.d.name + ', nivel ' + z.d.level + (z.st === 'locked' ? ', bloqueado' : z.st === 'done' ? ', resuelto' : ''))}"` : ''}>
+      <span class="pl-dot">${z.st === 'done' ? '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : z.st === 'locked' ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' : esc(z.d.level)}</span>
+      <span class="pl-name"${hasAr(z.label) ? ' lang="ar"' : ''}>${esc(z.label)}</span></${tag}>`;
+
+  /* Franja plegada */
+  const stripHtml = () => `<button type="button" class="pl-strip" id="plStrip" aria-label="Abrir el plano">
+      <span class="pl-strip-map"></span><span class="pl-strip-pins"></span>
+      <span class="pl-cta"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Abrir el plano</span></button>`;
+  async function mountStrip() {
+    const el = document.getElementById('plStrip'); if (!el) return;
+    let img; try { img = await loadImg(def().img); } catch (e) { el.hidden = true; return; }
+    if (!el.isConnected) return;
+    const zs = zones(), cv = paint(img, zs), W = el.clientWidth, H = el.clientHeight, k = W * 1.15 / PLANO_W;
+    const f = zs.find(z => z.cur) || zs[0];
+    const ox = Math.min(0, Math.max(W - PLANO_W * k, W / 2 - f.p[0] * k)), oy = Math.min(0, Math.max(H - PLANO_H * k, H * .46 - f.p[1] * k));
+    const r = Math.min(2.5, devicePixelRatio || 1), out = document.createElement('canvas'); out.width = W * r; out.height = H * r;
+    out.getContext('2d').drawImage(cv, -ox / k, -oy / k, W / k, H / k, 0, 0, out.width, out.height);
+    el.querySelector('.pl-strip-map').replaceChildren(out);
+    const box = el.querySelector('.pl-strip-pins');
+    const near = zs.map(z => ({ z, x: z.p[0] * k + ox, y: z.p[1] * k + oy })).filter(o => o.x > 24 && o.x < W - 24 && o.y > 22 && o.y < H - 40);
+    box.innerHTML = near.map(o => pinHtml(o.z, 'span')).join('');
+    [...box.children].forEach((p, i) => { p.style.transform = `translate(${near[i].x}px,${near[i].y}px)`; });
+    declutter(box);
+  }
+
+  /* Nombres: se muestran los que caben; al ampliar aparecen los demás */
+  function declutter(box) {
+    const pins = [...box.children].sort((a, b) => b.classList.contains('pl-cur') - a.classList.contains('pl-cur'));
+    const B = box.getBoundingClientRect(), used = pins.map(p => p.querySelector('.pl-dot').getBoundingClientRect());
+    const extra = box.parentElement.querySelector('.pl-cta'); if (extra) used.push(extra.getBoundingClientRect());
+    pins.forEach((p, i) => {
+      const dot = used[i], n = p.querySelector('.pl-name').getBoundingClientRect(), w = n.width, h = n.height, cx = (dot.left + dot.right) / 2;
+      /* debajo del marcador; si no cabe, encima; si tampoco, oculto hasta ampliar */
+      const fits = top => { const q = { left: cx - w / 2, right: cx + w / 2, top, bottom: top + h };
+        return q.left >= B.left + 2 && q.right <= B.right - 2 && q.top >= B.top && q.bottom <= B.bottom && !used.some((u, j) => j !== i && q.left < u.right + 1 && q.right > u.left - 1 && q.top < u.bottom && q.bottom > u.top) ? q : null; };
+      const low = fits(dot.bottom + 4), up = low ? null : fits(dot.top - 4 - h);
+      p.classList.toggle('pl-up', !!up); p.classList.toggle('pl-quiet', !low && !up);
+      if (low || up) used.push(low || up);
+    });
+  }
+
+  const view = () => M.el.querySelector('.pl-view');
+  function clamp() {
+    const v = view(), W = v.clientWidth, H = v.clientHeight, w = PLANO_W * M.s, h = PLANO_H * M.s, low = M.sel ? H * .5 : 0;
+    M.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, M.x));
+    M.y = h <= H ? (M.sel ? Math.min(0, Math.max(-h * .6, M.y)) : (H - h) / 2) : Math.min(0, Math.max(H - h - low, M.y));
+  }
+  let raf = 0;
+  function draw(now) {
+    if (raf && !now) return;
+    const go = () => {
+      raf = 0; if (!M.el) return; clamp();
+      M.el.querySelector('.pl-sheet').style.transform = `translate(${M.x}px,${M.y}px) scale(${M.s})`;
+      const box = M.el.querySelector('.pl-pins');
+      zonesNow.forEach((z, i) => { box.children[i].style.transform = `translate(${z.p[0] * M.s + M.x}px,${z.p[1] * M.s + M.y}px)`; });
+      declutter(box);
+    };
+    if (now) go(); else raf = requestAnimationFrame(go);
+  }
+  let zonesNow = [], anim = 0;
+  function zoomAt(s, cx, cy) { s = Math.min(M.fit * 4.2, Math.max(M.fit, s)); M.x = cx - (cx - M.x) * s / M.s; M.y = cy - (cy - M.y) * s / M.s; M.s = s; }
+  function flyTo(s, x, y) {
+    cancelAnimationFrame(anim);
+    if (calm()) { Object.assign(M, { s, x, y }); draw(true); return; }
+    const a = { s: M.s, x: M.x, y: M.y }, t0 = performance.now(), v = view(), cx = v.clientWidth / 2, cy = v.clientHeight / 2;
+    const p0 = [(cx - a.x) / a.s, (cy - a.y) / a.s], p1 = [(cx - x) / s, (cy - y) / s];
+    const step = t => {
+      if (!M.el) return;
+      const q = Math.max(0, Math.min(1, (t - t0) / 480)), e = 1 - Math.pow(1 - q, 3), k = a.s * Math.pow(s / a.s, e);
+      const f = Math.abs(s - a.s) < 1e-4 ? e : (1 / a.s - 1 / k) / (1 / a.s - 1 / s);
+      M.s = k; M.x = cx - (p0[0] + (p1[0] - p0[0]) * f) * k; M.y = cy - (p0[1] + (p1[1] - p0[1]) * f) * k; draw(true);
+      if (q < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
+  const zoomBtn = f => { const v = view(), cx = v.clientWidth / 2, cy = v.clientHeight / 2, s = Math.min(M.fit * 4.2, Math.max(M.fit, M.s * f)); flyTo(s, cx - (cx - M.x) * s / M.s, cy - (cy - M.y) * s / M.s); };
+
+  function cardHtml(z) {
+    const titles = Object.fromEntries(allCaseEntries().map(e => [e.k.id, e.k.title]));
+    return z.cs.map(({ k, st, p }) => {
+      const need = (k.requires || []).map(r => titles[r]).filter(Boolean)[0], best = p.best || p.stars || 0;
+      const act = st === 'open' || st === 'going' || st === 'done';
+      return `<article class="pl-case pl-case-${st}"><img src="${esc(artSrc(PLANO_ART[k.id] || 'cafe'))}" alt="" width="1280" height="800">
+        <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span> · ${esc(k.level || z.d.level)}${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
+        <h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}${k.es ? `<p class="pl-es" lang="es">${esc(k.es)}</p>` : ''}
+        ${act ? `<button type="button" class="btn-primary" data-plcase="${esc(k.id)}">${st === 'going' ? bt('caseCont') : st === 'done' ? bt('replay') : bt('caseStart')}</button>`
+          : `<p class="pl-lock">${need ? `Se abre al resolver «<span ${cla()}>${esc(need)}</span>»` : 'En preparación'}</p>`}</div></article>`;
+    }).join('');
+  }
+  function select(id) {
+    const z = zonesNow.find(q => q.d.id === id); if (!z) return;
+    M.sel = id;
+    const card = M.el.querySelector('.pl-card'); card.innerHTML = `<button type="button" class="pl-x" data-pl="unsel" aria-label="Cerrar la ficha">✕</button><div class="pl-cases${z.cs.length > 1 ? ' many' : ''}">${cardHtml(z)}</div>`;
+    card.hidden = false; void card.offsetHeight; card.classList.add('on');
+    M.el.querySelectorAll('.pl-pin').forEach(p => p.classList.toggle('pl-sel', p.dataset.z === id));
+    const v = view(), s = M.fit * 2.1, room = Math.max(120, v.clientHeight - card.offsetHeight);
+    flyTo(s, v.clientWidth / 2 - z.p[0] * s, room * .5 - z.p[1] * s);
+  }
+  function unselect() {
+    if (!M.sel) return; M.sel = null;
+    const card = M.el.querySelector('.pl-card'); card.classList.remove('on'); setTimeout(() => { if (!M.sel) card.hidden = true; }, 260);
+    M.el.querySelectorAll('.pl-sel').forEach(p => p.classList.remove('pl-sel'));
+    fitView(true);
+  }
+  function fitView(fly) {
+    const v = view(); M.fit = Math.min(v.clientWidth / PLANO_W, v.clientHeight / PLANO_H);
+    const s = M.fit, x = (v.clientWidth - PLANO_W * s) / 2, y = (v.clientHeight - PLANO_H * s) / 2;
+    if (fly) flyTo(s, x, y); else { Object.assign(M, { s, x, y }); draw(true); }
+  }
+
+  /* Despliegue en acordeón, como un plano de papel */
+  function unfold(done) {
+    const v = view(), N = 4, w = PLANO_W * M.s, h = PLANO_H * M.s, ph = h / N, layer = document.createElement('div');
+    layer.className = 'pl-fold'; layer.style.cssText = `left:${M.x}px;top:${M.y}px;width:${w}px;height:${h}px`;
+    let parent = layer; const parts = [];
+    for (let i = 0; i < N; i++) {
+      const p = document.createElement('div'); p.className = 'pl-part'; p.style.cssText = `width:${w}px;height:${ph + .6}px;top:${i ? ph : 0}px`;
+      const cv = document.createElement('canvas'), r = Math.min(2, devicePixelRatio || 1); cv.width = w * r; cv.height = (ph + .6) * r;
+      cv.getContext('2d').drawImage(M.canvas, 0, i * PLANO_H / N, PLANO_W, PLANO_H / N, 0, 0, cv.width, cv.height);
+      const sh = document.createElement('i'); p.append(cv, sh); parent.append(p); parent = p; parts.push([p, sh]);
+    }
+    v.append(layer); M.el.classList.add('folding');
+    const ease = { duration: 950, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both' };
+    const all = parts.map(([p, sh], i) => {
+      const from = i ? (i % 2 ? 172 : -172) : -86;
+      sh.animate([{ opacity: i % 2 ? .5 : .25 }, { opacity: 0 }], ease);
+      return p.animate([{ transform: `rotateX(${from}deg)` }, { transform: 'rotateX(0deg)' }], ease).finished;
+    });
+    Promise.all(all).catch(() => {}).then(() => { layer.remove(); if (M.el) M.el.classList.remove('folding'); done(); });
+  }
+
+  async function open() {
+    if (M.open) return; M.open = true;
+    let img; try { img = await loadImg(def().img); } catch (e) { M.open = false; showToast('No se ha podido cargar el plano. Comprueba la conexión.'); return; }
+    zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null;
+    const el = M.el = document.createElement('div'); el.className = 'pl-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Plano de los casos');
+    el.innerHTML = `<header class="pl-head"><button type="button" class="pl-back" data-pl="close">← Atrás</button><h2 ${hasAr(def().name) ? 'lang="ar"' : ''}>${esc(def().name)}</h2></header>
+      <div class="pl-view"><div class="pl-sheet"><div class="pl-crease"></div></div><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>
+      <div class="pl-zoom"><button type="button" data-pl="in" aria-label="Acercar">+</button><button type="button" data-pl="out" aria-label="Alejar">−</button></div></div>
+      <section class="pl-card" hidden></section>`;
+    el.querySelector('.pl-sheet').prepend(M.canvas);
+    document.body.append(el); document.documentElement.classList.add('pl-lockscroll');
+    try { history.pushState({ sheet: 'plano' }, ''); } catch (e) { /* sin historial */ }
+    gestures(view()); fitView(); el.querySelector('.pl-back').focus({ preventScroll: true });
+    if (!calm() && M.canvas.animate) unfold(() => { if (M.el) draw(true); });
+  }
+  function close(fromHistory) {
+    if (!M.open || !M.el) return;
+    const el = M.el; M.open = false; M.el = null; M.sel = null; M.canvas = null; cancelAnimationFrame(anim);
+    document.documentElement.classList.remove('pl-lockscroll');
+    el.classList.add('out'); setTimeout(() => el.remove(), calm() ? 0 : 200);
+    if (!fromHistory && history.state && history.state.sheet === 'plano') { try { history.back(); } catch (e) { /* sin historial */ } }
+    const st = document.getElementById('plStrip'); if (st) st.focus({ preventScroll: true });
+  }
+
+  function gestures(v) {
+    const pts = new Map(); let moved = 0, last = null, tap = 0;
+    const mid = () => { const r = v.getBoundingClientRect(), a = [...pts.values()], b = a[1] || a[0]; return { x: (a[0].x + b.x) / 2 - r.left, y: (a[0].y + b.y) / 2 - r.top, d: a[1] ? Math.hypot(a[0].x - b.x, a[0].y - b.y) : 0 }; };
+    v.addEventListener('pointerdown', e => { if (e.target.closest('.pl-zoom')) return; cancelAnimationFrame(anim); if (!pts.size) moved = 0; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); last = mid(); });
+    v.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = mid();
+      moved += Math.hypot(m.x - last.x, m.y - last.y) + Math.abs(m.d - last.d);
+      if (moved > 7 && !v.hasPointerCapture(e.pointerId)) { try { v.setPointerCapture(e.pointerId); } catch (err) { /* puntero ya suelto */ } }
+      if (moved > 7) { M.x += m.x - last.x; M.y += m.y - last.y; if (m.d && last.d) zoomAt(M.s * m.d / last.d, m.x, m.y); draw(); }
+      last = m;
+    });
+    const up = e => { if (!pts.delete(e.pointerId)) return; if (pts.size) last = mid(); };
+    v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+    v.addEventListener('click', e => {
+      if (moved > 7) { moved = 0; e.stopPropagation(); return; }
+      const p = e.target.closest('.pl-pin'); if (p) { select(p.dataset.z); return; }
+      if (e.target.closest('.pl-zoom')) return;
+      const r = v.getBoundingClientRect(), now = Date.now();
+      if (now - tap < 300) { tap = 0; const cx = e.clientX - r.left, cy = e.clientY - r.top, s = M.s > M.fit * 2 ? M.fit : M.s * 2.2; flyTo(s, cx - (cx - M.x) * s / M.s, cy - (cy - M.y) * s / M.s); return; }
+      tap = now; if (M.sel) unselect();
+    }, true);
+    v.addEventListener('wheel', e => { e.preventDefault(); const r = v.getBoundingClientRect(); zoomAt(M.s * Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top); draw(); }, { passive: false });
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('#plStrip')) { open(); return; }
+    if (!M.el || !M.el.contains(e.target)) return;
+    const c = e.target.closest('[data-plcase]'); if (c) { const id = c.dataset.plcase; close(); openCase(id); return; }
+    const b = e.target.closest('[data-pl]'); if (!b) return;
+    if (b.dataset.pl === 'close') close();
+    if (b.dataset.pl === 'unsel') unselect();
+    if (b.dataset.pl === 'in') zoomBtn(1.6);
+    if (b.dataset.pl === 'out') zoomBtn(1 / 1.6);
+  });
+  addEventListener('popstate', () => { if (M.open && !(history.state && history.state.sheet === 'plano')) close(true); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && M.el) { if (M.sel) unselect(); else close(); } });
+  addEventListener('resize', () => { if (M.el) { fitView(); if (M.sel) select(M.sel); } else mountStrip(); });
+  return { stripHtml, mountStrip, open, close };
+})();
+/* Si la app se restauró en la pestaña Plan antes de cargar este archivo, se vuelve a pintar */
+if (typeof C !== 'undefined' && C.index && C.tab === 'plan' && !document.getElementById('plStrip')) renderCases();

@@ -1,10 +1,10 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v80';
+const CACHE = PREFIX + 'v81';
 // Las ilustraciones pesan: tienen caché propia y no se vuelven a descargar con cada versión.
 // Para sustituir una imagen, dale nombre nuevo (x.2.webp): solo se descarga esa y la vieja se borra al activar.
 const ART_CACHE = PREFIX + 'art-1';
-const ART = ["art/zuhur.webp", "art/qahwa-hadith.webp", "art/amana.webp", "art/agence.webp", "art/amman-rue.webp", "art/antiquaire.2.webp", "art/archives.webp", "art/association.webp", "art/bureau.webp", "art/cafe.webp", "art/commissariat.2.webp", "art/conference.webp", "art/consignes.webp", "art/couloir.webp", "art/entree-artistes.webp", "art/epices.webp", "art/fleuriste.webp", "art/fourviere.webp", "art/hall.webp", "art/horlogerie.webp", "art/hotel.webp", "art/kiosque.webp", "art/loge.webp", "art/luthier.webp", "art/makhbaz-hadith.2.webp", "art/makhbaz-maktab.webp", "art/makhbaz.webp", "art/maquette.webp", "art/notaire.webp", "art/nuit.webp", "art/parc-lac.webp", "art/pc-securite.webp", "art/qahwa.webp", "art/redaction.webp", "art/regie.webp", "art/roseraie.webp", "art/rue-boulangerie.webp", "art/sabah.webp", "art/salon.webp", "art/siege.webp", "art/telephone.2.webp", "art/tente.webp", "art/theatre.webp", "art/traboule.webp", "art/typo.webp"];
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'marca.svg', 'favicon-48.png', 'icono-180.png', 'icono-192.png', 'icono-512.png', 'icono-mono-512.png', 'fondo-fr.webp', 'fondo-ar.webp', 'lecciones/index.json', 'casos/index.json', 'teoria/fr.json', 'teoria/ar.json', 'juegos.js', 'avatar.js', 'basicos.js', 'escritura.js', 'juegos/fr.json', 'juegos/ar.json'];
+const ART = ["art/plano-lyon.webp", "art/plano-amman.webp", "art/zuhur.webp", "art/qahwa-hadith.webp", "art/amana.webp", "art/agence.webp", "art/amman-rue.webp", "art/antiquaire.2.webp", "art/archives.webp", "art/association.webp", "art/bureau.webp", "art/cafe.webp", "art/commissariat.2.webp", "art/conference.webp", "art/consignes.webp", "art/couloir.webp", "art/entree-artistes.webp", "art/epices.webp", "art/fleuriste.webp", "art/fourviere.webp", "art/hall.webp", "art/horlogerie.webp", "art/hotel.webp", "art/kiosque.webp", "art/loge.webp", "art/luthier.webp", "art/makhbaz-hadith.2.webp", "art/makhbaz-maktab.webp", "art/makhbaz.webp", "art/maquette.webp", "art/notaire.webp", "art/nuit.webp", "art/parc-lac.webp", "art/pc-securite.webp", "art/qahwa.webp", "art/redaction.webp", "art/regie.webp", "art/roseraie.webp", "art/rue-boulangerie.webp", "art/sabah.webp", "art/salon.webp", "art/siege.webp", "art/telephone.2.webp", "art/tente.webp", "art/theatre.webp", "art/traboule.webp", "art/typo.webp"];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'marca.svg', 'favicon-48.png', 'icono-180.png', 'icono-192.png', 'icono-512.png', 'icono-mono-512.png', 'fondo-fr.webp', 'fondo-ar.webp', 'lecciones/index.json', 'casos/index.json', 'teoria/fr.json', 'teoria/ar.json', 'plano.js', 'plano.css', 'juegos.js', 'avatar.js', 'basicos.js', 'escritura.js', 'juegos/fr.json', 'juegos/ar.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
@@ -82,6 +82,6 @@ self.addEventListener('fetch', e => {
   // La API del diccionario va siempre a la red.
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-  const isDoc = req.mode === 'navigate' || /\.(html|json|js)$/.test(url.pathname) || url.pathname.endsWith('/');
+  const isDoc = req.mode === 'navigate' || /\.(html|json|js|css)$/.test(url.pathname) || url.pathname.endsWith('/');
   e.respondWith(isDoc ? networkFirst(req) : cacheFirst(req));
 });
