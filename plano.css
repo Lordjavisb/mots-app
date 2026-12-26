@@ -54,9 +54,8 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 .pl-case h3[lang="ar"]{font:700 26px/1.5 'Amiri',serif}
 .pl-kick{margin:0;color:var(--muted);font:500 14px/1.5 'Archivo',sans-serif}
 .pl-kick [lang="ar"]{font:700 17px 'Amiri',serif}
-.pl-es{margin:0 0 4px;color:var(--muted);font:400 15px/1.4 'Archivo',sans-serif}
 .pl-case .btn-primary{width:100%;margin-top:auto}
-.pl-case .pl-es+.btn-primary{margin-top:10px}
 .pl-lock{margin:8px 0 0;font:500 15px/1.4 'Archivo',sans-serif;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.pl-full{animation:none}.pl-card{transition:none}}
 .pl-lock+.btn-primary{margin-top:12px!important}
+.pl-case h3+.btn-primary,.pl-case .fiche-rom+.btn-primary{margin-top:12px}

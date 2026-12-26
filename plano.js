@@ -157,7 +157,7 @@ const Plano = (() => {
       const act = st === 'open' || st === 'going' || st === 'done';
       return `<article class="pl-case pl-case-${st}"><img src="${esc(artSrc(PLANO_ART[k.id] || 'cafe'))}" alt="" width="1280" height="800">
         <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span> · ${esc(k.level || z.d.level)}${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
-        <h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}${k.es ? `<p class="pl-es" lang="es">${esc(k.es)}</p>` : ''}
+        <h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}
         ${act ? `<button type="button" class="btn-primary" data-plcase="${esc(k.id)}">${st === 'going' ? bt('caseCont') : st === 'done' ? bt('replay') : bt('caseStart')}</button>`
           : st === 'locked' ? `<p class="pl-lock">${lockText(lv)}. ${lockCount(lv)}</p><button type="button" class="btn-primary" data-pltrain="${esc(lv)}">${bt('map')} ${esc(lv)}</button>`
           : '<p class="pl-lock">En preparación</p>'}</div></article>`;

@@ -642,7 +642,6 @@ button [lang=ar]:not(.opt-rom){font-family:'Amiri',serif;font-weight:700;font-si
 [dir=rtl]>.rom{display:block;margin-top:2px;line-height:1.2}
 .rom{font:italic 400 max(.52em,12px) 'Archivo',sans-serif;letter-spacing:0;color:var(--muted);white-space:nowrap;vertical-align:middle}
 .lang-name .rom{font-size:15px}
-.case-es{margin:2px 0 0;font:400 14px 'Archivo',sans-serif;color:var(--muted)}.som-es{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
 .continue-card .cc-es{grid-column:1;font-size:13px;color:rgba(255,255,255,.72)}
 .fiche-rom,.cc-rom{margin:2px 0 0;font-size:23px;line-height:1}.cc-rom{display:block;font-size:22px;color:rgba(255,255,255,.75)}.cc-rom .rom{color:inherit}
 html.no-anim .av *,html.no-anim .av{animation:none!important;transition:none!important}
@@ -1943,7 +1942,7 @@ function drawHome() {
             <div class="fiche">
               <svg class="fiche-clip" aria-hidden="true" viewBox="0 0 24 48" width="18" height="40"><path d="M8 34V9a4 4 0 0 1 8 0v27a6 6 0 0 1-12 0V12" fill="none" stroke="#7D8794" stroke-width="2.2" stroke-linecap="round"/></svg>
               <p class="fiche-label"><span>${going ? 'Caso en curso' : front.allDone ? 'Resuelto ✓' : front.st === 'locked' ? lockText(caseLevel(front.k)) : 'Caso disponible'}</span></p>
-              <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}${front.k.es ? `<p class="case-es" lang="es"${ra()}>${esc(front.k.es)}</p>` : ''}
+              <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}
               <p class="fiche-meta" dir="ltr"${ra()}><span ${uiAttr()}>${esc(front.d.name)}</span>${rom(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}</p>
             </div>
             <p class="folder-meta">${front.allDone ? `Has resuelto los ${front.n} casos de ${front.role}${ui().city ? ' en ' + esc(ui().city) : ''}. Puedes volver a jugarlos.` : front.st === 'locked' ? lockCount(caseLevel(front.k)) : `${front.nDone} de ${front.n} casos de ${front.role} resueltos.`}</p>
@@ -4553,7 +4552,7 @@ function uneHtml(s, lead) {
     const done = C.index.districts.flatMap(d => d.cases).every(k => caseState(k, s) === 'done');
     return `<article class="une">
         <p class="une-kicker">${done ? 'Todos los casos resueltos' : lead.st === 'going' ? 'Tu caso abierto' : 'Siguiente caso'} <span>${esc(lead.d.name)}, nivel ${esc(lead.d.level)}</span></p>
-        <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}${lead.k.es ? `<p class="case-es" lang="es"${ra()}>${esc(lead.k.es)}</p>` : ''}
+        <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
         ${lead.st === 'locked' ? `<p class="folder-meta">${lockText(caseLevel(lead.k))}. ${lockCount(caseLevel(lead.k))}</p><button type="button" class="btn-primary" data-train="${esc(caseLevel(lead.k))}">${bt('map')} ${esc(caseLevel(lead.k))}</button>`
@@ -4634,7 +4633,7 @@ function caseListHtml() {
     const act = st === 'open' || st === 'going' || st === 'done';
     return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : st === 'locked' ? `data-train="${esc(caseLevel(k))}" data-ask="1"` : 'disabled'}>
         <span class="som-lvl">${esc(k.level || d.level)}</span>
-        <span class="som-main${ui().rtl ? ' rtl' : ''}"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}${k.es ? `<span class="som-es" lang="es">${esc(k.es)}</span>` : ''}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}</span></span>
+        <span class="som-main${ui().rtl ? ' rtl' : ''}"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">
@@ -4654,7 +4653,7 @@ function renderCases() {
   if (!C.cur || C.phase === 'list') { box.innerHTML = noCaseHtml(); updateLessonReturn(); return; }
   const c = curCase();
   if (C.phase === 'premise') {
-    box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom"${ra()}>${rom(c.title)}</p>` : ''}${(caseEntry(C.cur) || {}).es ? `<p class="case-es" lang="es"${ra()}>${esc(caseEntry(C.cur).es)}</p>` : ''}
+    box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom"${ra()}>${rom(c.title)}</p>` : ''}
       <p class="lesson-intro">${esc(c.premise)}</p>
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
       <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">${bt('start')}</button></article>`;
