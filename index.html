@@ -3289,7 +3289,7 @@ function practiceSetupHtml() {
   const tiles = `${escr.length ? `<p class="kicker">Lectura y escritura</p><div class="topics basics">${escr.map(tile).join('')}</div>` : ''}
       ${gram.length ? `<p class="kicker">Gramática</p><div class="topics">${gram.map(tile).join('')}</div>` : ''}
       ${basics.length ? `<p class="kicker">Básicos</p><div class="topics basics">${basics.map(tile).join('')}</div>` : ''}`;
-  const tierDesc = curT && curT.basic ? curT.desc.split(' / ') : null;
+  const tierDesc = curT && (curT.tiers || (curT.basic ? curT.desc.split(' / ') : null));
   const tier = tierDesc ? `<p class="kicker">Nivel del tema</p>
       <div class="tense-row">${[['base', 'Esencial'], ['mas', 'Ampliación']].map(([k, n], i) => `<button type="button" class="tense" data-tier="${k}" aria-pressed="${(cfg.tier || 'base') === k}">${n}</button>`).join('')}</div>
       <p class="sub" style="margin:6px 0 0">${esc(tierDesc[(cfg.tier || 'base') === 'mas' && tierDesc[1] ? 1 : 0])}</p>` : '';
@@ -4995,6 +4995,7 @@ async function restoreHere(h) {
 <script src="juegos.js"></script>
 <script src="basicos.js"></script>
 <script src="escritura.js"></script>
+<script src="gramar.js"></script>
 <script src="avatar.js"></script>
 </body>
 </html>
