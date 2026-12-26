@@ -106,7 +106,8 @@ body[data-mode="langs"] .modebar{display:none}
 .modebar{display:grid;grid-template-columns:1fr auto 1fr}
 .modebar .home-link{justify-self:start}
 .modebar .mode-av{justify-self:end;grid-column:3;grid-row:1;height:44px;display:flex;align-items:center}
-.modebar .mode-av .av-btn{width:46px;height:46px;border-width:2px}
+.modebar .mode-av .av-btn{width:46px;height:46px;border-width:2px;transform:scale(1.1)}
+.modebar .mode-av .av-btn.pinned{z-index:40;box-shadow:0 3px 12px rgba(27,35,51,.22)}
 body[data-view="avatar"] .modebar .mode-av{visibility:hidden}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mode-brand{display:none;line-height:0}
@@ -1630,6 +1631,7 @@ function setView(v) {
   if (v === 'cases') showCases();
   updateLessonReturn();
   window.scrollTo(0, 0);
+  setTimeout(pinAv, 0);
 }
 
 /* ---------- Estructura por idioma: inicio, puertas y pestañas ----------
@@ -3571,6 +3573,18 @@ function resultHtml() {
       ${passed && o.prevStars && o.stars <= o.prevStars ? `<p class="sub">Tu mejor marca en esta parada sigue siendo de ${o.prevStars} ${o.prevStars === 1 ? 'estrella' : 'estrellas'}.</p>` : ''}
     </div>`;
 }
+/* En el mapa de formación, solo la cabeza del avatar se queda fija al bajar (da acceso a los ajustes) */
+function pinAv() {
+  const b = document.querySelector('#modeAv .av-btn'); if (!b) return;
+  const on = S.view === 'lessons' && L.phase === 'list';
+  if (!on) { if (b.classList.contains('pinned')) { b.classList.remove('pinned'); b.style.position = b.style.top = b.style.left = ''; } return; }
+  if (b.classList.contains('pinned')) return;
+  const y = scrollY; b.style.position = ''; const r = b.getBoundingClientRect();
+  const top = r.top + y + (r.height - b.offsetHeight) / 2, left = r.left + (r.width - b.offsetWidth) / 2;
+  b.classList.add('pinned'); b.style.position = 'fixed'; b.style.top = top + 'px'; b.style.left = left + 'px';
+}
+document.addEventListener('click', () => setTimeout(pinAv, 30));
+addEventListener('resize', () => { const b = document.querySelector('#modeAv .av-btn.pinned'); if (b) { b.classList.remove('pinned'); b.style.position = ''; } pinAv(); });
 function renderLessons() {
   const box = $('#lessonBox');
   if (!L.index) return;
