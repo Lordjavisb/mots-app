@@ -2026,15 +2026,11 @@ function continueTarget() {
   const r = loadResume();
   if (r && L.units && L.units[r.file] && (L.units[r.file].lang || r.file.slice(0, 2)) === S.lang && r.file.startsWith(S.lang + '-')) {
     const u = L.units[r.file], les = r.idx === 'control' ? null : u.lessons[+r.idx];
-    return { kind: 'resume', title: les ? les.title : 'Control de unidad', sub: `Lección a medias · ejercicio ${r.ei + 1} de ${r.total}` };
+    return { kind: 'resume', title: les ? les.title : 'Control de unidad', sub: `Formación · ejercicio ${r.ei + 1} de ${r.total}` };
   }
-  if (ui().cases && C.index) {
-    const s = loadCases();
-    const going = C.index.districts.flatMap(d => d.cases).filter(k => k.status === 'ready' && caseState(k, s) === 'going');
-    if (going.length) { const k = going.sort((a, b) => ((s.progress[b.id] || {}).at || 0) - ((s.progress[a.id] || {}).at || 0))[0]; return { kind: 'case', id: k.id, title: k.title, es: k.es, sub: 'Caso en curso' }; }
-  }
+  /* El caso en curso ya está en la carpeta de investigación: aquí, solo la formación */
   const n = nextLessonInfo();
-  if (n && n.lesson) return { kind: 'next', file: n.unit.file, idx: n.unit.lessons.indexOf(n.lesson), title: n.lesson.title, sub: `Siguiente lección · ${n.level.id}` };
+  if (n && n.lesson) return { kind: 'next', file: n.unit.file, idx: n.unit.lessons.indexOf(n.lesson), title: n.lesson.title, sub: `Formación · ${n.level.id} · siguiente lección` };
   return null;
 }
 function continueHtml() {
