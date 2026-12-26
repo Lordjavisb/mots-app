@@ -65,14 +65,15 @@ const Plano = (() => {
       <span class="pl-name"${hasAr(z.label) ? ' lang="ar"' : ''}>${esc(z.label)}${typeof romRaw === 'function' && romRaw(z.label) ? `<small class="pl-rom" lang="ar-Latn">${esc(romRaw(z.label))}</small>` : ''}</span></${tag}>`;
 
   /* Franja plegada */
-  const stripHtml = () => `<button type="button" class="pl-strip" id="plStrip" aria-label="Abrir el plano">
+  const stripHtml = (id = 'plStrip', cls = '') => `<button type="button" class="pl-strip${cls ? ' ' + cls : ''}" id="${id}" aria-label="Abrir el plano">
       <span class="pl-strip-map"></span><span class="pl-strip-pins"></span>
       <span class="pl-cta"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Abrir el plano</span></button>`;
-  async function mountStrip() {
-    const el = document.getElementById('plStrip'); if (!el) return;
+  async function mountStrip(id = 'plStrip', focus = null) {
+    const el = document.getElementById(id); if (!el) return;
     let img; try { img = await loadImg(def().img); } catch (e) { el.hidden = true; return; }
     if (!el.isConnected) return;
-    const zs = zones(), cv = paint(img, zs), W = el.clientWidth, H = el.clientHeight, k = W * 1.15 / PLANO_W;
+    const zs = zones(); if (focus && zs.some(z => z.d.id === focus)) zs.forEach(z => { z.cur = z.d.id === focus; });
+    const cv = paint(img, zs), W = el.clientWidth, H = el.clientHeight, k = W * (el.classList.contains('pl-mini') ? 1.6 : 1.15) / PLANO_W;
     const f = zs.find(z => z.cur) || zs[0];
     const ox = Math.min(0, Math.max(W - PLANO_W * k, W / 2 - f.p[0] * k)), oy = Math.min(0, Math.max(H - PLANO_H * k, H * .46 - f.p[1] * k));
     const r = Math.min(2.5, devicePixelRatio || 1), out = document.createElement('canvas'); out.width = W * r; out.height = H * r;
@@ -261,7 +262,7 @@ const Plano = (() => {
   }
 
   document.addEventListener('click', e => {
-    if (e.target.closest('#plStrip')) { open(); return; }
+    if (e.target.closest('.pl-strip')) { open(); return; }
     if (!M.el || !M.el.contains(e.target)) return;
     const c = e.target.closest('[data-plcase]'); if (c) { const id = c.dataset.plcase; close(); openCase(id); return; }
     const q = e.target.closest('[data-pltrain]'); if (q) { const lv = q.dataset.pltrain; close(); goTraining(lv); return; }
