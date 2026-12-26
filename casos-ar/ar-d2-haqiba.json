@@ -1,0 +1,851 @@
+{
+  "id": "ar-d2-haqiba",
+  "lang": "ar",
+  "level": "A1",
+  "district": "wasat",
+  "role": "detective",
+  "title": "الحَقيبَةُ الزَّرْقاءُ",
+  "premise": "En un pequeño hotel del centro, el Funduq al-Yasmín (فُنْدُقُ الياسَمينِ), una turista española, Marta, no encuentra su maleta azul. La dejó en la recepción y dentro van su pasaporte y su cámara. El dueño, Abu Omar, es amigo de Laila, que te pide que vayas a echar una mano.",
+  "grammarTags": [
+    "sifa",
+    "jumla-ismiyya",
+    "huruf-jarr",
+    "asila"
+  ],
+  "start": "s1",
+  "compose": [
+    "s9"
+  ],
+  "helper": "Laila",
+  "labels": {
+    "kicker": "صحيفة الصباح · informe para أَبو عُمَر",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué pones en el informe para Abu Omar?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y respeta lo que te han pedido.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "laila": {
+      "name": "ليلى حدّاد",
+      "role": "Redactora jefe",
+      "register": "tu",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "abuomar": {
+      "name": "أَبو عُمَر",
+      "role": "Dueño del hotel",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "marta": {
+      "name": "مارْتا",
+      "role": "Turista española",
+      "register": "tu",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "sami": {
+      "name": "سامي",
+      "role": "Camarero del hotel",
+      "register": "tu",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    },
+    "hans": {
+      "name": "هانْس",
+      "role": "Turista alemán",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    }
+  },
+  "clues": {
+    "zarqa": {
+      "fr": "حَقيبَةُ مارْتا زَرْقاءُ.",
+      "es": "La maleta de Marta es azul."
+    },
+    "sharit": {
+      "fr": "عَلى حَقيبَةِ مارْتا شَريطٌ أَصْفَرُ.",
+      "es": "La maleta de Marta lleva una cinta amarilla."
+    },
+    "tahta": {
+      "fr": "في السّاعَةِ التّاسِعَةِ كانَتِ الحَقيبَةُ تَحْتَ الطّاوِلَةِ.",
+      "es": "A las nueve, la maleta estaba debajo de la mesa."
+    },
+    "kamira": {
+      "fr": "الكاميرا في الاِسْتِقْبالِ لا تَعْمَلُ.",
+      "es": "La cámara de la recepción no funciona."
+    },
+    "hans10": {
+      "fr": "هانْس، في الغُرْفَةِ رَقْمِ ٧، خَرَجَ في السّاعَةِ العاشِرَةِ.",
+      "es": "Hans, de la habitación 7, salió a las diez."
+    },
+    "sami10": {
+      "fr": "في السّاعَةِ العاشِرَةِ أَخَذَ رَجُلٌ حَقيبَةً زَرْقاءَ عَلَيْها شَريطٌ أَصْفَرُ.",
+      "es": "A las diez, un hombre se llevó una maleta azul con una cinta amarilla."
+    },
+    "haqiba7": {
+      "fr": "في الغُرْفَةِ الصَّغيرَةِ حَقيبَةٌ زَرْقاءُ بِلا شَريطٍ: هِيَ حَقيبَةُ هانْس.",
+      "es": "En el cuarto pequeño hay una maleta azul sin cinta: es la de Hans."
+    },
+    "maai": {
+      "fr": "هانْس: «الحَقيبَةُ مَعي!»",
+      "es": "Hans: «¡La maleta la tengo yo!»"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "صحيفة الصباح · la redacción",
+      "kind": "dialogue",
+      "art": "sabah",
+      "intro": "Domingo, 11:00. Laila cuelga el teléfono y te mira.",
+      "lines": [
+        {
+          "who": "laila",
+          "fr": "صَباحَ الخَيْرِ! عِنْدي مُشْكِلَةٌ صَغيرَةٌ."
+        },
+        {
+          "who": "laila",
+          "fr": "صَديقي أَبو عُمَرَ عِنْدَهُ فُنْدُقٌ في وَسَطِ البَلَدِ: فُنْدُقُ الياسَمينِ."
+        },
+        {
+          "who": "laila",
+          "fr": "حَقيبَةُ سائِحَةٍ إِسْبانِيَّةٍ لَيْسَتْ في الفُنْدُقِ. الحَقيبَةُ زَرْقاءُ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "ما لَوْنُ الحَقيبَةِ؟",
+        "answer": "زَرْقاءُ",
+        "options": [
+          "زَرْقاءُ",
+          "حَمْراءُ",
+          "سَوْداءُ",
+          "بَيْضاءُ"
+        ],
+        "hint": "Escucha la última frase de Laila.",
+        "explain": "«الحَقيبَةُ زَرْقاءُ»: la maleta es azul. حَقيبَةٌ es femenino (acaba en ة), así que el color va en femenino: زَرْقاءُ, no أَزْرَقُ.",
+        "tags": [
+          "comprehension",
+          "sifa"
+        ],
+        "fiche": "ar-adjetivos",
+        "onFail": "Laila te lo repite despacio: «الحَقيبَةُ… زَرْقاءُ».",
+        "clue": "zarqa",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "فُنْدُقُ الياسَمينِ · la recepción",
+      "kind": "dialogue",
+      "art": "hotel",
+      "intro": "En la recepción, una mujer joven con una mochila pequeña te espera. Habla un árabe sencillo y muy claro.",
+      "lines": [
+        {
+          "who": "marta",
+          "fr": "مَرْحَبًا! اسْمي مارْتا. أَنا مِنْ إِسْبانْيا، وَأَدْرُسُ العَرَبِيَّةَ."
+        },
+        {
+          "who": "marta",
+          "fr": "حَقيبَتي زَرْقاءُ، وَعَلَيْها شَريطٌ أَصْفَرُ."
+        },
+        {
+          "who": "marta",
+          "fr": "في الحَقيبَةِ جَوازُ سَفَري وَالكاميرا. أَنا قَلِقَةٌ جِدًّا."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "عَلى الحَقيبَةِ شَريطٌ ___.",
+        "answer": "أَصْفَرُ",
+        "options": [
+          "أَصْفَرُ",
+          "صَفْراءُ",
+          "أَحْمَرُ",
+          "أَبْيَضُ"
+        ],
+        "tr": "En la maleta hay una cinta amarilla.",
+        "hint": "شَريطٌ es masculino.",
+        "explain": "شَريطٌ (cinta) es masculino, así que el color va en masculino: أَصْفَرُ. El femenino, صَفْراءُ, sería para una palabra como حَقيبَةٌ.",
+        "tags": [
+          "sifa"
+        ],
+        "fiche": "ar-adjetivos",
+        "onFail": "Marta te enseña una foto en el móvil: «شَريطٌ أَصْفَرُ».",
+        "clue": "sharit",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "فُنْدُقُ الياسَمينِ · la recepción",
+      "kind": "dialogue",
+      "art": "hotel",
+      "intro": "Abu Omar, el dueño, sale de detrás del mostrador. Es un hombre mayor, con bigote blanco, muy preocupado.",
+      "lines": [
+        {
+          "who": "abuomar",
+          "fr": "أَهْلًا وَسَهْلًا. أَنا أَبو عُمَرَ."
+        },
+        {
+          "who": "abuomar",
+          "fr": "في السّاعَةِ التّاسِعَةِ كانَتِ الحَقيبَةُ هُنا، تَحْتَ الطّاوِلَةِ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "أَيْنَ كانَتِ الحَقيبَةُ؟",
+        "answer": "تَحْتَ الطّاوِلَةِ",
+        "options": [
+          "تَحْتَ الطّاوِلَةِ",
+          "عَلى الطّاوِلَةِ",
+          "في الغُرْفَةِ",
+          "أَمامَ البابِ"
+        ],
+        "hint": "Abu Omar señala el suelo, debajo de la mesa.",
+        "explain": "«تَحْتَ الطّاوِلَةِ»: debajo de la mesa. عَلى es encima, في es dentro y أَمامَ es delante. Tras estas palabras, el nombre va en genitivo (-i): الطّاوِلَةِ.",
+        "tags": [
+          "huruf-jarr"
+        ],
+        "onFail": "Abu Omar se agacha y toca el suelo: «هُنا، تَحْتَ الطّاوِلَةِ».",
+        "clue": "tahta",
+        "next": "s3b"
+      }
+    },
+    {
+      "id": "s3b",
+      "place": "فُنْدُقُ الياسَمينِ · la recepción",
+      "kind": "dialogue",
+      "art": "hotel",
+      "intro": "Le preguntas por la cámara del techo. Abu Omar se seca la frente y baja la voz.",
+      "lines": [
+        {
+          "who": "abuomar",
+          "fr": "الكاميرا في الاِسْتِقْبالِ لا تَعْمَلُ. هٰذا سِرٌّ."
+        },
+        {
+          "who": "abuomar",
+          "fr": "لا أُريدُ أَنْ تَكْتُبوا هٰذا، مِنْ فَضْلِكُمْ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "¿Qué no quiere Abu Omar que se escriba?",
+        "answer": "أَنَّ الكاميرا لا تَعْمَلُ",
+        "options": [
+          "أَنَّ الكاميرا لا تَعْمَلُ",
+          "أَنَّ الحَقيبَةَ زَرْقاءُ",
+          "أَنَّ مارْتا مِنْ إِسْبانْيا"
+        ],
+        "hint": "«لا أُريدُ أَنْ تَكْتُبوا هٰذا»: ¿de qué acababa de hablar?",
+        "explain": "Abu Omar acaba de decir que la cámara de la recepción no funciona, y pide que no se escriba. En un informe, lo que no hace falta y puede hacer daño, mejor no ponerlo.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Abu Omar baja la voz: «الكاميرا… لا. لا تَكْتُبوا هٰذا».",
+        "clue": "kamira",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "فُنْدُقُ الياسَمينِ · el libro de huéspedes",
+      "kind": "document",
+      "art": "hotel",
+      "intro": "Abu Omar abre el libro de huéspedes encima del mostrador. Esta mañana solo hay tres habitaciones ocupadas.",
+      "doc": {
+        "type": "سِجِلُّ الفُنْدُقِ",
+        "text": "الغُرْفَةُ ٣: مارْتا — إِسْبانْيا\nالغُرْفَةُ ٥: عائِلَةُ النَّجّارِ — الأُرْدُنّ\nالغُرْفَةُ ٧: هانْس — أَلْمانْيا — خَرَجَ في السّاعَةِ العاشِرَةِ إِلى البَتْراءِ"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "هانْس في الغُرْفَةِ رَقْمِ ___.",
+        "answer": "٧",
+        "options": [
+          "٣",
+          "٥",
+          "٧",
+          "٨"
+        ],
+        "tr": "Hans está en la habitación número 7.",
+        "hint": "Busca la línea de أَلْمانْيا. ٣ = 3, ٥ = 5, ٧ = 7.",
+        "explain": "Hans está en la habitación ٧ (7). Las cifras ٣ ٥ ٧ son las que se usan en Jordania. Y el libro dice algo importante: Hans salió a las diez hacia Petra (البَتْراءُ).",
+        "tags": [
+          "arqam"
+        ],
+        "fiche": "ar-numeros",
+        "onFail": "Abu Omar pone el dedo en la línea: «الغُرْفَةُ سَبْعَةٌ… ٧».",
+        "clue": "hans10",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "فُنْدُقُ الياسَمينِ · el café del hotel",
+      "kind": "dialogue",
+      "art": "qahwa",
+      "intro": "En la terraza del hotel, un chico joven recoge vasos de té. Abu Omar le llama.",
+      "lines": [
+        {
+          "who": "sami",
+          "fr": "أَنا سامي. أَعْمَلُ هُنا في المَقْهى."
+        },
+        {
+          "who": "sami",
+          "fr": "في السّاعَةِ العاشِرَةِ رَأَيْتُ رَجُلًا طَويلًا مَعَ حَقيبَةٍ زَرْقاءَ."
+        },
+        {
+          "who": "sami",
+          "fr": "رَكِبَ تاكْسي أَصْفَرَ وَذَهَبَ."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale si en la maleta había una cinta.",
+        "tiles": [
+          "هَلْ",
+          "كانَ",
+          "عَلى",
+          "الحَقيبَةِ",
+          "شَريطٌ",
+          "؟",
+          "ماذا",
+          "أَيْنَ"
+        ],
+        "answer": "هَلْ كانَ عَلى الحَقيبَةِ شَريطٌ؟",
+        "accept": [
+          "هَلْ عَلى الحَقيبَةِ شَريطٌ؟"
+        ],
+        "reply": {
+          "who": "sami",
+          "fr": "نَعَمْ! كانَ عَلَيْها شَريطٌ أَصْفَرُ صَغيرٌ. أَنا مُتَأَكِّدٌ."
+        },
+        "wrong": [
+          {
+            "match": "أَيْنَ كانَ عَلى الحَقيبَةِ شَريطٌ؟",
+            "fr": "… عَلى الحَقيبَةِ؟ لا أَفْهَمُ."
+          }
+        ],
+        "confused": "عَفْوًا؟ لا أَفْهَمُ السُّؤالَ.",
+        "hint": "Es una pregunta de sí o no: empieza por «هَلْ».",
+        "explain": "«هَلْ» convierte una frase en pregunta de sí o no: «هَلْ كانَ عَلى الحَقيبَةِ شَريطٌ؟», ¿había una cinta en la maleta?",
+        "tags": [
+          "asila"
+        ],
+        "onFail": "Sami te ayuda: «شَريطٌ؟ نَعَمْ، شَريطٌ أَصْفَرُ!».",
+        "clue": "sami10",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "فُنْدُقُ الياسَمينِ · el cuarto de las maletas",
+      "kind": "document",
+      "art": "hotel",
+      "intro": "Detrás de la recepción hay un cuarto pequeño para las maletas. Dentro solo queda una: azul, sin cinta. Lleva una etiqueta.",
+      "doc": {
+        "type": "بِطاقَةٌ عَلى الحَقيبَةِ",
+        "text": "هانْس — الغُرْفَةُ ٧ — أَلْمانْيا"
+      },
+      "gate": {
+        "type": "choice",
+        "prompt": "لِمَنْ هٰذِهِ الحَقيبَةُ؟",
+        "answer": "لِهانْس",
+        "options": [
+          "لِهانْس",
+          "لِمارْتا",
+          "لِأَبي عُمَرَ",
+          "لِسامي"
+        ],
+        "hint": "Lee la etiqueta.",
+        "explain": "«لِهانْس»: es de Hans. لِـ + nombre indica de quién es algo. Y fíjate: es azul, como la de Marta, pero no lleva cinta.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Marta lee la etiqueta en voz alta: «هانْس… الغُرْفَةُ سَبْعَةٌ».",
+        "clue": "haqiba7",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "فُنْدُقُ الياسَمينِ",
+      "kind": "task",
+      "art": "hotel",
+      "intro": "Laila te llama: «طَيِّبٌ… ¿y tu idea? Dime las dos pistas que la demuestran.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "هانْس أَخَذَ حَقيبَةَ مارْتا بِالخَطَأِ.",
+        "answer": [
+          "sami10",
+          "haqiba7"
+        ],
+        "options": [
+          "tahta",
+          "sami10",
+          "kamira",
+          "haqiba7"
+        ],
+        "hint": "Una pista dice qué maleta se llevó el hombre; la otra, qué maleta se quedó.",
+        "explain": "A las diez, un hombre se llevó una maleta azul con cinta amarilla: la de Marta. Y la que queda en el hotel, azul y sin cinta, es la de Hans. Son iguales: se equivocó. Dónde estaba la maleta o la cámara rota no dicen quién se la llevó.",
+        "onFail": "Laila te ayuda: «Piensa en la cinta amarilla… ¿y de quién es la maleta que se ha quedado?»",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "فُنْدُقُ الياسَمينِ · al teléfono",
+      "kind": "dialogue",
+      "art": "telephone",
+      "intro": "Abu Omar llama al móvil de Hans. Pone el altavoz.",
+      "lines": [
+        {
+          "who": "hans",
+          "fr": "أَلو؟ نَعَمْ، أَنا هانْس… حَقيبَةُ مارْتا؟"
+        },
+        {
+          "who": "hans",
+          "fr": "يا إِلٰهي! الحَقيبَةُ مَعي! حَقيبَتي زَرْقاءُ أَيْضًا. آسِفٌ جِدًّا."
+        },
+        {
+          "who": "hans",
+          "fr": "أَنا في التّاكْسي الآنَ. أَرْجِعُ إِلى الفُنْدُقِ في السّاعَةِ الواحِدَةِ."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "هانْس يَرْجِعُ في السّاعَةِ ___.",
+        "answer": "الواحِدَةِ",
+        "options": [
+          "الواحِدَةِ",
+          "العاشِرَةِ",
+          "التّاسِعَةِ",
+          "الثّالِثَةِ"
+        ],
+        "tr": "Hans vuelve a la una.",
+        "hint": "Escucha la última frase de Hans.",
+        "explain": "«في السّاعَةِ الواحِدَةِ»: a la una. Las horas se dicen con el ordinal femenino (السّاعَةُ es femenino): الواحِدَةُ, التّاسِعَةُ, العاشِرَةُ.",
+        "tags": [
+          "sa3a"
+        ],
+        "onFail": "Hans lo repite: «السّاعَةُ الواحِدَةُ… واحِدَةٌ».",
+        "clue": "maai",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "صحيفة الصباح",
+      "kind": "task",
+      "art": "sabah",
+      "intro": "De vuelta en la redacción, empiezas el informe para Abu Omar.",
+      "gate": {
+        "type": "order",
+        "kicker": "Informe",
+        "prompt": "Ordena la primera frase del informe.",
+        "answer": "الحَقيبَةُ الزَّرْقاءُ مَعَ هانْس.",
+        "hint": "Primero de qué hablas (la maleta azul) y luego dónde está.",
+        "explain": "«الحَقيبَةُ الزَّرْقاءُ مَعَ هانْس»: la maleta azul está con Hans. Es una frase sin verbo: en presente, «estar» no se dice en árabe.",
+        "tags": [
+          "jumla-ismiyya"
+        ],
+        "onFail": "Laila ordena las palabras: «الحَقيبَةُ… الزَّرْقاءُ… مَعَ… هانْس».",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "صحيفة الصباح",
+      "kind": "article",
+      "art": "sabah",
+      "intro": "Abu Omar leerá el informe esta tarde, con Marta delante.",
+      "headline": {
+        "answer": "الحَقيبَةُ الزَّرْقاءُ لَيْسَتْ مَسْروقَةً",
+        "accept": [],
+        "tiles": [
+          "الحَقيبَةُ",
+          "الزَّرْقاءُ",
+          "لَيْسَتْ",
+          "مَسْروقَةً"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "هانْس أَخَذَ حَقيبَةَ مارْتا بِالخَطَأِ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "الحَقيبَةُ تَرْجِعُ في السّاعَةِ الواحِدَةِ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "حَقيبَةُ هانْس زَرْقاءُ أَيْضًا، بِلا شَريطٍ.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "الكاميرا في الاِسْتِقْبالِ لا تَعْمَلُ.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "سامي أَخَذَ الحَقيبَةَ.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "A la una y cinco para un taxi amarillo delante del hotel. Hans baja con la maleta azul de la cinta amarilla y se disculpa tres veces. Marta abre la maleta: el pasaporte y la cámara siguen dentro.",
+    "discreet": "Abu Omar lee tu informe y sonríe por primera vez en todo el día. Esa misma semana arregla la cámara, sin que nadie se entere. A ti te invita a un té con hierbabuena: «شُكْرًا… عَلى كُلِّ شَيْءٍ».",
+    "indiscreet": "El informe hablaba de la cámara rota. Marta lo cuenta en una reseña del hotel y Abu Omar pierde varias reservas. Laila: «كانَ صَحيحًا… لٰكِنْ طَلَبَ مِنّا أَلّا نَكْتُبَهُ» (era verdad, pero nos pidió que no lo escribiéramos).",
+    "rumour": "Además, el informe decía que Sami se había llevado la maleta. No era verdad. Sami, dolido, se pasa la tarde sin hablar con nadie.",
+    "ifClue": {}
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "حَقيبَةٌ",
+        "maleta, bolso"
+      ],
+      [
+        "أَزْرَقُ / زَرْقاءُ",
+        "azul (m. / f.)"
+      ],
+      [
+        "أَصْفَرُ / صَفْراءُ",
+        "amarillo (m. / f.)"
+      ],
+      [
+        "شَريطٌ",
+        "cinta"
+      ],
+      [
+        "فُنْدُقٌ",
+        "hotel"
+      ],
+      [
+        "الاِسْتِقْبالُ",
+        "la recepción"
+      ],
+      [
+        "تَحْتَ",
+        "debajo de"
+      ],
+      [
+        "جَوازُ سَفَرٍ",
+        "pasaporte"
+      ],
+      [
+        "غُرْفَةٌ",
+        "habitación"
+      ],
+      [
+        "رَقْمٌ",
+        "número"
+      ],
+      [
+        "بِالخَطَأِ",
+        "por error"
+      ],
+      [
+        "مَعي",
+        "conmigo, lo tengo yo"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "حَقيبَةُ",
+      "maleta, bolso",
+      "حَقيبَة"
+    ],
+    [
+      "الحَقيبَةُ",
+      "la maleta",
+      "حَقيبَة"
+    ],
+    [
+      "الحَقيبَةِ",
+      "la maleta",
+      "حَقيبَة"
+    ],
+    [
+      "حَقيبَتي",
+      "mi maleta",
+      "حَقيبَة"
+    ],
+    [
+      "حَقيبَةٍ",
+      "una maleta",
+      "حَقيبَة"
+    ],
+    [
+      "حَقيبَةً",
+      "una maleta",
+      "حَقيبَة"
+    ],
+    [
+      "حَقيبَةَ",
+      "la maleta (de)",
+      "حَقيبَة"
+    ],
+    [
+      "زَرْقاءُ",
+      "azul (f.)",
+      "أَزْرَق"
+    ],
+    [
+      "زَرْقاءَ",
+      "azul (f.)",
+      "أَزْرَق"
+    ],
+    [
+      "الزَّرْقاءُ",
+      "la azul",
+      "أَزْرَق"
+    ],
+    [
+      "أَصْفَرُ",
+      "amarillo",
+      "أَصْفَر"
+    ],
+    [
+      "أَصْفَرَ",
+      "amarillo",
+      "أَصْفَر"
+    ],
+    [
+      "شَريطٌ",
+      "cinta",
+      "شَريط"
+    ],
+    [
+      "شَريطٍ",
+      "cinta",
+      "شَريط"
+    ],
+    [
+      "عَلَيْها",
+      "encima de ella, lleva",
+      "عَلى"
+    ],
+    [
+      "سائِحَةٍ",
+      "turista (f.)",
+      "سائِح"
+    ],
+    [
+      "فُنْدُقٌ",
+      "hotel",
+      "فُنْدُق"
+    ],
+    [
+      "الفُنْدُقِ",
+      "el hotel",
+      "فُنْدُق"
+    ],
+    [
+      "فُنْدُقُ",
+      "hotel (de)",
+      "فُنْدُق"
+    ],
+    [
+      "الياسَمينِ",
+      "el jazmín",
+      "ياسَمين"
+    ],
+    [
+      "جَوازُ",
+      "pasaporte (con سَفَر)",
+      "جَواز"
+    ],
+    [
+      "سَفَري",
+      "mi viaje",
+      "سَفَر"
+    ],
+    [
+      "قَلِقَةٌ",
+      "preocupada",
+      "قَلِق"
+    ],
+    [
+      "الاِسْتِقْبالِ",
+      "la recepción",
+      "اِسْتِقْبال"
+    ],
+    [
+      "الطّاوِلَةِ",
+      "la mesa",
+      "طاوِلَة"
+    ],
+    [
+      "تَحْتَ",
+      "debajo de",
+      "تَحْتَ"
+    ],
+    [
+      "تَعْمَلُ",
+      "funciona, trabaja (ella)",
+      "عَمِلَ"
+    ],
+    [
+      "تَكْتُبوا",
+      "escribáis (tras أَنْ)",
+      "كَتَبَ"
+    ],
+    [
+      "سِرٌّ",
+      "secreto",
+      "سِرّ"
+    ],
+    [
+      "سِجِلُّ",
+      "registro, libro",
+      "سِجِلّ"
+    ],
+    [
+      "رَقْمِ",
+      "número",
+      "رَقْم"
+    ],
+    [
+      "خَرَجَ",
+      "salió",
+      "خَرَجَ"
+    ],
+    [
+      "البَتْراءِ",
+      "Petra",
+      "البَتْراء"
+    ],
+    [
+      "المَقْهى",
+      "el café",
+      "مَقْهى"
+    ],
+    [
+      "رَأَيْتُ",
+      "vi",
+      "رَأى"
+    ],
+    [
+      "طَويلًا",
+      "alto",
+      "طَويل"
+    ],
+    [
+      "رَكِبَ",
+      "subió (a un vehículo)",
+      "رَكِبَ"
+    ],
+    [
+      "ذَهَبَ",
+      "se fue",
+      "ذَهَبَ"
+    ],
+    [
+      "مُتَأَكِّدٌ",
+      "seguro",
+      "مُتَأَكِّد"
+    ],
+    [
+      "بِطاقَةٌ",
+      "etiqueta, tarjeta",
+      "بِطاقَة"
+    ],
+    [
+      "بِالخَطَأِ",
+      "por error",
+      "خَطَأ"
+    ],
+    [
+      "مَعي",
+      "conmigo",
+      "مَعَ"
+    ],
+    [
+      "آسِفٌ",
+      "lo siento",
+      "آسِف"
+    ],
+    [
+      "أَرْجِعُ",
+      "vuelvo",
+      "رَجَعَ"
+    ],
+    [
+      "يَرْجِعُ",
+      "vuelve",
+      "رَجَعَ"
+    ],
+    [
+      "تَرْجِعُ",
+      "vuelve (ella)",
+      "رَجَعَ"
+    ],
+    [
+      "مَسْروقَةً",
+      "robada",
+      "سَرَقَ"
+    ],
+    [
+      "لَيْسَتْ",
+      "no es, no está (ella)",
+      "لَيْسَ"
+    ],
+    [
+      "أَخَذَ",
+      "cogió, se llevó",
+      "أَخَذَ"
+    ],
+    [
+      "إِلٰهي",
+      "Dios mío (يا إِلٰهي)",
+      "إِلٰه"
+    ],
+    [
+      "أَيْضًا",
+      "también",
+      "أَيْضًا"
+    ]
+  ]
+}

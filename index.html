@@ -1677,7 +1677,7 @@ const LANG_UI = {
       'المسار': 'al-masār', 'القواعد': 'al-qawāʿid', 'المراجعة': 'al-murājaʿa', 'الكلمات': 'al-kalimāt',
       'صحفي': 'ṣaḥafiyy', 'محقق': 'muḥaqqiq', 'صحيفة الصباح': 'ṣaḥīfat aṣ-ṣabāḥ', 'عمان': 'ʿammān',
       'وسط البلد': 'wasaṭ al-balad', 'جبل اللويبدة': 'jabal al-luwaybida', 'جبل عمان': 'jabal ʿammān',
-      'مطعم أبي خليل مغلق': 'maṭʿam abī khalīl mughlaq', 'دفتر الوصفات': 'daftar al-waṣafāt', 'رسم شارع الرينبو': 'rasm shāriʿ ar-raynbū'
+      'مطعم أبي خليل مغلق': 'maṭʿam abī khalīl mughlaq', 'دفتر الوصفات': 'daftar al-waṣafāt', 'رسم شارع الرينبو': 'rasm shāriʿ ar-raynbū', 'الحقيبة الزرقاء': 'al-ḥaqība az-zarqāʾ', 'العملة الرومانية': 'al-ʿumla ar-rūmāniyya', 'جبل القلعة': 'jabal al-qalʿa'
     }, city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
     doors: { inv: 'التحقيق', study: 'الدراسة', games: 'الألعاب' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
@@ -4650,14 +4650,14 @@ function caseListHtml() {
   const pages = Object.values(s.notebook);
   const lead = leadCase(s);
   const date = new Date().toLocaleDateString(cl() === 'ar' ? 'ar' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const rows = C.index.districts.map(d => {
-    const k = d.cases[0];
+  /* Todos los casos de cada barrio (un barrio puede tener más de uno) */
+  const rows = C.index.districts.flatMap(d => d.cases.length ? d.cases.map(k => [d, k]) : [[d, null]]).map(([d, k]) => {
     if (!k) return `<li class="som-row som-soon"><span class="som-lvl">${esc(d.level)}</span><span class="som-main"><span class="som-title">${esc(d.name)}</span><span class="som-sub">Caso en preparación</span></span></li>`;
     const st = caseState(k, s), p = s.progress[k.id] || {};
     const state = { soon: 'Pronto', locked: 'Bloqueado', done: `<span class="stars-s" aria-label="${p.best || p.stars} de 3 estrellas">${'★'.repeat(p.best || p.stars)}${'☆'.repeat(3 - (p.best || p.stars))}</span>`, going: 'En curso', open: 'Nuevo' }[st];
     const act = st === 'open' || st === 'going' || st === 'done';
     return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : 'disabled'}>
-        <span class="som-lvl">${esc(d.level)}</span>
+        <span class="som-lvl">${esc(k.level || d.level)}</span>
         <span class="som-main${ui().rtl ? ' rtl' : ''}"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}${k.es ? `<span class="som-es" lang="es">${esc(k.es)}</span>` : ''}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');

@@ -1,0 +1,828 @@
+{
+  "id": "ar-c3-umla",
+  "lang": "ar",
+  "level": "A2",
+  "district": "qalaa",
+  "role": "periodista",
+  "title": "العُمْلَةُ الرّومانِيَّةُ",
+  "premise": "En la Ciudadela de Amán (جَبَلُ القَلْعَةِ), junto a las columnas del templo de Hércules, un niño encontró ayer una moneda. Esta mañana corre por internet una foto con un texto escandaloso: el niño habría vendido una moneda romana de oro a un turista por cinco dinares. Laila quiere saber qué pasó de verdad antes de que el periódico diga una palabra.",
+  "grammarTags": [
+    "madi",
+    "nafy-lam",
+    "tafdil",
+    "adad"
+  ],
+  "start": "s1",
+  "compose": [
+    "s8"
+  ],
+  "helper": "Laila",
+  "labels": {
+    "kicker": "صحيفة الصباح · noticia breve",
+    "headline": "Titular de la noticia",
+    "facts": "¿Qué publicas?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y respeta lo que te han pedido.",
+    "button": "Publicar",
+    "done": "Publicada",
+    "published": "Tu noticia"
+  },
+  "characters": {
+    "laila": {
+      "name": "ليلى حدّاد",
+      "role": "Redactora jefe",
+      "register": "tu",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "yusuf": {
+      "name": "يوسُف",
+      "role": "Guarda de la Ciudadela",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "nur": {
+      "name": "الدُّكْتورَةُ نور",
+      "role": "Arqueóloga del museo",
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "umkarim": {
+      "name": "أُمّ كَريم",
+      "role": "Dueña de la tienda de recuerdos",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    }
+  },
+  "clues": {
+    "manshur": {
+      "fr": "مَنْشورٌ: وَلَدٌ باعَ عُمْلَةً رومانِيَّةً مِنَ الذَّهَبِ بِخَمْسَةِ دَنانيرَ.",
+      "es": "Una publicación: un niño vendió una moneda romana de oro por cinco dinares."
+    },
+    "aatani": {
+      "fr": "يوسُف: «الوَلَدُ أَعْطاني العُمْلَةَ. لَمْ يَبِعْها.»",
+      "es": "Yusuf: «El niño me dio la moneda. No la vendió.»"
+    },
+    "nuskha": {
+      "fr": "الدُّكْتورَةُ نور: «هٰذِهِ نُسْخَةٌ، لَيْسَتْ عُمْلَةً قَديمَةً.»",
+      "es": "La doctora Nur: «Esto es una réplica, no una moneda antigua.»"
+    },
+    "thalath": {
+      "fr": "في مَحَلِّ أُمِّ كَريم تُباعُ النُّسَخُ بِثَلاثَةِ دَنانيرَ.",
+      "es": "En la tienda de Umm Karim las réplicas se venden a tres dinares."
+    },
+    "ism": {
+      "fr": "أُمُّ كَريم لا تُريدُ اسْمَ ابْنِها في الجَريدَةِ.",
+      "es": "Umm Karim no quiere el nombre de su hijo en el periódico."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "صحيفة الصباح · la redacción",
+      "kind": "dialogue",
+      "art": "sabah",
+      "intro": "Martes, 8:30. Laila te pone el móvil delante antes de que te sientes.",
+      "lines": [
+        {
+          "who": "laila",
+          "fr": "هٰذِهِ الصّورَةُ في كُلِّ مَكانٍ! الكُلُّ يَتَكَلَّمُ عَنْها."
+        },
+        {
+          "who": "laila",
+          "fr": "يَكْتُبونَ أَنَّ وَلَدًا وَجَدَ عُمْلَةً ذَهَبِيَّةً في القَلْعَةِ."
+        },
+        {
+          "who": "laila",
+          "fr": "لٰكِنْ أَنا لا أُصَدِّقُ كُلَّ ما في الإِنْتَرْنِتِ. يَجِبُ أَنْ نَذْهَبَ إِلى القَلْعَةِ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "ماذا وَجَدَ الوَلَدُ؟",
+        "answer": "عُمْلَةً ذَهَبِيَّةً",
+        "options": [
+          "عُمْلَةً ذَهَبِيَّةً",
+          "حَقيبَةً قَديمَةً",
+          "تِمْثالًا صَغيرًا"
+        ],
+        "hint": "Escucha la segunda frase de Laila: «وَجَدَ…».",
+        "explain": "«وَجَدَ عُمْلَةً ذَهَبِيَّةً»: encontró una moneda de oro. وَجَدَ (encontró) es pasado; lo encontrado va en acusativo, con -an: عُمْلَةً.",
+        "tags": [
+          "comprehension",
+          "madi"
+        ],
+        "onFail": "Laila te señala la foto: «عُمْلَةٌ… ذَهَبِيَّةٌ!».",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "صحيفة الصباح · en el móvil de Laila",
+      "kind": "document",
+      "art": "telephone",
+      "intro": "La publicación ya tiene miles de comentarios. Dice así.",
+      "doc": {
+        "type": "مَنْشورٌ عَلى الإِنْتَرْنِتِ",
+        "text": "وَلَدٌ وَجَدَ عُمْلَةً رومانِيَّةً مِنَ الذَّهَبِ في القَلْعَةِ،\nوَباعَها لِسائِحٍ بِخَمْسَةِ دَنانيرَ فَقَطْ!\nأَيْنَ الشُّرْطَةُ؟"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "باعَ الوَلَدُ العُمْلَةَ بِـ___ دَنانيرَ.",
+        "answer": "خَمْسَةِ",
+        "options": [
+          "خَمْسَةِ",
+          "ثَلاثَةِ",
+          "عَشَرَةِ",
+          "سَبْعَةِ"
+        ],
+        "tr": "El niño vendió la moneda por cinco dinares.",
+        "hint": "Busca el precio en la segunda línea.",
+        "explain": "«بِخَمْسَةِ دَنانيرَ»: por cinco dinares. Del 3 al 10, el número va seguido del nombre en plural: دَنانيرُ, plural de دينارٌ.",
+        "tags": [
+          "adad"
+        ],
+        "fiche": "ar-numeros",
+        "onFail": "Laila lee en voz alta: «بِخَمْسَةِ دَنانيرَ فَقَطْ!».",
+        "clue": "manshur",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "جَبَلُ القَلْعَةِ · la entrada",
+      "kind": "dialogue",
+      "art": "amman-rue",
+      "intro": "En la entrada de la Ciudadela, Yusuf, el guarda, ya conoce la historia. Lleva veinte años en este puesto.",
+      "lines": [
+        {
+          "who": "yusuf",
+          "fr": "أَمْسِ، في السّاعَةِ الرّابِعَةِ، جاءَ إِلَيَّ وَلَدٌ صَغيرٌ."
+        },
+        {
+          "who": "yusuf",
+          "fr": "قالَ: «وَجَدْتُ هٰذِهِ العُمْلَةَ عَلى الأَرْضِ، قُرْبَ مَعْبَدِ هِرَقْلَ.»"
+        },
+        {
+          "who": "yusuf",
+          "fr": "العُمْلَةُ الآنَ في مَكْتَبي."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale si el niño vendió la moneda.",
+        "tiles": [
+          "هَلْ",
+          "باعَ",
+          "الوَلَدُ",
+          "العُمْلَةَ",
+          "؟",
+          "مَتى",
+          "ماذا"
+        ],
+        "answer": "هَلْ باعَ الوَلَدُ العُمْلَةَ؟",
+        "accept": [],
+        "reply": {
+          "who": "yusuf",
+          "fr": "لا! لَمْ يَبِعْها. الوَلَدُ أَعْطاني العُمْلَةَ، وَرَجَعَ إِلى أُمِّهِ."
+        },
+        "wrong": [
+          {
+            "match": "مَتى باعَ الوَلَدُ العُمْلَةَ؟",
+            "fr": "مَتى؟ لا، لا… الوَلَدُ لَمْ يَبِعْ شَيْئًا!"
+          }
+        ],
+        "confused": "عَفْوًا؟ لا أَفْهَمُ السُّؤالَ.",
+        "hint": "Pregunta de sí o no: «هَلْ» + verbo en pasado.",
+        "explain": "«هَلْ باعَ الوَلَدُ العُمْلَةَ؟»: ¿vendió el niño la moneda? Y la respuesta: «لَمْ يَبِعْها», no la vendió. لَمْ + verbo en presente acortado niega el pasado: باعَ → لَمْ يَبِعْ.",
+        "tags": [
+          "asila",
+          "nafy-lam"
+        ],
+        "onFail": "Yusuf niega con la cabeza: «لا، لا… لَمْ يَبِعْها».",
+        "clue": "aatani",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "جَبَلُ القَلْعَةِ · el despacho del museo",
+      "kind": "dialogue",
+      "art": "bureau",
+      "intro": "En el museo de la Ciudadela, la doctora Nur pesa la moneda en una balanza pequeña y la mira con una lupa. No tarda ni un minuto.",
+      "lines": [
+        {
+          "who": "nur",
+          "fr": "هٰذِهِ لَيْسَتْ عُمْلَةً قَديمَةً. هٰذِهِ نُسْخَةٌ."
+        },
+        {
+          "who": "nur",
+          "fr": "العُمْلَةُ الحَقيقِيَّةُ أَثْقَلُ مِنْ هٰذِهِ، وَهٰذِهِ أَصْغَرُ قَليلًا."
+        },
+        {
+          "who": "nur",
+          "fr": "وَهُنا، عَلَيْها اسْمُ المَحَلِّ بِحُروفٍ صَغيرَةٍ."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "العُمْلَةُ الحَقيقِيَّةُ ___ مِنْ هٰذِهِ.",
+        "answer": "أَثْقَلُ",
+        "options": [
+          "أَثْقَلُ",
+          "ثَقيلَةٌ",
+          "أَخَفُّ",
+          "أَصْغَرُ"
+        ],
+        "tr": "La moneda auténtica pesa más que esta.",
+        "hint": "Compara: «más pesada que…» = أَفْعَلُ + مِنْ.",
+        "explain": "«أَثْقَلُ مِنْ هٰذِهِ»: más pesada que esta. Para comparar se usa la forma أَفْعَلُ, que no cambia con el femenino, y مِنْ («que»). ثَقيلٌ → أَثْقَلُ; صَغيرٌ → أَصْغَرُ.",
+        "tags": [
+          "tafdil"
+        ],
+        "fiche": "ar-comparativo",
+        "onFail": "La doctora pone las dos en la balanza: «الحَقيقِيَّةُ… أَثْقَلُ».",
+        "clue": "nuskha",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "جَبَلُ القَلْعَةِ · la tienda de recuerdos",
+      "kind": "dialogue",
+      "art": "epices",
+      "intro": "El nombre grabado en la moneda te lleva a una tienda de recuerdos a la salida de la Ciudadela. La dueña, Umm Karim, reconoce la moneda en tu foto.",
+      "lines": [
+        {
+          "who": "umkarim",
+          "fr": "نَعَمْ، نَبيعُ هٰذِهِ النُّسَخَ هُنا، بِثَلاثَةِ دَنانيرَ."
+        },
+        {
+          "who": "umkarim",
+          "fr": "أَمْسِ اشْتَرَتْ سائِحَةٌ فَرَنْسِيَّةٌ ثَلاثَ نُسَخٍ. رُبَّما وَقَعَتْ واحِدَةٌ مِنْها."
+        },
+        {
+          "who": "umkarim",
+          "fr": "الوَلَدُ هُوَ ابْني، كَريمٌ. عُمْرُهُ أَحَدَ عَشَرَ عامًا. هُوَ صادِقٌ… لٰكِنْ لا أُريدُ اسْمَهُ في الجَريدَةِ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "بِكَمْ تَبيعُ أُمُّ كَريم النُّسْخَةَ؟",
+        "answer": "بِثَلاثَةِ دَنانيرَ",
+        "options": [
+          "بِثَلاثَةِ دَنانيرَ",
+          "بِخَمْسَةِ دَنانيرَ",
+          "بِعَشَرَةِ دَنانيرَ"
+        ],
+        "hint": "Escucha la primera frase de Umm Karim.",
+        "explain": "«بِثَلاثَةِ دَنانيرَ»: a tres dinares. La moneda «de oro» de internet era una réplica de tres dinares, y ni siquiera se vendió.",
+        "tags": [
+          "adad"
+        ],
+        "onFail": "Umm Karim levanta tres dedos: «ثَلاثَةُ دَنانيرَ».",
+        "clue": "thalath",
+        "next": "s5b"
+      }
+    },
+    {
+      "id": "s5b",
+      "place": "جَبَلُ القَلْعَةِ · la tienda de recuerdos",
+      "kind": "dialogue",
+      "art": "epices",
+      "intro": "Umm Karim te acompaña a la puerta y te repite, en voz baja, lo que más le preocupa.",
+      "lines": [
+        {
+          "who": "umkarim",
+          "fr": "كَريمٌ صَغيرٌ. لا أُريدُ اسْمَهُ في الجَريدَةِ، مِنْ فَضْلِكُمْ."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "ماذا لا تُريدُ أُمُّ كَريم؟",
+        "answer": "اسْمَ ابْنِها في الجَريدَةِ",
+        "options": [
+          "اسْمَ ابْنِها في الجَريدَةِ",
+          "صورَةَ المَحَلِّ في الجَريدَةِ",
+          "أَنْ تَبيعَ النُّسَخَ"
+        ],
+        "hint": "«لا أُريدُ اسْمَهُ…»: ¿el nombre de quién?",
+        "explain": "No quiere el nombre de su hijo en el periódico: اسْمُ + ابْنِها, «el nombre de su hijo» (iḍāfa). Karim es menor y no ha hecho nada malo; su nombre no aporta nada a la noticia.",
+        "tags": [
+          "comprehension",
+          "idafa"
+        ],
+        "onFail": "Umm Karim insiste: «اسْمُ ابْني… لا».",
+        "clue": "ism",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "صحيفة الصباح",
+      "kind": "document",
+      "art": "sabah",
+      "intro": "De vuelta en la redacción, repasas tus notas antes de escribir.",
+      "doc": {
+        "type": "مُلاحَظاتي",
+        "text": "وَجَدَ وَلَدٌ عُمْلَةً عَلى الأَرْضِ في القَلْعَةِ. باعَ الوَلَدُ العُمْلَةَ بِخَمْسَةِ دَنانيرَ. العُمْلَةُ نُسْخَةٌ مِنْ مَحَلٍّ قَريبٍ."
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de tus notas ya sabes que es falsa?",
+        "answer": "باعَ الوَلَدُ العُمْلَةَ بِخَمْسَةِ دَنانيرَ.",
+        "hint": "¿Qué te dijo el guarda que hizo el niño con la moneda?",
+        "explain": "Yusuf lo dijo claro: «لَمْ يَبِعْها», no la vendió: se la dio a él. La venta por cinco dinares solo aparece en la publicación de internet.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Laila señala la línea: «هَلْ باعَها؟ لا، أَعْطاها لِيوسُف».",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "صحيفة الصباح",
+      "kind": "task",
+      "art": "sabah",
+      "intro": "Laila cruza los brazos: «طَيِّبٌ. La publicación dice dos cosas. ¿Con qué dos pistas las desmientes?»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "العُمْلَةُ لَيْسَتْ رومانِيَّةً، وَالوَلَدُ لَمْ يَبِعْها.",
+        "answer": [
+          "aatani",
+          "nuskha"
+        ],
+        "options": [
+          "manshur",
+          "aatani",
+          "nuskha",
+          "ism"
+        ],
+        "hint": "Una pista habla de la moneda; la otra, de lo que hizo el niño.",
+        "explain": "La doctora Nur demuestra que es una réplica, y el guarda, que el niño se la dio sin venderla. La publicación es justo lo que hay que desmentir, y lo del nombre de Karim no prueba nada.",
+        "onFail": "Laila te ayuda: «¿Quién sabe de monedas? ¿Y quién vio lo que hizo el niño?»",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "صحيفة الصباح",
+      "kind": "task",
+      "art": "sabah",
+      "intro": "Empiezas la noticia con lo esencial.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la primera frase de tu noticia.",
+        "answer": "الوَلَدُ لَمْ يَبِعِ العُمْلَةَ.",
+        "hint": "Quién, la negación y el verbo, y qué.",
+        "explain": "«الوَلَدُ لَمْ يَبِعِ العُمْلَةَ»: el niño no vendió la moneda. Tras لَمْ, يَبيعُ se acorta en يَبِعْ, y delante del artículo la sukūn se cambia por -i: يَبِعِ العُمْلَةَ.",
+        "tags": [
+          "nafy-lam"
+        ],
+        "onFail": "Laila ordena las palabras: «الوَلَدُ… لَمْ… يَبِعِ… العُمْلَةَ».",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "صحيفة الصباح · 12:00",
+      "kind": "article",
+      "art": "sabah",
+      "intro": "Falta el titular y elegir qué publicas.",
+      "headline": {
+        "answer": "عُمْلَةُ القَلْعَةِ نُسْخَةٌ بِثَلاثَةِ دَنانيرَ",
+        "accept": [
+          "عُمْلَةُ القَلْعَةِ نُسْخَةٌ"
+        ],
+        "tiles": [
+          "عُمْلَةُ",
+          "القَلْعَةِ",
+          "نُسْخَةٌ",
+          "بِثَلاثَةِ",
+          "دَنانيرَ"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "الوَلَدُ أَعْطى العُمْلَةَ لِحارِسِ القَلْعَةِ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "العُمْلَةُ نُسْخَةٌ تُباعُ بِثَلاثَةِ دَنانيرَ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "الدُّكْتورَةُ نور: «العُمْلَةُ الحَقيقِيَّةُ أَثْقَلُ».",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "اسْمُ الوَلَدِ كَريمٌ، وَعُمْرُهُ أَحَدَ عَشَرَ عامًا.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "الحارِسُ باعَ العُمْلَةَ.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "Tu noticia sale a mediodía. Por la tarde, la publicación de la «moneda de oro» ya no se comparte: los comentarios enlazan a tu artículo. La doctora Nur guarda la réplica en el museo, con una etiqueta: «نُسْخَةٌ — هَدِيَّةٌ مِنْ وَلَدٍ صادِقٍ».",
+    "discreet": "La noticia no daba el nombre del niño. Al día siguiente, Umm Karim pasa por la redacción con una bolsa de dulces y una moneda réplica para Laila: «لِلصَّحيفَةِ الصّادِقَةِ».",
+    "indiscreet": "La noticia daba el nombre y la edad de Karim. En el colegio le llaman «el de la moneda» toda la semana y Umm Karim no vuelve a hablar con el periódico. Laila: «كانَ صَحيحًا… لٰكِنَّهُ طِفْلٌ، وَطَلَبَتْ أُمُّهُ أَلّا نَكْتُبَ اسْمَهُ».",
+    "rumour": "Además, la noticia decía que el guarda había vendido la moneda. Era falso. Yusuf llama a la redacción, ofendido, y exige una rectificación.",
+    "ifClue": {}
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "عُمْلَةٌ",
+        "moneda"
+      ],
+      [
+        "ذَهَبٌ / ذَهَبِيٌّ",
+        "oro / de oro"
+      ],
+      [
+        "رومانِيٌّ",
+        "romano"
+      ],
+      [
+        "نُسْخَةٌ (نُسَخٌ)",
+        "copia, réplica"
+      ],
+      [
+        "دينارٌ (دَنانيرُ)",
+        "dinar"
+      ],
+      [
+        "القَلْعَةُ",
+        "la Ciudadela"
+      ],
+      [
+        "مَعْبَدٌ",
+        "templo"
+      ],
+      [
+        "حارِسٌ",
+        "guarda"
+      ],
+      [
+        "باعَ / لَمْ يَبِعْ",
+        "vendió / no vendió"
+      ],
+      [
+        "أَعْطى",
+        "dio"
+      ],
+      [
+        "أَثْقَلُ",
+        "más pesado"
+      ],
+      [
+        "صادِقٌ",
+        "sincero, honrado"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "العُمْلَةُ",
+      "la moneda",
+      "عُمْلَة"
+    ],
+    [
+      "العُمْلَةَ",
+      "la moneda",
+      "عُمْلَة"
+    ],
+    [
+      "عُمْلَةً",
+      "una moneda",
+      "عُمْلَة"
+    ],
+    [
+      "عُمْلَةُ",
+      "la moneda (de)",
+      "عُمْلَة"
+    ],
+    [
+      "ذَهَبِيَّةً",
+      "de oro",
+      "ذَهَبِيّ"
+    ],
+    [
+      "الذَّهَبِ",
+      "el oro",
+      "ذَهَب"
+    ],
+    [
+      "رومانِيَّةً",
+      "romana",
+      "رومانِيّ"
+    ],
+    [
+      "الرّومانِيَّةُ",
+      "la romana",
+      "رومانِيّ"
+    ],
+    [
+      "القَلْعَةِ",
+      "la Ciudadela",
+      "قَلْعَة"
+    ],
+    [
+      "وَجَدَ",
+      "encontró",
+      "وَجَدَ"
+    ],
+    [
+      "وَجَدْتُ",
+      "encontré",
+      "وَجَدَ"
+    ],
+    [
+      "باعَ",
+      "vendió",
+      "باعَ"
+    ],
+    [
+      "باعَها",
+      "la vendió",
+      "باعَ"
+    ],
+    [
+      "يَبِعْها",
+      "(no) la vendió",
+      "باعَ"
+    ],
+    [
+      "يَبِعْ",
+      "(no) vendió",
+      "باعَ"
+    ],
+    [
+      "يَبِعِ",
+      "(no) vendió",
+      "باعَ"
+    ],
+    [
+      "نَبيعُ",
+      "vendemos",
+      "باعَ"
+    ],
+    [
+      "تَبيعُ",
+      "vende (ella)",
+      "باعَ"
+    ],
+    [
+      "تُباعُ",
+      "se vende(n)",
+      "باعَ"
+    ],
+    [
+      "لِسائِحٍ",
+      "a un turista",
+      "سائِح"
+    ],
+    [
+      "دَنانيرَ",
+      "dinares",
+      "دينار"
+    ],
+    [
+      "فَقَطْ",
+      "solo",
+      "فَقَط"
+    ],
+    [
+      "الشُّرْطَةُ",
+      "la policía",
+      "شُرْطَة"
+    ],
+    [
+      "مَنْشورٌ",
+      "publicación",
+      "مَنْشور"
+    ],
+    [
+      "جاءَ",
+      "vino",
+      "جاءَ"
+    ],
+    [
+      "إِلَيَّ",
+      "a mí, hacia mí",
+      "إِلى"
+    ],
+    [
+      "الأَرْضِ",
+      "el suelo",
+      "أَرْض"
+    ],
+    [
+      "قُرْبَ",
+      "cerca de",
+      "قُرْب"
+    ],
+    [
+      "مَعْبَدِ",
+      "templo",
+      "مَعْبَد"
+    ],
+    [
+      "هِرَقْلَ",
+      "Hércules",
+      "هِرَقْل"
+    ],
+    [
+      "مَكْتَبي",
+      "mi despacho",
+      "مَكْتَب"
+    ],
+    [
+      "أَعْطاني",
+      "me dio",
+      "أَعْطى"
+    ],
+    [
+      "أَعْطى",
+      "dio",
+      "أَعْطى"
+    ],
+    [
+      "أُمِّهِ",
+      "su madre",
+      "أُمّ"
+    ],
+    [
+      "نُسْخَةٌ",
+      "copia, réplica",
+      "نُسْخَة"
+    ],
+    [
+      "النُّسَخَ",
+      "las réplicas",
+      "نُسْخَة"
+    ],
+    [
+      "النُّسَخُ",
+      "las réplicas",
+      "نُسْخَة"
+    ],
+    [
+      "نُسَخٍ",
+      "réplicas",
+      "نُسْخَة"
+    ],
+    [
+      "الحَقيقِيَّةُ",
+      "la auténtica",
+      "حَقيقِيّ"
+    ],
+    [
+      "أَثْقَلُ",
+      "más pesada",
+      "ثَقيل"
+    ],
+    [
+      "أَصْغَرُ",
+      "más pequeña",
+      "صَغير"
+    ],
+    [
+      "قَليلًا",
+      "un poco",
+      "قَليل"
+    ],
+    [
+      "بِحُروفٍ",
+      "con letras",
+      "حَرْف"
+    ],
+    [
+      "اشْتَرَتْ",
+      "compró (ella)",
+      "اِشْتَرى"
+    ],
+    [
+      "سائِحَةٌ",
+      "una turista",
+      "سائِح"
+    ],
+    [
+      "رُبَّما",
+      "quizá",
+      "رُبَّما"
+    ],
+    [
+      "وَقَعَتْ",
+      "se cayó (ella)",
+      "وَقَعَ"
+    ],
+    [
+      "ابْني",
+      "mi hijo",
+      "اِبْن"
+    ],
+    [
+      "ابْنِها",
+      "su hijo (de ella)",
+      "اِبْن"
+    ],
+    [
+      "عُمْرُهُ",
+      "su edad, tiene … años",
+      "عُمْر"
+    ],
+    [
+      "عامًا",
+      "años",
+      "عام"
+    ],
+    [
+      "صادِقٌ",
+      "sincero, honrado",
+      "صادِق"
+    ],
+    [
+      "اسْمَهُ",
+      "su nombre",
+      "اِسْم"
+    ],
+    [
+      "الجَريدَةِ",
+      "el periódico",
+      "جَريدَة"
+    ],
+    [
+      "أُصَدِّقُ",
+      "creo (a alguien)",
+      "صَدَّقَ"
+    ],
+    [
+      "يَتَكَلَّمُ",
+      "habla",
+      "تَكَلَّمَ"
+    ],
+    [
+      "يَجِبُ",
+      "hay que",
+      "وَجَبَ"
+    ],
+    [
+      "نَذْهَبَ",
+      "(que) vayamos",
+      "ذَهَبَ"
+    ],
+    [
+      "مَكانٍ",
+      "lugar",
+      "مَكان"
+    ],
+    [
+      "الحارِسُ",
+      "el guarda",
+      "حارِس"
+    ],
+    [
+      "لِحارِسِ",
+      "al guarda (de)",
+      "حارِس"
+    ]
+  ]
+}
