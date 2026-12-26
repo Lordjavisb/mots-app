@@ -3260,8 +3260,9 @@ function practiceSetupHtml() {
         ${due ? `<span class="tp-due">${due} ${due === 1 ? 'fallo pendiente' : 'fallos pendientes'}</span>` : ''}
       </button>`;
   };
-  const gram = topics.filter(t => !t.basic), basics = topics.filter(t => t.basic), curT = topics.find(t => t.id === cfg.topic);
-  const tiles = `${gram.length ? `<p class="kicker">Gramática</p><div class="topics">${gram.map(tile).join('')}</div>` : ''}
+  const gram = topics.filter(t => !t.basic), basics = topics.filter(t => t.basic && !t.group), escr = topics.filter(t => t.group === 'escritura'), curT = topics.find(t => t.id === cfg.topic);
+  const tiles = `${escr.length ? `<p class="kicker">Lectura y escritura</p><div class="topics basics">${escr.map(tile).join('')}</div>` : ''}
+      ${gram.length ? `<p class="kicker">Gramática</p><div class="topics">${gram.map(tile).join('')}</div>` : ''}
       ${basics.length ? `<p class="kicker">Básicos</p><div class="topics basics">${basics.map(tile).join('')}</div>` : ''}`;
   const tierDesc = curT && curT.basic ? curT.desc.split(' / ') : null;
   const tier = tierDesc ? `<p class="kicker">Nivel del tema</p>
@@ -4977,6 +4978,7 @@ async function restoreHere(h) {
 </script>
 <script src="juegos.js"></script>
 <script src="basicos.js"></script>
+<script src="escritura.js"></script>
 <script src="avatar.js"></script>
 </body>
 </html>

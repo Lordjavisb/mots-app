@@ -36,7 +36,8 @@ const GAME_DEFS = {
 function gamesFor(lang, level, src) {
   if (src === 'mine') return ['sopa', 'parejas', 'letras'];
   if (lang === 'fr') return ['cruci', 'letras', 'reloj', 'oculta', 'sopa', 'parejas'];
-  return level === 'Alif' ? ['letras', 'oculta', 'solar', 'sopa', 'parejas'] : ['letras', 'oculta', 'reloj', 'solar', 'sopa', 'parejas'];
+  const u = typeof unirInit === 'function' ? ['unir'] : [];
+  return level === 'Alif' ? ['letras', ...u, 'oculta', 'solar', 'sopa', 'parejas'] : ['letras', ...u, 'oculta', 'reloj', 'solar', 'sopa', 'parejas'];
 }
 function relojDesc(lang, level) {
   if (lang === 'ar') return level === 'A1' ? 'Un minuto de pronombres y posesivos: ¿cuántas aciertas?' : 'Un minuto de pasado: elige la forma correcta del verbo.';
@@ -590,7 +591,8 @@ async function startGame(kind) {
   else if (kind === 'reloj') st = relojInit(lang, level);
   else if (kind === 'letras') st = letrasInit(words, lang);
   else if (kind === 'solar') st = solarInit(GM.data.ar.solar);
-  st.theme = kind === 'solar' || kind === 'reloj' || kind === 'oculta' || (kind === 'parejas' && st.cards[0] && lang === 'ar' && arBase(st.cards.find(c => c.lang === 'ar').text).length === 1) ? '' : kind === 'cruci' && src !== 'mine' ? 'Vocabulario del nivel' : theme.name;
+  else if (kind === 'unir') st = unirInit();
+  st.theme = kind === 'solar' || kind === 'unir' || kind === 'reloj' || kind === 'oculta' || (kind === 'parejas' && st.cards[0] && lang === 'ar' && arBase(st.cards.find(c => c.lang === 'ar').text).length === 1) ? '' : kind === 'cruci' && src !== 'mine' ? 'Vocabulario del nivel' : theme.name;
   GM.view = { kind, st };
   st._rr = () => { if (S.view === 'games' && GM.view && GM.view.st === st) drawGame(); };
   drawGame();
@@ -617,6 +619,7 @@ function gameXp(st) {
     case 'reloj': return Math.min(30, st.score);
     case 'letras': return 3 * st.score;
     case 'solar': return st.score;
+    case 'unir': return st.score;
   }
   return 0;
 }
