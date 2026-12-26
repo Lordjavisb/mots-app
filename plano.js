@@ -29,7 +29,7 @@ const PLANO_ART = { 'c1-boulangerie': 'rue-boulangerie', 'c2-traboule': 'traboul
   'd1-horloge': 'antiquaire', 'd2-violon': 'theatre', 'd3-chien': 'parc-lac', 'd4-consignes': 'consignes', 'd5-lettre': 'typo',
   'ar-c1-mataam': 'amman-rue', 'ar-d2-haqiba': 'funduq', 'ar-d1-daftar': 'makhbaz', 'ar-c2-rasm': 'zuhur', 'ar-c3-umla': 'qalaa',
   'ar-c4-sinama': 'sinama', 'ar-d3-daraj': 'daraj',
-  'ar-c5-wazifa': 'wakala', 'ar-d4-suwar': 'nakhil-mamarr', 'ar-d5-makhtut': 'archives', 'ar-c6-maa': 'madrasa' };
+  'ar-c5-wazifa': 'wakala', 'ar-d4-suwar': 'nakhil-mamarr', 'ar-d5-makhtut': 'maktaba', 'ar-c6-maa': 'madrasa' };
 
 const Plano = (() => {
   const M = { open: false, s: 1, x: 0, y: 0, fit: 1, el: null, canvas: null, sel: null, imgs: {} };
