@@ -570,6 +570,162 @@
      "explain": "هَلْ convierte la frase en pregunta de sí o no. اسْمَها: su nombre (de ella), en acusativo."
     }
    ]
+  },
+  {
+   "id": "lec",
+   "title": "Lectura: el librero de Damasco",
+   "focus": "Lectura y comprensión",
+   "intro": "Un librero del zoco de Damasco y una estudiante española. Palabras nuevas: ثلاثين (thalāthīn), treinta, y فقط (faqaṭ), solo. «Abu Samir» (أبو سمير) significa «padre de Samir»: así se llama a menudo a un hombre por su hijo mayor. Este texto va sin vocales, como un periódico. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+   "lines": [
+    [
+     "في سوق قديم في دمشق، يعمل أبو سمير في محل كتب قديمة منذ ثلاثين سنة.",
+     "fī sūq qadīm fī Dimashq, yaʿmal Abū Samīr fī maḥall kutub qadīma mundhu thalāthīn sana."
+    ],
+    [
+     "تعلم العمل من أبيه، وأبوه تعلمه من جده.",
+     "taʿallama l-ʿamal min abīh, wa-abūhu taʿallamahu min jaddih."
+    ],
+    [
+     "كل صباح ينظف المحل ويفتح الباب الساعة الثامنة.",
+     "kull ṣabāḥ yunaẓẓif al-maḥall wa-yaftaḥ al-bāb as-sāʿa ath-thāmina."
+    ],
+    [
+     "يزوره الجيران كل يوم، فيتكلم معهم ويشربون الشاي.",
+     "yazūruhu l-jīrān kull yawm, fa-yatakallam maʿahum wa-yashrabūn ash-shāy."
+    ],
+    [
+     "في الصيف الماضي قابل طالبة من إسبانيا كانت تتعلم العربية.",
+     "fī ṣ-ṣayf al-māḍī qābala ṭāliba min Isbāniyā kānat tataʿallam al-ʿarabiyya."
+    ],
+    [
+     "حاولت أن تتكلم معه بالعربية فقط.",
+     "ḥāwalat an tatakallam maʿahu bil-ʿarabiyya faqaṭ."
+    ],
+    [
+     "ساعدها أبو سمير، وأعطاها كتابا صغيرا عن دمشق.",
+     "sāʿadahā Abū Samīr, wa-aʿṭāhā kitāban ṣaghīran ʿan Dimashq."
+    ],
+    [
+     "بعد سنة، أرسلت إليه صورة من مدريد ورسالة: «شكرا، تعلمت منك كثيرا».",
+     "baʿda sana, arsalat ilayhi ṣūra min Madrīd wa-risāla: «shukran, taʿallamtu minka kathīran»."
+    ]
+   ],
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "منذ متى يعمل أبو سمير في المحل؟",
+     "options": [
+      "منذ ثلاثين سنة",
+      "منذ سنة",
+      "منذ الصيف الماضي"
+     ],
+     "answer": "منذ ثلاثين سنة",
+     "qrom": "mundhu matā yaʿmal Abū Samīr fī l-maḥall?",
+     "optRom": {
+      "منذ ثلاثين سنة": "mundhu thalāthīn sana",
+      "منذ سنة": "mundhu sana",
+      "منذ الصيف الماضي": "mundhu ṣ-ṣayf al-māḍī"
+     },
+     "tr": "¿Desde cuándo trabaja Abu Samir en la tienda?",
+     "explain": "منذ ثلاثين سنة: desde hace treinta años."
+    },
+    {
+     "type": "choice",
+     "prompt": "مَن علّمه العمل؟",
+     "options": [
+      "أبوه",
+      "جده",
+      "جيرانه"
+     ],
+     "answer": "أبوه",
+     "qrom": "man ʿallamahu l-ʿamal?",
+     "optRom": {
+      "أبوه": "abūhu",
+      "جده": "jadduhu",
+      "جيرانه": "jīrānuhu"
+     },
+     "tr": "¿Quién le enseñó el oficio?",
+     "explain": "تعلم العمل من أبيه: aprendió el oficio de su padre. Fue el padre quien lo aprendió del abuelo."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا يفعل كل صباح؟",
+     "options": [
+      "ينظف المحل ويفتح الباب",
+      "يشرب الشاي مع الجيران",
+      "يكتب رسالة"
+     ],
+     "answer": "ينظف المحل ويفتح الباب",
+     "qrom": "mādhā yafʿal kull ṣabāḥ?",
+     "optRom": {
+      "ينظف المحل ويفتح الباب": "yunaẓẓif al-maḥall wa-yaftaḥ al-bāb",
+      "يشرب الشاي مع الجيران": "yashrab ash-shāy maʿa l-jīrān",
+      "يكتب رسالة": "yaktub risāla"
+     },
+     "tr": "¿Qué hace cada mañana?",
+     "explain": "كل صباح ينظف المحل ويفتح الباب: cada mañana limpia la tienda y abre la puerta. El té con los vecinos no tiene hora fija."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا كانت الطالبة تتعلم؟",
+     "options": [
+      "العربية",
+      "الإسبانية",
+      "عمل أبي سمير"
+     ],
+     "answer": "العربية",
+     "qrom": "mādhā kānat aṭ-ṭāliba tataʿallam?",
+     "optRom": {
+      "العربية": "al-ʿarabiyya",
+      "الإسبانية": "al-isbāniyya",
+      "عمل أبي سمير": "ʿamal Abī Samīr"
+     },
+     "tr": "¿Qué estaba aprendiendo la estudiante?",
+     "explain": "كانت تتعلم العربية: estaba aprendiendo árabe. كان + presente = lo que hacía."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا أعطاها أبو سمير؟",
+     "options": [
+      "كتابا صغيرا عن دمشق",
+      "صورة من دمشق",
+      "رسالة"
+     ],
+     "answer": "كتابا صغيرا عن دمشق",
+     "qrom": "mādhā aʿṭāhā Abū Samīr?",
+     "optRom": {
+      "كتابا صغيرا عن دمشق": "kitāban ṣaghīran ʿan Dimashq",
+      "صورة من دمشق": "ṣūra min Dimashq",
+      "رسالة": "risāla"
+     },
+     "tr": "¿Qué le dio Abu Samir?",
+     "explain": "وأعطاها كتابا صغيرا عن دمشق: y le dio un librito sobre Damasco."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا أرسلت إليه بعد سنة؟",
+     "options": [
+      "صورة ورسالة",
+      "كتابا عن مدريد",
+      "رسالة من دمشق"
+     ],
+     "answer": "صورة ورسالة",
+     "qrom": "mādhā arsalat ilayhi baʿda sana?",
+     "optRom": {
+      "صورة ورسالة": "ṣūra wa-risāla",
+      "كتابا عن مدريد": "kitāban ʿan Madrīd",
+      "رسالة من دمشق": "risāla min Dimashq"
+     },
+     "tr": "¿Qué le mandó al cabo de un año?",
+     "explain": "أرسلت إليه صورة من مدريد ورسالة: le mandó una foto de Madrid y una carta."
+    },
+    {
+     "type": "spot",
+     "prompt": "Toca en el texto la palabra que significa «la ayudó».",
+     "answer": "ساعدها",
+     "explain": "ساعد (forma III) es «ayudó»; ـها, «a ella»: ساعدها."
+    }
+   ]
   }
  ]
 }

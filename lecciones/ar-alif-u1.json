@@ -688,6 +688,114 @@
           "tr": "perro"
         }
       ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: carteles de la medina",
+      "focus": "Lectura y comprensión",
+      "intro": "Paseas por la medina de Fez y ves cinco carteles en las tiendas y las puertas. Todavía no hacen falta frases: lee cada palabra. Lee el texto con calma. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo. Si tienes activada la lectura en alfabeto latino, la verás bajo cada frase.",
+      "lines": [
+        [
+          "بَاب",
+          "bāb"
+        ],
+        [
+          "خُبْز",
+          "khubz"
+        ],
+        [
+          "كُتُب",
+          "kutub"
+        ],
+        [
+          "دَار",
+          "dār"
+        ],
+        [
+          "شَجَر",
+          "shajar"
+        ]
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Quieres comprar pan. ¿Qué cartel buscas?",
+          "options": [
+            "خُبْز",
+            "كُتُب",
+            "بَاب",
+            "دَار"
+          ],
+          "answer": "خُبْز",
+          "optRom": {
+            "خُبْز": "khubz",
+            "كُتُب": "kutub",
+            "بَاب": "bāb",
+            "دَار": "dār"
+          },
+          "explain": "خُبْز (khubz) es «pan»."
+        },
+        {
+          "type": "choice",
+          "prompt": "Buscas una librería. ¿Qué cartel te interesa?",
+          "options": [
+            "كُتُب",
+            "خُبْز",
+            "شَجَر",
+            "بَاب"
+          ],
+          "answer": "كُتُب",
+          "optRom": {
+            "كُتُب": "kutub",
+            "خُبْز": "khubz",
+            "شَجَر": "shajar",
+            "بَاب": "bāb"
+          },
+          "explain": "كُتُب (kutub) es «libros», el plural de كِتاب."
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «puerta».",
+          "answer": "بَاب",
+          "explain": "بَاب (bāb): puerta. Las puertas de la muralla de Fez se llaman así: Bab Bou Jeloud, Bab Ftouh…"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «casa».",
+          "answer": "دَار",
+          "explain": "دَار (dār): casa. Muchas casas de huéspedes de la medina se anuncian como «Dar…»."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee «شَجَر»?",
+          "options": [
+            "shajar",
+            "sajar",
+            "jashar",
+            "shakar"
+          ],
+          "answer": "shajar",
+          "explain": "ش es sh, ج suena como la j inglesa de «jam» y ر es r. Significa «árboles»."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra tienen en común «بَاب» y «كُتُب»?",
+          "options": [
+            "ب",
+            "ت",
+            "ك",
+            "ا"
+          ],
+          "answer": "ب",
+          "optRom": {
+            "ب": "bāʾ",
+            "ت": "tāʾ",
+            "ك": "kāf",
+            "ا": "alif"
+          },
+          "explain": "ب (bāʾ) está al principio y al final de بَاب, y al final de كُتُب."
+        }
+      ]
     }
   ]
 }

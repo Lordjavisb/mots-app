@@ -491,6 +491,12 @@ html,body{overflow-x:clip;overscroll-behavior-y:contain}
 .topic.basic{padding:10px 12px;justify-content:center;min-height:52px}.topic.basic b{font-size:14.5px;line-height:1.2}
 .l-pic{display:flex;justify-content:center;margin:6px 0 10px}.l-pic svg{max-width:100%;height:auto}
 .l-sentence[dir=rtl]+.l-rom{text-align:right}
+.l-label[dir=rtl]{font:700 24px/1.7 'Amiri',serif;text-align:right}.l-label[dir=rtl]+.q-rom{text-align:right;margin-top:0}
+.p-lines{display:flex;flex-direction:column;gap:6px;margin:6px 0}.p-lines .p-line{margin:0;white-space:normal;display:flex;flex-direction:column}
+.p-line [lang=ar]{font:400 24px/1.8 'Amiri',serif;text-align:right}.p-rom{font:italic 400 14px 'Archivo',sans-serif;color:var(--muted);text-align:right}
+.passage.spot{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+.spot-w{font:inherit;background:none;border:0;border-radius:6px;padding:0 2px;color:inherit;cursor:pointer}
+.spot-w.sel{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}.spot-w.right{background:#E3EEE8;box-shadow:0 0 0 2px #2E6B4F}.spot-w.wrong{background:#FBEAE3;text-decoration:line-through}
 .l-rom{margin:-4px 0 10px;font:italic 400 15px 'Archivo',sans-serif;color:var(--muted)}
 .opt.has-rom{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.opt-rom{direction:ltr}.opt-rom{font:italic 400 12.5px 'Archivo',sans-serif;color:var(--muted)}
 .topic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--chip-line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
@@ -2547,7 +2553,7 @@ function startReviewLesson() {
 /* La parada de control mezcla dos ejercicios al azar de cada lección de la unidad */
 function buildControl(u, exIds) {
   const exercises = exIds ? exIds.map(id => L.exById[id]).filter(Boolean)
-    : shuffle(u.lessons.filter(l => !l.passage).flatMap(l => shuffle([...l.exercises]).slice(0, 2)));
+    : shuffle(u.lessons.filter(l => !l.passage && !l.lines).flatMap(l => shuffle([...l.exercises]).slice(0, 2)));
   return {
     id: 'control',
     title: UI().controlTitle,
@@ -2619,7 +2625,8 @@ function annotateUnit(u, file) {
   u.file = file;
   u.lessons.forEach(l => l.exercises.forEach((ex, i) => {
     ex._id = `${u.id}/${l.id}/${i}`;
-    ex._passage = l.passage || null;
+    ex._passage = l.passage || (l.lines ? l.lines.map(x => x[0]).join(' ') : null);
+    ex._lines = l.lines || null;
     ex._tags = l.tags || [];
     L.exById[ex._id] = ex;
   }));
@@ -2812,9 +2819,25 @@ function listenHtml(ex, checked) {
       <button type="button" class="play slow" data-say="1" aria-label="Escuchar despacio"><span>🐢</span></button>
     </div>` + answer;
 }
-function passageHtml(text, open, label = 'Texto de la lectura') {
+/* Lecturas en escritura no latina: frase a frase, con su lectura debajo si está activada */
+function linesHtml(lines, spot) {
+  let n = 0;
+  return `<div class="p-lines">${lines.map(([t, r], li) => `<p class="p-line"><span lang="ar" dir="rtl">${spot
+    ? t.split(' ').map((w, wi) => { const id = li + ':' + wi; return `<button type="button" class="spot-w${spot.cls(id)}" data-spot="${id}" ${spot.off ? 'disabled' : ''}>${esc(w)}</button>`; }).join(' ')
+    : esc(t)}</span>${r && pref('rom') ? `<span class="p-rom" lang="ar-Latn">${esc(r)}</span>` : ''}</p>`).join('')}</div>`;
+}
+const spotKey = w => arKey(String(w).replace(/[.,!?،؟؛:«»"()]/g, ''));
+const spotWord = (ex, id) => { const [li, wi] = String(id).split(':').map(Number); return ((ex._lines || [])[li] || [''])[0].split(' ')[wi] || ''; };
+function spotHtml(ex, checked) {
+  const ok = id => spotKey(spotWord(ex, id)) === spotKey(ex.answer);
+  return `<div class="passage spot">${linesHtml(ex._lines, {
+    off: checked,
+    cls: id => (checked && ok(id) ? ' right' : checked && L.choice === id ? ' wrong' : !checked && L.choice === id ? ' sel' : '')
+  })}</div>`;
+}
+function passageHtml(text, open, label = 'Texto de la lectura', lines = null) {
   return `<details class="passage"${open ? ' open' : ''}><summary>${esc(label)}</summary>
-      <p ${la(text)}>${curLang() === 'fr' && !hasAr(text) ? tapWords(text) : esc(text)}</p>
+      ${lines ? linesHtml(lines) : `<p ${la(text)}>${curLang() === 'fr' && !hasAr(text) ? tapWords(text) : esc(text)}</p>`}
       <button type="button" class="btn-link" data-say-text="1">Escuchar el texto</button>
     </details>`;
 }
@@ -2824,7 +2847,9 @@ function exerciseHtml(ex) {
     : ex.type === 'translate' ? LABELS.translate
     : ex.type === 'listen' && usesOptions(ex) ? 'Escucha y elige lo que oyes.'
     : ex.type === 'match' && curLang() === 'ar' ? 'Toca un elemento en árabe y después su pareja.' : (ex.prompt || LABELS[ex.type]);
-  let html = (ex._passage ? passageHtml(ex._passage, !!ex._case, ex._case ? `Del caso «${ex._case.title}»` : undefined) : '') + `<p class="l-label">${esc(label)}</p>`;
+  let html = (ex._passage && ex.type !== 'spot' ? passageHtml(ex._passage, !!ex._case, ex._case ? `Del caso «${ex._case.title}»` : undefined, ex._lines) : '')
+    + `<p class="l-label" ${hasAr(label) ? la(label) : ''}>${esc(label)}</p>` + (ex.qrom && pref('rom') ? `<p class="l-rom q-rom" lang="ar-Latn">${esc(ex.qrom)}</p>` : '');
+  if (ex.type === 'spot') return html + spotHtml(ex, checked);
   if (ex.pic) html += `<div class="l-pic">${ex.pic}</div>`;
   if (ex.sentence) html += `<p class="l-sentence" ${la(ex.sentence)}>${blankify(ex.sentence, checked ? ex.answer : null)}</p>`;
   if (ex.rom && pref('rom')) html += `<p class="l-rom" lang="ar-Latn">${esc(ex.rom)}</p>`;
@@ -3384,8 +3409,8 @@ function mapModel() {
     const banner = { u, num: ui + 1, y: y + 46, done: !!(P.lessons[bossKey] && P.lessons[bossKey].stars), total: u.lessons.length + 1, passed: 0 };
     banners.push(banner);
     y += 140;
-    const items = u.lessons.map((l, i) => ({ f, u, idx: String(i), key: u.id + '/' + l.id, title: l.title, sub: l.focus, num: i + 1, count: l.exercises.length, reading: !!l.passage }));
-    items.push({ f, u, idx: 'control', key: bossKey, title: UI().control, sub: 'Repaso de la unidad', boss: true, count: Math.min(12, u.lessons.filter(l => !l.passage).length * 2) });
+    const items = u.lessons.map((l, i) => ({ f, u, idx: String(i), key: u.id + '/' + l.id, title: l.title, sub: l.focus, num: i + 1, count: l.exercises.length, reading: !!(l.passage || l.lines) }));
+    items.push({ f, u, idx: 'control', key: bossKey, title: UI().control, sub: 'Repaso de la unidad', boss: true, count: Math.min(12, u.lessons.filter(l => !l.passage && !l.lines).length * 2) });
     items.forEach((it, k) => {
       const off = OFFSETS[n % OFFSETS.length];
       it.x = MID + off;
@@ -3657,7 +3682,7 @@ function renderLessons() {
         <div class="kicker" style="margin-top:0">${esc(l.focus)}</div>
         <h3 class="u-title" ${la(l.title)}>${esc(l.title)}</h3>
         <p class="lesson-intro">${esc(l.intro)}</p>
-        ${l.passage ? passageHtml(l.passage, true) : ''}
+        ${l.passage ? passageHtml(l.passage, true) : l.lines ? passageHtml('', true, 'Texto de la lectura', l.lines) : ''}
         <button type="button" class="btn-primary" data-act="begin">${bt('start')}</button>
       </article>`;
     return;
@@ -3726,6 +3751,10 @@ function checkAnswer() {
     const byId = Object.fromEntries(L.tiles.pool.map(x => [x.id, x.w]));
     const v = L.tiles.built.map(id => byId[id]).join(' ');
     recordResult(ex, grade(v, ex) === 'ko' ? 'ko' : 'ok', v);
+  } else if (ex.type === 'spot') {
+    if (L.choice === null) return;
+    const w = spotWord(ex, L.choice);
+    recordResult(ex, spotKey(w) === spotKey(ex.answer) ? 'ok' : 'ko', w.replace(/[.,!?،؟؛:«»"()]/g, ''));
   } else if (usesOptions(ex)) {
     if (L.choice === null) return;
     recordResult(ex, L.choice === ex.answer ? 'ok' : 'ko', L.choice);
@@ -3813,9 +3842,10 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.acc) { insertAccent(t.dataset.acc); return; }
   if (t.dataset.say !== undefined) { speak(curEx().speakText || curEx().answer, t.dataset.say === '1'); return; }
   if (t.dataset.sayAns !== undefined) { const txt = spokenAnswer(curEx()); speak(txt, t.dataset.sayAns === '1', answerLang(txt)); return; }
-  if (t.dataset.sayText !== undefined) { const ex = L.phase === 'ex' ? curEx() : null; speak((ex && ex._passage) || curLesson().passage || ''); return; }
+  if (t.dataset.sayText !== undefined) { const ex = L.phase === 'ex' ? curEx() : null; speak((ex && ex._passage) || curLesson().passage || (curLesson().lines || []).map(x => x[0]).join(" ") || ""); return; }
   if (t.dataset.tp !== undefined) { if (L.result === null) { L.tiles.built.push(+t.dataset.tp); renderLessons(); } return; }
   if (t.dataset.tb !== undefined) { if (L.result === null) { L.tiles.built = L.tiles.built.filter(id => id !== +t.dataset.tb); renderLessons(); } return; }
+  if (t.dataset.spot !== undefined) { if (L.result === null) { L.choice = t.dataset.spot; renderLessons(); } return; }
   if (t.dataset.opt !== undefined) { if (L.result === null) { L.choice = L.order[+t.dataset.opt]; renderLessons(); } return; }
   if (t.dataset.ml !== undefined) { matchPick('l', t.dataset.ml); return; }
   if (t.dataset.mr !== undefined) { matchPick('r', t.dataset.mr); return; }

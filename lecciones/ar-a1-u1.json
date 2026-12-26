@@ -674,6 +674,107 @@
           "tr": "¿Dónde está la estación?"
         }
       ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: Sami se presenta",
+      "focus": "Lectura y comprensión",
+      "intro": "Sami, un chico de El Cairo, se presenta. Palabra nueva: الإِسْكَنْدَرِيَّة (al-Iskandariyya), Alejandría. Lee el texto con calma. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo. Si tienes activada la lectura en alfabeto latino, la verás bajo cada frase.",
+      "lines": [
+        [
+          "مَرْحَبًا! أَنا سامي، وَأَنا مِنْ مِصْرَ.",
+          "marḥaban! anā Sāmī, wa-anā min Miṣra."
+        ],
+        [
+          "بَيْتي في القاهِرَةِ.",
+          "baytī fī l-Qāhirati."
+        ],
+        [
+          "هذا أَبي، هُوَ أُسْتاذٌ.",
+          "hādhā abī, huwa ustādhun."
+        ],
+        [
+          "وَهذِهِ أُمّي.",
+          "wa-hādhihi ummī."
+        ],
+        [
+          "عِنْدي أَخٌ وَأُخْتٌ.",
+          "ʿindī akhun wa-ukhtun."
+        ],
+        [
+          "أَخي طالِبٌ، وَأُخْتي طالِبَةٌ.",
+          "akhī ṭālibun, wa-ukhtī ṭālibatun."
+        ],
+        [
+          "جَدّي وَجَدَّتي في الإِسْكَنْدَرِيَّةِ.",
+          "jaddī wa-jaddatī fī l-Iskandariyyati."
+        ],
+        [
+          "وَأَنْتَ؟ مِنْ أَيْنَ أَنْتَ؟",
+          "wa-anta? min ayna anta?"
+        ]
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿De dónde es Sami?",
+          "options": [
+            "De Egipto",
+            "De España",
+            "De Jordania",
+            "De Siria"
+          ],
+          "answer": "De Egipto",
+          "explain": "أَنا مِنْ مِصْرَ: soy de Egipto."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué es el padre de Sami?",
+          "options": [
+            "Profesor",
+            "Estudiante",
+            "Abuelo"
+          ],
+          "answer": "Profesor",
+          "explain": "هُوَ أُسْتاذٌ: es profesor."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuántos hermanos tiene Sami?",
+          "options": [
+            "Un hermano y una hermana",
+            "Dos hermanos",
+            "Una hermana",
+            "Ninguno"
+          ],
+          "answer": "Un hermano y una hermana",
+          "explain": "عِنْدي أَخٌ وَأُخْتٌ: tengo un hermano y una hermana."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Dónde están sus abuelos?",
+          "options": [
+            "En Alejandría",
+            "En El Cairo",
+            "En España",
+            "En casa de Sami"
+          ],
+          "answer": "En Alejandría",
+          "explain": "جَدّي وَجَدَّتي في الإِسْكَنْدَرِيَّةِ: mi abuelo y mi abuela están en Alejandría."
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «mi madre».",
+          "answer": "أُمّي",
+          "explain": "أُمّ es «madre»; la ي final es «mi»: أُمّي."
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «estudiante (una chica)».",
+          "answer": "طالِبَةٌ",
+          "explain": "طالِب es «estudiante»; con ة, femenino: طالِبَةٌ."
+        }
+      ]
     }
   ]
 }

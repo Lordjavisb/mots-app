@@ -701,6 +701,87 @@
           "tr": "ciudad"
         }
       ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: una nota en el campamento",
+      "focus": "Lectura y comprensión",
+      "intro": "En el campamento de Wadi Rum te dejan una nota. Son frases sin verbo: «البَيْتُ صَغيرٌ» se lee como «la casa es pequeña». Lee el texto con calma. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo. Si tienes activada la lectura en alfabeto latino, la verás bajo cada frase.",
+      "lines": [
+        [
+          "الشَّمْسُ جَميلَةٌ.",
+          "ash-shamsu jamīlatun."
+        ],
+        [
+          "البَيْتُ صَغيرٌ.",
+          "al-baytu ṣaghīrun."
+        ],
+        [
+          "القَمَرُ كَبيرٌ.",
+          "al-qamaru kabīrun."
+        ],
+        [
+          "شُكْرًا!",
+          "shukran!"
+        ]
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cómo es la casa?",
+          "options": [
+            "Pequeña",
+            "Grande",
+            "Bonita",
+            "Nueva"
+          ],
+          "answer": "Pequeña",
+          "explain": "البَيْتُ صَغيرٌ: la casa es pequeña."
+        },
+        {
+          "type": "choice",
+          "prompt": "Según la nota, ¿qué es grande?",
+          "options": [
+            "La luna",
+            "El sol",
+            "La casa",
+            "El coche"
+          ],
+          "answer": "La luna",
+          "explain": "القَمَرُ كَبيرٌ: la luna es grande."
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «sol».",
+          "answer": "الشَّمْسُ"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «gracias».",
+          "answer": "شُكْرًا"
+        },
+        {
+          "type": "choice",
+          "prompt": "En «الشَّمْسُ», ¿cómo se lee el artículo?",
+          "options": [
+            "ash-",
+            "al-"
+          ],
+          "answer": "ash-",
+          "explain": "ش es una letra solar: la l del artículo no se pronuncia y la ش se dobla (lo marca la shadda): ash-shams."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué «جَميلَةٌ» termina en ة?",
+          "options": [
+            "Porque الشَّمْسُ es femenina",
+            "Porque es plural",
+            "Porque es una pregunta"
+          ],
+          "answer": "Porque الشَّمْسُ es femenina",
+          "explain": "En árabe el sol es femenino y la luna masculina, y el adjetivo concuerda: الشَّمْسُ جَميلَةٌ, pero القَمَرُ كَبيرٌ."
+        }
+      ]
     }
   ]
 }
