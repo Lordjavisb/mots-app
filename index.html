@@ -641,7 +641,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .desk-prog .stat{padding:6px 9px}.desk-prog .stat b{font-size:18px}
 .desk-prog .week .ring{display:none}
 .desk-prog .wk-bars{height:36px}
-.stat-combo{flex:2;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:6px 10px!important;gap:10px!important}
+.stat-combo{flex:1.55;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:6px 10px!important;gap:10px!important}
 .stat-combo .ring{display:block;width:44px;height:44px}.stat-combo .ring span{font-size:11px}
 .combo-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .combo-top{display:flex;gap:12px;align-items:center}.combo-n{display:flex;align-items:center;gap:4px}.combo-n svg{width:16px;height:16px}.combo-n b{font-size:18px!important}
@@ -650,6 +650,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .stat-daily{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .stat-daily b{font:600 14px/1.05 'Newsreader',Georgia,serif}.stat-daily svg{width:18px;height:18px}.stat-daily{gap:6px;padding-left:7px!important;padding-right:6px!important}.stat-daily>div{min-width:0}
 .stat-daily small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desk-prog .stat-daily b{display:block;font:600 15px/1.1 'Newsreader',Georgia,serif;white-space:nowrap}
+.stat-daily{position:relative}.sd-tick{position:absolute;top:-7px;right:-6px;width:22px;height:22px;border-radius:50%;background:#2E6B4F;color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Archivo',sans-serif;box-shadow:0 1px 3px rgba(27,35,51,.25)}
 .stat-daily.done{background:#F2F6F1;border-color:#CFE0D3}
 .continue-card{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-align:left;margin:0 0 10px;padding:11px 16px;border:0;border-radius:16px;background:var(--accent);color:#fff;box-shadow:var(--lift);cursor:pointer;font:inherit}
 .continue-card .cc-sub{grid-column:1;font:500 13px 'Archivo',sans-serif;opacity:.85}
@@ -2002,10 +2004,12 @@ function dailyTileHtml() {
   const lv = L.level || L.index.levels[0].id;
   if (!gamesFor(S.lang, lv, 'level').includes('oculta')) return '';
   const d = (gmLoad().oculta || {})[ocultaKey(S.lang, lv)];
-  const st = d && d.done ? (d.won ? `Hecha en ${d.rows.length}` : 'Mañana, otra') : d && d.rows.length ? `${d.rows.length} de 6` : 'Sin jugar';
-  return `<button type="button" class="stat stat-daily${d && d.done ? ' done' : ''}" data-home="game" data-gm="oculta" data-level="${esc(lv)}" aria-label="Palabra del día: ${esc(st)}">
+  const fecha = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '');
+  const done = d && d.done, part = d && !done && d.rows.length ? ` · ${d.rows.length}/6` : '';
+  const st = done ? (d.won ? `Resuelta en ${d.rows.length}` : 'Mañana, otra') : d && d.rows.length ? `${d.rows.length} de 6` : 'Sin jugar';
+  return `<button type="button" class="stat stat-daily${done ? ' done' : ''}" data-home="game" data-gm="oculta" data-level="${esc(lv)}" aria-label="Palabra secreta del ${esc(fecha)}: ${esc(st)}">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="7" width="6" height="6" rx="1.2" fill="#2E6B4F"/><rect x="9" y="7" width="6" height="6" rx="1.2" fill="#D9A92E"/><rect x="16" y="7" width="6" height="6" rx="1.2" fill="#8A8F98"/><rect x="2" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/><rect x="9" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/><rect x="16" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/></svg>
-      <div><b>Palabra del día</b><small>${esc(st)}</small></div></button>`;
+      <div><b>Palabra secreta</b><small>${esc(fecha)}${part}</small></div>${done ? `<span class="sd-tick" aria-hidden="true">${d.won ? '✓' : '·'}</span>` : ''}</button>`;
 }
 let DESK_FOCUS = null;
 function deskProgressHtml() {
