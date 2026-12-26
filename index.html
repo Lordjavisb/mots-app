@@ -3622,7 +3622,7 @@ function revealNext(sel) {
 }
 function recordResult(ex, result, given) {
   L.result = result;
-  if (typeof avReact === 'function') avReact(result === 'ko' ? 'ko' : 'ok', true);
+  if (typeof avReact === 'function') avReact(result === 'ko' ? 'ko' : 'ok');
   setTimeout(() => revealNext('#lessonBox [data-act="next"], [data-act="next"]'), 60);
   L.score += POINTS[result];
   L.results[L.ei] = result;
@@ -4066,7 +4066,7 @@ function checkGate() {
   }
   if (g.clue && st.result !== 'ko') addClue(g.clue);
   renderCases();
-  if (typeof avReact === 'function') avReact(st.result === 'ko' ? 'ko' : 'ok', true);
+  if (typeof avReact === 'function') avReact(st.result === 'ko' ? 'ko' : 'ok');
   revealNext('[data-cact="next"]');
 }
 /* Una puerta fallada entra en el repaso espaciado de Mots como un ejercicio más, con su texto de contexto */
