@@ -152,15 +152,15 @@ const Plano = (() => {
   const zoomBtn = f => { const v = view(), cx = v.clientWidth / 2, cy = v.clientHeight / 2, s = Math.min(M.fit * 4.2, Math.max(M.fit, M.s * f)); flyTo(s, cx - (cx - M.x) * s / M.s, cy - (cy - M.y) * s / M.s); };
 
   function cardHtml(z) {
-    const titles = Object.fromEntries(allCaseEntries().map(e => [e.k.id, e.k.title]));
     return z.cs.map(({ k, st, p }) => {
-      const need = (k.requires || []).map(r => titles[r]).filter(Boolean)[0], best = p.best || p.stars || 0;
+      const lv = caseLevel(k), best = p.best || p.stars || 0;
       const act = st === 'open' || st === 'going' || st === 'done';
       return `<article class="pl-case pl-case-${st}"><img src="${esc(artSrc(PLANO_ART[k.id] || 'cafe'))}" alt="" width="1280" height="800">
         <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span> · ${esc(k.level || z.d.level)}${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
         <h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}${k.es ? `<p class="pl-es" lang="es">${esc(k.es)}</p>` : ''}
         ${act ? `<button type="button" class="btn-primary" data-plcase="${esc(k.id)}">${st === 'going' ? bt('caseCont') : st === 'done' ? bt('replay') : bt('caseStart')}</button>`
-          : `<p class="pl-lock">${need ? `Se abre al resolver «<span ${cla()}>${esc(need)}</span>»` : 'En preparación'}</p>`}</div></article>`;
+          : st === 'locked' ? `<p class="pl-lock">${lockText(lv)}. ${lockCount(lv)}</p><button type="button" class="btn-primary" data-pltrain="${esc(lv)}">${bt('map')} ${esc(lv)}</button>`
+          : '<p class="pl-lock">En preparación</p>'}</div></article>`;
     }).join('');
   }
   function select(id) {
@@ -259,6 +259,7 @@ const Plano = (() => {
     if (e.target.closest('#plStrip')) { open(); return; }
     if (!M.el || !M.el.contains(e.target)) return;
     const c = e.target.closest('[data-plcase]'); if (c) { const id = c.dataset.plcase; close(); openCase(id); return; }
+    const q = e.target.closest('[data-pltrain]'); if (q) { const lv = q.dataset.pltrain; close(); goTraining(lv); return; }
     const b = e.target.closest('[data-pl]'); if (!b) return;
     if (b.dataset.pl === 'close') close();
     if (b.dataset.pl === 'unsel') unselect();

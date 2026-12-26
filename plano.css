@@ -59,3 +59,4 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 .pl-case .pl-es+.btn-primary{margin-top:10px}
 .pl-lock{margin:8px 0 0;font:500 15px/1.4 'Archivo',sans-serif;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.pl-full{animation:none}.pl-card{transition:none}}
+.pl-lock+.btn-primary{margin-top:12px!important}

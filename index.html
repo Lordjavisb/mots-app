@@ -538,6 +538,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .som-sub{font:400 13px 'Archivo',sans-serif;color:var(--muted);margin-top:2px}
 .som-state{flex:none;font:600 13px 'Archivo',sans-serif;font-stretch:85%;color:var(--muted)}
 .som-going .som-state{color:var(--ink);background:var(--mark);padding:2px 6px}
+.som-rule{margin:10px 0 4px;font:400 15px/1.45 'Archivo',sans-serif;color:var(--muted)}
 .stars-s{color:var(--ink);letter-spacing:1px;font-size:14px}
 .nb-front .nb-page{background:#F6F5EC}
 #view-cases > h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -1020,7 +1021,7 @@ body[data-gm] #view-games>h2{display:none}
   <p>Una app para aprender idiomas resolviendo casos. Por ahora, francés y árabe.</p>
   <dl>
     <dt>Investiga</dt><dd>Eres periodista y detective. Lee documentos, habla con testigos y resuelve cada caso en el idioma que aprendes. Si no entiendes una palabra, tócala y verás su traducción.</dd>
-    <dt>Practica</dt><dd>Lecciones cortas, ordenadas por nivel desde cero.</dd>
+    <dt>Practica</dt><dd>Lecciones cortas, ordenadas por nivel desde cero. A partir de B1, los casos de cada nivel se abren con 3 estrellas en sus lecciones.</dd>
     <dt>Guarda palabras</dt><dd>Las que quieras recordar van a tu libreta, para repasarlas después.</dd>
   </dl>
   <p>No necesitas cuenta. Elige un idioma y empieza.</p>
@@ -1941,12 +1942,12 @@ function drawHome() {
         ${front ? `<div class="folder-body${firstActive ? ' first-active' : ''}" role="tabpanel">
             <div class="fiche">
               <svg class="fiche-clip" aria-hidden="true" viewBox="0 0 24 48" width="18" height="40"><path d="M8 34V9a4 4 0 0 1 8 0v27a6 6 0 0 1-12 0V12" fill="none" stroke="#7D8794" stroke-width="2.2" stroke-linecap="round"/></svg>
-              <p class="fiche-label"><span>${going ? 'Caso en curso' : front.allDone ? 'Resuelto ✓' : front.st === 'locked' ? 'Se abre más adelante' : 'Caso disponible'}</span></p>
+              <p class="fiche-label"><span>${going ? 'Caso en curso' : front.allDone ? 'Resuelto ✓' : front.st === 'locked' ? lockText(caseLevel(front.k)) : 'Caso disponible'}</span></p>
               <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}${front.k.es ? `<p class="case-es" lang="es"${ra()}>${esc(front.k.es)}</p>` : ''}
               <p class="fiche-meta" dir="ltr"${ra()}><span ${uiAttr()}>${esc(front.d.name)}</span>${rom(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}</p>
             </div>
-            <p class="folder-meta">${front.allDone ? `Has resuelto los ${front.n} casos de ${front.role}${ui().city ? ' en ' + esc(ui().city) : ''}. Puedes volver a jugarlos.` : `${front.nDone} de ${front.n} casos de ${front.role} resueltos.`}</p>
-            <button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${front.allDone ? ' data-replay="1"' : ''}>${going ? bt('caseCont') : front.allDone ? bt('replay') : front.st === 'open' ? bt('caseStart') : bt('plan')}</button>
+            <p class="folder-meta">${front.allDone ? `Has resuelto los ${front.n} casos de ${front.role}${ui().city ? ' en ' + esc(ui().city) : ''}. Puedes volver a jugarlos.` : front.st === 'locked' ? lockCount(caseLevel(front.k)) : `${front.nDone} de ${front.n} casos de ${front.role} resueltos.`}</p>
+            ${front.st === 'locked' ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button>` : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${front.allDone ? ' data-replay="1"' : ''}>${going ? bt('caseCont') : front.allDone ? bt('replay') : front.st === 'open' ? bt('caseStart') : bt('plan')}</button>`}
           </div>` : ''}
       </div>`;
   } else {
@@ -2488,6 +2489,7 @@ function finishLesson() {
     else srsMiss(p, ex._id);
   });
   let stars = 0, prevStars = 0, xp, skipped = 0, needSkip = false;
+  const lvNow = currentLevel().id, starsBefore = levelStars(lvNow, p);
   if (review) {
     xp = Math.round(L.score * 10);
   } else {
@@ -2520,8 +2522,10 @@ function finishLesson() {
   }
   saveProgress(p);
   setTimeout(() => typeof checkAch === 'function' && checkAch(), 1200);
+  const opened = !review && !FREE_LEVELS.includes(lvNow) && starsBefore < CASE_STARS && levelStars(lvNow, p) >= CASE_STARS
+    && C.index && C.index.districts.some(d => d.cases.some(k => (k.level || d.level) === lvNow)) ? lvNow : null;
   L.outcome = {
-    ratio, stars, prevStars, xp, hits: L.score, total, streak: p.streak.count, boss, review: review && !practice, practice, skipped, needSkip,
+    opened, ratio, stars, prevStars, xp, hits: L.score, total, streak: p.streak.count, boss, review: review && !practice, practice, skipped, needSkip,
     goalHit: before < p.goal && p.days[today] >= p.goal, goal: p.goal, queue: queuedIds(p).length
   };
 }
@@ -3625,6 +3629,7 @@ function resultHtml() {
         : o.needSkip ? `<p class="sub">Para saltar la unidad hace falta acertar al menos el ${Math.round(SKIP_RATIO * 100)} %.</p>`
         : passed ? '' : `<p class="sub">Hace falta acertar al menos la mitad para avanzar en el mapa.</p>`}
       ${o.skipped ? `<p class="sub">Se dan por superadas ${o.skipped} ${o.skipped === 1 ? 'lección' : 'lecciones'} de la unidad.</p>` : ''}
+      ${o.opened ? `<p class="goal-hit">Casos de ${esc(o.opened)} abiertos</p>` : ''}
       ${o.goalHit ? `<p class="goal-hit">Meta diaria cumplida: ${o.goal} XP</p>` : ''}
       ${passed && o.prevStars && o.stars <= o.prevStars ? `<p class="sub">Tu mejor marca en esta parada sigue siendo de ${o.prevStars} ${o.prevStars === 1 ? 'estrella' : 'estrellas'}.</p>` : ''}
     </div>`;
@@ -3876,7 +3881,22 @@ const curScene = () => { const c = curCase(), p = curProg(); return c && p && c.
 const caseActive = () => !!(C.cur && C.phase === 'scene');
 const caseDistrict = id => (C.index && C.index.districts.find(d => d.cases.some(k => k.id === id))) || { name: '' };
 const caseEntry = id => C.index && C.index.districts.flatMap(d => d.cases).find(k => k.id === id);
-const caseLocked = k => (k.requires || []).some(r => !((loadCases().progress[r] || {}).best));
+/* De B1 en adelante, los casos de un nivel se abren con 3 estrellas (en una o varias paradas) en la formación de ese nivel.
+   A1 y A2 están siempre abiertos, y un caso ya empezado o resuelto no se vuelve a cerrar. */
+const CASE_STARS = 3, FREE_LEVELS = ['Alif', 'A1', 'A2'];
+const levelStars = (lv, P = loadProgress()) => Object.entries(P.lessons || {}).reduce((n, [k, v]) => n + (k.startsWith(`${S.lang}-${lv.toLowerCase()}-`) && v ? v.stars || 0 : 0), 0);
+const caseLevel = k => k.level || (C.index.districts.find(d => d.cases.some(c => c.id === k.id)) || {}).level || 'A1';
+const caseLocked = k => {
+  const lv = caseLevel(k), p = loadCases().progress[k.id] || {};
+  return !FREE_LEVELS.includes(lv) && !p.best && !p.done && !p.scene && levelStars(lv) < CASE_STARS;
+};
+const lockText = lv => `Se abre con ${CASE_STARS} estrellas en la formación ${lv}`;
+const lockCount = lv => { const n = levelStars(lv); return `Llevas ${n} de ${CASE_STARS}.`; };
+function goTraining(lv) {
+  try { localStorage.setItem(S.lang === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + S.lang, lv); } catch (e) { /* sin almacenamiento */ }
+  L.level = lv; L.phase = 'list'; L.fromHome = false;
+  setView('lessons');
+}
 
 async function showCases() {
   if (!TH.data[S.lang]) ensureTheory(S.lang).then(() => { if (S.view === 'cases' && C.tab === 'case' && !document.activeElement.matches('input,textarea')) renderCases(); });
@@ -3896,6 +3916,8 @@ async function showCases() {
 }
 function exitCase() { C.phase = 'list'; C.cur = null; C.gate = null; C.tab = 'plan'; renderNav(); renderCases(); window.scrollTo(0, 0); }
 async function openCase(id) {
+  const lk = C.index && caseEntry(id);
+  if (lk && caseLocked(lk)) { const lv = caseLevel(lk); showToast(`${lockText(lv)}. ${lockCount(lv)}`, 'Ir a la formación', () => goTraining(lv), 6000); return; }
   C.tab = 'case';
   if (S.view === 'cases') renderNav();
   if (!C.data[id]) {
@@ -4521,7 +4543,7 @@ function caseState(k, s) {
 }
 function leadCase(s) {
   const all = C.index.districts.flatMap(d => d.cases.map(k => ({ k, d, st: caseState(k, s) })));
-  return all.find(x => x.st === 'going') || all.find(x => x.st === 'open') || [...all].reverse().find(x => x.st === 'done') || all[0];
+  return all.find(x => x.st === 'going') || all.find(x => x.st === 'open') || all.find(x => x.st === 'locked') || [...all].reverse().find(x => x.st === 'done') || all[0];
 }
 function uneHtml(s, lead) {
   if (!lead) return '';
@@ -4534,7 +4556,8 @@ function uneHtml(s, lead) {
         <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}${lead.k.es ? `<p class="case-es" lang="es"${ra()}>${esc(lead.k.es)}</p>` : ''}
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
-        <button type="button" class="btn-primary" data-case="${esc(lead.k.id)}">${btn}</button>
+        ${lead.st === 'locked' ? `<p class="folder-meta">${lockText(caseLevel(lead.k))}. ${lockCount(caseLevel(lead.k))}</p><button type="button" class="btn-primary" data-train="${esc(caseLevel(lead.k))}">${bt('map')} ${esc(caseLevel(lead.k))}</button>`
+          : `<button type="button" class="btn-primary" data-case="${esc(lead.k.id)}">${btn}</button>`}
       </article>`;
 }
 function caseNotes(o) {
@@ -4607,17 +4630,18 @@ function caseListHtml() {
   const rows = C.index.districts.flatMap(d => d.cases.length ? d.cases.map(k => [d, k]) : [[d, null]]).map(([d, k]) => {
     if (!k) return `<li class="som-row som-soon"><span class="som-lvl">${esc(d.level)}</span><span class="som-main"><span class="som-title">${esc(d.name)}</span><span class="som-sub">Caso en preparación</span></span></li>`;
     const st = caseState(k, s), p = s.progress[k.id] || {};
-    const state = { soon: 'Pronto', locked: 'Bloqueado', done: `<span class="stars-s" aria-label="${p.best || p.stars} de 3 estrellas">${'★'.repeat(p.best || p.stars)}${'☆'.repeat(3 - (p.best || p.stars))}</span>`, going: 'En curso', open: 'Nuevo' }[st];
+    const state = { soon: 'Pronto', locked: `<span aria-label="${levelStars(caseLevel(k))} de ${CASE_STARS} estrellas">${levelStars(caseLevel(k))}/${CASE_STARS} ★</span>`, done: `<span class="stars-s" aria-label="${p.best || p.stars} de 3 estrellas">${'★'.repeat(p.best || p.stars)}${'☆'.repeat(3 - (p.best || p.stars))}</span>`, going: 'En curso', open: 'Nuevo' }[st];
     const act = st === 'open' || st === 'going' || st === 'done';
-    return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : 'disabled'}>
+    return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : st === 'locked' ? `data-train="${esc(caseLevel(k))}" data-ask="1"` : 'disabled'}>
         <span class="som-lvl">${esc(k.level || d.level)}</span>
-        <span class="som-main${ui().rtl ? ' rtl' : ''}"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}${k.es ? `<span class="som-es" lang="es">${esc(k.es)}</span>` : ''}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
+        <span class="som-main${ui().rtl ? ' rtl' : ''}"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}${k.es ? `<span class="som-es" lang="es">${esc(k.es)}</span>` : ''}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">
       <div class="nameplate"><p class="np-title" ${cla()}>${esc(ui().paper || '')}</p><p class="np-date" ${cla()}>${esc(date)}</p></div>
       ${typeof Plano === 'undefined' ? '' : Plano.stripHtml()}
       <h3 class="front-h">Los casos</h3>
+      ${allCaseEntries().some(x => caseLocked(x.k)) ? `<p class="som-rule">A partir de B1, los casos de cada nivel se abren con ${CASE_STARS} estrellas en su formación.</p>` : ''}
       <ol class="sommaire">${rows}</ol>
     </div>`;
 }
@@ -4680,6 +4704,11 @@ $('#caseBox').addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.case) { openCase(t.dataset.case); return; }
+  if (t.dataset.train) {
+    const lv = t.dataset.train;
+    if (t.dataset.ask) showToast(`${lockText(lv)}. ${lockCount(lv)}`, 'Ir a la formación', () => goTraining(lv), 6000); else goTraining(lv);
+    return;
+  }
   const sc = C.phase === 'scene' ? curScene() : null;
   if (t.dataset.csay !== undefined && sc) {
     if (t.dataset.csay === 'doc' || t.dataset.csay === 'doc2') { speak(sc[t.dataset.csay].text, false, cl()); return; }
