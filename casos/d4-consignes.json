@@ -4,7 +4,7 @@
   "district": "part-dieu",
   "role": "detective",
   "title": "Les consignes de la Part-Dieu",
-  "premise": "Pli Express, una pequeña empresa lionesa de mensajería, deja paquetes en las taquillas automáticas de la estación de la Part-Dieu para que los clientes los recojan. En tres semanas han desaparecido once. Las taquillas no están forzadas y la SNCF culpa a los repartidores. Nadia Chérif, la fundadora, contrata a la Agence Morel antes de perder a su mayor cliente. Tienes tres días.",
+  "premise": "Pli Express, una pequeña empresa lionesa de mensajería, deja paquetes en las taquillas automáticas de la estación de la Part-Dieu para que los clientes los recojan. En tres semanas han desaparecido once, siempre los de más valor; en el último iba la insulina de una niña. Las taquillas no están forzadas y la SNCF culpa a los repartidores. Nadia Chérif, la fundadora, contrata a la Agence Morel antes de perder a su mayor cliente. Tienes tres días.",
   "grammarTags": [
     "questions",
     "subjonctif",
@@ -122,6 +122,10 @@
     "aveu": {
       "fr": "Bruno avoue : il a des dettes de jeu et revendait les colis.",
       "es": "Bruno confiesa: tiene deudas de juego y revendía los paquetes."
+    },
+    "sms": {
+      "fr": "Bruno affirme qu'un homme lui envoyait par SMS les numéros des casiers à vider.",
+      "es": "Bruno asegura que un hombre le mandaba por SMS los números de las taquillas que debía vaciar."
     }
   },
   "scenes": [
@@ -137,7 +141,7 @@
       "lines": [
         {
           "who": "nadia",
-          "fr": "Onze colis en trois semaines. Des téléphones, une montre, un appareil photo… toujours ce qui a de la valeur."
+          "fr": "Onze colis en trois semaines. Des téléphones, une montre, un appareil photo… Et samedi, de l'insuline pour une petite fille de Villeurbanne. Sa mère a passé la nuit aux urgences."
         },
         {
           "who": "nadia",
@@ -624,7 +628,7 @@
         "answer": "Qui vous a donné le code TECH-07 ?",
         "reply": {
           "who": "bruno",
-          "fr": "… Personne. Il était sur un post-it, dans l'armoire. N'importe qui l'aurait vu. J'ai des dettes de jeu, beaucoup trop. Je revendais les colis sur internet. Je me suis dit que ce serait la seule fois. Et puis j'ai continué."
+          "fr": "… Personne. Il était sur un post-it, dans l'armoire. J'ai des dettes de jeu, et pas auprès d'une banque. Un homme m'envoyait les numéros des casiers par SMS, la veille. Je ne choisissais rien. L'insuline… je ne savais pas. Je vous le jure. Si je parle de lui, je suis mort."
         },
         "wrong": [
           {
@@ -639,7 +643,7 @@
           "passe-compose"
         ],
         "onFail": "Bruno vuelve a negar. Cambias la pregunta y deja de defenderse.",
-        "clue": "aveu",
+        "clue": "sms",
         "next": "s11",
         "confused": "Posez une vraie question, ou laissez-moi travailler."
       },
@@ -720,28 +724,28 @@
       "intro": "Ahora la cita de Bruno, en estilo indirecto.",
       "doc": {
         "type": "Tes notes",
-        "text": "Bruno Lefaure : « Je me suis dit que ce serait la seule fois. »"
+        "text": "Bruno Lefaure : « Je ne choisissais rien. »"
       },
       "gate": {
         "type": "gap",
         "kicker": "Redacción",
         "prompt": "Pasa la cita a estilo indirecto.",
-        "sentence": "L'agent a reconnu qu'il s'était dit que ce ___ la seule fois.",
-        "answer": "serait",
+        "sentence": "L'agent a affirmé qu'il ne ___ rien.",
+        "answer": "choisissait",
         "options": [
-          "serait",
-          "sera",
-          "soit",
-          "fut"
+          "choisissait",
+          "choisit",
+          "choisira",
+          "choisisse"
         ],
-        "tr": "El agente reconoció que se había dicho que sería la única vez.",
-        "hint": "El condicional de la cita, que ya expresa un futuro visto desde el pasado, no cambia.",
-        "explain": "En estilo indirecto en pasado, el condicional se mantiene: «ce serait la seule fois» → «il s'était dit que ce serait la seule fois». El verbo introductor pasa a pluscuamperfecto («s'était dit») porque es anterior a «a reconnu».",
+        "tr": "El agente afirmó que no elegía nada.",
+        "hint": "El verbo introductor está en pasado; el imperfecto de la cita no cambia.",
+        "explain": "En estilo indirecto en pasado, el imperfecto se mantiene: «Je ne choisissais rien» → «il a affirmé qu'il ne choisissait rien». Es su versión; habrá que comprobarla.",
         "tags": [
           "discours-indirect",
           "conditionnel"
         ],
-        "onFail": "Simone corrige: «Conditionnel dans la phrase d'origine, conditionnel dans le rapport».",
+        "onFail": "Simone subraya «a affirmé»: «Imparfait dans la phrase d'origine, imparfait dans le rapport».",
         "next": "s14",
         "fiche": "discours-rapporte"
       },
@@ -782,6 +786,11 @@
           "required": true
         },
         {
+          "id": "f6",
+          "fr": "Selon Bruno Lefaure, un homme lui envoyait par SMS les numéros des casiers.",
+          "verified": true
+        },
+        {
           "id": "f3",
           "fr": "La caméra du niveau -1 est en panne depuis un mois et le code doit être changé.",
           "verified": true
@@ -803,7 +812,7 @@
     }
   ],
   "ending": {
-    "base": "Al día siguiente, la SNCF cambia todos los códigos de mantenimiento de la estación y repara la cámara del nivel -1. Nadia firma la renovación con su cliente y deja sobre tu mesa una caja vacía de Pli Express con una nota: «Celle-là, elle est arrivée».",
+    "base": "Al día siguiente, la SNCF cambia todos los códigos de mantenimiento de la estación y repara la cámara del nivel -1. Nadia renueva con su cliente. Dos semanas después, Simone te deja el periódico abierto en la página de sucesos: Bruno Lefaure no se presentó a declarar y su coche apareció quemado en un descampado de Vénissieux. El número de los SMS ya no existe.",
     "discreet": "El informe no menciona el segundo empleo de Samir: no explicaba nada. Samir se entera por Nadia de que no salía en el papel y te manda un mensaje: «Merci. Vraiment».",
     "indiscreet": "El informe contaba lo del segundo empleo de Samir. El cliente de Pli Express exige que no vuelva a repartir sus pedidos y Nadia tiene que cambiarlo de ruta. Simone: «C'était vrai. Mais ça ne répondait à aucune question du client».",
     "rumour": "Además, el informe acusaba a Éric Vasseur sin pruebas. Su empresa lo suspende una semana mientras se aclara todo. Él había avisado dos veces de que había que cambiar el código.",
@@ -888,6 +897,18 @@
       [
         "sans délai",
         "sin demora"
+      ],
+      [
+        "l'insuline",
+        "la insulina"
+      ],
+      [
+        "les urgences",
+        "urgencias"
+      ],
+      [
+        "un casier",
+        "una taquilla"
       ]
     ]
   },

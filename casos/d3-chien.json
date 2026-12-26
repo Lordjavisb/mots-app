@@ -3,8 +3,8 @@
   "level": "A1",
   "district": "tete-dor",
   "role": "detective",
-  "title": "Le chien du parc",
-  "premise": "Tu primer día en la Agence Morel, una pequeña agencia de detectives de Lyon. El primer encargo es sencillo, pero urgente: Biscotte, la perrita de una vecina mayor, se ha perdido esta mañana en el parque de la Tête d'Or. El parque es enorme y cierra a las siete.",
+  "title": "Le chien de la roseraie",
+  "premise": "Tu primer día en la Agence Morel, una pequeña agencia de detectives de Lyon. Biscotte, la perrita de una vecina mayor, se ha perdido esta mañana en el parque de la Tête d'Or. Parece un encargo sencillo, pero esta semana en el parque desaparecen más cosas que perros: bolsos, carteras, móviles. Y el parque cierra a las siete.",
   "grammarTags": [
     "presentations",
     "couleurs",
@@ -91,8 +91,8 @@
       "es": "A Biscotte le gusta correr detrás de las bicis."
     },
     "leo-rouge": {
-      "fr": "Léo a vu un chien blanc avec un collier rouge.",
-      "es": "Léo vio un perro blanco con un collar rojo."
+      "fr": "Léo a vu un chien blanc avec un collier rouge, et un monsieur avec un grand sac noir.",
+      "es": "Léo vio un perro blanco con collar rojo, y a un señor con una bolsa negra grande."
     },
     "pas-biscotte": {
       "fr": "Le chien de Léo n'est pas Biscotte : le collier n'est pas bleu.",
@@ -103,8 +103,20 @@
       "es": "Josette vio a Biscotte correr hacia la rosaleda detrás de una bici."
     },
     "grille": {
-      "fr": "À midi, le gardien a fermé la grille de la roseraie.",
-      "es": "A mediodía, el guarda cerró la verja de la rosaleda."
+      "fr": "La roseraie est fermée « pour travaux », mais il n'y a pas de travaux.",
+      "es": "La rosaleda está cerrada «por obras», pero no hay obras."
+    },
+    "fils": {
+      "fr": "Mme Roux ne veut pas que son fils le sache.",
+      "es": "Mme Roux no quiere que su hijo se entere."
+    },
+    "vols": {
+      "fr": "Ce matin, on a volé deux sacs près du lac.",
+      "es": "Esta mañana han robado dos bolsos cerca del lago."
+    },
+    "sac": {
+      "fr": "Sous le banc de la roseraie, Biscotte garde un sac noir plein de portefeuilles.",
+      "es": "Bajo el banco de la rosaleda, Biscotte vigila una bolsa negra llena de carteras."
     }
   },
   "scenes": [
@@ -120,11 +132,11 @@
         },
         {
           "who": "simone",
-          "fr": "Aujourd'hui, c'est simple : une dame a perdu son chien au parc de la Tête d'Or."
+          "fr": "Aujourd'hui, une dame a perdu son chien au parc de la Tête d'Or."
         },
         {
           "who": "simone",
-          "fr": "Le parc ferme à sept heures. Va voir Mme Roux, elle t'attend devant le lac."
+          "fr": "Attention : cette semaine, il y a des voleurs dans le parc. Va voir Mme Roux, elle t'attend devant le lac."
         }
       ],
       "gate": {
@@ -137,7 +149,7 @@
           "Son vélo"
         ],
         "hint": "Escucha la segunda frase de Simone.",
-        "explain": "«Une dame a perdu son chien»: ha perdido a su perro. «Chien» es perro; «chat», gato.",
+        "explain": "«Une dame a perdu son chien»: ha perdido a su perro. Y Simone avisa: esta semana hay ladrones (voleurs) en el parque.",
         "tags": [
           "vocabulaire"
         ],
@@ -203,7 +215,7 @@
         },
         {
           "who": "roux",
-          "fr": "Et puis… elle n'était plus là."
+          "fr": "Et puis… elle n'était plus là. S'il vous plaît, ne dites rien à mon fils. Il dit que je suis trop vieille pour avoir un chien."
         }
       ],
       "questions": [
@@ -213,8 +225,9 @@
           "clue": "velo"
         },
         {
-          "ask": "Biscotte a peur des gens ?",
-          "answer": "Non, elle est très gentille. Elle aime tout le monde."
+          "ask": "Votre fils ne sait pas ?",
+          "answer": "Non. Il veut me mettre dans une maison de retraite. S'il apprend que j'ai perdu Biscotte… Non.",
+          "clue": "fils"
         },
         {
           "ask": "Vous avez cherché où ?",
@@ -276,7 +289,7 @@
         "answer": "Tu as vu un chien blanc ?",
         "reply": {
           "who": "leo",
-          "fr": "Oui ! Un petit chien blanc, avec un collier rouge. Il est parti avec un monsieur."
+          "fr": "Oui ! Un petit chien blanc, avec un collier rouge. Et un monsieur avec un grand sac noir. Il marchait très vite."
         },
         "wrong": [
           {
@@ -336,18 +349,18 @@
               "rojo"
             ],
             [
-              "collier",
-              "collar"
+              "sac",
+              "bolsa"
             ],
             [
               "monsieur",
               "señor"
             ]
           ],
-          "reveal": "Un chien blanc, un collier rouge, un monsieur.",
+          "reveal": "Un chien blanc, un collier rouge, un monsieur, un sac.",
           "revealTitle": "Le jeu de Léo"
         },
-        "explain": "Léo repite lo que te ha contado: un perro blanco con un collar rojo, que se fue con un señor. En francés, el color va detrás del nombre: «un chien blanc», «un collier rouge».",
+        "explain": "Léo repite lo que te ha contado: un perro blanco con collar rojo, y un señor con una bolsa negra que caminaba muy deprisa. El color va detrás del nombre: «un sac noir».",
         "tags": [
           "couleurs"
         ],
@@ -361,7 +374,7 @@
       "intro": "Lees tus notas al lado del cartel. Algo no cuadra.",
       "doc": {
         "type": "Tes notes",
-        "text": "Léo a vu un petit chien blanc. Le chien a un collier rouge. Il est parti avec un monsieur."
+        "text": "Léo a vu un petit chien blanc. Le chien a un collier rouge. Il y a aussi un monsieur avec un sac noir."
       },
       "doc2": {
         "type": "Affiche",
@@ -372,7 +385,7 @@
         "prompt": "¿Qué frase de tus notas no encaja con el cartel?",
         "answer": "Le chien a un collier rouge.",
         "hint": "Compara los colores.",
-        "explain": "Biscotte lleva un collar azul. El perro que vio Léo lleva uno rojo y se fue con un señor: no es Biscotte.",
+        "explain": "Biscotte lleva un collar azul. El perro que vio Léo lleva uno rojo: no es Biscotte. El señor de la bolsa negra, en cambio, todavía no sabemos quién es.",
         "tags": [
           "couleurs"
         ],
@@ -394,7 +407,11 @@
         },
         {
           "who": "nadia",
-          "fr": "Un chien perdu ? Attendez… montrez-moi la photo."
+          "fr": "Un chien perdu ? Attendez… Ce matin, on a volé deux sacs près du lac. Quelle semaine !"
+        },
+        {
+          "who": "nadia",
+          "fr": "Montrez-moi la photo."
         }
       ],
       "questions": [
@@ -404,8 +421,9 @@
           "clue": "roseraie"
         },
         {
-          "ask": "Il est allé où ?",
-          "answer": "Par là, vers la roseraie. Le jardin des roses, à gauche du grand portail."
+          "ask": "On a volé des sacs ?",
+          "answer": "Oui, deux. Une dame a pleuré ici, devant moi. Tout son argent était dans le sac.",
+          "clue": "vols"
         },
         {
           "ask": "Il avait un collier ?",
@@ -494,11 +512,11 @@
       "place": "Parc de la Tête d'Or, au téléphone avec Simone",
       "kind": "task",
       "art": "parc-lac",
-      "intro": "Simone sigue al teléfono. «Bon. Le monsieur de Léo, on l'oublie ? Dis-moi tes deux indices.»",
+      "intro": "Simone sigue al teléfono. «Bon. Le chien de Léo, on l'oublie ? Dis-moi tes deux indices.»",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
-        "claim": "Biscotte n'est pas partie avec le monsieur : elle a couru vers la roseraie.",
+        "claim": "Le chien de Léo n'est pas Biscotte : elle a couru vers la roseraie.",
         "answer": [
           "pas-biscotte",
           "roseraie"
@@ -522,7 +540,7 @@
       "id": "s8",
       "place": "Parc de la Tête d'Or, la roseraie",
       "kind": "dialogue",
-      "intro": "La verja de la rosaleda está cerrada. Un guarda con gorra verde está al lado.",
+      "intro": "La verja de la rosaleda está cerrada con un cartel: «Fermé pour travaux». Detrás, ni una máquina ni un obrero. Un guarda con gorra verde fuma al lado.",
       "lines": [
         {
           "who": "gardien",
@@ -530,30 +548,30 @@
         },
         {
           "who": "gardien",
-          "fr": "Un chien ? Non, je n'ai pas regardé… J'ai fermé la grille très vite."
+          "fr": "Des travaux… euh, oui. Demain. Un chien ? Non, je n'ai pas regardé."
         },
         {
           "who": "gardien",
-          "fr": "Bon, j'ouvre. Venez avec moi."
+          "fr": "Bon… j'ouvre. Mais vite."
         },
         {
           "who": "gardien",
-          "fr": "Oh ! Regardez, là, sous le banc ! Elle dort !"
+          "fr": "Oh ! Là, sous le banc… Le chien, et… ce sac noir ? Ce n'est pas à moi !"
         }
       ],
       "gate": {
         "type": "order",
         "kicker": "Redacción",
         "prompt": "Ordena la frase para tu informe.",
-        "answer": "Biscotte dort sous le banc de la roseraie.",
+        "answer": "Biscotte est à côté d'un sac noir.",
         "hint": "Sujeto + verbo + dónde.",
-        "explain": "Orden básico: sujeto («Biscotte»), verbo («dort») y lugar («sous le banc de la roseraie»). «Sous» significa «debajo de».",
+        "explain": "Sujeto («Biscotte»), verbo («est») y lugar («à côté d'un sac noir»): al lado de una bolsa negra. Dentro hay seis carteras que no son de nadie de aquí.",
         "tags": [
           "prepositions",
           "ordre"
         ],
-        "onFail": "El guarda señala: «Biscotte… dort… sous le banc».",
-        "clue": "grille",
+        "onFail": "El guarda señala, pálido: «Biscotte… est à côté… d'un sac noir».",
+        "clue": "sac",
         "next": "s9"
       },
       "art": "roseraie"
@@ -562,15 +580,16 @@
       "id": "s9",
       "place": "Agence Morel, 18 h",
       "kind": "article",
-      "intro": "Biscotte duerme en brazos de Mme Roux. Solo te falta el informe.",
+      "intro": "Biscotte duerme en brazos de Mme Roux. La policía se ha llevado la bolsa negra. Solo te falta el informe.",
       "headline": {
-        "answer": "Biscotte était dans la roseraie",
+        "answer": "Biscotte a trouvé un sac volé",
         "tiles": [
           "Biscotte",
-          "était",
-          "dans",
-          "la",
-          "roseraie"
+          "a",
+          "trouvé",
+          "un",
+          "sac",
+          "volé"
         ]
       },
       "facts": [
@@ -588,13 +607,18 @@
         },
         {
           "id": "f3",
-          "fr": "Le gardien a fermé la grille sans regarder.",
+          "fr": "Sous le banc, il y avait un sac noir plein de portefeuilles volés.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Le fils de Mme Roux ne sait pas que Biscotte était perdue.",
           "verified": true,
           "sensitive": true
         },
         {
-          "id": "f4",
-          "fr": "Un monsieur a volé Biscotte.",
+          "id": "f5",
+          "fr": "Le gardien est le voleur du parc.",
           "verified": false
         }
       ],
@@ -603,12 +627,12 @@
     }
   ],
   "ending": {
-    "base": "Mme Roux abraza a Biscotte, que no deja de mover la cola. Al día siguiente aparece en la agencia con una caja de bombones de la place Bellecour.",
-    "discreet": "El informe no dice nada del guarda. Cuando vuelves al parque, M. Petit te saluda desde lejos y te deja pasar por la puerta de servicio.",
-    "indiscreet": "El informe contaba lo de la verja. Mme Roux escribe al ayuntamiento y M. Petit recibe un aviso. Simone: «C'est vrai. Mais c'était utile ?».",
-    "rumour": "Además, el informe hablaba de un hombre que había robado a Biscotte. No era verdad: era el perro de otra persona. Mme Roux pasa una semana con miedo a salir.",
+    "base": "Mme Roux abraza a Biscotte, que no deja de mover la cola. En la bolsa negra la policía encuentra seis carteras robadas esa semana; dos vecinas recuperan sus documentos.",
+    "discreet": "El informe no dice nada del hijo. Mme Roux te trae una caja de bombones de la place Bellecour: «Il ne saura rien. Merci.»",
+    "indiscreet": "El informe hablaba del hijo. Mme Roux se lo enseña a la policía y alguien se lo cuenta a él. El domingo, el hijo aparece en su casa con folletos de residencias.",
+    "rumour": "Además, el informe acusaba al guarda. No estaba demostrado. Una semana después detienen al verdadero ladrón, un repartidor en bici, y M. Petit deja de saludarte.",
     "ifClue": {
-      "pas-biscotte": "Gracias a que descartaste el perro de Léo, no perdiste la tarde buscando a un señor que solo paseaba a su perro."
+      "pas-biscotte": "Gracias a que descartaste el perro de Léo, no perdiste la tarde siguiendo a un señor que solo paseaba a su perro."
     }
   },
   "rewards": {
@@ -686,6 +710,26 @@
       [
         "rouge",
         "rojo"
+      ],
+      [
+        "le voleur",
+        "el ladrón"
+      ],
+      [
+        "voler",
+        "robar"
+      ],
+      [
+        "le sac",
+        "la bolsa, el bolso"
+      ],
+      [
+        "le portefeuille",
+        "la cartera"
+      ],
+      [
+        "les travaux",
+        "las obras"
       ]
     ]
   },
@@ -724,6 +768,31 @@
       "était",
       "estaba",
       "être"
+    ],
+    [
+      "voleurs",
+      "ladrones",
+      "voleur"
+    ],
+    [
+      "volé",
+      "robado",
+      "voler"
+    ],
+    [
+      "portefeuilles",
+      "carteras",
+      "portefeuille"
+    ],
+    [
+      "travaux",
+      "obras",
+      "travaux"
+    ],
+    [
+      "retraite",
+      "jubilación; residencia",
+      "retraite"
     ]
   ]
 }

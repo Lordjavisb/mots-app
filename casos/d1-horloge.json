@@ -4,7 +4,7 @@
   "district": "brotteaux",
   "role": "detective",
   "title": "L'horloge de la rue Vendôme",
-  "premise": "Además del periódico, haces horas en la Agence Morel, una pequeña agencia de detectives privados de Lyon. Una anticuaria de Les Brotteaux ha llegado por la mañana y su reloj más valioso ya no estaba. No hay cerradura forzada y solo dos personas tienen llaves. Antes de llamar al seguro, quiere saber qué ha pasado.",
+  "premise": "Además del periódico, haces horas en la Agence Morel, una pequeña agencia de detectives privados de Lyon. Una anticuaria de Les Brotteaux ha llegado por la mañana y su reloj más valioso, herencia de su padre, ya no estaba. No hay cerradura forzada y solo dos personas tienen llaves: ella y el aprendiz al que trata como a un hijo. Antes de llamar al seguro, quiere saber qué ha pasado.",
   "grammarTags": [
     "passe-compose",
     "imparfait",
@@ -127,7 +127,7 @@
         },
         {
           "who": "vial",
-          "fr": "Hier soir, j'ai fermé la boutique à 19 heures. Ce matin, à 9 heures, elle n'était plus là."
+          "fr": "Hier soir, j'ai fermé la boutique à 19 heures. Ce matin, à 9 heures, elle n'était plus là. Et Théo… Théo, c'est comme mon fils."
         }
       ],
       "questions": [
@@ -178,16 +178,16 @@
       "intro": "Sobre el mostrador hay una agenda de papel abierta por esta semana. La comparten Mme Vial y su aprendiz.",
       "doc": {
         "type": "Agenda de la boutique",
-        "text": "Mardi : livraison du buffet (Déménagements Rhône Express), 10 h.\nMercredi : M. Bouvier, horloger, a téléphoné. « La pièce est arrivée. » — T.\nJeudi : anniversaire de Mme V. !! Ne rien dire. — T.\nVendredi : client pour la commode, 15 h."
+        "text": "Mardi : livraison du buffet (Déménagements Rhône Express), 10 h.\nMercredi : M. Bouvier, horloger, a téléphoné. « Demain 7 h. Prix d'accord. » — T.\nJeudi : payer Marco !! 2 000 €. — T.\nVendredi : client pour la commode, 15 h."
       },
       "highlights": [
         {
-          "text": "M. Bouvier, horloger, a téléphoné. « La pièce est arrivée. »",
+          "text": "M. Bouvier, horloger, a téléphoné. « Demain 7 h. Prix d'accord. »",
           "clue": "bouvier"
         },
         {
-          "text": "anniversaire de Mme V. !! Ne rien dire.",
-          "clue": "anniversaire"
+          "text": "payer Marco !! 2 000 €.",
+          "clue": "dette"
         }
       ],
       "gate": {
@@ -292,7 +292,7 @@
             ]
           ]
         },
-        "explain": "«7 h : la camionnette et la couverture. Ne rien dire à la patronne !» La nota apunta a una cita a las siete con una furgoneta, y eso que Théo asegura que esta mañana llegó a las nueve y cuarto. Tampoco quiere que su jefa, Mme Vial, se entere. Todavía no sabes por qué.",
+        "explain": "«7 h : la camionnette et la couverture. Ne rien dire à la patronne !» Una cita a las siete con una furgoneta, cuando Théo asegura que llegó a las nueve y cuarto. Y no quiere que Mme Vial se entere.",
         "tags": [
           "vocabulaire"
         ],
@@ -369,40 +369,40 @@
       "lines": [
         {
           "who": "bouvier",
-          "fr": "Oui, elle est là, au fond de l'atelier. Le jeune Théo me l'a apportée ce matin."
+          "fr": "L'horloge comtoise ? Oui… elle est au fond de l'atelier. Le jeune Théo me l'a vendue ce matin."
         },
         {
           "who": "bouvier",
-          "fr": "Elle ne marchait plus depuis des années. Il voulait la faire réparer pour l'anniversaire de sa patronne."
+          "fr": "Huit cents euros. Il disait qu'elle était à lui, un héritage de son grand-père. Il n'avait pas de papiers."
         },
         {
           "who": "bouvier",
-          "fr": "Il a payé avec son argent. Il m'a demandé de ne rien dire : c'est une surprise."
+          "fr": "Il était pressé. Il devait de l'argent à quelqu'un, un certain Marco. Il avait peur, je crois."
         },
         {
           "who": "bouvier",
-          "fr": "Elle sera prête cet après-midi. Je la rapporterai moi-même à la boutique."
+          "fr": "Moi, je ne savais pas qu'elle était volée. Je vous la rends, mais pas de police, d'accord ?"
         }
       ],
       "gate": {
         "type": "gap",
         "prompt": "Completa la frase de tus notas.",
-        "sentence": "Théo a apporté l'horloge chez M. Bouvier pour la faire ___.",
-        "answer": "réparer",
+        "sentence": "Théo a apporté l'horloge chez M. Bouvier pour la ___.",
+        "answer": "vendre",
         "options": [
-          "réparer",
           "vendre",
+          "réparer",
           "cacher",
           "copier"
         ],
-        "tr": "Théo llevó el reloj al taller de M. Bouvier para que lo arreglaran.",
-        "hint": "El reloj no funcionaba desde hacía años.",
-        "explain": "«Faire réparer» es mandar arreglar algo. Théo no robó el reloj: lo sacó de la tienda para que lo arreglaran como regalo de cumpleaños.",
+        "tr": "Théo llevó el reloj al taller de M. Bouvier para venderlo.",
+        "hint": "Huit cents euros…",
+        "explain": "Théo no la llevó a arreglar: la vendió por 800 €, sin papeles, porque debía dinero a un tal Marco. «La» es el reloj (l'horloge).",
         "tags": [
           "pronoms"
         ],
-        "onFail": "M. Bouvier abre la caja del reloj y te enseña el mecanismo nuevo: «Réparer, mon ami. Pas voler».",
-        "clue": "surprise",
+        "onFail": "M. Bouvier enseña el recibo arrugado: «Vendre, mon ami. Huit cents euros».",
+        "clue": "vendue",
         "next": "s6p"
       },
       "art": "horlogerie"
@@ -412,26 +412,26 @@
       "place": "Horlogerie Bouvier",
       "kind": "task",
       "art": "horlogerie",
-      "intro": "Antes de llamar a Simone, repasas tu Carnet. Una acusación sin pruebas haría mucho daño a Théo.",
+      "intro": "Antes de llamar a Simone, repasas tu Carnet. Acusar a Théo sin pruebas sería muy grave; acusarlo con ellas, también lo es para Mme Vial.",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
-        "claim": "L'horloge n'a pas été volée : elle a été emportée chez l'horloger.",
+        "claim": "C'est Théo qui a sorti l'horloge de la boutique et l'a vendue à l'horloger.",
         "answer": [
           "camionnette",
-          "surprise"
+          "vendue"
         ],
         "options": [
           "camionnette",
-          "surprise",
+          "vendue",
           "cles",
           "demenageurs",
           "theo-hesite",
-          "theo-matin"
+          "dette"
         ],
-        "hint": "Busca dónde fue el reloj y por qué.",
-        "explain": "La furgoneta de Bouvier se llevó el reloj a las 7:30 y Théo lo manda arreglar por el cumpleaños de Mme Vial: no hay robo. Las llaves, los transportistas o las dudas de Théo no prueban adónde fue el reloj.",
-        "onFail": "Simone repasa el Carnet contigo: «Où est partie l'horloge, et pourquoi ? Le reste, ce sont des soupçons.»",
+        "hint": "Quién sacó el reloj y qué hizo con él.",
+        "explain": "A las 7:30 un joven metió el reloj en la furgoneta de Bouvier, y Bouvier dice que Théo se lo vendió. La deuda explica el porqué, y las llaves o las dudas apuntan a él, pero no prueban la venta.",
+        "onFail": "Simone: «Qui l'a sortie, et où est-elle allée ? Le reste, ce sont des raisons, pas des preuves.»",
         "tags": [
           "deduction"
         ],
@@ -442,37 +442,35 @@
       "id": "s7",
       "place": "Agence Morel, 13 h",
       "kind": "article",
-      "intro": "Simone quiere el informe para la clienta antes de las dos. Solo lo comprobado, y piensa bien qué le cuentas a Mme Vial.",
+      "intro": "Simone quiere el informe para la clienta antes de las dos. Solo lo comprobado. Y piensa en lo que Mme Vial necesita saber… y en lo que no.",
       "headline": {
-        "answer": "L'horloge n'a pas été volée : elle est chez l'horloger",
+        "answer": "Théo a vendu l'horloge à un horloger",
         "tiles": [
-          "L'horloge",
-          "n'a",
-          "pas",
-          "été",
-          "volée",
-          ":",
-          "elle",
-          "est",
-          "chez",
-          "l'horloger"
+          "Théo",
+          "a",
+          "vendu",
+          "l'horloge",
+          "à",
+          "un",
+          "horloger"
         ]
       },
       "facts": [
         {
           "id": "f1",
-          "fr": "L'horloge est en réparation chez M. Bouvier, horloger, rue Garibaldi.",
+          "fr": "Ce matin à 7 h 30, Théo a sorti l'horloge et l'a vendue 800 € à M. Bouvier.",
           "verified": true,
           "required": true
         },
         {
           "id": "f2",
-          "fr": "Elle sera prête et rapportée à la boutique cet après-midi.",
-          "verified": true
+          "fr": "M. Bouvier accepte de rendre l'horloge à la boutique.",
+          "verified": true,
+          "required": true
         },
         {
           "id": "f3",
-          "fr": "Théo l'a apportée ce matin pour vous l'offrir réparée pour votre anniversaire.",
+          "fr": "Théo doit 2 000 € à un certain Marco et il a peur de lui.",
           "verified": true,
           "sensitive": true
         },
@@ -500,12 +498,8 @@
       "es": "El reloj no funcionaba desde hacía años."
     },
     "bouvier": {
-      "fr": "Un horloger, M. Bouvier, a téléphoné mercredi.",
-      "es": "Un relojero, M. Bouvier, llamó el miércoles."
-    },
-    "anniversaire": {
-      "fr": "Jeudi, c'est l'anniversaire de Mme Vial. « Ne rien dire. »",
-      "es": "El jueves es el cumpleaños de Mme Vial. «No decir nada»."
+      "fr": "Mercredi, l'horloger M. Bouvier a téléphoné : « Demain 7 h. Prix d'accord. »",
+      "es": "El miércoles, el relojero M. Bouvier llamó: «Mañana a las 7. Precio acordado»."
     },
     "theo-hesite": {
       "fr": "Théo hésite quand on parle de l'horloger.",
@@ -519,21 +513,24 @@
       "fr": "À 7 h 30, l'horloge est partie dans la camionnette de Bouvier.",
       "es": "A las 7:30 el reloj salió en la furgoneta de Bouvier."
     },
-    "surprise": {
-      "fr": "Théo fait réparer l'horloge pour l'anniversaire de Mme Vial.",
-      "es": "Théo manda arreglar el reloj por el cumpleaños de Mme Vial."
+    "dette": {
+      "fr": "Dans l'agenda, Théo a écrit : « Jeudi : payer Marco !! 2 000 €. »",
+      "es": "En la agenda, Théo escribió: «Jueves: pagar a Marco. 2000 €»."
+    },
+    "vendue": {
+      "fr": "Théo a vendu l'horloge 800 € à M. Bouvier, sans papiers.",
+      "es": "Théo vendió el reloj a M. Bouvier por 800 €, sin papeles."
     }
   },
   "ending": {
-    "base": "Mme Vial no llama al seguro. Esa misma tarde, la furgoneta blanca de M. Bouvier aparca delante de la tienda.",
-    "discreet": "En tu informe no aparece la sorpresa. Théo entra con el reloj funcionando, Mme Vial oye su tic-tac por primera vez en veinte años y se echa a llorar. Simone te da una palmada en el hombro: «Tu as su te taire. C'est la moitié du métier».",
-    "indiscreet": "Tu informe le contaba a Mme Vial que era un regalo. Ella se emociona igual, pero Théo, al verla esperándolo en la puerta, entiende que la sorpresa se ha perdido. Simone no dice nada; solo tacha esa línea de tu informe y lo guarda en el archivo.",
-    "rumour": "Mme Vial llama a Déménagements Rhône Express para reclamar y la empresa amenaza con denunciar a la agencia. Simone tiene que disculparse por teléfono: «Une hypothèse n'est pas une preuve»."
+    "base": "M. Bouvier devuelve el reloj esa misma tarde, en su furgoneta blanca, sin mirar a nadie a los ojos. Mme Vial lo vuelve a colocar junto a la ventana y se queda mucho rato mirándolo.",
+    "discreet": "El informe no habla de Marco. Mme Vial despide a Théo, pero no lo denuncia. Una semana después, Simone te enseña una nota sin firma que alguien ha dejado en el buzón de la agencia: «Merci de ne pas avoir parlé de lui.»",
+    "indiscreet": "El informe hablaba de la deuda con Marco. Mme Vial, asustada, lo cuenta en la comisaría, y el nombre corre por el barrio. Dos días después, Théo aparece con la cara amoratada. No vuelve a la rue Vendôme.",
+    "rumour": "Además, el informe culpaba a los transportistas del martes. Déménagements Rhône Express amenaza con denunciar a la agencia, y Simone tiene que disculparse por teléfono: «Une hypothèse n'est pas une preuve».",
+    "ifClue": {}
   },
   "rewards": {
-    "tutoiement": [
-      "theo"
-    ],
+    "tutoiement": [],
     "unlocks": [],
     "vocab": [
       [
@@ -585,16 +582,8 @@
         "la manta"
       ],
       [
-        "faire réparer",
-        "mandar arreglar"
-      ],
-      [
         "la patronne",
         "la jefa"
-      ],
-      [
-        "l'anniversaire",
-        "el cumpleaños"
       ],
       [
         "se taire",
@@ -615,6 +604,26 @@
       [
         "le rapport",
         "el informe"
+      ],
+      [
+        "vendre",
+        "vender"
+      ],
+      [
+        "une dette",
+        "una deuda"
+      ],
+      [
+        "devoir de l'argent",
+        "deber dinero"
+      ],
+      [
+        "sans papiers",
+        "sin papeles, sin factura"
+      ],
+      [
+        "avoir peur",
+        "tener miedo"
       ]
     ]
   }

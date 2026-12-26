@@ -4,7 +4,7 @@
   "district": "gerland",
   "role": "detective",
   "title": "La dernière lettre de Lucien Achard",
-  "premise": "Lucien Achard, el último tipógrafo de Gerland, murió a finales de septiembre de 2025. Su taller, una nave de ladrillo llena de cajas de tipos de plomo, vale ahora una fortuna: un promotor quiere construir viviendas en el solar. Su sobrino Grégoire presenta una carta, escrita a máquina y firmada, en la que Lucien habría aceptado vender. Su sobrina Inès no se la cree. El notario, Maître Perrin, encarga a la Agence Morel una verificación discreta antes de liquidar la herencia.",
+  "premise": "Lucien Achard, el último tipógrafo de Gerland, murió a finales de septiembre de 2025. Su taller, una nave de ladrillo llena de cajas de tipos de plomo, vale ahora una fortuna: un promotor quiere construir viviendas en el solar. Su sobrino Grégoire presenta una carta, escrita a máquina y firmada, en la que Lucien habría aceptado vender. Su sobrina Inès no se la cree, y Marthe, la vieja ayudante del taller, guarda desde hace meses el recuerdo de una última llamada. El notario, Maître Perrin, encarga a la Agence Morel una verificación discreta antes de liquidar la herencia.",
   "grammarTags": [
     "subjonctif",
     "conditionnel-passe",
@@ -122,8 +122,12 @@
       "es": "Los últimos meses, Lucien tenía lagunas de memoria."
     },
     "aveu": {
-      "fr": "Grégoire reconnaît avoir tapé la lettre et imité la signature après la mort de Lucien.",
-      "es": "Grégoire reconoce haber escrito la carta e imitado la firma tras la muerte de Lucien."
+      "fr": "Grégoire reconnaît avoir tapé la lettre et imité la signature, et parle d'une avance de Valmont.",
+      "es": "Grégoire reconoce haber escrito la carta e imitado la firma, y habla de un adelanto de Valmont."
+    },
+    "appel": {
+      "fr": "Selon Marthe, la veille de sa mort, Lucien a refusé de signer un papier apporté par Grégoire.",
+      "es": "Según Marthe, la víspera de su muerte Lucien se negó a firmar un papel que le llevó Grégoire."
     }
   },
   "scenes": [
@@ -343,7 +347,19 @@
           "Quand avez-vous pris votre retraite ?"
         ]
       },
-      "art": "salon"
+      "art": "salon",
+      "questions": [
+        {
+          "ask": "Vous lui avez parlé, à la fin ?",
+          "answer": "La veille de sa mort, il m'a téléphoné, tard. Il a dit : « Grégoire est passé avec un papier. Il voulait que je signe. Je n'ai pas signé. » Le lendemain, on l'a trouvé au pied de l'escalier de la mezzanine. Le médecin a parlé du cœur.",
+          "clue": "appel"
+        },
+        {
+          "ask": "Il avait peur de Grégoire ?",
+          "answer": "Peur ? Non. Lucien n'avait peur de personne. Mais ce soir-là, sa voix tremblait."
+        }
+      ],
+      "minQuestions": 1
     },
     {
       "id": "s5",
@@ -588,7 +604,7 @@
         "answer": "Comment votre oncle aurait-il pu écrire en mars ce qui s'est passé en septembre ?",
         "reply": {
           "who": "gregoire",
-          "fr": "… Il voulait vendre. Il me l'avait dit, cent fois, mais il n'a jamais voulu l'écrire. Après sa mort, j'ai pris la machine, j'ai écrit ce qu'il aurait dû écrire, et j'ai imité sa signature. Je n'ai rien inventé. J'ai seulement… mis par écrit."
+          "fr": "… Il voulait vendre, il me l'avait dit cent fois. Il n'a jamais voulu l'écrire. Valmont m'avait avancé cinquante mille euros en février, et je les avais déjà dépensés. Après sa mort, j'ai pris la machine, j'ai écrit ce qu'il aurait dû écrire, et j'ai imité sa signature. Ce papier, la veille… il ne l'a pas signé. Je suis reparti. Il était vivant quand je suis parti, je vous le jure."
         },
         "wrong": [
           {
@@ -711,6 +727,11 @@
           "verified": true
         },
         {
+          "id": "f6",
+          "fr": "Selon Mme Billon, la veille de sa mort, Lucien Achard a refusé de signer un papier apporté par son neveu.",
+          "verified": true
+        },
+        {
           "id": "f4",
           "fr": "Dans ses derniers mois, Lucien Achard souffrait de troubles de la mémoire.",
           "verified": true,
@@ -720,6 +741,11 @@
           "id": "f5",
           "fr": "Valmont Immobilier a commandé la fausse lettre à M. Grégoire Achard.",
           "verified": false
+        },
+        {
+          "id": "f7",
+          "fr": "M. Grégoire Achard a poussé son oncle dans l'escalier.",
+          "verified": false
         }
       ],
       "next": "end",
@@ -727,10 +753,10 @@
     }
   ],
   "ending": {
-    "base": "Maître Perrin declara la carta sin valor y sigue adelante con la herencia sin tenerla en cuenta. Un mes después, Inès te invita al taller: ha compuesto a mano, con los tipos de Lucien, una tarjeta para la agencia: «Merci, de tout cœur», con la «œ» bien compuesta.",
+    "base": "Maître Perrin declara la carta sin valor y transmite tu nota a la fiscalía. Tres semanas después, el juez ordena exhumar el cuerpo de Lucien: la caída por la escalera de la entreplanta ya no parece tan sencilla. Un mes después, Inès te invita al taller: ha compuesto a mano, con los tipos de Lucien, una tarjeta para la agencia: «Merci, de tout cœur», con la «œ» bien compuesta.",
     "discreet": "La nota no menciona la salud de Lucien. Inès lo agradece sin decirlo: te pide que vuelvas cuando quieras, «pour voir l'atelier vivant».",
     "indiscreet": "La nota mencionaba las lagunas de memoria de Lucien. El abogado de Grégoire se agarra a ese detalle para insinuar que la verdadera voluntad de Lucien era confusa, y la sucesión se alarga meses. Inès no te lo reprocha. Simone sí: «Ce n'était pas la question posée».",
-    "rumour": "Además, la nota acusaba a Valmont Immobilier de haber encargado la falsificación. Nada lo probaba. La empresa amenaza con una demanda por difamación y la agencia tiene que rectificar por escrito ante el notario.",
+    "rumour": "Además, la nota afirmaba algo que nada probaba. El abogado de Grégoire la usa para acusar a la agencia de parcialidad, y el notario tiene que apartarla del expediente: tu trabajo deja de contar.",
     "ifClue": {
       "coeur": "Maître Perrin subraya «coeur» en su copia: «Le détail qui aurait dû suffire à me mettre en doute»."
     }
@@ -810,6 +836,22 @@
       [
         "contrairement à",
         "al contrario de"
+      ],
+      [
+        "une avance",
+        "un adelanto"
+      ],
+      [
+        "signer",
+        "firmar"
+      ],
+      [
+        "la mezzanine",
+        "la entreplanta"
+      ],
+      [
+        "exhumer",
+        "exhumar"
       ]
     ]
   },
