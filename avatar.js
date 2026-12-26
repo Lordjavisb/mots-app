@@ -222,7 +222,8 @@ function avMenu() {
     <ul class="set-list">
       <li><button type="button" class="set-item" data-avact="logros"><b>Logros</b><small>${ach}</small></button></li>
       <li class="set-item set-row"><label for="setGoal"><b>Meta diaria</b><small>XP que quieres sumar cada día</small></label>
-        <select id="setGoal">${GOALS.map(g => `<option value="${g}"${g === (P.goal || 30) ? ' selected' : ''}>${g} XP</option>`).join('')}</select></li>
+        <select id="setGoal">${GOALS.map(g => `<option value="${g}"${g === goalOf(P) ? ' selected' : ''}>${g} XP</option>`).join('')}</select></li>
+      <li><button type="button" class="set-item" data-avact="words"><b>Mi libreta de palabras</b><small>Tus palabras guardadas de todos los idiomas</small></button></li>
     </ul>
     <h3 class="kicker set-h">Ajustes</h3>
     <ul class="set-list">
@@ -233,7 +234,7 @@ function avMenu() {
     <h3 class="kicker set-h">Más</h3>
     <ul class="set-list">
       <li><button type="button" class="set-item" data-avact="langs"><b>Cambiar de idioma</b><small>Francés y árabe</small></button></li>
-      <li><button type="button" class="set-item" data-avact="words"><b>Mi libreta de palabras</b><small>Tus palabras guardadas de todos los idiomas</small></button></li>
+
       <li class="set-item"><b>Copia de seguridad</b><small>Vocabulario y progreso en un archivo, para cambiar de móvil.</small>
         <div class="gm-row"><button type="button" class="btn-ghost" data-avact="import">Importar</button><button type="button" class="btn-primary" data-avact="export">Exportar</button></div></li>
       <li><button type="button" class="set-item" data-avact="about"><b>¿Qué es Mots?</b><small>Cómo funciona la app</small></button></li>
@@ -299,7 +300,7 @@ $('#avatarBox').addEventListener('change', e => {
     return;
   }
   if (e.target.id !== 'setGoal') return;
-  const p = loadProgress(); p.goal = +e.target.value || 30; saveProgress(p);
+  const p = loadProgress(); p.goal = +e.target.value || 50; saveProgress(p);
   showToast(`Meta diaria: ${p.goal} XP.`, null, null, 1800);
 });
 const avShouldAsk = () => !avLoad() && !(() => { try { return localStorage.getItem(AV_KEY + '.skip'); } catch (e) { return '1'; } })();

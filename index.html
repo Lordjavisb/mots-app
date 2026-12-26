@@ -499,6 +499,7 @@ html,body{overflow-x:clip;overscroll-behavior-y:contain}
 .topic[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft)}
 .topic .tp-due{color:#8C6516;font-weight:600}
 .tense-row{display:flex;flex-wrap:wrap;gap:8px}
+.gm-src{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
 .tense{min-height:40px;padding:8px 14px;border:1px solid var(--chip-line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 14px 'Archivo',sans-serif;cursor:pointer}
 .tense[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .hidden{display:none !important}
@@ -566,16 +567,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 #langsBox .words-door{margin-top:44px}
 .langs-q{margin:10px 0 0;font:400 20px 'Newsreader',Georgia,serif;color:var(--muted)}
 .lang-list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
-.lang-list li{background:var(--tint);border-radius:18px;padding:0 18px;box-shadow:var(--lift)}
-.lang-list .lang-go,.lang-list .lang-name{color:var(--lc)}
+.lang-list li{position:relative;overflow:hidden;background:var(--tint);border-radius:20px;padding:0 18px;box-shadow:var(--lift);border:1px solid rgba(27,35,51,.06)}
+.lang-list li::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.55),transparent 60%)}
+.lang-list .lang-name{color:var(--lc)}
 
-.lang-row{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;width:100%;padding:16px 2px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.lang-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:2px;width:100%;min-height:132px;padding:16px 2px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
 .lang-row::before{content:'';position:absolute;left:-18px;top:18px;bottom:18px;width:4px;border-radius:0 3px 3px 0;background:transparent}
 .lang-last::before{background:var(--mark)}
-.lang-name{grid-column:1;font:600 34px/1.1 'Newsreader',Georgia,serif;letter-spacing:-.01em}
-.lang-name[lang="ar"]{font-family:'Amiri',serif;font-size:36px;justify-self:start}
-.lang-meta{grid-column:1;margin-top:4px;font:400 14px 'Archivo',sans-serif;color:var(--muted)}
-.lang-go{grid-column:2;grid-row:1/3;color:var(--muted)}
+.lang-head{grid-column:1;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;min-height:46px}
+.lang-name{font:600 36px/1.15 'Newsreader',Georgia,serif;letter-spacing:-.01em}
+.lang-name[lang="ar"]{font:700 36px/1.15 'Amiri',serif}
+.lang-rom{font:italic 400 15px 'Archivo',sans-serif;color:var(--muted)}
+.lang-meta{grid-column:1;margin-top:2px;font:400 14px 'Archivo',sans-serif;color:var(--muted)}
+.lang-chips{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:24px}
+.lchip{font:600 12px 'Archivo',sans-serif;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--lc);border:1px solid rgba(27,35,51,.08)}
+.lang-go{grid-column:2;grid-row:1/4;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--lc);color:#fff;box-shadow:0 3px 10px rgba(27,35,51,.18)}
+.lang-glyph{position:absolute;right:52px;top:50%;transform:translateY(-52%);font:600 120px/1 'Newsreader',Georgia,serif;color:var(--lc);opacity:.1;pointer-events:none}
+.lang-glyph[lang=ar]{font:700 124px/1 'Amiri',serif;transform:translateY(-62%)}
 .lang-row:focus-visible,.words-door:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 .words-door{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;margin-top:28px;padding:16px 18px 16px 30px;background:var(--surface);border:0;border-radius:16px;box-shadow:var(--lift);color:var(--ink);text-align:left;cursor:pointer;font:inherit;overflow:hidden}
 .words-door::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;background:#D9534F;opacity:.55}
@@ -676,7 +684,7 @@ html.no-anim button:active{transform:none!important}
 .nav button{gap:3px}
 .lbl-es{font:500 12px 'Archivo',sans-serif;color:var(--muted)}
 .lvl-stars{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}.lvl-stars svg{width:16px;height:16px}.lvl-stars b{color:var(--ink);font-size:14px}
-.tf-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tf-more{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}.tf-more .btn-ghost{min-height:46px}
 .tf-more .btn-ghost{width:100%;margin-top:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;font-size:14px;border:1px solid var(--hair2);border-radius:12px}
 .tf-more .btn-ghost svg{width:18px;height:18px;flex:none}
 .tf-more .btn-ghost:only-child{grid-column:1/-1}
@@ -1655,13 +1663,13 @@ function setView(v) {
    Para añadir un idioma nuevo basta con una entrada más y, si tiene casos, su índice. */
 const LANG_UI = {
   fr: {
-    name: 'Français', rtl: false, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
+    name: 'Français', glyph: 'Ç', rtl: false, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
     doors: { inv: "L'enquête", study: 'La formation', games: 'Les jeux' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
     study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots' }
   },
   ar: {
-    name: 'العربية', rtl: true, roles: { periodista: 'صَحَفِيّ', detective: 'مُحَقِّق' }, cases: 'casos-ar/index.json',
+    name: 'العربية', glyph: 'ع', rtl: true, roles: { periodista: 'صَحَفِيّ', detective: 'مُحَقِّق' }, cases: 'casos-ar/index.json',
     /* Escritura no latina: hasta B1, cada rótulo lleva al lado su lectura en nuestro alfabeto */
     rom: {
       'العربية': 'al-ʿarabiyya', 'مكتبك': 'maktabuk', 'التحقيق': 'at-taḥqīq', 'الدراسة': 'ad-dirāsa',
@@ -1787,10 +1795,15 @@ function renderLangs() {
     const nc = langCaseCount(code), nl = lessonsDone(code), nw = S.saved[code] ? S.saved[code].size : 0;
     if (u.cases && nc) bits.push(`${nc} ${nc === 1 ? 'caso resuelto' : 'casos resueltos'}`);
     if (nl) bits.push(`${nl} ${nl === 1 ? 'lección' : 'lecciones'}`);
+    let lv = null;
+    try { lv = localStorage.getItem(code === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + code); } catch (e) { lv = null; }
+    const r = (u.rom || {})[arKey(u.name)];
     return `<li style="--tint:${u.tint || 'var(--surface)'};--lc:${LANGS[code] ? LANGS[code].accent : 'var(--pen)'}"><button type="button" class="lang-row${i === 0 && l ? ' lang-last' : ''}" data-pick="${code}">
-        <span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span>${rom(u.name, u.rom ? code : '')}
-        <span class="lang-meta">${esc(agoText(l && l.at))}${bits.length ? ' ' + esc(bits.join(', ')) + '.' : ''}</span>
-        <svg class="lang-go" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
+        <span class="lang-glyph" aria-hidden="true" lang="${code}">${esc(u.glyph || u.name.charAt(0))}</span>
+        <span class="lang-head"><span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span>${r && pref('rom') ? `<span class="lang-rom" lang="${code}-Latn">${esc(r)}</span>` : ''}</span>
+        <span class="lang-meta">${esc(agoText(l && l.at))}</span>
+        <span class="lang-chips">${lv ? `<span class="lchip">Nivel ${esc(lv)}</span>` : ''}${bits.map(b => `<span class="lchip">${esc(b)}</span>`).join('')}${nw ? `<span class="lchip">${nw} ${nw === 1 ? 'palabra' : 'palabras'}</span>` : ''}</span>
+        <span class="lang-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></span>
       </button></li>`;
   }).join('');
   const counts = Object.keys(LANG_UI).map(c => ({ c, n: S.saved[c] ? S.saved[c].size : 0 })).filter(x => x.n);
@@ -1871,6 +1884,7 @@ function studyFolderHtml() {
         <button type="button" class="btn-ghost" data-home="study" data-level="${esc(front.id)}">Abrir el mapa ${esc(front.id)}</button>
         <div class="tf-more">
           ${(PRACTICE_TOPICS[S.lang] || []).length ? `<button type="button" class="btn-ghost" data-home="practice" data-level="${esc(front.id)}">${ICON.target}<span>Práctica a la carta</span></button>` : ''}
+          <button type="button" class="btn-ghost" data-home="gamelist" data-level="${esc(front.id)}">${ICON.games}<span>Juegos</span></button>
         </div>
       </div>
     </div>`;
@@ -1943,11 +1957,12 @@ function drawHome() {
         <span class="folder-tab" ${uiAttr()}>${esc(ui().doors.inv)}</span>
         <div class="folder-body"><p class="folder-meta">${has ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p></div></article>`;
   }
-  const study = studyFolderHtml(), games = gamesFolderHtml();
+  const study = studyFolderHtml();
+  if ((S.railIdx || 0) > 1) S.railIdx = 1;
   $('#homeBox').innerHTML = `<h2 class="desk-title"><span ${uiAttr()}>${esc(ui().desk)}</span>${rom(ui().desk)}</h2>
     ${continueHtml()}${deskProgressHtml()}
-    <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study, ui().doors.games].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}"><span ${uiAttr()}>${esc(t)}</span>${rom(t)}</button>`).join('')}</div>
-    <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study, games].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
+    <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}"><span ${uiAttr()}>${esc(t)}</span>${rom(t)}</button>`).join('')}</div>
+    <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
   /* Los expedientes van uno al lado del otro y se pasan con el dedo; se recuerda cuál estaba a la vista */
   const rail = $('#deskRail');
   if (rail) {
@@ -2227,7 +2242,7 @@ const tapWords = s => String(s).split(WORD_RE).map((t, i) => i % 2 ? `<span clas
 $('#homeBox').addEventListener('change', e => {
   const sel = e.target.closest('[data-goal]');
   if (!sel) return;
-  const p = loadProgress(); p.goal = +sel.value || 30; saveProgress(p); drawHome();
+  const p = loadProgress(); p.goal = +sel.value || 50; saveProgress(p); drawHome();
 });
 $('#homeBox').addEventListener('click', e => {
   const pk = e.target.closest('[data-front]');
@@ -2247,7 +2262,7 @@ $('#homeBox').addEventListener('click', e => {
   } else if (a === 'logros') { setView('logros'); return;
   } else if (a === 'game') { openGameDirect(b.dataset.gm, b.dataset.level || S.gameFront); return;
   } else if (a === 'gamemine') { openGames('mine'); GM.from = 'home'; return;
-  } else if (a === 'gamelist') { GM.level = null; openGames('level'); GM.from = 'home'; return;
+  } else if (a === 'gamelist') { openGames('level'); GM.level = b.dataset.level || null; GM.from = 'home'; showGames(); return;
   } else if (a === 'continue') {
     const t = S.cont;
     if (!t) return;
@@ -2396,7 +2411,7 @@ const POINTS = { ok: 1, accents: 0.75, partial: 0.5, ko: 0 };
 function loadProgress() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(PROGRESS_KEY)); } catch (e) { p = null; }
-  return Object.assign({ lessons: {}, xp: 0, streak: { count: 0, last: null }, days: {}, goal: 30, srs: {}, accepted: {} }, p || {});
+  return Object.assign({ lessons: {}, xp: 0, streak: { count: 0, last: null }, days: {}, goal: 50, srs: {}, accepted: {} }, p || {});
 }
 function saveProgress(p) {
   try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) { /* sin almacenamiento: el progreso dura la sesión */ }
@@ -3411,12 +3426,13 @@ function starsHtml(k) {
   return `<span class="stars" aria-label="${k} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= k ? '' : 'off'}">★</span>`).join('')}</span>`;
 }
 const WEEKDAYS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
-const GOALS = [10, 20, 30, 50, 100];
+const GOALS = [50, 75, 100, 150, 200, 300];
+const goalOf = P => Math.max(50, P.goal || 50);
 function weekHtml(P, extra = '') {
   const days = [];
   for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
   const vals = days.map(d => P.days[dayStr(d)] || 0);
-  const goal = P.goal || 30;
+  const goal = goalOf(P);
   const max = Math.max(goal, ...vals);
   const today = vals[6];
   const pct = Math.min(1, today / goal);
@@ -3763,7 +3779,7 @@ $('#lessonBox').addEventListener('change', e => {
   const sel = e.target.closest('[data-goal]');
   if (!sel) return;
   const p = loadProgress();
-  p.goal = +sel.value || 30;
+  p.goal = +sel.value || 50;
   saveProgress(p);
   renderMap();
 });

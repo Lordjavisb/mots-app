@@ -562,7 +562,11 @@ async function showGames() {
     const best = k === 'reloj' ? (gmLoad().reloj || {})[lang + '-' + level] : null;
     return `<li><button type="button" class="gm-card" data-gm="${k}" ${need ? '' : 'disabled'}><b>${esc(d.name)}</b><small>${esc(k === 'reloj' ? relojDesc(lang, level) : d.desc)}${best ? ` Mejor marca: ${best}.` : ''}${need ? '' : ` Necesitas al menos ${k === 'parejas' ? 6 : k === 'sopa' ? 5 : 3} palabras guardadas.`}</small></button></li>`;
   }).join('');
-  box.innerHTML = `<p class="sub" style="margin-top:0">${GM.src === 'mine' ? '' : `Nivel ${esc(level || '')}.`}</p>${note}<ul class="gm-list">${list}</ul>`;
+  const levels = L.index && L.course === lang ? L.index.levels : [];
+  const pick = `<div class="gm-src" role="tablist" aria-label="Qué palabras usar">
+      ${levels.map(l => `<button type="button" role="tab" class="tense" aria-selected="${GM.src !== 'mine' && l.id === level}" aria-pressed="${GM.src !== 'mine' && l.id === level}" data-gm-level="${esc(l.id)}">${esc(l.id)}</button>`).join('')}
+      <button type="button" role="tab" class="tense" aria-pressed="${GM.src === 'mine'}" aria-selected="${GM.src === 'mine'}" data-gm-level="mine">Mi libreta</button></div>`;
+  box.innerHTML = `<p class="kicker" style="margin-top:0">Elige el nivel o tus palabras</p>${pick}${note}<p class="kicker">Elige un juego</p><ul class="gm-list">${list}</ul>`;
 }
 async function startGame(kind) {
   const lang = S.lang, level = gamesLevel(), src = GM.src;
@@ -638,6 +642,7 @@ $('#gamesBox').addEventListener('click', async e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.gm) { try { await startGame(b.dataset.gm); } catch (err) { showToast('No se ha podido abrir el juego.', null, null, 2500); } return; }
+  if (b.dataset.gmLevel) { const v = b.dataset.gmLevel; if (v === 'mine') { GM.src = 'mine'; GM.level = null; } else { GM.src = 'level'; GM.level = v; } showGames(); return; }
   if (b.dataset.gmMenu !== undefined) { const dir = GM.direct; gmLeave(); GM.direct = false; if (dir) { setView('home'); return; } showGames(); window.scrollTo(0, 0); return; }
   if (b.dataset.gmAgain) {
     if (b.dataset.gmAgain === 'random' && GM.view.kind === 'oculta') {
@@ -730,7 +735,7 @@ function achList() {
   const done = Object.values(cs.progress).filter(p => p.done);
   const words = Object.values(S.saved || {}).reduce((a, x) => a + (x ? x.size : 0), 0);
   const bestStreak = Math.max(P.bestStreak || 0, P.streak.count || 0);
-  const goalDays = Object.values(P.days).filter(v => v >= (P.goal || 30)).length;
+  const goalDays = Object.values(P.days).filter(v => v >= goalOf(P)).length;
   const L1 = [
     { id: 'parada', name: 'Primera parada', desc: 'Supera tu primera lección.', ok: Object.values(P.lessons).some(x => x && x.stars) },
     { id: 'meta', name: 'Meta cumplida', desc: 'Llega a tu meta diaria de XP.', ok: goalDays >= 1 },
