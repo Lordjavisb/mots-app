@@ -1,5 +1,5 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v77';
+const CACHE = PREFIX + 'v78';
 // Las ilustraciones pesan: tienen caché propia y no se vuelven a descargar con cada versión.
 // Para sustituir una imagen, dale nombre nuevo (x.2.webp): solo se descarga esa y la vieja se borra al activar.
 const ART_CACHE = PREFIX + 'art-1';

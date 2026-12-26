@@ -1,0 +1,575 @@
+{
+ "id": "ar-b1-u1",
+ "lang": "ar",
+ "level": "B1",
+ "title": "Raíces y formas del verbo",
+ "description": "Cómo se construyen las palabras a partir de una raíz y las formas derivadas II, III, IV y V.",
+ "region": "Damasco",
+ "theme": "medina",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "La raíz y sus patrones",
+   "focus": "Reconocer la raíz de tres letras y los moldes más útiles",
+   "intro": "Casi todas las palabras árabes salen de una raíz de tres consonantes que lleva el significado básico. Con ك-ت-ب (escribir): كَتَبَ (escribió), كاتِب (escritor), كِتاب (libro), مَكْتَب (oficina), مَكْتَبَة (biblioteca, librería), مَكْتوب (escrito). Los moldes se repiten: فاعِل es quien hace la acción (كاتِب, طالِب), مَفْعَل o مَفْعَلَة suele ser un lugar (مَكْتَب, مَطْعَم, مَدْرَسَة) y مَفْعول, lo que recibe la acción (مَكْتوب, مَشْروب, مَفْتوح).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "كاتِب",
+       "escritor"
+      ],
+      [
+       "مَكْتَب",
+       "oficina"
+      ],
+      [
+       "مَكْتَبَة",
+       "biblioteca"
+      ],
+      [
+       "كِتاب",
+       "libro"
+      ],
+      [
+       "مَكْتوب",
+       "escrito"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es la raíz de «مَدْرَسَة» (escuela)?",
+     "options": [
+      "د-ر-س",
+      "م-د-ر",
+      "ر-س-ة",
+      "م-د-س"
+     ],
+     "answer": "د-ر-س",
+     "explain": "La م inicial y la ة final pertenecen al molde مَفْعَلَة (lugar). La raíz د-ر-س significa «estudiar»: دَرَسَ, دَرْس, مَدْرَسَة."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué palabra no viene de la raíz ع-ل-م (saber)?",
+     "options": [
+      "عَمَل",
+      "عِلْم",
+      "مُعَلِّم",
+      "تَعَلَّمَ"
+     ],
+     "answer": "عَمَل",
+     "explain": "عَمَل (trabajo) viene de ع-م-ل. Las otras son de ع-ل-م: عِلْم (ciencia), مُعَلِّم (maestro), تَعَلَّمَ (aprendió)."
+    },
+    {
+     "type": "gap",
+     "sentence": "الطّالِبُ يَدْرُسُ في ___.",
+     "options": [
+      "المَدْرَسَةِ",
+      "الدَّرْسِ",
+      "المُدَرِّسِ",
+      "الدِّراسَةِ"
+     ],
+     "answer": "المَدْرَسَةِ",
+     "tr": "El alumno estudia en la escuela.",
+     "explain": "Se estudia en un lugar: مَدْرَسَة, molde مَفْعَلَة. دَرْس es «lección», مُدَرِّس «profesor» y دِراسَة «estudio»."
+    },
+    {
+     "type": "choice",
+     "prompt": "El molde مَفْعَل indica a menudo un lugar. ¿Qué es un «مَطْعَم» (de ط-ع-م, comer)?",
+     "options": [
+      "un restaurante",
+      "una comida",
+      "un cocinero",
+      "el hambre"
+     ],
+     "answer": "un restaurante",
+     "explain": "مَطْعَم: el lugar donde se come. Igual que مَكْتَب (donde se escribe) o مَلْعَب (donde se juega)."
+    },
+    {
+     "type": "listen",
+     "answer": "المَكْتَبَةُ قَريبَةٌ مِنَ المَكْتَبِ",
+     "options": [
+      "المَكْتَبَةُ قَريبَةٌ مِنَ المَكْتَبِ",
+      "المَكْتَبُ قَريبٌ مِنَ المَكْتَبَةِ",
+      "المَكْتَبَةُ بَعيدَةٌ عَنِ المَكْتَبِ",
+      "الكِتابُ قَريبٌ مِنَ المَكْتَبِ"
+     ],
+     "tr": "La biblioteca está cerca de la oficina."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué es un «لاعِب» (de ل-ع-ب, jugar)?",
+     "options": [
+      "un jugador",
+      "un juego",
+      "un estadio",
+      "un juguete"
+     ],
+     "answer": "un jugador",
+     "explain": "Molde فاعِل: quien hace la acción. لاعِب juega; مَلْعَب es el estadio, el lugar."
+    },
+    {
+     "type": "order",
+     "answer": "أَنا أَعْمَلُ في مَكْتَبٍ كَبيرٍ",
+     "tr": "Trabajo en una oficina grande.",
+     "accept": [
+      "في مَكْتَبٍ كَبيرٍ أَنا أَعْمَلُ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Forma II: faʿʿala",
+   "focus": "Verbos con la consonante central doble",
+   "intro": "La forma II duplica la consonante del medio (shadda) y suele hacer que alguien haga algo o intensificar la acción: دَرَسَ (estudió) → دَرَّسَ (enseñó); عَلِمَ (supo) → عَلَّمَ (enseñó). Otros verbos frecuentes: نَظَّفَ (limpió), جَرَّبَ (probó), كَلَّمَ (habló con), غَيَّرَ (cambió). El presente lleva u en el prefijo y i antes de la última letra: يُدَرِّسُ, أُجَرِّبُ. Quien hace la acción: مُدَرِّس (profesor), مُعَلِّم (maestro).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "دَرَّسَ",
+       "enseñó"
+      ],
+      [
+       "نَظَّفَ",
+       "limpió"
+      ],
+      [
+       "جَرَّبَ",
+       "probó"
+      ],
+      [
+       "كَلَّمَ",
+       "habló con"
+      ],
+      [
+       "غَيَّرَ",
+       "cambió"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "المُعَلِّمُ ___ العَرَبِيَّةَ في الجامِعَةِ.",
+     "options": [
+      "يُدَرِّسُ",
+      "يَدْرُسُ",
+      "دَرَسَ",
+      "مُدَرِّسٌ"
+     ],
+     "answer": "يُدَرِّسُ",
+     "tr": "El maestro enseña árabe en la universidad.",
+     "explain": "يُدَرِّسُ (forma II, con shadda y prefijo يُـ) es «enseña»; يَدْرُسُ, sin shadda, es «estudia»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué diferencia hay entre «دَرَسَ» y «دَرَّسَ»?",
+     "options": [
+      "estudió / enseñó",
+      "enseñó / estudió",
+      "estudió / estudiará",
+      "son sinónimos"
+     ],
+     "answer": "estudió / enseñó",
+     "explain": "La shadda de la forma II hace que otro aprenda: دَرَّسَ, «hizo estudiar», enseñó."
+    },
+    {
+     "type": "gap",
+     "sentence": "أَمْسِ ___ أُمّي البَيْتَ كُلَّهُ.",
+     "options": [
+      "نَظَّفَتْ",
+      "نَظَّفَ",
+      "تُنَظِّفُ",
+      "نَظيفٌ"
+     ],
+     "answer": "نَظَّفَتْ",
+     "tr": "Ayer mi madre limpió toda la casa.",
+     "explain": "Pasado con «ella» (أُمّي): نَظَّفَتْ. Con أَمْسِ (ayer) no vale el presente تُنَظِّفُ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el presente de «جَرَّبَ» con «yo»?",
+     "options": [
+      "أُجَرِّبُ",
+      "أَجْرُبُ",
+      "أَجَرِّبُ",
+      "جَرَّبْتُ"
+     ],
+     "answer": "أُجَرِّبُ",
+     "explain": "Forma II en presente: prefijo con u (أُ) y kasra antes de la última radical: أُجَرِّبُ."
+    },
+    {
+     "type": "listen",
+     "answer": "هَلْ جَرَّبْتَ المَنْسَفَ؟",
+     "options": [
+      "هَلْ جَرَّبْتَ المَنْسَفَ؟",
+      "هَلْ جَرَّبْتِ المَنْسَفَ؟",
+      "هَلْ تُجَرِّبُ المَنْسَفَ؟",
+      "هَلْ أَكَلْتَ المَنْسَفَ؟"
+     ],
+     "tr": "¿Has probado el mansaf?"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué es un «مُدَرِّس»?",
+     "options": [
+      "un profesor",
+      "un alumno",
+      "una escuela",
+      "una lección"
+     ],
+     "answer": "un profesor",
+     "explain": "El participio de la forma II empieza por مُـ: مُدَرِّس, el que enseña."
+    },
+    {
+     "type": "order",
+     "answer": "سَأُغَيِّرُ رَقْمَ هاتِفي",
+     "tr": "Voy a cambiar mi número de teléfono.",
+     "explain": "سَـ + presente = futuro: سَأُغَيِّرُ. رَقْمَ هاتِفي es una iḍāfa: el número de mi teléfono."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Forma III: fāʿala",
+   "focus": "Hacer algo con otra persona",
+   "intro": "La forma III alarga la primera vocal (ā) y suele expresar una acción dirigida a otra persona: ساعَدَ (ayudó a alguien), قابَلَ (se encontró con), شاهَدَ (vio, miró), حاوَلَ (intentó), سافَرَ (viajó). El presente lleva u en el prefijo: يُساعِدُ, أُسافِرُ. El nombre de la acción (maṣdar) termina en ـة: مُساعَدَة (ayuda), مُشاهَدَة (visionado).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "ساعَدَ",
+       "ayudó"
+      ],
+      [
+       "قابَلَ",
+       "se encontró con"
+      ],
+      [
+       "شاهَدَ",
+       "vio, miró"
+      ],
+      [
+       "حاوَلَ",
+       "intentó"
+      ],
+      [
+       "سافَرَ",
+       "viajó"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "هَلْ تَسْتَطيعُ أَنْ ___ني؟",
+     "options": [
+      "تُساعِدَ",
+      "تُساعِدُ",
+      "ساعَدَ",
+      "مُساعِدَ"
+     ],
+     "answer": "تُساعِدَ",
+     "tr": "¿Puedes ayudarme?",
+     "explain": "Tras أَنْ el presente termina en -a: تُساعِدَني. El sufijo ـني es «me»."
+    },
+    {
+     "type": "gap",
+     "sentence": "أَمْسِ ___ فيلْمًا جَميلًا في السّينَما.",
+     "options": [
+      "شاهَدْتُ",
+      "شَهِدْتُ",
+      "أُشاهِدُ",
+      "مُشاهَدَةً"
+     ],
+     "answer": "شاهَدْتُ",
+     "tr": "Ayer vi una película bonita en el cine.",
+     "explain": "Para ver una película o un partido se usa شاهَدَ (forma III). En pasado con «yo»: شاهَدْتُ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "Me encontré con mi amigo en el café.",
+      "Ayudé a mi amigo en el café.",
+      "Vi a mi amigo en la tele.",
+      "Viajé con mi amigo."
+     ],
+     "answer": "Me encontré con mi amigo en el café.",
+     "sentence": "قابَلْتُ صَديقي في المَقْهى.",
+     "explain": "قابَلَ: encontrarse con alguien, quedar con él."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el presente de «سافَرَ» con «ellos»?",
+     "options": [
+      "يُسافِرونَ",
+      "يَسْفُرونَ",
+      "سافَروا",
+      "يَسافِرونَ"
+     ],
+     "answer": "يُسافِرونَ",
+     "explain": "Forma III en presente: prefijo con u (يُـ), ā larga y kasra: يُسافِرونَ."
+    },
+    {
+     "type": "listen",
+     "answer": "حاوَلْتُ أَنْ أَكْتُبَ لَكَ",
+     "options": [
+      "حاوَلْتُ أَنْ أَكْتُبَ لَكَ",
+      "حاوَلْتِ أَنْ تَكْتُبي لَهُ",
+      "أُحاوِلُ أَنْ أَكْتُبَ لَكَ",
+      "كَتَبْتُ لَكَ أَمْسِ"
+     ],
+     "tr": "Intenté escribirte."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «مُساعَدَة»?",
+     "options": [
+      "ayuda",
+      "ayudante",
+      "ayudó",
+      "ayudará"
+     ],
+     "answer": "ayuda",
+     "explain": "مُساعَدَة es el maṣdar de la forma III: la acción de ayudar. El ayudante es مُساعِد, con kasra."
+    },
+    {
+     "type": "order",
+     "answer": "نُسافِرُ إِلى دِمَشْقَ في الصَّيْفِ",
+     "tr": "Viajamos a Damasco en verano.",
+     "accept": [
+      "في الصَّيْفِ نُسافِرُ إِلى دِمَشْقَ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Forma IV: afʿala",
+   "focus": "Verbos que empiezan por hamza en pasado",
+   "intro": "La forma IV añade أَ al principio en pasado y suele hacer que algo ocurra: أَرْسَلَ (envió), أَغْلَقَ (cerró), أَخْبَرَ (informó), أَعْطى (dio), أَحَبَّ (amó, le gustó). En presente la hamza desaparece y el prefijo lleva u: يُرْسِلُ, أُغْلِقُ, نُخْبِرُ. El participio pasivo empieza por مُـ: مُغْلَق (cerrado).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "أَرْسَلَ",
+       "envió"
+      ],
+      [
+       "أَغْلَقَ",
+       "cerró"
+      ],
+      [
+       "أَخْبَرَ",
+       "informó"
+      ],
+      [
+       "أَعْطى",
+       "dio"
+      ],
+      [
+       "أَحَبَّ",
+       "amó"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "___ الرِّسالَةَ أَمْسِ.",
+     "options": [
+      "أَرْسَلْتُ",
+      "رَسَلْتُ",
+      "أُرْسِلُ",
+      "إِرْسالٌ"
+     ],
+     "answer": "أَرْسَلْتُ",
+     "tr": "Envié la carta ayer.",
+     "explain": "Forma IV en pasado, con «yo»: أَرْسَلْتُ. La forma I *رَسَلْتُ no existe."
+    },
+    {
+     "type": "gap",
+     "sentence": "المَحَلُّ ___ في السّاعَةِ التّاسِعَةِ.",
+     "options": [
+      "يُغْلِقُ",
+      "يَغْلِقُ",
+      "أَغْلَقَ",
+      "مُغْلَقٌ"
+     ],
+     "answer": "يُغْلِقُ",
+     "tr": "La tienda cierra a las nueve.",
+     "explain": "Presente de la forma IV: prefijo con u, يُغْلِقُ. Es una costumbre, en presente."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «مُغْلَق»?",
+     "options": [
+      "cerrado",
+      "cerró",
+      "cierra",
+      "cierre"
+     ],
+     "answer": "cerrado",
+     "explain": "مُغْلَق es el participio pasivo: «cerrado». Lo viste en el cartel de la tienda de Abu Jalil."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el presente de «أَخْبَرَ» con «él»?",
+     "options": [
+      "يُخْبِرُ",
+      "يَخْبُرُ",
+      "أَخْبَرَ",
+      "يُخْبَرُ"
+     ],
+     "answer": "يُخْبِرُ",
+     "explain": "En presente desaparece la أَ y el prefijo lleva u: يُخْبِرُ (informa)."
+    },
+    {
+     "type": "listen",
+     "answer": "أَعْطَتْني أُمّي هٰذا الكِتابَ",
+     "options": [
+      "أَعْطَتْني أُمّي هٰذا الكِتابَ",
+      "أَعْطاني أَبي هٰذا الكِتابَ",
+      "أَعْطَيْتُ أُمّي هٰذا الكِتابَ",
+      "تُعْطيني أُمّي هٰذا الكِتابَ"
+     ],
+     "tr": "Mi madre me dio este libro."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «Cerramos la puerta»?",
+     "options": [
+      "أَغْلَقْنا البابَ",
+      "نُغْلِقُ البابُ",
+      "أَغْلَقْتُ البابَ",
+      "البابُ مُغْلَقٌ"
+     ],
+     "answer": "أَغْلَقْنا البابَ",
+     "explain": "Pasado con «nosotros»: ـنا. El objeto va en acusativo: البابَ."
+    },
+    {
+     "type": "order",
+     "answer": "سَأُرْسِلُ لَكَ صورَةً",
+     "tr": "Te mandaré una foto.",
+     "explain": "سَـ + presente de la forma IV: سَأُرْسِلُ."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Forma V: tafaʿʿala",
+   "focus": "La forma II hacia uno mismo",
+   "intro": "La forma V es la forma II con تَـ delante: la acción vuelve sobre quien la hace. عَلَّمَ (enseñó) → تَعَلَّمَ (aprendió); كَلَّمَ (habló con) → تَكَلَّمَ (habló). Otros: تَذَكَّرَ (recordó), تَأَخَّرَ (se retrasó), تَعَرَّفَ عَلى (conoció a alguien). En presente el prefijo lleva a y se conservan la تـ y la shadda: يَتَعَلَّمُ, أَتَكَلَّمُ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "تَعَلَّمَ",
+       "aprendió"
+      ],
+      [
+       "تَكَلَّمَ",
+       "habló"
+      ],
+      [
+       "تَذَكَّرَ",
+       "recordó"
+      ],
+      [
+       "تَأَخَّرَ",
+       "se retrasó"
+      ],
+      [
+       "تَعَرَّفَ عَلى",
+       "conoció a"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "أَنا ___ العَرَبِيَّةَ مُنْذُ سَنَةٍ.",
+     "options": [
+      "أَتَعَلَّمُ",
+      "أُعَلِّمُ",
+      "تَعَلَّمْتُ",
+      "مُتَعَلِّمٌ"
+     ],
+     "answer": "أَتَعَلَّمُ",
+     "tr": "Aprendo árabe desde hace un año.",
+     "explain": "Con مُنْذُ (desde hace) y algo que sigue, presente: أَتَعَلَّمُ. أُعَلِّمُ (forma II) sería «enseño»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué diferencia hay entre «عَلَّمَ» y «تَعَلَّمَ»?",
+     "options": [
+      "enseñó / aprendió",
+      "aprendió / enseñó",
+      "supo / enseñó",
+      "son sinónimos"
+     ],
+     "answer": "enseñó / aprendió",
+     "explain": "La تَـ de la forma V vuelve la acción hacia uno mismo: quien se enseña a sí mismo, aprende."
+    },
+    {
+     "type": "gap",
+     "sentence": "آسِفٌ، ___ لِأَنَّ الباصَ لَمْ يَأْتِ.",
+     "options": [
+      "تَأَخَّرْتُ",
+      "أَخَّرْتُ",
+      "أَتَأَخَّرُ",
+      "مُتَأَخِّرٌ"
+     ],
+     "answer": "تَأَخَّرْتُ",
+     "tr": "Perdón, llegué tarde porque no vino el autobús.",
+     "explain": "تَأَخَّرْتُ: me retrasé (forma V, pasado, «yo»). أَخَّرْتُ (forma II) sería «retrasé algo»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el presente de «تَكَلَّمَ» con «nosotros»?",
+     "options": [
+      "نَتَكَلَّمُ",
+      "نُكَلِّمُ",
+      "تَكَلَّمْنا",
+      "نُتَكَلِّمُ"
+     ],
+     "answer": "نَتَكَلَّمُ",
+     "explain": "Forma V en presente: prefijo con a (نَـ), y se conservan la تـ y la shadda: نَتَكَلَّمُ."
+    },
+    {
+     "type": "listen",
+     "answer": "تَعَرَّفْتُ عَلى جيرانٍ جُدُدٍ",
+     "options": [
+      "تَعَرَّفْتُ عَلى جيرانٍ جُدُدٍ",
+      "تَعَرَّفْنا عَلى جيرانٍ جُدُدٍ",
+      "عَرَفْتُ جيرانًا جُدُدًا",
+      "أَتَعَرَّفُ عَلى جيرانٍ جُدُدٍ"
+     ],
+     "tr": "Conocí a vecinos nuevos."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué forma es «تَذَكَّرَ»?",
+     "options": [
+      "forma V",
+      "forma II",
+      "forma III",
+      "forma IV"
+     ],
+     "answer": "forma V",
+     "explain": "تَـ + shadda en la consonante central: تَفَعَّلَ, forma V."
+    },
+    {
+     "type": "order",
+     "answer": "هَلْ تَتَذَكَّرُ اسْمَها؟",
+     "tr": "¿Recuerdas su nombre?",
+     "explain": "هَلْ convierte la frase en pregunta de sí o no. اسْمَها: su nombre (de ella), en acusativo."
+    }
+   ]
+  }
+ ]
+}
