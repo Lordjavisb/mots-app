@@ -11,7 +11,8 @@
           "id": "c1-boulangerie",
           "title": "La boulangerie fermée",
           "summary": "La panadería de toda la vida amanece cerrada y el barrio cree que ha cerrado para siempre.",
-          "status": "ready"
+          "status": "ready",
+          "es": "La panadería cerrada"
         }
       ]
     },
@@ -28,7 +29,8 @@
           "status": "ready",
           "requires": [
             "c1-boulangerie"
-          ]
+          ],
+          "es": "El pasaje cerrado"
         }
       ]
     },
@@ -43,7 +45,8 @@
           "title": "Le chien du parc",
           "summary": "Tu primer día en la agencia: una perrita perdida en el parque más grande de Lyon.",
           "status": "ready",
-          "role": "detective"
+          "role": "detective",
+          "es": "El perro del parque"
         }
       ]
     },
@@ -58,7 +61,8 @@
           "title": "L'horloge de la rue Vendôme",
           "summary": "Un reloj antiguo desaparece de una tienda sin que nadie haya forzado la puerta. Tu primer caso como detective.",
           "status": "ready",
-          "role": "detective"
+          "role": "detective",
+          "es": "El reloj de la calle Vendôme"
         }
       ]
     },
@@ -75,7 +79,8 @@
           "status": "ready",
           "requires": [
             "c2-traboule"
-          ]
+          ],
+          "es": "Los inquilinos de la calle Pasteur"
         }
       ]
     },
@@ -93,7 +98,8 @@
           "role": "detective",
           "requires": [
             "d1-horloge"
-          ]
+          ],
+          "es": "El violín de Fourvière"
         }
       ]
     },
@@ -111,7 +117,8 @@
           "role": "detective",
           "requires": [
             "d2-violon"
-          ]
+          ],
+          "es": "La consigna de la Part-Dieu"
         }
       ]
     },
@@ -128,7 +135,8 @@
           "status": "ready",
           "requires": [
             "c3-pasteur"
-          ]
+          ],
+          "es": "El informe Dubreuil"
         }
       ]
     },
@@ -145,7 +153,8 @@
           "status": "ready",
           "requires": [
             "c4-rapport"
-          ]
+          ],
+          "es": "El original"
         }
       ]
     },
@@ -163,7 +172,8 @@
           "role": "detective",
           "requires": [
             "d4-consignes"
-          ]
+          ],
+          "es": "La última carta de Lucien Achard"
         }
       ]
     }

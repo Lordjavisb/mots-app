@@ -28,7 +28,7 @@ const GAME_DEFS = {
   sopa: { name: 'Sopa de letras', desc: 'Encuentra las palabras escondidas a partir de su traducción.' },
   cruci: { name: 'Crucigrama', desc: 'Rellena la cuadrícula: las pistas son las traducciones. Sin tildes, como en los crucigramas franceses.' },
   parejas: { name: 'Parejas', desc: 'Da la vuelta a dos cartas y empareja cada palabra con su traducción.' },
-  oculta: { name: 'Palabra oculta', desc: 'Adivina la palabra de cinco letras en seis intentos. Hay una nueva cada día.' },
+  oculta: { name: 'Palabra oculta', desc: 'Adivina la palabra oculta en seis intentos. Hay una nueva cada día.' },
   reloj: { name: 'Contrarreloj', desc: '' },
   letras: { name: 'Letras desordenadas', desc: 'Ordena las letras para formar la palabra.' },
   solar: { name: '¿Solar o lunar?', desc: 'Decide si la l del artículo ال se pronuncia o se asimila a la letra siguiente.' }
@@ -36,7 +36,7 @@ const GAME_DEFS = {
 function gamesFor(lang, level, src) {
   if (src === 'mine') return ['sopa', 'parejas', 'letras'];
   if (lang === 'fr') return ['cruci', 'letras', 'reloj', 'oculta', 'sopa', 'parejas'];
-  return level === 'Alif' ? ['letras', 'solar', 'sopa', 'parejas'] : ['letras', 'reloj', 'solar', 'sopa', 'parejas'];
+  return level === 'Alif' ? ['letras', 'oculta', 'solar', 'sopa', 'parejas'] : ['letras', 'oculta', 'reloj', 'solar', 'sopa', 'parejas'];
 }
 function relojDesc(lang, level) {
   if (lang === 'ar') return level === 'A1' ? 'Un minuto de pronombres y posesivos: ¿cuántas aciertas?' : 'Un minuto de pasado: elige la forma correcta del verbo.';
@@ -286,50 +286,62 @@ function parejasAct(st, b) {
 }
 const parejasDone = st => st.got.length === st.cards.length / 2;
 
-/* ---------- Palabra oculta (francés) ---------- */
+/* ---------- Palabra oculta (francés: cinco letras; árabe: tres o cuatro letras sin vocales) ---------- */
 function ocultaEval(guess, target) {
-  const res = Array(5).fill('no'), left = {};
-  for (let i = 0; i < 5; i++) { if (guess[i] === target[i]) res[i] = 'si'; else left[target[i]] = (left[target[i]] || 0) + 1; }
-  for (let i = 0; i < 5; i++) if (res[i] !== 'si' && left[guess[i]]) { res[i] = 'casi'; left[guess[i]]--; }
+  const n = target.length, g = [...guess], t = [...target], res = Array(n).fill('no'), left = {};
+  for (let i = 0; i < n; i++) { if (g[i] === t[i]) res[i] = 'si'; else left[t[i]] = (left[t[i]] || 0) + 1; }
+  for (let i = 0; i < n; i++) if (res[i] !== 'si' && left[g[i]]) { res[i] = 'casi'; left[g[i]]--; }
   return res;
 }
 function dayKey() { return dayStr(new Date()); }
-function ocultaInit(list, level, daily) {
+/* Clave de la palabra del día: el francés conserva la de siempre */
+const ocultaKey = (lang, level) => lang === 'ar' ? `${dayKey()}-ar-${level}` : `${dayKey()}-${level}`;
+const ocultaList = (lang, level) => { const w = (GM.data[lang] || {}).wordle || {}; return w[level] || w[lang === 'ar' ? 'A2' : 'A1'] || w.A1; };
+function ocultaInit(list, level, daily, lang = 'fr') {
   let i = rint(list.length);
   if (daily) { const k = dayKey(); let h = 0; for (const ch of k + level) h = (h * 31 + ch.charCodeAt(0)) >>> 0; i = h % list.length; }
-  const [target, gloss] = list[i];
-  const st = { kind: 'oculta', target, gloss, rows: [], cur: '', done: false, won: false, daily, level, msg: '' };
-  if (daily) { const s = gmLoad().oculta || {}; const prev = s[dayKey() + '-' + level]; if (prev && prev.target === target) Object.assign(st, { rows: prev.rows, done: prev.done, won: prev.won, _restored: prev.done }); }
+  const it = list[i], target = it[0], gloss = it[it.length - 1];
+  const st = { kind: 'oculta', lang, target, gloss, voc: it.length > 2 ? it[1] : null, rom: it.length > 2 ? it[2] : null, rows: [], cur: '', done: false, won: false, daily, level, msg: '' };
+  if (daily) { const s = gmLoad().oculta || {}; const prev = s[ocultaKey(lang, level)]; if (prev && prev.target === target) Object.assign(st, { rows: prev.rows, done: prev.done, won: prev.won, _restored: prev.done }); }
   return st;
 }
+const AR_KB = ['ضصثقفغعهخحج', 'شسيبلاتنمكط', 'ذظزوةرد'];
 function ocultaHtml(st) {
   const keyState = {}, rank = { no: 1, casi: 2, si: 3 };
   st.rows.forEach(g => ocultaEval(g, st.target).forEach((r, i) => { const k = g[i]; if (!keyState[k] || rank[r] > rank[keyState[k]]) keyState[k] = r; }));
   const rows = [];
+  const ar = st.lang === 'ar', n = st.target.length;
   for (let r = 0; r < 6; r++) {
     const g = st.rows[r], ev = g ? ocultaEval(g, st.target) : null, typing = !g && r === st.rows.length && !st.done;
-    const word = g || (typing ? st.cur : '');
-    rows.push(`<div class="wd-row"${ev ? ` aria-label="${esc(g)}: ${ev.map((x, i) => g[i] + ' ' + ({ si: 'bien colocada', casi: 'está en otro sitio', no: 'no está' })[x]).join(', ')}"` : ''}>${Array.from({ length: 5 }, (_, i) => `<span class="wd-t${ev ? ' ' + ev[i] : word[i] ? ' typed' : ''}">${esc(word[i] || '')}</span>`).join('')}</div>`);
+    const word = [...(g || (typing ? st.cur : ''))], gl = g ? [...g] : [];
+    rows.push(`<div class="wd-row" style="--n:${n}"${ar ? ' dir="rtl" lang="ar"' : ''}${ev ? ` aria-label="${esc(g)}: ${ev.map((x, i) => gl[i] + ' ' + ({ si: 'bien colocada', casi: 'está en otro sitio', no: 'no está' })[x]).join(', ')}"` : ''}>${Array.from({ length: n }, (_, i) => `<span class="wd-t${ev ? ' ' + ev[i] : word[i] ? ' typed' : ''}">${esc(word[i] || '')}</span>`).join('')}</div>`);
   }
-  const kb = st.done ? '' : `<div class="gm-kb">${['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'].map((row, i) => `<div>${i === 2 ? '<button type="button" class="wide" data-gk="wkey" data-key="OK">Enviar</button>' : ''}${[...row].map(ch => `<button type="button" class="${keyState[ch] || ''}" data-gk="wkey" data-key="${ch}">${ch}</button>`).join('')}${i === 2 ? '<button type="button" class="wide" data-gk="wkey" data-key="⌫" aria-label="Borrar">⌫</button>' : ''}</div>`).join('')}</div>`;
+  const layout = ar ? AR_KB : ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'];
+  const kb = st.done ? '' : `<div class="gm-kb${ar ? ' ar' : ''}"${ar ? ' lang="ar"' : ''}>${layout.map((row, i) => `<div>${i === 2 ? '<button type="button" class="wide" data-gk="wkey" data-key="OK" lang="es">Enviar</button>' : ''}${[...row].map(ch => `<button type="button" class="${keyState[ch] || ''}" data-gk="wkey" data-key="${ch}">${ch}</button>`).join('')}${i === 2 ? '<button type="button" class="wide" data-gk="wkey" data-key="⌫" aria-label="Borrar">⌫</button>' : ''}</div>`).join('')}</div>`;
+  const shown = ar ? `<span lang="ar" dir="rtl">${esc(st.voc || st.target)}</span> <span class="rom">(${esc(st.rom || '')})</span>` : `<span lang="fr">${esc(st.target.toLowerCase())}</span>`;
   const end = st.done ? `<div class="fb ${st.won ? 'ok' : 'ko'}" role="status"><strong>${st.won ? `¡Acertada en ${st.rows.length} ${st.rows.length === 1 ? 'intento' : 'intentos'}!` : 'Se acabaron los intentos.'}</strong>
-      <div class="ans">La palabra era <span lang="fr">${esc(st.target.toLowerCase())}</span>${fold(st.gloss) !== fold(st.target) ? `: ${esc(st.gloss)}` : ''}.</div></div>` : '';
-  return `<p class="sub gm-help">${st.daily ? 'Palabra del día. ' : ''}Verde: letra en su sitio. Amarillo: está, pero en otro sitio. Gris: no está.</p>
+      <div class="ans">La palabra era ${shown}${fold(st.gloss) !== fold(st.target) ? `: ${esc(st.gloss)}` : ''}.</div></div>` : '';
+  const help = ar ? `Palabra de ${n === 3 ? 'tres' : 'cuatro'} letras, sin vocales, que se escribe de derecha a izquierda. ` : '';
+  return `<p class="sub gm-help">${st.daily ? 'Palabra del día. ' : ''}${help}Verde: letra en su sitio. Amarillo: está, pero en otro sitio. Gris: no está.</p>
     <div class="wd-board" aria-live="polite">${rows.join('')}</div>${st.msg ? `<p class="msg">${esc(st.msg)}</p>` : ''}${end}${kb}`;
 }
 function ocultaAct(st, b) {
   if (b.dataset.gk !== 'wkey' || st.done) return false;
   const k = b.dataset.key;
   st.msg = '';
-  if (k === '⌫') st.cur = st.cur.slice(0, -1);
+  const n = st.target.length, ar = st.lang === 'ar', len = [...st.cur].length;
+  if (k === '⌫') st.cur = [...st.cur].slice(0, -1).join('');
   else if (k === 'OK') {
-    if (st.cur.length < 5) { st.msg = 'Faltan letras: la palabra tiene cinco.'; return true; }
-    if (!/[AEIOUY]/.test(st.cur) || !/[^AEIOUY]/.test(st.cur) || /(.)(?:.*\1){2}/.test(st.cur)) { st.msg = 'Eso no parece una palabra francesa. Prueba con otra.'; return true; }
+    if (len < n) { st.msg = `Faltan letras: la palabra tiene ${['', '', 'dos', 'tres', 'cuatro', 'cinco'][n]}.`; return true; }
+    if (ar) {
+      if (/ة./.test(st.cur)) { st.msg = 'La ة (tāʾ marbūṭa) solo puede ir al final de la palabra.'; return true; }
+      if (/(.)(?:.*\1){2}/.test(st.cur)) { st.msg = 'Eso no parece una palabra árabe. Prueba con otra.'; return true; }
+    } else if (!/[AEIOUY]/.test(st.cur) || !/[^AEIOUY]/.test(st.cur) || /(.)(?:.*\1){2}/.test(st.cur)) { st.msg = 'Eso no parece una palabra francesa. Prueba con otra.'; return true; }
     st.rows.push(st.cur); st.cur = '';
     st.won = st.rows[st.rows.length - 1] === st.target; if (st.won) avReact('yay'); else if (st.rows.length >= (st.max || 6)) avReact('ko');
     st.done = st.won || st.rows.length >= 6;
-    if (st.daily) { const s = gmLoad(); s.oculta = s.oculta || {}; s.oculta[dayKey() + '-' + st.level] = { target: st.target, rows: st.rows, done: st.done, won: st.won }; gmSave(s); }
-  } else if (st.cur.length < 5) st.cur += k;
+    if (st.daily) { const s = gmLoad(); s.oculta = s.oculta || {}; s.oculta[ocultaKey(st.lang, st.level)] = { target: st.target, rows: st.rows, done: st.done, won: st.won }; gmSave(s); }
+  } else if (len < n) st.cur += k;
   return true;
 }
 
@@ -570,7 +582,7 @@ async function startGame(kind) {
       ? d.letters.map(([l, n]) => ({ a: l, b: n, aLang: 'ar' }))
       : words.map(w => ({ a: w.d, b: w.clue }));
     st = parejasInit(pairs, lang);
-  } else if (kind === 'oculta') st = ocultaInit(GM.data.fr.wordle[level] || GM.data.fr.wordle.A1, level, true);
+  } else if (kind === 'oculta') st = ocultaInit(ocultaList(lang, level), level, true, lang);
   else if (kind === 'reloj') st = relojInit(lang, level);
   else if (kind === 'letras') st = letrasInit(words, lang);
   else if (kind === 'solar') st = solarInit(GM.data.ar.solar);
@@ -629,7 +641,7 @@ $('#gamesBox').addEventListener('click', async e => {
   if (b.dataset.gmMenu !== undefined) { const dir = GM.direct; gmLeave(); GM.direct = false; if (dir) { setView('home'); return; } showGames(); window.scrollTo(0, 0); return; }
   if (b.dataset.gmAgain) {
     if (b.dataset.gmAgain === 'random' && GM.view.kind === 'oculta') {
-      const st = ocultaInit(GM.data.fr.wordle[GM.view.st.level] || GM.data.fr.wordle.A1, GM.view.st.level, false);
+      const st = ocultaInit(ocultaList(GM.view.st.lang || 'fr', GM.view.st.level), GM.view.st.level, false, GM.view.st.lang || 'fr');
       st.theme = ''; st._rr = () => { if (S.view === 'games' && GM.view && GM.view.st === st) drawGame(); };
       GM.view = { kind: 'oculta', st }; drawGame(); return;
     }
@@ -674,7 +686,8 @@ document.addEventListener('keydown', e => {
   if (S.view !== 'games' || !GM.view || e.ctrlKey || e.metaKey || e.altKey) return;
   if (!['cruci', 'oculta'].includes(GM.view.kind) || e.target.closest('input,textarea')) return;
   let key = null;
-  if (/^[a-zA-Z]$/.test(e.key)) key = e.key.toUpperCase();
+  if (/^[a-zA-Z]$/.test(e.key) && !(GM.view.st.lang === 'ar')) key = e.key.toUpperCase();
+  else if (GM.view.kind === 'oculta' && GM.view.st.lang === 'ar' && AR_KB.join('').includes(e.key) && e.key.length === 1) key = e.key;
   else if (e.key === 'Backspace') key = '⌫';
   else if (e.key === 'Enter' && GM.view.kind === 'oculta') key = 'OK';
   if (!key) return;

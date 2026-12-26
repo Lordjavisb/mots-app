@@ -220,7 +220,7 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:rgba(250,251,248
 .doc{background:#FFFFFF}
 .doc-text{font-family:'Newsreader',Georgia,serif;font-size:20px;line-height:1.5;margin:8px 0 0}
 .w{cursor:pointer;border-radius:4px;-webkit-touch-callout:none}
-.app [lang^=fr]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.app button[lang^=fr],.app [lang^=fr] button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .app [lang^=fr] input,.app [lang^=fr] textarea{-webkit-user-select:text;user-select:text}
 .w:active,.w.w-on{background:var(--mark-soft)}
 .chapter{margin:4px 0 14px;padding:14px 0 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair2)}
@@ -485,7 +485,13 @@ html,body{overflow-x:clip;overscroll-behavior-y:contain}
 .more-senses{margin-top:12px}
 .more-senses summary{cursor:pointer;font:600 13px 'Archivo',sans-serif;color:var(--muted)}
 .rev-card.prac{border-color:var(--accent-soft);color:var(--accent);cursor:pointer}
-.topics{display:grid;gap:10px;margin-top:16px}
+.topics{display:grid;gap:10px;margin-top:8px}
+.topics.basics{grid-template-columns:1fr 1fr;gap:8px}
+.topic.basic{padding:10px 12px;justify-content:center;min-height:52px}.topic.basic b{font-size:14.5px;line-height:1.2}
+.l-pic{display:flex;justify-content:center;margin:6px 0 10px}.l-pic svg{max-width:100%;height:auto}
+.l-sentence[dir=rtl]+.l-rom{text-align:right}
+.l-rom{margin:-4px 0 10px;font:italic 400 15px 'Archivo',sans-serif;color:var(--muted)}
+.opt.has-rom{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.opt-rom{direction:ltr}.opt-rom{font:italic 400 12.5px 'Archivo',sans-serif;color:var(--muted)}
 .topic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--chip-line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
 .topic b{font:600 16px 'Archivo',sans-serif}
 .topic span{font-size:13px;color:var(--muted)}
@@ -543,6 +549,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .som-main{flex:1;min-width:0;display:flex;flex-direction:column}
 .som-title{font:600 18px/1.2 'Newsreader',Georgia,serif}
 .som-locked .som-title,.som-soon .som-title{color:var(--muted)}
+.som-main.rtl{align-items:flex-end;text-align:right}.som-main.rtl>.rom{display:block}
 .som-sub{font:400 13px 'Archivo',sans-serif;color:var(--muted);margin-top:2px}
 .som-state{flex:none;font:600 13px 'Archivo',sans-serif;font-stretch:85%;color:var(--muted)}
 .som-going .som-state{color:var(--ink);background:var(--mark);padding:2px 6px}
@@ -635,8 +642,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .continue-card .cc-title{grid-column:1;font:600 20px 'Newsreader',Georgia,serif;line-height:1.2}
 .continue-card .cc-title[lang=ar]{font:700 22px 'Amiri',serif}
 .continue-card .cc-go{grid-column:2;grid-row:1/3;padding:8px 14px;border-radius:999px;background:#fff;color:var(--accent);font:700 14px 'Archivo',sans-serif}
+[dir=rtl]>.rom{display:block;margin-top:2px;line-height:1.2}
 .rom{font:italic 400 max(.52em,12px) 'Archivo',sans-serif;letter-spacing:0;color:var(--muted);white-space:nowrap;vertical-align:middle}
 .lang-name .rom{font-size:15px}
+.case-es{margin:2px 0 0;font:400 14px 'Archivo',sans-serif;color:var(--muted)}.som-es{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.continue-card .cc-es{grid-column:1;font-size:13px;color:rgba(255,255,255,.72)}
 .fiche-rom,.cc-rom{margin:2px 0 0;font-size:24px;line-height:1}.cc-rom{display:block;font-size:22px;color:rgba(255,255,255,.75)}.cc-rom .rom{color:inherit}
 html.no-anim .av *,html.no-anim .av{animation:none!important;transition:none!important}
 html.no-anim button:active{transform:none!important}
@@ -825,7 +835,7 @@ button.set-item:after{content:'›';float:right;margin-top:-30px;font-size:22px;
 .cw-foot,.gm-oculta .gm-kb{position:sticky;bottom:env(safe-area-inset-bottom);z-index:3;margin:12px -20px 0;padding:8px 20px 10px;background:var(--ground);box-shadow:0 -8px 12px -12px rgba(27,35,51,.35)}
 .cw-foot .gm-kb{margin-top:8px}
 .gm-oculta .gm-kb{z-index:3;margin:12px -20px 0;padding:8px 20px 10px;background:var(--ground)}
-.gm-oculta .wd-row{grid-template-columns:repeat(5,min(52px,13vw,calc((100dvh - 430px) / 6)))}.gm-oculta .wd-t{height:min(52px,13vw,calc((100dvh - 430px) / 6));font-size:min(22px,5vw)}
+.gm-oculta .wd-row{grid-template-columns:repeat(var(--n,5),min(52px,13vw,calc((100dvh - 430px) / 6)))}.gm-oculta .wd-t{height:min(52px,13vw,calc((100dvh - 430px) / 6));font-size:min(22px,5vw)}
 .cw-bar{min-height:40px;margin:0;padding:10px 12px;border-radius:10px;background:var(--ink);color:#fff;font:500 15px 'Archivo',sans-serif}
 .cw-grid{display:grid;grid-template-columns:repeat(var(--w),minmax(0,40px));gap:2px;justify-content:center}
 .cw-x{aspect-ratio:1}
@@ -856,11 +866,13 @@ body[data-gm] #view-games>h2{display:none}
 .mem .ar{font:700 24px 'Amiri',serif}
 /* palabra oculta */
 .wd-board{display:grid;gap:5px;justify-content:center}
-.wd-row{display:grid;grid-template-columns:repeat(5,52px);gap:5px}
+.wd-row{display:grid;grid-template-columns:repeat(var(--n,5),52px);gap:5px}
+.wd-row[dir=rtl] .wd-t{font:700 26px 'Amiri',serif;text-transform:none}
+.gm-kb.ar button{font:700 20px 'Amiri',serif;text-transform:none}.gm-kb.ar button.wide{font:600 13px 'Archivo',sans-serif}
 .wd-t{height:52px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:6px;background:var(--surface);font:700 22px 'Archivo',sans-serif;text-transform:uppercase}
 .wd-t.typed{border-color:var(--muted)}
 .wd-t.si{background:#2F7A50;border-color:#2F7A50;color:#fff}.wd-t.casi{background:#D7AE2E;border-color:#D7AE2E}.wd-t.no{background:#5F656E;border-color:#5F656E;color:#fff}
-@media (max-width:360px){.wd-row{grid-template-columns:repeat(5,46px)}.wd-t{height:46px}}
+@media (max-width:360px){.wd-row{grid-template-columns:repeat(var(--n,5),46px)}.wd-t{height:46px}}
 /* contrarreloj */
 .rl-top{display:flex;justify-content:space-between;align-items:center;font:700 20px 'Archivo',sans-serif}
 .rl-time{padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff;min-width:64px;text-align:center}
@@ -1682,6 +1694,8 @@ function rom(text, force) {
   const m = (LANG_UI[force || S.lang] || {}).rom; if (!m || !pref('rom') || (!force && !romOn())) return '';
   const t = m[arKey(text)]; return t ? ` <span class="rom" lang="${force || S.lang}-Latn" dir="ltr">(${esc(t)})</span>` : '';
 }
+/* En idiomas de derecha a izquierda, la lectura y la traducción se alinean bajo el original */
+const ra = () => ui().rtl ? ' style="text-align:right"' : '';
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
 const modeOf = v => v === 'langs' ? 'langs' : v === 'home' || v === 'logros' || v === 'avatar' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) || (v === 'games' && typeof GM !== 'undefined' && GM.from === 'words') ? 'words' : 'study';
 function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -1770,7 +1784,7 @@ function renderLangs() {
     if (u.cases && nc) bits.push(`${nc} ${nc === 1 ? 'caso resuelto' : 'casos resueltos'}`);
     if (nl) bits.push(`${nl} ${nl === 1 ? 'lección' : 'lecciones'}`);
     return `<li style="--tint:${u.tint || 'var(--surface)'};--lc:${LANGS[code] ? LANGS[code].accent : 'var(--pen)'}"><button type="button" class="lang-row${i === 0 && l ? ' lang-last' : ''}" data-pick="${code}">
-        <span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}${rom(u.name, u.rom ? code : '')}</span>
+        <span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span>${rom(u.name, u.rom ? code : '')}
         <span class="lang-meta">${esc(agoText(l && l.at))}${bits.length ? ' ' + esc(bits.join(', ')) + '.' : ''}</span>
         <svg class="lang-go" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>
       </button></li>`;
@@ -1905,8 +1919,8 @@ function drawHome() {
             <div class="fiche">
               <svg class="fiche-clip" aria-hidden="true" viewBox="0 0 24 48" width="18" height="40"><path d="M8 34V9a4 4 0 0 1 8 0v27a6 6 0 0 1-12 0V12" fill="none" stroke="#7D8794" stroke-width="2.2" stroke-linecap="round"/></svg>
               <p class="fiche-label"><span>${going ? 'Caso en curso' : front.st === 'done' ? 'Todos los casos resueltos' : 'Caso disponible'}</span><span class="fiche-role">${role(front)}</span></p>
-              <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>${rom(front.k.title) ? `<p class="fiche-rom">${rom(front.k.title)}</p>` : ''}
-              <p class="fiche-meta"><span ${uiAttr()}>${esc(front.d.name)}</span>${rom(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}</p>
+              <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}${front.k.es ? `<p class="case-es" lang="es"${ra()}>${esc(front.k.es)}</p>` : ''}
+              <p class="fiche-meta" dir="ltr"${ra()}><span ${uiAttr()}>${esc(front.d.name)}</span>${rom(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}</p>
             </div>
             <p class="folder-meta">${done} de ${all.length} casos resueltos${ui().city ? ' en ' + esc(ui().city) : ''}.</p>
             <button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}">${going ? 'Continuar el caso' : front.st === 'open' ? 'Empezar el caso' : 'Abrir el expediente'}</button>
@@ -1939,7 +1953,7 @@ function dailyTileHtml() {
   if (typeof gamesFor !== 'function' || typeof gmLoad !== 'function' || !L.index || L.course !== S.lang) return '';
   const lv = L.level || L.index.levels[0].id;
   if (!gamesFor(S.lang, lv, 'level').includes('oculta')) return '';
-  const d = (gmLoad().oculta || {})[dayKey() + '-' + lv];
+  const d = (gmLoad().oculta || {})[ocultaKey(S.lang, lv)];
   const st = d && d.done ? (d.won ? `Hecha en ${d.rows.length}` : 'Mañana, otra') : d && d.rows.length ? `${d.rows.length} de 6` : 'Sin jugar';
   return `<button type="button" class="stat stat-daily${d && d.done ? ' done' : ''}" data-home="game" data-gm="oculta" data-level="${esc(lv)}" aria-label="Palabra del día: ${esc(st)}">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="7" width="6" height="6" rx="1.2" fill="#2E6B4F"/><rect x="9" y="7" width="6" height="6" rx="1.2" fill="#D9A92E"/><rect x="16" y="7" width="6" height="6" rx="1.2" fill="#8A8F98"/><rect x="2" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/><rect x="9" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/><rect x="16" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/></svg>
@@ -1965,7 +1979,7 @@ function continueTarget() {
   if (ui().cases && C.index) {
     const s = loadCases();
     const going = C.index.districts.flatMap(d => d.cases).filter(k => k.status === 'ready' && caseState(k, s) === 'going');
-    if (going.length) { const k = going.sort((a, b) => ((s.progress[b.id] || {}).at || 0) - ((s.progress[a.id] || {}).at || 0))[0]; return { kind: 'case', id: k.id, title: k.title, sub: 'Caso en curso' }; }
+    if (going.length) { const k = going.sort((a, b) => ((s.progress[b.id] || {}).at || 0) - ((s.progress[a.id] || {}).at || 0))[0]; return { kind: 'case', id: k.id, title: k.title, es: k.es, sub: 'Caso en curso' }; }
   }
   const n = nextLessonInfo();
   if (n && n.lesson) return { kind: 'next', file: n.unit.file, idx: n.unit.lessons.indexOf(n.lesson), title: n.lesson.title, sub: `Siguiente lección · ${n.level.id}` };
@@ -1975,7 +1989,7 @@ function continueHtml() {
   const t = continueTarget();
   S.cont = t;
   if (!t) return '';
-  return `<button type="button" class="continue-card" data-home="continue"><span class="cc-sub">${esc(t.sub)}</span><span class="cc-title" lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}>${esc(t.title)}</span>${rom(t.title) ? `<span class="cc-rom">${rom(t.title)}</span>` : ''}<span class="cc-go">Continuar</span></button>`;
+  return `<button type="button" class="continue-card" data-home="continue"><span class="cc-sub">${esc(t.sub)}</span><span class="cc-title" lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}>${esc(t.title)}</span>${rom(t.title) ? `<span class="cc-rom"${ra()}>${rom(t.title)}</span>` : ''}${t.es ? `<span class="cc-es" lang="es"${ra()}>${esc(t.es)}</span>` : ''}<span class="cc-go">Continuar</span></button>`;
 }
 function enterInv(tab) {
   if (!ui().cases) return;
@@ -2168,7 +2182,9 @@ document.addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   if (!frZone(e.target)) return;
   LP.x = e.clientX; LP.y = e.clientY;
-  /* Mantener pulsado: funciona también sobre botones y opciones en francés */
+  /* Mantener pulsado solo abre la traducción sobre botones y opciones; sobre el texto se deja la selección
+     del sistema, para poder copiar o usar el traductor del móvil */
+  if (!e.target.closest('button,[role=button]')) return;
   LP.t = setTimeout(() => {
     const sp = e.target.closest('[data-w]');
     const w = sp ? sp.dataset.w : wordAt(LP.x, LP.y);
@@ -2182,14 +2198,16 @@ document.addEventListener('click', e => {
   const inPop = e.target.closest('#wpop');
   const sp = e.target.closest('[data-w]');
   if (sp) { e.stopPropagation(); e.preventDefault(); openWordPop(sp.dataset.w, sp, sp); return; }
-  /* Toque corto sobre texto francés que no sea un control */
+  /* Toque corto sobre texto francés que no sea un control (si hay texto seleccionado, se respeta la selección) */
+  const selTxt = String(window.getSelection ? getSelection() : '').trim();
+  if (selTxt) return;
   if (!inPop && frZone(e.target) && !e.target.closest('button,a,label,select,[role=button],[data-hl],[data-sent]')) {
     const w = wordAt(e.clientX, e.clientY);
     if (w) { e.stopPropagation(); e.preventDefault(); openWordPop(w, null, e.target); return; }
   }
   if (!inPop && WP.el && !WP.el.hidden) closeWordPop();
 }, true);
-document.addEventListener('contextmenu', e => { if (frZone(e.target)) e.preventDefault(); });
+document.addEventListener('contextmenu', e => { if (frZone(e.target) && e.target.closest('button,[role=button]')) e.preventDefault(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWordPop(); });
 /* Palabras sueltas pulsables en cualquier texto francés */
 const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*|[\u0621-\u064A\u064B-\u0652\u0670\u0640]+)/;
@@ -2682,7 +2700,7 @@ function setupExercise() {
     if (pool.length > 2 && pool.map(t => t.w).join(' ') === words.join(' ')) pool = [...pool.slice(1), pool[0]];
     L.tiles = { pool, built: [] };
   } else L.tiles = null;
-  if (L.listenMode === 'audio') speak(ex.answer);
+  if (L.listenMode === 'audio') speak(ex.speakText || ex.answer);
   L.match = ex.type === 'match'
     ? { left: shuffle(ex.pairs.map(p => p[0])), right: shuffle(ex.pairs.map(p => p[1])), map: Object.fromEntries(ex.pairs), done: new Set(), sel: null, bad: null, errors: 0 }
     : null;
@@ -2729,7 +2747,8 @@ function optionsHtml(ex, checked) {
     let cls = 'opt';
     if (checked && o === ex.answer) cls += ' right';
     else if (checked && o === L.choice) cls += ' wrong';
-    return `<button type="button" class="${cls}" data-opt="${i}" aria-pressed="${L.choice === o}" ${la(o)} ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
+    const r = ex.optRom && pref('rom') ? ex.optRom[o] : '';
+    return `<button type="button" class="${cls}${r ? ' has-rom' : ''}" data-opt="${i}" aria-pressed="${L.choice === o}" ${la(o)} ${checked ? 'disabled' : ''}><span>${esc(o)}</span>${r ? `<small class="opt-rom" lang="ar-Latn">${esc(r)}</small>` : ''}</button>`;
   }).join('')}</div>`;
 }
 function inputHtml(checked) {
@@ -2780,7 +2799,9 @@ function exerciseHtml(ex) {
     : ex.type === 'listen' && usesOptions(ex) ? 'Escucha y elige lo que oyes.'
     : ex.type === 'match' && curLang() === 'ar' ? 'Toca un elemento en árabe y después su pareja.' : (ex.prompt || LABELS[ex.type]);
   let html = (ex._passage ? passageHtml(ex._passage, !!ex._case, ex._case ? `Del caso «${ex._case.title}»` : undefined) : '') + `<p class="l-label">${esc(label)}</p>`;
+  if (ex.pic) html += `<div class="l-pic">${ex.pic}</div>`;
   if (ex.sentence) html += `<p class="l-sentence" ${la(ex.sentence)}>${blankify(ex.sentence, checked ? ex.answer : null)}</p>`;
+  if (ex.rom && pref('rom')) html += `<p class="l-rom" lang="ar-Latn">${esc(ex.rom)}</p>`;
   if (ex.type === 'translate') html += `<p class="l-source">${esc(ex.prompt)}</p>`;
   if (ex.type === 'reformulate') html += `<p class="l-source" ${la(ex.source)}>${esc(ex.source)}</p>`;
   if (ex.type === 'match') return html + matchHtml();
@@ -3206,19 +3227,27 @@ function startPractice() {
 function practiceSetupHtml() {
   const cfg = practiceCfg();
   const topics = PRACTICE_TOPICS[L.course] || [];
-  const tiles = topics.map(t => {
+  const tile = t => {
     const due = practiceDue(t.id).length;
-    return `<button type="button" class="topic" data-topic="${t.id}" aria-pressed="${t.id === cfg.topic}">
-        <b>${esc(t.name)}</b><span ${la(t.desc)}>${esc(t.desc)}</span>
+    return `<button type="button" class="topic${t.basic ? ' basic' : ''}" data-topic="${t.id}" aria-pressed="${t.id === cfg.topic}">
+        <b>${esc(t.name)}</b>${t.basic ? '' : `<span dir="ltr">${esc(t.desc)}</span>`}
         ${due ? `<span class="tp-due">${due} ${due === 1 ? 'fallo pendiente' : 'fallos pendientes'}</span>` : ''}
       </button>`;
-  }).join('');
+  };
+  const gram = topics.filter(t => !t.basic), basics = topics.filter(t => t.basic), curT = topics.find(t => t.id === cfg.topic);
+  const tiles = `${gram.length ? `<p class="kicker">Gramática</p><div class="topics">${gram.map(tile).join('')}</div>` : ''}
+      ${basics.length ? `<p class="kicker">Básicos</p><div class="topics basics">${basics.map(tile).join('')}</div>` : ''}`;
+  const tierDesc = curT && curT.basic ? curT.desc.split(' / ') : null;
+  const tier = tierDesc ? `<p class="kicker">Nivel del tema</p>
+      <div class="tense-row">${[['base', 'Esencial'], ['mas', 'Ampliación']].map(([k, n], i) => `<button type="button" class="tense" data-tier="${k}" aria-pressed="${(cfg.tier || 'base') === k}">${n}</button>`).join('')}</div>
+      <p class="sub" style="margin:6px 0 0">${esc(tierDesc[(cfg.tier || 'base') === 'mas' && tierDesc[1] ? 1 : 0])}</p>` : '';
   const tenses = cfg.topic === 'conj' ? `<p class="kicker">Tiempos</p>
       <div class="tense-row">${TENSE_ORDER.map(t => `<button type="button" class="tense" data-tense="${t}" aria-pressed="${cfg.tenses.includes(t)}" lang="fr">${esc(TENSES[t].name)}</button>`).join('')}</div>` : '';
   return `<article class="card">
       <h3 class="u-title" style="margin-top:0">Práctica a la carta</h3>
       <p class="sub" style="margin:4px 0 0">Elige un tema. Cada ronda mezcla ejercicios nuevos generados al momento, ejercicios de las lecciones sobre ese tema y tus fallos pendientes.</p>
-      <div class="topics">${tiles}</div>
+      ${tiles}
+      ${tier}
       ${tenses}
       <p class="kicker">Ejercicios por ronda</p>
       <div class="tense-row">${[10, 20].map(k => `<button type="button" class="tense" data-pn="${k}" aria-pressed="${cfg.n === k}">${k}</button>`).join('')}</div>
@@ -3738,6 +3767,7 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.act === 'games') { openGames('level'); return; }
   if (t.dataset.act === 'practice-start' || t.dataset.act === 'practice-again') { startPractice(); return; }
   if (t.dataset.topic) { const c = practiceCfg(); c.topic = t.dataset.topic; savePracticeCfg(c); renderLessons(); return; }
+  if (t.dataset.tier) { const c = practiceCfg(); c.tier = t.dataset.tier; savePracticeCfg(c); renderLessons(); return; }
   if (t.dataset.tense) {
     const c = practiceCfg();
     const on = c.tenses.includes(t.dataset.tense);
@@ -3750,7 +3780,7 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.level) { if (t.dataset.level !== L.level) setLevel(t.dataset.level); return; }
   if (t.dataset.lesson !== undefined) { if (!t.classList.contains('locked')) startLesson(t.dataset.unit, t.dataset.lesson); return; }
   if (t.dataset.acc) { insertAccent(t.dataset.acc); return; }
-  if (t.dataset.say !== undefined) { speak(curEx().answer, t.dataset.say === '1'); return; }
+  if (t.dataset.say !== undefined) { speak(curEx().speakText || curEx().answer, t.dataset.say === '1'); return; }
   if (t.dataset.sayAns !== undefined) { const txt = spokenAnswer(curEx()); speak(txt, t.dataset.sayAns === '1', answerLang(txt)); return; }
   if (t.dataset.sayText !== undefined) { const ex = L.phase === 'ex' ? curEx() : null; speak((ex && ex._passage) || curLesson().passage || ''); return; }
   if (t.dataset.tp !== undefined) { if (L.result === null) { L.tiles.built.push(+t.dataset.tp); renderLessons(); } return; }
@@ -4520,7 +4550,7 @@ function uneHtml(s, lead) {
     const done = C.index.districts.flatMap(d => d.cases).every(k => caseState(k, s) === 'done');
     return `<article class="une">
         <p class="une-kicker">${done ? 'Todos los casos resueltos' : lead.st === 'going' ? 'Tu caso abierto' : 'Siguiente caso'} <span>${esc(lead.d.name)}, nivel ${esc(lead.d.level)}</span></p>
-        <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom">${rom(lead.k.title)}</p>` : ''}
+        <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}${lead.k.es ? `<p class="case-es" lang="es"${ra()}>${esc(lead.k.es)}</p>` : ''}
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
         <button type="button" class="btn-primary" data-case="${esc(lead.k.id)}">${btn}</button>
@@ -4600,7 +4630,7 @@ function caseListHtml() {
     const act = st === 'open' || st === 'going' || st === 'done';
     return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : 'disabled'}>
         <span class="som-lvl">${esc(d.level)}</span>
-        <span class="som-main"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}<span class="som-sub"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
+        <span class="som-main${ui().rtl ? ' rtl' : ''}"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}${k.es ? `<span class="som-es" lang="es">${esc(k.es)}</span>` : ''}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}${st === 'locked' ? ', se abre al resolver el anterior' : ''}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">
@@ -4619,7 +4649,7 @@ function renderCases() {
   if (!C.cur || C.phase === 'list') { box.innerHTML = noCaseHtml(); updateLessonReturn(); return; }
   const c = curCase();
   if (C.phase === 'premise') {
-    box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom">${rom(c.title)}</p>` : ''}
+    box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom"${ra()}>${rom(c.title)}</p>` : ''}${(caseEntry(C.cur) || {}).es ? `<p class="case-es" lang="es"${ra()}>${esc(caseEntry(C.cur).es)}</p>` : ''}
       <p class="lesson-intro">${esc(c.premise)}</p>
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
       <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">Empezar</button></article>`;
@@ -4919,6 +4949,7 @@ async function restoreHere(h) {
 })();
 </script>
 <script src="juegos.js"></script>
+<script src="basicos.js"></script>
 <script src="avatar.js"></script>
 </body>
 </html>
