@@ -114,6 +114,31 @@
      "tr": "Nos dimos los números de teléfono."
     },
     {
+     "type": "choice",
+     "prompt": "¿Qué significa «اِشْتَرَكْنا في المُسابَقَةِ»?",
+     "options": [
+      "Participamos en el concurso.",
+      "Ganamos el concurso.",
+      "Organizamos el concurso.",
+      "Vimos el concurso."
+     ],
+     "answer": "Participamos en el concurso.",
+     "explain": "اِشْتَرَكَ في (forma VIII): participar en algo."
+    },
+    {
+     "type": "gap",
+     "sentence": "تَعاوَنَ الجيرانُ ___ تَنْظيفِ الحَيِّ.",
+     "options": [
+      "في",
+      "عَلى",
+      "مِنْ",
+      "إِلى"
+     ],
+     "answer": "في",
+     "tr": "Los vecinos colaboraron en la limpieza del barrio.",
+     "explain": "تَعاوَنَ في: colaborar en algo. تَعاوَنَ مَعَ: colaborar con alguien."
+    },
+    {
      "type": "order",
      "answer": "يَجْتَمِعُ الطُّلّابُ في المَكْتَبَةِ كُلَّ يَوْمٍ",
      "tr": "Los estudiantes se reúnen en la biblioteca cada día.",
@@ -225,6 +250,31 @@
       "وَدَّعَتْنا العائِلَةُ في المَطارِ"
      ],
      "tr": "La familia nos recibió en el aeropuerto."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «اِسْتَخْدَمَ»?",
+     "options": [
+      "usó, empleó",
+      "sirvió a alguien",
+      "contrató",
+      "se cansó"
+     ],
+     "answer": "usó, empleó",
+     "explain": "Forma X de خ-د-م (servir): servirse de algo, usar. Su participio, مُسْتَخْدِم, es «usuario»."
+    },
+    {
+     "type": "gap",
+     "sentence": "يَجِبُ أَنْ ___ الضُّيوفَ في المَطارِ.",
+     "options": [
+      "نَسْتَقْبِلَ",
+      "نَسْتَقْبِلُ",
+      "اِسْتَقْبَلْنا",
+      "اِسْتِقْبالٌ"
+     ],
+     "answer": "نَسْتَقْبِلَ",
+     "tr": "Tenemos que recibir a los invitados en el aeropuerto.",
+     "explain": "Tras أَنْ, subjuntivo en -a: نَسْتَقْبِلَ."
     },
     {
      "type": "order",
@@ -340,6 +390,31 @@
      "tr": "Se cerró la carretera por la lluvia."
     },
     {
+     "type": "gap",
+     "sentence": "___ اللِّصُّ أَمْسِ في السّوقِ.",
+     "options": [
+      "اُعْتُقِلَ",
+      "اِعْتَقَلَ",
+      "يَعْتَقِلُ",
+      "مُعْتَقِلٌ"
+     ],
+     "answer": "اُعْتُقِلَ",
+     "tr": "Ayer detuvieron al ladrón en el mercado.",
+     "explain": "Pasiva de pasado de la forma VIII: u en las dos primeras sílabas e i en la penúltima, اُعْتُقِلَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "Sin vocales, «كتب الدرس» puede leerse…",
+     "options": [
+      "كَتَبَ (escribió) o كُتِبَ (fue escrito)",
+      "solo كَتَبَ",
+      "solo كُتِبَ",
+      "كِتاب"
+     ],
+     "answer": "كَتَبَ (escribió) o كُتِبَ (fue escrito)",
+     "explain": "Activa y pasiva se escriben igual sin vocales: decide el contexto."
+    },
+    {
      "type": "order",
      "answer": "تُرْسَلُ الرَّسائِلُ كُلَّ صَباحٍ",
      "tr": "Las cartas se envían cada mañana.",
@@ -450,6 +525,31 @@
       "الدُّخولُ مَمْنوعٌ قَبْلَ السّاعَةِ العاشِرَةِ"
      ],
      "tr": "Prohibida la entrada después de las diez."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el maṣdar de «تَعاوَنَ» (forma VI)?",
+     "options": [
+      "تَعاوُن",
+      "مُعاوَنَة",
+      "تَعْوين",
+      "اِعْتِوان"
+     ],
+     "answer": "تَعاوُن",
+     "explain": "Forma VI: molde تَفاعُل, تَعاوُن (colaboración)."
+    },
+    {
+     "type": "gap",
+     "sentence": "قَبْلَ ___، أَغْلِقِ النَّوافِذَ.",
+     "options": [
+      "الخُروجِ",
+      "تَخْرُجُ",
+      "خَرَجْتَ",
+      "الخارِجِ"
+     ],
+     "answer": "الخُروجِ",
+     "tr": "Antes de salir, cierra las ventanas.",
+     "explain": "قَبْلَ + maṣdar en genitivo: قَبْلَ الخُروجِ."
     },
     {
      "type": "order",
@@ -565,6 +665,31 @@
      "tr": "La ciudad se ha hecho más grande que antes."
     },
     {
+     "type": "gap",
+     "sentence": "ما زالَتِ السَّماءُ ___.",
+     "options": [
+      "صافِيَةً",
+      "صافِيَةٌ",
+      "صافٍ",
+      "الصّافِيَةُ"
+     ],
+     "answer": "صافِيَةً",
+     "tr": "El cielo sigue despejado.",
+     "explain": "ما زالَ pone el atributo en acusativo; السَّماء es femenina: صافِيَةً."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «باتَ الأَمْرُ واضِحًا»?",
+     "options": [
+      "El asunto ha quedado claro.",
+      "El asunto no está claro.",
+      "El asunto estaba claro anoche.",
+      "Aclara el asunto."
+     ],
+     "answer": "El asunto ha quedado claro.",
+     "explain": "باتَ, otra hermana de كانَ: «acabar siendo». Atributo en acusativo: واضِحًا."
+    },
+    {
      "type": "order",
      "answer": "لَيْسَ الطَّريقُ طَويلًا",
      "tr": "El camino no es largo.",
@@ -677,6 +802,31 @@
       "لَعَلَّ الطَّقْسَ كانَ أَفْضَلَ أَمْسِ"
      ],
      "tr": "Quizá mañana haga mejor tiempo."
+    },
+    {
+     "type": "gap",
+     "sentence": "يَبْدو ___ المَطَرَ سَيَنْزِلُ اليَوْمَ.",
+     "options": [
+      "أَنَّ",
+      "إِنَّ",
+      "لِأَنَّ",
+      "لٰكِنَّ"
+     ],
+     "answer": "أَنَّ",
+     "tr": "Parece que hoy va a llover.",
+     "explain": "Tras يَبْدو (parece), أَنَّ; إِنَّ solo tras قالَ o al empezar la frase."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué frase es correcta?",
+     "options": [
+      "لٰكِنَّ الطَّريقَ طَويلٌ",
+      "لٰكِنَّ الطَّريقُ طَويلٌ",
+      "لٰكِنَّ الطَّريقَ طَويلًا",
+      "لٰكِنْ الطَّريقَ طَويلٌ"
+     ],
+     "answer": "لٰكِنَّ الطَّريقَ طَويلٌ",
+     "explain": "لٰكِنَّ (con shadda) pone el sujeto en acusativo y deja el predicado en nominativo. لٰكِنْ, sin shadda, no cambia nada."
     },
     {
      "type": "order",

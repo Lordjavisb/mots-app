@@ -113,6 +113,31 @@
      "explain": "عِنْدَكَ حَقٌّ: tienes razón. لٰكِنَّ pone el sujeto en acusativo: المُشْكِلَةَ."
     },
     {
+     "type": "choice",
+     "prompt": "¿Cómo dices «estoy totalmente de acuerdo contigo»?",
+     "options": [
+      "أُوافِقُكَ تَمامًا",
+      "لا أُوافِقُكَ",
+      "رُبَّما أُوافِقُكَ",
+      "أُوافِقُ نَفْسي"
+     ],
+     "answer": "أُوافِقُكَ تَمامًا",
+     "explain": "أُوافِقُكَ: estoy de acuerdo contigo; تَمامًا: totalmente."
+    },
+    {
+     "type": "gap",
+     "sentence": "أَرى ___ هٰذا الحَلَّ أَفْضَلُ.",
+     "options": [
+      "أَنَّ",
+      "إِنَّ",
+      "في",
+      "لِ"
+     ],
+     "answer": "أَنَّ",
+     "tr": "Considero que esta solución es mejor.",
+     "explain": "أَرى أَنَّ: considero que. Tras أَنَّ, el sujeto (هٰذا الحَلَّ) va en acusativo."
+    },
+    {
      "type": "order",
      "answer": "أَظُنُّ أَنَّكَ عَلى حَقٍّ",
      "tr": "Me parece que tienes razón.",
@@ -227,6 +252,31 @@
      "tr": "Además de árabe, habla francés."
     },
     {
+     "type": "gap",
+     "sentence": "المَدينَةُ جَميلَةٌ، ___ غالِيَةٌ جِدًّا.",
+     "options": [
+      "لٰكِنَّها",
+      "لِذٰلِكَ",
+      "بِالإِضافَةِ إِلى",
+      "أَمّا"
+     ],
+     "answer": "لٰكِنَّها",
+     "tr": "La ciudad es bonita, pero carísima.",
+     "explain": "Contraste: لٰكِنَّ + ـها."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «نَتيجَةً لِذٰلِكَ»?",
+     "options": [
+      "como consecuencia de ello",
+      "a pesar de ello",
+      "además de ello",
+      "antes de ello"
+     ],
+     "answer": "como consecuencia de ello",
+     "explain": "نَتيجَة: resultado. Otra forma culta de decir لِذٰلِكَ."
+    },
+    {
      "type": "order",
      "answer": "لَمْ أَنَمْ جَيِّدًا لِذٰلِكَ أَنا مُتْعَبٌ",
      "tr": "No he dormido bien, por eso estoy cansado.",
@@ -337,6 +387,31 @@
       "هٰذِهِ أَطْوَلُ لَيْلَةٍ في السَّنَةِ"
      ],
      "tr": "Este es el día más largo del año."
+    },
+    {
+     "type": "gap",
+     "sentence": "هٰذا ___ فيلْمٍ شاهَدْتُهُ هٰذا العامَ.",
+     "options": [
+      "أَجْمَلُ",
+      "الأَجْمَلُ",
+      "جَميلُ",
+      "أَجْمَلَ مِنْ"
+     ],
+     "answer": "أَجْمَلُ",
+     "tr": "Es la película más bonita que he visto este año.",
+     "explain": "أَفْعَلُ + nombre indefinido en genitivo: أَجْمَلُ فيلْمٍ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el femenino de «الأَكْبَرُ»?",
+     "options": [
+      "الكُبْرى",
+      "الكَبيرَةُ",
+      "الأَكْبَرَةُ",
+      "الكِبارُ"
+     ],
+     "answer": "الكُبْرى",
+     "explain": "Molde فُعْلى: الكُبْرى, como en القاهِرَةُ الكُبْرى, «el Gran Cairo»."
     },
     {
      "type": "order",
@@ -452,6 +527,31 @@
      "tr": "Esperé veinte minutos."
     },
     {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «doce libros»?",
+     "options": [
+      "اِثْنا عَشَرَ كِتابًا",
+      "اِثْنَيْ عَشَرَ كُتُبًا",
+      "اِثْنا عَشَرَ كُتُبٍ",
+      "عَشَرَةُ كُتُبٍ وَاثْنانِ"
+     ],
+     "answer": "اِثْنا عَشَرَ كِتابًا",
+     "explain": "12 + nombre en acusativo singular: اِثْنا عَشَرَ كِتابًا."
+    },
+    {
+     "type": "gap",
+     "sentence": "في المَدينَةِ أَكْثَرُ مِنْ مِئَتَيْ ___.",
+     "options": [
+      "مَسْجِدٍ",
+      "مَسْجِدًا",
+      "مَساجِدَ",
+      "مَسْجِدٌ"
+     ],
+     "answer": "مَسْجِدٍ",
+     "tr": "En la ciudad hay más de doscientas mezquitas.",
+     "explain": "مِئَتانِ (200) es el dual de مِئَة; en iḍāfa pierde la ن y lleva el nombre en genitivo singular."
+    },
+    {
      "type": "order",
      "answer": "في المَكْتَبَةِ أَلْفُ كِتابٍ",
      "tr": "En la biblioteca hay mil libros.",
@@ -563,6 +663,31 @@
       "لا يَتَكَلَّمُ بِصَوْتٍ عالٍ"
      ],
      "tr": "No hables alto."
+    },
+    {
+     "type": "gap",
+     "sentence": "يا أَوْلادُ، ___ الدَّرْسَ!",
+     "options": [
+      "اِقْرَؤوا",
+      "اِقْرَأْ",
+      "تَقْرَؤونَ",
+      "قَرَأوا"
+     ],
+     "answer": "اِقْرَؤوا",
+     "tr": "¡Niños, leed la lección!",
+     "explain": "Imperativo a varios: اِقْرَؤوا."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «no te preocupes» a una mujer?",
+     "options": [
+      "لا تَقْلَقي",
+      "لا تَقْلَقْ",
+      "لا تَقْلَقوا",
+      "لا قَلِقَتْ"
+     ],
+     "answer": "لا تَقْلَقي",
+     "explain": "Prohibición a una mujer: لا + presente terminado en ـي."
     },
     {
      "type": "order",
@@ -677,6 +802,31 @@
       "صَرَّحَ المُديرُ بِأَنَّ المَتْحَفَ سَيُفْتَحُ غَدًا"
      ],
      "tr": "El portavoz declaró que la carretera se abrirá mañana."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «في خُطْوَةٍ مُفاجِئَةٍ»?",
+     "options": [
+      "en un paso inesperado",
+      "a paso lento",
+      "en el primer paso",
+      "paso a paso"
+     ],
+     "answer": "en un paso inesperado",
+     "explain": "Fórmula de prensa: «en una decisión inesperada»."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ الطَّقْسِ السَّيِّئِ، تَمَّ إِلْغاءُ الرِّحْلَةِ.",
+     "options": [
+      "بِسَبَبِ",
+      "لِأَنَّ",
+      "رَغْمَ أَنَّ",
+      "لٰكِنَّ"
+     ],
+     "answer": "بِسَبَبِ",
+     "tr": "Debido al mal tiempo, se canceló el viaje.",
+     "explain": "بِسَبَبِ + nombre en genitivo; لِأَنَّ necesitaría una frase."
     },
     {
      "type": "order",

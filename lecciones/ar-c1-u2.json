@@ -111,6 +111,30 @@
      "explain": "Las cuatro son de origen árabe: almirante (أَمير), alfil (الفيل, el elefante) y alcoba (القُبَّة), pero aduana viene de الدّيوان."
     },
     {
+     "type": "choice",
+     "prompt": "¿De qué palabra árabe viene «almohada»?",
+     "options": [
+      "المِخَدَّة",
+      "المُحَدَّث",
+      "الخَدّ",
+      "المُهَنْدِس"
+     ],
+     "answer": "المِخَدَّة",
+     "explain": "مِخَدَّة viene de خَدّ (mejilla): donde se apoya la mejilla."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué palabra española NO viene del árabe?",
+     "options": [
+      "ventana",
+      "aceituna",
+      "albañil",
+      "jarra"
+     ],
+     "answer": "ventana",
+     "explain": "ventana viene del latín. Aceituna (الزَّيْتونَة), albañil (البَنّاء) y jarra (جَرَّة) son arabismos."
+    },
+    {
      "type": "match",
      "pairs": [
       [
@@ -243,6 +267,31 @@
      "tr": "Nuestro vecino nos invitó a cenar."
     },
     {
+     "type": "gap",
+     "sentence": "مَشَيْنا عَلى الشّاطِئِ ___ الغُروبِ.",
+     "options": [
+      "حَتّى",
+      "لِأَنَّ",
+      "إِلّا",
+      "كَأَنَّ"
+     ],
+     "answer": "حَتّى",
+     "tr": "Caminamos por la playa hasta la puesta de sol.",
+     "explain": "مَشَيْنا: pasado de مَشى con «nosotros», la ي reaparece."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el pasado de «يَدْعو» con «yo»?",
+     "options": [
+      "دَعَوْتُ",
+      "دَعَيْتُ",
+      "دَعْتُ",
+      "أَدْعو"
+     ],
+     "answer": "دَعَوْتُ",
+     "explain": "Defectivo con و: la و reaparece en pasado con «yo», دَعَوْتُ."
+    },
+    {
      "type": "order",
      "answer": "كانَ يَمْشي في الشّارِعِ وَحْدَهُ",
      "tr": "Caminaba solo por la calle.",
@@ -354,6 +403,31 @@
       "لَمْ يَخْرُجوا بِسَبَبِ المَطَرِ"
      ],
      "tr": "No salimos por la lluvia."
+    },
+    {
+     "type": "gap",
+     "sentence": "اِسْتَيْقَظْتُ مُبَكِّرًا ___ أَلْحَقَ بِالقِطارِ.",
+     "options": [
+      "كَيْ",
+      "لِأَنَّ",
+      "بِسَبَبِ",
+      "إِذْ"
+     ],
+     "answer": "كَيْ",
+     "tr": "Me levanté temprano para coger el tren.",
+     "explain": "كَيْ + subjuntivo: para."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لَمْ أَتَّصِلْ بِكَ إِذْ كُنْتُ مَشْغولًا»?",
+     "options": [
+      "No te llamé porque estaba ocupado.",
+      "No te llamé para estar ocupado.",
+      "Te llamé cuando estaba ocupado.",
+      "No te llamaré si estoy ocupado."
+     ],
+     "answer": "No te llamé porque estaba ocupado.",
+     "explain": "إِذْ: puesto que, porque (registro culto)."
     },
     {
      "type": "order",
@@ -469,6 +543,31 @@
      "tr": "La policía confirmó que la puerta estaba abierta."
     },
     {
+     "type": "gap",
+     "sentence": "سَأَلَني عَنْ ___ عُدْتُ مُتَأَخِّرًا.",
+     "options": [
+      "سَبَبِ",
+      "لِماذا",
+      "إِنْ",
+      "هَلْ"
+     ],
+     "answer": "سَبَبِ",
+     "tr": "Me preguntó el motivo por el que volví tarde.",
+     "explain": "سَأَلَ عَنْ + nombre: سَأَلَني عَنْ سَبَبِ…"
+    },
+    {
+     "type": "choice",
+     "prompt": "قالَتْ: «سَأَعودُ غَدًا». ¿Cómo queda en estilo indirecto?",
+     "options": [
+      "قالَتْ إِنَّها سَتَعودُ غَدًا",
+      "قالَتْ أَنَّها سَتَعودُ غَدًا",
+      "قالَتْ إِنَّني سَأَعودُ غَدًا",
+      "قالَتْ سَتَعودُ إِنَّها غَدًا"
+     ],
+     "answer": "قالَتْ إِنَّها سَتَعودُ غَدًا",
+     "explain": "قالَ + إِنَّ, y la persona pasa a «ella»: إِنَّها سَتَعودُ."
+    },
+    {
      "type": "order",
      "answer": "سَأَلْتُهُ عَنْ سَبَبِ غِيابِهِ",
      "tr": "Le pregunté el motivo de su ausencia.",
@@ -581,6 +680,31 @@
      "tr": "Me complace enviarles estos documentos."
     },
     {
+     "type": "gap",
+     "sentence": "نَرْجو ___ هٰذِهِ الاسْتِمارَةِ قَبْلَ يَوْمِ الخَميسِ.",
+     "options": [
+      "إِرْسالَ",
+      "أَرْسِلْ",
+      "أُرْسِلُ",
+      "مُرْسَلَ"
+     ],
+     "answer": "إِرْسالَ",
+     "tr": "Rogamos que envíen este formulario antes del jueves.",
+     "explain": "نَرْجو + maṣdar en acusativo: estilo administrativo."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «نَعْتَذِرُ عَنِ التَّأْخيرِ»?",
+     "options": [
+      "Pedimos disculpas por el retraso.",
+      "Aplazamos la cita.",
+      "Agradecemos la rapidez.",
+      "Confirmamos la fecha."
+     ],
+     "answer": "Pedimos disculpas por el retraso.",
+     "explain": "اِعْتَذَرَ عَنْ: disculparse por algo."
+    },
+    {
      "type": "order",
      "answer": "أَرْجو الرَّدَّ في أَقْرَبِ وَقْتٍ",
      "tr": "Ruego respuesta lo antes posible.",
@@ -690,6 +814,31 @@
       "الصَّبْرُ مِفْتاحُ الفَرَجِ"
      ],
      "tr": "En la calma está la seguridad; en la prisa, el arrepentimiento."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «اِسْأَلْ مُجَرِّبًا وَلا تَسْأَلْ حَكيمًا»?",
+     "options": [
+      "Pregunta a quien lo ha vivido, no al sabio.",
+      "Pregunta siempre al sabio.",
+      "No preguntes nunca.",
+      "El sabio lo ha probado todo."
+     ],
+     "answer": "Pregunta a quien lo ha vivido, no al sabio.",
+     "explain": "La experiencia vale más que la teoría."
+    },
+    {
+     "type": "gap",
+     "sentence": "القِرْشُ الأَبْيَضُ يَنْفَعُ في اليَوْمِ ___.",
+     "options": [
+      "الأَسْوَدِ",
+      "الأَبْيَضِ",
+      "الأَوَّلِ",
+      "الجَديدِ"
+     ],
+     "answer": "الأَسْوَدِ",
+     "tr": "La moneda blanca sirve para el día negro.",
+     "explain": "Equivale a «guardar pan para mayo»: ahorrar para los malos tiempos."
     },
     {
      "type": "order",

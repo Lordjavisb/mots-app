@@ -1,0 +1,801 @@
+{
+ "id": "ar-c6-maa",
+ "lang": "ar",
+ "level": "C1",
+ "district": "abdoun",
+ "role": "periodista",
+ "title": "الماء العكر",
+ "premise": "En una escuela de Abdoun, veinte alumnos han enfermado del estómago en una sola semana. Desde hace un mes, el agua llega en camiones cisterna de una empresa nueva, mucho más barata. Laila quiere el reportaje, pero con una condición: nada que no puedas demostrar. Y nadie que hable contigo debe pagarlo.",
+ "grammarTags": [
+  "istithna",
+  "kada",
+  "tawkid",
+  "hal"
+ ],
+ "start": "s1",
+ "compose": [
+  "s10"
+ ],
+ "helper": "Laila",
+ "labels": {
+  "kicker": "صحيفة الصباح · تحقيق",
+  "headline": "Titular",
+  "facts": "¿Qué cuentas en el reportaje?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y protege a quien te lo pidió.",
+  "button": "Publicar",
+  "done": "Publicado",
+  "published": "Tu reportaje"
+ },
+ "characters": {
+  "laila": {
+   "name": "ليلى حدّاد",
+   "role": "Redactora jefe",
+   "register": "tu",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "suha": {
+   "name": "المديرة سهى",
+   "role": "Directora de la escuela",
+   "register": "vous",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "muna": {
+   "name": "منى",
+   "role": "Técnica de laboratorio",
+   "register": "tu",
+   "voice": {
+    "rate": 0.95,
+    "pitch": 1.1,
+    "voice": 0
+   }
+  },
+  "abukhalid": {
+   "name": "أبو خالد",
+   "role": "Conductor de cisterna",
+   "register": "tu",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 0.8,
+    "voice": 1
+   }
+  },
+  "kamal": {
+   "name": "كمال منصور",
+   "role": "Portavoz de la empresa",
+   "register": "vous",
+   "voice": {
+    "rate": 0.95,
+    "pitch": 0.9,
+    "voice": 1
+   }
+  },
+  "zabun": {
+   "name": "زبون في المقهى",
+   "role": "Cliente del café",
+   "register": "tu",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.95,
+    "voice": 1
+   }
+  }
+ },
+ "clues": {
+  "tullab": {
+   "fr": "مرض عشرون تلميذا في مدرسة عبدون خلال أسبوع واحد.",
+   "es": "Veinte alumnos de la escuela de Abdoun enfermaron en una semana."
+  },
+  "tabdil": {
+   "fr": "بدأ التلاميذ يمرضون منذ أن غيرت المدرسة شركة المياه الشهر الماضي.",
+   "es": "Los alumnos empezaron a enfermar desde que la escuela cambió de empresa de agua el mes pasado."
+  },
+  "taqrir": {
+   "fr": "تقرير المختبر: البكتيريا في ماء صهريج الينبوع تتجاوز الحد المسموح به بعشر مرات.",
+   "es": "Informe del laboratorio: las bacterias en el agua de la cisterna de Al Yanbu superan diez veces el límite."
+  },
+  "mana": {
+   "fr": "أرسل المختبر التقرير إلى الشركة قبل ثلاثة أسابيع، ومنع المدير إرساله إلى الوزارة.",
+   "es": "El laboratorio mandó el informe a la empresa hace tres semanas, y el director impidió enviarlo al ministerio."
+  },
+  "bir": {
+   "fr": "يملأ أبو خالد الصهريج من بئر خاصة في الأغوار، لا من محطة الوزارة.",
+   "es": "Abu Jaled llena la cisterna en un pozo privado del valle del Jordán, no en la estación del ministerio."
+  },
+  "wizara": {
+   "fr": "أكدت الوزارة أن الشركة غير مسجلة وأن البئر لم تحصل على أي ترخيص.",
+   "es": "El ministerio confirmó que la empresa no está registrada y que el pozo no tiene licencia."
+  },
+  "nafy": {
+   "fr": "المتحدث باسم الشركة ينفي أنهم تلقوا أي تقرير.",
+   "es": "El portavoz de la empresa niega haber recibido ningún informe."
+  },
+  "ishaa": {
+   "fr": "في المقهى يقولون إن الشركة لابن عم وزير.",
+   "es": "En el café dicen que la empresa es del primo de un ministro."
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "صحيفة الصباح · la redacción",
+   "kind": "dialogue",
+   "art": "sabah",
+   "intro": "Lunes, 8:45. Laila tiene delante una lista de nombres de niños y no la suelta.",
+   "lines": [
+    {
+     "who": "laila",
+     "fr": "مرض عشرون تلميذا في مدرسة بعبدون خلال أسبوع واحد، كلهم بآلام في المعدة."
+    },
+    {
+     "who": "laila",
+     "fr": "يقال إن الماء الذي يصل إلى المدرسة يأتي في صهاريج شركة خاصة جديدة."
+    },
+    {
+     "who": "laila",
+     "fr": "لا أريد أن ننشر إلا ما نستطيع إثباته. ولا أريد أن يدفع أحد ثمن كلامه معنا."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا تطلب ليلى؟",
+    "answer": "ألا ننشر إلا ما نستطيع إثباته",
+    "options": [
+     "ألا ننشر إلا ما نستطيع إثباته",
+     "أن ننشر الخبر فورا",
+     "أن نتصل بالوزير قبل كل شيء"
+    ],
+    "hint": "Escucha la última frase.",
+    "explain": "«لا أريد أن ننشر إلا ما نستطيع إثباته»: solo lo que podamos demostrar. لا … إلا: solo.",
+    "tags": [
+     "istithna"
+    ],
+    "fiche": "ar-excepcion",
+    "onFail": "Laila: «إلا ما نستطيع إثباته. لا شيء غير ذلك.»",
+    "clue": "tullab",
+    "type": "choice",
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "مدرسة عبدون الأساسية · el pasillo",
+   "kind": "dialogue",
+   "art": "couloir",
+   "intro": "En el pasillo de la escuela huele a lejía. La directora, Suha, habla bajo para que no la oigan los niños.",
+   "lines": [
+    {
+     "who": "suha",
+     "fr": "منذ أن غيرنا شركة المياه في الشهر الماضي، بدأ الأطفال يمرضون."
+    },
+    {
+     "who": "suha",
+     "fr": "لم يكن هذا يحدث قبل ذلك، أبدا."
+    },
+    {
+     "who": "suha",
+     "fr": "الشركة الجديدة أرخص بكثير، وهذا ما أقنع الإدارة. لم يسألني أحد."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "بدأ الأطفال ___ منذ الشهر الماضي.",
+    "answer": "يمرضون",
+    "options": [
+     "يمرضون",
+     "مرضوا",
+     "مرضى",
+     "يمرضوا"
+    ],
+    "tr": "Los niños empezaron a enfermar el mes pasado.",
+    "hint": "بدأ + presente: empezar a.",
+    "explain": "بَدَأَ + presente concordado: بدأ الأطفال يمرضون. يمرضوا (sin ن) sería subjuntivo o apocopado.",
+    "tags": [
+     "kada"
+    ],
+    "fiche": "ar-kada",
+    "onFail": "Suha lo repite: «بدأوا… يمرضون».",
+    "clue": "tabdil",
+    "type": "gap",
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "صحيفة الصباح",
+   "kind": "document",
+   "art": "sabah",
+   "intro": "Esa noche llega un correo sin firma con un PDF adjunto.",
+   "doc": {
+    "type": "مختبر النقاء — تقرير تحليل",
+    "text": "العينة رقم ٣٣٧\nالمصدر: صهريج شركة الينبوع، مدرسة عبدون الأساسية\nالنتيجة: بكتيريا قولونية تتجاوز الحد المسموح به بعشر مرات\nالتوصية: وقف استخدام الماء فورا"
+   },
+   "gate": {
+    "prompt": "ماذا يقول التقرير؟",
+    "answer": "إن البكتيريا تتجاوز الحد المسموح به بعشر مرات",
+    "options": [
+     "إن البكتيريا تتجاوز الحد المسموح به بعشر مرات",
+     "إن الماء صالح للشرب",
+     "إن العينة لم تحلل بعد"
+    ],
+    "hint": "Lee la línea النتيجة.",
+    "explain": "Diez veces por encima del límite permitido, y la recomendación es dejar de usar el agua de inmediato. المسموح به: participio pasivo, «lo permitido».",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Amplías el PDF: «بعشر مرات».",
+    "clue": "taqrir",
+    "type": "choice",
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "مقهى في جبل عمان",
+   "kind": "dialogue",
+   "art": "qahwa-hadith",
+   "intro": "Una mujer joven con bata bajo el abrigo se sienta frente a ti sin quitarse las gafas de sol.",
+   "lines": [
+    {
+     "who": "muna",
+     "fr": "أنا التي أرسلت لكم التقرير. أرسلناه إلى الشركة قبل ثلاثة أسابيع، ولم يفعلوا شيئا."
+    },
+    {
+     "who": "muna",
+     "fr": "إذا عرف المدير أنني تكلمت، فسأفقد عملي. أمي مريضة، وأنا وحدي."
+    },
+    {
+     "who": "muna",
+     "fr": "لا تذكري اسمي، أرجوك. ولا اسم المختبر."
+    }
+   ],
+   "gate": {
+    "prompt": "Pregúntale si también enviaron el informe al ministerio.",
+    "tiles": [
+     "هل",
+     "أرسلتم",
+     "التقرير",
+     "إلى",
+     "الوزارة",
+     "أيضا",
+     "؟",
+     "لماذا",
+     "متى"
+    ],
+    "answer": "هل أرسلتم التقرير إلى الوزارة أيضا؟",
+    "accept": [
+     "هل أرسلتم التقرير أيضا إلى الوزارة؟"
+    ],
+    "reply": {
+     "who": "muna",
+     "fr": "لا… المدير منعنا. قال إن الشركة زبون مهم، وإن هذا ليس شأننا."
+    },
+    "wrong": [
+     {
+      "match": "متى أرسلتم التقرير إلى الوزارة أيضا؟",
+      "fr": "متى؟ لم نرسله إليها أبدا."
+     }
+    ],
+    "confused": "عفوا؟ لم أفهم.",
+    "hint": "Pregunta de sí o no: هل + pasado con «vosotros».",
+    "explain": "«هل أرسلتم…؟»: ¿enviasteis…? ـتُمْ es «vosotros». La respuesta es grave: el director impidió avisar al ministerio.",
+    "tags": [
+     "asila"
+    ],
+    "onFail": "Muna se adelanta: «الوزارة؟ لا، المدير منعنا.»",
+    "clue": "mana",
+    "type": "ask",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "الأغوار · una gasolinera",
+   "kind": "dialogue",
+   "art": "amman-rue",
+   "intro": "Al amanecer sigues a la cisterna azul de Al Yanbu hasta el valle del Jordán. El conductor, Abu Jaled, fuma apoyado en la rueda.",
+   "lines": [
+    {
+     "who": "abukhalid",
+     "fr": "أملأ الصهريج من بئر خاصة هنا في الأغوار، لا من محطة الوزارة."
+    },
+    {
+     "who": "abukhalid",
+     "fr": "قالوا لي: لا تسأل. وأنا لا أسأل. عندي سبعة أولاد."
+    },
+    {
+     "who": "abukhalid",
+     "fr": "الماء ماء، أليس كذلك؟"
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "ماء المدرسة ___ من بئر خاصة.",
+    "answer": "مأخوذٌ",
+    "options": [
+     "مأخوذٌ",
+     "آخذٌ",
+     "أَخَذَ",
+     "أَخْذًا"
+    ],
+    "tr": "El agua de la escuela se saca de un pozo privado.",
+    "hint": "El agua recibe la acción: participio pasivo.",
+    "explain": "Molde مَفْعول: مأخوذ, «tomado, sacado». آخذ es el que toma (participio activo).",
+    "tags": [
+     "awzan"
+    ],
+    "fiche": "ar-participios",
+    "onFail": "Abu Jaled señala el pozo: «من هنا… مأخوذ من هنا».",
+    "clue": "bir",
+    "type": "gap",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "صحيفة الصباح",
+   "kind": "document",
+   "art": "sabah",
+   "intro": "Laila ha llamado al Ministerio de Agua. Responden por escrito en dos horas.",
+   "doc": {
+    "type": "بيان — وزارة المياه",
+    "text": "أكدت الوزارة أن شركة الينبوع غير مسجلة لديها كمزود لمياه الشرب.\nوأضافت أن البئر التي تستخدمها الشركة في الأغوار لم تحصل على أي ترخيص.\nوقد تم إرسال فريق للتفتيش صباح اليوم."
+   },
+   "gate": {
+    "prompt": "ماذا أكدت الوزارة؟",
+    "answer": "أن الشركة غير مسجلة والبئر غير مرخصة",
+    "options": [
+     "أن الشركة غير مسجلة والبئر غير مرخصة",
+     "أن الماء صالح للشرب",
+     "أن الوزارة لا تعرف شيئا عن الشركة"
+    ],
+    "hint": "Las dos primeras líneas.",
+    "explain": "Empresa no registrada como proveedora de agua potable y pozo sin licencia. وقد تم إرسال: قد + pasado, ya se ha enviado un equipo.",
+    "tags": [
+     "sahafa",
+     "tawkid"
+    ],
+    "fiche": "ar-prensa",
+    "onFail": "Laila subraya: «غير مسجلة… لم تحصل على أي ترخيص».",
+    "clue": "wizara",
+    "type": "choice",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "مكاتب شركة الينبوع",
+   "kind": "dialogue",
+   "art": "bureau",
+   "intro": "En una oficina de muebles nuevos, el portavoz, Kamal Mansur, no te ofrece asiento.",
+   "lines": [
+    {
+     "who": "kamal",
+     "fr": "إن مياهنا نظيفة، ولم يمرض أحد بسببها."
+    },
+    {
+     "who": "kamal",
+     "fr": "لم نتلق أي تقرير من أي مختبر. أبدا."
+    },
+    {
+     "who": "kamal",
+     "fr": "وإذا نشرتم كلمة واحدة، فسنرفع دعوى على صحيفتكم."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا قال المتحدث عن التقرير؟",
+    "answer": "قال إنهم لم يتلقوا أي تقرير",
+    "options": [
+     "قال إنهم لم يتلقوا أي تقرير",
+     "قال إن التقرير مزور",
+     "اعترف بأنه وصلهم"
+    ],
+    "hint": "Escucha la segunda frase.",
+    "explain": "Lo niega: «لم نتلق أي تقرير». En estilo indirecto: قال إنهم لم يتلقوا. Choca con lo que dice el laboratorio.",
+    "tags": [
+     "comprehension"
+    ],
+    "fiche": "ar-indirecto",
+    "onFail": "Kamal lo repite, más alto: «لم نتلق أي تقرير».",
+    "clue": "nafy",
+    "type": "choice",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "مقهى في عبدون",
+   "kind": "dialogue",
+   "art": "qahwa",
+   "intro": "Al salir, en el café de enfrente, un hombre te reconoce por la libreta.",
+   "lines": [
+    {
+     "who": "zabun",
+     "fr": "تكتب عن الينبوع؟ الكل يعرف: الشركة لابن عم وزير."
+    },
+    {
+     "who": "zabun",
+     "fr": "لهذا لا يقترب منها أحد. اكتب هذا!"
+    },
+    {
+     "who": "zabun",
+     "fr": "الدليل؟ يا أخي، هذه عمان. الكل يعرف."
+    }
+   ],
+   "gate": {
+    "prompt": "هل هذا الكلام مثبت؟",
+    "answer": "لا، هذا ما يقال في المقهى",
+    "options": [
+     "لا، هذا ما يقال في المقهى",
+     "نعم، الوزارة أعلنته",
+     "نعم، قالته منى"
+    ],
+    "hint": "«الدليل؟… الكل يعرف».",
+    "explain": "No hay ninguna prueba: «todo el mundo lo sabe» no es una fuente. Publicarlo sería un rumor, y además daría a la empresa la demanda que busca.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "El hombre se encoge de hombros: «الكل يعرف…».",
+    "clue": "ishaa",
+    "type": "choice",
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "صحيفة الصباح",
+   "kind": "task",
+   "art": "sabah",
+   "intro": "Laila: «¿Qué puedes afirmar sin miedo a la demanda? Dame dos pistas.»",
+   "gate": {
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "شركة الينبوع تبيع للمدرسة ماء ملوثا من بئر غير مرخصة.",
+    "answer": [
+     "taqrir",
+     "wizara"
+    ],
+    "options": [
+     "tullab",
+     "taqrir",
+     "wizara",
+     "ishaa"
+    ],
+    "hint": "Un documento técnico y uno oficial.",
+    "explain": "El análisis del laboratorio prueba la contaminación del agua de su cisterna, y el ministerio confirma que el pozo no tiene licencia. Los niños enfermos son el motivo del reportaje, no la prueba; el primo del ministro, un rumor.",
+    "onFail": "Laila: «¿Qué dice el laboratorio? ¿Y el ministerio?»",
+    "tags": [
+     "deduction"
+    ],
+    "type": "proof",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "صحيفة الصباح",
+   "kind": "task",
+   "art": "sabah",
+   "intro": "Empiezas la entradilla.",
+   "gate": {
+    "kicker": "Reportaje",
+    "prompt": "Ordena la primera frase.",
+    "answer": "أكد مختبر مستقل أن مياه الصهاريج ملوثة",
+    "hint": "Verbo de prensa, quién lo afirma y qué.",
+    "explain": "أكد + sujeto + أنَّ: «un laboratorio independiente confirmó que…». Sin nombre: así se protege a la fuente.",
+    "tags": [
+     "sahafa",
+     "inna"
+    ],
+    "onFail": "Laila: «أكد… مختبر مستقل… أن… مياه الصهاريج… ملوثة»",
+    "type": "order",
+    "next": "s11"
+   }
+  },
+  {
+   "id": "s11",
+   "place": "صحيفة الصباح",
+   "kind": "article",
+   "art": "sabah",
+   "intro": "El reportaje irá mañana en portada. El abogado del periódico lo leerá antes.",
+   "headline": {
+    "answer": "مياه ملوثة في صهاريج مدرسة عبدون",
+    "accept": [],
+    "tiles": [
+     "مياه",
+     "ملوثة",
+     "في",
+     "صهاريج",
+     "مدرسة",
+     "عبدون"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "أكد مختبر مستقل أن البكتيريا في مياه الصهاريج تتجاوز الحد المسموح به بعشر مرات.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "أكدت الوزارة أن الشركة غير مسجلة وأن البئر غير مرخصة.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f3",
+     "fr": "مرض عشرون تلميذا منذ أن غيرت المدرسة مزود المياه.",
+     "verified": true
+    },
+    {
+     "id": "f4",
+     "fr": "أرسل المختبر التقرير إلى الشركة قبل ثلاثة أسابيع، وهي تنفي ذلك.",
+     "verified": true
+    },
+    {
+     "id": "f5",
+     "fr": "منى، الفنية في المختبر، هي التي سربت التقرير.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f6",
+     "fr": "الشركة يملكها ابن عم وزير.",
+     "verified": false
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "ending": {
+  "base": "El reportaje sale el martes. A mediodía, el ministerio precinta el pozo del valle del Jordán y la escuela vuelve a la red pública. Al Yanbu anuncia una demanda que nunca llega a presentar.",
+  "discreet": "Nadie sabe de dónde salió el informe. Una semana después te llega un mensaje desde un número desconocido: una foto de una bata colgada en una percha y una sola palabra: «شكرا».",
+  "indiscreet": "El reportaje nombraba a Muna. El director del laboratorio la despide esa misma tarde y la empresa la denuncia por revelar secretos. Laila paga el abogado de su bolsillo, sin decírtelo.",
+  "rumour": "Además, el reportaje hablaba del primo del ministro. No había prueba. La demanda llega en tres días, y el juez ordena retirar el artículo entero, también lo que era verdad.",
+  "ifClue": {}
+ },
+ "rewards": {
+  "tutoiement": [],
+  "unlocks": [],
+  "vocab": [
+   [
+    "صهريج / صهاريج",
+    "camión cisterna"
+   ],
+   [
+    "ملوث",
+    "contaminado"
+   ],
+   [
+    "عينة",
+    "muestra"
+   ],
+   [
+    "الحد المسموح به",
+    "el límite permitido"
+   ],
+   [
+    "بئر",
+    "pozo"
+   ],
+   [
+    "مزود",
+    "proveedor"
+   ],
+   [
+    "مسجل",
+    "registrado"
+   ],
+   [
+    "سرب",
+    "filtrar (información)"
+   ],
+   [
+    "دعوى",
+    "demanda judicial"
+   ],
+   [
+    "مستقل",
+    "independiente"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "العكر",
+   "turbio",
+   "عَكِر"
+  ],
+  [
+   "تلميذا",
+   "alumno",
+   "تِلْميذ"
+  ],
+  [
+   "المعدة",
+   "el estómago",
+   "مَعِدَة"
+  ],
+  [
+   "تزود",
+   "abastece",
+   "زَوَّدَ"
+  ],
+  [
+   "صهاريج",
+   "camiones cisterna",
+   "صِهْريج"
+  ],
+  [
+   "صهريج",
+   "camión cisterna",
+   "صِهْريج"
+  ],
+  [
+   "إثباته",
+   "demostrarlo",
+   "إِثْبات"
+  ],
+  [
+   "أقنع",
+   "convenció",
+   "أَقْنَعَ"
+  ],
+  [
+   "الإدارة",
+   "la dirección",
+   "إِدارَة"
+  ],
+  [
+   "مختبر",
+   "laboratorio",
+   "مُخْتَبَر"
+  ],
+  [
+   "المختبر",
+   "el laboratorio",
+   "مُخْتَبَر"
+  ],
+  [
+   "النقاء",
+   "la pureza",
+   "نَقاء"
+  ],
+  [
+   "تحليل",
+   "análisis",
+   "تَحْليل"
+  ],
+  [
+   "العينة",
+   "la muestra",
+   "عَيِّنَة"
+  ],
+  [
+   "الينبوع",
+   "el manantial",
+   "يَنْبوع"
+  ],
+  [
+   "قولونية",
+   "coliformes",
+   "قولونِيّ"
+  ],
+  [
+   "تتجاوز",
+   "superan",
+   "تَجاوَزَ"
+  ],
+  [
+   "الحد",
+   "el límite",
+   "حَدّ"
+  ],
+  [
+   "المسموح",
+   "permitido",
+   "مَسْموح"
+  ],
+  [
+   "التوصية",
+   "la recomendación",
+   "تَوْصِيَة"
+  ],
+  [
+   "وقف",
+   "detener",
+   "وَقْف"
+  ],
+  [
+   "منعنا",
+   "nos lo impidió",
+   "مَنَعَ"
+  ],
+  [
+   "شأننا",
+   "asunto nuestro",
+   "شَأْن"
+  ],
+  [
+   "الأغوار",
+   "el valle del Jordán",
+   "الأَغْوار"
+  ],
+  [
+   "بئر",
+   "pozo",
+   "بِئْر"
+  ],
+  [
+   "أملأ",
+   "lleno",
+   "مَلَأَ"
+  ],
+  [
+   "مأخوذ",
+   "tomado, sacado",
+   "أَخَذَ"
+  ],
+  [
+   "مسجلة",
+   "registrada",
+   "مُسَجَّل"
+  ],
+  [
+   "كمزود",
+   "como proveedor",
+   "مُزَوِّد"
+  ],
+  [
+   "ترخيص",
+   "licencia",
+   "تَرْخيص"
+  ],
+  [
+   "للتفتيش",
+   "para inspeccionar",
+   "تَفْتيش"
+  ],
+  [
+   "نتلق",
+   "recibimos",
+   "تَلَقّى"
+  ],
+  [
+   "دعوى",
+   "demanda",
+   "دَعْوى"
+  ],
+  [
+   "ملوثة",
+   "contaminada",
+   "مُلَوَّث"
+  ],
+  [
+   "ملوثا",
+   "contaminada",
+   "مُلَوَّث"
+  ],
+  [
+   "مستقل",
+   "independiente",
+   "مُسْتَقِلّ"
+  ],
+  [
+   "سربت",
+   "filtró",
+   "سَرَّبَ"
+  ],
+  [
+   "الفنية",
+   "la técnica",
+   "فَنِّيّ"
+  ]
+ ]
+}

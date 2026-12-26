@@ -113,6 +113,31 @@
      "tr": "Restaurante cerrado por mantenimiento."
     },
     {
+     "type": "choice",
+     "prompt": "¿Qué es un «مُسْتَأْجِر»?",
+     "options": [
+      "un inquilino",
+      "un piso alquilado",
+      "un casero",
+      "un alquiler"
+     ],
+     "answer": "un inquilino",
+     "explain": "Participio activo de اِسْتَأْجَرَ (forma X): el que toma en alquiler. Lo alquilado es مُسْتَأْجَر."
+    },
+    {
+     "type": "gap",
+     "sentence": "القاعَةُ ___ لِلْاجْتِماعِ.",
+     "options": [
+      "مَحْجوزَةٌ",
+      "حاجِزَةٌ",
+      "حَجَزَتْ",
+      "حَجْزٌ"
+     ],
+     "answer": "مَحْجوزَةٌ",
+     "tr": "La sala está reservada para la reunión.",
+     "explain": "Participio pasivo de la forma I: molde مَفْعول, مَحْجوز."
+    },
+    {
      "type": "order",
      "answer": "المُسافِرونَ مُنْتَظِرونَ في القاعَةِ",
      "tr": "Los viajeros esperan en la sala.",
@@ -225,6 +250,31 @@
       "شَكَرْتُهُ كَثيرًا"
      ],
      "tr": "Le di las gracias de todo corazón."
+    },
+    {
+     "type": "gap",
+     "sentence": "رَجَعَ الجُنودُ إِلى بُيوتِهِمْ ___.",
+     "options": [
+      "سالِمينَ",
+      "سالِمونَ",
+      "السّالِمينَ",
+      "سالِمًا"
+     ],
+     "answer": "سالِمينَ",
+     "tr": "Los soldados volvieron a casa sanos y salvos.",
+     "explain": "Ḥāl en plural, indefinido y en acusativo: سالِمينَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "En «ضَحِكَ ضِحْكَةً عالِيَةً», ¿qué es «ضِحْكَةً»?",
+     "options": [
+      "un complemento absoluto",
+      "un ḥāl",
+      "el sujeto",
+      "un objeto indirecto"
+     ],
+     "answer": "un complemento absoluto",
+     "explain": "Repite la raíz del verbo para matizarlo: se rió con una risa fuerte."
     },
     {
      "type": "order",
@@ -341,6 +391,31 @@
      "tr": "Solo quedan dos días."
     },
     {
+     "type": "gap",
+     "sentence": "لَمْ يَحْضُرْ ___ ثَلاثَةُ أَشْخاصٍ.",
+     "options": [
+      "إِلّا",
+      "غَيْرَ",
+      "سِوى",
+      "لٰكِنْ"
+     ],
+     "answer": "إِلّا",
+     "tr": "Solo vinieron tres personas.",
+     "explain": "Negación incompleta + إِلّا: lo exceptuado toma el caso del sujeto, ثَلاثَةُ. Con غَيْرُ o سِوى cambiaría la construcción."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لا إِلٰهَ إِلّا اللّٰهُ»?",
+     "options": [
+      "No hay más dios que Dios.",
+      "Dios no existe.",
+      "Dios es grande.",
+      "En nombre de Dios."
+     ],
+     "answer": "No hay más dios que Dios.",
+     "explain": "Es la fórmula de fe del islam y un ejemplo clásico de excepción: لا … إِلّا."
+    },
+    {
      "type": "order",
      "answer": "لا يَعْرِفُ الحَقيقَةَ إِلّا هُوَ",
      "tr": "Solo él sabe la verdad.",
@@ -453,6 +528,31 @@
       "كِدْتُ أَرْكَبُ القِطارَ"
      ],
      "tr": "Casi pierdo el tren."
+    },
+    {
+     "type": "gap",
+     "sentence": "ما إِنْ سَمِعَ الخَبَرَ ___ بَدَأَ يَبْكي.",
+     "options": [
+      "حَتّى",
+      "إِلّا",
+      "ثُمَّ",
+      "لِأَنَّ"
+     ],
+     "answer": "حَتّى",
+     "tr": "En cuanto oyó la noticia, se echó a llorar.",
+     "explain": "ما إِنْ … حَتّى: en cuanto… (enseguida)."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «كادَتِ الحافِلَةُ تَصْطَدِمُ بِالسَّيّارَةِ»?",
+     "options": [
+      "El autobús casi choca con el coche.",
+      "El autobús chocó con el coche.",
+      "El autobús no chocó nunca.",
+      "El autobús chocará con el coche."
+     ],
+     "answer": "El autobús casi choca con el coche.",
+     "explain": "كادَ + presente: casi; el choque no llegó a ocurrir."
     },
     {
      "type": "order",
@@ -569,6 +669,31 @@
      "tr": "Puede que hoy no venga."
     },
     {
+     "type": "gap",
+     "sentence": "___ أَخْبَرْتُكَ بِكُلِّ شَيْءٍ!",
+     "options": [
+      "لَقَدْ",
+      "لَعَلَّ",
+      "إِنَّما",
+      "رُبَّما"
+     ],
+     "answer": "لَقَدْ",
+     "tr": "¡Ya te lo conté todo!",
+     "explain": "لَقَدْ + pasado: énfasis."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué diferencia hay entre «قَدْ ذَهَبَ» y «قَدْ يَذْهَبُ»?",
+     "options": [
+      "ya se ha ido / puede que vaya",
+      "puede que vaya / ya se ha ido",
+      "se fue / se irá",
+      "no hay diferencia"
+     ],
+     "answer": "ya se ha ido / puede que vaya",
+     "explain": "قَدْ + pasado confirma; قَدْ + presente expresa posibilidad."
+    },
+    {
      "type": "order",
      "answer": "لَقَدْ تَغَيَّرَتِ المَدينَةُ كَثيرًا",
      "tr": "¡Cuánto ha cambiado la ciudad!",
@@ -678,6 +803,30 @@
      ],
      "answer": "¿Qué tal?",
      "explain": "En estándar لا بَأْسَ es «no pasa nada»; en el Magreb لاباس sirve para preguntar «¿qué tal?» y para responder «bien»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué es la «دارِجَة»?",
+     "options": [
+      "el dialecto del Magreb",
+      "el árabe del Corán",
+      "el árabe de la prensa",
+      "el dialecto de Egipto"
+     ],
+     "answer": "el dialecto del Magreb",
+     "explain": "Así se llama el árabe hablado en Marruecos, Argelia y Túnez."
+    },
+    {
+     "type": "choice",
+     "prompt": "En Egipto, la ق suele pronunciarse…",
+     "options": [
+      "como una oclusión glotal (ʾ)",
+      "como una k",
+      "como una g",
+      "como en el estándar"
+     ],
+     "answer": "como una oclusión glotal (ʾ)",
+     "explain": "En El Cairo, قَلْب suena ʾalb. En Jordania y entre beduinos suele sonar g."
     },
     {
      "type": "choice",
