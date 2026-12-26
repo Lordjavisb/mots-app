@@ -96,7 +96,9 @@ html[data-lang=ar]:has(body[data-view=home]),html:has(body[data-view=langs]){--p
 /* Despacho: un interior pintado por idioma (el plano ya aporta la ciudad) y un velo más ligero */
 html[data-lang=fr]:has(body[data-view=home]){--paint:url(despacho-fr.webp)}
 html[data-lang=ar]:has(body[data-view=home]){--paint:url(despacho-ar.webp)}
-html:has(body[data-view=home]){background:linear-gradient(rgba(244,239,229,.34),rgba(244,239,229,.5)),var(--paint) center top/cover no-repeat,#D9D0C1}
+html:has(body[data-view=home]){background:#BCAB98}
+/* Capa fija que ocupa toda la pantalla, también bajo la barra de inicio del iPhone */
+body[data-view=home]::before{content:'';position:fixed;left:0;right:0;top:0;bottom:calc(-1 * env(safe-area-inset-bottom));min-height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.34),rgba(244,239,229,.5)),var(--paint) center top/cover no-repeat}
 body[data-view=langs]::before{content:'';position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),url(fondo-fr.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(165deg,#000 38%,transparent 72%);mask-image:linear-gradient(165deg,#000 38%,transparent 72%)}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .app{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 120px;min-height:100dvh}
@@ -817,7 +819,7 @@ button.set-item:after{content:'›';float:right;margin-top:-30px;font-size:22px;
 .tfolder .folder-body{border-top-left-radius:0}
 .tf-tabs.levels{padding-right:0;gap:4px}
 .tf-tabs.levels .tf-tab{max-width:none;padding-left:0;padding-right:0;text-align:center}
-.tfolder.folder-lyon .folder-body{background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 290'%3E%3Cpath d='M58 -4C96 52 72 104 118 146S150 226 172 272L176 294' fill='none' stroke='%23C6D4DF' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M304 -4C256 56 244 118 234 166S200 238 174 272' fill='none' stroke='%23C6D4DF' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E") right -40px bottom -40px/190px auto no-repeat}
+.tfolder.folder-lyon .folder-body{background:var(--surface)}
 
 /* Juegos */
 .gm-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
@@ -1638,7 +1640,7 @@ function setView(v) {
   const mode = modeOf(v);
   document.body.dataset.view = v;
   const tc = document.querySelector('meta[name=theme-color]');
-  if (tc) tc.content = (v === 'langs' || v === 'home') ? '#D9D0C1' : '#DDE1D9';
+  if (tc) tc.content = v === 'home' ? (S.lang === 'ar' ? '#AD9681' : '#A9927D') : v === 'langs' ? '#D9D0C1' : '#DDE1D9';
   document.body.dataset.mode = mode;
   if (v !== 'list') S.listRoot = false;
   S.reviewFrom = null;
@@ -2019,7 +2021,7 @@ function deskProgressHtml() {
           <span class="ring" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 58 58"><circle cx="29" cy="29" r="22" fill="none" stroke="var(--seg)" stroke-width="8"/><circle cx="29" cy="29" r="22" fill="none" stroke="${pct >= 1 ? '#2E6B4F' : 'var(--accent)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(pct * C2).toFixed(1)} ${C2.toFixed(1)}" transform="rotate(-90 29 29)"/></svg><span>${pct >= 1 ? '✓' : Math.round(pct * 100) + '%'}</span></span>
           <span class="combo-main">
             <span class="combo-top"><span class="combo-n">${ICON.flame}<b>${liveStreak(P)}</b></span><span class="combo-n">${ICON.xp}<b>${P.xp}</b></span></span>
-            <span class="combo-low"><span class="combo-bars">${bars}</span><small>${today}/${goal} XP</small></span>
+            <span class="combo-low"><span class="combo-bars">${bars}</span><small>${today >= goal ? today + ' XP hoy' : today + '/' + goal + ' XP'}</small></span>
           </span>
         </button>
         ${dailyTileHtml()}
