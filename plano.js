@@ -72,6 +72,7 @@ const Plano = (() => {
     const ox = Math.min(0, Math.max(W - PLANO_W * k, W / 2 - f.p[0] * k)), oy = Math.min(0, Math.max(H - PLANO_H * k, H * .46 - f.p[1] * k));
     const r = Math.min(2.5, devicePixelRatio || 1), out = document.createElement('canvas'); out.width = W * r; out.height = H * r;
     out.getContext('2d').drawImage(cv, -ox / k, -oy / k, W / k, H / k, 0, 0, out.width, out.height);
+    cv.width = cv.height = 0; /* libera la memoria del plano entero */
     el.querySelector('.pl-strip-map').replaceChildren(out);
     const box = el.querySelector('.pl-strip-pins');
     const near = zs.map(z => ({ z, x: z.p[0] * k + ox, y: z.p[1] * k + oy })).filter(o => o.x > 24 && o.x < W - 24 && o.y > 22 && o.y < H - 40);
@@ -102,12 +103,30 @@ const Plano = (() => {
     M.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, M.x));
     M.y = h <= H ? (M.sel ? Math.min(0, Math.max(-h * .6, M.y)) : (H - h) / 2) : Math.min(0, Math.max(H - h - low, M.y));
   }
+  /* Un único lienzo del tamaño de la pantalla: solo se pinta lo que se ve. (Escalar por CSS la imagen
+     entera gastaba más de 300 MB de memoria gráfica y el móvil dejaba trozos sin pintar.) */
+  function render() {
+    const v = view(), cv = M.el.querySelector('.pl-sheet'), r = Math.min(2, devicePixelRatio || 1);
+    const W = Math.round(v.clientWidth * r), H = Math.round(v.clientHeight * r);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const g = cv.getContext('2d'), w = PLANO_W * M.s, h = PLANO_H * M.s;
+    g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = '#ECE5D8'; g.fillRect(0, 0, W, H);
+    const x0 = Math.max(0, -M.x), y0 = Math.max(0, -M.y), x1 = Math.min(w, v.clientWidth - M.x), y1 = Math.min(h, v.clientHeight - M.y);
+    if (x1 <= x0 || y1 <= y0) return;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(M.canvas, x0 / M.s, y0 / M.s, (x1 - x0) / M.s, (y1 - y0) / M.s, M.x + x0, M.y + y0, x1 - x0, y1 - y0);
+    const crease = (x, y, cw, ch) => { const q = cw > ch, a = q ? g.createLinearGradient(0, y - 5, 0, y + 7) : g.createLinearGradient(x - 5, 0, x + 7, 0);
+      a.addColorStop(0, 'rgba(60,45,25,0)'); a.addColorStop(.42, 'rgba(60,45,25,.13)'); a.addColorStop(.52, 'rgba(255,255,255,.28)'); a.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = a; q ? g.fillRect(x, y - 5, cw, 12) : g.fillRect(x - 5, y, 12, ch); };
+    crease(M.x + w / 2, M.y + y0, 0, y1 - y0);
+    for (let i = 1; i < 4; i++) crease(M.x + x0, M.y + h * i / 4, x1 - x0, 0);
+  }
   let raf = 0;
   function draw(now) {
     if (raf && !now) return;
     const go = () => {
       raf = 0; if (!M.el) return; clamp();
-      M.el.querySelector('.pl-sheet').style.transform = `translate(${M.x}px,${M.y}px) scale(${M.s})`;
+      render();
       const box = M.el.querySelector('.pl-pins');
       zonesNow.forEach((z, i) => { box.children[i].style.transform = `translate(${z.p[0] * M.s + M.x}px,${z.p[1] * M.s + M.y}px)`; });
       declutter(box);
@@ -186,24 +205,25 @@ const Plano = (() => {
     Promise.all(all).catch(() => {}).then(() => { layer.remove(); if (M.el) M.el.classList.remove('folding'); done(); });
   }
 
+  /* La barra de estado toma el color del plano mientras está abierto */
+  function tint(on) { const m = document.querySelector('meta[name=theme-color]'); if (!m) return; if (on) { M.tc = m.content; m.content = '#ECE5D8'; } else if (M.tc) { m.content = M.tc; M.tc = null; } }
   async function open() {
     if (M.open) return; M.open = true;
     let img; try { img = await loadImg(def().img); } catch (e) { M.open = false; showToast('No se ha podido cargar el plano. Comprueba la conexión.'); return; }
     zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null;
     const el = M.el = document.createElement('div'); el.className = 'pl-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Plano de los casos');
     el.innerHTML = `<header class="pl-head"><button type="button" class="pl-back" data-pl="close">← Atrás</button><h2 ${hasAr(def().name) ? 'lang="ar"' : ''}>${esc(def().name)}</h2></header>
-      <div class="pl-view"><div class="pl-sheet"><div class="pl-crease"></div></div><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>
+      <div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>
       <div class="pl-zoom"><button type="button" data-pl="in" aria-label="Acercar">+</button><button type="button" data-pl="out" aria-label="Alejar">−</button></div></div>
       <section class="pl-card" hidden></section>`;
-    el.querySelector('.pl-sheet').prepend(M.canvas);
-    document.body.append(el); document.documentElement.classList.add('pl-lockscroll');
+    document.body.append(el); tint(true); document.documentElement.classList.add('pl-lockscroll');
     try { history.pushState({ sheet: 'plano' }, ''); } catch (e) { /* sin historial */ }
     gestures(view()); fitView(); el.querySelector('.pl-back').focus({ preventScroll: true });
     if (!calm() && M.canvas.animate) unfold(() => { if (M.el) draw(true); });
   }
   function close(fromHistory) {
     if (!M.open || !M.el) return;
-    const el = M.el; M.open = false; M.el = null; M.sel = null; M.canvas = null; cancelAnimationFrame(anim);
+    const el = M.el; M.open = false; M.el = null; M.sel = null; M.canvas.width = M.canvas.height = 0; M.canvas = null; tint(false); cancelAnimationFrame(anim);
     document.documentElement.classList.remove('pl-lockscroll');
     el.classList.add('out'); setTimeout(() => el.remove(), calm() ? 0 : 200);
     if (!fromHistory && history.state && history.state.sheet === 'plano') { try { history.back(); } catch (e) { /* sin historial */ } }

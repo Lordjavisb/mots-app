@@ -16,8 +16,7 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 .pl-done .pl-dot{background:#2E6B4F;color:#fff}
 .pl-cur{z-index:2}
 .pl-cur .pl-dot{background:#F5D63B}
-.pl-cur .pl-dot::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px #F5D63B;animation:plpulse 2s ease-out infinite}
-@keyframes plpulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.pl-cur .pl-dot{box-shadow:0 0 0 6px rgba(245,214,59,.42),0 2px 8px rgba(40,30,15,.34)}
 .pl-sel{z-index:3}
 .pl-sel .pl-dot{outline:3px solid var(--ink);outline-offset:2px}
 .pl-lockscroll,.pl-lockscroll body{overflow:hidden}
@@ -28,13 +27,12 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 .pl-head h2{margin:0;font:600 25px/1 'Newsreader',Georgia,serif}
 .pl-head h2[lang="ar"]{font:700 28px/1.3 'Amiri',serif}
 .pl-back{position:absolute;left:12px;top:8px;min-height:42px;padding:0 10px;border:0;background:none;color:var(--accent);font:600 16px 'Archivo',sans-serif}
-.pl-view{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;perspective:1400px;cursor:grab}
-.pl-sheet{position:absolute;left:0;top:0;width:1449px;height:2576px;transform-origin:0 0;will-change:transform;box-shadow:0 10px 60px rgba(60,45,25,.3)}
-.pl-sheet canvas{display:block;width:100%;height:100%}
-.pl-crease{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.7%,rgba(60,45,25,.12) 50%,rgba(255,255,255,.25) 50.3%,transparent 52%),repeating-linear-gradient(180deg,transparent 0 636px,rgba(60,45,25,.12) 643px,rgba(255,255,255,.25) 647px,transparent 654px,transparent 644px)}
+.pl-view{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.pl-sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pl-pins{position:absolute;inset:0;pointer-events:none}
 .pl-pins .pl-pin{pointer-events:auto;cursor:pointer}
 .folding .pl-sheet,.folding .pl-pins,.folding .pl-zoom{visibility:hidden}
+.folding .pl-view{perspective:1400px}
 .pl-fold{position:absolute;transform-style:preserve-3d}
 .pl-part{position:absolute;left:0;transform-origin:50% 0;transform-style:preserve-3d}
 .pl-part canvas,.pl-part>i{position:absolute;inset:0;width:100%;height:100%}
@@ -60,4 +58,4 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 .pl-case .btn-primary{width:100%;margin-top:auto}
 .pl-case .pl-es+.btn-primary{margin-top:10px}
 .pl-lock{margin:8px 0 0;font:500 15px/1.4 'Archivo',sans-serif;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.pl-cur .pl-dot::after,.pl-full{animation:none}.pl-card{transition:none}}
+@media (prefers-reduced-motion:reduce){.pl-full{animation:none}.pl-card{transition:none}}
