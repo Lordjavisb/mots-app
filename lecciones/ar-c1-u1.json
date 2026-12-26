@@ -1,0 +1,815 @@
+{
+ "id": "ar-c1-u1",
+ "lang": "ar",
+ "level": "C1",
+ "title": "El árabe culto",
+ "description": "Participios de las formas derivadas, el estado y el absoluto, la excepción, «casi» y «en cuanto», el énfasis y los dialectos.",
+ "region": "Alejandría",
+ "theme": "mer",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Participios de las formas derivadas",
+   "focus": "Quien hace la acción y lo que la recibe",
+   "intro": "Las formas derivadas forman el participio con مُـ: el activo lleva i antes de la última radical y el pasivo, a. مُرْسِل (remitente) / مُرْسَل (enviado), مُسْتَخْدِم (usuario) / مُسْتَخْدَم (usado), مُنْتَظِر (el que espera) / مُنْتَظَر (esperado). Sin vocales se escriben igual: decide el contexto. El participio pasivo sirve también de nombre de lugar: مُسْتَشْفى (hospital), مُجْتَمَع (sociedad).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "مُرْسِل",
+       "remitente"
+      ],
+      [
+       "مُسْتَخْدِم",
+       "usuario"
+      ],
+      [
+       "مُتَرْجِم",
+       "traductor"
+      ],
+      [
+       "مُجْتَمَع",
+       "sociedad"
+      ],
+      [
+       "مُسْتَشْفى",
+       "hospital"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "كَتَبَ ___ اسْمَهُ عَلى الظَّرْفِ.",
+     "options": [
+      "المُرْسِلُ",
+      "المُرْسَلُ",
+      "الإِرْسالُ",
+      "أَرْسَلَ"
+     ],
+     "answer": "المُرْسِلُ",
+     "tr": "El remitente escribió su nombre en el sobre.",
+     "explain": "Quien envía: participio activo, con i antes de la última radical. المُرْسَل es lo enviado."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué diferencia hay entre «مُنْتَظِر» y «مُنْتَظَر»?",
+     "options": [
+      "el que espera / lo esperado",
+      "lo esperado / el que espera",
+      "esperó / esperará",
+      "son sinónimos"
+     ],
+     "answer": "el que espera / lo esperado",
+     "explain": "Activo con i (مُنْتَظِر), pasivo con a (مُنْتَظَر)."
+    },
+    {
+     "type": "gap",
+     "sentence": "هٰذا الكِتابُ ___ مِنَ الفَرَنْسِيَّةِ.",
+     "options": [
+      "مُتَرْجَمٌ",
+      "مُتَرْجِمٌ",
+      "تَرْجَمَ",
+      "تَرْجَمَةٌ"
+     ],
+     "answer": "مُتَرْجَمٌ",
+     "tr": "Este libro está traducido del francés.",
+     "explain": "El libro recibe la acción: participio pasivo, مُتَرْجَم. مُتَرْجِم es el traductor."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué «مُسْتَشْفى» significa «hospital»?",
+     "options": [
+      "Es el lugar donde se busca la curación (forma X de ش-ف-ي)",
+      "Es el nombre del médico",
+      "Es un préstamo del francés",
+      "Es el plural de «enfermo»"
+     ],
+     "answer": "Es el lugar donde se busca la curación (forma X de ش-ف-ي)",
+     "explain": "ش-ف-ي es curar; la forma X añade la idea de buscar. En las formas derivadas el nombre de lugar coincide con el participio pasivo."
+    },
+    {
+     "type": "gap",
+     "sentence": "الرِّحْلَةُ ___ إِلى الأُسْبوعِ القادِمِ.",
+     "options": [
+      "مُؤَجَّلَةٌ",
+      "مُؤَجِّلَةٌ",
+      "أَجَّلَتْ",
+      "تَأْجيلٌ"
+     ],
+     "answer": "مُؤَجَّلَةٌ",
+     "tr": "El viaje está aplazado a la semana que viene.",
+     "explain": "El viaje sufre el aplazamiento: participio pasivo de la forma II, مُؤَجَّل, con a antes de la última radical."
+    },
+    {
+     "type": "listen",
+     "answer": "المَطْعَمُ مُغْلَقٌ لِلصِّيانَةِ",
+     "options": [
+      "المَطْعَمُ مُغْلَقٌ لِلصِّيانَةِ",
+      "المَطْعَمُ مَفْتوحٌ لِلصِّيانَةِ",
+      "المَتْحَفُ مُغْلَقٌ لِلصِّيانَةِ",
+      "المَطْعَمُ مُغْلَقٌ يَوْمَ الجُمُعَةِ"
+     ],
+     "tr": "Restaurante cerrado por mantenimiento."
+    },
+    {
+     "type": "order",
+     "answer": "المُسافِرونَ مُنْتَظِرونَ في القاعَةِ",
+     "tr": "Los viajeros esperan en la sala.",
+     "explain": "مُنْتَظِرونَ: participio activo en plural, concordado con المُسافِرونَ."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "El estado y el absoluto",
+   "focus": "Cómo está alguien mientras actúa; reforzar un verbo",
+   "intro": "El ḥāl describe cómo está alguien mientras ocurre la acción. Es un adjetivo indefinido en acusativo: دَخَلَ مُبْتَسِمًا (entró sonriendo), عادَتْ مُتْعَبَةً (volvió cansada). También puede ser una frase con وَ: خَرَجَ وَهُوَ يَضْحَكُ (salió riéndose). El complemento absoluto (مَفْعول مُطْلَق) repite el maṣdar del verbo para reforzarlo o matizarlo: فَرِحْتُ فَرَحًا كَبيرًا (me alegré muchísimo). شُكْرًا جَزيلًا es uno de ellos.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "مُبْتَسِمًا",
+       "sonriendo"
+      ],
+      [
+       "مُسْرِعًا",
+       "deprisa"
+      ],
+      [
+       "وَحيدًا",
+       "solo, sin nadie"
+      ],
+      [
+       "شُكْرًا جَزيلًا",
+       "muchísimas gracias"
+      ],
+      [
+       "فَرِحْتُ فَرَحًا كَبيرًا",
+       "me alegré muchísimo"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "دَخَلَتِ المُعَلِّمَةُ الصَّفَّ ___.",
+     "options": [
+      "مُبْتَسِمَةً",
+      "مُبْتَسِمَةٌ",
+      "مُبْتَسِمًا",
+      "المُبْتَسِمَةَ"
+     ],
+     "answer": "مُبْتَسِمَةً",
+     "tr": "La maestra entró en clase sonriendo.",
+     "explain": "El ḥāl es indefinido, va en acusativo y concuerda con quien sonríe (ella): مُبْتَسِمَةً."
+    },
+    {
+     "type": "gap",
+     "sentence": "فَرِحْتُ ___ كَبيرًا بِنَجاحِكَ.",
+     "options": [
+      "فَرَحًا",
+      "فَرِحًا",
+      "فَرَحٌ",
+      "مَفْرَحًا"
+     ],
+     "answer": "فَرَحًا",
+     "tr": "Me alegré muchísimo de tu éxito.",
+     "explain": "Complemento absoluto: el maṣdar del mismo verbo (فَرَح) en acusativo, con un adjetivo que lo matiza."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "Salió de casa llorando.",
+      "Salió de casa y luego lloró.",
+      "Lloró porque salió de casa.",
+      "Salió de la casa en la que lloraba."
+     ],
+     "answer": "Salió de casa llorando.",
+     "sentence": "خَرَجَ مِنَ البَيْتِ وَهُوَ يَبْكي.",
+     "explain": "وَهُوَ يَبْكي es un ḥāl en forma de frase: mientras lloraba."
+    },
+    {
+     "type": "choice",
+     "prompt": "En «عادَ أَخي مِنَ العَمَلِ مُتْعَبًا», ¿qué palabra es el ḥāl?",
+     "options": [
+      "مُتْعَبًا",
+      "أَخي",
+      "العَمَلِ",
+      "عادَ"
+     ],
+     "answer": "مُتْعَبًا",
+     "explain": "Dice cómo volvió: cansado. Indefinido y en acusativo."
+    },
+    {
+     "type": "gap",
+     "sentence": "سافَرَ ___ إِلى الإِسْكَنْدَرِيَّةِ.",
+     "options": [
+      "وَحيدًا",
+      "وَحيدٌ",
+      "الوَحيدُ",
+      "وَحيدَةً"
+     ],
+     "answer": "وَحيدًا",
+     "tr": "Viajó solo a Alejandría.",
+     "explain": "Ḥāl concordado con «él»: وَحيدًا, indefinido y en acusativo."
+    },
+    {
+     "type": "listen",
+     "answer": "شَكَرْتُهُ شُكْرًا جَزيلًا",
+     "options": [
+      "شَكَرْتُهُ شُكْرًا جَزيلًا",
+      "شَكَرَني شُكْرًا جَزيلًا",
+      "شَكَرْتُها شُكْرًا جَزيلًا",
+      "شَكَرْتُهُ كَثيرًا"
+     ],
+     "tr": "Le di las gracias de todo corazón."
+    },
+    {
+     "type": "order",
+     "answer": "جاءَ الوَلَدُ مُسْرِعًا",
+     "tr": "El niño vino corriendo.",
+     "explain": "مُسْرِعًا: ḥāl, cómo vino."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "La excepción",
+   "focus": "Excepto, salvo, solo",
+   "intro": "إِلّا (excepto) pone lo exceptuado en acusativo si la frase es afirmativa y completa: حَضَرَ الطُّلّابُ إِلّا طالِبًا. En una frase negativa, لا … إِلّا significa «solo»: لا أَشْرَبُ إِلّا الماءَ (solo bebo agua). غَيْر y سِوى (salvo, aparte de) llevan detrás un genitivo: كُلُّ الغُرَفِ نَظيفَةٌ غَيْرَ المَطْبَخِ. غَيْر también niega adjetivos: غَيْرُ مُمْكِنٍ (imposible).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "إِلّا",
+       "excepto"
+      ],
+      [
+       "لا … إِلّا",
+       "solo"
+      ],
+      [
+       "غَيْرُ مُمْكِنٍ",
+       "imposible"
+      ],
+      [
+       "سِوى",
+       "aparte de"
+      ],
+      [
+       "فَقَطْ",
+       "solamente"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "لا أَعْرِفُ في المَدينَةِ ___ أَخي.",
+     "options": [
+      "إِلّا",
+      "غَيْرُ",
+      "لٰكِنْ",
+      "حَتّى"
+     ],
+     "answer": "إِلّا",
+     "tr": "En la ciudad solo conozco a mi hermano.",
+     "explain": "لا … إِلّا: solo. Lo exceptuado conserva el caso que pide el verbo (aquí, objeto)."
+    },
+    {
+     "type": "gap",
+     "sentence": "حَضَرَ المُوَظَّفونَ إِلّا ___.",
+     "options": [
+      "مُوَظَّفًا",
+      "مُوَظَّفٌ",
+      "مُوَظَّفٍ",
+      "المُوَظَّفونَ"
+     ],
+     "answer": "مُوَظَّفًا",
+     "tr": "Vinieron los empleados excepto uno.",
+     "explain": "Frase afirmativa y completa: lo exceptuado va en acusativo, مُوَظَّفًا."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «es imposible»?",
+     "options": [
+      "هٰذا غَيْرُ مُمْكِنٍ",
+      "هٰذا لا مُمْكِنٌ",
+      "هٰذا إِلّا مُمْكِنٌ",
+      "هٰذا سِوى مُمْكِنٍ"
+     ],
+     "answer": "هٰذا غَيْرُ مُمْكِنٍ",
+     "explain": "غَيْر + adjetivo en genitivo niega el adjetivo: غَيْرُ مُمْكِنٍ, غَيْرُ مَعْروفٍ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "En la casa no quedaba más que una foto antigua.",
+      "En la casa quedaban muchas fotos antiguas.",
+      "La foto antigua no estaba en la casa.",
+      "Aparte de la casa, quedaba una foto."
+     ],
+     "answer": "En la casa no quedaba más que una foto antigua.",
+     "sentence": "ما بَقِيَ في البَيْتِ سِوى صورَةٍ قَديمَةٍ.",
+     "explain": "ما … سِوى: no… más que."
+    },
+    {
+     "type": "gap",
+     "sentence": "كُلُّ الغُرَفِ نَظيفَةٌ غَيْرَ ___.",
+     "options": [
+      "المَطْبَخِ",
+      "المَطْبَخَ",
+      "المَطْبَخُ",
+      "مَطْبَخًا"
+     ],
+     "answer": "المَطْبَخِ",
+     "tr": "Todas las habitaciones están limpias salvo la cocina.",
+     "explain": "Tras غَيْر, genitivo: المَطْبَخِ. Es غَيْرَ, en acusativo, quien recibe el caso de lo exceptuado."
+    },
+    {
+     "type": "listen",
+     "answer": "لَمْ يَبْقَ إِلّا يَوْمانِ",
+     "options": [
+      "لَمْ يَبْقَ إِلّا يَوْمانِ",
+      "لَمْ يَبْقَ إِلّا يَوْمٌ واحِدٌ",
+      "لَمْ يَبْقَ إِلّا أُسْبوعانِ",
+      "بَقِيَ يَوْمانِ"
+     ],
+     "tr": "Solo quedan dos días."
+    },
+    {
+     "type": "order",
+     "answer": "لا يَعْرِفُ الحَقيقَةَ إِلّا هُوَ",
+     "tr": "Solo él sabe la verdad.",
+     "explain": "لا … إِلّا + el sujeto al final: nadie salvo él."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Casi, apenas, en cuanto",
+   "focus": "Verbos y giros de aproximación y de inicio",
+   "intro": "كادَ + presente: casi. كِدْتُ أَنْسى (casi se me olvida). لَمْ يَكَدْ … حَتّى: apenas…, cuando. ما إِنْ … حَتّى: en cuanto. ما إِنْ وَصَلْتُ حَتّى بَدَأَ المَطَرُ (en cuanto llegué, empezó a llover). بَدَأَ o أَخَذَ + presente: empezar a. لَمْ يَعُدْ + presente: ya no.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "كِدْتُ أَنْسى",
+       "casi se me olvida"
+      ],
+      [
+       "ما إِنْ … حَتّى",
+       "en cuanto…"
+      ],
+      [
+       "بَدَأَ يَعْمَلُ",
+       "empezó a trabajar"
+      ],
+      [
+       "لَمْ يَعُدْ يَسْكُنُ هُنا",
+       "ya no vive aquí"
+      ],
+      [
+       "أَخَذَ يَضْحَكُ",
+       "se echó a reír"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "___ أَنامُ في القِطارِ.",
+     "options": [
+      "كِدْتُ",
+      "كادَ",
+      "كانَتْ",
+      "صارَتْ"
+     ],
+     "answer": "كِدْتُ",
+     "tr": "Casi me duermo en el tren.",
+     "explain": "كادَ + presente, sin أَنْ: casi. Con «yo», كِدْتُ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "En cuanto abrí la puerta, sonó el teléfono.",
+      "Abrí la puerta hasta que sonó el teléfono.",
+      "No abrí la puerta porque sonó el teléfono.",
+      "El teléfono sonó antes de que abriera."
+     ],
+     "answer": "En cuanto abrí la puerta, sonó el teléfono.",
+     "sentence": "ما إِنْ فَتَحْتُ البابَ حَتّى رَنَّ الهاتِفُ.",
+     "explain": "ما إِنْ … حَتّى: en cuanto…, enseguida."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَمْ ___ يَسْكُنُ في هٰذا الحَيِّ.",
+     "options": [
+      "يَعُدْ",
+      "يَعودُ",
+      "عادَ",
+      "يَكُنْ"
+     ],
+     "answer": "يَعُدْ",
+     "tr": "Ya no vive en este barrio.",
+     "explain": "لَمْ يَعُدْ + presente: ya no. يَعُدْ es el apocopado de يَعودُ, que pierde la vocal larga."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «أَخَذَ المَطَرُ يَنْزِلُ»?",
+     "options": [
+      "Empezó a llover.",
+      "Dejó de llover.",
+      "Casi llueve.",
+      "Llovió de repente."
+     ],
+     "answer": "Empezó a llover.",
+     "explain": "أَخَذَ + presente: empezar a."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَمْ يَكَدْ يَجْلِسُ ___ طَرَقَ أَحَدٌ البابَ.",
+     "options": [
+      "حَتّى",
+      "إِلّا",
+      "لِأَنَّ",
+      "ثُمَّ"
+     ],
+     "answer": "حَتّى",
+     "tr": "Apenas se había sentado cuando alguien llamó a la puerta.",
+     "explain": "لَمْ يَكَدْ … حَتّى: apenas…, cuando."
+    },
+    {
+     "type": "listen",
+     "answer": "كادَ القِطارُ يَفوتُني",
+     "options": [
+      "كادَ القِطارُ يَفوتُني",
+      "فاتَني القِطارُ",
+      "كادَ الباصُ يَفوتُني",
+      "كِدْتُ أَرْكَبُ القِطارَ"
+     ],
+     "tr": "Casi pierdo el tren."
+    },
+    {
+     "type": "order",
+     "answer": "بَدَأَتِ المَدينَةُ تَسْتَيْقِظُ",
+     "tr": "La ciudad empezaba a despertar.",
+     "explain": "بَدَأَ + presente, los dos en femenino como المَدينَة."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "El énfasis",
+   "focus": "Insistir, matizar y restringir",
+   "intro": "قَدْ + pasado refuerza que algo ya ha ocurrido: قَدْ وَصَلَ (ya ha llegado). لَقَدْ es aún más enfático: لَقَدْ قُلْتُ لَكَ (¡ya te lo dije!). قَدْ + presente expresa posibilidad: قَدْ يَتَأَخَّرُ (puede que se retrase). إِنَّما restringe: إِنَّما جِئْتُ لِأَراكَ (solo he venido a verte). Para insistir en la persona: بِنَفْسِهِ (él mismo, en persona).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "قَدْ وَصَلَ",
+       "ya ha llegado"
+      ],
+      [
+       "قَدْ يَصِلُ",
+       "puede que llegue"
+      ],
+      [
+       "لَقَدْ قُلْتُ لَكَ",
+       "¡ya te lo dije!"
+      ],
+      [
+       "إِنَّما",
+       "solo, únicamente"
+      ],
+      [
+       "بِنَفْسِهِ",
+       "él mismo"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "خُذْ مِظَلَّةً، ___ يَنْزِلُ المَطَرُ.",
+     "options": [
+      "قَدْ",
+      "لَقَدْ",
+      "إِنَّما",
+      "كادَ"
+     ],
+     "answer": "قَدْ",
+     "tr": "Coge un paraguas, puede que llueva.",
+     "explain": "قَدْ + presente: posibilidad."
+    },
+    {
+     "type": "choice",
+     "prompt": "«قَدْ وَصَلَ القِطارُ» significa…",
+     "options": [
+      "El tren ya ha llegado.",
+      "Puede que llegue el tren.",
+      "El tren casi llega.",
+      "El tren no ha llegado."
+     ],
+     "answer": "El tren ya ha llegado.",
+     "explain": "قَدْ + pasado: confirma que ya ha ocurrido."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ حَذَّرْتُكَ مِنْ هٰذا الرَّجُلِ!",
+     "options": [
+      "لَقَدْ",
+      "لَعَلَّ",
+      "إِنَّما",
+      "كَأَنَّ"
+     ],
+     "answer": "لَقَدْ",
+     "tr": "¡Ya te advertí sobre ese hombre!",
+     "explain": "لَقَدْ + pasado: énfasis, «ya te lo había advertido»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "Lo único que quiere es el dinero.",
+      "Quiere el dinero de verdad.",
+      "No quiere el dinero.",
+      "Quiere dinero, pero no mucho."
+     ],
+     "answer": "Lo único que quiere es el dinero.",
+     "sentence": "إِنَّما يُريدُ المالَ.",
+     "explain": "إِنَّما restringe: no quiere otra cosa."
+    },
+    {
+     "type": "gap",
+     "sentence": "كَتَبَ المُديرُ الرِّسالَةَ ___.",
+     "options": [
+      "بِنَفْسِهِ",
+      "نَفْسُها",
+      "بِنَفْسِها",
+      "أَنْفُسُهُمْ"
+     ],
+     "answer": "بِنَفْسِهِ",
+     "tr": "El director escribió la carta en persona.",
+     "explain": "بِنَفْسِهِ: por sí mismo; concuerda con المُدير."
+    },
+    {
+     "type": "listen",
+     "answer": "قَدْ لا يَأْتي اليَوْمَ",
+     "options": [
+      "قَدْ لا يَأْتي اليَوْمَ",
+      "قَدْ أَتى اليَوْمَ",
+      "لَنْ يَأْتِيَ اليَوْمَ",
+      "قَدْ لا تَأْتي اليَوْمَ"
+     ],
+     "tr": "Puede que hoy no venga."
+    },
+    {
+     "type": "order",
+     "answer": "لَقَدْ تَغَيَّرَتِ المَدينَةُ كَثيرًا",
+     "tr": "¡Cuánto ha cambiado la ciudad!",
+     "explain": "لَقَدْ + pasado da fuerza a la afirmación."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Fuṣḥà y dialectos",
+   "focus": "Lo que oirás en la calle",
+   "intro": "Lo que has estudiado es el árabe estándar (الفُصْحى), el de la prensa, los libros y los telediarios. En la calle cada región habla su dialecto (العامِّيَّة; en el Magreb, الدّارِجَة). Algunas equivalencias: «¿qué?» es ماذا en estándar, إيه en Egipto y شو en el Levante. «Quiero» es أُريدُ, عايِز en Egipto y بِدّي en el Levante. «Ahora» es الآنَ, دِلْوَقْتي en Egipto y هَلَّق en el Levante. Con la fuṣḥà te entenderán en todas partes, aunque a veces te contesten en dialecto.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "ماذا",
+       "¿qué? (estándar)"
+      ],
+      [
+       "شو",
+       "¿qué? (Levante)"
+      ],
+      [
+       "إيه",
+       "¿qué? (Egipto)"
+      ],
+      [
+       "بِدّي",
+       "quiero (Levante)"
+      ],
+      [
+       "عايِز",
+       "quiero (Egipto)"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Un egipcio te dice «عايِز إيه؟». ¿Qué te pregunta?",
+     "options": [
+      "¿Qué quieres?",
+      "¿Dónde estás?",
+      "¿Qué hora es?",
+      "¿Cómo estás?"
+     ],
+     "answer": "¿Qué quieres?",
+     "explain": "عايِز (quiero, quieres) + إيه (qué): en estándar, ماذا تُريدُ؟"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «ahora» en fuṣḥà?",
+     "options": [
+      "الآنَ",
+      "هَلَّق",
+      "دِلْوَقْتي",
+      "هَسّا"
+     ],
+     "answer": "الآنَ",
+     "explain": "هَلَّق es levantino, دِلْوَقْتي egipcio y هَسّا jordano o iraquí."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Dónde oirás «شو بِدَّك؟»?",
+     "options": [
+      "En Beirut o Damasco",
+      "En El Cairo",
+      "Solo en la prensa",
+      "En los discursos oficiales"
+     ],
+     "answer": "En Beirut o Damasco",
+     "explain": "شو y بِدّي son del Levante: «¿qué quieres?»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué registro usa un telediario?",
+     "options": [
+      "La fuṣḥà",
+      "El dialecto egipcio",
+      "El dialecto del Levante",
+      "Cada presentador el suyo"
+     ],
+     "answer": "La fuṣḥà",
+     "explain": "Las noticias, los libros y los discursos formales usan el árabe estándar."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se pregunta «¿qué tal?» en Egipto?",
+     "options": [
+      "إِزَّيَّك؟",
+      "شْلونَك؟",
+      "كيفَك؟",
+      "لاباس؟"
+     ],
+     "answer": "إِزَّيَّك؟",
+     "explain": "إِزَّيَّك es egipcio, شْلونَك iraquí, كيفَك levantino y لاباس magrebí."
+    },
+    {
+     "type": "choice",
+     "prompt": "En Marruecos, «لاباس؟» significa…",
+     "options": [
+      "¿Qué tal?",
+      "Adiós",
+      "Gracias",
+      "Perdón"
+     ],
+     "answer": "¿Qué tal?",
+     "explain": "En estándar لا بَأْسَ es «no pasa nada»; en el Magreb لاباس sirve para preguntar «¿qué tal?» y para responder «bien»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué conviene dominar la fuṣḥà?",
+     "options": [
+      "Se entiende en todos los países árabes",
+      "Es lo que se habla en casa",
+      "Es el dialecto de Egipto",
+      "No tiene gramática"
+     ],
+     "answer": "Se entiende en todos los países árabes",
+     "explain": "Es común a todo el mundo árabe; los dialectos cambian de un país a otro."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Lectura: el hombre de los martes",
+   "focus": "Lectura y comprensión",
+   "intro": "En un café de la Corniche de Alejandría, un cliente deja cada semana algo bajo su taza. Palabras nuevas: صامتا (en silencio), تاركا (dejando), ظرف (sobre), النادل (el camarero), يجرؤ (se atreve), اختفت (desapareció), معلقة (colgadas), الزبائن (los clientes). Este texto va sin vocales, como un periódico. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+   "lines": [
+    [
+     "في مقهى قديم على كورنيش الإسكندرية، كان رجل مسن يجلس كل ثلاثاء إلى الطاولة نفسها، ينظر إلى البحر صامتا، ثم يرحل تاركا ظرفا مغلقا تحت فنجانه.",
+     ""
+    ],
+    [
+     "لم يكن النادل يعرف اسمه، ولم يجرؤ يوما على فتح الظرف، إنما كان يسلمه إلى صاحب المقهى كما طلب منه الرجل في المرة الأولى.",
+     ""
+    ],
+    [
+     "في أحد أيام الشتاء لم يأت الرجل، وما إن مر أسبوعان حتى قرر صاحب المقهى أن يفتح الظروف كلها.",
+     ""
+    ],
+    [
+     "لم يجد فيها سوى صور قديمة لامرأة شابة تقف على الكورنيش نفسه، وعلى ظهر كل صورة تاريخ وكلمة واحدة: «انتظريني».",
+     ""
+    ],
+    [
+     "قيل إن المرأة كانت تعمل في المقهى قبل خمسين سنة، وإنها اختفت فجأة ولم يعرف أحد أين ذهبت.",
+     ""
+    ],
+    [
+     "لقد بقيت الصور معلقة على جدار المقهى حتى اليوم، وكاد الزبائن ينسون قصتها، إلا النادل الذي ما زال ينظر إلى الطاولة الفارغة كل ثلاثاء.",
+     ""
+    ]
+   ],
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "متى كان الرجل يأتي إلى المقهى؟",
+     "options": [
+      "كل ثلاثاء",
+      "كل يوم",
+      "في الشتاء فقط"
+     ],
+     "answer": "كل ثلاثاء",
+     "tr": "¿Cuándo venía el hombre al café?",
+     "explain": "كان يجلس كل ثلاثاء: venía todos los martes."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا كان يترك تحت فنجانه؟",
+     "options": [
+      "ظرفا مغلقا",
+      "صورة قديمة",
+      "مالا"
+     ],
+     "answer": "ظرفا مغلقا",
+     "tr": "¿Qué dejaba bajo la taza?",
+     "explain": "تاركا ظرفا مغلقا: dejando un sobre cerrado. تاركا es un ḥāl."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا كان النادل يفعل بالظرف؟",
+     "options": [
+      "كان يسلمه إلى صاحب المقهى",
+      "كان يفتحه ويقرؤه",
+      "كان يرميه"
+     ],
+     "answer": "كان يسلمه إلى صاحب المقهى",
+     "tr": "¿Qué hacía el camarero con el sobre?",
+     "explain": "إنما كان يسلمه إلى صاحب المقهى: se limitaba a dárselo al dueño."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا وجد صاحب المقهى في الظروف؟",
+     "options": [
+      "صورا قديمة لامرأة شابة",
+      "رسائل طويلة",
+      "مالا كثيرا"
+     ],
+     "answer": "صورا قديمة لامرأة شابة",
+     "tr": "¿Qué encontró el dueño en los sobres?",
+     "explain": "لم يجد فيها سوى صور قديمة: no encontró más que fotos antiguas."
+    },
+    {
+     "type": "choice",
+     "prompt": "ما الكلمة المكتوبة على ظهر كل صورة؟",
+     "options": [
+      "انتظريني",
+      "سامحيني",
+      "وداعا"
+     ],
+     "answer": "انتظريني",
+     "tr": "¿Qué palabra había escrita detrás de cada foto?",
+     "explain": "انتظريني: espérame (a una mujer)."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا قيل عن المرأة؟",
+     "options": [
+      "إنها كانت تعمل في المقهى واختفت فجأة",
+      "إنها زوجة صاحب المقهى",
+      "إنها ما زالت تسكن في الإسكندرية"
+     ],
+     "answer": "إنها كانت تعمل في المقهى واختفت فجأة",
+     "tr": "¿Qué se decía de la mujer?",
+     "explain": "قيل إن… وإنها اختفت فجأة: se dijo que trabajaba en el café y que desapareció de repente."
+    },
+    {
+     "type": "spot",
+     "prompt": "Toca en el texto la palabra que significa «desapareció».",
+     "answer": "اختفت",
+     "explain": "اختفت: forma VIII de خ-ف-ي, en femenino."
+    },
+    {
+     "type": "spot",
+     "prompt": "Toca en el texto la palabra que significa «en silencio».",
+     "answer": "صامتا",
+     "explain": "صامتا: ḥāl, cómo miraba el mar."
+    }
+   ]
+  }
+ ]
+}

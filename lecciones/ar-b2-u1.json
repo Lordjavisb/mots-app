@@ -1,0 +1,812 @@
+{
+ "id": "ar-b2-u1",
+ "lang": "ar",
+ "level": "B2",
+ "title": "Matices del verbo",
+ "description": "Las formas VI, VII, VIII y X, la voz pasiva, el maṣdar y las familias de كانَ y إِنَّ.",
+ "region": "Túnez",
+ "theme": "medina",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Formas VI, VII y VIII",
+   "focus": "Acciones entre varios, cosas que ocurren solas y la forma VIII",
+   "intro": "Forma VI, تَفاعَلَ: una acción entre varios, recíproca. تَعاوَنَ (colaboraron), تَبادَلَ (intercambiaron). Forma VII, اِنْفَعَلَ: algo ocurre sin que se diga quién lo hace. اِنْكَسَرَ (se rompió), اِنْقَطَعَ (se cortó). Forma VIII, اِفْتَعَلَ: una تـ entra tras la primera radical. اِجْتَمَعَ (se reunió), اِنْتَظَرَ (esperó), اِشْتَرى (compró). En presente: يَتَعاوَنُ, يَنْكَسِرُ, يَجْتَمِعُ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "تَعاوَنَ",
+       "colaboró"
+      ],
+      [
+       "اِنْكَسَرَ",
+       "se rompió"
+      ],
+      [
+       "اِجْتَمَعَ",
+       "se reunió"
+      ],
+      [
+       "اِنْتَظَرَ",
+       "esperó"
+      ],
+      [
+       "تَبادَلَ",
+       "intercambió"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "___ الكَهْرَباءُ أَمْسِ في كُلِّ الحَيِّ.",
+     "options": [
+      "اِنْقَطَعَتِ",
+      "قَطَعَتِ",
+      "اِنْقَطَعَ",
+      "تَقْطَعُ"
+     ],
+     "answer": "اِنْقَطَعَتِ",
+     "tr": "Ayer se cortó la luz en todo el barrio.",
+     "explain": "Algo que ocurre sin agente: forma VII, اِنْقَطَعَ. الكَهْرَباء es femenina, así que اِنْقَطَعَتْ, con kasra de enlace ante el artículo."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ المُديرُ مَعَ المُوَظَّفينَ صَباحَ اليَوْمِ.",
+     "options": [
+      "اِجْتَمَعَ",
+      "جَمَعَ",
+      "يَجْتَمِعونَ",
+      "اِجْتِماعٌ"
+     ],
+     "answer": "اِجْتَمَعَ",
+     "tr": "El director se reunió con los empleados esta mañana.",
+     "explain": "اِجْتَمَعَ مَعَ es «reunirse con». جَمَعَ (forma I) es «juntar algo»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué forma es «تَعاوَنَ»?",
+     "options": [
+      "forma VI",
+      "forma III",
+      "forma V",
+      "forma VIII"
+     ],
+     "answer": "forma VI",
+     "explain": "تَـ + ā larga tras la primera radical: تَفاعَلَ, forma VI. Suele indicar que varios hacen algo unos con otros."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "El plato se rompió.",
+      "Rompí el plato.",
+      "Él rompió el plato.",
+      "El plato está nuevo."
+     ],
+     "answer": "El plato se rompió.",
+     "sentence": "اِنْكَسَرَ الصَّحْنُ.",
+     "explain": "La forma VII presenta la acción sin decir quién la hizo."
+    },
+    {
+     "type": "gap",
+     "sentence": "أَنا ___ صَديقي في المَحَطَّةِ مُنْذُ ساعَةٍ.",
+     "options": [
+      "أَنْتَظِرُ",
+      "اِنْتَظَرْتُ",
+      "أَنْظُرُ",
+      "مُنْتَظَرٌ"
+     ],
+     "answer": "أَنْتَظِرُ",
+     "tr": "Llevo una hora esperando a mi amigo en la estación.",
+     "explain": "Con مُنْذُ y algo que sigue pasando, presente: أَنْتَظِرُ (forma VIII). أَنْظُرُ es «miro»."
+    },
+    {
+     "type": "listen",
+     "answer": "تَبادَلْنا أَرْقامَ الهاتِفِ",
+     "options": [
+      "تَبادَلْنا أَرْقامَ الهاتِفِ",
+      "تَبادَلوا أَرْقامَ الهاتِفِ",
+      "بَدَّلْنا أَرْقامَ الهاتِفِ",
+      "نَتَبادَلُ أَرْقامَ الهاتِفِ"
+     ],
+     "tr": "Nos dimos los números de teléfono."
+    },
+    {
+     "type": "order",
+     "answer": "يَجْتَمِعُ الطُّلّابُ في المَكْتَبَةِ كُلَّ يَوْمٍ",
+     "tr": "Los estudiantes se reúnen en la biblioteca cada día.",
+     "explain": "Presente de la forma VIII: يَجْتَمِعُ. La تـ interior se mantiene."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Forma X: istafʿala",
+   "focus": "Pedir, buscar o considerar algo",
+   "intro": "La forma X añade اِسْتَـ delante de la raíz. A menudo significa pedir o buscar algo, o considerar algo de cierta manera. اِسْتَعْمَلَ (usó), اِسْتَقْبَلَ (recibió a alguien), اِسْتَأْجَرَ (tomó en alquiler), اِسْتَطاعَ (pudo), اِسْتَيْقَظَ (se despertó), اِسْتَغْرَبَ (le extrañó). Presente: يَسْتَعْمِلُ, أَسْتَطيعُ. Maṣdar: اِسْتِعْمال, اِسْتِقْبال.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "اِسْتَعْمَلَ",
+       "usó"
+      ],
+      [
+       "اِسْتَقْبَلَ",
+       "recibió (a alguien)"
+      ],
+      [
+       "اِسْتَأْجَرَ",
+       "alquiló"
+      ],
+      [
+       "اِسْتَيْقَظَ",
+       "se despertó"
+      ],
+      [
+       "اِسْتَغْرَبَ",
+       "le extrañó"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "___ شَقَّةً صَغيرَةً في المَدينَةِ العَتيقَةِ.",
+     "options": [
+      "اِسْتَأْجَرْنا",
+      "أَجَّرْنا",
+      "نَسْتَأْجِرَ",
+      "اِسْتِئْجارٌ"
+     ],
+     "answer": "اِسْتَأْجَرْنا",
+     "tr": "Alquilamos un piso pequeño en la medina.",
+     "explain": "اِسْتَأْجَرَ es tomar en alquiler (lo hace el inquilino). أَجَّرَ (forma II) es dar en alquiler (lo hace el dueño). En Túnez la medina es المَدينَة العَتيقَة."
+    },
+    {
+     "type": "gap",
+     "sentence": "لا أَعْرِفُ كَيْفَ ___ هٰذا الجِهازَ.",
+     "options": [
+      "أَسْتَعْمِلُ",
+      "اِسْتَعْمَلْتُ",
+      "أَعْمَلُ",
+      "مُسْتَعْمَلٌ"
+     ],
+     "answer": "أَسْتَعْمِلُ",
+     "tr": "No sé cómo se usa este aparato.",
+     "explain": "Tras كَيْفَ, presente: أَسْتَعْمِلُ. مُسْتَعْمَل es «usado, de segunda mano»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «اِسْتِقْبال»?",
+     "options": [
+      "recepción, acogida",
+      "futuro",
+      "recibió",
+      "aceptación"
+     ],
+     "answer": "recepción, acogida",
+     "explain": "Es el maṣdar de اِسْتَقْبَلَ. En un hotel, la recepción es الاِسْتِقْبال. مُسْتَقْبَل (futuro) sale de la misma raíz."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el presente de «اِسْتَيْقَظَ» con «ella»?",
+     "options": [
+      "تَسْتَيْقِظُ",
+      "يَسْتَيْقِظُ",
+      "اِسْتَيْقَظَتْ",
+      "تَيْقَظُ"
+     ],
+     "answer": "تَسْتَيْقِظُ",
+     "explain": "Prefijo تَـ (ella), اِسْتَـ se queda en سْتَـ y kasra antes de la última radical: تَسْتَيْقِظُ."
+    },
+    {
+     "type": "gap",
+     "sentence": "هَلْ ___ أَنْ تَأْتِيَ غَدًا؟",
+     "options": [
+      "تَسْتَطيعُ",
+      "اِسْتَطَعْتَ",
+      "يَسْتَطيعُ",
+      "تَطيعُ"
+     ],
+     "answer": "تَسْتَطيعُ",
+     "tr": "¿Puedes venir mañana?",
+     "explain": "اِسْتَطاعَ (pudo) es forma X; con «tú», تَسْتَطيعُ. Detrás, أَنْ + subjuntivo: أَنْ تَأْتِيَ."
+    },
+    {
+     "type": "listen",
+     "answer": "اِسْتَقْبَلَتْنا العائِلَةُ في المَطارِ",
+     "options": [
+      "اِسْتَقْبَلَتْنا العائِلَةُ في المَطارِ",
+      "اِسْتَقْبَلْنا العائِلَةَ في المَطارِ",
+      "تَسْتَقْبِلُنا العائِلَةُ في المَطارِ",
+      "وَدَّعَتْنا العائِلَةُ في المَطارِ"
+     ],
+     "tr": "La familia nos recibió en el aeropuerto."
+    },
+    {
+     "type": "order",
+     "answer": "اِسْتَغْرَبْتُ كَلامَهُ",
+     "tr": "Me extrañó lo que dijo.",
+     "explain": "اِسْتَغْرَبَ: encontrar algo extraño (غَريب). كَلامَهُ, sus palabras, va en acusativo."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "La voz pasiva",
+   "focus": "Cuando no importa quién lo hace",
+   "intro": "La pasiva cambia las vocales y no añade palabras. En pasado lleva u en la primera radical e i en la penúltima: كَتَبَ → كُتِبَ (fue escrito), فَتَحَ → فُتِحَ. En presente lleva u en el prefijo y a en la penúltima: يَكْتُبُ → يُكْتَبُ (se escribe). Sin vocales se escriben igual que la activa, así que decide el contexto. La prensa usa mucho تَمَّ + maṣdar: تَمَّ فَتْحُ المَتْحَفِ (se abrió el museo).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "كُتِبَ",
+       "fue escrito"
+      ],
+      [
+       "فُتِحَ",
+       "fue abierto"
+      ],
+      [
+       "يُقالُ",
+       "se dice"
+      ],
+      [
+       "وُلِدَ",
+       "nació"
+      ],
+      [
+       "يُسْمَحُ",
+       "se permite"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "___ هٰذا الكِتابُ في القَرْنِ العاشِرِ.",
+     "options": [
+      "كُتِبَ",
+      "كَتَبَ",
+      "يَكْتُبُ",
+      "كاتِبٌ"
+     ],
+     "answer": "كُتِبَ",
+     "tr": "Este libro se escribió en el siglo X.",
+     "explain": "El libro no escribe: es pasiva, كُتِبَ (u-i)."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «وُلِدْتُ في تونِسَ»?",
+     "options": [
+      "Nací en Túnez.",
+      "Di a luz en Túnez.",
+      "Mi hijo está en Túnez.",
+      "Viví en Túnez."
+     ],
+     "answer": "Nací en Túnez.",
+     "explain": "وُلِدَ (nació) es una pasiva: literalmente, «fui dado a luz». Con «yo», وُلِدْتُ."
+    },
+    {
+     "type": "gap",
+     "sentence": "لا ___ بِالتَّدْخينِ هُنا.",
+     "options": [
+      "يُسْمَحُ",
+      "يَسْمَحُ",
+      "سَمَحَ",
+      "سُمِحْتُ"
+     ],
+     "answer": "يُسْمَحُ",
+     "tr": "Aquí no se permite fumar.",
+     "explain": "Pasiva de presente: u en el prefijo y a en la penúltima, يُسْمَحُ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo diría la prensa «Se abrió el museo»?",
+     "options": [
+      "تَمَّ فَتْحُ المَتْحَفِ",
+      "فَتَحَ المَتْحَفُ",
+      "تَمَّ فَتَحَ المَتْحَفَ",
+      "المَتْحَفُ فاتِحٌ"
+     ],
+     "answer": "تَمَّ فَتْحُ المَتْحَفِ",
+     "explain": "تَمَّ + maṣdar + lo que se abre en genitivo: تَمَّ فَتْحُ المَتْحَفِ."
+    },
+    {
+     "type": "gap",
+     "sentence": "يُقالُ إِنَّ المَدينَةَ ___ قَبْلَ آلافِ السِّنينَ.",
+     "options": [
+      "بُنِيَتْ",
+      "بَنَتْ",
+      "تَبْني",
+      "بِناءٌ"
+     ],
+     "answer": "بُنِيَتْ",
+     "tr": "Se dice que la ciudad se construyó hace miles de años.",
+     "explain": "Pasiva de بَنى: بُنِيَ. Con la ciudad (femenina), بُنِيَتْ. يُقالُ إِنَّ: se dice que."
+    },
+    {
+     "type": "listen",
+     "answer": "تَمَّ إِغْلاقُ الطَّريقِ بِسَبَبِ المَطَرِ",
+     "options": [
+      "تَمَّ إِغْلاقُ الطَّريقِ بِسَبَبِ المَطَرِ",
+      "تَمَّ فَتْحُ الطَّريقِ بِسَبَبِ المَطَرِ",
+      "أُغْلِقَ الطَّريقُ بِسَبَبِ الثَّلْجِ",
+      "تَمَّ إِغْلاقُ المَطارِ بِسَبَبِ المَطَرِ"
+     ],
+     "tr": "Se cerró la carretera por la lluvia."
+    },
+    {
+     "type": "order",
+     "answer": "تُرْسَلُ الرَّسائِلُ كُلَّ صَباحٍ",
+     "tr": "Las cartas se envían cada mañana.",
+     "explain": "Pasiva de presente de أَرْسَلَ: تُرْسَلُ. Va en femenino porque الرَّسائِل es plural de cosa."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "El maṣdar",
+   "focus": "El nombre de la acción",
+   "intro": "El maṣdar es el nombre de la acción: سَفَر (el viaje, viajar), كِتابَة (la escritura), دِراسَة (el estudio). A menudo sustituye a أَنْ + verbo: أُريدُ أَنْ أُسافِرَ = أُريدُ السَّفَرَ. Las formas derivadas tienen moldes fijos. II, تَفْعيل (تَعْليم). III, مُفاعَلَة (مُساعَدَة). IV, إِفْعال (إِرْسال). V, تَفَعُّل (تَعَلُّم). VIII, اِفْتِعال (اِجْتِماع). X, اِسْتِفْعال (اِسْتِعْمال).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "تَعْليم",
+       "enseñanza"
+      ],
+      [
+       "مُساعَدَة",
+       "ayuda"
+      ],
+      [
+       "إِرْسال",
+       "envío"
+      ],
+      [
+       "تَعَلُّم",
+       "aprendizaje"
+      ],
+      [
+       "اِجْتِماع",
+       "reunión"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué frase significa lo mismo que «أُحِبُّ أَنْ أَقْرَأَ»?",
+     "options": [
+      "أُحِبُّ القِراءَةَ",
+      "أُحِبُّ القارِئَ",
+      "أُحِبُّ المَقْروءَ",
+      "قَرَأْتُ ما أُحِبُّ"
+     ],
+     "answer": "أُحِبُّ القِراءَةَ",
+     "explain": "أَنْ + verbo equivale al maṣdar: القِراءَة, la lectura."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ لُغَةٍ جَديدَةٍ يَحْتاجُ إِلى وَقْتٍ.",
+     "options": [
+      "تَعَلُّمُ",
+      "تَعْليمُ",
+      "مُتَعَلِّمُ",
+      "تَعَلَّمَ"
+     ],
+     "answer": "تَعَلُّمُ",
+     "tr": "Aprender una lengua nueva lleva tiempo.",
+     "explain": "El sujeto es la acción de aprender: maṣdar de la forma V, تَعَلُّم. تَعْليم (forma II) es «enseñanza»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el maṣdar de «اِسْتَقْبَلَ»?",
+     "options": [
+      "اِسْتِقْبال",
+      "مُسْتَقْبَل",
+      "تَقْبيل",
+      "قُبول"
+     ],
+     "answer": "اِسْتِقْبال",
+     "explain": "Forma X: molde اِسْتِفْعال."
+    },
+    {
+     "type": "gap",
+     "sentence": "بَعْدَ ___ مِنَ العَمَلِ، ذَهَبْتُ إِلى البَحْرِ.",
+     "options": [
+      "الخُروجِ",
+      "خَرَجْتُ",
+      "أَخْرُجُ",
+      "المَخْرَجِ"
+     ],
+     "answer": "الخُروجِ",
+     "tr": "Al salir del trabajo, fui a la playa.",
+     "explain": "Tras بَعْدَ puede ir un maṣdar en genitivo (بَعْدَ الخُروجِ) o أَنْ + verbo (بَعْدَ أَنْ خَرَجْتُ)."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué molde tiene «إِرْسال»?",
+     "options": [
+      "forma IV, إِفْعال",
+      "forma II, تَفْعيل",
+      "forma X, اِسْتِفْعال",
+      "forma I, فِعال"
+     ],
+     "answer": "forma IV, إِفْعال",
+     "explain": "أَرْسَلَ es forma IV, y su maṣdar sigue el molde إِفْعال."
+    },
+    {
+     "type": "listen",
+     "answer": "الدُّخولُ مَمْنوعٌ بَعْدَ السّاعَةِ العاشِرَةِ",
+     "options": [
+      "الدُّخولُ مَمْنوعٌ بَعْدَ السّاعَةِ العاشِرَةِ",
+      "الخُروجُ مَمْنوعٌ بَعْدَ السّاعَةِ العاشِرَةِ",
+      "الدُّخولُ مَسْموحٌ بَعْدَ السّاعَةِ العاشِرَةِ",
+      "الدُّخولُ مَمْنوعٌ قَبْلَ السّاعَةِ العاشِرَةِ"
+     ],
+     "tr": "Prohibida la entrada después de las diez."
+    },
+    {
+     "type": "order",
+     "answer": "أُريدُ السَّفَرَ إِلى تونِسَ",
+     "tr": "Quiero viajar a Túnez.",
+     "explain": "El maṣdar السَّفَر sustituye a أَنْ أُسافِرَ."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Kāna y sus hermanas",
+   "focus": "Verbos que ponen el atributo en acusativo",
+   "intro": "Como كانَ, estos verbos ponen el atributo en acusativo y dejan el sujeto en nominativo. أَصْبَحَ (se volvió, pasó a ser), صارَ (se hizo), ما زالَ (sigue siendo), لَيْسَ (no es), ظَلَّ (permaneció). Ejemplo: صارَ الجَوُّ بارِدًا, el tiempo se ha vuelto frío.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "أَصْبَحَ",
+       "se volvió"
+      ],
+      [
+       "صارَ",
+       "se hizo"
+      ],
+      [
+       "ما زالَ",
+       "sigue siendo"
+      ],
+      [
+       "لَيْسَ",
+       "no es"
+      ],
+      [
+       "ظَلَّ",
+       "permaneció"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "أَصْبَحَ أَخي ___.",
+     "options": [
+      "طَبيبًا",
+      "طَبيبٌ",
+      "طَبيبٍ",
+      "الطَّبيبُ"
+     ],
+     "answer": "طَبيبًا",
+     "tr": "Mi hermano se ha hecho médico.",
+     "explain": "Tras أَصْبَحَ el atributo va en acusativo: طَبيبًا."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَيْسَتِ المَسافَةُ ___.",
+     "options": [
+      "بَعيدَةً",
+      "بَعيدَةٌ",
+      "بَعيدٌ",
+      "البَعيدَةُ"
+     ],
+     "answer": "بَعيدَةً",
+     "tr": "No queda lejos (la distancia no es grande).",
+     "explain": "لَيْسَ funciona como كانَ: atributo en acusativo, بَعيدَةً, en femenino como المَسافَة."
+    },
+    {
+     "type": "choice",
+     "prompt": "«ما زالَ المَحَلُّ مَفْتوحًا» significa…",
+     "options": [
+      "La tienda sigue abierta.",
+      "La tienda ya no está abierta.",
+      "La tienda no ha abierto.",
+      "La tienda abrió."
+     ],
+     "answer": "La tienda sigue abierta.",
+     "explain": "ما زالَ + atributo en acusativo: sigue siendo, sigue estando."
+    },
+    {
+     "type": "gap",
+     "sentence": "صارَ الجَوُّ ___ في الخَريفِ.",
+     "options": [
+      "بارِدًا",
+      "بارِدٌ",
+      "بَرْدٌ",
+      "بارِدَةً"
+     ],
+     "answer": "بارِدًا",
+     "tr": "En otoño el tiempo se vuelve frío.",
+     "explain": "صارَ + atributo en acusativo y en masculino, como الجَوّ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué frase es correcta?",
+     "options": [
+      "ظَلَّ الطِّفْلُ نائِمًا",
+      "ظَلَّ الطِّفْلَ نائِمٌ",
+      "ظَلَّ الطِّفْلُ نائِمٌ",
+      "ظَلَّ طِفْلٌ النّائِمَ"
+     ],
+     "answer": "ظَلَّ الطِّفْلُ نائِمًا",
+     "explain": "Sujeto en nominativo (الطِّفْلُ) y atributo en acusativo (نائِمًا): el niño siguió dormido."
+    },
+    {
+     "type": "listen",
+     "answer": "أَصْبَحَتِ المَدينَةُ أَكْبَرَ مِنْ قَبْلُ",
+     "options": [
+      "أَصْبَحَتِ المَدينَةُ أَكْبَرَ مِنْ قَبْلُ",
+      "كانَتِ المَدينَةُ أَكْبَرَ مِنْ قَبْلُ",
+      "أَصْبَحَتِ المَدينَةُ أَصْغَرَ مِنْ قَبْلُ",
+      "ما زالَتِ المَدينَةُ صَغيرَةً"
+     ],
+     "tr": "La ciudad se ha hecho más grande que antes."
+    },
+    {
+     "type": "order",
+     "answer": "لَيْسَ الطَّريقُ طَويلًا",
+     "tr": "El camino no es largo.",
+     "explain": "لَيْسَ + sujeto en nominativo + atributo en acusativo."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Inna y sus hermanas",
+   "focus": "Partículas que ponen el sujeto en acusativo",
+   "intro": "إِنَّ y sus hermanas hacen lo contrario que كانَ: ponen el sujeto en acusativo y dejan el predicado en nominativo. إِنَّ (en verdad; tras قالَ, «que»), أَنَّ (que), لٰكِنَّ (pero), لِأَنَّ (porque), كَأَنَّ (como si), لَعَلَّ (quizá). Ejemplo: إِنَّ الجَوَّ جَميلٌ. Con un pronombre se unen a él: إِنَّهُ, لِأَنَّني, لٰكِنَّها.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "إِنَّ",
+       "que (tras قالَ)"
+      ],
+      [
+       "أَنَّ",
+       "que"
+      ],
+      [
+       "لٰكِنَّ",
+       "pero"
+      ],
+      [
+       "كَأَنَّ",
+       "como si"
+      ],
+      [
+       "لَعَلَّ",
+       "quizá"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "عَرَفْتُ أَنَّ ___ مَريضٌ.",
+     "options": [
+      "المُديرَ",
+      "المُديرُ",
+      "المُديرِ",
+      "مُديرٌ"
+     ],
+     "answer": "المُديرَ",
+     "tr": "Me enteré de que el director está enfermo.",
+     "explain": "Tras أَنَّ el sujeto va en acusativo: المُديرَ. El predicado (مَريضٌ) sigue en nominativo."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَمْ أَخْرُجْ لِأَنَّ ___ كانَ بارِدًا.",
+     "options": [
+      "الجَوَّ",
+      "الجَوُّ",
+      "الجَوِّ",
+      "جَوٌّ"
+     ],
+     "answer": "الجَوَّ",
+     "tr": "No salí porque hacía frío.",
+     "explain": "لِأَنَّ pone el sujeto en acusativo: الجَوَّ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «porque estoy cansado»?",
+     "options": [
+      "لِأَنَّني مُتْعَبٌ",
+      "لِأَنَّ أَنا مُتْعَبٌ",
+      "لِأَنَّني مُتْعَبًا",
+      "لِأَنْ أَنا مُتْعَبٌ"
+     ],
+     "answer": "لِأَنَّني مُتْعَبٌ",
+     "explain": "Con pronombre, أَنَّ se une a él: لِأَنَّني. El predicado va en nominativo."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "Habla como si lo supiera todo.",
+      "Habla porque lo sabe todo.",
+      "Habla, pero no sabe nada.",
+      "Quizá lo sepa todo."
+     ],
+     "answer": "Habla como si lo supiera todo.",
+     "sentence": "يَتَكَلَّمُ كَأَنَّهُ يَعْرِفُ كُلَّ شَيْءٍ.",
+     "explain": "كَأَنَّ: como si."
+    },
+    {
+     "type": "gap",
+     "sentence": "قالَ ___ سَيَتَأَخَّرُ قَليلًا.",
+     "options": [
+      "إِنَّهُ",
+      "أَنَّهُ",
+      "لِأَنَّهُ",
+      "لٰكِنَّهُ"
+     ],
+     "answer": "إِنَّهُ",
+     "tr": "Dijo que llegaría un poco tarde.",
+     "explain": "Tras قالَ se usa إِنَّ, no أَنَّ: قالَ إِنَّهُ."
+    },
+    {
+     "type": "listen",
+     "answer": "لَعَلَّ الطَّقْسَ يَكونُ أَفْضَلَ غَدًا",
+     "options": [
+      "لَعَلَّ الطَّقْسَ يَكونُ أَفْضَلَ غَدًا",
+      "إِنَّ الطَّقْسَ سَيَكونُ أَفْضَلَ غَدًا",
+      "لَيْتَ الطَّقْسَ يَكونُ أَفْضَلَ غَدًا",
+      "لَعَلَّ الطَّقْسَ كانَ أَفْضَلَ أَمْسِ"
+     ],
+     "tr": "Quizá mañana haga mejor tiempo."
+    },
+    {
+     "type": "order",
+     "answer": "أَظُنُّ أَنَّ المَتْحَفَ مُغْلَقٌ اليَوْمَ",
+     "tr": "Creo que el museo está cerrado hoy.",
+     "explain": "أَنَّ + sujeto en acusativo (المَتْحَفَ) + predicado en nominativo (مُغْلَقٌ)."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Lectura: una noche sin luz en la medina",
+   "focus": "Lectura y comprensión",
+   "intro": "Layla llega a Túnez a estudiar y alquila una habitación en la medina. Palabras nuevas: الظلام (la oscuridad), شمعة (vela), تحمل (lleva en las manos). Este texto va sin vocales, como un periódico. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+   "lines": [
+    [
+     "وصلت ليلى إلى تونس في الخريف لتدرس التاريخ، واستأجرت غرفة صغيرة في المدينة العتيقة.",
+     ""
+    ],
+    [
+     "يقال إن البيت بني في القرن التاسع عشر، وإن تاجرا غنيا كان يسكن فيه.",
+     ""
+    ],
+    [
+     "في الليلة الأولى انقطعت الكهرباء في الحي كله، وظلت ليلى ساعة كاملة في الظلام.",
+     ""
+    ],
+    [
+     "ثم سمعت صوتا على الباب: كانت جارتها، السيدة فاطمة، تحمل شمعة وكأسين من الشاي.",
+     ""
+    ],
+    [
+     "تبادلتا الحديث حتى الصباح، وعرفت ليلى أن جارتها كانت تعمل في المتحف الذي تدرس فيه.",
+     ""
+    ],
+    [
+     "منذ تلك الليلة أصبحت الجارتان صديقتين، وصارت فاطمة تستقبل ليلى في بيتها كل يوم جمعة.",
+     ""
+    ],
+    [
+     "تقول ليلى إن تعلم اللغة في الكتب مفيد، لكن الحديث مع الناس هو الذي علمها كل شيء.",
+     ""
+    ]
+   ],
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "لماذا جاءت ليلى إلى تونس؟",
+     "options": [
+      "لتدرس التاريخ",
+      "لتعمل في المتحف",
+      "لتزور جارتها"
+     ],
+     "answer": "لتدرس التاريخ",
+     "tr": "¿Para qué vino Layla a Túnez?",
+     "explain": "لتدرس التاريخ: para estudiar historia. لِـ + subjuntivo expresa finalidad."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا يقال عن البيت؟",
+     "options": [
+      "إنه بني في القرن التاسع عشر",
+      "إنه بيت السيدة فاطمة",
+      "إنه بيت جديد"
+     ],
+     "answer": "إنه بني في القرن التاسع عشر",
+     "tr": "¿Qué se dice de la casa?",
+     "explain": "يقال إن البيت بني في القرن التاسع عشر: se dice que la casa se construyó en el siglo XIX."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا انقطع في الليلة الأولى؟",
+     "options": [
+      "الكهرباء",
+      "الماء",
+      "الطريق"
+     ],
+     "answer": "الكهرباء",
+     "tr": "¿Qué se cortó la primera noche?",
+     "explain": "انقطعت الكهرباء: se cortó la luz. Forma VII, sin agente."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا كانت تحمل فاطمة؟",
+     "options": [
+      "شمعة وكأسين من الشاي",
+      "مفتاح البيت",
+      "كتابا عن تونس"
+     ],
+     "answer": "شمعة وكأسين من الشاي",
+     "tr": "¿Qué llevaba Fátima?",
+     "explain": "تحمل شمعة وكأسين من الشاي: llevaba una vela y dos vasos de té. كأسين es dual."
+    },
+    {
+     "type": "choice",
+     "prompt": "أين كانت فاطمة تعمل؟",
+     "options": [
+      "في المتحف",
+      "في المدرسة",
+      "في السوق"
+     ],
+     "answer": "في المتحف",
+     "tr": "¿Dónde trabajaba Fátima?",
+     "explain": "كانت تعمل في المتحف الذي تدرس فيه: trabajaba en el museo donde estudia Layla."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا تقول ليلى عن تعلم اللغة؟",
+     "options": [
+      "الحديث مع الناس علمها أكثر من الكتب",
+      "الكتب أهم من الحديث مع الناس",
+      "تعلم اللغة صعب جدا"
+     ],
+     "answer": "الحديث مع الناس علمها أكثر من الكتب",
+     "tr": "¿Qué dice Layla sobre aprender la lengua?",
+     "explain": "Los libros son útiles, pero quien le enseñó todo fue hablar con la gente."
+    },
+    {
+     "type": "spot",
+     "prompt": "Toca en el texto la palabra que significa «se cortó».",
+     "answer": "انقطعت",
+     "explain": "انقطعت: forma VII de ق-ط-ع, en femenino porque الكهرباء lo es."
+    },
+    {
+     "type": "spot",
+     "prompt": "Toca en el texto la palabra que significa «recibe».",
+     "answer": "تستقبل",
+     "explain": "تستقبل: forma X de ق-ب-ل, «recibir a alguien»."
+    }
+   ]
+  }
+ ]
+}

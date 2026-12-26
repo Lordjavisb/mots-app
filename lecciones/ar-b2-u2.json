@@ -1,0 +1,812 @@
+{
+ "id": "ar-b2-u2",
+ "lang": "ar",
+ "level": "B2",
+ "title": "Opinar y argumentar",
+ "description": "Dar tu opinión, enlazar argumentos, el superlativo, los números hasta mil, el imperativo y la lengua de la prensa.",
+ "region": "Mascate",
+ "theme": "mer",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Dar tu opinión",
+   "focus": "Creer, opinar, estar o no de acuerdo",
+   "intro": "Para opinar: أَعْتَقِدُ أَنَّ (creo que), أَظُنُّ أَنَّ (me parece que), أَرى أَنَّ (considero que), في رَأْيي (en mi opinión), مِنْ وِجْهَةِ نَظَري (desde mi punto de vista). Para matizar: رُبَّما (quizá), بِالتَّأْكيدِ (sin duda), لا شَكَّ أَنَّ (no hay duda de que). Para responder: عِنْدَكَ حَقٌّ (tienes razón), لا أُوافِقُكَ الرَّأْيَ (no comparto tu opinión).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "في رَأْيي",
+       "en mi opinión"
+      ],
+      [
+       "أَعْتَقِدُ أَنَّ",
+       "creo que"
+      ],
+      [
+       "رُبَّما",
+       "quizá"
+      ],
+      [
+       "بِالتَّأْكيدِ",
+       "sin duda"
+      ],
+      [
+       "عِنْدَكَ حَقٌّ",
+       "tienes razón"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "___ أَنَّ السَّفَرَ بِالقِطارِ أَفْضَلُ.",
+     "options": [
+      "أَعْتَقِدُ",
+      "في رَأْيي",
+      "رُبَّما",
+      "بِالتَّأْكيدِ"
+     ],
+     "answer": "أَعْتَقِدُ",
+     "tr": "Creo que viajar en tren es mejor.",
+     "explain": "Solo un verbo lleva detrás أَنَّ: أَعْتَقِدُ أَنَّ. في رَأْيي va sin أَنَّ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué frase expresa desacuerdo?",
+     "options": [
+      "لا أُوافِقُكَ الرَّأْيَ",
+      "أَنا مَعَكَ",
+      "هٰذا صَحيحٌ",
+      "عِنْدَكَ حَقٌّ"
+     ],
+     "answer": "لا أُوافِقُكَ الرَّأْيَ",
+     "explain": "لا أُوافِقُكَ الرَّأْيَ: no comparto tu opinión. أَنا مَعَكَ es «estoy contigo»."
+    },
+    {
+     "type": "gap",
+     "sentence": "في رَأْيي، ___ أَجْمَلُ مِنَ الشِّتاءِ.",
+     "options": [
+      "الصَّيْفُ",
+      "الصَّيْفَ",
+      "الصَّيْفِ",
+      "صَيْفًا"
+     ],
+     "answer": "الصَّيْفُ",
+     "tr": "En mi opinión, el verano es más bonito que el invierno.",
+     "explain": "في رَأْيي no cambia nada: el sujeto sigue en nominativo. Con أَنَّ iría en acusativo."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «no hay duda de que es difícil»?",
+     "options": [
+      "لا شَكَّ أَنَّهُ صَعْبٌ",
+      "لا شَكٌّ أَنَّهُ صَعْبٌ",
+      "لَيْسَ شَكًّا أَنَّهُ صَعْبٌ",
+      "لا شَكَّ هُوَ صَعْبًا"
+     ],
+     "answer": "لا شَكَّ أَنَّهُ صَعْبٌ",
+     "explain": "لا شَكَّ (sin tanwīn, con la لا que niega toda una clase) + أَنَّ + pronombre + predicado en nominativo."
+    },
+    {
+     "type": "listen",
+     "answer": "مِنْ وِجْهَةِ نَظَري، المَشْروعُ مُفيدٌ",
+     "options": [
+      "مِنْ وِجْهَةِ نَظَري، المَشْروعُ مُفيدٌ",
+      "مِنْ وِجْهَةِ نَظَرِهِ، المَشْروعُ مُفيدٌ",
+      "في رَأْيي، المَشْروعُ غَيْرُ مُفيدٍ",
+      "مِنْ وِجْهَةِ نَظَري، المَشْروعُ صَعْبٌ"
+     ],
+     "tr": "Desde mi punto de vista, el proyecto es útil."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "Tienes razón, pero el problema es mayor.",
+      "No tienes razón: el problema es mayor.",
+      "Tienes un problema mayor.",
+      "Tienes razón y el problema es pequeño."
+     ],
+     "answer": "Tienes razón, pero el problema es mayor.",
+     "sentence": "عِنْدَكَ حَقٌّ، لٰكِنَّ المُشْكِلَةَ أَكْبَرُ.",
+     "explain": "عِنْدَكَ حَقٌّ: tienes razón. لٰكِنَّ pone el sujeto en acusativo: المُشْكِلَةَ."
+    },
+    {
+     "type": "order",
+     "answer": "أَظُنُّ أَنَّكَ عَلى حَقٍّ",
+     "tr": "Me parece que tienes razón.",
+     "explain": "عَلى حَقٍّ: tener razón. أَنَّ + ـكَ."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Enlazar argumentos",
+   "focus": "Por eso, sin embargo, además, a pesar de",
+   "intro": "Para encadenar ideas: لِذٰلِكَ (por eso), مَعَ ذٰلِكَ (sin embargo), بِالإِضافَةِ إِلى (además de), عَلى الرَّغْمِ مِنْ (a pesar de), بَيْنَما (mientras que), أَمّا … فَـ (en cuanto a…). أَمّا siempre pide فَـ en la segunda parte: أَمّا أَنا فَأُفَضِّلُ البَحْرَ (yo, en cambio, prefiero el mar).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "لِذٰلِكَ",
+       "por eso"
+      ],
+      [
+       "مَعَ ذٰلِكَ",
+       "sin embargo"
+      ],
+      [
+       "بِالإِضافَةِ إِلى",
+       "además de"
+      ],
+      [
+       "عَلى الرَّغْمِ مِنْ",
+       "a pesar de"
+      ],
+      [
+       "بَيْنَما",
+       "mientras que"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "كانَ الجَوُّ حارًّا، ___ بَقينا في البَيْتِ.",
+     "options": [
+      "لِذٰلِكَ",
+      "مَعَ ذٰلِكَ",
+      "بَيْنَما",
+      "عَلى الرَّغْمِ مِنْ"
+     ],
+     "answer": "لِذٰلِكَ",
+     "tr": "Hacía calor; por eso nos quedamos en casa.",
+     "explain": "Consecuencia: لِذٰلِكَ."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ المَطَرِ، خَرَجْنا إِلى السّوقِ.",
+     "options": [
+      "عَلى الرَّغْمِ مِنَ",
+      "لِذٰلِكَ",
+      "بَيْنَما",
+      "أَمّا"
+     ],
+     "answer": "عَلى الرَّغْمِ مِنَ",
+     "tr": "A pesar de la lluvia, salimos al mercado.",
+     "explain": "عَلى الرَّغْمِ مِنْ + nombre en genitivo. Ante el artículo, مِنْ pasa a مِنَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué falta en «أَمّا أَخي … يُحِبُّ الجِبالَ»?",
+     "options": [
+      "فَـ",
+      "وَ",
+      "ثُمَّ",
+      "لِـ"
+     ],
+     "answer": "فَـ",
+     "explain": "أَمّا siempre pide فَـ: أَمّا أَخي فَيُحِبُّ الجِبالَ, a mi hermano, en cambio, le gustan las montañas."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "A mi padre le gusta el café, mientras que mi madre prefiere el té.",
+      "Mi padre bebe café mientras mi madre prepara té.",
+      "A mi padre le gustan el café y el té.",
+      "Mi madre prefiere el café al té."
+     ],
+     "answer": "A mi padre le gusta el café, mientras que mi madre prefiere el té.",
+     "sentence": "يُحِبُّ أَبي القَهْوَةَ، بَيْنَما تُفَضِّلُ أُمّي الشّايَ.",
+     "explain": "بَيْنَما contrapone dos cosas: mientras que."
+    },
+    {
+     "type": "gap",
+     "sentence": "دَرَسَ كَثيرًا، ___ لَمْ يَنْجَحْ.",
+     "options": [
+      "وَمَعَ ذٰلِكَ",
+      "لِذٰلِكَ",
+      "بِالإِضافَةِ إِلى",
+      "لِأَنَّ"
+     ],
+     "answer": "وَمَعَ ذٰلِكَ",
+     "tr": "Estudió mucho y, sin embargo, no aprobó.",
+     "explain": "Contraste con lo esperado: مَعَ ذٰلِكَ, sin embargo."
+    },
+    {
+     "type": "listen",
+     "answer": "بِالإِضافَةِ إِلى العَرَبِيَّةِ، يَتَكَلَّمُ الفَرَنْسِيَّةَ",
+     "options": [
+      "بِالإِضافَةِ إِلى العَرَبِيَّةِ، يَتَكَلَّمُ الفَرَنْسِيَّةَ",
+      "بِالإِضافَةِ إِلى الفَرَنْسِيَّةِ، يَتَكَلَّمُ العَرَبِيَّةَ",
+      "عَلى الرَّغْمِ مِنَ العَرَبِيَّةِ، يَتَكَلَّمُ الفَرَنْسِيَّةَ",
+      "يَتَكَلَّمُ العَرَبِيَّةَ وَلا يَتَكَلَّمُ الفَرَنْسِيَّةَ"
+     ],
+     "tr": "Además de árabe, habla francés."
+    },
+    {
+     "type": "order",
+     "answer": "لَمْ أَنَمْ جَيِّدًا لِذٰلِكَ أَنا مُتْعَبٌ",
+     "tr": "No he dormido bien, por eso estoy cansado.",
+     "explain": "لَمْ أَنَمْ: negación del pasado de نامَ (lam + apocopado). لِذٰلِكَ introduce la consecuencia."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "El más grande: el superlativo",
+   "focus": "Decir cuál es el más grande, el mejor, el primero",
+   "intro": "El molde أَفْعَل sirve para «más que» (أَكْبَرُ مِنْ) y para «el más». Con un nombre indefinido en genitivo detrás: أَكْبَرُ مَدينَةٍ (la ciudad más grande). O con artículo: الأَكْبَرُ. Con un nombre femenino definido a veces se usa el femenino فُعْلى: الكُبْرى, الصُّغْرى, الأُولى. Los colores ya usan el molde أَفْعَل (أَحْمَرُ, rojo), así que «más rojo» se dice أَكْثَرُ احْمِرارًا.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "أَكْبَرُ",
+       "el mayor"
+      ],
+      [
+       "أَفْضَلُ",
+       "mejor"
+      ],
+      [
+       "أَكْثَرُ",
+       "más (cantidad)"
+      ],
+      [
+       "أَقَلُّ",
+       "menos"
+      ],
+      [
+       "الكُبْرى",
+       "la mayor (f.)"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "مَسْقَطُ ___ مَدينَةٍ في عُمانَ.",
+     "options": [
+      "أَكْبَرُ",
+      "الأَكْبَرُ",
+      "كَبيرَةُ",
+      "أَكْبَرَ مِنْ"
+     ],
+     "answer": "أَكْبَرُ",
+     "tr": "Mascate es la ciudad más grande de Omán.",
+     "explain": "أَكْبَرُ + nombre indefinido en genitivo: أَكْبَرُ مَدينَةٍ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «أَفْضَلُ مَطْعَمٍ في الحَيِّ»?",
+     "options": [
+      "el mejor restaurante del barrio",
+      "un restaurante mejor que el del barrio",
+      "el restaurante del barrio es bueno",
+      "el restaurante más grande del barrio"
+     ],
+     "answer": "el mejor restaurante del barrio",
+     "explain": "أَفْضَلُ + nombre indefinido en genitivo: el mejor."
+    },
+    {
+     "type": "gap",
+     "sentence": "هٰذِهِ هِيَ المَرَّةُ ___ الَّتي أَزورُ فيها عُمانَ.",
+     "options": [
+      "الأُولى",
+      "الأَوَّلُ",
+      "أَوَّلُ",
+      "أُولى"
+     ],
+     "answer": "الأُولى",
+     "tr": "Es la primera vez que visito Omán.",
+     "explain": "Con un nombre femenino definido (المَرَّة), el femenino de أَوَّل con artículo: الأُولى."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «más importante que»?",
+     "options": [
+      "أَهَمُّ مِنْ",
+      "مُهِمٌّ مِنْ",
+      "أَكْثَرُ مُهِمٍّ",
+      "الأَهَمُّ مِنْ"
+     ],
+     "answer": "أَهَمُّ مِنْ",
+     "explain": "أَهَمّ viene de la raíz ه-م-م: las dos últimas radicales iguales se juntan con shadda."
+    },
+    {
+     "type": "choice",
+     "prompt": "«Más rojo» no se dice *أَحْمَرُ مِنْ, porque أَحْمَرُ ya es el color. ¿Qué se dice?",
+     "options": [
+      "أَكْثَرُ احْمِرارًا",
+      "أَحْمَرُ أَكْثَرَ",
+      "حُمْرٌ مِنْ",
+      "الأَحْمَرُ"
+     ],
+     "answer": "أَكْثَرُ احْمِرارًا",
+     "explain": "أَكْثَرُ + maṣdar en acusativo: más en cuanto a rojez."
+    },
+    {
+     "type": "listen",
+     "answer": "هٰذا أَطْوَلُ يَوْمٍ في السَّنَةِ",
+     "options": [
+      "هٰذا أَطْوَلُ يَوْمٍ في السَّنَةِ",
+      "هٰذا أَقْصَرُ يَوْمٍ في السَّنَةِ",
+      "هٰذا يَوْمٌ طَويلٌ في السَّنَةِ",
+      "هٰذِهِ أَطْوَلُ لَيْلَةٍ في السَّنَةِ"
+     ],
+     "tr": "Este es el día más largo del año."
+    },
+    {
+     "type": "order",
+     "answer": "هٰذا أَقَلُّ سِعْرٍ في السّوقِ",
+     "tr": "Este es el precio más bajo del mercado.",
+     "explain": "أَقَلُّ + nombre indefinido en genitivo."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Números del 11 al 1000",
+   "focus": "Contar cosas más allá de diez",
+   "intro": "Del 11 al 19 el número no se declina y el nombre va en acusativo singular: أَحَدَ عَشَرَ كِتابًا. De 13 a 19, la primera parte lleva la polaridad inversa del nombre, como del 3 al 10: ثَلاثَةَ عَشَرَ رَجُلًا, ثَلاثَ عَشْرَةَ امْرَأَةً. Las decenas (عِشْرونَ, ثَلاثونَ…) no cambian de género y también llevan el nombre en acusativo singular: عِشْرونَ سَنَةً. Como sujeto terminan en ـونَ y en los demás casos en ـينَ. مِئَة (cien) y أَلْف (mil) llevan el nombre en genitivo singular: مِئَةُ رِيالٍ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "أَحَدَ عَشَرَ",
+       "11"
+      ],
+      [
+       "عِشْرونَ",
+       "20"
+      ],
+      [
+       "خَمْسونَ",
+       "50"
+      ],
+      [
+       "مِئَة",
+       "100"
+      ],
+      [
+       "أَلْف",
+       "1000"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "في الصَّفِّ خَمْسَةَ عَشَرَ ___.",
+     "options": [
+      "طالِبًا",
+      "طالِبٌ",
+      "طُلّابٌ",
+      "طالِبٍ"
+     ],
+     "answer": "طالِبًا",
+     "tr": "En la clase hay quince alumnos.",
+     "explain": "De 11 a 99, el nombre contado va en acusativo singular: طالِبًا."
+    },
+    {
+     "type": "gap",
+     "sentence": "دَفَعْتُ مِئَةَ ___.",
+     "options": [
+      "رِيالٍ",
+      "رِيالًا",
+      "رِيالاتٍ",
+      "رِيالٌ"
+     ],
+     "answer": "رِيالٍ",
+     "tr": "Pagué cien riales.",
+     "explain": "Con مِئَة y أَلْف, el nombre va en genitivo singular: مِئَةَ رِيالٍ. El rial es la moneda de Omán."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «treinta años»?",
+     "options": [
+      "ثَلاثونَ سَنَةً",
+      "ثَلاثونَ سَنَواتٍ",
+      "ثَلاثُ سَنَواتٍ",
+      "ثَلاثينَ سَنَةٌ"
+     ],
+     "answer": "ثَلاثونَ سَنَةً",
+     "explain": "Decena + nombre en acusativo singular: ثَلاثونَ سَنَةً. ثَلاثُ سَنَواتٍ es «tres años»."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es correcto para «trece chicas»?",
+     "options": [
+      "ثَلاثَ عَشْرَةَ بِنْتًا",
+      "ثَلاثَةَ عَشَرَ بِنْتًا",
+      "ثَلاثَ عَشَرَ بِنْتٌ",
+      "ثَلاثَةَ عَشْرَةَ بَناتٍ"
+     ],
+     "answer": "ثَلاثَ عَشْرَةَ بِنْتًا",
+     "explain": "Con un nombre femenino, la primera parte va sin ة (polaridad inversa) y عَشْرَة lleva ة. El nombre, en acusativo singular."
+    },
+    {
+     "type": "gap",
+     "sentence": "عُمْرُ جَدّي ___ سَنَةً.",
+     "options": [
+      "ثَمانونَ",
+      "ثَمانينَ",
+      "ثَمانِيَةٌ",
+      "الثَّمانونَ"
+     ],
+     "answer": "ثَمانونَ",
+     "tr": "Mi abuelo tiene ochenta años.",
+     "explain": "La decena es el predicado, en nominativo: ثَمانونَ. Tras preposición o como objeto sería ثَمانينَ."
+    },
+    {
+     "type": "listen",
+     "answer": "اِنْتَظَرْتُ عِشْرينَ دَقيقَةً",
+     "options": [
+      "اِنْتَظَرْتُ عِشْرينَ دَقيقَةً",
+      "اِنْتَظَرْتُ عَشْرَ دَقائِقَ",
+      "اِنْتَظَرْتُ ثَلاثينَ دَقيقَةً",
+      "اِنْتَظَرْتُ عِشْرينَ ساعَةً"
+     ],
+     "tr": "Esperé veinte minutos."
+    },
+    {
+     "type": "order",
+     "answer": "في المَكْتَبَةِ أَلْفُ كِتابٍ",
+     "tr": "En la biblioteca hay mil libros.",
+     "explain": "أَلْف + nombre en genitivo singular: أَلْفُ كِتابٍ."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "El imperativo y la prohibición",
+   "focus": "Pedir y prohibir",
+   "intro": "El imperativo sale del presente sin el prefijo: تَكْتُبُ → اُكْتُبْ (escribe), تَجْلِسُ → اِجْلِسْ (siéntate), تَفْتَحُ → اِفْتَحْ (abre). Como no se puede empezar con consonante sin vocal, se añade una alif de apoyo (اُ o اِ). A una mujer: اُكْتُبي; a varios: اُكْتُبوا. Las formas derivadas: ساعِدْني (ayúdame), أَرْسِلْ (envía). «Ven» es تَعالَ. La prohibición es لا + presente apocopado: لا تَكْتُبْ, لا تَتَأَخَّرْ, لا تَنْسَوْا.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "اُكْتُبْ",
+       "escribe"
+      ],
+      [
+       "اِجْلِسْ",
+       "siéntate"
+      ],
+      [
+       "اِفْتَحْ",
+       "abre"
+      ],
+      [
+       "تَعالَ",
+       "ven"
+      ],
+      [
+       "لا تَتَأَخَّرْ",
+       "no te retrases"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "___ البابَ مِنْ فَضْلِكَ.",
+     "options": [
+      "اِفْتَحِ",
+      "تَفْتَحُ",
+      "فَتَحَ",
+      "مَفْتوحٌ"
+     ],
+     "answer": "اِفْتَحِ",
+     "tr": "Abre la puerta, por favor.",
+     "explain": "Imperativo de تَفْتَحُ: اِفْتَحْ. Ante el artículo la sukūn pasa a kasra: اِفْتَحِ البابَ."
+    },
+    {
+     "type": "gap",
+     "sentence": "يا سارَةُ، ___ هُنا.",
+     "options": [
+      "اِجْلِسي",
+      "اِجْلِسْ",
+      "تَجْلِسينَ",
+      "اِجْلِسوا"
+     ],
+     "answer": "اِجْلِسي",
+     "tr": "Sara, siéntate aquí.",
+     "explain": "A una mujer, el imperativo termina en ـي: اِجْلِسي."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «no olvidéis vuestras llaves»?",
+     "options": [
+      "لا تَنْسَوْا مَفاتيحَكُمْ",
+      "لا تَنْسى مَفاتيحَكُمْ",
+      "لا تَنْسَوْنَ مَفاتيحَكُمْ",
+      "لا نَسيتُمْ مَفاتيحَكُمْ"
+     ],
+     "answer": "لا تَنْسَوْا مَفاتيحَكُمْ",
+     "explain": "Prohibición a varios: لا + presente sin la ن final, تَنْسَوْا."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «ساعِدْني»?",
+     "options": [
+      "Ayúdame",
+      "Me ayudó",
+      "Me ayuda",
+      "Mi ayudante"
+     ],
+     "answer": "Ayúdame",
+     "explain": "Imperativo de la forma III (تُساعِدُ → ساعِدْ) + ـني, «me»."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ مَعَنا إِلى البَحْرِ!",
+     "options": [
+      "تَعالَ",
+      "جاءَ",
+      "يَأْتي",
+      "تَأْتي"
+     ],
+     "answer": "تَعالَ",
+     "tr": "¡Ven con nosotros a la playa!",
+     "explain": "«Ven» tiene forma propia: تَعالَ (a una mujer, تَعالَيْ)."
+    },
+    {
+     "type": "listen",
+     "answer": "لا تَتَكَلَّمْ بِصَوْتٍ عالٍ",
+     "options": [
+      "لا تَتَكَلَّمْ بِصَوْتٍ عالٍ",
+      "تَكَلَّمْ بِصَوْتٍ عالٍ",
+      "لا تَتَكَلَّمي بِصَوْتٍ عالٍ",
+      "لا يَتَكَلَّمُ بِصَوْتٍ عالٍ"
+     ],
+     "tr": "No hables alto."
+    },
+    {
+     "type": "order",
+     "answer": "أَرْسِلْ لي الصّورَةَ مِنْ فَضْلِكَ",
+     "tr": "Mándame la foto, por favor.",
+     "explain": "Imperativo de la forma IV: أَرْسِلْ, con hamza y fatha."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Leer la prensa",
+   "focus": "Las fórmulas de las noticias",
+   "intro": "La prensa usa fórmulas fijas: أَعْلَنَ أَنَّ (anunció que), أَفادَ مَصْدَرٌ بِأَنَّ (una fuente informó de que), وَفْقًا لِـ (según), أَشارَ إِلى أَنَّ (señaló que), صَرَّحَ بِأَنَّ (declaró que), اِرْتَفَعَتِ الأَسْعارُ (subieron los precios). El verbo suele ir delante y en singular aunque el sujeto sea plural.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "أَعْلَنَ",
+       "anunció"
+      ],
+      [
+       "صَرَّحَ",
+       "declaró"
+      ],
+      [
+       "وَفْقًا لِـ",
+       "según"
+      ],
+      [
+       "مَصْدَر",
+       "fuente"
+      ],
+      [
+       "اِرْتَفَعَ",
+       "subió"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "___ الوِزارَةُ مَوْعِدَ المِهْرَجانِ.",
+     "options": [
+      "أَعْلَنَتِ",
+      "أَعْلَنَ",
+      "يُعْلِنونَ",
+      "إِعْلانُ"
+     ],
+     "answer": "أَعْلَنَتِ",
+     "tr": "El ministerio anunció la fecha del festival.",
+     "explain": "الوِزارَة es femenina: أَعْلَنَتْ, con kasra de enlace ante el artículo."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ الأَسْعارُ هٰذا الشَّهْرَ.",
+     "options": [
+      "اِرْتَفَعَتِ",
+      "اِرْتَفَعوا",
+      "رَفَعَتِ",
+      "مُرْتَفِعَةٌ"
+     ],
+     "answer": "اِرْتَفَعَتِ",
+     "tr": "Los precios subieron este mes.",
+     "explain": "الأَسْعار es plural de cosa: verbo en femenino singular, اِرْتَفَعَتْ."
+    },
+    {
+     "type": "choice",
+     "prompt": "«وَفْقًا لِمَصادِرَ رَسْمِيَّةٍ» significa…",
+     "options": [
+      "según fuentes oficiales",
+      "contra fuentes oficiales",
+      "sin fuentes oficiales",
+      "para las fuentes oficiales"
+     ],
+     "answer": "según fuentes oficiales",
+     "explain": "وَفْقًا لِـ: según. مَصادِر es el plural de مَصْدَر."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa?",
+     "options": [
+      "El director señaló que el proyecto terminará en verano.",
+      "El director terminó el proyecto en verano.",
+      "El director preguntó si el proyecto terminaría en verano.",
+      "El proyecto del director empezó en verano."
+     ],
+     "answer": "El director señaló que el proyecto terminará en verano.",
+     "sentence": "أَشارَ المُديرُ إِلى أَنَّ المَشْروعَ سَيَنْتَهي في الصَّيْفِ.",
+     "explain": "أَشارَ إِلى أَنَّ: señaló que. سَيَنْتَهي: terminará."
+    },
+    {
+     "type": "gap",
+     "sentence": "حَضَرَ ___ شَخْصٍ المُؤْتَمَرَ.",
+     "options": [
+      "أَلْفُ",
+      "أَلْفَ",
+      "أُلوفُ",
+      "أَلْفٌ"
+     ],
+     "answer": "أَلْفُ",
+     "tr": "Mil personas asistieron al congreso.",
+     "explain": "Es el sujeto de حَضَرَ: nominativo, أَلْفُ. El contado va en genitivo singular: شَخْصٍ."
+    },
+    {
+     "type": "listen",
+     "answer": "صَرَّحَ المُتَحَدِّثُ بِأَنَّ الطَّريقَ سَيُفْتَحُ غَدًا",
+     "options": [
+      "صَرَّحَ المُتَحَدِّثُ بِأَنَّ الطَّريقَ سَيُفْتَحُ غَدًا",
+      "صَرَّحَ المُتَحَدِّثُ بِأَنَّ الطَّريقَ سَيُغْلَقُ غَدًا",
+      "أَعْلَنَ المُتَحَدِّثُ أَنَّ الطَّريقَ فُتِحَ أَمْسِ",
+      "صَرَّحَ المُديرُ بِأَنَّ المَتْحَفَ سَيُفْتَحُ غَدًا"
+     ],
+     "tr": "El portavoz declaró que la carretera se abrirá mañana."
+    },
+    {
+     "type": "order",
+     "answer": "أَفادَ مَصْدَرٌ بِأَنَّ المَطارَ مُغْلَقٌ",
+     "tr": "Una fuente informó de que el aeropuerto está cerrado.",
+     "explain": "أَفادَ بِأَنَّ: informó de que. Tras أَنَّ, sujeto en acusativo: المَطارَ."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Lectura: una carta al periódico",
+   "focus": "Lectura y comprensión",
+   "intro": "Una carta imaginaria de un vecino de Mutrah, el barrio viejo junto al puerto de Mascate. Palabras nuevas: البلدية (el ayuntamiento), الزحام (los atascos), أقترح (propongo), ذاكرة (memoria). Este texto va sin vocales, como un periódico. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+   "lines": [
+    [
+     "عاش سالم كل حياته في مطرح، الحي القديم بجانب ميناء مسقط.",
+     ""
+    ],
+    [
+     "أعلنت البلدية الشهر الماضي أنه سيتم بناء طريق جديد على الشاطئ، فكتب سالم رسالة إلى الصحيفة.",
+     ""
+    ],
+    [
+     "في رأيي، الطريق مفيد، لأن الزحام أصبح أكبر مشكلة في المدينة.",
+     ""
+    ],
+    [
+     "ومع ذلك، أعتقد أن السوق القديم أهم من أي طريق.",
+     ""
+    ],
+    [
+     "على الرغم من الحر، يأتي إلى السوق كل يوم أكثر من ألف زائر، بالإضافة إلى الصيادين الذين يبيعون السمك في الصباح.",
+     ""
+    ],
+    [
+     "أما أنا فأقترح أن يبنى الطريق بعيدا عن البحر، حتى يبقى الشاطئ للناس.",
+     ""
+    ],
+    [
+     "لا تنسوا أن المدينة ليست شوارع فقط، بل هي ذاكرة أيضا.",
+     ""
+    ]
+   ],
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "أين يسكن سالم؟",
+     "options": [
+      "في مطرح، بجانب الميناء",
+      "في حي جديد بعيد عن البحر",
+      "في وسط عمان"
+     ],
+     "answer": "في مطرح، بجانب الميناء",
+     "tr": "¿Dónde vive Salem?",
+     "explain": "Vive en Mutrah, الحي القديم بجانب ميناء مسقط."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا أعلنت البلدية؟",
+     "options": [
+      "أنه سيتم بناء طريق جديد على الشاطئ",
+      "أنها ستغلق السوق القديم",
+      "أن الأسعار ارتفعت"
+     ],
+     "answer": "أنه سيتم بناء طريق جديد على الشاطئ",
+     "tr": "¿Qué anunció el ayuntamiento?",
+     "explain": "سيتم بناء طريق: se construirá una carretera. تَمَّ + maṣdar, en futuro."
+    },
+    {
+     "type": "choice",
+     "prompt": "ما أكبر مشكلة في المدينة في رأي سالم؟",
+     "options": [
+      "الزحام",
+      "الحر",
+      "السوق القديم"
+     ],
+     "answer": "الزحام",
+     "tr": "Según Salem, ¿cuál es el mayor problema de la ciudad?",
+     "explain": "الزحام أصبح أكبر مشكلة في المدينة: los atascos se han convertido en el mayor problema."
+    },
+    {
+     "type": "choice",
+     "prompt": "كم زائرا يأتي إلى السوق كل يوم؟",
+     "options": [
+      "أكثر من ألف",
+      "مئة",
+      "عشرون"
+     ],
+     "answer": "أكثر من ألف",
+     "tr": "¿Cuántos visitantes van al mercado cada día?",
+     "explain": "أكثر من ألف زائر: más de mil visitantes. Tras كَمْ, el nombre en acusativo singular: كم زائرا."
+    },
+    {
+     "type": "choice",
+     "prompt": "ماذا يقترح سالم؟",
+     "options": [
+      "أن يبنى الطريق بعيدا عن البحر",
+      "ألا يبنى أي طريق",
+      "أن يغلق السوق في الصيف"
+     ],
+     "answer": "أن يبنى الطريق بعيدا عن البحر",
+     "tr": "¿Qué propone Salem?",
+     "explain": "أقترح أن يبنى الطريق بعيدا عن البحر: propone que se construya lejos del mar, no que no se construya."
+    },
+    {
+     "type": "choice",
+     "prompt": "ما رأي سالم في الطريق؟",
+     "options": [
+      "مفيد، لكن السوق أهم",
+      "غير مفيد أبدا",
+      "أهم من السوق"
+     ],
+     "answer": "مفيد، لكن السوق أهم",
+     "tr": "¿Qué opina Salem de la carretera?",
+     "explain": "Dice que es útil (مفيد) y, sin embargo (ومع ذلك), que el mercado importa más."
+    },
+    {
+     "type": "spot",
+     "prompt": "Toca en el texto la palabra que significa «pescadores».",
+     "answer": "الصيادين",
+     "explain": "الصيادين: plural de صياد, en genitivo tras إلى."
+    },
+    {
+     "type": "spot",
+     "prompt": "Toca en el texto la palabra que significa «el mayor».",
+     "answer": "أكبر",
+     "explain": "أكبر مشكلة: el mayor problema. أَفْعَل + nombre indefinido."
+    }
+   ]
+  }
+ ]
+}
