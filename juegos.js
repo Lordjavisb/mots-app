@@ -28,11 +28,31 @@ const GAME_DEFS = {
   sopa: { name: 'Sopa de letras', desc: 'Encuentra las palabras escondidas a partir de su traducción.' },
   cruci: { name: 'Crucigrama', desc: 'Rellena la cuadrícula: las pistas son las traducciones. Sin tildes, como en los crucigramas franceses.' },
   parejas: { name: 'Parejas', desc: 'Da la vuelta a dos cartas y empareja cada palabra con su traducción.' },
-  oculta: { name: 'Palabra oculta', desc: 'Adivina la palabra oculta en seis intentos. Hay una nueva cada día.' },
+  oculta: { name: 'Palabra secreta', desc: 'Adivina la palabra secreta en seis intentos. Hay una nueva cada día.' },
   reloj: { name: 'Contrarreloj', desc: '' },
   letras: { name: 'Letras desordenadas', desc: 'Ordena las letras para formar la palabra.' },
   solar: { name: '¿Solar o lunar?', desc: 'Decide si la l del artículo ال se pronuncia o se asimila a la letra siguiente.' }
 };
+/* Menú: frase corta y pictograma de la mecánica de cada juego */
+const GAME_SHORT = {
+  cruci: 'Rellena la cuadrícula con las traducciones. Sin tildes.',
+  letras: 'Ordena las letras de la palabra.',
+  sopa: 'Busca las palabras a partir de su traducción.',
+  parejas: 'Da la vuelta a las cartas y empareja.',
+  unir: 'Elige cómo se escribe la palabra unida.',
+  solar: '¿Se pronuncia la l de \u2068ال\u2069 o se asimila?'
+};
+const GM_PICT = {
+  cruci: '<rect x="8" y="8" width="14" height="14" rx="2"/><rect x="24" y="8" width="14" height="14" rx="2" class="f"/><rect x="40" y="8" width="14" height="14" rx="2"/><rect x="24" y="24" width="14" height="14" rx="2"/><rect x="24" y="40" width="14" height="14" rx="2" class="f"/><rect x="40" y="40" width="14" height="14" rx="2"/>',
+  letras: '<g transform="rotate(-10 15 31)"><rect x="6" y="22" width="18" height="18" rx="3"/></g><rect x="23" y="20" width="18" height="18" rx="3" class="f"/><g transform="rotate(12 49 33)"><rect x="40" y="24" width="18" height="18" rx="3"/></g>',
+  reloj: '<circle cx="32" cy="35" r="20"/><path d="M32 35V22M32 35l9 6M27 9h10M32 9v6" class="l"/>',
+  oculta: '<rect x="4" y="12" width="10" height="10" rx="2" class="g"/><rect x="16" y="12" width="10" height="10" rx="2" class="y"/><rect x="28" y="12" width="10" height="10" rx="2"/><rect x="40" y="12" width="10" height="10" rx="2" class="g"/><rect x="52" y="12" width="10" height="10" rx="2"/><rect x="4" y="26" width="10" height="10" rx="2" class="g"/><rect x="16" y="26" width="10" height="10" rx="2" class="g"/><rect x="28" y="26" width="10" height="10" rx="2" class="g"/><rect x="40" y="26" width="10" height="10" rx="2" class="g"/><rect x="52" y="26" width="10" height="10" rx="2" class="g"/><rect x="4" y="40" width="10" height="10" rx="2" class="e"/><rect x="16" y="40" width="10" height="10" rx="2" class="e"/><rect x="28" y="40" width="10" height="10" rx="2" class="e"/><rect x="40" y="40" width="10" height="10" rx="2" class="e"/><rect x="52" y="40" width="10" height="10" rx="2" class="e"/>',
+  sopa: '<rect x="6" y="8" width="52" height="48" rx="5"/><rect x="11" y="25" width="42" height="12" rx="6" class="f"/><path d="M15 17h3M27 17h3M39 17h3M15 47h3M27 47h3M39 47h3M47 17h2M47 47h2" class="l"/>',
+  parejas: '<g transform="rotate(-9 22 33)"><rect x="8" y="14" width="24" height="34" rx="4"/></g><g transform="rotate(8 42 31)"><rect x="30" y="12" width="24" height="34" rx="4" class="f"/></g>',
+  unir: '<rect x="4" y="22" width="12" height="18" rx="3"/><rect x="18" y="22" width="12" height="18" rx="3"/><path d="M33 31h6l-3-3M39 31l-3 3" class="l"/><rect x="42" y="22" width="18" height="18" rx="3" class="f"/>',
+  solar: '<circle cx="24" cy="32" r="11" class="f"/><path d="M24 13v4M24 47v4M5 32h4M39 32h0M10 18l3 3M10 46l3-3" class="l"/><path d="M50 20a13 13 0 1 0 6 23a11 11 0 0 1-6-23z"/>'
+};
+const gmPict = k => `<svg class="gm-pict" viewBox="0 0 64 64" aria-hidden="true">${GM_PICT[k] || ''}</svg>`;
 function gamesFor(lang, level, src) {
   if (src === 'mine') return ['sopa', 'parejas', 'letras'];
   if (lang === 'fr') return ['cruci', 'letras', 'reloj', 'oculta', 'sopa', 'parejas'];
@@ -557,17 +577,28 @@ async function showGames() {
     note = `<p class="sub">Con las palabras de tu libreta de ${lang === 'ar' ? 'árabe' : 'francés'}: ${mine.length} guardadas${mine.length !== fit ? `, ${fit} sirven para las letras (las expresiones de varias palabras no)` : ''}.</p>`;
     GM.mine = { all: mine.length, fit };
   }
-  const list = gamesFor(lang, level, GM.src).map(k => {
+  const ks = gamesFor(lang, level, GM.src), hasDaily = ks.includes('oculta');
+  const tile = k => {
     const d = GAME_DEFS[k];
     const need = GM.src === 'mine' ? (k === 'parejas' ? GM.mine.all >= 6 : GM.mine.fit >= (k === 'sopa' ? 5 : 3)) : true;
     const best = k === 'reloj' ? (gmLoad().reloj || {})[lang + '-' + level] : null;
-    return `<li><button type="button" class="gm-card" data-gm="${k}" ${need ? '' : 'disabled'}><b>${esc(d.name)}</b><small>${esc(k === 'reloj' ? relojDesc(lang, level) : d.desc)}${best ? ` Mejor marca: ${best}.` : ''}${need ? '' : ` Necesitas al menos ${k === 'parejas' ? 6 : k === 'sopa' ? 5 : 3} palabras guardadas.`}</small></button></li>`;
-  }).join('');
+    const txt = k === 'reloj' ? relojDesc(lang, level).split(':')[0] + '.' : GAME_SHORT[k] || d.desc;
+    const meta = !need ? `Necesitas al menos ${k === 'parejas' ? 6 : k === 'sopa' ? 5 : 3} palabras` : best ? `Mejor marca: ${best}` : '';
+    return `<li><button type="button" class="gm-tile" data-gm="${k}" ${need ? '' : 'disabled'} aria-label="${esc(d.name)}. ${esc(txt)}">${gmPict(k)}<b>${esc(d.name)}</b><small>${esc(txt)}</small>${meta ? `<em>${esc(meta)}</em>` : ''}</button></li>`;
+  };
+  let daily = '';
+  if (hasDaily) {
+    const g = (gmLoad().oculta || {})[ocultaKey(lang, level)];
+    const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    const st = g && g.done ? (g.won ? `Resuelta en ${g.rows.length} intentos` : 'Hoy no salió; mañana, otra') : g && g.rows.length ? `Vas por el intento ${g.rows.length + 1} de 6` : 'Seis intentos para adivinarla';
+    daily = `<button type="button" class="gm-daily${g && g.done ? ' done' : ''}" data-gm="oculta">${gmPict('oculta')}<span class="gm-daily-txt"><small>${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</small><b>Palabra secreta</b><span>${esc(st)}</span></span><span class="gm-daily-go" aria-hidden="true">${g && g.done ? (g.won ? '✓' : '·') : 'Jugar'}</span></button>`;
+  }
+  const list = ks.filter(k => k !== 'oculta').map(tile).join('');
   const levels = L.index && L.course === lang ? L.index.levels : [];
   const pick = `<div class="gm-src" role="tablist" aria-label="Qué palabras usar">
       ${levels.map(l => `<button type="button" role="tab" class="tense" aria-selected="${GM.src !== 'mine' && l.id === level}" aria-pressed="${GM.src !== 'mine' && l.id === level}" data-gm-level="${esc(l.id)}">${esc(l.id)}</button>`).join('')}
-      <button type="button" role="tab" class="tense" aria-pressed="${GM.src === 'mine'}" aria-selected="${GM.src === 'mine'}" data-gm-level="mine">Mi libreta</button></div>`;
-  box.innerHTML = `<p class="kicker" style="margin-top:0">Elige el nivel o tus palabras</p>${pick}${note}<p class="kicker">Elige un juego</p><ul class="gm-list">${list}</ul>`;
+      <span class="gm-src-sep" aria-hidden="true"></span><button type="button" role="tab" class="tense" aria-pressed="${GM.src === 'mine'}" aria-selected="${GM.src === 'mine'}" data-gm-level="mine">Mi libreta</button></div>`;
+  box.innerHTML = `${pick}${note}${daily}<ul class="gm-grid">${list}</ul>`;
 }
 async function startGame(kind) {
   const lang = S.lang, level = gamesLevel(), src = GM.src;
@@ -754,7 +785,7 @@ function achList() {
     { id: 'libreta10', name: 'Libreta en marcha', desc: 'Guarda 10 palabras.', ok: words >= 10 },
     { id: 'libreta50', name: 'Coleccionista', desc: 'Guarda 50 palabras.', ok: words >= 50 },
     { id: 'cruci', name: 'Crucigramista', desc: 'Termina un crucigrama sin ver la solución.', ok: !!g.cruci },
-    { id: 'oculta', name: 'Palabra del día', desc: 'Acierta la palabra oculta del día.', ok: !!g.oculta },
+    { id: 'oculta', name: 'Palabra secreta', desc: 'Acierta la palabra secreta del día.', ok: !!g.oculta },
     { id: 'reloj', name: 'Contra el reloj', desc: '20 aciertos en un contrarreloj.', ok: !!g.reloj }
   ];
   /* Un logro por nivel de cada idioma */
