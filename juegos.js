@@ -219,7 +219,7 @@ function cruciHtml(st) {
   const kb = st.solved ? '' : `<div class="gm-kb" aria-label="Teclado">${['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'].map((row, i) => `<div>${[...row].map(ch => `<button type="button" data-gk="key" data-key="${ch}">${ch}</button>`).join('')}${i === 2 ? '<button type="button" class="wide" data-gk="key" data-key="⌫" aria-label="Borrar">⌫</button>' : ''}</div>`).join('')}</div>`;
   return `<div class="cw-grid" style="--w:${st.W}">${grid}</div>
     <div class="cw-foot"><p class="cw-bar">${st.solved ? (st.gaveUp ? 'Solución del crucigrama.' : '¡Crucigrama completo!') : clue(w)}</p>${kb}</div>
-    ${st.solved ? '' : `<div class="gm-row"><button type="button" class="btn-ghost" data-gk="cwcheck">Comprobar</button><button type="button" class="btn-link" data-gk="cwgive">Ver la solución</button></div>`}
+    ${st.solved ? '' : `<div class="gm-row"><button type="button" class="btn-ghost" data-gk="cwcheck">${bt('check')}</button><button type="button" class="btn-link" data-gk="cwgive">Ver la solución</button></div>`}
     <div class="cw-lists"><div><p class="kicker">Horizontales</p><ol>${list(0)}</ol></div><div><p class="kicker">Verticales</p><ol>${list(1)}</ol></div></div>`;
 }
 function cruciAct(st, b) {
@@ -392,7 +392,7 @@ function relojQNew(lang, level) {
 function relojInit(lang, level) { return { kind: 'reloj', lang, level, phase: 'ready', score: 0, total: 0, misses: [], q: null, fb: null, end: 0 }; }
 function relojHtml(st) {
   const best = (gmLoad().reloj || {})[st.lang + '-' + st.level] || 0;
-  if (st.phase === 'ready') return `<p class="sub gm-help">${esc(relojDesc(st.lang, st.level))} Tu mejor marca: ${best}.</p><button type="button" class="btn-primary" data-gk="rgo">Empezar</button>`;
+  if (st.phase === 'ready') return `<p class="sub gm-help">${esc(relojDesc(st.lang, st.level))} Tu mejor marca: ${best}.</p><button type="button" class="btn-primary" data-gk="rgo">${bt('start')}</button>`;
   if (st.phase === 'end') return `<div class="fb ok" role="status"><strong>${st.score} ${st.score === 1 ? 'acierto' : 'aciertos'} en un minuto</strong><div class="why">${st.total} respondidas · mejor marca: ${Math.max(best, st.score)}${st.score > best ? ' (¡nueva!)' : ''}</div></div>
     ${st.misses.length ? `<p class="kicker">Para repasar</p><ul class="gm-miss">${st.misses.slice(0, 8).map(m => `<li ${hasAr(m) ? 'dir="auto"' : ''}>${esc(m)}</li>`).join('')}</ul>` : ''}
     <div class="gm-row"><button type="button" class="btn-primary" data-gk="rgo">Otra vez</button><button type="button" class="btn-ghost" data-gm-menu>${GM.direct ? 'Volver al escritorio' : 'Otros juegos'}</button></div>`;
@@ -454,7 +454,7 @@ function letrasHtml(st) {
   return `${msg}<p class="sub gm-help">${st.cipher ? `Palabra ${st.i + 1} de ${st.items.length}. ` : `${st.i + 1} / ${st.items.length} · `}${esc(it.clue || '')}</p>
     <div class="lt-built${st.bad ? ' shake ko' : ''}${solved ? ' ok' : ''}" ${ar ? 'lang="ar" dir="rtl"' : 'lang="fr"'} aria-live="polite">${solved ? esc(it.d) : built ? esc(built) : '<span class="sub">Toca las letras en orden</span>'}</div>
     ${solved ? '' : `<div class="lt-pool" dir="${ar ? 'rtl' : 'ltr'}">${tiles}</div>`}
-    <div class="gm-row">${solved ? `<button type="button" class="btn-primary" data-gk="ltnext">${st.i + 1 < st.items.length ? 'Siguiente' : st.cipher ? 'Leer el mensaje' : 'Terminar'}</button>`
+    <div class="gm-row">${solved ? `<button type="button" class="btn-primary" data-gk="ltnext">${st.i + 1 < st.items.length ? bt('next') : st.cipher ? 'Leer el mensaje' : bt('finish')}</button>`
       : `<button type="button" class="btn-ghost" data-gk="ltclear" ${it.built.length ? '' : 'disabled'}>Borrar</button>${st.cipher ? '' : '<button type="button" class="btn-link" data-gk="ltshow">Ver la palabra</button>'}`}</div>`;
 }
 function letrasAct(st, b) {
@@ -494,7 +494,7 @@ function solarHtml(st) {
   const first = arBase(w.w)[0];
   const fb = st.ans === null ? '' : `<div class="fb ${st.ans === w.solar ? 'ok' : 'ko'}" role="status"><strong>${st.ans === w.solar ? 'Exacto.' : 'No.'} ${w.solar ? 'Es solar' : 'Es lunar'}: <span lang="ar" dir="rtl" class="ar-big">${esc(w.al)}</span> (${esc(w.tr)})</strong>
       <div class="why">${w.solar ? `‹${first}› es una letra solar: la l del artículo se asimila y ‹${first}› se pronuncia doble (shadda).` : `‹${first}› es una letra lunar: la l del artículo se pronuncia.`}</div></div>
-      <button type="button" class="btn-primary" data-gk="snext">${st.i + 1 < st.list.length ? 'Siguiente' : 'Ver resultado'}</button>`;
+      <button type="button" class="btn-primary" data-gk="snext">${st.i + 1 < st.list.length ? bt('next') : bt('result')}</button>`;
   return `<p class="sub gm-help">${st.i + 1} / ${st.list.length} · ${esc(w.g)}</p>
     <p class="sl-word" lang="ar" dir="rtl">${esc(w.w)}</p>
     ${st.ans === null ? `<div class="gm-row sl-btns"><button type="button" class="btn-ghost" data-gk="sans" data-v="1">☀ Solar</button><button type="button" class="btn-ghost" data-gk="sans" data-v="0">☾ Lunar</button></div>` : ''}

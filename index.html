@@ -652,6 +652,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .continue-card .cc-sub{grid-column:1;font:500 13px 'Archivo',sans-serif;opacity:.85}
 .continue-card .cc-title{grid-column:1;font:600 20px 'Newsreader',Georgia,serif;line-height:1.2}
 .continue-card .cc-title[lang=ar]{font:700 21px/1.25 'Amiri',serif}
+.bt-rom{font:italic 400 .78em 'Archivo',sans-serif;opacity:.75}
+button [lang=ar]:not(.opt-rom){font-family:'Amiri',serif;font-weight:700;font-size:1.3em;line-height:1}.bt-n{font-weight:500;opacity:.75;margin-left:4px}
 .continue-card .cc-go{grid-column:2;grid-row:1/3;padding:8px 14px;border-radius:999px;background:#fff;color:var(--accent);font:700 14px 'Archivo',sans-serif}
 [dir=rtl]>.rom{display:block;margin-top:2px;line-height:1.2}
 .rom{font:italic 400 max(.52em,12px) 'Archivo',sans-serif;letter-spacing:0;color:var(--muted);white-space:nowrap;vertical-align:middle}
@@ -1664,17 +1666,19 @@ function setView(v) {
    Para añadir un idioma nuevo basta con una entrada más y, si tiene casos, su índice. */
 const LANG_UI = {
   fr: {
-    name: 'Français', glyph: 'Ç', rtl: false, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
+    name: 'Français', glyph: 'Ç', rtl: false,
+    btn: { cont: 'Continuer', next: 'Continuer', finish: 'Terminer', check: 'Vérifier', start: 'Commencer', resume: 'Reprendre', caseCont: "Reprendre l'enquête", caseStart: "Commencer l'enquête", replay: 'Rejouer', plan: 'Voir le plan', repeat: 'Refaire', map: 'Ouvrir le parcours', result: 'Voir le score' }, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
     doors: { inv: "L'enquête", study: 'La formation', games: 'Les jeux' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
     study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots' }
   },
   ar: {
-    name: 'العربية', glyph: 'ع', rtl: true, roles: { periodista: 'صَحَفِيّ', detective: 'مُحَقِّق' }, cases: 'casos-ar/index.json',
+    name: 'العربية', glyph: 'ع', rtl: true,
+    btn: { cont: 'مُتابَعَة', next: 'التّالي', finish: 'إِنْهاء', check: 'تَحَقَّقْ', start: 'اِبْدَأْ', resume: 'مُتابَعَة', caseCont: 'مُتابَعَة', caseStart: 'اِبْدَأْ', replay: 'إِعادَة', plan: 'الخَريطَة', repeat: 'إِعادَة', map: 'المَسار', result: 'النَّتيجَة' }, roles: { periodista: 'صَحَفِيّ', detective: 'مُحَقِّق' }, cases: 'casos-ar/index.json',
     /* Escritura no latina: hasta B1, cada rótulo lleva al lado su lectura en nuestro alfabeto */
     rom: {
       'العربية': 'al-ʿarabiyya', 'مكتبك': 'maktabuk', 'التحقيق': 'at-taḥqīq', 'الدراسة': 'ad-dirāsa',
-      'القضية': 'al-qaḍiyya', 'الألعاب': 'al-alʿāb', 'الدفتر': 'ad-daftar', 'السجل': 'as-sijill', 'الخريطة': 'al-kharīṭa',
+      'القضية': 'al-qaḍiyya', 'متابعة': 'mutābaʿa', 'التالي': 'at-tālī', 'إنهاء': 'inhāʾ', 'تحقق': 'taḥaqqaq', 'ابدأ': 'ibdaʾ', 'إعادة': 'iʿāda', 'النتيجة': 'an-natīja', 'الألعاب': 'al-alʿāb', 'الدفتر': 'ad-daftar', 'السجل': 'as-sijill', 'الخريطة': 'al-kharīṭa',
       'المسار': 'al-masār', 'القواعد': 'al-qawāʿid', 'المراجعة': 'al-murājaʿa', 'الكلمات': 'al-kalimāt',
       'صحفي': 'ṣaḥafiyy', 'محقق': 'muḥaqqiq', 'صحيفة الصباح': 'ṣaḥīfat aṣ-ṣabāḥ', 'عمان': 'ʿammān',
       'وسط البلد': 'wasaṭ al-balad', 'جبل اللويبدة': 'jabal al-luwaybida', 'جبل عمان': 'jabal ʿammān',
@@ -1708,6 +1712,14 @@ function rom(text, force) {
   const t = m[arKey(text)]; return t ? ` <span class="rom" lang="${force || S.lang}-Latn" dir="ltr">(${esc(t)})</span>` : '';
 }
 /* En idiomas de derecha a izquierda, la lectura y la traducción se alinean bajo el original */
+/* Botones de avance en el idioma que estudias, como los diría una app de allí (en árabe, con su lectura) */
+const BTN_ES = { cont: 'Continuar', next: 'Continuar', finish: 'Terminar', check: 'Comprobar', start: 'Empezar', resume: 'Continuar', caseCont: 'Continuar el caso', caseStart: 'Empezar el caso', replay: 'Volver a jugar', plan: 'Ver el plano', repeat: 'Repetir', map: 'Abrir el mapa', result: 'Ver resultado' };
+function bt(k) {
+  const t = (ui().btn || {})[k];
+  if (!t) return esc(BTN_ES[k] || k);
+  const r = (ui().rom || {})[arKey(t)];
+  return `<span ${uiAttr()}>${esc(t)}</span>${r && pref('rom') ? ` <span class="bt-rom" lang="${S.lang}-Latn">${esc(r)}</span>` : ''}`;
+}
 const ra = () => ui().rtl ? ' style="text-align:right"' : '';
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
 const modeOf = v => v === 'langs' ? 'langs' : v === 'home' || v === 'logros' || v === 'avatar' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) || (v === 'games' && typeof GM !== 'undefined' && GM.from === 'words') ? 'words' : 'study';
@@ -1882,7 +1894,7 @@ function studyFolderHtml() {
       <div class="folder-body${firstActive ? ' first-active' : ''}" role="tabpanel">
         <div class="level-line"><span class="level-big">${esc(front.id)}</span><span class="level-name">${esc(front.name)}<span class="ruler" style="--p:${info.pct}%" aria-label="${info.pct} % del nivel"><i></i></span></span></div>
         <p class="folder-meta">${info.lesson ? `${info.pct ? 'Siguiente lección' : 'Primera lección'}: <span lang="${S.lang}">${esc(info.lesson.title)}</span>` : 'Nivel completado.'}</p>
-        <button type="button" class="btn-ghost" data-home="study" data-level="${esc(front.id)}">Abrir el mapa ${esc(front.id)}</button>
+        <button type="button" class="btn-ghost" data-home="study" data-level="${esc(front.id)}">${bt('map')} ${esc(front.id)}</button>
         <div class="tf-more">
           ${(PRACTICE_TOPICS[S.lang] || []).length ? `<button type="button" class="btn-ghost" data-home="practice" data-level="${esc(front.id)}">${ICON.target}<span>Práctica a la carta</span></button>` : ''}
           <button type="button" class="btn-ghost" data-home="gamelist" data-level="${esc(front.id)}">${ICON.games}<span>Juegos</span></button>
@@ -1950,7 +1962,7 @@ function drawHome() {
               <p class="fiche-meta" dir="ltr"${ra()}><span ${uiAttr()}>${esc(front.d.name)}</span>${rom(front.d.name)}, nivel ${esc(front.k.level || front.d.level)}</p>
             </div>
             <p class="folder-meta">${front.allDone ? `Has resuelto los ${front.n} casos de ${front.role}${ui().city ? ' en ' + esc(ui().city) : ''}. Puedes volver a jugarlos.` : `${front.nDone} de ${front.n} casos de ${front.role} resueltos.`}</p>
-            <button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${front.allDone ? ' data-replay="1"' : ''}>${going ? 'Continuar el caso' : front.allDone ? 'Volver a jugar' : front.st === 'open' ? 'Empezar el caso' : 'Ver el plano'}</button>
+            <button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${front.allDone ? ' data-replay="1"' : ''}>${going ? bt('caseCont') : front.allDone ? bt('replay') : front.st === 'open' ? bt('caseStart') : bt('plan')}</button>
           </div>` : ''}
       </div>`;
   } else {
@@ -2016,7 +2028,7 @@ function continueHtml() {
   const t = continueTarget();
   S.cont = t;
   if (!t) return '';
-  return `<button type="button" class="continue-card" data-home="continue"><span class="cc-sub">${esc(t.sub)}</span><span class="cc-title" lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}>${esc(t.title)}</span>${rom(t.title) ? `<span class="cc-rom"${ra()}>${rom(t.title)}</span>` : ''}${t.es ? `<span class="cc-es" lang="es"${ra()}>${esc(t.es)}</span>` : ''}<span class="cc-go">Continuar</span></button>`;
+  return `<button type="button" class="continue-card" data-home="continue"><span class="cc-sub">${esc(t.sub)}</span><span class="cc-title" lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}>${esc(t.title)}</span>${rom(t.title) ? `<span class="cc-rom"${ra()}>${rom(t.title)}</span>` : ''}${t.es ? `<span class="cc-es" lang="es"${ra()}>${esc(t.es)}</span>` : ''}<span class="cc-go">${bt('resume')}</span></button>`;
 }
 function enterInv(tab) {
   if (!ui().cases) return;
@@ -2877,10 +2889,10 @@ function feedbackHtml(ex) {
 function actionHtml(ex) {
   if (L.result !== null) {
     const last = L.ei === curLesson().exercises.length - 1;
-    return `<button type="button" class="btn-primary" data-act="next">${last ? 'Terminar' : 'Continuar'}</button>`;
+    return `<button type="button" class="btn-primary" data-act="next">${last ? bt('finish') : bt('next')}</button>`;
   }
   if (ex.type === 'match') return '';
-  return '<button type="button" class="btn-primary" data-act="check">Comprobar</button>';
+  return `<button type="button" class="btn-primary" data-act="check">${bt('check')}</button>`;
 }
 function reviewItem(m) {
   const ex = m.ex;
@@ -3279,7 +3291,7 @@ function practiceSetupHtml() {
       ${tenses}
       <p class="kicker">Ejercicios por ronda</p>
       <div class="tense-row">${[10, 20].map(k => `<button type="button" class="tense" data-pn="${k}" aria-pressed="${cfg.n === k}">${k}</button>`).join('')}</div>
-      <button type="button" class="btn-primary" data-act="practice-start" style="width:100%;margin-top:18px">Empezar</button>
+      <button type="button" class="btn-primary" data-act="practice-start" style="width:100%;margin-top:18px">${bt('start')}</button>
     </article>`;
 }
 function openPractice() {
@@ -3568,9 +3580,9 @@ function openSheet(i) {
     const res = loadResume();
     const canResume = res && res.key === it.key && L.units[res.file];
     body = `${it.stars ? `<div class="sheet-stars">${starsHtml(it.stars)}<span class="sub">Mejor marca: ${Math.round((rec.best || 0) * 100)} % de aciertos</span></div>` : ''}
-      ${canResume ? `<button type="button" class="btn-primary sheet-btn" data-act="resume">Continuar · ejercicio ${res.ei + 1} de ${res.total}</button>
+      ${canResume ? `<button type="button" class="btn-primary sheet-btn" data-act="resume">${bt('resume')} <small class="bt-n">${res.ei + 1}/${res.total}</small></button>
         <button type="button" class="btn-ghost sheet-btn" style="margin-top:10px" data-unit="${esc(it.f)}" data-lesson="${it.idx}">Empezar de nuevo</button>`
-      : `<button type="button" class="btn-primary sheet-btn" data-unit="${esc(it.f)}" data-lesson="${it.idx}">${it.state === 'done' ? 'Repetir' : 'Empezar'}</button>`}`;
+      : `<button type="button" class="btn-primary sheet-btn" data-unit="${esc(it.f)}" data-lesson="${it.idx}">${it.state === 'done' ? bt('repeat') : bt('start')}</button>`}`;
   }
   sheet.innerHTML = `<div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head">${landmarkSvg(it.u, 52)}<div>
@@ -3658,7 +3670,7 @@ function renderLessons() {
         <h3 class="u-title" ${la(l.title)}>${esc(l.title)}</h3>
         <p class="lesson-intro">${esc(l.intro)}</p>
         ${l.passage ? passageHtml(l.passage, true) : ''}
-        <button type="button" class="btn-primary" data-act="begin">Empezar</button>
+        <button type="button" class="btn-primary" data-act="begin">${bt('start')}</button>
       </article>`;
     return;
   }
@@ -4063,7 +4075,7 @@ function gateHtml(g) {
   if (!checked) {
     const helper = curCase().helper || (curCase().role === 'detective' ? 'Simone' : 'Karim');
     html += st.hint && g.hint ? `<div class="fb warn"><strong>${esc(helper)}</strong><div class="why">${esc(g.hint)}</div></div>` : (g.hint ? `<button type="button" class="override" data-cact="hint">Pedir una pista a ${esc(helper)}</button>` : '');
-    if (g.type !== 'game') html += '<button type="button" class="btn-primary" data-cact="check">Comprobar</button>';
+    if (g.type !== 'game') html += `<button type="button" class="btn-primary" data-cact="check">${bt('check')}</button>`;
   } else {
     const ok = st.result === 'ok' || st.result === 'accents';
     const cav = typeof avatarSvg === 'function' && avLoad() ? `<span class="fb-av" aria-hidden="true">${avatarSvg(avCur(), ok ? 'ok' : 'ko', 36, ok ? 'hop' : 'shake')}</span>` : '';
@@ -4077,7 +4089,7 @@ function gateHtml(g) {
     if (g.explain) html += `<div class="why">${esc(g.explain)}</div>`;
     if (!ok && g.onFail) html += `<div class="why case-detour">${esc(g.onFail)}</div>`;
     if (TTS && !g.tiles && !['board', 'spot', 'game', 'proof'].includes(g.type)) html += sayAnswerHtml('data-csayans');
-    html += '</div><button type="button" class="btn-primary" data-cact="next">Continuar</button>';
+    html += `</div><button type="button" class="btn-primary" data-cact="next">${bt('cont')}</button>`;
   }
   return html + '</div>';
 }
@@ -4511,7 +4523,7 @@ function sceneHtml(sc) {
     html += '</article>';
   }
   if (sc.gate) html += gateReady ? `<article class="card">${gateHtml(sc.gate)}</article>` : `<p class="sub case-tip">${askTip(sc)}</p>`;
-  else html += gateReady ? `<button type="button" class="btn-primary" data-cact="go" data-to="${esc(sc.next)}">Continuar</button>` : `<p class="sub case-tip">${askTip(sc)}</p>`;
+  else html += gateReady ? `<button type="button" class="btn-primary" data-cact="go" data-to="${esc(sc.next)}">${bt('cont')}</button>` : `<p class="sub case-tip">${askTip(sc)}</p>`;
   return html;
 }
 /* Portada: la «une» del Courrier con el plano de Lyon */
@@ -4576,7 +4588,7 @@ function lyonMap(s, lead) {
 function uneHtml(s, lead) {
   if (!lead) return '';
     const p = s.progress[lead.k.id] || {};
-    const btn = lead.st === 'going' ? 'Continuar el caso' : lead.st === 'done' ? 'Volver a jugar' : 'Empezar el caso';
+    const btn = lead.st === 'going' ? bt('caseCont') : lead.st === 'done' ? bt('replay') : bt('caseStart');
     const step = lead.st === 'going' && p.step ? `<div class="une-progress"><div class="bar" style="--p:${Math.round(100 * p.step / p.total)}%"></div><span>Escena ${p.step} de ${p.total}</span></div>` : '';
     const done = C.index.districts.flatMap(d => d.cases).every(k => caseState(k, s) === 'done');
     return `<article class="une">
@@ -4638,7 +4650,7 @@ async function renderRegistre(box) {
         ${facts.length ? `<p class="clip-body" ${cla()}>${facts.map(f => esc(f.fr)).join(' ')}</p>` : ''}
         <p class="sub">${when ? `${c && c.labels && c.labels.done ? esc(c.labels.done) : 'Publicado'} el ${esc(when)}. ` : ''}${notes.length ? 'A tener en cuenta: ' + esc(notes.join('; ')) + '.' : 'Nota impecable.'}</p>
         ${(p.mistakes || []).length ? `<details class="clip-more"><summary>${p.mistakes.length} ${p.mistakes.length === 1 ? 'pregunta para repasar' : 'preguntas para repasar'}</summary><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul></details>` : ''}
-        <button type="button" class="btn-ghost" data-case="${esc(x.k.id)}">Volver a jugar</button>
+        <button type="button" class="btn-ghost" data-case="${esc(x.k.id)}">${bt('replay')}</button>
       </article>`;
   }).join('')}</div>`;
 }
@@ -4683,7 +4695,7 @@ function renderCases() {
     box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom"${ra()}>${rom(c.title)}</p>` : ''}${(caseEntry(C.cur) || {}).es ? `<p class="case-es" lang="es"${ra()}>${esc(caseEntry(C.cur).es)}</p>` : ''}
       <p class="lesson-intro">${esc(c.premise)}</p>
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
-      <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">Empezar</button></article>`;
+      <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">${bt('start')}</button></article>`;
     updateLessonReturn();
     return;
   }

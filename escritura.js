@@ -195,7 +195,7 @@ function unirHtml(st) {
   if (!q) return `<div class="fb ok" role="status"><strong>${st.score} de ${st.list.length} aciertos.</strong><div class="why">Recuerda: se escribe de derecha a izquierda, y ا د ذ ر ز و no se unen a la letra siguiente.</div></div>`;
   const right = arBare(q.w);
   const fb = st.ans === null ? '' : `<div class="fb ${st.ans === right ? 'ok' : 'ko'}" role="status"><strong>${st.ans === right ? 'Exacto.' : 'No.'} <span lang="ar" dir="rtl" class="ar-big">${esc(q.w)}</span> (${esc(q.tr)}): ${esc(q.es)}.</strong></div>
-      <button type="button" class="btn-primary" data-gk="unext">${st.i + 1 < st.list.length ? 'Siguiente' : 'Ver resultado'}</button>`;
+      <button type="button" class="btn-primary" data-gk="unext">${st.i + 1 < st.list.length ? bt('next') : bt('result')}</button>`;
   return `<p class="sub gm-help">${st.i + 1} / ${st.list.length} · «${esc(q.es)}». Toca la palabra bien escrita.</p>
     <p class="sl-word un-split" lang="ar" dir="rtl">${esc(splitLetters(q.w))}</p>
     <div class="opts un-opts">${q.opts.map(o => `<button type="button" class="opt${st.ans !== null ? (o === right ? ' right' : o === st.ans ? ' wrong' : '') : ''}" data-gk="uans" data-v="${esc(o)}" lang="ar" dir="rtl" ${st.ans !== null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>${fb}`;
