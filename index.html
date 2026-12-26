@@ -571,7 +571,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .lang-list li::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.55),transparent 60%)}
 .lang-list .lang-name{color:var(--lc)}
 
-.lang-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:2px;width:100%;min-height:132px;padding:16px 2px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.lang-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;column-gap:12px;row-gap:2px;width:100%;height:148px;padding:14px 2px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
 .lang-row::before{content:'';position:absolute;left:-18px;top:18px;bottom:18px;width:4px;border-radius:0 3px 3px 0;background:transparent}
 .lang-last::before{background:var(--mark)}
 .lang-head{grid-column:1;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;min-height:46px}
@@ -579,7 +579,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .lang-name[lang="ar"]{font:700 36px/1.15 'Amiri',serif}
 .lang-rom{font:italic 400 15px 'Archivo',sans-serif;color:var(--muted)}
 .lang-meta{grid-column:1;margin-top:2px;font:400 14px 'Archivo',sans-serif;color:var(--muted)}
-.lang-chips{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:24px}
+.lang-chips{grid-column:1;display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px;min-height:24px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.lchip{white-space:nowrap;flex:none}
 .lchip{font:600 12px 'Archivo',sans-serif;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--lc);border:1px solid rgba(27,35,51,.08)}
 .lang-go{grid-column:2;grid-row:1/4;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--lc);color:#fff;box-shadow:0 3px 10px rgba(27,35,51,.18)}
 .lang-glyph{position:absolute;right:52px;top:50%;transform:translateY(-52%);font:600 120px/1 'Newsreader',Georgia,serif;color:var(--lc);opacity:.1;pointer-events:none}
@@ -1793,7 +1794,7 @@ function renderLangs() {
     const u = LANG_UI[code], l = last[code];
     const bits = [];
     const nc = langCaseCount(code), nl = lessonsDone(code), nw = S.saved[code] ? S.saved[code].size : 0;
-    if (u.cases && nc) bits.push(`${nc} ${nc === 1 ? 'caso resuelto' : 'casos resueltos'}`);
+    if (u.cases && nc) bits.push(`${nc} ${nc === 1 ? 'caso' : 'casos'}`);
     if (nl) bits.push(`${nl} ${nl === 1 ? 'lección' : 'lecciones'}`);
     let lv = null;
     try { lv = localStorage.getItem(code === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + code); } catch (e) { lv = null; }
@@ -1802,7 +1803,7 @@ function renderLangs() {
         <span class="lang-glyph" aria-hidden="true" lang="${code}">${esc(u.glyph || u.name.charAt(0))}</span>
         <span class="lang-head"><span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span>${r && pref('rom') ? `<span class="lang-rom" lang="${code}-Latn">${esc(r)}</span>` : ''}</span>
         <span class="lang-meta">${esc(agoText(l && l.at))}</span>
-        <span class="lang-chips">${lv ? `<span class="lchip">Nivel ${esc(lv)}</span>` : ''}${bits.map(b => `<span class="lchip">${esc(b)}</span>`).join('')}${nw ? `<span class="lchip">${nw} ${nw === 1 ? 'palabra' : 'palabras'}</span>` : ''}</span>
+        <span class="lang-chips">${bits.map(b => `<span class="lchip">${esc(b)}</span>`).join('')}${nw ? `<span class="lchip">${nw} ${nw === 1 ? 'palabra' : 'palabras'}</span>` : ''}</span>
         <span class="lang-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></span>
       </button></li>`;
   }).join('');
