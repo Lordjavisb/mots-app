@@ -968,6 +968,8 @@ body[data-gm] #view-games>h2{display:none}
   <section id="view-langs" aria-label="Idiomas">
     <button type="button" class="about-open" id="aboutOpen" aria-haspopup="dialog">¿Qué es Mots?</button>
     <h1 class="home-brand"><img src="marca.svg" alt="Mots" width="236" height="72"></h1>
+    <script>/* Al abrir la app, la M se dibuja trazo a trazo (salvo con «reducir movimiento») */
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.home-brand img, .mode-brand img').forEach(i => { i.src = 'marca-anim.svg'; });</script>
     <p class="langs-q">¿Qué idioma practicas hoy?</p>
     <div id="langsBox"></div>
   </section>
