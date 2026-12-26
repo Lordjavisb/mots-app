@@ -114,6 +114,31 @@
      ]
     },
     {
+     "type": "gap",
+     "sentence": "المَرْأَةُ ___ تَسْكُنُ هُنا طَبيبَةٌ.",
+     "options": [
+      "الَّتي",
+      "الَّذي",
+      "الَّذينَ",
+      "ما"
+     ],
+     "answer": "الَّتي",
+     "tr": "La mujer que vive aquí es médica.",
+     "explain": "المَرْأَة es femenina y definida: الَّتي."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «رَأَيْتُ رَجُلًا يَبيعُ الكُتُبَ»?",
+     "options": [
+      "Vi a un hombre que vendía libros.",
+      "Vi al hombre que vende libros.",
+      "Un hombre me vendió libros.",
+      "Vi libros que vendía un hombre."
+     ],
+     "answer": "Vi a un hombre que vendía libros.",
+     "explain": "رَجُلًا es indefinido, así que va sin relativo."
+    },
+    {
      "type": "order",
      "answer": "هٰذا هُوَ الكِتابُ الَّذي قَرَأْتُهُ",
      "tr": "Este es el libro que leí.",
@@ -225,6 +250,31 @@
      ],
      "answer": "ما زالَتْ تَسْكُنُ في بَيْروتَ",
      "explain": "ما زالَتْ (ella) + presente. كانَتْ تَسْكُنُ sería «vivía»."
+    },
+    {
+     "type": "gap",
+     "sentence": "كانوا ___ في المَصْنَعِ.",
+     "options": [
+      "يَعْمَلونَ",
+      "عَمِلوا",
+      "يَعْمَلُ",
+      "تَعْمَلونَ"
+     ],
+     "answer": "يَعْمَلونَ",
+     "tr": "Trabajaban en la fábrica.",
+     "explain": "كانوا y el verbo concuerdan: «ellos», يَعْمَلونَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «todavía estudio árabe»?",
+     "options": [
+      "ما زِلْتُ أَدْرُسُ العَرَبِيَّةَ",
+      "كُنْتُ أَدْرُسُ العَرَبِيَّةَ",
+      "ما دَرَسْتُ العَرَبِيَّةَ",
+      "لَمْ أَدْرُسِ العَرَبِيَّةَ"
+     ],
+     "answer": "ما زِلْتُ أَدْرُسُ العَرَبِيَّةَ",
+     "explain": "ما زالَ + presente: todavía."
     },
     {
      "type": "order",
@@ -340,6 +390,31 @@
      "explain": "Como sujeto, ـانِ; como objeto o tras preposición, ـَيْنِ."
     },
     {
+     "type": "gap",
+     "sentence": "في الصَّفِّ ___ مِنْ إِسْبانْيا.",
+     "options": [
+      "طالِبانِ",
+      "طالِبَيْنِ",
+      "طُلّابٌ",
+      "طالِبٌ"
+     ],
+     "answer": "طالِبانِ",
+     "tr": "En la clase hay dos alumnos de España.",
+     "explain": "Es el sujeto: dual en ـانِ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el dual de «مَدينَة» tras una preposición?",
+     "options": [
+      "مَدينَتَيْنِ",
+      "مَدينَتانِ",
+      "مُدُنٍ",
+      "مَدينَيْنِ"
+     ],
+     "answer": "مَدينَتَيْنِ",
+     "explain": "La ة pasa a ت y, tras preposición, ـَيْنِ."
+    },
+    {
      "type": "order",
      "answer": "لي أَخَوانِ وَأُخْتٌ واحِدَةٌ",
      "tr": "Tengo dos hermanos y una hermana.",
@@ -451,6 +526,31 @@
      ],
      "answer": "إِذا نَزَلَ المَطَرُ، أَبْقى في البَيْتِ",
      "explain": "Es posible: إِذا + pasado (نَزَلَ), y la consecuencia en presente (أَبْقى). لَوْ sería para algo irreal."
+    },
+    {
+     "type": "gap",
+     "sentence": "إِذا ___ المَطَرُ، لا نَخْرُجُ.",
+     "options": [
+      "نَزَلَ",
+      "يَنْزِلُ",
+      "سَيَنْزِلُ",
+      "نُزولٌ"
+     ],
+     "answer": "نَزَلَ",
+     "tr": "Si llueve, no salimos.",
+     "explain": "Tras إِذا, pasado aunque se hable del presente o del futuro."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لَوْ كانَ عِنْدي وَقْتٌ لَزُرْتُكَ»?",
+     "options": [
+      "Si tuviera tiempo, te visitaría.",
+      "Si tengo tiempo, te visito.",
+      "Tengo tiempo y te visitaré.",
+      "No tengo tiempo para visitarte mañana."
+     ],
+     "answer": "Si tuviera tiempo, te visitaría.",
+     "explain": "لَوْ … لَـ: condición irreal."
     },
     {
      "type": "order",
@@ -567,10 +667,173 @@
      "explain": "أَنْ pide subjuntivo: قَبْلَ أَنْ أَنامَ, antes de dormir."
     },
     {
+     "type": "gap",
+     "sentence": "___ أَنْ نامَ الأَطْفالُ، شاهَدْنا فيلْمًا.",
+     "options": [
+      "بَعْدَ",
+      "قَبْلَ",
+      "بَيْنَما",
+      "ثُمَّ"
+     ],
+     "answer": "بَعْدَ",
+     "tr": "Después de que se durmieran los niños, vimos una película.",
+     "explain": "بَعْدَ أَنْ + pasado: algo ya ocurrido."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «بَيْنَما كُنْتُ أَطْبُخُ، رَنَّ الهاتِفُ»?",
+     "options": [
+      "Mientras cocinaba, sonó el teléfono.",
+      "Cociné y luego sonó el teléfono.",
+      "El teléfono sonaba mientras cociné.",
+      "Antes de cocinar, sonó el teléfono."
+     ],
+     "answer": "Mientras cocinaba, sonó el teléfono.",
+     "explain": "بَيْنَما + كانَ + presente para el fondo; pasado para lo que irrumpe."
+    },
+    {
      "type": "order",
      "answer": "وَصَلْنا إِلى المَطارِ ثُمَّ رَكِبْنا التّاكْسي",
      "tr": "Llegamos al aeropuerto y luego cogimos el taxi.",
      "explain": "Dos acciones en orden, unidas por ثُمَّ."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Expresiones de tiempo",
+   "focus": "Desde hace, hace, dentro de, durante, hasta",
+   "intro": "Para situar algo en el tiempo: مُنْذُ (desde, desde hace): أَسْكُنُ هُنا مُنْذُ سَنَتَيْنِ. قَبْلَ (hace, antes de): وَصَلْتُ قَبْلَ ساعَةٍ (llegué hace una hora). بَعْدَ (dentro de, después de): سَأَعودُ بَعْدَ أُسْبوعٍ (volveré dentro de una semana). خِلالَ (durante): خِلالَ الصَّيْفِ. حَتّى (hasta): حَتّى المَساءِ. Todas llevan detrás un nombre en genitivo.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "مُنْذُ",
+       "desde (hace)"
+      ],
+      [
+       "قَبْلَ",
+       "hace, antes de"
+      ],
+      [
+       "بَعْدَ",
+       "dentro de, después de"
+      ],
+      [
+       "خِلالَ",
+       "durante"
+      ],
+      [
+       "حَتّى",
+       "hasta"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "أَدْرُسُ العَرَبِيَّةَ ___ سَنَتَيْنِ.",
+     "options": [
+      "مُنْذُ",
+      "قَبْلَ",
+      "بَعْدَ",
+      "خِلالَ"
+     ],
+     "answer": "مُنْذُ",
+     "tr": "Estudio árabe desde hace dos años.",
+     "explain": "مُنْذُ + presente: algo que empezó y sigue."
+    },
+    {
+     "type": "gap",
+     "sentence": "وَصَلَ القِطارُ ___ ساعَةٍ.",
+     "options": [
+      "قَبْلَ",
+      "مُنْذُ",
+      "حَتّى",
+      "خِلالَ"
+     ],
+     "answer": "قَبْلَ",
+     "tr": "El tren llegó hace una hora.",
+     "explain": "قَبْلَ + cantidad de tiempo, con un pasado: hace."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «volveré dentro de una semana»?",
+     "options": [
+      "سَأَعودُ بَعْدَ أُسْبوعٍ",
+      "عُدْتُ قَبْلَ أُسْبوعٍ",
+      "سَأَعودُ مُنْذُ أُسْبوعٍ",
+      "أَعودُ كُلَّ أُسْبوعٍ"
+     ],
+     "answer": "سَأَعودُ بَعْدَ أُسْبوعٍ",
+     "explain": "Futuro + بَعْدَ: dentro de."
+    },
+    {
+     "type": "gap",
+     "sentence": "عَمِلْتُ في المَكْتَبَةِ ___ الصَّيْفِ.",
+     "options": [
+      "خِلالَ",
+      "لِأَنَّ",
+      "عِنْدَما",
+      "إِذا"
+     ],
+     "answer": "خِلالَ",
+     "tr": "Trabajé en la biblioteca durante el verano.",
+     "explain": "خِلالَ + nombre en genitivo: durante."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «اِنْتَظَرْتُكَ حَتّى العاشِرَةِ»?",
+     "options": [
+      "Te esperé hasta las diez.",
+      "Te esperé desde las diez.",
+      "Te esperé a las diez.",
+      "Te esperaré a las diez."
+     ],
+     "answer": "Te esperé hasta las diez.",
+     "explain": "حَتّى: hasta."
+    },
+    {
+     "type": "gap",
+     "sentence": "مُنْذُ مَتى ___ في بَيْروتَ؟",
+     "options": [
+      "تَسْكُنُ",
+      "سَكَنْتَ",
+      "سَتَسْكُنُ",
+      "ساكِنٌ"
+     ],
+     "answer": "تَسْكُنُ",
+     "tr": "¿Desde cuándo vives en Beirut?",
+     "explain": "مُنْذُ مَتى + presente: algo que sigue."
+    },
+    {
+     "type": "choice",
+     "prompt": "En «قَبْلَ سَنَةٍ», ¿por qué «سَنَةٍ» termina en -in?",
+     "options": [
+      "Porque tras قَبْلَ el nombre va en genitivo",
+      "Porque es femenino",
+      "Porque es plural",
+      "Porque es el sujeto"
+     ],
+     "answer": "Porque tras قَبْلَ el nombre va en genitivo",
+     "explain": "قَبْلَ, بَعْدَ, مُنْذُ, خِلالَ y حَتّى llevan genitivo."
+    },
+    {
+     "type": "listen",
+     "answer": "سَأَتَّصِلُ بِكَ بَعْدَ ساعَتَيْنِ",
+     "options": [
+      "سَأَتَّصِلُ بِكَ بَعْدَ ساعَتَيْنِ",
+      "اِتَّصَلْتُ بِكَ قَبْلَ ساعَتَيْنِ",
+      "سَأَتَّصِلُ بِكَ بَعْدَ ساعَةٍ",
+      "أَتَّصِلُ بِكَ مُنْذُ ساعَتَيْنِ"
+     ],
+     "tr": "Te llamaré dentro de dos horas."
+    },
+    {
+     "type": "order",
+     "answer": "أَعْمَلُ هُنا مُنْذُ ثَلاثِ سَنَواتٍ",
+     "tr": "Trabajo aquí desde hace tres años.",
+     "explain": "مُنْذُ + número en genitivo: ثَلاثِ سَنَواتٍ."
     }
    ]
   },

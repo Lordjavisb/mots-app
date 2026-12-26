@@ -109,6 +109,31 @@
      "explain": "Sara es una mujer: «tú» femenino lleva ـينَ: تَشْرَبينَ."
     },
     {
+     "type": "gap",
+     "sentence": "نَحْنُ ___ في عَمّانَ.",
+     "options": [
+      "نَسْكُنُ",
+      "يَسْكُنونَ",
+      "أَسْكُنُ",
+      "تَسْكُنُ"
+     ],
+     "answer": "نَسْكُنُ",
+     "tr": "Vivimos en Ammán.",
+     "explain": "Con «nosotros» el prefijo es نَـ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «تَكْتُبينَ»?",
+     "options": [
+      "escribes (a una mujer)",
+      "escribe (ella)",
+      "escribís",
+      "escribo"
+     ],
+     "answer": "escribes (a una mujer)",
+     "explain": "تَـ … ـينَ: «tú» femenino."
+    },
+    {
      "type": "choice",
      "prompt": "¿Cuál es el presente de «ذَهَبَ» con «él»?",
      "options": [
@@ -222,6 +247,31 @@
      ]
     },
     {
+     "type": "gap",
+     "sentence": "هِيَ ___ تَعْرِفُ الطَّريقَ.",
+     "options": [
+      "لا",
+      "لَمْ",
+      "لَنْ",
+      "لَيْسَ"
+     ],
+     "answer": "لا",
+     "tr": "Ella no conoce el camino.",
+     "explain": "Presente negado: لا + verbo, sin cambios."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لا يَعْمَلونَ يَوْمَ الجُمُعَةِ»?",
+     "options": [
+      "No trabajan los viernes.",
+      "No trabajaron el viernes.",
+      "No trabajarán el viernes.",
+      "Trabajan los viernes."
+     ],
+     "answer": "No trabajan los viernes.",
+     "explain": "لا + presente: costumbre negada."
+    },
+    {
      "type": "choice",
      "prompt": "¿Cómo se dice «Tareq no trabaja hoy»?",
      "options": [
@@ -331,6 +381,31 @@
      "answer": "تَعْمَلَ",
      "tr": "Ella quiere trabajar en la biblioteca.",
      "explain": "Mismo sujeto, «ella»: تَـ… y -a tras أَنْ: تَعْمَلَ."
+    },
+    {
+     "type": "gap",
+     "sentence": "أُريدُ أَنْ ___ القَهْوَةَ.",
+     "options": [
+      "أَشْرَبَ",
+      "أَشْرَبُ",
+      "شَرِبْتُ",
+      "يَشْرَبَ"
+     ],
+     "answer": "أَشْرَبَ",
+     "tr": "Quiero tomar café.",
+     "explain": "Tras أَنْ, presente terminado en -a: أَشْرَبَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «¿Puedes escribir tu nombre aquí?»?",
+     "options": [
+      "هَلْ تَسْتَطيعُ أَنْ تَكْتُبَ اسْمَكَ هُنا؟",
+      "هَلْ تَسْتَطيعُ تَكْتُبُ اسْمَكَ هُنا؟",
+      "هَلْ اسْتَطَعْتَ أَنْ تَكْتُبَ اسْمَكَ هُنا؟",
+      "هَلْ تُريدُ أَنْ تَكْتُبَ اسْمَكَ هُنا؟"
+     ],
+     "answer": "هَلْ تَسْتَطيعُ أَنْ تَكْتُبَ اسْمَكَ هُنا؟",
+     "explain": "يَسْتَطيعُ أَنْ + subjuntivo: poder hacer algo."
     },
     {
      "type": "choice",
@@ -448,6 +523,31 @@
     },
     {
      "type": "choice",
+     "prompt": "¿Cuál es el plural de «كِتاب»?",
+     "options": [
+      "كُتُب",
+      "كِتابات",
+      "كُتّاب",
+      "مَكاتِب"
+     ],
+     "answer": "كُتُب",
+     "explain": "كُتُب: libros. كُتّاب son escritores y مَكاتِب, oficinas."
+    },
+    {
+     "type": "gap",
+     "sentence": "في المَدينَةِ ___ قَديمَةٌ.",
+     "options": [
+      "بُيوتٌ",
+      "بَيْتٌ",
+      "بُيوتًا",
+      "بَيْتانِ"
+     ],
+     "answer": "بُيوتٌ",
+     "tr": "En la ciudad hay casas antiguas.",
+     "explain": "Plural roto de بَيْت. Los plurales de cosa llevan el adjetivo en femenino singular: قَديمَةٌ."
+    },
+    {
+     "type": "choice",
      "prompt": "¿Cuál es el singular de «مُدُن»?",
      "options": [
       "مَدينَة",
@@ -559,6 +659,31 @@
      "explain": "أَفْعَلُ + nombre indeterminado en genitivo = superlativo: أَقْدَمُ مَطْعَمٍ."
     },
     {
+     "type": "gap",
+     "sentence": "القاهِرَةُ ___ مِنْ عَمّانَ.",
+     "options": [
+      "أَكْبَرُ",
+      "كَبيرَةٌ",
+      "الكُبْرى",
+      "كَبيرٌ"
+     ],
+     "answer": "أَكْبَرُ",
+     "tr": "El Cairo es más grande que Ammán.",
+     "explain": "Comparativo: أَفْعَلُ + مِنْ. No cambia con el femenino."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el comparativo de «قَريب»?",
+     "options": [
+      "أَقْرَبُ",
+      "قَريبٌ مِنْ",
+      "أَكْثَرُ قَريبًا",
+      "قُرْبى"
+     ],
+     "answer": "أَقْرَبُ",
+     "explain": "Molde أَفْعَل: أَقْرَبُ, más cerca."
+    },
+    {
      "type": "choice",
      "prompt": "¿Cuál es el comparativo de «بَعيد» (lejos)?",
      "options": [
@@ -568,6 +693,142 @@
       "بُعْدٌ"
      ],
      "answer": "أَبْعَدُ"
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Los pronombres de objeto",
+   "focus": "Me, te, lo, la: los sufijos con verbos y preposiciones",
+   "intro": "Los pronombres de objeto se pegan al verbo o a la preposición: ـني (me), ـكَ / ـكِ (te), ـهُ (lo, le), ـها (la, le), ـنا (nos), ـكُمْ (os), ـهُمْ (los, les). Con verbos, «me» es ـني (سَمِعَني, me oyó); con nombres, «mi» es ـي (كِتابي). Con preposiciones: لي (para mí), مَعَهُ (con él), عَلَيْها (sobre ella).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "رَأَيْتُهُ",
+       "lo vi"
+      ],
+      [
+       "رَأَيْتُها",
+       "la vi"
+      ],
+      [
+       "رَأَيْتَني",
+       "me viste"
+      ],
+      [
+       "رَأَيْناهُمْ",
+       "los vimos"
+      ],
+      [
+       "رَأَوْنا",
+       "nos vieron"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "«¿Dónde está la carta? —La envié ayer.» ¿Cómo se dice «la envié»?",
+     "options": [
+      "أَرْسَلْتُها",
+      "أَرْسَلْتُهُ",
+      "أَرْسَلْتُني",
+      "أَرْسَلْتُكَ"
+     ],
+     "answer": "أَرْسَلْتُها",
+     "explain": "رِسالَة es femenina: ـها."
+    },
+    {
+     "type": "choice",
+     "prompt": "«¿Conoces a Sara? —Sí, la conozco bien.»",
+     "options": [
+      "أَعْرِفُها جَيِّدًا",
+      "أَعْرِفُهُ جَيِّدًا",
+      "أَعْرِفُني جَيِّدًا",
+      "أَعْرِفُهُمْ جَيِّدًا"
+     ],
+     "answer": "أَعْرِفُها جَيِّدًا",
+     "explain": "Sara: «la», ـها."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «هَلْ تَسْمَعُني؟»?",
+     "options": [
+      "¿Me oyes?",
+      "¿Le oyes?",
+      "¿Te oigo?",
+      "¿Nos oyes?"
+     ],
+     "answer": "¿Me oyes?",
+     "explain": "ـني con verbo: me."
+    },
+    {
+     "type": "gap",
+     "sentence": "هٰذِهِ الهَدِيَّةُ ___.",
+     "options": [
+      "لَكِ",
+      "لَكَ",
+      "لَها",
+      "لي"
+     ],
+     "answer": "لَكِ",
+     "tr": "Este regalo es para ti (a una mujer).",
+     "explain": "لِـ + ـكِ: para ti, femenino."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué diferencia hay entre «كِتابي» y «سَمِعَني»?",
+     "options": [
+      "ـي es «mi» con nombres; ـني es «me» con verbos",
+      "No hay diferencia",
+      "ـي es «me»; ـني es «mi»",
+      "ـني es plural"
+     ],
+     "answer": "ـي es «mi» con nombres; ـني es «me» con verbos",
+     "explain": "Con verbos, la ن de apoyo protege la vocal del verbo: سَمِعَني."
+    },
+    {
+     "type": "choice",
+     "prompt": "Los niños están en el colegio. ¿Cómo se dice «los veré mañana»?",
+     "options": [
+      "سَأَراهُمْ غَدًا",
+      "سَأَراهُ غَدًا",
+      "سَأَراها غَدًا",
+      "سَأَراكُمْ غَدًا"
+     ],
+     "answer": "سَأَراهُمْ غَدًا",
+     "explain": "ـهُمْ: los, a ellos."
+    },
+    {
+     "type": "listen",
+     "answer": "هَلْ رَأَيْتَهُ اليَوْمَ؟",
+     "options": [
+      "هَلْ رَأَيْتَهُ اليَوْمَ؟",
+      "هَلْ رَأَيْتَها اليَوْمَ؟",
+      "هَلْ رَأَيْتَني اليَوْمَ؟",
+      "هَلْ رَأَيْتُهُ اليَوْمَ؟"
+     ],
+     "tr": "¿Lo has visto hoy?"
+    },
+    {
+     "type": "gap",
+     "sentence": "ذَهَبْتُ مَعَ أَخي، وَأَكَلْتُ ___ في المَطْعَمِ.",
+     "options": [
+      "مَعَهُ",
+      "مَعَها",
+      "مَعي",
+      "مَعَكَ"
+     ],
+     "answer": "مَعَهُ",
+     "tr": "Fui con mi hermano y comí con él en el restaurante.",
+     "explain": "مَعَ + ـهُ: con él."
+    },
+    {
+     "type": "order",
+     "answer": "سَأَكْتُبُ لَكَ رِسالَةً غَدًا",
+     "tr": "Mañana te escribiré una carta.",
+     "explain": "لَكَ: para ti, a ti. El objeto directo (رِسالَةً) va después."
     }
    ]
   },

@@ -105,6 +105,31 @@
     },
     {
      "type": "choice",
+     "prompt": "¿Qué es un «مَسْجِد»?",
+     "options": [
+      "una mezquita",
+      "un mercado",
+      "una escuela",
+      "un hotel"
+     ],
+     "answer": "una mezquita",
+     "explain": "مَسْجِد: lugar donde uno se postra (س-ج-د)."
+    },
+    {
+     "type": "gap",
+     "sentence": "المَطْعَمُ ___ الفُنْدُقِ.",
+     "options": [
+      "قُرْبَ",
+      "هُناكَ",
+      "أَيْنَ",
+      "هٰذا"
+     ],
+     "answer": "قُرْبَ",
+     "tr": "El restaurante está cerca del hotel.",
+     "explain": "قُرْبَ (cerca de) + nombre en genitivo: الفُنْدُقِ."
+    },
+    {
+     "type": "choice",
      "prompt": "¿Qué significa?",
      "options": [
       "La mezquita está cerca del mercado.",
@@ -214,6 +239,30 @@
      ],
      "answer": "uno (أَحَد)",
      "explain": "Domingo es «el primer día»: comparte raíz con أَحَد/واحِد, uno."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué día va después de «الخَميس»?",
+     "options": [
+      "الجُمُعَة",
+      "الأَرْبِعاء",
+      "السَّبْت",
+      "الأَحَد"
+     ],
+     "answer": "الجُمُعَة",
+     "explain": "Jueves, viernes: الخَميس, الجُمُعَة."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «يَوْمُ السَّبْتِ»?",
+     "options": [
+      "el sábado",
+      "el domingo",
+      "el viernes",
+      "el lunes"
+     ],
+     "answer": "el sábado",
+     "explain": "السَّبْت: sábado. Comparte origen con «sábado»."
     },
     {
      "type": "gap",
@@ -329,6 +378,31 @@
     },
     {
      "type": "choice",
+     "prompt": "¿Qué hora es «السّاعَةُ الثّالِثَةُ وَالنِّصْفُ»?",
+     "options": [
+      "las tres y media",
+      "las tres y cuarto",
+      "las dos y media",
+      "las tres menos cuarto"
+     ],
+     "answer": "las tres y media",
+     "explain": "النِّصْف: la mitad, y media."
+    },
+    {
+     "type": "gap",
+     "sentence": "السّاعَةُ ___ وَالرُّبْعُ.",
+     "options": [
+      "الخامِسَةُ",
+      "خَمْسَةٌ",
+      "الخامِسَةِ",
+      "خامِسٌ"
+     ],
+     "answer": "الخامِسَةُ",
+     "tr": "Son las cinco y cuarto.",
+     "explain": "La hora usa el ordinal femenino con artículo: السّاعَةُ الخامِسَةُ."
+    },
+    {
+     "type": "choice",
      "prompt": "¿Por qué se dice «السّاعَةُ الثّالِثَةُ» y no «السّاعَةُ ثَلاثَةٌ»?",
      "options": [
       "Porque la hora se dice con el ordinal femenino",
@@ -436,6 +510,31 @@
      "answer": "لَذيذَةٌ",
      "tr": "¡El café está riquísimo!",
      "explain": "قَهْوَة es femenino (ة), así que el adjetivo también: لَذيذَة."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo pides «un té con hierbabuena, por favor»?",
+     "options": [
+      "أُريدُ شايًا بِالنَّعْناعِ مِنْ فَضْلِكَ",
+      "أُريدُ قَهْوَةً بِدونِ سُكَّرٍ",
+      "أُريدُ ماءً مِنْ فَضْلِكَ",
+      "أُريدُ شايٌ لِلنَّعْناعِ"
+     ],
+     "answer": "أُريدُ شايًا بِالنَّعْناعِ مِنْ فَضْلِكَ",
+     "explain": "شايًا va en acusativo porque es lo que quieres; بِالنَّعْناعِ: con hierbabuena."
+    },
+    {
+     "type": "gap",
+     "sentence": "الحِسابُ ___ فَضْلِكَ.",
+     "options": [
+      "مِنْ",
+      "في",
+      "عَلى",
+      "إِلى"
+     ],
+     "answer": "مِنْ",
+     "tr": "La cuenta, por favor.",
+     "explain": "مِنْ فَضْلِكَ: por favor (a un hombre)."
     },
     {
      "type": "choice",
@@ -553,6 +652,31 @@
     },
     {
      "type": "gap",
+     "sentence": "المَدينَةُ ___.",
+     "options": [
+      "جَميلَةٌ",
+      "جَميلٌ",
+      "الجَميلَةُ",
+      "جَميلًا"
+     ],
+     "answer": "جَميلَةٌ",
+     "tr": "La ciudad es bonita.",
+     "explain": "El predicado va sin artículo y concuerda en femenino con المَدينَة."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «بَيْتٌ قَديمٌ»?",
+     "options": [
+      "una casa vieja",
+      "la casa vieja",
+      "la casa es vieja",
+      "una casa nueva"
+     ],
+     "answer": "una casa vieja",
+     "explain": "Nombre y adjetivo indefinidos: una casa vieja."
+    },
+    {
+     "type": "gap",
      "sentence": "الكُتُبُ ___.",
      "options": [
       "جَديدَةٌ",
@@ -650,6 +774,31 @@
      ],
      "answer": "Yusuf no trabaja hoy.",
      "sentence": "يوسُفُ لا يَعْمَلُ اليَوْمَ."
+    },
+    {
+     "type": "gap",
+     "sentence": "أَنا ___ مِصْرِيًّا.",
+     "options": [
+      "لَسْتُ",
+      "لَيْسَ",
+      "لا",
+      "لَيْسَتْ"
+     ],
+     "answer": "لَسْتُ",
+     "tr": "No soy egipcio.",
+     "explain": "لَيْسَ se conjuga: con «yo», لَسْتُ. El atributo va en acusativo: مِصْرِيًّا."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لا أَشْرَبُ القَهْوَةَ»?",
+     "options": [
+      "No bebo café.",
+      "No bebí café.",
+      "No beberé café.",
+      "No hay café."
+     ],
+     "answer": "No bebo café.",
+     "explain": "لا + presente: negación del presente."
     },
     {
      "type": "gap",

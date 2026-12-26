@@ -109,6 +109,30 @@
           "explain": "Al principio de palabra la letra se acorta y se une por la izquierda: بـ."
         },
         {
+          "type": "choice",
+          "prompt": "¿Qué letra tiene tres puntos encima?",
+          "options": [
+            "ث",
+            "ت",
+            "ب",
+            "ا"
+          ],
+          "answer": "ث",
+          "explain": "ث (thāʾ) lleva tres puntos encima; ت lleva dos y ب uno debajo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuántas letras distintas hay en «باب»?",
+          "options": [
+            "dos",
+            "tres",
+            "una",
+            "cuatro"
+          ],
+          "answer": "dos",
+          "explain": "ب, ا y otra vez ب: dos letras distintas. La ب aparece en forma inicial y en forma final."
+        },
+        {
           "type": "listen",
           "answer": "بَاب",
           "options": [
@@ -220,6 +244,30 @@
             "ح"
           ],
           "answer": "ـج"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra no lleva ningún punto?",
+          "options": [
+            "ح",
+            "ج",
+            "خ",
+            "ث"
+          ],
+          "answer": "ح",
+          "explain": "ح (ḥāʾ) no lleva puntos; ج lo lleva debajo y خ encima."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Con qué letra empieza «خُبْز» (pan)?",
+          "options": [
+            "خ",
+            "ح",
+            "ج",
+            "ب"
+          ],
+          "answer": "خ",
+          "explain": "khubz empieza por خ (kh), con el punto encima."
         },
         {
           "type": "listen",
@@ -336,6 +384,30 @@
           "tr": "pan"
         },
         {
+          "type": "choice",
+          "prompt": "En «دار» (casa), ¿cuántas letras están unidas entre sí?",
+          "options": [
+            "ninguna",
+            "dos",
+            "tres",
+            "todas"
+          ],
+          "answer": "ninguna",
+          "explain": "د, ا y ر no se unen por la izquierda: las tres quedan separadas."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra es zāy?",
+          "options": [
+            "ز",
+            "ر",
+            "ذ",
+            "د"
+          ],
+          "answer": "ز",
+          "explain": "ز es una ر con un punto encima; ذ es una د con punto."
+        },
+        {
           "type": "listen",
           "answer": "دَار",
           "options": [
@@ -447,6 +519,30 @@
           "answer": "shajar",
           "sentence": "شَجَر",
           "tr": "árboles"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra suena como la «sh» inglesa?",
+          "options": [
+            "ش",
+            "س",
+            "ص",
+            "ض"
+          ],
+          "answer": "ش",
+          "explain": "ش (shīn) lleva tres puntos encima; س, ninguno."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué par se distingue solo por un punto?",
+          "options": [
+            "ص / ض",
+            "س / ص",
+            "س / ض",
+            "ش / ص"
+          ],
+          "answer": "ص / ض",
+          "explain": "ص (ṣād) y ض (ḍād) tienen el mismo trazo; ض lleva un punto encima."
         },
         {
           "type": "listen",
@@ -562,6 +658,30 @@
           "tr": "oeste"
         },
         {
+          "type": "choice",
+          "prompt": "¿Qué letra es ghayn?",
+          "options": [
+            "غ",
+            "ع",
+            "ظ",
+            "ط"
+          ],
+          "answer": "غ",
+          "explain": "غ es una ع con un punto encima; suena como una r francesa."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Con qué letra empieza «عَرَب» (árabes)?",
+          "options": [
+            "ع",
+            "غ",
+            "ا",
+            "ح"
+          ],
+          "answer": "ع",
+          "explain": "ʿarab empieza por ع (ʿayn), sin punto."
+        },
+        {
           "type": "listen",
           "answer": "عَرَب",
           "options": [
@@ -675,6 +795,30 @@
           "answer": "ṭifl",
           "sentence": "طِفْل",
           "tr": "niño"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra lleva dos puntos encima?",
+          "options": [
+            "ق",
+            "ف",
+            "ك",
+            "ل"
+          ],
+          "answer": "ق",
+          "explain": "ق (qāf) lleva dos puntos; ف (fāʾ), uno."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Con qué letra empieza «كَلْب» (perro)?",
+          "options": [
+            "ك",
+            "ق",
+            "ل",
+            "ف"
+          ],
+          "answer": "ك",
+          "explain": "kalb empieza por ك (kāf)."
         },
         {
           "type": "listen",

@@ -102,6 +102,30 @@
           "explain": "-ka para un hombre, -ki para una mujer."
         },
         {
+          "type": "choice",
+          "prompt": "Te dicen «صَباحُ الخَيْرِ». ¿Qué contestas?",
+          "options": [
+            "صَباحُ النّورِ",
+            "مَساءُ الخَيْرِ",
+            "مَعَ السَّلامَةِ",
+            "شُكْرًا"
+          ],
+          "answer": "صَباحُ النّورِ",
+          "explain": "La respuesta habitual: صَباحُ النّورِ, «mañana de luz»."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «مَعَ السَّلامَةِ»?",
+          "options": [
+            "Adiós",
+            "Hola",
+            "Gracias",
+            "Perdón"
+          ],
+          "answer": "Adiós",
+          "explain": "Literalmente, «con la paz»: se dice al despedirse."
+        },
+        {
           "type": "listen",
           "answer": "مَعَ السَّلَامَة",
           "options": [
@@ -212,6 +236,31 @@
           "sentence": "أَنَا مِنْ إِسْبَانْيَا."
         },
         {
+          "type": "choice",
+          "prompt": "¿Qué pronombre usas para hablar a una mujer?",
+          "options": [
+            "أَنْتِ",
+            "أَنْتَ",
+            "هِيَ",
+            "أَنا"
+          ],
+          "answer": "أَنْتِ",
+          "explain": "أَنْتِ (anti), con kasra. A un hombre, أَنْتَ (anta)."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ طالِبٌ.",
+          "options": [
+            "هُوَ",
+            "هِيَ",
+            "أَنْتِ",
+            "هُمْ"
+          ],
+          "answer": "هُوَ",
+          "tr": "Él es estudiante.",
+          "explain": "طالِب es masculino singular: هُوَ."
+        },
+        {
           "type": "listen",
           "answer": "هُم",
           "options": [
@@ -320,6 +369,31 @@
             "-hu"
           ],
           "answer": "-ī"
+        },
+        {
+          "type": "gap",
+          "sentence": "هٰذِهِ ___، اسْمُها سَلْمى.",
+          "options": [
+            "أُخْتي",
+            "أَخي",
+            "أَبي",
+            "جَدّي"
+          ],
+          "answer": "أُخْتي",
+          "tr": "Esta es mi hermana, se llama Salma.",
+          "explain": "هٰذِهِ y ـها son femeninos: أُخْتي."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «أُمُّكَ»?",
+          "options": [
+            "tu madre (a un hombre)",
+            "mi madre",
+            "su madre",
+            "tu madre (a una mujer)"
+          ],
+          "answer": "tu madre (a un hombre)",
+          "explain": "ـكَ es «tu» dirigido a un hombre; a una mujer, ـكِ."
         },
         {
           "type": "listen",
@@ -449,6 +523,30 @@
           "sentence": "٩"
         },
         {
+          "type": "choice",
+          "prompt": "¿Qué número es «٧»?",
+          "options": [
+            "siete",
+            "seis",
+            "ocho",
+            "dos"
+          ],
+          "answer": "siete",
+          "explain": "٧ es 7. Ojo: ٦ es 6 y ٨ es 8."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se escribe «cinco» en cifras árabes?",
+          "options": [
+            "٥",
+            "٤",
+            "٦",
+            "٢"
+          ],
+          "answer": "٥",
+          "explain": "٥ es 5, aunque parezca un cero de los nuestros. El cero árabe es un punto: ٠."
+        },
+        {
           "type": "listen",
           "answer": "عَشَرَة",
           "options": [
@@ -553,6 +651,31 @@
             "Solo en preguntas"
           ],
           "answer": "No: en presente se omite"
+        },
+        {
+          "type": "gap",
+          "sentence": "___ سَيّارَةٌ جَديدَةٌ.",
+          "options": [
+            "هٰذِهِ",
+            "هٰذا",
+            "هُوَ",
+            "هُمْ"
+          ],
+          "answer": "هٰذِهِ",
+          "tr": "Este es un coche nuevo.",
+          "explain": "سَيّارَة es femenina: هٰذِهِ."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «ذٰلِكَ البَيْتُ كَبيرٌ»?",
+          "options": [
+            "Aquella casa es grande.",
+            "Esta casa es grande.",
+            "Aquella es una casa grande.",
+            "La casa grande es aquella."
+          ],
+          "answer": "Aquella casa es grande.",
+          "explain": "ذٰلِكَ + nombre con artículo: aquella casa. El adjetivo sin artículo es el predicado."
         },
         {
           "type": "listen",
@@ -661,6 +784,31 @@
           ],
           "answer": "¿Eres de Egipto?",
           "sentence": "هَلْ أَنْتَ مِنْ مِصْر؟"
+        },
+        {
+          "type": "gap",
+          "sentence": "أَيْنَ ___؟",
+          "options": [
+            "المَحَطَّةُ",
+            "مَحَطَّةٌ",
+            "المَحَطَّةِ",
+            "مَحَطَّةً"
+          ],
+          "answer": "المَحَطَّةُ",
+          "tr": "¿Dónde está la estación?",
+          "explain": "Tras أَيْنَ va el sujeto, definido y en nominativo: المَحَطَّةُ."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «الفُنْدُقُ هُناكَ»?",
+          "options": [
+            "El hotel está allí.",
+            "El hotel está aquí.",
+            "¿Dónde está el hotel?",
+            "No hay hotel."
+          ],
+          "answer": "El hotel está allí.",
+          "explain": "هُناكَ: allí. هُنا: aquí."
         },
         {
           "type": "listen",

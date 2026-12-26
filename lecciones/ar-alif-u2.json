@@ -112,6 +112,30 @@
           "tr": "niño, chico"
         },
         {
+          "type": "choice",
+          "prompt": "¿Qué letra tiene dos puntos debajo?",
+          "options": [
+            "ي",
+            "ن",
+            "ت",
+            "ب"
+          ],
+          "answer": "ي",
+          "explain": "ي (yāʾ) lleva dos puntos debajo; ت, dos encima."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Con qué letra empieza «نور» (luz)?",
+          "options": [
+            "ن",
+            "ب",
+            "ت",
+            "ي"
+          ],
+          "answer": "ن",
+          "explain": "nūr empieza por ن (nūn), con un punto encima."
+        },
+        {
           "type": "listen",
           "answer": "نَوْم",
           "options": [
@@ -229,6 +253,31 @@
           "explain": "Ḍamma y kasra marcan aquí la voz pasiva."
         },
         {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "kataba",
+            "kutiba",
+            "kitāb",
+            "katab"
+          ],
+          "answer": "kataba",
+          "sentence": "كَتَبَ",
+          "explain": "Tres fatḥas: ka-ta-ba. Significa «escribió»."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué signo indica que una consonante no lleva vocal?",
+          "options": [
+            "sukūn",
+            "fatḥa",
+            "kasra",
+            "ḍamma"
+          ],
+          "answer": "sukūn",
+          "explain": "El sukūn es un circulito encima: مِنْ (min), la ن no lleva vocal."
+        },
+        {
           "type": "listen",
           "answer": "دَرَسَ",
           "options": [
@@ -343,6 +392,31 @@
           "answer": "ṣaghīr",
           "sentence": "صَغِير",
           "tr": "pequeño"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "kabīr",
+            "kabir",
+            "kubūr",
+            "kabār"
+          ],
+          "answer": "kabīr",
+          "sentence": "كَبير",
+          "explain": "La ي tras kasra alarga la i: kabīr, grande."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra hace de «ū» larga?",
+          "options": [
+            "و",
+            "ا",
+            "ي",
+            "ة"
+          ],
+          "answer": "و",
+          "explain": "و tras ḍamma es ū: نور (nūr)."
         },
         {
           "type": "listen",
@@ -462,6 +536,31 @@
           "explain": "El alif final de -an no se pronuncia como ā."
         },
         {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "kitābun",
+            "kitāb",
+            "kitābin",
+            "kitāban"
+          ],
+          "answer": "kitābun",
+          "sentence": "كِتابٌ",
+          "explain": "Dos ḍammas al final: tanwīn -un, «un libro»."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué hace la shadda en «دَرَّسَ»?",
+          "options": [
+            "Dobla la r",
+            "Alarga la a",
+            "Quita la vocal",
+            "Marca el femenino"
+          ],
+          "answer": "Dobla la r",
+          "explain": "La shadda duplica la consonante: darrasa, «enseñó»."
+        },
+        {
           "type": "listen",
           "answer": "شُكْرًا",
           "options": [
@@ -576,6 +675,31 @@
           "answer": "No, se excluyen"
         },
         {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "options": [
+            "an-nūr",
+            "al-nūr",
+            "nūr",
+            "al-nur"
+          ],
+          "answer": "an-nūr",
+          "sentence": "النّور",
+          "explain": "ن es solar: la l del artículo no suena y la ن se dobla."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra es lunar?",
+          "options": [
+            "ب",
+            "ش",
+            "ن",
+            "د"
+          ],
+          "answer": "ب",
+          "explain": "ب es lunar: al-bayt. ش, ن y د son solares."
+        },
+        {
           "type": "listen",
           "answer": "الشَّمْس",
           "options": [
@@ -688,6 +812,31 @@
           ],
           "answer": "alif",
           "sentence": "أَب"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué palabra es femenina por su terminación?",
+          "options": [
+            "مَدينَة",
+            "كِتاب",
+            "بَيْت",
+            "قَلَم"
+          ],
+          "answer": "مَدينَة",
+          "explain": "La ة (tāʾ marbūṭa) marca casi siempre el femenino."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee al final de frase?",
+          "options": [
+            "madrasa",
+            "madras",
+            "madrasat",
+            "mudarris"
+          ],
+          "answer": "madrasa",
+          "sentence": "مَدْرَسَة",
+          "explain": "En pausa, la ة se lee como una a: madrasa, escuela."
         },
         {
           "type": "listen",

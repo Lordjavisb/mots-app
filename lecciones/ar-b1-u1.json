@@ -111,6 +111,31 @@
      "explain": "Molde فاعِل: quien hace la acción. لاعِب juega; مَلْعَب es el estadio, el lugar."
     },
     {
+     "type": "choice",
+     "prompt": "¿Qué pareja comparte raíz?",
+     "options": [
+      "مَلْعَب / لاعِب",
+      "مَكْتَب / كَلْب",
+      "مَدْرَسَة / مَدينَة",
+      "طالِب / طاوِلَة"
+     ],
+     "answer": "مَلْعَب / لاعِب",
+     "explain": "Las dos vienen de ل-ع-ب (jugar): estadio y jugador."
+    },
+    {
+     "type": "gap",
+     "sentence": "الكاتِبُ ___ رِوايَةً جَديدَةً.",
+     "options": [
+      "كَتَبَ",
+      "مَكْتوبٌ",
+      "كِتابٌ",
+      "مَكْتَبٌ"
+     ],
+     "answer": "كَتَبَ",
+     "tr": "El escritor escribió una novela nueva.",
+     "explain": "Hace falta un verbo: كَتَبَ. Las demás son nombres de la misma raíz."
+    },
+    {
      "type": "order",
      "answer": "أَنا أَعْمَلُ في مَكْتَبٍ كَبيرٍ",
      "tr": "Trabajo en una oficina grande.",
@@ -225,6 +250,31 @@
      "explain": "El participio de la forma II empieza por مُـ: مُدَرِّس, el que enseña."
     },
     {
+     "type": "gap",
+     "sentence": "___ البَيْتَ قَبْلَ أَنْ يَصِلَ الضُّيوفُ.",
+     "options": [
+      "نَظَّفْنا",
+      "نَظَفْنا",
+      "نَظيفًا",
+      "تَنْظيفٌ"
+     ],
+     "answer": "نَظَّفْنا",
+     "tr": "Limpiamos la casa antes de que llegaran los invitados.",
+     "explain": "Forma II, con shadda: نَظَّفْنا. Sin shadda no existe."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «غَيَّرْتُ رَأْيي»?",
+     "options": [
+      "Cambié de opinión.",
+      "Tengo otra opinión.",
+      "Mi opinión cambió sola.",
+      "Cambiaré de opinión."
+     ],
+     "answer": "Cambié de opinión.",
+     "explain": "غَيَّرَ (forma II): cambiar algo."
+    },
+    {
      "type": "order",
      "answer": "سَأُغَيِّرُ رَقْمَ هاتِفي",
      "tr": "Voy a cambiar mi número de teléfono.",
@@ -336,6 +386,31 @@
      ],
      "answer": "ayuda",
      "explain": "مُساعَدَة es el maṣdar de la forma III: la acción de ayudar. El ayudante es مُساعِد, con kasra."
+    },
+    {
+     "type": "gap",
+     "sentence": "___ صَديقي في المَطارِ.",
+     "options": [
+      "قابَلْتُ",
+      "قَبِلْتُ",
+      "أُقابِلُ",
+      "مُقابَلَةٌ"
+     ],
+     "answer": "قابَلْتُ",
+     "tr": "Me encontré con mi amigo en el aeropuerto.",
+     "explain": "قابَلَ (forma III): encontrarse con alguien. قَبِلَ (forma I) es aceptar."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué es una «مُقابَلَة»?",
+     "options": [
+      "una entrevista, un encuentro",
+      "una aceptación",
+      "un aeropuerto",
+      "una cara"
+     ],
+     "answer": "una entrevista, un encuentro",
+     "explain": "Es el maṣdar de قابَلَ. Una مُقابَلَة عَمَل es una entrevista de trabajo."
     },
     {
      "type": "order",
@@ -452,6 +527,31 @@
      "explain": "Pasado con «nosotros»: ـنا. El objeto va en acusativo: البابَ."
     },
     {
+     "type": "gap",
+     "sentence": "مَنْ ___ هٰذِهِ الهَدِيَّةَ؟",
+     "options": [
+      "أَعْطاكَ",
+      "أَعْطَيْتَ",
+      "يُعْطيني",
+      "عَطاءٌ"
+     ],
+     "answer": "أَعْطاكَ",
+     "tr": "¿Quién te dio este regalo?",
+     "explain": "أَعْطى (forma IV) + ـكَ: te dio."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «أَحْبَبْتُ المَدينَةَ»?",
+     "options": [
+      "Me encantó la ciudad.",
+      "Quiero la ciudad.",
+      "Me encantará la ciudad.",
+      "La ciudad me quiere."
+     ],
+     "answer": "Me encantó la ciudad.",
+     "explain": "Pasado de أَحَبَّ (forma IV) con «yo»: la shadda se deshace, أَحْبَبْتُ."
+    },
+    {
      "type": "order",
      "answer": "سَأُرْسِلُ لَكَ صورَةً",
      "tr": "Te mandaré una foto.",
@@ -564,10 +664,173 @@
      "explain": "تَـ + shadda en la consonante central: تَفَعَّلَ, forma V."
     },
     {
+     "type": "gap",
+     "sentence": "___ عَلى جارٍ جَديدٍ أَمْسِ.",
+     "options": [
+      "تَعَرَّفْتُ",
+      "عَرَفْتُ",
+      "عَرَّفْتُ",
+      "أَتَعَرَّفُ"
+     ],
+     "answer": "تَعَرَّفْتُ",
+     "tr": "Ayer conocí a un vecino nuevo.",
+     "explain": "تَعَرَّفَ عَلى (forma V): conocer a alguien."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el participio de «تَعَلَّمَ»?",
+     "options": [
+      "مُتَعَلِّم",
+      "مُعَلِّم",
+      "تَعْليم",
+      "عالِم"
+     ],
+     "answer": "مُتَعَلِّم",
+     "explain": "Forma V: مُـ + تَفَعِّل, مُتَعَلِّم, el que aprende. مُعَلِّم (forma II) es el maestro."
+    },
+    {
      "type": "order",
      "answer": "هَلْ تَتَذَكَّرُ اسْمَها؟",
      "tr": "¿Recuerdas su nombre?",
      "explain": "هَلْ convierte la frase en pregunta de sí o no. اسْمَها: su nombre (de ella), en acusativo."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Verbos huecos frecuentes",
+   "focus": "Decir, visitar, dormir: verbos con vocal larga en medio",
+   "intro": "Algunos verbos tienen و o ي en medio de la raíz y por eso llevan una vocal larga: قالَ / يَقولُ (decir), زارَ / يَزورُ (visitar), كانَ / يَكونُ (ser, estar), نامَ / يَنامُ (dormir), باعَ / يَبيعُ (vender), عادَ / يَعودُ (volver). Con «yo», «tú» o «nosotros», en pasado, la vocal larga se acorta: قُلْتُ, زُرْنا, كُنْتَ, نِمْتُ, بِعْتُ. Con لَمْ también se acorta: لَمْ يَقُلْ, لَمْ يَزُرْ.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "قالَ",
+       "dijo"
+      ],
+      [
+       "زارَ",
+       "visitó"
+      ],
+      [
+       "نامَ",
+       "durmió"
+      ],
+      [
+       "باعَ",
+       "vendió"
+      ],
+      [
+       "عادَ",
+       "volvió"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "sentence": "أَمْسِ ___ جَدَّتي في إِرْبِدَ.",
+     "options": [
+      "زُرْتُ",
+      "زارْتُ",
+      "أَزورُ",
+      "زِيارَةٌ"
+     ],
+     "answer": "زُرْتُ",
+     "tr": "Ayer visité a mi abuela en Irbid.",
+     "explain": "Con «yo», la ā de زارَ se acorta en u: زُرْتُ."
+    },
+    {
+     "type": "gap",
+     "sentence": "ماذا ___ لَكَ المُدَرِّسُ؟",
+     "options": [
+      "قالَ",
+      "قُلْتُ",
+      "قَوَلَ",
+      "قائِلٌ"
+     ],
+     "answer": "قالَ",
+     "tr": "¿Qué te dijo el profesor?",
+     "explain": "Con «él» (المُدَرِّس), la vocal larga se mantiene: قالَ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «dormí poco»?",
+     "options": [
+      "نِمْتُ قَليلًا",
+      "نامْتُ قَليلًا",
+      "أَنامُ قَليلًا",
+      "نَوْمٌ قَليلٌ"
+     ],
+     "answer": "نِمْتُ قَليلًا",
+     "explain": "نامَ con «yo»: la ā se acorta en i, نِمْتُ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál es el presente de «عادَ» con «él»?",
+     "options": [
+      "يَعودُ",
+      "يُعيدُ",
+      "يَعْدو",
+      "عائِدٌ"
+     ],
+     "answer": "يَعودُ",
+     "explain": "عادَ / يَعودُ: volver. يُعيدُ (forma IV) es «repetir, devolver»."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَمْ ___ شَيْئًا.",
+     "options": [
+      "يَقُلْ",
+      "يَقولُ",
+      "قالَ",
+      "يَقولَ"
+     ],
+     "answer": "يَقُلْ",
+     "tr": "No dijo nada.",
+     "explain": "لَمْ + apocopado: la vocal larga se acorta, يَقُلْ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «باعَ البَيْتَ»?",
+     "options": [
+      "Vendió la casa.",
+      "Compró la casa.",
+      "Vive en la casa.",
+      "Visitó la casa."
+     ],
+     "answer": "Vendió la casa.",
+     "explain": "باعَ / يَبيعُ: vender. Comprar es اِشْتَرى."
+    },
+    {
+     "type": "gap",
+     "sentence": "كُنّا ___ في الحَديقَةِ في الصَّيْفِ.",
+     "options": [
+      "نَنامُ",
+      "نامَ",
+      "نِمْنا",
+      "نائِمٌ"
+     ],
+     "answer": "نَنامُ",
+     "tr": "En verano dormíamos en el jardín.",
+     "explain": "كانَ + presente con el mismo sujeto: نَنامُ."
+    },
+    {
+     "type": "listen",
+     "answer": "زُرْنا المَتْحَفَ يَوْمَ الجُمُعَةِ",
+     "options": [
+      "زُرْنا المَتْحَفَ يَوْمَ الجُمُعَةِ",
+      "زاروا المَتْحَفَ يَوْمَ الجُمُعَةِ",
+      "نَزورُ المَتْحَفَ يَوْمَ الجُمُعَةِ",
+      "زُرْتُ المَتْحَفَ يَوْمَ الجُمُعَةِ"
+     ],
+     "tr": "Visitamos el museo el viernes."
+    },
+    {
+     "type": "order",
+     "answer": "عادَ أَبي مِنَ العَمَلِ مُتَأَخِّرًا",
+     "tr": "Mi padre volvió tarde del trabajo.",
+     "explain": "عادَ con «él»: la ā se mantiene. مُتَأَخِّرًا dice cómo volvió."
     }
    ]
   },

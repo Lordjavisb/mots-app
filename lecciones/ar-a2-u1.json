@@ -108,6 +108,31 @@
      "explain": "Ahmad es un hombre: «tú» masculino, ـْتَ."
     },
     {
+     "type": "gap",
+     "sentence": "أَنا ___ رِسالَةً إِلى أُمّي أَمْسِ.",
+     "options": [
+      "كَتَبْتُ",
+      "أَكْتُبُ",
+      "سَأَكْتُبُ",
+      "كَتَبوا"
+     ],
+     "answer": "كَتَبْتُ",
+     "tr": "Ayer escribí una carta a mi madre.",
+     "explain": "Con «yo» y أَمْسِ: pasado, كَتَبْتُ."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «ذَهَبْنا»?",
+     "options": [
+      "fuimos",
+      "fueron",
+      "fui",
+      "vamos"
+     ],
+     "answer": "fuimos",
+     "explain": "La terminación ـنا en pasado es «nosotros»."
+    },
+    {
      "type": "choice",
      "prompt": "¿Cuál es la forma de diccionario (él, pasado) de «سَكَنْتُ»?",
      "options": [
@@ -220,6 +245,31 @@
      "explain": "رِحْلَة es femenino; tras كانَ, acusativo: طَويلَةً."
     },
     {
+     "type": "gap",
+     "sentence": "كانَ الطَّقْسُ ___ أَمْسِ.",
+     "options": [
+      "بارِدًا",
+      "بارِدٌ",
+      "البارِدُ",
+      "بارِدَةً"
+     ],
+     "answer": "بارِدًا",
+     "tr": "Ayer hacía frío.",
+     "explain": "Tras كانَ, el atributo en acusativo: بارِدًا."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se dice «estábamos cansados»?",
+     "options": [
+      "كُنّا مُتْعَبينَ",
+      "كانوا مُتْعَبينَ",
+      "كُنّا مُتْعَبونَ",
+      "كُنْتُ مُتْعَبًا"
+     ],
+     "answer": "كُنّا مُتْعَبينَ",
+     "explain": "كُنّا (nosotros) + atributo plural en acusativo: مُتْعَبينَ."
+    },
+    {
      "type": "choice",
      "prompt": "¿Cuál está bien?",
      "options": [
@@ -317,6 +367,31 @@
      "answer": "بَعْدُ",
      "tr": "Todavía no hemos comido.",
      "explain": "لَمْ… بَعْدُ = todavía no."
+    },
+    {
+     "type": "gap",
+     "sentence": "لَمْ ___ إِلى المَدْرَسَةِ أَمْسِ.",
+     "options": [
+      "أَذْهَبْ",
+      "ذَهَبْتُ",
+      "أَذْهَبُ",
+      "أَذْهَبَ"
+     ],
+     "answer": "أَذْهَبْ",
+     "tr": "Ayer no fui a la escuela.",
+     "explain": "لَمْ + presente apocopado, con sukūn: أَذْهَبْ."
+    },
+    {
+     "type": "choice",
+     "prompt": "«ما أَكَلْتُ» y «لَمْ آكُلْ» significan…",
+     "options": [
+      "lo mismo: no comí",
+      "no como / no comí",
+      "no comeré / no comí",
+      "comí / no comí"
+     ],
+     "answer": "lo mismo: no comí",
+     "explain": "ما + pasado y لَمْ + apocopado niegan los dos el pasado; لَمْ es más culto."
     },
     {
      "type": "choice",
@@ -433,6 +508,31 @@
     },
     {
      "type": "gap",
+     "sentence": "___ إِلى البَتْراءِ غَدًا.",
+     "options": [
+      "سَنُسافِرُ",
+      "سافَرْنا",
+      "لَمْ نُسافِرْ",
+      "مُسافِرٌ"
+     ],
+     "answer": "سَنُسافِرُ",
+     "tr": "Mañana viajaremos a Petra.",
+     "explain": "سَـ + presente: futuro. Con غَدًا no vale el pasado."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «لَنْ أَنْسى»?",
+     "options": [
+      "No olvidaré.",
+      "No olvidé.",
+      "No olvido.",
+      "Olvidaré."
+     ],
+     "answer": "No olvidaré.",
+     "explain": "لَنْ + subjuntivo niega el futuro."
+    },
+    {
+     "type": "gap",
      "sentence": "هَلْ ___ مَعَنا غَدًا؟",
      "options": [
       "سَتَأْتي",
@@ -545,6 +645,31 @@
      "explain": "ما اسْمُكَ؟ (¿cuál es tu nombre?) frente a ماذا تُريدُ؟ (¿qué quieres?)."
     },
     {
+     "type": "choice",
+     "prompt": "¿Cómo preguntas a un hombre «¿Qué hiciste ayer?»?",
+     "options": [
+      "ماذا فَعَلْتَ أَمْسِ؟",
+      "ماذا فَعَلْتِ أَمْسِ؟",
+      "ماذا تَفْعَلُ أَمْسِ؟",
+      "لِماذا فَعَلْتَ أَمْسِ؟"
+     ],
+     "answer": "ماذا فَعَلْتَ أَمْسِ؟",
+     "explain": "ماذا + pasado con «tú» masculino: فَعَلْتَ."
+    },
+    {
+     "type": "gap",
+     "sentence": "مَتى ___ إِلى عَمّانَ؟ — أَمْسِ.",
+     "options": [
+      "وَصَلْتَ",
+      "سَتَصِلُ",
+      "تَصِلُ",
+      "وَصَلَتْ"
+     ],
+     "answer": "وَصَلْتَ",
+     "tr": "¿Cuándo llegaste a Ammán? —Ayer.",
+     "explain": "La respuesta (أَمْسِ) pide pasado, con «tú»: وَصَلْتَ."
+    },
+    {
      "type": "gap",
      "sentence": "كَيْفَ ___ الرِّحْلَةُ؟",
      "options": [
@@ -655,6 +780,31 @@
        "al final"
       ]
      ]
+    },
+    {
+     "type": "gap",
+     "sentence": "أَكَلْنا ___ شَرِبْنا الشّايَ.",
+     "options": [
+      "ثُمَّ",
+      "لِأَنَّ",
+      "لٰكِنْ",
+      "هَلْ"
+     ],
+     "answer": "ثُمَّ",
+     "tr": "Comimos y luego tomamos té.",
+     "explain": "ثُمَّ: luego, a continuación."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué conector expresa una causa?",
+     "options": [
+      "لِأَنَّ",
+      "ثُمَّ",
+      "لٰكِنْ",
+      "وَ"
+     ],
+     "answer": "لِأَنَّ",
+     "explain": "لِأَنَّ: porque."
     },
     {
      "type": "choice",
