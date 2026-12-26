@@ -1,0 +1,751 @@
+{
+ "id": "ar-c5-wazifa",
+ "lang": "ar",
+ "level": "B2",
+ "district": "shmeisani",
+ "role": "periodista",
+ "title": "وظائف في الخليج",
+ "premise": "Varios jóvenes llaman al periódico: pagaron a una agencia de empleo de Shmeisani que les prometía trabajo en el Golfo, y la agencia ha cerrado de la noche a la mañana. Laila quiere el reportaje, pero sin una sola afirmación que no puedas sostener.",
+ "grammarTags": [
+  "majhul",
+  "inna",
+  "tafdil",
+  "a3dad"
+ ],
+ "start": "s1",
+ "compose": [
+  "s9"
+ ],
+ "helper": "Laila",
+ "labels": {
+  "kicker": "صحيفة الصباح · تحقيق",
+  "headline": "Titular",
+  "facts": "¿Qué cuentas en el reportaje?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y protege a quien te lo pidió.",
+  "button": "Publicar",
+  "done": "Publicado",
+  "published": "Tu reportaje"
+ },
+ "characters": {
+  "laila": {
+   "name": "ليلى حدّاد",
+   "role": "Redactora jefe",
+   "register": "tu",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "yasmin": {
+   "name": "ياسمين",
+   "role": "Recién licenciada",
+   "register": "tu",
+   "voice": {
+    "rate": 0.95,
+    "pitch": 1.1,
+    "voice": 0
+   }
+  },
+  "suad": {
+   "name": "سعاد",
+   "role": "Exsecretaria de la agencia",
+   "register": "vous",
+   "voice": {
+    "rate": 0.9,
+    "pitch": 1.05,
+    "voice": 0
+   }
+  },
+  "jad": {
+   "name": "المحامي جاد",
+   "role": "Abogado de los afectados",
+   "register": "vous",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 0.9,
+    "voice": 1
+   }
+  },
+  "baqqal": {
+   "name": "أبو رائد",
+   "role": "Tendero de la calle",
+   "register": "tu",
+   "voice": {
+    "rate": 0.9,
+    "pitch": 0.85,
+    "voice": 1
+   }
+  }
+ },
+ "clues": {
+  "ughliq": {
+   "fr": "يقال إن مكتب الأفق للتوظيف أغلق أبوابه فجأة.",
+   "es": "Se dice que la agencia Al Ufuq cerró de golpe."
+  },
+  "yasmin": {
+   "fr": "دفعت ياسمين ثلاثمئة دينار مقابل عقد عمل في دبي.",
+   "es": "Yasmín pagó trescientos dinares por un contrato en Dubái."
+  },
+  "nonref": {
+   "fr": "العقد يقول إن رسوم الملف لا تسترد.",
+   "es": "El contrato dice que la tasa del expediente no se devuelve."
+  },
+  "wizara": {
+   "fr": "أعلنت وزارة العمل أن رقم الترخيص لا يعود إلى أي مكتب مرخص.",
+   "es": "El Ministerio de Trabajo anunció que el número de licencia no es de ninguna agencia autorizada."
+  },
+  "naqdan": {
+   "fr": "كان المدير يأخذ المال نقدا ولا يعطي إيصالات.",
+   "es": "El director cobraba en efectivo y no daba recibos."
+  },
+  "thalathun": {
+   "fr": "رفع ثلاثون شابا شكوى حتى الآن.",
+   "es": "Treinta jóvenes han presentado ya una denuncia."
+  },
+  "ishaa": {
+   "fr": "في الشارع يقولون إن السكرتيرة هربت بالمال.",
+   "es": "En la calle dicen que la secretaria se fugó con el dinero."
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "صحيفة الصباح · la redacción",
+   "kind": "dialogue",
+   "art": "sabah",
+   "intro": "Martes, 10:00. Laila cuelga el tercer teléfono de la mañana.",
+   "lines": [
+    {
+     "who": "laila",
+     "fr": "تلقينا اتصالات من شباب دفعوا مالا لمكتب توظيف في الشميساني، وعدهم بعمل في الخليج."
+    },
+    {
+     "who": "laila",
+     "fr": "يقال إن المكتب أغلق أبوابه فجأة الأسبوع الماضي."
+    },
+    {
+     "who": "laila",
+     "fr": "تحقق من كل شيء. لا أريد كلمة واحدة لم تتأكد منها."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا يقال عن المكتب؟",
+    "answer": "إنه أغلق أبوابه فجأة",
+    "options": [
+     "إنه أغلق أبوابه فجأة",
+     "إنه فتح فرعا جديدا",
+     "إنه يبحث عن موظفين"
+    ],
+    "hint": "Escucha la segunda frase.",
+    "explain": "«يقال إن…»: se dice que… Es la pasiva de قالَ, y detrás va إِنَّ. De momento es solo lo que se dice.",
+    "tags": [
+     "comprehension"
+    ],
+    "fiche": "ar-pasiva",
+    "onFail": "Laila: «أغلق… أبوابه. فجأة.»",
+    "clue": "ughliq",
+    "type": "choice",
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "مقهى في الشميساني",
+   "kind": "dialogue",
+   "art": "qahwa",
+   "intro": "Yasmín, veintitrés años, ingeniera recién licenciada, no ha tocado su limonada.",
+   "lines": [
+    {
+     "who": "yasmin",
+     "fr": "دفعت ثلاثمئة دينار مقابل عقد عمل في شركة هندسة في دبي."
+    },
+    {
+     "who": "yasmin",
+     "fr": "قالوا إن التأشيرة ستصدر خلال أسبوعين. ثم اختفوا."
+    },
+    {
+     "who": "yasmin",
+     "fr": "أرجوك، لا تذكر اسمي. أهلي لا يعرفون أنني دفعت شيئا."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "دفعت ياسمين ___ دينارٍ.",
+    "answer": "ثلاثمئةَ",
+    "options": [
+     "ثلاثمئةَ",
+     "ثلاثين",
+     "ثلاثةَ",
+     "ثلاثةَ آلافِ"
+    ],
+    "tr": "Yasmín pagó trescientos dinares.",
+    "hint": "Trescientos: centenas + nombre en genitivo singular.",
+    "explain": "ثلاثمئة (300) funciona como مئة: el nombre contado va en genitivo singular, دينارٍ. El número es el objeto de دفعت, así que va en acusativo: ثلاثمئةَ. ثلاثين es 30.",
+    "tags": [
+     "a3dad"
+    ],
+    "fiche": "ar-numeros-grandes",
+    "onFail": "Yasmín escribe la cifra en una servilleta: ٣٠٠.",
+    "clue": "yasmin",
+    "type": "gap",
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "مقهى في الشميساني",
+   "kind": "document",
+   "art": "qahwa",
+   "intro": "Yasmín te enseña el contrato en el móvil. Lo amplías con dos dedos.",
+   "doc": {
+    "type": "عقد عمل — مكتب الأفق للتوظيف",
+    "text": "الوظيفة: مهندسة مدنية — دبي\nالراتب: ٩٠٠٠ درهم شهريا\nرسوم الملف: ٣٠٠ دينار، تدفع نقدا ولا تسترد\nرقم الترخيص: ٨٨٢١/ع"
+   },
+   "gate": {
+    "prompt": "ماذا يقول العقد عن المبلغ المدفوع؟",
+    "answer": "إنه لا يسترد",
+    "options": [
+     "إنه لا يسترد",
+     "إنه يسترد بعد شهر",
+     "إنه يدفع في دبي"
+    ],
+    "hint": "Busca رسوم الملف.",
+    "explain": "«تدفع نقدا ولا تسترد»: se paga en efectivo y no se devuelve. يُسْتَرَدّ es pasiva de presente de اِسْتَرَدَّ (forma X, recuperar).",
+    "tags": [
+     "majhul"
+    ],
+    "fiche": "ar-pasiva",
+    "onFail": "Lees otra vez la tercera línea: «لا تسترد».",
+    "clue": "nonref",
+    "type": "choice",
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "صحيفة الصباح",
+   "kind": "document",
+   "art": "sabah",
+   "intro": "Laila te pasa el comunicado que acaba de publicar el Ministerio de Trabajo.",
+   "doc": {
+    "type": "بيان صحفي — وزارة العمل",
+    "text": "أعلنت وزارة العمل اليوم أن رقم الترخيص ٨٨٢١/ع لا يعود إلى أي مكتب توظيف مرخص.\nوأشارت الوزارة إلى أنه تم تحويل الملف إلى النيابة العامة.\nوتدعو الوزارة المواطنين إلى التأكد من الترخيص قبل دفع أي مبلغ."
+   },
+   "gate": {
+    "prompt": "ماذا أعلنت الوزارة؟",
+    "answer": "أن المكتب غير مرخص",
+    "options": [
+     "أن المكتب غير مرخص",
+     "أن المكتب مرخص منذ سنة",
+     "أن العقود صحيحة"
+    ],
+    "hint": "Lee la primera línea.",
+    "explain": "El número de licencia no corresponde a ninguna agencia autorizada: غير مرخص, sin licencia. Y تم تحويل الملف: el caso se ha remitido a la fiscalía.",
+    "tags": [
+     "sahafa"
+    ],
+    "fiche": "ar-prensa",
+    "onFail": "Laila subraya: «لا يعود إلى أي مكتب مرخص».",
+    "clue": "wizara",
+    "type": "choice",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "بيت سعاد · la cocina",
+   "kind": "dialogue",
+   "art": "salon",
+   "intro": "Suad, la exsecretaria, te recibe con su hijo pequeño en brazos. Habla deprisa, como si llevara días ensayándolo.",
+   "lines": [
+    {
+     "who": "suad",
+     "fr": "كنت أعمل هناك سكرتيرة. لم أكن أعرف أن الترخيص مزور، أقسم لك."
+    },
+    {
+     "who": "suad",
+     "fr": "المدير، السيد وائل، كان يأخذ المال بنفسه."
+    },
+    {
+     "who": "suad",
+     "fr": "ومنذ أسبوع لم يعد يرد على الهاتف."
+    }
+   ],
+   "gate": {
+    "prompt": "Pregúntale si el director daba recibos.",
+    "tiles": [
+     "هل",
+     "كان",
+     "المدير",
+     "يعطي",
+     "إيصالات",
+     "؟",
+     "لماذا",
+     "أين"
+    ],
+    "answer": "هل كان المدير يعطي إيصالات؟",
+    "accept": [
+     "هل كان يعطي المدير إيصالات؟"
+    ],
+    "reply": {
+     "who": "suad",
+     "fr": "لا، أبدا. كان يقول إن الإيصال يصدر مع التأشيرة. وكان يأخذ كل شيء نقدا."
+    },
+    "wrong": [
+     {
+      "match": "لماذا كان المدير يعطي إيصالات؟",
+      "fr": "لماذا؟… لكنه لم يكن يعطي شيئا!"
+     }
+    ],
+    "confused": "عفوا؟ لم أفهم.",
+    "hint": "Pregunta de sí o no sobre una costumbre: هل + كان + presente.",
+    "explain": "«هل كان المدير يعطي إيصالات؟»: ¿el director daba recibos? كان + presente para lo que se hacía habitualmente.",
+    "tags": [
+     "asila",
+     "kana-mudari3"
+    ],
+    "onFail": "Suad se adelanta: «إيصالات؟ لا، أبدا.»",
+    "clue": "naqdan",
+    "type": "ask",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "مكتب المحامي جاد",
+   "kind": "dialogue",
+   "art": "bureau",
+   "intro": "El abogado Jad tiene la mesa cubierta de carpetas idénticas.",
+   "lines": [
+    {
+     "who": "jad",
+     "fr": "رفع ثلاثون شابا شكوى حتى الآن، وأتوقع أن يصبح العدد أكبر."
+    },
+    {
+     "who": "jad",
+     "fr": "إذا ثبت أن الترخيص مزور، فقد يحكم على المدير بالسجن."
+    },
+    {
+     "who": "jad",
+     "fr": "أما المال فاستعادته أصعب بكثير."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "رفع ___ شابا شكوى.",
+    "answer": "ثلاثونَ",
+    "options": [
+     "ثلاثونَ",
+     "ثلاثينَ",
+     "ثلاثةُ",
+     "ثلاثةَ عشرَ"
+    ],
+    "tr": "Treinta jóvenes han presentado una denuncia.",
+    "hint": "El número es el sujeto del verbo.",
+    "explain": "Como sujeto, la decena va en nominativo: ثلاثونَ, y el contado en acusativo singular: شابًّا. ثلاثين sería tras preposición o como objeto.",
+    "tags": [
+     "a3dad"
+    ],
+    "fiche": "ar-numeros-grandes",
+    "onFail": "Jad cuenta las carpetas: «ثلاثون».",
+    "clue": "thalathun",
+    "type": "gap",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "الشميساني · la calle de la agencia",
+   "kind": "dialogue",
+   "art": "amman-rue",
+   "intro": "Ante la persiana bajada de la agencia, el tendero de enfrente se acerca sin que le preguntes.",
+   "lines": [
+    {
+     "who": "baqqal",
+     "fr": "أنت صحفي؟ اكتب الحقيقة: السكرتيرة هي التي هربت بالمال."
+    },
+    {
+     "who": "baqqal",
+     "fr": "الكل في الشارع يقول ذلك."
+    },
+    {
+     "who": "baqqal",
+     "fr": "أنا؟ لا، لم أرها. لكن الناس لا يكذبون."
+    }
+   ],
+   "gate": {
+    "prompt": "هل كلام أبي رائد مؤكد؟",
+    "answer": "لا، هذا كلام الناس",
+    "options": [
+     "لا، هذا كلام الناس",
+     "نعم، رأى السكرتيرة",
+     "نعم، الوزارة أعلنت ذلك"
+    ],
+    "hint": "«لم أرها».",
+    "explain": "Abu Raed no vio nada: repite lo que dice la calle. Es un rumor, y contradice lo que sabemos: el dinero lo cobraba el director.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Abu Raed se encoge de hombros: «لم أرها… لكن الكل يقول ذلك.»",
+    "clue": "ishaa",
+    "type": "choice",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "صحيفة الصباح",
+   "kind": "task",
+   "art": "sabah",
+   "intro": "Laila: «¿Puedes afirmar que la agencia era una estafa? ¿Con qué pistas?»",
+   "gate": {
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "مكتب الأفق كان مكتبا وهميا يأخذ المال بلا حق.",
+    "answer": [
+     "wizara",
+     "naqdan"
+    ],
+    "options": [
+     "ughliq",
+     "wizara",
+     "naqdan",
+     "ishaa"
+    ],
+    "hint": "Una pista es oficial; la otra explica cómo cobraban.",
+    "explain": "El ministerio dice que la licencia no existe, y la secretaria cuenta que el director cobraba en efectivo y sin recibos. Que cerrara de golpe o lo que se dice en la calle no lo demuestra.",
+    "onFail": "Laila: «¿Qué dice el ministerio? ¿Y cómo cobraban?»",
+    "tags": [
+     "deduction"
+    ],
+    "type": "proof",
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "صحيفة الصباح",
+   "kind": "task",
+   "art": "sabah",
+   "intro": "Escribes la entradilla.",
+   "gate": {
+    "kicker": "Reportaje",
+    "prompt": "Ordena la primera frase.",
+    "answer": "أعلنت وزارة العمل أن مكتب الأفق غير مرخص",
+    "hint": "Verbo, quién lo anuncia y qué anuncia.",
+    "explain": "Verbo delante, como en la prensa: أعلنت وزارة العمل… Tras أَنَّ, el sujeto (مكتبَ الأفق) va en acusativo; غير مرخص niega el adjetivo.",
+    "tags": [
+     "sahafa",
+     "inna"
+    ],
+    "onFail": "Laila: «أعلنت… وزارة العمل… أن مكتب الأفق… غير مرخص»",
+    "type": "order",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "صحيفة الصباح",
+   "kind": "article",
+   "art": "sabah",
+   "intro": "El reportaje irá a la portada del jueves.",
+   "headline": {
+    "answer": "مكتب توظيف وهمي يختفي بأموال الشباب",
+    "accept": [],
+    "tiles": [
+     "مكتب",
+     "توظيف",
+     "وهمي",
+     "يختفي",
+     "بأموال",
+     "الشباب"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "أعلنت وزارة العمل أن مكتب الأفق غير مرخص.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "رفع ثلاثون شابا شكوى، وتم تحويل الملف إلى النيابة.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f3",
+     "fr": "كان المدير يأخذ المال نقدا بلا إيصالات.",
+     "verified": true
+    },
+    {
+     "id": "f4",
+     "fr": "ياسمين، مهندسة عمرها ٢٣ سنة، دفعت ثلاثمئة دينار.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f5",
+     "fr": "السكرتيرة هربت بالمال.",
+     "verified": false
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "ending": {
+  "base": "El reportaje sale el jueves. Esa misma mañana, el ministerio publica una lista de agencias autorizadas y la fiscalía cita al director, Wael, que no aparece.",
+  "discreet": "Yasmín te escribe: «لم يعرف أهلي شيئا… وسأقدم شكوى مع الآخرين». Una semana después, el abogado Jad tiene cuarenta carpetas.",
+  "indiscreet": "El reportaje daba la edad y la profesión de Yasmín. Su familia la reconoce a la segunda línea. Deja de contestar a tus mensajes, y a la denuncia se une una persona menos.",
+  "rumour": "Además, el reportaje acusaba a la secretaria. Suad recibe insultos en la puerta de casa, y su abogado anuncia una querella contra el periódico.",
+  "ifClue": {}
+ },
+ "rewards": {
+  "tutoiement": [],
+  "unlocks": [],
+  "vocab": [
+   [
+    "مكتب توظيف",
+    "agencia de empleo"
+   ],
+   [
+    "وهمي",
+    "ficticio, fantasma"
+   ],
+   [
+    "ترخيص / مرخص",
+    "licencia / autorizado"
+   ],
+   [
+    "مزور",
+    "falsificado"
+   ],
+   [
+    "إيصال",
+    "recibo"
+   ],
+   [
+    "نقدا",
+    "en efectivo"
+   ],
+   [
+    "تأشيرة",
+    "visado"
+   ],
+   [
+    "رسوم",
+    "tasas"
+   ],
+   [
+    "لا تسترد",
+    "no se devuelve"
+   ],
+   [
+    "شكوى",
+    "denuncia, queja"
+   ],
+   [
+    "النيابة العامة",
+    "la fiscalía"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "وظائف",
+   "empleos",
+   "وَظيفَة"
+  ],
+  [
+   "الخليج",
+   "el Golfo",
+   "خَليج"
+  ],
+  [
+   "تلقينا",
+   "recibimos",
+   "تَلَقّى"
+  ],
+  [
+   "توظيف",
+   "contratación, empleo",
+   "تَوْظيف"
+  ],
+  [
+   "وعدهم",
+   "les prometió",
+   "وَعَدَ"
+  ],
+  [
+   "يقال",
+   "se dice",
+   "قالَ"
+  ],
+  [
+   "فجأة",
+   "de repente",
+   "فَجْأَة"
+  ],
+  [
+   "تحقق",
+   "comprueba",
+   "تَحَقَّقَ"
+  ],
+  [
+   "مقابل",
+   "a cambio de",
+   "مُقابِل"
+  ],
+  [
+   "عقد",
+   "contrato",
+   "عَقْد"
+  ],
+  [
+   "التأشيرة",
+   "el visado",
+   "تَأْشيرَة"
+  ],
+  [
+   "ستصدر",
+   "se expedirá",
+   "صَدَرَ"
+  ],
+  [
+   "اختفوا",
+   "desaparecieron",
+   "اِخْتَفى"
+  ],
+  [
+   "أهلي",
+   "mi familia",
+   "أَهْل"
+  ],
+  [
+   "مدنية",
+   "civil",
+   "مَدَنِيّ"
+  ],
+  [
+   "الراتب",
+   "el sueldo",
+   "راتِب"
+  ],
+  [
+   "رسوم",
+   "tasas",
+   "رَسْم"
+  ],
+  [
+   "الملف",
+   "el expediente",
+   "مَلَفّ"
+  ],
+  [
+   "نقدا",
+   "en efectivo",
+   "نَقْد"
+  ],
+  [
+   "تسترد",
+   "se devuelve",
+   "اِسْتَرَدَّ"
+  ],
+  [
+   "الترخيص",
+   "la licencia",
+   "تَرْخيص"
+  ],
+  [
+   "مرخص",
+   "autorizado",
+   "مُرَخَّص"
+  ],
+  [
+   "بيان",
+   "comunicado",
+   "بَيان"
+  ],
+  [
+   "النيابة",
+   "la fiscalía",
+   "نِيابَة"
+  ],
+  [
+   "تحويل",
+   "remisión, traslado",
+   "تَحْويل"
+  ],
+  [
+   "المواطنين",
+   "los ciudadanos",
+   "مُواطِن"
+  ],
+  [
+   "مزور",
+   "falsificado",
+   "مُزَوَّر"
+  ],
+  [
+   "يرد",
+   "contesta",
+   "رَدَّ"
+  ],
+  [
+   "إيصالات",
+   "recibos",
+   "إيصال"
+  ],
+  [
+   "إيصال",
+   "recibo",
+   "إيصال"
+  ],
+  [
+   "شكوى",
+   "denuncia",
+   "شَكْوى"
+  ],
+  [
+   "أتوقع",
+   "espero, preveo",
+   "تَوَقَّعَ"
+  ],
+  [
+   "ثبت",
+   "se demuestra",
+   "ثَبَتَ"
+  ],
+  [
+   "يحكم",
+   "se condena",
+   "حَكَمَ"
+  ],
+  [
+   "بالسجن",
+   "a prisión",
+   "سِجْن"
+  ],
+  [
+   "استعادته",
+   "recuperarlo",
+   "اِسْتِعادَة"
+  ],
+  [
+   "هربت",
+   "huyó",
+   "هَرَبَ"
+  ],
+  [
+   "وهمي",
+   "ficticio",
+   "وَهْمِيّ"
+  ],
+  [
+   "بأموال",
+   "con el dinero",
+   "مال"
+  ]
+ ]
+}

@@ -1,0 +1,718 @@
+{
+ "id": "ar-c4-sinama",
+ "lang": "ar",
+ "level": "B1",
+ "district": "ashrafiyeh",
+ "role": "periodista",
+ "title": "سينَما النُّجومِ",
+ "premise": "Un lector de la Ashrafiyeh escribe al periódico: el viejo cine del barrio, cerrado desde hace diez años, se va a vender. Los vecinos están alarmados. Laila te manda a comprobarlo antes de escribir una sola línea.",
+ "grammarTags": [
+  "kana-mudari3",
+  "muthanna",
+  "shart",
+  "mawsul"
+ ],
+ "start": "s1",
+ "compose": [
+  "s8"
+ ],
+ "helper": "Laila",
+ "labels": {
+  "kicker": "صحيفة الصباح · أخبار الأحياء",
+  "headline": "Titular",
+  "facts": "¿Qué cuentas en la noticia?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y respeta lo que te han pedido.",
+  "button": "Publicar",
+  "done": "Publicado",
+  "published": "Tu noticia"
+ },
+ "characters": {
+  "laila": {
+   "name": "ليلى حدّاد",
+   "role": "Redactora jefe",
+   "register": "tu",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "ummfadi": {
+   "name": "أُمُّ فادي",
+   "role": "Vecina de toda la vida",
+   "register": "vous",
+   "voice": {
+    "rate": 0.75,
+    "pitch": 1.05,
+    "voice": 0
+   }
+  },
+  "fadi": {
+   "name": "فادي",
+   "role": "Lector, hijo de Umm Fadi",
+   "register": "tu",
+   "voice": {
+    "rate": 0.95,
+    "pitch": 1.0,
+    "voice": 1
+   }
+  },
+  "rana": {
+   "name": "رَنا",
+   "role": "Arquitecta",
+   "register": "vous",
+   "voice": {
+    "rate": 0.9,
+    "pitch": 1.1,
+    "voice": 0
+   }
+  },
+  "salim": {
+   "name": "سَليمٌ الخوري",
+   "role": "Dueño del cine",
+   "register": "vous",
+   "voice": {
+    "rate": 0.75,
+    "pitch": 0.85,
+    "voice": 1
+   }
+  }
+ },
+ "clues": {
+  "risala": {
+   "fr": "قارِئٌ يَقولُ إِنَّ صاحِبَ السّينَما يُريدُ أَنْ يَبيعَها.",
+   "es": "Un lector dice que el dueño quiere vender el cine."
+  },
+  "rajulayn": {
+   "fr": "رَأَتْ أُمُّ فادي رَجُلَيْنِ يَقيسانِ جُدْرانَ السّينَما.",
+   "es": "Umm Fadi vio a dos hombres midiendo las paredes del cine."
+  },
+  "tarkhis": {
+   "fr": "طَلَبُ تَرْخيصٍ: السّينَما سَتَصيرُ مَكْتَبَةً وَمَرْكَزًا ثَقافِيًّا.",
+   "es": "Una solicitud de permiso: el cine será biblioteca y centro cultural."
+  },
+  "mal": {
+   "fr": "السَّيِّدُ سَليمٌ سَيَدْفَعُ ثَمَنَ العَمَلِ مِنْ مالِهِ.",
+   "es": "El señor Salim pagará la obra de su bolsillo."
+  },
+  "rabi": {
+   "fr": "إِذا وافَقَتِ البَلَدِيَّةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
+   "es": "Si el ayuntamiento da el permiso, la obra empieza en primavera."
+  },
+  "marid": {
+   "fr": "السَّيِّدُ سَليمٌ مَريضٌ، وَلا يُريدُ أَنْ يَعْرِفَ الجيرانُ.",
+   "es": "El señor Salim está enfermo y no quiere que lo sepan los vecinos."
+  },
+  "shaia": {
+   "fr": "فادي سَمِعَ الخَبَرَ في المَقْهى وَلَمْ يَتَأَكَّدْ مِنْهُ.",
+   "es": "Fadi oyó la noticia en el café y no la comprobó."
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "صحيفة الصباح · la redacción",
+   "kind": "dialogue",
+   "art": "sabah",
+   "intro": "Lunes, 9:30. Laila deja una carta encima de tu mesa.",
+   "lines": [
+    {
+     "who": "laila",
+     "fr": "وَصَلَتْنا رِسالَةٌ مِنْ قارِئٍ في الأَشْرَفِيَّةِ."
+    },
+    {
+     "who": "laila",
+     "fr": "يَقولُ إِنَّ صاحِبَ سينَما النُّجومِ يُريدُ أَنْ يَبيعَها."
+    },
+    {
+     "who": "laila",
+     "fr": "السّينَما مُغْلَقَةٌ مُنْذُ عَشْرِ سَنَواتٍ. اِذْهَبْ وَتَأَكَّدْ قَبْلَ أَنْ نَكْتُبَ."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا يُريدُ صاحِبُ السّينَما، حَسَبَ الرِّسالَةِ؟",
+    "answer": "أَنْ يَبيعَها",
+    "options": [
+     "أَنْ يَبيعَها",
+     "أَنْ يَفْتَحَها",
+     "أَنْ يَهْدِمَها",
+     "أَنْ يَسْكُنَ فيها"
+    ],
+    "hint": "Escucha la segunda frase de Laila.",
+    "explain": "«يُريدُ أَنْ يَبيعَها»: quiere venderlo. ـها se refiere a السّينَما, que es femenino. Y Laila insiste: antes de escribir, hay que comprobarlo.",
+    "tags": [
+     "comprehension",
+     "an-mansub"
+    ],
+    "onFail": "Laila te lo repite: «يُريدُ أَنْ… يَبيعَها».",
+    "clue": "risala",
+    "type": "choice",
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "الأَشْرَفِيَّةُ · la escalera del cine",
+   "kind": "dialogue",
+   "art": "amman-rue",
+   "intro": "Delante del cine, una señora mayor barre la acera. Se apoya en la escoba para hablar.",
+   "lines": [
+    {
+     "who": "ummfadi",
+     "fr": "عِنْدَما كُنْتُ صَغيرَةً، كُنّا نَذْهَبُ إِلى السّينَما كُلَّ خَميسٍ."
+    },
+    {
+     "who": "ummfadi",
+     "fr": "كانَ أَبو سَليمٍ يَبيعُ التَّذاكِرَ، وَكانَ ابْنُهُ يَجْلِسُ مَعَنا."
+    },
+    {
+     "who": "ummfadi",
+     "fr": "وَأَمْسِ رَأَيْتُ رَجُلَيْنِ يَقيسانِ الجُدْرانَ. أَنا خائِفَةٌ."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "رَأَتْ أُمُّ فادي ___ أَمامَ السّينَما.",
+    "answer": "رَجُلَيْنِ",
+    "options": [
+     "رَجُلَيْنِ",
+     "رَجُلانِ",
+     "رِجالًا",
+     "رَجُلًا"
+    ],
+    "tr": "Umm Fadi vio a dos hombres delante del cine.",
+    "hint": "Dos hombres, y es el objeto de «vio».",
+    "explain": "Dual en ـَيْنِ porque es el objeto del verbo: رَأَتْ رَجُلَيْنِ. Como sujeto sería رَجُلانِ.",
+    "tags": [
+     "muthanna"
+    ],
+    "fiche": "ar-dual",
+    "onFail": "Umm Fadi levanta dos dedos: «رَجُلَيْنِ… اِثْنَيْنِ».",
+    "clue": "rajulayn",
+    "type": "gap",
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "الأَشْرَفِيَّةُ · la puerta del cine",
+   "kind": "document",
+   "art": "amman-rue",
+   "intro": "En la puerta metálica del cine hay un papel con el sello del ayuntamiento.",
+   "doc": {
+    "type": "إِعْلانٌ مِنَ البَلَدِيَّةِ",
+    "text": "طَلَبُ تَرْخيصٍ رَقْمُ ٤١٢\nالمَبْنى: سينَما النُّجومِ، الأَشْرَفِيَّةُ\nالطَّلَبُ: تَغْييرُ اسْتِعْمالِ المَبْنى مِنْ «سينَما» إِلى «مَكْتَبَةٍ وَمَرْكَزٍ ثَقافِيٍّ»\nصاحِبُ الطَّلَبِ: سَليمٌ الخوري"
+   },
+   "gate": {
+    "prompt": "ماذا يُريدُ صاحِبُ الطَّلَبِ أَنْ يَفْعَلَ بِالمَبْنى؟",
+    "answer": "أَنْ يَجْعَلَهُ مَكْتَبَةً وَمَرْكَزًا ثَقافِيًّا",
+    "options": [
+     "أَنْ يَجْعَلَهُ مَكْتَبَةً وَمَرْكَزًا ثَقافِيًّا",
+     "أَنْ يَبيعَهُ",
+     "أَنْ يَهْدِمَهُ",
+     "أَنْ يَفْتَحَ فيهِ مَطْعَمًا"
+    ],
+    "hint": "Lee la línea الطَّلَبُ: de «سينَما» a…",
+    "explain": "El papel pide cambiar el uso del edificio: de cine a biblioteca y centro cultural. Nada dice de vender. تَغْيير es el maṣdar de غَيَّرَ (forma II).",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Lees otra vez: «مِنْ سينَما… إِلى مَكْتَبَةٍ».",
+    "clue": "tarkhis",
+    "type": "choice",
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "الأَشْرَفِيَّةُ · dentro del cine",
+   "kind": "dialogue",
+   "art": "theatre",
+   "intro": "Dentro, entre butacas rojas llenas de polvo, una mujer con casco toma medidas. Es una de las «dos personas» de Umm Fadi.",
+   "lines": [
+    {
+     "who": "rana",
+     "fr": "أَنا رَنا، مُهَنْدِسَةٌ مِعْمارِيَّةٌ. وَهٰذا زَميلي."
+    },
+    {
+     "who": "rana",
+     "fr": "السَّيِّدُ سَليمٌ طَلَبَ مِنّا أَنْ نُصْلِحَ المَبْنى."
+    },
+    {
+     "who": "rana",
+     "fr": "إِذا وافَقَتِ البَلَدِيَّةُ، نَبْدَأُ العَمَلَ في الرَّبيعِ."
+    }
+   ],
+   "gate": {
+    "prompt": "Pregúntale quién pagará la obra.",
+    "tiles": [
+     "مَنْ",
+     "سَيَدْفَعُ",
+     "ثَمَنَ",
+     "العَمَلِ",
+     "؟",
+     "أَيْنَ",
+     "مَتى"
+    ],
+    "answer": "مَنْ سَيَدْفَعُ ثَمَنَ العَمَلِ؟",
+    "accept": [],
+    "reply": {
+     "who": "rana",
+     "fr": "السَّيِّدُ سَليمٌ، مِنْ مالِهِ. لا يُريدُ أَنْ يَبيعَ شَيْئًا."
+    },
+    "wrong": [
+     {
+      "match": "مَتى سَيَدْفَعُ ثَمَنَ العَمَلِ؟",
+      "fr": "مَتى؟ في الرَّبيعِ… لٰكِنْ لِماذا تَسْأَلُ؟"
+     }
+    ],
+    "confused": "عَفْوًا؟ لَمْ أَفْهَمِ السُّؤالَ.",
+    "hint": "Pregunta por la persona: empieza por «مَنْ».",
+    "explain": "«مَنْ سَيَدْفَعُ ثَمَنَ العَمَلِ؟»: ¿quién pagará la obra? سَـ + presente = futuro.",
+    "tags": [
+     "asila",
+     "mustaqbal"
+    ],
+    "onFail": "Rana adivina tu pregunta: «تُريدُ أَنْ تَعْرِفَ مَنْ سَيَدْفَعُ؟ السَّيِّدُ سَليمٌ».",
+    "clue": "mal",
+    "type": "ask",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "الأَشْرَفِيَّةُ · dentro del cine",
+   "kind": "dialogue",
+   "art": "theatre",
+   "intro": "Antes de que te vayas, Rana repasa contigo el calendario de la obra.",
+   "lines": [
+    {
+     "who": "rana",
+     "fr": "الطَّلَبُ في البَلَدِيَّةِ مُنْذُ شَهْرَيْنِ."
+    },
+    {
+     "who": "rana",
+     "fr": "إِذا وافَقَتْ، نَبْدَأُ في الرَّبيعِ. وَإِذا لَمْ تُوافِقْ، نَنْتَظِرُ."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "إِذا ___ البَلَدِيَّةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
+    "answer": "وافَقَتِ",
+    "options": [
+     "وافَقَتِ",
+     "تُوافِقُ",
+     "سَتُوافِقُ",
+     "وافَقَ"
+    ],
+    "tr": "Si el ayuntamiento da el permiso, la obra empieza en primavera.",
+    "hint": "Tras إِذا, el verbo va en pasado aunque se hable del futuro.",
+    "explain": "إِذا + pasado: إِذا وافَقَتِ. En femenino, porque البَلَدِيَّة lo es; la kasra enlaza con el artículo. سَتُوافِقُ (futuro) no va detrás de إِذا.",
+    "tags": [
+     "shart"
+    ],
+    "fiche": "ar-condicional",
+    "onFail": "Rana lo repite: «إِذا وافَقَتِ البَلَدِيَّةُ…».",
+    "clue": "rabi",
+    "type": "gap",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "الأَشْرَفِيَّةُ · casa de Salim",
+   "kind": "dialogue",
+   "art": "telephone",
+   "intro": "Llamas al señor Salim. Tarda en contestar; tose antes de hablar.",
+   "lines": [
+    {
+     "who": "salim",
+     "fr": "نَعَمْ، أَنا سَليمٌ. السّينَما لَيْسَتْ لِلْبَيْعِ."
+    },
+    {
+     "who": "salim",
+     "fr": "كانَ أَبي يُحِبُّ الكُتُبَ أَكْثَرَ مِنَ الأَفْلامِ. أُريدُ مَكانًا يَقْرَأُ فيهِ أَوْلادُ الحَيِّ."
+    },
+    {
+     "who": "salim",
+     "fr": "شَيْءٌ أَخيرٌ: أَنا مَريضٌ. لا تَكْتُبوا ذٰلِكَ، مِنْ فَضْلِكُمْ. لا أُريدُ أَنْ يَعْرِفَ الجيرانُ."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا طَلَبَ السَّيِّدُ سَليمٌ مِنَ الصَّحيفَةِ؟",
+    "answer": "أَلّا تَكْتُبَ أَنَّهُ مَريضٌ",
+    "options": [
+     "أَلّا تَكْتُبَ أَنَّهُ مَريضٌ",
+     "أَنْ تَكْتُبَ عَنْ أَبيهِ",
+     "أَنْ تَنْشُرَ صورَتَهُ",
+     "أَلّا تَكْتُبَ عَنِ السّينَما"
+    ],
+    "hint": "Escucha la última frase.",
+    "explain": "«لا تَكْتُبوا ذٰلِكَ»: no lo escribáis. Es verdad que está enfermo, pero es su vida privada y no cambia la noticia. أَلّا = أَنْ + لا.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Salim lo repite en voz baja: «أَنا مَريضٌ… لا تَكْتُبوا ذٰلِكَ».",
+    "clue": "marid",
+    "type": "choice",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "الأَشْرَفِيَّةُ · el café de la esquina",
+   "kind": "dialogue",
+   "art": "qahwa",
+   "intro": "En el café, un chico de veinte años te reconoce: es Fadi, el que escribió la carta. Se pone colorado.",
+   "lines": [
+    {
+     "who": "fadi",
+     "fr": "أَنا الَّذي كَتَبْتُ الرِّسالَةَ."
+    },
+    {
+     "who": "fadi",
+     "fr": "سَمِعْتُ رَجُلَيْنِ هُنا يَقولانِ إِنَّ السّينَما سَتُباعُ."
+    },
+    {
+     "who": "fadi",
+     "fr": "لَمْ أَسْأَلْ أَحَدًا… كُنْتُ غاضِبًا."
+    }
+   ],
+   "gate": {
+    "prompt": "هَلْ تَأَكَّدَ فادي مِنَ الخَبَرِ؟",
+    "answer": "لا، سَمِعَهُ في المَقْهى",
+    "options": [
+     "لا، سَمِعَهُ في المَقْهى",
+     "نَعَمْ، رَأى العَقْدَ",
+     "نَعَمْ، كَلَّمَ السَّيِّدَ سَليمًا"
+    ],
+    "hint": "«لَمْ أَسْأَلْ أَحَدًا»",
+    "explain": "Fadi oyó a dos hombres en el café y no preguntó a nadie: es un rumor. لَمْ أَسْأَلْ: no pregunté (لَمْ + apocopado).",
+    "tags": [
+     "nafy-lam"
+    ],
+    "onFail": "Fadi baja la cabeza: «لا… لَمْ أَتَأَكَّدْ».",
+    "clue": "shaia",
+    "type": "choice",
+    "next": "s7b"
+   }
+  },
+  {
+   "id": "s7b",
+   "place": "صحيفة الصباح",
+   "kind": "task",
+   "art": "sabah",
+   "intro": "Laila: «¿Y bien? ¿Se vende o no se vende? Dime qué pistas lo demuestran.»",
+   "gate": {
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "السَّيِّدُ سَليمٌ لا يُريدُ أَنْ يَبيعَ السّينَما.",
+    "answer": [
+     "tarkhis",
+     "mal"
+    ],
+    "options": [
+     "rajulayn",
+     "tarkhis",
+     "mal",
+     "shaia"
+    ],
+    "hint": "Una pista dice qué quiere hacer con el edificio; otra, quién paga.",
+    "explain": "La solicitud del ayuntamiento pide convertir el cine en biblioteca, y Salim pagará la obra con su dinero: no hay venta. Los dos hombres eran los arquitectos, y el café, un rumor.",
+    "onFail": "Laila: «¿Qué decía el papel de la puerta? ¿Y quién paga?»",
+    "tags": [
+     "deduction"
+    ],
+    "type": "proof",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "صحيفة الصباح",
+   "kind": "task",
+   "art": "sabah",
+   "intro": "Empiezas la noticia.",
+   "gate": {
+    "kicker": "Noticia",
+    "prompt": "Ordena la primera frase.",
+    "answer": "سَليمٌ الخوري يُريدُ أَنْ يَجْعَلَ السّينَما مَكْتَبَةً",
+    "hint": "Quién, qué quiere y qué hará con el cine.",
+    "explain": "«سَليمٌ الخوري يُريدُ أَنْ يَجْعَلَ السّينَما مَكْتَبَةً»: Salim Juri quiere convertir el cine en biblioteca. جَعَلَ + dos acusativos: convertir algo en algo.",
+    "tags": [
+     "an-mansub"
+    ],
+    "onFail": "Laila ordena: «سَليمٌ الخوري… يُريدُ… أَنْ يَجْعَلَ… السّينَما… مَكْتَبَةً»",
+    "type": "order",
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "صحيفة الصباح",
+   "kind": "article",
+   "art": "sabah",
+   "intro": "La noticia sale mañana en la página del barrio.",
+   "headline": {
+    "answer": "سينَما النُّجومِ تَصيرُ مَكْتَبَةً",
+    "accept": [],
+    "tiles": [
+     "سينَما",
+     "النُّجومِ",
+     "تَصيرُ",
+     "مَكْتَبَةً"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "سَليمٌ الخوري يُريدُ أَنْ يَجْعَلَ السّينَما مَكْتَبَةً وَمَرْكَزًا ثَقافِيًّا.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "إِذا وافَقَتِ البَلَدِيَّةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f3",
+     "fr": "سَليمٌ سَيَدْفَعُ ثَمَنَ العَمَلِ مِنْ مالِهِ.",
+     "verified": true
+    },
+    {
+     "id": "f4",
+     "fr": "سَليمٌ الخوري مَريضٌ.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f5",
+     "fr": "السّينَما سَتُباعُ قَريبًا.",
+     "verified": false
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "ending": {
+  "base": "La noticia sale el jueves. Umm Fadi la recorta y la pega en la puerta metálica del cine, junto al papel del ayuntamiento.",
+  "discreet": "Salim te llama para darte las gracias. «لَمْ تَكْتُبْ عَنْ مَرَضي… شُكْرًا.» En primavera te invita a la apertura: la primera estantería lleva el nombre de su padre.",
+  "indiscreet": "La noticia contaba que Salim está enfermo. Media Ashrafiyeh pasa por su casa con sopa y preguntas. Salim, agotado, deja de contestar al teléfono, también a ti.",
+  "rumour": "Además, la noticia decía que el cine se iba a vender. Era el rumor del café. Al día siguiente, Laila tiene que publicar una corrección en la misma página.",
+  "ifClue": {}
+ },
+ "rewards": {
+  "tutoiement": [],
+  "unlocks": [],
+  "vocab": [
+   [
+    "سينَما",
+    "cine"
+   ],
+   [
+    "تَرْخيصٌ",
+    "permiso, licencia"
+   ],
+   [
+    "البَلَدِيَّةُ",
+    "el ayuntamiento"
+   ],
+   [
+    "مُهَنْدِسٌ مِعْمارِيٌّ",
+    "arquitecto"
+   ],
+   [
+    "مَرْكَزٌ ثَقافِيٌّ",
+    "centro cultural"
+   ],
+   [
+    "تَذْكِرَةٌ / تَذاكِرُ",
+    "entrada(s), billete(s)"
+   ],
+   [
+    "قاسَ / يَقيسُ",
+    "medir"
+   ],
+   [
+    "وافَقَ",
+    "aprobar, estar de acuerdo"
+   ],
+   [
+    "جَعَلَ … مَكْتَبَةً",
+    "convertir en biblioteca"
+   ],
+   [
+    "إِشاعَةٌ",
+    "rumor"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "سينما",
+   "cine",
+   "سينَما"
+  ],
+  [
+   "النجوم",
+   "las estrellas",
+   "نَجْم"
+  ],
+  [
+   "الأشرفية",
+   "la Ashrafiyeh (barrio de Ammán)",
+   "الأَشْرَفِيَّة"
+  ],
+  [
+   "قارئ",
+   "lector",
+   "قارِئ"
+  ],
+  [
+   "يبيعها",
+   "lo vende (el cine)",
+   "باعَ"
+  ],
+  [
+   "يبيع",
+   "vende",
+   "باعَ"
+  ],
+  [
+   "تأكد",
+   "asegúrate, compruébalo",
+   "تَأَكَّدَ"
+  ],
+  [
+   "يتأكد",
+   "se asegura",
+   "تَأَكَّدَ"
+  ],
+  [
+   "التذاكر",
+   "las entradas",
+   "تَذْكِرَة"
+  ],
+  [
+   "يقيسان",
+   "miden (los dos)",
+   "قاسَ"
+  ],
+  [
+   "الجدران",
+   "las paredes",
+   "جِدار"
+  ],
+  [
+   "خائفة",
+   "asustada",
+   "خائِف"
+  ],
+  [
+   "ترخيص",
+   "permiso",
+   "تَرْخيص"
+  ],
+  [
+   "تغيير",
+   "cambio",
+   "تَغْيير"
+  ],
+  [
+   "استعمال",
+   "uso",
+   "اِسْتِعْمال"
+  ],
+  [
+   "المبنى",
+   "el edificio",
+   "مَبْنى"
+  ],
+  [
+   "مركز",
+   "centro",
+   "مَرْكَز"
+  ],
+  [
+   "ثقافي",
+   "cultural",
+   "ثَقافِيّ"
+  ],
+  [
+   "مهندسة",
+   "ingeniera, arquitecta",
+   "مُهَنْدِس"
+  ],
+  [
+   "معمارية",
+   "de arquitectura",
+   "مِعْمارِيّ"
+  ],
+  [
+   "زميلي",
+   "mi compañero",
+   "زَميل"
+  ],
+  [
+   "نصلح",
+   "arreglamos",
+   "أَصْلَحَ"
+  ],
+  [
+   "وافقت",
+   "aprobó",
+   "وافَقَ"
+  ],
+  [
+   "توافق",
+   "aprueba",
+   "وافَقَ"
+  ],
+  [
+   "الربيع",
+   "la primavera",
+   "رَبيع"
+  ],
+  [
+   "ثمن",
+   "precio",
+   "ثَمَن"
+  ],
+  [
+   "ماله",
+   "su dinero",
+   "مال"
+  ],
+  [
+   "الأفلام",
+   "las películas",
+   "فيلْم"
+  ],
+  [
+   "مريض",
+   "enfermo",
+   "مَريض"
+  ],
+  [
+   "ستباع",
+   "será vendido",
+   "باعَ"
+  ],
+  [
+   "غاضبا",
+   "enfadado",
+   "غاضِب"
+  ],
+  [
+   "يجعل",
+   "convierte en",
+   "جَعَلَ"
+  ],
+  [
+   "تصير",
+   "se convierte en",
+   "صارَ"
+  ]
+ ]
+}

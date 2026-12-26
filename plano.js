@@ -18,13 +18,18 @@ const PLANOS = {
     'luweibdeh': { p: [440, 700], a: [310,480,480,440,640,480,650,620,590,740,590,870,540,970,420,1010,290,960,230,780,220,650] },
     'qalaa': { p: [775, 890], a: [660,600,780,530,880,620,940,700,900,850,930,1000,920,1100,830,1170,740,1140,660,960,650,850,590,760] },
     'wasat': { p: [850, 1390], a: [980,600,1090,620,1040,800,1060,1000,1160,1090,1040,1230,1080,1350,1030,1460,900,1560,800,1750,620,1850,560,2010,510,1980,530,1800,600,1680,720,1560,760,1350,640,1160,720,1150,850,1180,940,1080,910,860,940,700] },
+    'ashrafiyeh': { p: [1150, 1780], l: 'الأشرفية', a: [1010,1500,1290,1440,1390,1700,1350,2000,1160,2150,960,2020,1040,1760] },
+    'shmeisani': { p: [720, 290], l: 'الشميساني', a: [460,150,960,110,1010,340,900,470,700,520,480,430] },
+    'abdoun': { p: [640, 2260], l: 'عبدون', a: [420,2060,800,2010,950,2150,900,2450,560,2500,380,2350] },
     'jabal-amman': { p: [420, 1370], a: [150,1160,330,1190,560,1190,750,1300,700,1430,620,1560,400,1600,480,1700,400,1900,330,2000,220,1880,210,1620,100,1500,80,1250] }
   } }
 };
 /* Ilustración de la tarjeta: el sitio más propio de cada caso, no la redacción donde empiezan casi todos */
 const PLANO_ART = { 'c1-boulangerie': 'rue-boulangerie', 'c2-traboule': 'traboule', 'c3-pasteur': 'hall', 'c4-rapport': 'maquette', 'c5-archives': 'archives',
   'd1-horloge': 'antiquaire', 'd2-violon': 'theatre', 'd3-chien': 'parc-lac', 'd4-consignes': 'consignes', 'd5-lettre': 'typo',
-  'ar-c1-mataam': 'amman-rue', 'ar-d2-haqiba': 'qahwa', 'ar-d1-daftar': 'makhbaz', 'ar-c2-rasm': 'zuhur', 'ar-c3-umla': 'amman-rue' };
+  'ar-c1-mataam': 'amman-rue', 'ar-d2-haqiba': 'qahwa', 'ar-d1-daftar': 'makhbaz', 'ar-c2-rasm': 'zuhur', 'ar-c3-umla': 'amman-rue',
+  'ar-c4-sinama': 'theatre', 'ar-d3-daraj': 'nuit',
+  'ar-c5-wazifa': 'bureau', 'ar-d4-suwar': 'hall', 'ar-d5-makhtut': 'archives' };
 
 const Plano = (() => {
   const M = { open: false, s: 1, x: 0, y: 0, fit: 1, el: null, canvas: null, sel: null, imgs: {} };
