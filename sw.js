@@ -1,5 +1,5 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v70';
+const CACHE = PREFIX + 'v69';
 // Las ilustraciones pesan: tienen caché propia y no se vuelven a descargar con cada versión.
 // Súbele el número solo si cambias una imagen que ya existía con el mismo nombre.
 const ART_CACHE = PREFIX + 'art-1';

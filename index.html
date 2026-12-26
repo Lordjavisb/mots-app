@@ -349,7 +349,7 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:rgba(250,251,248
 .stat small{display:block;font-size:11px;color:var(--muted)}
 .map{position:relative;width:320px;margin:10px auto 0}
 .map svg.road{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-html,body{overflow-x:clip}
+html,body{overflow-x:clip;overscroll-behavior-y:contain}
 .map svg.road{width:320px}
 .road-edge{fill:none;stroke:rgba(30,27,23,.07);stroke-width:24;stroke-linecap:round}
 .lvl{position:relative;padding-bottom:6px}
@@ -4857,6 +4857,35 @@ async function askPersist() {
   } catch (e) { return null; }
 }
 
+/* ---------- Al recargar, volver a donde estabas ---------- */
+const HERE_KEY = 'mots.here';
+function saveHere() {
+  const h = { view: S.view, lang: S.lang, y: Math.round(scrollY) };
+  if (S.view === 'lessons') h.resume = L.phase === 'ex' && L.lesson && L.lesson.kind !== 'review' && L.lesson.kind !== 'practice';
+  if (S.view === 'cases') { h.tab = C.tab; h.case = (C.phase === 'scene' || C.phase === 'premise') ? C.cur : null; }
+  if (S.view === 'games') h.gm = GM.src;
+  try { sessionStorage.setItem(HERE_KEY, JSON.stringify(h)); } catch (e) { /* sin almacenamiento de sesión */ }
+}
+addEventListener('pagehide', saveHere);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveHere(); });
+async function restoreHere(h) {
+  const later = () => { if (h.y) setTimeout(() => window.scrollTo(0, h.y), 450); };
+  switch (h.view) {
+    case 'lessons':
+      if (h.resume && loadResume()) { L.pending = { kind: 'resume' }; setView('lessons'); return; }
+      setView('lessons'); later(); return;
+    case 'cases':
+      if (!C.index) { try { const r = await fetch(ui().cases); if (r.ok) C.index = await r.json(); } catch (e) { /* se reintenta al mostrar */ } }
+      C.tab = h.tab || 'plan'; setView('cases');
+      if (h.case && C.index) await openCase(h.case); else later();
+      return;
+    case 'games': openGames(h.gm === 'mine' ? 'mine' : 'level'); return;
+    case 'avatar': openAvatar(false); return;
+    case 'theory': case 'search': case 'list': case 'logros': setView(h.view); later(); return;
+    default: setView(h.view === 'langs' ? 'langs' : 'home'); later();
+  }
+}
+
 /* ---------- Arranque ---------- */
 (async function init() {
   try {
@@ -4866,9 +4895,14 @@ async function askPersist() {
   }
   let lang0 = 'fr', known = false;
   try { known = !!localStorage.getItem(LANG_KEY); lang0 = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) { lang0 = 'fr'; }
+  let here = null;
+  try { here = JSON.parse(sessionStorage.getItem(HERE_KEY)); } catch (e) { here = null; }
+  if (here && here.lang && LANG_UI[here.lang]) lang0 = here.lang;
   setLang(lang0);
-  /* Si ya has usado Mots, se abre directamente tu escritorio; los idiomas quedan a un «Atrás» */
-  setView(known ? 'home' : 'langs');
+  /* Si recargas, vuelves a la pantalla en la que estabas; si no, se abre tu escritorio */
+  if (known && here && here.view && (typeof openAvatar !== 'function' || typeof openGames !== 'function')) await new Promise(r => addEventListener('load', r, { once: true }));
+  if (known && here && here.view) { try { await restoreHere(here); } catch (e) { setView('home'); } }
+  else setView(known ? 'home' : 'langs');
   /* La primera vez se propone crear el avatar */
   const askAv = () => { if (typeof avShouldAsk === 'function' && avShouldAsk()) openAvatar(true); };
   if (typeof avShouldAsk === 'function') askAv(); else window.addEventListener('load', askAv, { once: true });
