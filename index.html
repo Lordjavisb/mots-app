@@ -89,10 +89,14 @@
 #caseBox .clues li>span[lang="ar"],#caseBox .line>p[lang="ar"],#caseBox .qa p[lang="ar"]{display:block;text-align:right}
 .wpop-term[lang="ar"]{font-size:28px;text-align:right}
 /* Fondos pintados: el cuadro va en el lienzo de la página (html), que también pinta bajo las barras del sistema.
-   Escritorio: uno por idioma. Pantalla de idiomas: árabe de fondo y el francés fundido encima. */
+   Escritorio: un despacho pintado por idioma. Pantalla de idiomas: árabe de fondo y el francés fundido encima. */
 body[data-view=langs],body[data-view=home]{background:transparent}
 html:has(body[data-view=langs]),html:has(body[data-view=home]){min-height:100lvh;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),var(--paint) center top/cover no-repeat,#D9D0C1;--paint:url(fondo-fr.webp)}
 html[data-lang=ar]:has(body[data-view=home]),html:has(body[data-view=langs]){--paint:url(fondo-ar.webp)}
+/* Despacho: un interior pintado por idioma (el plano ya aporta la ciudad) y un velo más ligero */
+html[data-lang=fr]:has(body[data-view=home]){--paint:url(despacho-fr.webp)}
+html[data-lang=ar]:has(body[data-view=home]){--paint:url(despacho-ar.webp)}
+html:has(body[data-view=home]){background:linear-gradient(rgba(244,239,229,.34),rgba(244,239,229,.5)),var(--paint) center top/cover no-repeat,#D9D0C1}
 body[data-view=langs]::before{content:'';position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),url(fondo-fr.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(165deg,#000 38%,transparent 72%);mask-image:linear-gradient(165deg,#000 38%,transparent 72%)}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .app{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 120px;min-height:100dvh}
