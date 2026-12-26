@@ -515,6 +515,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .front{margin-top:4px}
 .nameplate{text-align:center;padding:10px 0 8px;border-top:1px solid var(--hair2);border-bottom:1px solid var(--hair2)}
 .np-title{margin:0;font-family:'Newsreader',Georgia,serif;font-variation-settings:'opsz' 72;font-weight:700;font-size:clamp(30px,9vw,40px);letter-spacing:-.02em;line-height:1}
+.np-rom{margin:4px 0 0;font:italic 400 14px 'Archivo',sans-serif;color:var(--muted)}
 .np-date{margin:6px 0 0;font:500 13px 'Archivo',sans-serif;font-stretch:85%;color:var(--muted)}
 .np-date::first-letter{text-transform:uppercase}
 .tf-tab[lang=ar],.fiche-title[lang=ar]{font-family:'Amiri',serif;direction:rtl;text-align:right}
@@ -1701,6 +1702,8 @@ function rom(text, force) {
   const m = (LANG_UI[force || S.lang] || {}).rom; if (!m || !pref('rom') || (!force && !romOn())) return '';
   const t = m[arKey(text)]; return t ? ` <span class="rom" lang="${force || S.lang}-Latn" dir="ltr">(${esc(t)})</span>` : '';
 }
+/* La lectura sola, sin paréntesis, para rótulos que la llevan en una segunda línea */
+function romRaw(text) { const m = ui().rom; return m && romOn() ? m[arKey(text)] || '' : ''; }
 /* En idiomas de derecha a izquierda, la lectura y la traducción se alinean bajo el original */
 /* Botones de avance en el idioma que estudias, como los diría una app de allí (en árabe, con su lectura) */
 const BTN_ES = { cont: 'Continuar', next: 'Continuar', finish: 'Terminar', check: 'Comprobar', start: 'Empezar', resume: 'Continuar', caseCont: 'Continuar el caso', caseStart: 'Empezar el caso', replay: 'Volver a jugar', plan: 'Ver el plano', repeat: 'Repetir', map: 'Abrir el mapa', result: 'Ver resultado' };
@@ -4671,7 +4674,7 @@ function caseListHtml() {
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">
-      <div class="nameplate"><p class="np-title" ${cla()}>${esc(ui().paper || '')}</p><p class="np-date" ${cla()}>${esc(date)}</p></div>
+      <div class="nameplate"><p class="np-title" ${cla()}>${esc(ui().paper || '')}</p>${romRaw(ui().paper || '') ? `<p class="np-rom" lang="ar-Latn">${esc(romRaw(ui().paper))}</p>` : ''}<p class="np-date" ${cla()}>${esc(date)}</p></div>
       ${typeof Plano === 'undefined' ? '' : Plano.stripHtml()}
       <h3 class="front-h">Los casos</h3>
       ${allCaseEntries().some(x => caseLocked(x.k)) ? `<p class="som-rule">A partir de B1, los casos de cada nivel se abren con ${CASE_STARS} estrellas en su formación.</p>` : ''}

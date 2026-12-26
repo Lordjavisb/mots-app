@@ -62,7 +62,7 @@ const Plano = (() => {
   }
   const pinHtml = (z, tag) => `<${tag} class="pl-pin pl-${z.st}${z.cur ? ' pl-cur' : ''}" data-z="${esc(z.d.id)}"${tag === 'button' ? ` type="button" aria-label="${esc(z.d.name + ', nivel ' + z.d.level + (z.st === 'locked' ? ', bloqueado' : z.st === 'done' ? ', resuelto' : ''))}"` : ''}>
       <span class="pl-dot">${z.st === 'done' ? '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : z.st === 'locked' ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' : esc(z.d.level)}</span>
-      <span class="pl-name"${hasAr(z.label) ? ' lang="ar"' : ''}>${esc(z.label)}</span></${tag}>`;
+      <span class="pl-name"${hasAr(z.label) ? ' lang="ar"' : ''}>${esc(z.label)}${typeof romRaw === 'function' && romRaw(z.label) ? `<small class="pl-rom" lang="ar-Latn">${esc(romRaw(z.label))}</small>` : ''}</span></${tag}>`;
 
   /* Franja plegada */
   const stripHtml = () => `<button type="button" class="pl-strip" id="plStrip" aria-label="Abrir el plano">
@@ -161,7 +161,7 @@ const Plano = (() => {
       const lv = caseLevel(k), best = p.best || p.stars || 0;
       const act = st === 'open' || st === 'going' || st === 'done';
       return `<article class="pl-case pl-case-${st}"><img src="${esc(artSrc(PLANO_ART[k.id] || 'cafe'))}" alt="" width="1280" height="800">
-        <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span> · ${esc(k.level || z.d.level)}${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
+        <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span>${typeof romRaw === 'function' && romRaw(z.d.name) ? ` <span class="pl-krom" lang="ar-Latn">${esc(romRaw(z.d.name))}</span>` : ''} · ${esc(k.level || z.d.level)}${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
         <h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}
         ${act ? `<button type="button" class="btn-primary" data-plcase="${esc(k.id)}">${st === 'going' ? bt('caseCont') : st === 'done' ? bt('replay') : bt('caseStart')}</button>`
           : st === 'locked' ? `<p class="pl-lock">${lockText(lv)}. ${lockCount(lv)}</p><button type="button" class="btn-primary" data-pltrain="${esc(lv)}">${bt('map')} ${esc(lv)}</button>`
@@ -217,7 +217,7 @@ const Plano = (() => {
     let img; try { img = await loadImg(def().img); } catch (e) { M.open = false; showToast('No se ha podido cargar el plano. Comprueba la conexión.'); return; }
     zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null;
     const el = M.el = document.createElement('div'); el.className = 'pl-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Plano de los casos');
-    el.innerHTML = `<header class="pl-head"><button type="button" class="pl-back" data-pl="close">← Atrás</button><h2 ${hasAr(def().name) ? 'lang="ar"' : ''}>${esc(def().name)}</h2></header>
+    el.innerHTML = `<header class="pl-head"><button type="button" class="pl-back" data-pl="close">← Atrás</button><h2 ${hasAr(def().name) ? 'lang="ar"' : ''}>${esc(def().name)}${typeof romRaw === 'function' && romRaw(def().name) ? ` <small class="pl-hrom" lang="ar-Latn">${esc(romRaw(def().name))}</small>` : ''}</h2></header>
       <div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>
       <div class="pl-zoom"><button type="button" data-pl="in" aria-label="Acercar">+</button><button type="button" data-pl="out" aria-label="Alejar">−</button></div></div>
       <section class="pl-card" hidden></section>`;

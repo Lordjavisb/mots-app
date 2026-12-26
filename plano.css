@@ -59,3 +59,6 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 @media (prefers-reduced-motion:reduce){.pl-full{animation:none}.pl-card{transition:none}}
 .pl-lock+.btn-primary{margin-top:12px!important}
 .pl-case h3+.btn-primary,.pl-case .fiche-rom+.btn-primary{margin-top:12px}
+
+.pl-rom{display:block;margin-top:-4px;padding-bottom:3px;font:italic 400 11px/1.2 'Archivo',sans-serif;color:var(--muted);text-align:center}
+.pl-hrom{font:italic 400 14px 'Archivo',sans-serif;color:var(--muted);margin-left:6px}.pl-krom{font:italic 400 12px 'Archivo',sans-serif;opacity:.8}
