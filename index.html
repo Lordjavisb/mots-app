@@ -113,6 +113,8 @@ body[data-mode="langs"] .modebar{display:none}
 .modebar .home-link{justify-self:start}
 .modebar .mode-av{justify-self:end;grid-column:3;grid-row:1;height:44px;display:flex;align-items:center}
 .modebar .mode-av .av-btn{width:46px;height:46px;border-width:2px;transform:scale(1.1)}
+/* En el mapa de formación, «Atrás» y el avatar se quedan fijos arriba al bajar por el recorrido */
+body[data-view=lessons] .modebar{position:sticky;top:0;z-index:8;margin:0 -20px 4px;padding:2px 20px;background:var(--ground);box-shadow:0 8px 12px -12px rgba(27,35,51,.35)}
 .modebar .mode-av .av-btn.pinned{z-index:40;box-shadow:0 3px 12px rgba(27,35,51,.22)}
 body[data-view="avatar"] .modebar .mode-av{visibility:hidden}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
