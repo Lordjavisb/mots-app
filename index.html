@@ -4383,6 +4383,8 @@ document.addEventListener('compositionend', e => { if (e.target.id === 'thQ') { 
    generada con IA basta con subir art/<clave>.webp y anotar aquí su extensión. */
 /* Lugares con ilustración pintada (webp); el resto usa el dibujo svg. */
 const ART_EXT = Object.fromEntries('agence antiquaire archives association bureau cafe commissariat conference consignes couloir entree-artistes fleuriste fourviere hall horlogerie hotel kiosque loge luthier maquette notaire nuit parc-lac pc-securite redaction regie roseraie rue-boulangerie salon siege telephone tente theatre traboule typo'.split(' ').map(a => [a, 'webp']));
+/* Imagen sustituida: nombre nuevo (.2.webp) para que el móvil no siga mostrando la anterior. */
+['antiquaire', 'commissariat', 'telephone'].forEach(a => { ART_EXT[a] = '2.webp'; });
 const artSrc = a => /[/.]/.test(a) ? (/^(https?:|\/)/.test(a) ? a : casesDir() + a) : 'art/' + a + '.' + (ART_EXT[a] || 'svg');
 /* Diálogo por pasos, como en un videojuego: una intervención cada vez */
 function revealCount(sc) {
