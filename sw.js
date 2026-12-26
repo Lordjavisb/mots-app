@@ -1,6 +1,9 @@
 const PREFIX = 'mots-';
-const CACHE = PREFIX + 'v68';
-const ART = ["art/agence.svg", "art/amman-rue.svg", "art/antiquaire.svg", "art/archives.svg", "art/association.svg", "art/bureau.svg", "art/cafe.svg", "art/commissariat.svg", "art/conference.svg", "art/consignes.svg", "art/couloir.svg", "art/entree-artistes.svg", "art/epices.svg", "art/fleuriste.svg", "art/fourviere.svg", "art/hall.svg", "art/horlogerie.svg", "art/hotel.svg", "art/kiosque.svg", "art/loge.svg", "art/luthier.svg", "art/makhbaz-hadith.svg", "art/makhbaz-maktab.svg", "art/makhbaz.svg", "art/maquette.svg", "art/notaire.svg", "art/nuit.svg", "art/parc-lac.svg", "art/pc-securite.svg", "art/qahwa.svg", "art/redaction.svg", "art/regie.svg", "art/roseraie.svg", "art/rue-boulangerie.svg", "art/sabah.svg", "art/salon.svg", "art/siege.svg", "art/telephone.svg", "art/tente.svg", "art/theatre.svg", "art/traboule.svg", "art/typo.svg"];
+const CACHE = PREFIX + 'v69';
+// Las ilustraciones pesan: tienen caché propia y no se vuelven a descargar con cada versión.
+// Súbele el número solo si cambias una imagen que ya existía con el mismo nombre.
+const ART_CACHE = PREFIX + 'art-1';
+const ART = ["art/agence.webp", "art/amman-rue.svg", "art/antiquaire.svg", "art/archives.webp", "art/association.webp", "art/bureau.webp", "art/cafe.webp", "art/commissariat.webp", "art/conference.webp", "art/consignes.webp", "art/couloir.svg", "art/entree-artistes.webp", "art/epices.svg", "art/fleuriste.webp", "art/fourviere.webp", "art/hall.webp", "art/horlogerie.webp", "art/hotel.webp", "art/kiosque.webp", "art/loge.webp", "art/luthier.webp", "art/makhbaz-hadith.svg", "art/makhbaz-maktab.svg", "art/makhbaz.svg", "art/maquette.webp", "art/notaire.webp", "art/nuit.webp", "art/parc-lac.webp", "art/pc-securite.webp", "art/qahwa.svg", "art/redaction.webp", "art/regie.webp", "art/roseraie.webp", "art/rue-boulangerie.webp", "art/sabah.svg", "art/salon.webp", "art/siege.webp", "art/telephone.webp", "art/tente.webp", "art/theatre.webp", "art/traboule.webp", "art/typo.webp"];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'marca.svg', 'favicon-48.png', 'icono-180.png', 'icono-192.png', 'icono-512.png', 'icono-mono-512.png', 'fondo-fr.webp', 'fondo-ar.webp', 'lecciones/index.json', 'casos/index.json', 'teoria/fr.json', 'teoria/ar.json', 'juegos.js', 'avatar.js', 'juegos/fr.json', 'juegos/ar.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -9,7 +12,8 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(SHELL);
-    await Promise.allSettled(ART.map(u => c.add(u))); /* las que fallen se guardarán al verlas */
+    const ca = await caches.open(ART_CACHE);
+    await Promise.allSettled(ART.map(async u => (await ca.match(u)) || ca.add(u))); /* las que fallen se guardarán al verlas */
     try {
       const idx = await (await c.match('lecciones/index.json')).json();
       const courses = idx.courses || [idx];
@@ -32,14 +36,14 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE && k !== ART_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 async function put(req, res) {
   if (res && (res.ok || res.type === 'opaque')) {
-    const c = await caches.open(CACHE);
+    const c = await caches.open(/\/art\/[^/]+$/.test(new URL(req.url).pathname) ? ART_CACHE : CACHE);
     await c.put(req, res.clone());
   }
   return res;
