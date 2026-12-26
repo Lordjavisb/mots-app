@@ -643,7 +643,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .continue-card .cc-title{grid-column:1;font:600 20px 'Newsreader',Georgia,serif;line-height:1.2}
 .continue-card .cc-title[lang=ar]{font:700 21px/1.25 'Amiri',serif}
 .bt-rom{font:italic 400 .78em 'Archivo',sans-serif;opacity:.75}
-button [lang=ar]:not(.opt-rom){font-family:'Amiri',serif;font-weight:700;font-size:1.3em;line-height:1}.bt-n{font-weight:500;opacity:.75;margin-left:4px}
+.bt-ar[lang=ar]{font-family:'Amiri',serif;font-weight:700;font-size:1.3em;line-height:1}.bt-n{font-weight:500;opacity:.75;margin-left:4px}
 .continue-card .cc-go{grid-column:2;grid-row:1/3;padding:8px 14px;border-radius:999px;background:#fff;color:var(--accent);font:700 14px 'Archivo',sans-serif}
 [dir=rtl]>.rom{display:block;margin-top:2px;line-height:1.2}
 .rom{font:italic 400 max(.52em,12px) 'Archivo',sans-serif;letter-spacing:0;color:var(--muted);white-space:nowrap;vertical-align:middle}
@@ -1708,7 +1708,7 @@ function bt(k) {
   const t = (ui().btn || {})[k];
   if (!t) return esc(BTN_ES[k] || k);
   const r = (ui().rom || {})[arKey(t)];
-  return `<span ${uiAttr()}>${esc(t)}</span>${r && pref('rom') ? ` <span class="bt-rom" lang="${S.lang}-Latn">${esc(r)}</span>` : ''}`;
+  return `<span class="bt-ar" ${uiAttr()}>${esc(t)}</span>${r && pref('rom') ? ` <span class="bt-rom" lang="${S.lang}-Latn">${esc(r)}</span>` : ''}`;
 }
 const ra = () => ui().rtl ? ' style="text-align:right"' : '';
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
