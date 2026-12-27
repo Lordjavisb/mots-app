@@ -107,3 +107,4 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 /* En el plano grande los marcadores se pintan en el lienzo; los botones quedan invisibles para tocar */
 .pl-ghost .pl-dot{opacity:0}
 .pl-ghost .pl-name{display:none}
+.pl-ghost .pl-pin:focus:not(:focus-visible){outline:none}
