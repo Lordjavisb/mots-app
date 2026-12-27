@@ -38,7 +38,7 @@
       }
     },
     "yusuf": {
-      "name": "يوسُف",
+      "name": "مُصْطَفى",
       "role": "Guarda de la Ciudadela",
       "register": "vous",
       "voice": {
@@ -74,8 +74,8 @@
       "es": "Una publicación: un niño vendió una moneda romana de oro por cinco dinares."
     },
     "aatani": {
-      "fr": "يوسُف: «الوَلَدُ أَعْطاني العُمْلَةَ. لَمْ يَبِعْها.»",
-      "es": "Yusuf: «El niño me dio la moneda. No la vendió.»"
+      "fr": "مُصْطَفى: «الوَلَدُ أَعْطاني العُمْلَةَ. لَمْ يَبِعْها.»",
+      "es": "Mustafa: «El niño me dio la moneda. No la vendió.»"
     },
     "nuskha": {
       "fr": "الدُّكْتورَةُ نور: «هٰذِهِ نُسْخَةٌ، لَيْسَتْ عُمْلَةً قَديمَةً.»",
@@ -168,7 +168,7 @@
       "place": "جَبَلُ القَلْعَةِ · la entrada",
       "kind": "dialogue",
       "art": "qalaa",
-      "intro": "En la entrada de la Ciudadela, Yusuf, el guarda, ya conoce la historia. Lleva veinte años en este puesto.",
+      "intro": "En la entrada de la Ciudadela, Mustafa, el guarda, ya conoce la historia. Lleva veinte años en este puesto.",
       "lines": [
         {
           "who": "yusuf",
@@ -214,7 +214,7 @@
           "asila",
           "nafy-lam"
         ],
-        "onFail": "Yusuf niega con la cabeza: «لا، لا… لَمْ يَبِعْها».",
+        "onFail": "Mustafa niega con la cabeza: «لا، لا… لَمْ يَبِعْها».",
         "clue": "aatani",
         "next": "s4"
       }
@@ -224,7 +224,7 @@
       "place": "جَبَلُ القَلْعَةِ · el despacho del museo",
       "kind": "dialogue",
       "art": "mathaf-v",
-      "intro": "Yusuf saca la moneda de su despacho y te acompaña al pequeño museo de la Ciudadela. Allí, la doctora Nur pesa la moneda en una balanza pequeña y la mira con una lupa. No tarda ni un minuto.",
+      "intro": "Mustafa saca la moneda de su despacho y te acompaña al pequeño museo de la Ciudadela. Allí, la doctora Nur pesa la moneda en una balanza pequeña y la mira con una lupa. No tarda ni un minuto.",
       "lines": [
         {
           "who": "nur",
@@ -491,11 +491,11 @@
         "prompt": "¿Qué frase de tus notas ya sabes que es falsa?",
         "answer": "باعَ الوَلَدُ العُمْلَةَ بِخَمْسَةِ دَنانيرَ.",
         "hint": "¿Qué te dijo el guarda que hizo el niño con la moneda?",
-        "explain": "Yusuf lo dijo claro: «لَمْ يَبِعْها», no la vendió: se la dio a él. La venta por cinco dinares solo aparece en la publicación de internet.",
+        "explain": "Mustafa lo dijo claro: «لَمْ يَبِعْها», no la vendió: se la dio a él. La venta por cinco dinares solo aparece en la publicación de internet.",
         "tags": [
           "comprehension"
         ],
-        "onFail": "Laila señala la línea: «هَلْ باعَها؟ لا، أَعْطاها لِيوسُف».",
+        "onFail": "Laila señala la línea: «هَلْ باعَها؟ لا، أَعْطاها لِمُصْطَفى».",
         "next": "s7"
       }
     },

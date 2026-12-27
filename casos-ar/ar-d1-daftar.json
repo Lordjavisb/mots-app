@@ -48,7 +48,7 @@
       }
     },
     "nabil": {
-      "name": "نَبيل",
+      "name": "مُراد",
       "role": "Panadero de la competencia",
       "register": "vous",
       "voice": {
@@ -82,12 +82,12 @@
       "es": "A las cinco de la mañana el cuaderno ya no estaba en la mesa."
     },
     "zarqa": {
-      "fr": "كانَ نَبيلٌ في عُرْسِ أَخيهِ في الزَّرْقاءِ حَتّى مُنْتَصَفِ اللَّيْلِ.",
-      "es": "Nabil estuvo en la boda de su hermano en Zarqa hasta medianoche."
+      "fr": "كانَ مُرادٌ في عُرْسِ أَخيهِ في الزَّرْقاءِ حَتّى مُنْتَصَفِ اللَّيْلِ.",
+      "es": "Murad estuvo en la boda de su hermano en Zarqa hasta medianoche."
     },
     "tareq-3amal": {
-      "fr": "طارِقٌ سَأَلَ نَبيلًا عَنْ عَمَلٍ الأُسْبوعَ الماضي.",
-      "es": "Tareq le preguntó a Nabil por trabajo la semana pasada."
+      "fr": "طارِقٌ سَأَلَ مُرادًا عَنْ عَمَلٍ الأُسْبوعَ الماضي.",
+      "es": "Tareq le preguntó a Murad por trabajo la semana pasada."
     },
     "ziad-bayt": {
       "fr": "زِيادٌ يَقولُ: كُنْتُ في البَيْتِ في المَساءِ.",
@@ -414,7 +414,7 @@
       "id": "s4",
       "place": "جَبَلُ اللُّوَيْبِدَةِ · la panadería de enfrente",
       "kind": "dialogue",
-      "intro": "Al otro lado de la calle, Nabil tiene una panadería moderna. Todo el barrio sabe que quiere la receta del ka'ak de Umm Samer.",
+      "intro": "Al otro lado de la calle, Murad tiene una panadería moderna. Todo el barrio sabe que quiere la receta del ka'ak de Umm Samer.",
       "lines": [
         {
           "who": "nabil",
@@ -441,7 +441,7 @@
       "gate": {
         "type": "gap",
         "prompt": "Completa tus notas.",
-        "sentence": "كانَ نَبيلٌ في ___ أَمْسِ في المَساءِ.",
+        "sentence": "كانَ مُرادٌ في ___ أَمْسِ في المَساءِ.",
         "answer": "الزَّرْقاءِ",
         "options": [
           "الزَّرْقاءِ",
@@ -449,13 +449,13 @@
           "البَيْتِ",
           "الجامِعَةِ"
         ],
-        "tr": "Nabil estaba ayer por la noche en Zarqa.",
+        "tr": "Murad estaba ayer por la noche en Zarqa.",
         "hint": "Pregúntale dónde estaba anoche.",
-        "explain": "«كانَ» (estaba/era) sitúa la frase en pasado: «كانَ نَبيلٌ في الزَّرْقاءِ». Zarqa es una ciudad a media hora de Amán.",
+        "explain": "«كانَ» (estaba/era) sitúa la frase en pasado: «كانَ مُرادٌ في الزَّرْقاءِ». Zarqa es una ciudad a media hora de Amán.",
         "tags": [
           "kana"
         ],
-        "onFail": "Nabil te enseña una foto de la boda en el móvil: «الزَّرْقاءُ!».",
+        "onFail": "Murad te enseña una foto de la boda en el móvil: «الزَّرْقاءُ!».",
         "next": "s5"
       },
       "art": "makhbaz-hadith"
@@ -557,7 +557,7 @@
             "options": [
               "زِياد",
               "طارِق",
-              "نَبيل"
+              "مُراد"
             ],
             "answer": "زِياد"
           },
@@ -580,7 +580,7 @@
             "answer": "لِيُصَوِّرَ الدَّفْتَرَ"
           },
           {
-            "label": "أَيْنَ كانَ نَبيلٌ؟",
+            "label": "أَيْنَ كانَ مُرادٌ؟",
             "options": [
               "في الزَّرْقاءِ",
               "في المَخْبَزِ",
@@ -589,8 +589,8 @@
             "answer": "في الزَّرْقاءِ"
           }
         ],
-        "hint": "Repasa el Carnet: la hora de Tareq, la coartada de Nabil y el recibo.",
-        "explain": "A las cinco de la mañana el cuaderno ya no estaba: desapareció la noche anterior. Nabil estaba en Zarqa y, además, no tiene llave. Ziad tiene llave, mintió sobre la noche y fotocopió 120 páginas a las 20:30.",
+        "hint": "Repasa el Carnet: la hora de Tareq, la coartada de Murad y el recibo.",
+        "explain": "A las cinco de la mañana el cuaderno ya no estaba: desapareció la noche anterior. Murad estaba en Zarqa y, además, no tiene llave. Ziad tiene llave, mintió sobre la noche y fotocopió 120 páginas a las 20:30.",
         "tags": [
           "deduction"
         ],
@@ -712,7 +712,7 @@
         },
         {
           "id": "f3",
-          "fr": "كانَ نَبيلٌ في الزَّرْقاءِ تِلْكَ اللَّيْلَةَ.",
+          "fr": "كانَ مُرادٌ في الزَّرْقاءِ تِلْكَ اللَّيْلَةَ.",
           "verified": true
         },
         {
@@ -723,7 +723,7 @@
         },
         {
           "id": "f5",
-          "fr": "ساعَدَ طارِقٌ نَبيلًا عَلى سَرِقَةِ الوَصَفاتِ.",
+          "fr": "ساعَدَ طارِقٌ مُرادًا عَلى سَرِقَةِ الوَصَفاتِ.",
           "verified": false
         }
       ],
@@ -735,7 +735,7 @@
     "base": "Esa tarde, el cuaderno vuelve a su cajón. Umm Samer te despide con una bolsa de ka'ak todavía caliente y una frase que repite a todo el que entra: «الدَّفْتَرُ رَجَعَ».",
     "discreet": "Una semana después, en su cumpleaños, Umm Samer abre un libro encuadernado con las recetas de su madre, ilustrado por su nieto. Llora delante de toda la familia. Ziad te manda una foto: «شُكْرًا لِأَنَّكُمْ لَمْ تَقولوا شَيْئًا».",
     "indiscreet": "El informe contaba lo del libro. Umm Samer lo leyó delante de toda la familia: la sorpresa de Ziad se acabó antes de tiempo. Ella no se enfada, pero Ziad no vuelve a contarte nada. Laila: «الحَقيقَةُ مُهِمَّةٌ… وَلَيْسَ كُلُّ شَيْءٍ لِلتَّقْريرِ».",
-    "rumour": "Además, el informe insinuaba que Tareq había ayudado a Nabil. No había ninguna prueba. Tareq deja la panadería esa misma semana.",
+    "rumour": "Además, el informe insinuaba que Tareq había ayudado a Murad. No había ninguna prueba. Tareq deja la panadería esa misma semana.",
     "ifClue": {
       "tareq-3amal": "Sabías que Tareq buscaba otro trabajo y te lo guardaste. Era asunto suyo."
     }

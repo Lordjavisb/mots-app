@@ -48,7 +48,7 @@
    }
   },
   "karim": {
-   "name": "كَريمٌ",
+   "name": "عِمادٌ",
    "role": "Sobrino de Abu Nabil",
    "register": "vous",
    "voice": {
@@ -82,24 +82,24 @@
    "es": "Umm Hasan oyó a dos hombres discutiendo en su casa por la noche."
   },
   "wasiyya": {
-   "fr": "غَيَّرَ أَبو نَبيلٍ وَصِيَّتَهُ أَمْسِ: البَيْتُ لِمَدْرَسَةِ الحَيِّ، لا لِكَريمٍ.",
-   "es": "Abu Nabil cambió ayer el testamento: la casa, para la escuela del barrio, no para Karim."
+   "fr": "غَيَّرَ أَبو نَبيلٍ وَصِيَّتَهُ أَمْسِ: البَيْتُ لِمَدْرَسَةِ الحَيِّ، لا لِعِمادٍ.",
+   "es": "Abu Nabil cambió ayer el testamento: la casa, para la escuela del barrio, no para Imad."
   },
   "bayti": {
-   "fr": "كَريمٌ يَقولُ إِنَّهُ كانَ في بَيْتِهِ طولَ اللَّيْلِ.",
-   "es": "Karim dice que pasó toda la noche en su casa."
+   "fr": "عِمادٌ يَقولُ إِنَّهُ كانَ في بَيْتِهِ طولَ اللَّيْلِ.",
+   "es": "Imad dice que pasó toda la noche en su casa."
   },
   "dukkan": {
-   "fr": "في السّاعَةِ الحادِيَةَ عَشْرَةَ اشْتَرى كَريمٌ سَجائِرَ قُرْبَ بَيْتِ عَمِّهِ.",
-   "es": "A las once, Karim compró tabaco cerca de casa de su tío."
+   "fr": "في السّاعَةِ الحادِيَةَ عَشْرَةَ اشْتَرى عِمادٌ سَجائِرَ قُرْبَ بَيْتِ عَمِّهِ.",
+   "es": "A las once, Imad compró tabaco cerca de casa de su tío."
   },
   "risala": {
-   "fr": "كَتَبَ كَريمٌ لِعَمِّهِ: «إِذا لَمْ تُساعِدْني اللَّيْلَةَ، سَيَقْتُلونَني. أَنا قادِمٌ.»",
-   "es": "Karim escribió a su tío: «Si no me ayudas esta noche, me matarán. Voy para allá.»"
+   "fr": "كَتَبَ عِمادٌ لِعَمِّهِ: «إِذا لَمْ تُساعِدْني اللَّيْلَةَ، سَيَقْتُلونَني. أَنا قادِمٌ.»",
+   "es": "Imad escribió a su tío: «Si no me ayudas esta noche, me matarán. Voy para allá.»"
   },
   "iitiraf": {
-   "fr": "كَريمٌ: «كُنْتُ هُناكَ… لٰكِنَّني لَمْ أَدْفَعْهُ.»",
-   "es": "Karim: «Estuve allí… pero no lo empujé.»"
+   "fr": "عِمادٌ: «كُنْتُ هُناكَ… لٰكِنَّني لَمْ أَدْفَعْهُ.»",
+   "es": "Imad: «Estuve allí… pero no lo empujé.»"
   }
  },
  "scenes": [
@@ -197,18 +197,18 @@
    "intro": "Rami consigue la llave. En la mesa del salón, entre carretes de hilo, hay un sobre del notario abierto.",
    "doc": {
     "type": "مَكْتَبُ الكاتِبِ العَدْلِ — عَمّان",
-    "text": "وَصِيَّةٌ جَديدَةٌ\nالتّاريخُ: أَمْسِ\nيَتْرُكُ السَّيِّدُ سَعيدٌ الحَلَبِيُّ (أَبو نَبيلٍ) بَيْتَهُ في الأَشْرَفِيَّةِ لِمَدْرَسَةِ الحَيِّ.\nلا يَتْرُكُ شَيْئًا لِابْنِ أَخيهِ كَريمٍ.\nهٰذِهِ الوَصِيَّةُ تُلْغي الوَصِيَّةَ الَّتي كُتِبَتْ سَنَةَ ٢٠١٩."
+    "text": "وَصِيَّةٌ جَديدَةٌ\nالتّاريخُ: ١٤/١١\nيَتْرُكُ السَّيِّدُ سَعيدٌ الحَلَبِيُّ (أَبو نَبيلٍ) بَيْتَهُ في الأَشْرَفِيَّةِ لِمَدْرَسَةِ الحَيِّ.\nلا يَتْرُكُ شَيْئًا لِابْنِ أَخيهِ عِمادٍ.\nهٰذِهِ الوَصِيَّةُ تُلْغي الوَصِيَّةَ الَّتي كُتِبَتْ سَنَةَ ٢٠١٩."
    },
    "gate": {
     "prompt": "لِمَنْ تَرَكَ أَبو نَبيلٍ بَيْتَهُ؟",
     "answer": "لِمَدْرَسَةِ الحَيِّ",
     "options": [
      "لِمَدْرَسَةِ الحَيِّ",
-     "لِابْنِ أَخيهِ كَريمٍ",
+     "لِابْنِ أَخيهِ عِمادٍ",
      "لِجارَتِهِ أُمِّ حَسَنٍ"
     ],
     "hint": "Lee la tercera línea.",
-    "explain": "La casa va a la escuela del barrio, y a Karim no le deja nada. Y el testamento es de ayer: el día antes de morir. الَّتي (la que) se refiere a الوَصِيَّة, femenino.",
+    "explain": "La casa va a la escuela del barrio, y a Imad no le deja nada. Y el testamento es de ayer: el día antes de morir. الَّتي (la que) se refiere a الوَصِيَّة, femenino.",
     "tags": [
      "comprehension",
      "mawsul"
@@ -363,11 +363,11 @@
    "place": "الأَشْرَفِيَّةُ · la escalera",
    "kind": "dialogue",
    "art": "daraj-bayt",
-   "intro": "Karim, el sobrino, sube la escalera fumando. Tiene ojeras y una herida reciente en la mano.",
+   "intro": "Imad, el sobrino, sube la escalera fumando. Tiene ojeras y una herida reciente en la mano.",
    "lines": [
     {
      "who": "karim",
-     "fr": "أَنا كَريمٌ، ابْنُ أَخيهِ. عَمّي كانَ رَجُلًا طَيِّبًا."
+     "fr": "أَنا عِمادٌ، ابْنُ أَخيهِ. عَمّي كانَ رَجُلًا طَيِّبًا."
     },
     {
      "who": "karim",
@@ -424,7 +424,7 @@
    "lines": [
     {
      "who": "mahmud",
-     "fr": "كَريمٌ؟ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ اشْتَرى سَجائِرَ مِنْ عِنْدي."
+     "fr": "عِمادٌ؟ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ اشْتَرى سَجائِرَ مِنْ عِنْدي."
     },
     {
      "who": "mahmud",
@@ -437,7 +437,7 @@
    ],
    "gate": {
     "prompt": "Completa tus notas.",
-    "sentence": "كانَتْ يَدا كَريمٍ ___.",
+    "sentence": "كانَتْ يَدا عِمادٍ ___.",
     "answer": "تَرْتَجِفانِ",
     "options": [
      "تَرْتَجِفانِ",
@@ -445,9 +445,9 @@
      "يَرْتَجِفونَ",
      "تَرْتَجِفْنَ"
     ],
-    "tr": "A Karim le temblaban las dos manos.",
+    "tr": "A Imad le temblaban las dos manos.",
     "hint": "Son dos manos: dual.",
-    "explain": "يَدانِ (dos manos) es dual y femenino: el verbo va en dual, تَرْتَجِفانِ. En iḍāfa la ن cae: يَدا كَريمٍ.",
+    "explain": "يَدانِ (dos manos) es dual y femenino: el verbo va en dual, تَرْتَجِفانِ. En iḍāfa la ن cae: يَدا عِمادٍ.",
     "tags": [
      "muthanna",
      "kana-mudari3"
@@ -466,11 +466,11 @@
    "art": "bayt-khayyat",
    "intro": "El móvil de Abu Nabil está en el suelo, junto a la puerta. Rami lo enciende con un pañuelo. Hay un mensaje de anoche.",
    "doc": {
-    "type": "رِسالَةٌ عَلى الهاتِفِ — مِنْ: كَريم — ٢٢:٤٠",
+    "type": "رِسالَةٌ عَلى الهاتِفِ — مِنْ: عِماد — ٢٢:٤٠",
     "text": "يا عَمّي، إِذا لَمْ تُساعِدْني اللَّيْلَةَ، سَيَقْتُلونَني.\nالرِّجالُ الَّذينَ أَدينُ لَهُمْ بِالمالِ لا يَنْتَظِرونَ.\nأَنا قادِمٌ."
    },
    "gate": {
-    "prompt": "ماذا كَتَبَ كَريمٌ لِعَمِّهِ؟",
+    "prompt": "ماذا كَتَبَ عِمادٌ لِعَمِّهِ؟",
     "answer": "أَنَّهُ قادِمٌ لِأَنَّهُ يَحْتاجُ إِلى المالِ",
     "options": [
      "أَنَّهُ قادِمٌ لِأَنَّهُ يَحْتاجُ إِلى المالِ",
@@ -478,7 +478,7 @@
      "أَنَّهُ سَيُسافِرُ غَدًا"
     ],
     "hint": "Mira la última línea del mensaje.",
-    "explain": "«أَنا قادِمٌ»: voy para allá. Y debe dinero a hombres que no esperan. Esto choca con lo que Karim te ha dicho. إِذا لَمْ + apocopado: si no… Tras كَتَبَ va أَنَّ; solo قالَ lleva إِنَّ.",
+    "explain": "«أَنا قادِمٌ»: voy para allá. Y debe dinero a hombres que no esperan. Esto choca con lo que Imad te ha dicho. إِذا لَمْ + apocopado: si no… Tras كَتَبَ va أَنَّ; solo قالَ lleva إِنَّ.",
     "tags": [
      "shart",
      "mawsul"
@@ -494,10 +494,10 @@
    "place": "مَقْهى الحَيِّ",
    "kind": "task",
    "art": "maqha-hayy",
-   "intro": "Rami: «Karim dice que durmió en casa. ¿Qué pistas demuestran que miente?»",
+   "intro": "Rami: «Imad dice que durmió en casa. ¿Qué pistas demuestran que miente?»",
    "gate": {
     "prompt": "¿Qué pistas lo demuestran?",
-    "claim": "كَريمٌ كَذَبَ: كانَ عِنْدَ عَمِّهِ تِلْكَ اللَّيْلَةَ.",
+    "claim": "عِمادٌ كَذَبَ: كانَ عِنْدَ عَمِّهِ تِلْكَ اللَّيْلَةَ.",
     "answer": [
      "dukkan",
      "risala"
@@ -523,7 +523,7 @@
    "place": "الأَشْرَفِيَّةُ · la escalera",
    "kind": "dialogue",
    "art": "daraj-bayt",
-   "intro": "Vuelves a la escalera con Rami. Karim está sentado en un escalón, con la cara entre las manos. Le enseñáis el mensaje.",
+   "intro": "Vuelves a la escalera con Rami. Imad está sentado en un escalón, con la cara entre las manos. Le enseñáis el mensaje.",
    "lines": [
     {
      "who": "karim",
@@ -539,7 +539,7 @@
     }
    ],
    "gate": {
-    "prompt": "ماذا يَقولُ كَريمٌ الآنَ؟",
+    "prompt": "ماذا يَقولُ عِمادٌ الآنَ؟",
     "answer": "إِنَّهُ كانَ هُناكَ، لٰكِنَّهُ لَمْ يَدْفَعْ عَمَّهُ",
     "options": [
      "إِنَّهُ كانَ هُناكَ، لٰكِنَّهُ لَمْ يَدْفَعْ عَمَّهُ",
@@ -552,7 +552,7 @@
      "comprehension",
      "nafy-lam"
     ],
-    "onFail": "Karim repite, llorando: «لَمْ أَدْفَعْهُ…».",
+    "onFail": "Imad repite, llorando: «لَمْ أَدْفَعْهُ…».",
     "clue": "iitiraf",
     "type": "choice",
     "next": "s9"
@@ -567,13 +567,13 @@
    "gate": {
     "kicker": "Informe",
     "prompt": "Ordena la primera frase del informe.",
-    "answer": "كانَ كَريمٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ",
+    "answer": "كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ",
     "hint": "Empieza por كانَ, luego quién y dónde.",
-    "explain": "«كانَ كَريمٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ»: Karim estaba en casa de su tío la noche de su muerte. Es lo que está demostrado; el empujón, no.",
+    "explain": "«كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ»: Imad estaba en casa de su tío la noche de su muerte. Es lo que está demostrado; el empujón, no.",
     "tags": [
      "kana"
     ],
-    "onFail": "Rami ordena: «كانَ كَريمٌ… في بَيْتِ عَمِّهِ… لَيْلَةَ مَوْتِهِ».",
+    "onFail": "Rami ordena: «كانَ عِمادٌ… في بَيْتِ عَمِّهِ… لَيْلَةَ مَوْتِهِ».",
     "type": "order",
     "next": "s10"
    }
@@ -585,9 +585,9 @@
    "art": "maqha-hayy",
    "intro": "Rami llevará el informe a sus antiguos compañeros esta misma tarde.",
    "headline": {
-    "answer": "كَريمٌ كَذَبَ عَنْ لَيْلَةِ مَوْتِ عَمِّهِ",
+    "answer": "عِمادٌ كَذَبَ عَنْ لَيْلَةِ مَوْتِ عَمِّهِ",
     "tiles": [
-     "كَريمٌ",
+     "عِمادٌ",
      "كَذَبَ",
      "عَنْ",
      "لَيْلَةِ",
@@ -599,7 +599,7 @@
    "facts": [
     {
      "id": "f1",
-     "fr": "كانَ كَريمٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ، وَكَذَبَ.",
+     "fr": "كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ، وَكَذَبَ.",
      "verified": true,
      "required": true
     },
@@ -611,7 +611,7 @@
     },
     {
      "id": "f3",
-     "fr": "كَريمٌ يَحْتاجُ إِلى المالِ وَيَخافُ مِنْ رِجالٍ يُطالِبونَهُ.",
+     "fr": "عِمادٌ يَحْتاجُ إِلى المالِ وَيَخافُ مِنْ رِجالٍ يُطالِبونَهُ.",
      "verified": true
     },
     {
@@ -622,7 +622,7 @@
     },
     {
      "id": "f5",
-     "fr": "كَريمٌ دَفَعَ عَمَّهُ عَلى الدَّرَجِ.",
+     "fr": "عِمادٌ دَفَعَ عَمَّهُ عَلى الدَّرَجِ.",
      "verified": false
     }
    ],
@@ -630,10 +630,10 @@
   }
  ],
  "ending": {
-  "base": "La policía reabre el caso. Karim pasa dos días en comisaría; la casa de Abu Nabil, con sus carretes de hilo, queda precintada hasta que el testamento se cumpla.",
+  "base": "La policía reabre el caso. Imad pasa dos días en comisaría; la casa de Abu Nabil, con sus carretes de hilo, queda precintada hasta que el testamento se cumpla.",
   "discreet": "Nadie sabe quién oyó la discusión. Umm Hasan te deja en la puerta una bolsa de maamoul, sin nota. Rami: «هٰذا هُوَ العَمَلُ… أَنْ تَحْمِيَ مَنْ يَتَكَلَّمُ».",
   "indiscreet": "El informe nombraba a Umm Hasan. Esa noche alguien rompe la bombilla de su rellano. Al día siguiente se va a casa de su hija, en Zarqa, y no vuelve.",
-  "rumour": "Además, el informe afirmaba que Karim empujó a su tío. No estaba demostrado. Su abogado lo usa para desacreditar todo lo demás, y la acusación se viene abajo.",
+  "rumour": "Además, el informe afirmaba que Imad empujó a su tío. No estaba demostrado. Su abogado lo usa para desacreditar todo lo demás, y la acusación se viene abajo.",
   "ifClue": {}
  },
  "rewards": {

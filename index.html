@@ -230,7 +230,7 @@ input[dir=rtl]{font-family:'Amiri',serif;font-weight:700;font-size:20px}
 .actions{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions .btn-ghost,.actions .btn-primary{margin-top:0}
 .msg{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.4}
-nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:rgba(250,251,248,.86);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--hair);padding-bottom:env(safe-area-inset-bottom)}
+nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:rgba(250,251,248,.96);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--hair);padding-bottom:env(safe-area-inset-bottom)}
 .nav{display:flex;max-width:520px;margin:0 auto;height:80px;padding:8px 16px 0}
 .nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px 'Archivo',sans-serif;color:var(--muted);cursor:pointer;min-height:44px}
 .nav button[aria-current="page"]{color:var(--ink)}
@@ -855,7 +855,7 @@ button.set-item:after{content:'›';float:right;margin-top:-30px;font-size:22px;
 .tfolder{margin-top:10px}
 .tfolder .btn-primary,.tfolder .btn-ghost{margin-top:0;width:100%}
 .tf-tabs{display:flex;align-items:flex-end;gap:5px;padding-right:18px}
-.tf-tab{flex:1 1 0;min-width:0;max-width:62%;height:36px;margin:0;padding:7px 14px 0;border:0;border-radius:12px 12px 0 0;background:#ECEEE9;color:var(--muted);font:600 14px 'Newsreader',Georgia,serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.tf-tab{flex:1 1 0;min-width:0;max-width:62%;height:40px;margin:0;padding:9px 14px 0;border:0;border-radius:12px 12px 0 0;background:#ECEEE9;color:var(--muted);font:600 14px 'Newsreader',Georgia,serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .tf-tab.active{height:42px;padding-top:9px;background:var(--surface);color:var(--ink);font-size:16px;cursor:default;position:relative;z-index:1}
 .tf-tab:focus-visible{outline:3px solid var(--pen);outline-offset:-3px}
 .tf-tabs:has(.tf-tab:only-child) .tf-tab{flex:0 1 auto}
@@ -1034,8 +1034,8 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-mid{padding-top:4px;border-top:1px solid var(--hair)}
 .hm2-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
 .hm2-count{font:500 14px 'Archivo',sans-serif;color:var(--muted)}
-.hm2-chip{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--hair2);border-radius:999px;background:none;color:var(--ink);font:600 13.5px 'Archivo',sans-serif;cursor:pointer}
-.hm2-alt{display:block;padding:2px 0 10px;min-height:0;text-align:left}
+.hm2-chip{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--hair2);border-radius:999px;background:none;color:var(--ink);font:600 13.5px 'Archivo',sans-serif;cursor:pointer}
+.hm2-alt{display:block;padding:8px 0 12px;min-height:40px;text-align:left}
 .hm2-mid .continue-card{margin-top:6px}
 .hm2-full .stack-label{margin-top:14px}
 
@@ -1112,7 +1112,7 @@ html{touch-action:pan-x pan-y}
 .hm2-note>button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
 .hn-fichas{display:flex;align-items:center;gap:5px;padding:9px 12px 1px}
 .hn-fichas b{font:700 20px/1 'Newsreader',Georgia,serif}.hn-fichas svg{width:19px;height:19px}
-.hn-xp{padding:2px 12px 10px;font:600 12px 'Archivo',sans-serif!important;opacity:.8}
+.hn-xp{min-height:36px;padding:2px 12px 10px;font:600 12px 'Archivo',sans-serif!important;opacity:.8}
 .info-dlg h2{font:600 26px/1.15 'Newsreader',Georgia,serif}.info-dlg .ab-lead{font-size:16px;color:var(--ink)}
 /* Avisos arriba: el de versión nueva y todos en el despacho, donde abajo los tapa la hoja */
 .toast.top,body.home2[data-view=home] .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 12px);z-index:80}
@@ -2014,7 +2014,7 @@ function bt(k) {
 }
 const ra = () => ui().rtl ? ' style="text-align:right"' : '';
 const uiAttr = () => `lang="${S.lang}"${ui().rtl ? ' dir="rtl"' : ''}`;
-const modeOf = v => v === 'langs' ? 'langs' : v === 'home' || v === 'logros' || v === 'avatar' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) || (v === 'games' && typeof GM !== 'undefined' && GM.from === 'words') ? 'words' : 'study';
+const modeOf = v => v === 'langs' || (v === 'avatar' && typeof AV !== 'undefined' && AV.first && AV.from === 'langs') ? 'langs' : v === 'home' || v === 'logros' || v === 'avatar' ? 'home' : v === 'cases' ? 'inv' : (v === 'list' && S.listRoot) || (v === 'games' && typeof GM !== 'undefined' && GM.from === 'words') ? 'words' : 'study';
 function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function saveLast(mode) {
   const l = loadLast();
@@ -2296,7 +2296,7 @@ function moveHtml(done, n) {
   const m = MOVES[S.lang]; if (!m || !n) return '';
   /* XP: 5.000, un umbral de constancia (las lecciones dan unos 100 XP cada una; los casos, 50 como mucho) */
   const P = loadProgress(), xpNeed = 5000, f = fichas();
-  const reqs = [[`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n], [`Tener ${xpNeed.toLocaleString('es-ES')} XP`, P.xp, xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
+  const reqs = [[`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n], [`Tener ${String(xpNeed).replace(/\B(?=(\d{3})+$)/g, '.')} XP de ${S.lang === 'ar' ? 'árabe' : 'francés'}`, xpOf(P, S.lang), xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
   const ok = reqs.every(r => r[1] >= r[2]);
   return `<article class="hm2-move"><p class="mv-paper">${esc(m.kick)}</p><h3>${esc(m.title)}</h3>
     <p class="mv-txt">${esc(m.txt)}</p>
@@ -2315,7 +2315,7 @@ function hm2Snap(i, instant) {
   HM2.st = Math.max(0, Math.min(2, i)); const y = hm2Stops(sh)[HM2.st];
   sh.style.transition = instant ? 'none' : ''; sh._ty = y; sh.style.transform = `translateY(${y}px)`;
   sh.classList.toggle('open', HM2.st === 2); if (HM2.st < 2) sh.scrollTop = 0;
-  HM2.vis = sh.offsetHeight - y; if (typeof Plano !== 'undefined') setTimeout(Plano.redraw, instant ? 0 : 340);
+  HM2.vis = sh.offsetHeight - y; if (typeof Plano !== 'undefined') setTimeout(() => { Plano.redraw(); if (!instant && HM2.st < 2) Plano.keepCur(); }, instant ? 0 : 340);
 }
 function hm2Drag(sh) {
   /* Con el dedo se usan eventos táctiles: así, desplegada, la hoja se desplaza por dentro y, si está arriba del todo, se puede bajar */
@@ -2370,10 +2370,10 @@ function deskProgressHtml() {
   const bars = vals.map((v, i) => `<i class="${v >= goal ? 'hit' : ''}${i === 6 ? ' today' : ''}" style="height:${Math.max(8, Math.round(100 * v / max))}%"></i>`).join('');
   return `<section class="desk-prog" aria-label="Tu progreso">
       <div class="stats">
-        <button type="button" class="stat stat-combo" data-home="logros" aria-label="Hoy ${today} de ${goal} XP, ${liveStreak(P)} días de racha, ${P.xp} XP en total. Ver logros">
+        <button type="button" class="stat stat-combo" data-home="logros" aria-label="Hoy ${today} de ${goal} XP, ${liveStreak(P)} días de racha, ${xpOf(P, S.lang)} XP de este idioma. Ver logros">
           <span class="ring" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 58 58"><circle cx="29" cy="29" r="22" fill="none" stroke="var(--seg)" stroke-width="8"/><circle cx="29" cy="29" r="22" fill="none" stroke="${pct >= 1 ? '#2E6B4F' : 'var(--accent)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(pct * C2).toFixed(1)} ${C2.toFixed(1)}" transform="rotate(-90 29 29)"/></svg><span>${pct >= 1 ? '✓' : Math.round(pct * 100) + '%'}</span></span>
           <span class="combo-main">
-            <span class="combo-top"><span class="combo-n">${ICON.flame}<b>${liveStreak(P)}</b></span><span class="combo-n">${ICON.xp}<b>${P.xp}</b></span></span>
+            <span class="combo-top"><span class="combo-n">${ICON.flame}<b>${liveStreak(P)}</b></span><span class="combo-n">${ICON.xp}<b>${xpOf(P, S.lang)}</b></span></span>
             <span class="combo-low"><span class="combo-bars">${bars}</span><small>${today >= goal ? today + ' XP hoy' : today + '/' + goal + ' XP'}</small></span>
           </span>
         </button>
@@ -2618,7 +2618,9 @@ document.addEventListener('contextmenu', e => { if (frZone(e.target) && e.target
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWordPop(); });
 /* Palabras sueltas pulsables en cualquier texto francés */
 const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+(?:[’'-][A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+)*|[\u0621-\u064A\u064B-\u0652\u0670\u0640]+)/;
-const tapWords = s => String(s).split(WORD_RE).map((t, i) => i % 2 ? `<span class="w" data-w="${esc(t)}">${esc(t)}</span>` : esc(t)).join('');
+/* Puntuación francesa: espacio fino irrompible antes de ? ! : ; » y después de «, para que el signo no quede solo en otra línea */
+const frPunct = s => s.replace(/ ([?!:;»])/g, '\u202F$1').replace(/« /g, '«\u202F');
+const tapWords = s => String(s).split(WORD_RE).map((t, i) => i % 2 ? `<span class="w" data-w="${esc(t)}">${esc(t)}</span>` : esc(frPunct(t))).join('');
 
 $('#homeBox').addEventListener('change', e => {
   const sel = e.target.closest('[data-goal]');
@@ -2682,7 +2684,7 @@ $('#goHome').addEventListener('click', () => {
   if (C.srchFull) { C.srchFull = null; C.srv = null; C.srchSel = null; renderCases(); return; }
   const m = modeOf(S.view);
   if (S.view === 'logros') { setView('home'); return; }
-  if (S.view === 'avatar') { if (AV.mode === 'edit' && avLoad() && !AV.first) { AV.mode = 'menu'; showAvatar(); return; } avBack(); return; }
+  if (S.view === 'avatar') { if (AV.mode === 'edit' && avLoad() && !AV.first) { AV.mode = 'menu'; showAvatar(); return; } if (AV.first && !avLoad()) { try { localStorage.setItem(AV_KEY + '.skip', '1'); } catch (e) { /* sin almacenamiento */ } } avBack(); return; }
   if (S.view === 'games') {
     if (GM.view && GM.direct) { gmLeave(); GM.direct = false; setView(GM.back || 'home'); return; }
     if (GM.view) { gmLeave(); showGames(); window.scrollTo(0, 0); return; }
@@ -2823,7 +2825,29 @@ const POINTS = { ok: 1, accents: 0.75, partial: 0.5, ko: 0 };
 function loadProgress() {
   let p = null;
   try { p = JSON.parse(localStorage.getItem(PROGRESS_KEY)); } catch (e) { p = null; }
-  return Object.assign({ lessons: {}, xp: 0, streak: { count: 0, last: null }, days: {}, goal: 50, srs: {}, accepted: {} }, p || {});
+  const P = Object.assign({ lessons: {}, xp: 0, streak: { count: 0, last: null }, days: {}, goal: 50, srs: {}, accepted: {} }, p || {});
+  if (!P.xpLang) P.xpLang = splitXp(P);
+  return P;
+}
+/* XP por idioma (P.xpLang) además del total (P.xp). Los progresos anteriores solo guardaban el total: se reparte
+   una vez en proporción a lo hecho en cada idioma (lecciones y casos) y se ajusta para que sume el total. */
+function splitXp(P) {
+  const w = { fr: 0, ar: 0 };
+  for (const [k, v] of Object.entries(P.lessons || {})) { const l = k.slice(0, 3) === 'ar-' ? 'ar' : 'fr'; w[l] += 10 * (v.plays || 1) + 15 * (v.stars || 0); }
+  let cs = {};
+  try { cs = (JSON.parse(localStorage.getItem('mots.cases') || 'null') || {}).progress || {}; } catch (e) { cs = {}; }
+  for (const [id, v] of Object.entries(cs)) if (v && v.done) w[id.slice(0, 3) === 'ar-' ? 'ar' : 'fr'] += 20 + 10 * (v.best || v.stars || 0);
+  const tot = P.xp || 0, sum = w.fr + w.ar;
+  if (!tot) return { fr: 0, ar: 0 };
+  if (!sum) return { fr: tot, ar: 0 };
+  const fr = Math.round(tot * w.fr / sum);
+  return { fr, ar: tot - fr };
+}
+const xpOf = (P, l) => (P.xpLang && P.xpLang[l]) || 0;
+function addXp(p, xp, l) {
+  p.xp = (p.xp || 0) + xp;
+  p.xpLang = Object.assign({ fr: 0, ar: 0 }, p.xpLang);
+  p.xpLang[l] = (p.xpLang[l] || 0) + xp;
 }
 function saveProgress(p) {
   try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) { /* sin almacenamiento: el progreso dura la sesión */ }
@@ -2866,7 +2890,7 @@ function awardXp(xp, src) {
   xp = Math.max(0, Math.round(xp));
   const before = p.days[today] || 0;
   if (xp > 0) {
-    p.xp += xp; p.days[today] = before + xp;
+    addXp(p, xp, S.lang); p.days[today] = before + xp;
     if (p.streak.last !== today) {
       const y = new Date(); y.setDate(y.getDate() - 1);
       p.streak = { count: p.streak.last === dayStr(y) ? p.streak.count + 1 : 1, last: today };
@@ -2947,13 +2971,14 @@ function finishLesson() {
     fichaToast((stars && !hadStars ? FICHA_RULES.lesson : 0) + (stars >= 3 && hadStars < 3 ? FICHA_RULES.lesson3 : 0), 'superar la lección');
     p.lessons[L.key] = { stars: Math.max(prev.stars, stars), best: Math.max(prev.best, ratio), plays: prev.plays + 1 };
   }
-  p.xp += xp;
+  addXp(p, xp, L.key.slice(0, 3) === 'ar-' ? 'ar' : 'fr');
   const today = dayStr(new Date());
   const before = p.days[today] || 0;
   p.days[today] = before + xp;
   const cutoff = addDays(-60);
   for (const d of Object.keys(p.days)) if (d < cutoff) delete p.days[d];
-  if (p.streak.last !== today) {
+  /* Una lección sin ningún acierto no cuenta para la racha */
+  if (xp > 0 && p.streak.last !== today) {
     const y = new Date(); y.setDate(y.getDate() - 1);
     p.streak = { count: p.streak.last === dayStr(y) ? p.streak.count + 1 : 1, last: today };
     p.bestStreak = Math.max(p.bestStreak || 0, p.streak.count);
@@ -2963,7 +2988,7 @@ function finishLesson() {
   const opened = !review && !FREE_LEVELS.includes(lvNow) && starsBefore < CASE_STARS && levelStars(lvNow, p) >= CASE_STARS
     && C.index && C.index.districts.some(d => d.cases.some(k => (k.level || d.level) === lvNow)) ? lvNow : null;
   L.outcome = {
-    opened, ratio, stars, prevStars, xp, hits: L.score, total, streak: p.streak.count, boss, review: review && !practice, practice, skipped, needSkip,
+    opened, ratio, stars, prevStars, xp, hits: L.score, total, streak: liveStreak(p), boss, review: review && !practice, practice, skipped, needSkip,
     goalHit: before < p.goal && p.days[today] >= p.goal, goal: p.goal, queue: queuedIds(p).length
   };
 }
@@ -3160,7 +3185,8 @@ function setupExercise() {
   L.overridden = false;
   L.order = usesOptions(ex) ? shuffle([...ex.options]) : null;
   L.listenMode = ex.type === 'listen' ? (canListen() ? 'audio' : 'translate') : null;
-  if (ex.type === 'order') {
+  /* Escucha sin voz y sin opciones: se ordena la frase a partir de la traducción, en vez de escribirla a ciegas */
+  if (ex.type === 'order' || (L.listenMode === 'translate' && !usesOptions(ex))) {
     const words = [...orderTokens(ex.answer), ...(ex.extra || [])];
     let pool = shuffle(words.map((w, i) => ({ id: i, w })));
     if (pool.length > 2 && pool.map(t => t.w).join(' ') === words.join(' ')) pool = [...pool.slice(1), pool[0]];
@@ -3246,7 +3272,7 @@ function orderHtml(ex, checked) {
 }
 function listenHtml(ex, checked) {
   const answer = usesOptions(ex) ? optionsHtml(ex, checked) : inputHtml(checked);
-  if (L.listenMode === 'translate') return `<p class="l-source">${esc(ex.tr)}</p>` + answer;
+  if (L.listenMode === 'translate') return L.tiles ? orderHtml(ex, checked) : `<p class="l-source">${esc(ex.tr)}</p>` + answer;
   return `<div class="listen">
       <button type="button" class="play" data-say="0" aria-label="Escuchar">${SPEAKER}</button>
       <button type="button" class="play slow" data-say="1" aria-label="Escuchar despacio"><span>🐢</span></button>
@@ -3276,7 +3302,7 @@ function passageHtml(text, open, label = 'Texto de la lectura', lines = null) {
 }
 function exerciseHtml(ex) {
   const checked = L.result !== null;
-  const label = ex.type === 'listen' && L.listenMode === 'translate' ? (usesOptions(ex) ? 'Elige la opción que corresponde a esta traducción.' : LABELS.translate)
+  const label = ex.type === 'listen' && L.listenMode === 'translate' ? (usesOptions(ex) ? 'Elige la opción que corresponde a esta traducción.' : LABELS.order)
     : ex.type === 'translate' ? LABELS.translate
     : ex.type === 'listen' && usesOptions(ex) ? 'Escucha y elige lo que oyes.'
     : ex.type === 'match' && curLang() === 'ar' ? 'Toca un elemento en árabe y después su pareja.' : (ex.prompt || LABELS[ex.type]);
@@ -3320,9 +3346,9 @@ function feedbackHtml(ex) {
   if (ex.type !== 'match' && (r !== 'ok' || ex.type === 'translate' || ex.type === 'reformulate' || ex.type === 'listen')) {
     html += `<div class="ans">${r === 'ok' ? 'Respuesta modelo' : 'Respuesta'}: <span ${la(ex.answer)}>${esc(ex.answer)}</span></div>`;
   }
-  if (ex.tr && ex.type !== 'translate' && ex.type !== 'order') html += `<div class="why es-tr">Traducción: «${esc(ex.tr)}»</div>`;
+  if (ex.tr && ex.type !== 'translate' && ex.type !== 'order' && !L.tiles) html += `<div class="why es-tr">Traducción: «${esc(ex.tr)}»</div>`;
   if (ex.explain) html += `<div class="why">${esc(ex.explain)}</div>`;
-  if ((r === 'ko' || r === 'accents') && L.typed && !usesOptions(ex) && ex.type !== 'order' && ex.type !== 'match') {
+  if ((r === 'ko' || r === 'accents') && L.typed && !usesOptions(ex) && !L.tiles && ex.type !== 'match') {
     html += '<button type="button" class="override" data-act="override">Mi respuesta era correcta</button>';
   }
   if (r === 'ok' && L.overridden) html += '<div class="why">Tu respuesta queda guardada como válida para este ejercicio.</div>';
@@ -3944,7 +3970,7 @@ function mapHtml(m, head = '') {
   const done = roadPath(m.cur >= 0 ? roadPts.slice(0, pinIdx + 2) : roadPts);
   const stats = `<div class="stats">
       <div class="stat">${ICON.flame}<div><b>${liveStreak(m.P)}</b><small>días de racha</small></div></div>
-      <div class="stat">${ICON.xp}<div><b>${m.P.xp}</b><small>XP total</small></div></div>
+      <div class="stat">${ICON.xp}<div><b>${xpOf(m.P, S.lang)}</b><small>XP de ${S.lang === 'ar' ? 'árabe' : 'francés'}</small></div></div>
       <div class="stat">${ICON.star}<div><b>${totalStars}<span class="of">/${m.nodes.length * 3}</span></b><small>estrellas ${esc(lv.id)}</small></div></div>
     </div>`;
   const lvlProg = `<div class="lvl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progreso del nivel">
@@ -4195,7 +4221,7 @@ function overrideAnswer() {
 function checkAnswer() {
   const ex = curEx();
   if (L.result !== null || ex.type === 'match') return;
-  if (ex.type === 'order') {
+  if (L.tiles) {
     if (!L.tiles.built.length) return;
     const byId = Object.fromEntries(L.tiles.pool.map(x => [x.id, x.w]));
     const v = L.tiles.built.map(id => byId[id]).join(' ');
@@ -4952,7 +4978,7 @@ document.addEventListener('compositionend', e => { if (e.target.id === 'thQ') { 
 /* Lugares con ilustración pintada (webp); el resto usa el dibujo svg. */
 const ART_EXT = Object.fromEntries('agence antiquaire arriere-boutique arriere-boutique-v archives pasteur-palier daraj-bayt association bureau cafe commissariat conference consignes couloir entree-artistes fleuriste fourviere hall horlogerie hotel kiosque loge luthier maquette notaire nuit parc-lac pc-securite redaction regie roseraie rue-boulangerie salon siege telephone tente theatre traboule typo amana amman-rue epices makhbaz makhbaz-hadith makhbaz-maktab qahwa qahwa-hadith sabah zuhur funduq haqaib funduq-shurfa qalaa mathaf tadhkarat maqha-hayy dukkan bayt-khayyat daraj matbakh sinama-dakhil sinama madrasa wakala muhami aghwar yanbu nakhil-mamarr nakhil ghurfa tuhaf matbakh-abdoun maktaba bayt-hiba hall-v cafe-v rue-boulangerie-v maquette-v roseraie-v loge-v archives-v typo-v consignes-v amman-rue-v zuhur-v mathaf-v aghwar-v wakala-v sinama-dakhil-v makhbaz-maktab-v bayt-hiba-v bayt-khayyat-v haqaib-v maktaba-v'.split(' ').map(a => [a, 'webp']));
 /* Imagen sustituida: nombre nuevo (.2.webp) para que el móvil no siga mostrando la anterior. */
-['antiquaire', 'commissariat', 'telephone', 'makhbaz-hadith', 'aghwar', 'nakhil'].forEach(a => { ART_EXT[a] = '2.webp'; });
+['antiquaire', 'commissariat', 'telephone', 'makhbaz-hadith', 'aghwar', 'nakhil', 'tuhaf'].forEach(a => { ART_EXT[a] = '2.webp'; });
 const artSrc = a => /[/.]/.test(a) ? (/^(https?:|\/)/.test(a) ? a : casesDir() + a) : 'art/' + a + '.' + (ART_EXT[a] || 'svg');
 /* Diálogo por pasos, como en un videojuego: una intervención cada vez */
 function revealCount(sc) {
@@ -5432,6 +5458,7 @@ function mergeProgress(a, b) {
     out.lessons[k] = o ? { ...o, ...v, stars: Math.max(o.stars || 0, v.stars || 0), best: Math.max(o.best || 0, v.best || 0), plays: Math.max(o.plays || 0, v.plays || 0) } : v;
   }
   out.xp = Math.max(a.xp || 0, b.xp || 0);
+  if (a.xpLang || b.xpLang) { const x = a.xpLang || {}, y = b.xpLang || {}; out.xpLang = { fr: Math.max(x.fr || 0, y.fr || 0), ar: Math.max(x.ar || 0, y.ar || 0) }; const s = out.xpLang.fr + out.xpLang.ar; if (s && s !== out.xp) { out.xpLang.fr = Math.round(out.xp * out.xpLang.fr / s); out.xpLang.ar = out.xp - out.xpLang.fr; } }
   out.streak = (a.streak && b.streak && (a.streak.last || '') > (b.streak.last || '')) ? a.streak : (b.streak || a.streak);
   out.accepted = { ...(a.accepted || {}) };
   for (const [k, v] of Object.entries(b.accepted || {})) out.accepted[k] = [...new Set([...(out.accepted[k] || []), ...v])];

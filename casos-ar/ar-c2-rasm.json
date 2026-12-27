@@ -58,7 +58,7 @@
       }
     },
     "rania": {
-      "name": "رانِيَة",
+      "name": "لينا",
       "role": "Pintora",
       "register": "tu",
       "voice": {
@@ -82,8 +82,8 @@
       "es": "La Amana no borra los dibujos de esta calle: los artistas tienen permiso."
     },
     "mihrajan": {
-      "fr": "رانِيَةُ تُريدُ أَنْ تَرْسُمَ رَسْمًا أَكْبَرَ لِمِهْرَجانِ يَوْمِ الجُمُعَةِ.",
-      "es": "Rania quiere pintar un dibujo más grande para el festival del viernes."
+      "fr": "لينا تُريدُ أَنْ تَرْسُمَ رَسْمًا أَكْبَرَ لِمِهْرَجانِ يَوْمِ الجُمُعَةِ.",
+      "es": "Lina quiere pintar un dibujo más grande para el festival del viernes."
     }
   },
   "scenes": [
@@ -395,7 +395,7 @@
       "place": "جَبَلُ عَمّانَ · un café de la calle Rainbow",
       "kind": "dialogue",
       "art": "qahwa-hadith",
-      "intro": "Encuentras a la pintora del mural desayunando en un café de la calle. Rania tiene pintura blanca en las manos y, antes de que preguntes nada, se ríe.",
+      "intro": "Encuentras a la pintora del mural desayunando en un café de la calle. Lina tiene pintura blanca en las manos y, antes de que preguntes nada, se ríe.",
       "lines": [
         {
           "who": "rania",
@@ -407,25 +407,25 @@
         },
         {
           "who": "rania",
-          "fr": "سَأَرْسُمُ قَوْسَ قُزَحٍ كَبيرًا فَوْقَ جِبالِ عَمّانَ… لٰكِنْ شَكْلُ الرَّسْمِ سِرٌّ! لا أُريدُ أَنْ تَكْتُبوا عَنْ شَكْلِهِ قَبْلَ الجُمُعَةِ."
+          "fr": "سَأَرْسُمُ طُيورًا كَبيرَةً فَوْقَ جِبالِ عَمّانَ… لٰكِنْ شَكْلُ الرَّسْمِ سِرٌّ! لا أُريدُ أَنْ تَكْتُبوا عَنْ شَكْلِهِ قَبْلَ الجُمُعَةِ."
         }
       ],
       "gate": {
         "type": "choice",
-        "prompt": "لِماذا مَسَحَتْ رانِيَةُ الرَّسْمَ؟",
+        "prompt": "لِماذا مَسَحَتْ لينا الرَّسْمَ؟",
         "answer": "لِأَنَّها تُريدُ أَنْ تَرْسُمَ رَسْمًا أَكْبَرَ",
         "options": [
           "لِأَنَّها تُريدُ أَنْ تَرْسُمَ رَسْمًا أَكْبَرَ",
           "لِأَنَّ الأَمانَةَ طَلَبَتْ ذٰلِكَ",
           "لِأَنَّها لا تُحِبُّ القِطَطَ"
         ],
-        "hint": "Escucha la segunda frase de Rania: «أُريدُ أَنْ…».",
+        "hint": "Escucha la segunda frase de Lina: «أُريدُ أَنْ…».",
         "explain": "«أُريدُ أَنْ أَرْسُمَ رَسْمًا جَديدًا، أَكْبَرَ وَأَجْمَلَ»: quiere pintar uno nuevo, más grande y más bonito. Tras أَنْ, el verbo acaba en -a: أَرْسُمَ, y contado por otra persona, تَرْسُمَ.",
         "tags": [
           "an-mansub",
           "tafdil"
         ],
-        "onFail": "Rania abre los brazos: «أَكْبَرَ! أَكْبَرَ وَأَجْمَلَ!».",
+        "onFail": "Lina abre los brazos: «أَكْبَرَ! أَكْبَرَ وَأَجْمَلَ!».",
         "clue": "mihrajan",
         "next": "s6"
       }
@@ -438,18 +438,18 @@
       "intro": "De vuelta en la redacción, repasas tus notas antes de escribir.",
       "doc": {
         "type": "مُلاحَظاتي",
-        "text": "الجِدارُ أَبْيَضُ اليَوْمَ. الأَمانَةُ مَسَحَتِ الرَّسْمَ. رانِيَةُ تَرْسُمُ رَسْمًا جَديدًا يَوْمَ الجُمُعَةِ."
+        "text": "الجِدارُ أَبْيَضُ اليَوْمَ. الأَمانَةُ مَسَحَتِ الرَّسْمَ. لينا تَرْسُمُ رَسْمًا جَديدًا يَوْمَ الجُمُعَةِ."
       },
       "gate": {
         "type": "spot",
         "prompt": "¿Qué frase de tus notas ya sabes que es falsa?",
         "answer": "الأَمانَةُ مَسَحَتِ الرَّسْمَ.",
         "hint": "¿Quién borró el dibujo, según su propia autora?",
-        "explain": "Rania lo dice ella misma: «أَنا مَسَحْتُ الرَّسْمَ». Lo de la Amana era un rumor de internet: Hani lo desmiente, y Abu Fadi no vio ningún coche de la Amana.",
+        "explain": "Lina lo dice ella misma: «أَنا مَسَحْتُ الرَّسْمَ». Lo de la Amana era un rumor de internet: Hani lo desmiente, y Abu Fadi no vio ningún coche de la Amana.",
         "tags": [
           "comprehension"
         ],
-        "onFail": "Laila señala la línea: «مَنْ مَسَحَ الرَّسْمَ؟ رانِيَةُ، لا الأَمانَةُ».",
+        "onFail": "Laila señala la línea: «مَنْ مَسَحَ الرَّسْمَ؟ لينا، لا الأَمانَةُ».",
         "next": "s7"
       }
     },
@@ -496,7 +496,7 @@
       "facts": [
         {
           "id": "f1",
-          "fr": "الرَّسّامَةُ رانِيَةُ مَسَحَتِ الرَّسْمَ.",
+          "fr": "الرَّسّامَةُ لينا مَسَحَتِ الرَّسْمَ.",
           "verified": true,
           "required": true
         },
@@ -513,7 +513,7 @@
         },
         {
           "id": "f4",
-          "fr": "الرَّسْمُ الجَديدُ: قَوْسُ قُزَحٍ كَبيرٌ فَوْقَ جِبالِ عَمّانَ.",
+          "fr": "الرَّسْمُ الجَديدُ: طُيورٌ كَبيرَةٌ فَوْقَ جِبالِ عَمّانَ.",
           "verified": true,
           "sensitive": true
         },
@@ -527,9 +527,9 @@
     }
   ],
   "ending": {
-    "base": "El viernes por la tarde la calle Rainbow está llena de gente. Rania, subida a una escalera, da los últimos toques a su mural nuevo, mucho más grande que el anterior.",
-    "discreet": "Tu noticia no desvelaba cómo iba a ser. Cuando da la última pincelada, Rania te busca entre la gente y te da las gracias con la mano llena de pintura.",
-    "indiscreet": "Tu noticia contaba cómo iba a ser el mural nuevo. Media ciudad ya lo sabía antes de verlo, y Rania, dolida, no te saluda. Laila: «صَحيحٌ… لٰكِنْ طَلَبَتْ مِنّا أَلّا نَكْتُبَ عَنْ شَكْلِهِ» (era verdad, pero nos pidió que no lo contáramos).",
+    "base": "El viernes por la tarde la calle Rainbow está llena de gente. Lina, subida a una escalera, da los últimos toques a su mural nuevo, mucho más grande que el anterior.",
+    "discreet": "Tu noticia no desvelaba cómo iba a ser. Cuando da la última pincelada, Lina te busca entre la gente y te da las gracias con la mano llena de pintura.",
+    "indiscreet": "Tu noticia contaba cómo iba a ser el mural nuevo. Media ciudad ya lo sabía antes de verlo, y Lina, dolida, no te saluda. Laila: «صَحيحٌ… لٰكِنْ طَلَبَتْ مِنّا أَلّا نَكْتُبَ عَنْ شَكْلِهِ» (era verdad, pero nos pidió que no lo contáramos).",
     "rumour": "Además, la noticia repetía que a la Amana no le gusta el arte. Hani llama a la redacción, muy enfadado, para pedir una rectificación.",
     "ifClue": {}
   },
@@ -728,9 +728,9 @@
       "أَخ"
     ],
     [
-      "قَوْسَ قُزَحٍ",
-      "arcoíris",
-      "قَوْسُ قُزَح"
+      "طُيورًا",
+      "pájaros",
+      "طائِر"
     ],
     [
       "شَكْلُ",

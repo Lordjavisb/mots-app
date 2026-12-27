@@ -871,6 +871,8 @@ function celebrate(title, text) {
 function showLogros() {
   const got = achLoad(), list = achList().sort((x, y) => (!!(got[y.id] || y.ok)) - (!!(got[x.id] || x.ok)));
   const n = list.filter(a => got[a.id] || a.ok).length;
+  const P = loadProgress();
   $('#logrosBox').innerHTML = `<p class="sub" style="margin-top:0">${n} de ${list.length} conseguidos.</p>
+    <p class="sub">Francés, ${xpOf(P, 'fr')} XP; árabe, ${xpOf(P, 'ar')} XP. En total, ${P.xp} XP.</p>
     <ul class="ach-list">${list.map(a => { const ok = got[a.id] || a.ok; return `<li class="ach${ok ? ' ok' : ''}"><span class="ach-ic" aria-hidden="true">${ok ? '★' : '☆'}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc)}${ok && got[a.id] ? ` · ${esc(got[a.id].split('-').reverse().join('/'))}` : ''}</small></span></li>`; }).join('')}</ul>`;
 }

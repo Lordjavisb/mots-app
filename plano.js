@@ -227,7 +227,7 @@ const Plano = (() => {
     const placedE = [];
     [...box.children].forEach(el => {
       const z = zonesNow.find(q => q.d.id === el.dataset.z), x = z.p[0] * M.s + M.x, y = z.p[1] * M.s + M.y;
-      const inside = x > -10 && x < W + 10 && y > top - 10 && y < bot + 4;
+      const inside = x > 16 && x < W - 16 && y > top - 10 && y < bot + 4;
       if (inside || M.sel || bot - top < 120) { el.hidden = true; return; }
       const dx = x - cx, dy = y - cy, hw = W / 2 - m, hh = (bot - top) / 2 - m, t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6));
       const ex = cx + dx * t, ey = cy + dy * t;
@@ -387,6 +387,15 @@ const Plano = (() => {
   }
   function showList() { if (!M.el) return; if (M.sel) unselect(); const lb = M.el.querySelector('.pl-listbox'); lb.innerHTML = listHtml(); lb.hidden = false; void lb.offsetHeight; lb.classList.add('on'); }
   function focusZone(id) { if (M.el) select(id); }
+  /* Tras mover la hoja del despacho: si el pin del caso en curso ha quedado tapado, el plano se desplaza para verlo */
+  function keepCur() {
+    if (!M.el || !M.embed || M.sel) return;
+    const c = zonesNow.find(z => z.cur); if (!c) return;
+    const v = view(), W = v.clientWidth, H = v.clientHeight, ins = M.insets ? M.insets() : { top: 0, bottom: 0 };
+    const top = ins.top + 30, bot = H - ins.bottom - 40, x = c.p[0] * M.s + M.x, y = c.p[1] * M.s + M.y;
+    if (bot - top < 80 || (x > 30 && x < W - 30 && y > top && y < bot)) return;
+    flyTo(M.s, x > 30 && x < W - 30 ? M.x : W / 2 - c.p[0] * M.s, (top + bot) / 2 - c.p[1] * M.s);
+  }
 
   document.addEventListener('click', e => {
     if (e.target.closest('.pl-strip')) { open(); return; }
@@ -406,7 +415,7 @@ const Plano = (() => {
   addEventListener('keydown', e => { if (e.key === 'Escape' && M.el) { if (M.sel) unselect(); else close(); } });
   addEventListener('resize', () => { if (M.el) { fitView(); if (M.sel) select(M.sel); } else mountStrip(); });
   const redraw = () => { if (M.el && M.embed) draw(true); };
-  return { stripHtml, mountStrip, open, close, redraw, mountHome, unmountHome, showList, focusZone };
+  return { stripHtml, mountStrip, open, close, redraw, mountHome, unmountHome, showList, focusZone, keepCur };
 })();
 /* Si la app se restauró en la pestaña Plan antes de cargar este archivo, se vuelve a pintar */
 if (typeof C !== 'undefined' && C.index && C.tab === 'plan' && !document.getElementById('plStrip')) renderCases();

@@ -38,7 +38,7 @@
    }
   },
   "ummfadi": {
-   "name": "أُمُّ فادي",
+   "name": "أُمُّ مازِن",
    "role": "Vecina de toda la vida",
    "register": "vous",
    "voice": {
@@ -48,8 +48,8 @@
    }
   },
   "fadi": {
-   "name": "فادي",
-   "role": "Lector, hijo de Umm Fadi",
+   "name": "مازِن",
+   "role": "Lector, hijo de Umm Mazen",
    "register": "tu",
    "voice": {
     "rate": 0.95,
@@ -84,8 +84,8 @@
    "es": "Un lector dice que el dueño quiere vender el cine."
   },
   "rajulayn": {
-   "fr": "رَأَتْ أُمُّ فادي شَخْصَيْنِ يَقيسانِ جُدْرانَ السّينَما.",
-   "es": "Umm Fadi vio a dos personas midiendo las paredes del cine."
+   "fr": "رَأَتْ أُمُّ مازِنٍ شَخْصَيْنِ يَقيسانِ جُدْرانَ السّينَما.",
+   "es": "Umm Mazen vio a dos personas midiendo las paredes del cine."
   },
   "tarkhis": {
    "fr": "طَلَبُ تَرْخيصٍ: السّينَما سَتَصيرُ مَكْتَبَةً وَمَرْكَزًا ثَقافِيًّا.",
@@ -104,8 +104,8 @@
    "es": "El señor Salim está enfermo y no quiere que lo sepan los vecinos."
   },
   "shaia": {
-   "fr": "فادي سَمِعَ الخَبَرَ في المَقْهى وَلَمْ يَتَأَكَّدْ مِنْهُ.",
-   "es": "Fadi oyó la noticia en el café y no la comprobó."
+   "fr": "مازِنٌ سَمِعَ الخَبَرَ في المَقْهى وَلَمْ يَتَأَكَّدْ مِنْهُ.",
+   "es": "Mazen oyó la noticia en el café y no la comprobó."
   }
  },
  "scenes": [
@@ -172,7 +172,7 @@
    ],
    "gate": {
     "prompt": "Completa tus notas.",
-    "sentence": "رَأَتْ أُمُّ فادي ___ أَمامَ السّينَما.",
+    "sentence": "رَأَتْ أُمُّ مازِنٍ ___ أَمامَ السّينَما.",
     "answer": "شَخْصَيْنِ",
     "options": [
      "شَخْصَيْنِ",
@@ -180,14 +180,14 @@
      "أَشْخاصًا",
      "شَخْصًا"
     ],
-    "tr": "Umm Fadi vio a dos personas delante del cine.",
+    "tr": "Umm Mazen vio a dos personas delante del cine.",
     "hint": "Dos personas, y es el objeto de «vio».",
     "explain": "Dual en ـَيْنِ porque es el objeto del verbo: رَأَتْ شَخْصَيْنِ. Como sujeto sería شَخْصانِ.",
     "tags": [
      "muthanna"
     ],
     "fiche": "ar-dual",
-    "onFail": "Umm Fadi levanta dos dedos: «شَخْصَيْنِ… اِثْنَيْنِ».",
+    "onFail": "Umm Mazen levanta dos dedos: «شَخْصَيْنِ… اِثْنَيْنِ».",
     "clue": "rajulayn",
     "type": "gap",
     "next": "s3"
@@ -228,7 +228,7 @@
    "place": "الأَشْرَفِيَّةُ · dentro del cine",
    "kind": "dialogue",
    "art": "sinama-dakhil-v",
-   "intro": "Dentro, entre butacas rojas llenas de polvo, una mujer con casco toma medidas. Es una de las «dos personas» de Umm Fadi.",
+   "intro": "Dentro, entre butacas rojas llenas de polvo, una mujer con casco toma medidas. Es una de las «dos personas» de Umm Mazen.",
    "lines": [
     {
      "who": "rana",
@@ -483,7 +483,7 @@
    "place": "الأَشْرَفِيَّةُ · el café de la esquina",
    "kind": "dialogue",
    "art": "qahwa",
-   "intro": "En el café, un chico de veinte años te reconoce: es Fadi, el que escribió la carta. Se pone colorado.",
+   "intro": "En el café, un chico de veinte años te reconoce: es Mazen, el que escribió la carta. Se pone colorado.",
    "lines": [
     {
      "who": "fadi",
@@ -499,7 +499,7 @@
     }
    ],
    "gate": {
-    "prompt": "هَلْ تَأَكَّدَ فادي مِنَ الخَبَرِ؟",
+    "prompt": "هَلْ تَأَكَّدَ مازِنٌ مِنَ الخَبَرِ؟",
     "answer": "لا، سَمِعَهُ في المَقْهى",
     "options": [
      "لا، سَمِعَهُ في المَقْهى",
@@ -507,11 +507,11 @@
      "نَعَمْ، كَلَّمَ السَّيِّدَ سَليمًا"
     ],
     "hint": "«لَمْ أَسْأَلْ أَحَدًا»",
-    "explain": "Fadi oyó a dos personas en el café y no preguntó a nadie: es un rumor. لَمْ أَسْأَلْ: no pregunté (لَمْ + apocopado).",
+    "explain": "Mazen oyó a dos personas en el café y no preguntó a nadie: es un rumor. لَمْ أَسْأَلْ: no pregunté (لَمْ + apocopado).",
     "tags": [
      "nafy-lam"
     ],
-    "onFail": "Fadi baja la cabeza: «لا… لَمْ أَتَأَكَّدْ».",
+    "onFail": "Mazen baja la cabeza: «لا… لَمْ أَتَأَكَّدْ».",
     "clue": "shaia",
     "type": "choice",
     "next": "s7b"
@@ -573,11 +573,12 @@
    "art": "sabah",
    "intro": "La noticia sale mañana en la página del barrio.",
    "headline": {
-    "answer": "سينَما النُّجومِ تَصيرُ مَكْتَبَةً",
+    "answer": "سينَما النُّجومِ قَدْ تَصيرُ مَكْتَبَةً",
     "accept": [],
     "tiles": [
      "سينَما",
      "النُّجومِ",
+     "قَدْ",
      "تَصيرُ",
      "مَكْتَبَةً"
     ]
@@ -616,7 +617,7 @@
   }
  ],
  "ending": {
-  "base": "La noticia sale el martes. Umm Fadi la recorta y la pega en la puerta metálica del cine, junto al papel de la Amana.",
+  "base": "La noticia sale el martes. Umm Mazen la recorta y la pega en la puerta metálica del cine, junto al papel de la Amana.",
   "discreet": "Salim te llama para darte las gracias. «لَمْ تَكْتُبْ عَنْ مَرَضي… شُكْرًا.» En primavera te invita a la apertura: la primera estantería lleva el nombre de su padre.",
   "indiscreet": "La noticia contaba que Salim está enfermo. Media Ashrafiyeh pasa por su casa con sopa y preguntas. Salim, agotado, deja de contestar al teléfono, también a ti.",
   "rumour": "Además, la noticia decía que el cine se iba a vender. Era el rumor del café. Al día siguiente, Laila tiene que publicar una corrección en la misma página.",

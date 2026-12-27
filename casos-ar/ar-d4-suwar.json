@@ -48,7 +48,7 @@
    }
   },
   "tariq": {
-   "name": "طارق",
+   "name": "باسل",
    "role": "Recepcionista de noche",
    "register": "tu",
    "voice": {
@@ -355,7 +355,7 @@
    "place": "فندق النخيل · la recepción",
    "kind": "dialogue",
    "art": "nakhil",
-   "intro": "Medianoche en el hotel Al Najil. Tariq, el recepcionista de noche, se lo piensa antes de abrir el registro.",
+   "intro": "Medianoche en el hotel Al Najil. Basel, el recepcionista de noche, se lo piensa antes de abrir el registro.",
    "lines": [
     {
      "who": "tariq",
@@ -381,7 +381,7 @@
     "accept": [],
     "reply": {
      "who": "tariq",
-     "fr": "باسم وليد منصور. لكن… رأيت بطاقته مرة حين سقطت محفظته. اسمه الحقيقي عادل."
+     "fr": "باسم وليد سالم. لكن… رأيت بطاقته مرة حين سقطت محفظته. اسمه الحقيقي عادل."
     },
     "wrong": [
      {
@@ -395,7 +395,7 @@
     "tags": [
      "asila"
     ],
-    "onFail": "Tariq baja la voz: «وليد منصور… لكن اسمه عادل.»",
+    "onFail": "Basel baja la voz: «وليد سالم… لكن اسمه عادل.»",
     "clue": "ghurfa",
     "type": "ask",
     "next": "s5"
