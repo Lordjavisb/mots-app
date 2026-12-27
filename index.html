@@ -2,7 +2,7 @@
 <html lang="es" data-lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#DDE1D9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1102,6 +1102,9 @@ details.nb-case:not([open]){opacity:.85}
 .srch-art{touch-action:pan-y}
 #caseBox .kicker:has(+ .case-intro + .srch-art),#caseBox .kicker:has(+ .srch-art){margin-top:4px}
 #caseBox .case-intro:has(+ .srch-art){margin:4px 0 18px}
+
+/* Sin zoom de página con dos dedos ni con doble toque; el plano y la pantalla completa hacen su propio zoom */
+html{touch-action:pan-x pan-y}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -4933,8 +4936,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('.srch-zone')) return;
   const now = Date.now(); if (now - SRV.tap < 320) { SRV.tap = 0; srvZoom(C.srv.s > 1.5 ? 1 : 2.5, e.clientX, e.clientY); } else SRV.tap = now;
 }, true);
-/* iOS: el pellizco sobre la imagen no amplía la página */
-['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest('.srch-art,.srv')) e.preventDefault(); }, { passive: false }));
+/* Como en una app nativa, la pantalla no se amplía con los dedos (iOS ignora user-scalable=no) */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 document.addEventListener('wheel', e => { if (!e.target.closest('.srv-stage') || !C.srv) return; e.preventDefault(); srvZoom(C.srv.s * Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
 addEventListener('resize', () => { if (document.querySelector('.srv') && C.srv) { const sc = curScene(), f = srvFit((sc.search && sc.search.ratio) || 1.6), p = document.querySelector('.srv-pan'); p.style.width = f.bw + 'px'; p.style.height = f.bh + 'px'; srvApply(); } });
 function searchState(sc) {
