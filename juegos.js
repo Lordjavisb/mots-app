@@ -611,6 +611,8 @@ async function showGames() {
   box.innerHTML = `${pick}${note}${themeRow}${daily}<ul class="gm-grid">${list}</ul>${quick}`;
 }
 /* ---------- Temas de vocabulario: los del nivel y los básicos (de basicos.js) ---------- */
+/* Nombres de los temas básicos en francés, como los de los niveles */
+const GM_BX_FR = { familia: 'La famille', casa: 'La maison', comida: 'La nourriture', ropa: 'Les vêtements', cuerpo: 'Le corps', colores: 'Les couleurs', dias: 'Les jours et les mois', tiempo: 'La météo', saludos: 'Les salutations', preguntas: 'Les questions' };
 const GM_BX = [['familia', 'Familia'], ['casa', 'La casa'], ['comida', 'Comida'], ['ropa', 'Ropa'], ['cuerpo', 'El cuerpo'], ['colores', 'Colores'], ['dias', 'Días y meses'], ['tiempo', 'El tiempo'], ['saludos', 'Saludos'], ['preguntas', 'Preguntas']];
 const GM_QUICK = ['b-num', 'b-time', 'b-ord', 'b-prep', 'b-prof', 'b-pais'];
 function gmBasicThemes(lang) {
@@ -620,12 +622,15 @@ function gmBasicThemes(lang) {
     const items = [...(src[k].base || []), ...(src[k].mas || [])];
     const words = items.map(x => lang === 'ar' ? { d: x[0], clue: x[2], g: gridWord(x[0], lang) } : { d: x[0], clue: x[1], g: gridWord(x[0], lang) })
       .filter(w => w.clue).map(w => (w.g && ([...w.g].length < 3 || [...w.g].length > 10) ? { ...w, g: null } : w));
-    return { id: 'bx:' + k, name, words };
+    return { id: 'bx:' + k, name: lang === 'fr' ? (GM_BX_FR[k] || name) : name, words };
   });
 }
 async function gmThemeList(lang, level) {
   const lv = (await gmWords(lang, level, 'level')).map((t, i) => ({ id: 'lv:' + i, name: t.name.replace(' + tu libreta', ''), words: t.words }));
-  return { level: lv, basic: gmBasicThemes(lang) };
+  /* Sin duplicados: si un tema básico ya está entre los del nivel (La famille, Les couleurs…), se queda solo el del nivel */
+  const norm = n => n.toLowerCase().replace(/^(les|le|la|l'|l’|el|los|las)\s*/, '').trim();
+  const have = new Set(lv.map(t => norm(t.name)));
+  return { level: lv, basic: gmBasicThemes(lang).filter(t => !have.has(norm(t.name))) };
 }
 async function startQuick(id) {
   try { if (!L.index || L.course !== S.lang) await ensureLessons(null); } catch (e) { return; }

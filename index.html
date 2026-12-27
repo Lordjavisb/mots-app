@@ -2010,7 +2010,7 @@ function caseTitleSub(k) { return arCase(k) ? `<span class="case-ar" lang="ar" d
 function navBtn(key, label, attrs, cur) {
   return `<button type="button" ${attrs}${cur ? ' aria-current="page"' : ''}>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[key]}</svg>
-      <span lang="es">${esc(ES_LABEL[key] || label)}</span></button>`;
+      <span ${uiAttr()}>${esc(label)}</span>${rom(label) ? `<small class="nav-rom" lang="${S.lang}-Latn">${esc(ui().rom[arKey(label)])}</small>` : ''}${bilingual() && ES_LABEL[key] ? `<small class="nav-es" lang="es">${ES_LABEL[key]}</small>` : ''}</button>`;
 }
 /* Respuesta visual al pulsar: una onda corta desde el punto de contacto, en cualquier botón */
 document.addEventListener('pointerdown', e => {
@@ -2041,9 +2041,8 @@ function renderNav() {
   $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mi libreta' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
   document.querySelectorAll('[data-title]').forEach(h => {
     const k = h.dataset.title;
-    const prac = k === 'lessons' && (L.phase === 'practice-setup' || (L.lesson && L.lesson.kind === 'practice'));
-    const t = prac ? 'Práctica' : k === 'cases' ? ES_LABEL[C.tab] : ES_LABEL[k];
-    if (t) { h.textContent = t; h.setAttribute('lang', 'es'); h.dir = 'ltr'; }
+    const t = k === 'cases' ? ui().inv[C.tab] : ui().study[k];
+    if (t) { h.innerHTML = `<span ${uiAttr()}>${esc(t)}</span>${rom(t)}`; h.removeAttribute('lang'); h.dir = 'auto'; }
   });
 }
 
