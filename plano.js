@@ -148,6 +148,60 @@ const Plano = (() => {
       g.fillStyle = a; q ? g.fillRect(x, y - 5, cw, 12) : g.fillRect(x - 5, y, 12, ch); };
     crease(M.x + w / 2, M.y + y0, 0, y1 - y0);
     for (let i = 1; i < 4; i++) crease(M.x + x0, M.y + h * i / 4, x1 - x0, 0);
+    drawPins(g, v.clientWidth, v.clientHeight);
+  }
+  /* Marcadores pintados en el mismo lienzo que el plano: se mueven pegados a él. Los botones HTML quedan invisibles encima, para tocar y para el lector de pantalla */
+  const P2D = typeof Path2D === 'function';
+  const ICONP = P2D ? {
+    periodista: [new Path2D('M5 6h11v12H6a1 1 0 0 1-1-1z'), new Path2D('M16 9h3v8a1 1 0 0 1-2 0V9'), new Path2D('M8 9.5h5M8 12.5h5M8 15h3')],
+    detective: [new Path2D('M16 10.5a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0'), new Path2D('m15 15 4.5 4.5')],
+    done: [new Path2D('M5 12.5l4.5 4.5L19 7.5')],
+    lockBody: new Path2D('M7 11h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z'), lockArc: new Path2D('M8 11V8a4 4 0 0 1 8 0v3')
+  } : null;
+  function drawIcon(g, z, cx, cy, size) {
+    if (!ICONP) return;
+    g.save(); g.translate(cx - size / 2, cy - size / 2); g.scale(size / 24, size / 24); g.lineCap = 'round'; g.lineJoin = 'round';
+    if (z.st === 'locked') { g.fillStyle = '#6B7280'; g.fill(ICONP.lockBody); g.strokeStyle = '#6B7280'; g.lineWidth = 2.4; g.stroke(ICONP.lockArc); }
+    else {
+      const set = z.st === 'done' ? ICONP.done : ICONP[zoneRole(z)];
+      g.strokeStyle = z.st === 'done' ? '#fff' : zoneRole(z) === 'detective' && !z.cur ? '#F5F1E8' : '#1B2333';
+      set.forEach((q, i) => { g.lineWidth = z.st === 'done' ? 3 : zoneRole(z) === 'detective' ? (i ? 2.6 : 2.3) : (i === 2 ? 1.8 : 2); g.stroke(q); });
+    }
+    g.restore();
+  }
+  function drawPins(g, W, H) {
+    const placed = [], order = [...zonesNow].sort((a, b) => (b.cur - a.cur) || ((a.st === 'locked') - (b.st === 'locked')));
+    const pos = z => ({ x: z.p[0] * M.s + M.x, y: z.p[1] * M.s + M.y });
+    /* primero los marcadores, de abajo arriba para que se solapen con naturalidad */
+    [...zonesNow].sort((a, b) => a.p[1] - b.p[1]).forEach(z => {
+      const { x, y } = pos(z); if (x < -40 || x > W + 40 || y < -60 || y > H + 40) return;
+      const lk = z.st === 'locked', r = lk ? 15 : 19, cy = y - (lk ? 20 : 24);
+      const fill = z.st === 'done' ? '#2E6B4F' : z.cur ? '#F5D63B' : lk ? 'rgba(255,255,255,.88)' : zoneRole(z) === 'detective' ? '#1B2333' : '#fff';
+      g.save();
+      if (z.cur) { g.fillStyle = 'rgba(245,214,59,.42)'; g.beginPath(); g.arc(x, cy, r + 6, 0, 7); g.fill(); }
+      g.shadowColor = 'rgba(40,30,15,.34)'; g.shadowBlur = lk ? 4 : 8; g.shadowOffsetY = lk ? 1 : 2;
+      g.fillStyle = fill; g.beginPath(); g.arc(x, cy, r, Math.PI / 2 + .38, Math.PI * 2.5 - .38); g.lineTo(x, cy + r + 9); g.closePath(); g.fill();
+      g.restore();
+      if (M.sel === z.d.id) { g.strokeStyle = '#1B2333'; g.lineWidth = 3; g.beginPath(); g.arc(x, cy, r + 4, 0, 7); g.stroke(); }
+      drawIcon(g, z, x, cy, lk ? 15 : 19);
+      placed.push({ l: x - r, r: x + r, t: cy - r, b: cy + r + 9 });
+    });
+    /* después los nombres: debajo del marcador; si no caben, encima; si tampoco, se ocultan hasta ampliar */
+    order.forEach(z => {
+      const { x, y } = pos(z); if (x < -40 || x > W + 40 || y < -60 || y > H + 40) return;
+      const lk = z.st === 'locked', ar = hasAr(z.label), rm = typeof romRaw === 'function' ? romRaw(z.label) : '';
+      const f1 = ar ? '700 17px Amiri, serif' : '600 13px Archivo, sans-serif', f2 = 'italic 500 10.5px Archivo, sans-serif';
+      g.font = f1; let w = g.measureText(z.label).width; if (rm) { g.font = f2; w = Math.max(w, g.measureText(rm).width); }
+      const pw = w + 16, ph = (ar ? 25 : 21) + (rm ? 13 : 0), cy = y - (lk ? 20 : 24), rr = lk ? 15 : 19;
+      const fits = top => { const q = { l: x - pw / 2, r: x + pw / 2, t: top, b: top + ph };
+        return q.l >= 2 && q.r <= W - 2 && q.t >= 0 && q.b <= H && !placed.some(u => q.l < u.r + 1 && q.r > u.l - 1 && q.t < u.b && q.b > u.t) ? q : null; };
+      const q = fits(cy + rr + 12) || fits(cy - rr - 6 - ph); if (!q) return;
+      placed.push(q);
+      g.fillStyle = 'rgba(255,253,248,.93)'; g.beginPath(); if (g.roundRect) g.roundRect(q.l, q.t, pw, ph, Math.min(ph / 2, 11)); else g.rect(q.l, q.t, pw, ph); g.fill();
+      g.fillStyle = lk ? '#5B6472' : '#1B2333'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = f1; g.fillText(z.label, x, q.t + (ar ? 13 : 11));
+      if (rm) { g.font = f2; g.fillStyle = '#6B7280'; g.fillText(rm, x, q.b - 7.5); }
+    });
   }
   let raf = 0;
   function draw(now) {
@@ -157,7 +211,6 @@ const Plano = (() => {
       render();
       const box = M.el.querySelector('.pl-pins');
       zonesNow.forEach((z, i) => { box.children[i].style.transform = `translate3d(${z.p[0] * M.s + M.x}px,${z.p[1] * M.s + M.y}px,0)`; });
-      if (!M.dragging) declutter(box);
       edges();
     };
     if (now) go(); else raf = requestAnimationFrame(go);
@@ -258,12 +311,13 @@ const Plano = (() => {
     zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null; M.insets = null;
     const el = M.el = document.createElement('div'); el.className = 'pl-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Plano de los casos');
     el.innerHTML = `<header class="pl-head"><button type="button" class="pl-back" data-pl="close">← Atrás</button><button type="button" class="pl-lbtn" data-pl="list"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>Casos</button><h2 ${hasAr(def().name) ? 'lang="ar"' : ''}>${esc(def().name)}${typeof romRaw === 'function' && romRaw(def().name) ? ` <small class="pl-hrom" lang="ar-Latn">${esc(romRaw(def().name))}</small>` : ''}</h2></header>
-      <div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>${edgesHtml()}
+      <div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins pl-ghost">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>${edgesHtml()}
       <div class="pl-zoom"><button type="button" data-pl="in" aria-label="Acercar">+</button><button type="button" data-pl="out" aria-label="Alejar">−</button></div></div>
       <section class="pl-card" hidden></section><section class="pl-listbox" hidden></section>`;
     document.body.append(el); tint(true); document.documentElement.classList.add('pl-lockscroll');
     try { history.pushState({ sheet: 'plano' }, ''); } catch (e) { /* sin historial */ }
     gestures(view()); fitView(); el.querySelector('.pl-back').focus({ preventScroll: true });
+    if (document.fonts) document.fonts.ready.then(() => { if (M.el) draw(true); });
     if (!calm() && M.canvas.animate) unfold(() => { if (M.el) draw(true); });
   }
   function close(fromHistory) {
@@ -310,7 +364,7 @@ const Plano = (() => {
     if (!host.isConnected || !M.embed) { M.open = M.embed = false; return; }
     zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null; M.insets = insets || null;
     const el = M.el = document.createElement('div'); el.className = 'pl-full pl-embed';
-    el.innerHTML = `<div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>${edgesHtml()}</div>
+    el.innerHTML = `<div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins pl-ghost">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>${edgesHtml()}</div>
       <section class="pl-card" hidden></section><section class="pl-listbox" hidden></section>`;
     host.replaceChildren(el); gestures(view()); fitView();
     const c = zonesNow.find(z => z.cur), v = view();

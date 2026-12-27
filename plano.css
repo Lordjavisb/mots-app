@@ -103,3 +103,7 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 .pl-edge-ar i{position:absolute;right:0;top:50%;margin-top:-6px;border:6px solid transparent;border-left:8px solid #fff;border-right:0;filter:drop-shadow(1px 0 1px rgba(40,30,15,.3))}
 .pl-edge.pl-cur .pl-edge-ar i{border-left-color:#F5D63B}
 .pl-edge.pl-r-detective:not(.pl-cur) .pl-edge-ar i{border-left-color:#1B2333}
+
+/* En el plano grande los marcadores se pintan en el lienzo; los botones quedan invisibles para tocar */
+.pl-ghost .pl-dot{opacity:0}
+.pl-ghost .pl-name{display:none}
