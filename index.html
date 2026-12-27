@@ -1916,7 +1916,7 @@ function setView(v) {
 const LANG_UI = {
   fr: {
     name: 'Français', glyph: 'Ç', rtl: false,
-    btn: { cont: 'Continuer', next: 'Continuer', finish: 'Terminer', check: 'Vérifier', start: 'Commencer', resume: 'Reprendre', caseCont: "Reprendre l'enquête", caseStart: "Commencer l'enquête", replay: 'Rejouer', plan: 'Voir le plan', repeat: 'Refaire', map: 'Ouvrir le parcours', result: 'Voir le score' }, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
+    btn: { cont: 'Continuer', next: 'Continuer', finish: 'Terminer', check: 'Vérifier', start: 'Commencer', resume: 'Reprendre', caseCont: "Reprendre l'enquête", caseStart: "Commencer l'enquête", replay: 'Rejouer', plan: 'Voir le plan', repeat: 'Refaire', map: 'Ouvrir le parcours', result: 'Voir le score' }, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon', orgs: { periodista: 'Le Courrier de Lyon', detective: 'Agence Morel' },
     doors: { inv: "L'enquête", study: 'La formation', games: 'Le vocabulaire' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
     study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots', practice: 'Pratique', games: 'Vocabulaire', teoria: 'Théorie' }
@@ -1932,7 +1932,7 @@ const LANG_UI = {
       'صحفي': 'ṣaḥafiyy', 'محقق': 'muḥaqqiq', 'صحيفة الصباح': 'ṣaḥīfat aṣ-ṣabāḥ', 'عمان': 'ʿammān',
       'وسط البلد': 'wasaṭ al-balad', 'جبل اللويبدة': 'jabal al-luwaybida', 'جبل عمان': 'jabal ʿammān',
       'مطعم أبي خليل مغلق': 'maṭʿam abī khalīl mughlaq', 'دفتر الوصفات': 'daftar al-waṣafāt', 'رسم شارع الرينبو': 'rasm shāriʿ ar-raynbū', 'الحقيبة الزرقاء': 'al-ḥaqība az-zarqāʾ', 'العملة الرومانية': 'al-ʿumla ar-rūmāniyya', 'جبل القلعة': 'jabal al-qalʿa'
-    }, city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
+    }, city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح', orgs: { periodista: 'Diario Al-Sabah', detective: 'Agencia Rami' },
     doors: { inv: 'التحقيق', study: 'الدراسة', games: 'المفردات' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
     study: { lessons: 'المسار', theory: 'القواعد', review: 'المراجعة', search: 'الكلمات', practice: 'التدريب', games: 'المفردات', teoria: 'القواعد' }
@@ -2213,16 +2213,17 @@ function deskFront() {
 }
 const HM2_ICON = { periodista: '<path d="M5 6h11v12H6a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 9h3v8a1 1 0 0 1-2 0V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h5M8 12.5h5M8 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   detective: '<circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' };
+/* Quién te encarga el caso: la redacción o la agencia (en vez de «periodista» o «detective») */
+const orgOf = role => (ui().orgs || {})[role === 'detective' ? 'detective' : 'periodista'] || '';
 function drawHome2() {
   document.body.classList.add('home2');
   const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = '#ECE5D8';
   const { front, alt, done, n } = deskFront(), P = loadProgress(), today = (P.days || {})[dayStr(new Date())] || 0;
   const role = front && front.k.role === 'detective' ? 'detective' : 'periodista';
   const isGoing = front && front.st === 'going', locked = front && front.st === 'locked', allDone = done === n;
-  const roleTxt = role === 'detective' ? 'Detective' : 'Periodista';
   const peek = front ? `<div class="hm2-case">
       <button type="button" class="hm2-ic hm2-${role}" data-hm2="zone" data-z="${esc(front.d.id)}" aria-label="Ver en el plano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${HM2_ICON[role]}</svg></button>
-      <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? lockText(caseLevel(front.k)) : 'Caso disponible'} · ${roleTxt} (${esc(front.k.level || front.d.level)})</p>
+      <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? lockText(caseLevel(front.k)) : 'Caso disponible'} · ${esc(orgOf(role))} (${esc(front.k.level || front.d.level)})</p>
         ${arCase(front.k) ? `<p class="hm2-title" lang="es">${esc(front.k.es)}</p>${caseTitleSub(front.k)}` : `<p class="hm2-title" ${cla()}>${esc(front.k.title)}</p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}`}</div></div>
     ${locked ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button>`
       : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${allDone ? ' data-replay="1"' : ''}>${isGoing ? bt('caseCont') : allDone ? bt('replay') : bt('caseStart')}</button>`}` : '';
@@ -5172,7 +5173,7 @@ function caseListHtml() {
     const act = st === 'open' || st === 'going' || st === 'done';
     return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : st === 'locked' ? `data-train="${esc(caseLevel(k))}" data-ask="1"` : 'disabled'}>
         <span class="som-lvl">${esc(k.level || d.level)}</span>
-        <span class="som-main">${arCase(k) ? `<span class="som-title" lang="es">${esc(k.es)}</span>${caseTitleSub(k)}` : `<span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}`}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}</span></span>
+        <span class="som-main">${arCase(k) ? `<span class="som-title" lang="es">${esc(k.es)}</span>${caseTitleSub(k)}` : `<span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}`}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)} · ${esc(orgOf(k.role))}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">

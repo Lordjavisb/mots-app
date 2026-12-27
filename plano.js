@@ -73,7 +73,7 @@ const Plano = (() => {
   const zoneRole = z => { const c = z.cs.find(x => x.st !== 'done' && x.st !== 'soon') || z.cs[0]; return c && c.k.role === 'detective' ? 'detective' : 'periodista'; };
   const pinGlyph = z => z.st === 'done' ? '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
     : z.st === 'locked' ? '<rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/>' : ROLE_ICON[zoneRole(z)];
-  const roleName = r => r === 'detective' ? 'caso de detective' : 'caso de periodista';
+  const roleName = r => orgOf(r);
   const pinHtml = (z, tag) => `<${tag} class="pl-pin pl-${z.st} pl-r-${zoneRole(z)}${z.cur ? ' pl-cur' : ''}" data-z="${esc(z.d.id)}"${tag === 'button' ? ` type="button" aria-label="${esc(z.d.name + ', ' + roleName(zoneRole(z)) + (z.st === 'locked' ? ', bloqueado' : z.st === 'done' ? ', resuelto' : ''))}"` : ''}>
       <span class="pl-dot"><svg viewBox="0 0 24 24" width="${z.st === 'locked' ? 15 : 19}" height="${z.st === 'locked' ? 15 : 19}" aria-hidden="true">${pinGlyph(z)}</svg></span>
       <span class="pl-name"${hasAr(z.label) ? ' lang="ar"' : ''}>${esc(z.label)}${typeof romRaw === 'function' && romRaw(z.label) ? `<small class="pl-rom" lang="ar-Latn">${esc(romRaw(z.label))}</small>` : ''}</span></${tag}>`;
@@ -87,7 +87,7 @@ const Plano = (() => {
     return `<button type="button" class="pl-x" data-pl="nolist" aria-label="Cerrar la lista">✕</button><p class="pl-list-h">Casos</p><ul class="pl-list">${rows.map(r => {
       const role = r.k.role === 'detective' ? 'detective' : 'periodista';
       return `<li><button type="button" class="pl-li pl-li-${r.st}" data-plz="${esc(r.z.d.id)}"><span class="pl-li-ic pl-r-${role}"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">${ROLE_ICON[role]}</svg></span>
-        <span class="pl-li-main">${arCase(r.k) ? `<b lang="es">${esc(r.k.es)}</b>${caseTitleSub(r.k)}` : `<b ${cla()}>${esc(r.k.title)}</b>${rom(r.k.title) ? `<small class="pl-li-rom" lang="ar-Latn">${rom(r.k.title).replace(/<[^>]+>/g, '')}</small>` : ''}`}<small>${role === 'detective' ? 'Detective' : 'Periodista'} · <span ${cla()}>${esc(r.z.d.name)}</span> (${esc(r.k.level || r.z.d.level)})</small></span>
+        <span class="pl-li-main">${arCase(r.k) ? `<b lang="es">${esc(r.k.es)}</b>${caseTitleSub(r.k)}` : `<b ${cla()}>${esc(r.k.title)}</b>${rom(r.k.title) ? `<small class="pl-li-rom" lang="ar-Latn">${rom(r.k.title).replace(/<[^>]+>/g, '')}</small>` : ''}`}<small>${esc(orgOf(role))} · <span ${cla()}>${esc(r.z.d.name)}</span> (${esc(r.k.level || r.z.d.level)})</small></span>
         ${stTxt[r.st] ? `<span class="pl-li-st">${stTxt[r.st]}</span>` : ''}</button></li>`; }).join('')}</ul>`;
   }
 
@@ -257,7 +257,7 @@ const Plano = (() => {
       const lv = caseLevel(k), best = p.best || p.stars || 0;
       const act = st === 'open' || st === 'going' || st === 'done';
       return `<article class="pl-case pl-case-${st}"><img src="${esc(artSrc(PLANO_ART[k.id] || 'cafe'))}" alt="" width="1280" height="800">
-        <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span>${typeof romRaw === 'function' && romRaw(z.d.name) ? ` <span class="pl-krom" lang="ar-Latn">${esc(romRaw(z.d.name))}</span>` : ''} · ${k.role === 'detective' ? 'Detective' : 'Periodista'} (${esc(k.level || z.d.level)})${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
+        <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span>${typeof romRaw === 'function' && romRaw(z.d.name) ? ` <span class="pl-krom" lang="ar-Latn">${esc(romRaw(z.d.name))}</span>` : ''} · ${esc(orgOf(k.role))} (${esc(k.level || z.d.level)})${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
         ${arCase(k) ? `<h3 lang="es">${esc(k.es)}</h3>${caseTitleSub(k)}` : `<h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}`}
         ${act ? `<button type="button" class="btn-primary" data-plcase="${esc(k.id)}">${st === 'going' ? bt('caseCont') : st === 'done' ? bt('replay') : bt('caseStart')}</button>`
           : st === 'locked' ? `<p class="pl-lock">${lockText(lv)}. ${lockCount(lv)}</p><button type="button" class="btn-primary" data-pltrain="${esc(lv)}">${bt('map')} ${esc(lv)}</button>`
