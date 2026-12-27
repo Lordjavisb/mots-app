@@ -298,7 +298,7 @@
    "id": "s5",
    "place": "الأغوار · una gasolinera",
    "kind": "dialogue",
-   "art": "aghwar",
+   "art": "aghwar-v",
    "intro": "Al amanecer sigues a la cisterna azul de Al Yanbu hasta el valle del Jordán. El conductor, Abu Jaled, fuma apoyado en la rueda.",
    "lines": [
     {
@@ -335,6 +335,145 @@
     "clue": "bir",
     "type": "gap",
     "next": "s6"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "khurtum",
+      "x": 24,
+      "y": 64,
+      "w": 24,
+      "h": 17,
+      "word": [
+       "الخُرْطومُ",
+       "la manguera"
+      ],
+      "acts": [
+       {
+        "v": "تَتَبَّعْهُ",
+        "es": "Seguirla",
+        "fr": "الخُرْطومُ يَذْهَبُ إِلى فُتْحَةٍ في الأَرْضِ، بِلا اسْمٍ وَلا رَقْمٍ.",
+        "tr": "La manguera va a una boca en el suelo, sin nombre ni número.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "sihrij",
+      "x": 6,
+      "y": 47,
+      "w": 52,
+      "h": 21,
+      "word": [
+       "الصِّهْريجُ",
+       "la cisterna"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "صِهْريجٌ أَزْرَقُ كَبيرٌ.",
+        "tr": "Una cisterna azul grande."
+       }
+      ]
+     },
+     {
+      "id": "madakhkhat",
+      "x": 46,
+      "y": 56,
+      "w": 23,
+      "h": 14,
+      "word": [
+       "المَضَخّاتُ",
+       "los surtidores"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "مَضَخّاتُ بَنْزينٍ قَديمَةٌ.",
+        "tr": "Surtidores de gasolina viejos."
+       }
+      ]
+     },
+     {
+      "id": "barmil",
+      "x": 72,
+      "y": 63,
+      "w": 8,
+      "h": 11,
+      "word": [
+       "البَرْميلُ",
+       "el bidón"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "بَرْميلٌ قَديمٌ فارِغٌ.",
+        "tr": "Un bidón viejo y vacío."
+       }
+      ]
+     },
+     {
+      "id": "kushk",
+      "x": 60,
+      "y": 40,
+      "w": 35,
+      "h": 22,
+      "word": [
+       "الكُشْكُ",
+       "la caseta"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "الكُشْكُ مُغْلَقٌ. لا أَحَدَ فيهِ.",
+        "tr": "La caseta está cerrada. No hay nadie."
+       }
+      ]
+     },
+     {
+      "id": "nakhil",
+      "x": 0,
+      "y": 25,
+      "w": 30,
+      "h": 22,
+      "word": [
+       "النَّخيلُ",
+       "las palmeras"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "نَخيلٌ عالٍ.",
+        "tr": "Palmeras altas."
+       }
+      ]
+     },
+     {
+      "id": "makhrut",
+      "x": 82,
+      "y": 71,
+      "w": 8,
+      "h": 8,
+      "word": [
+       "المَخْروطُ",
+       "el cono"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "مَخْروطٌ بُرْتُقالِيٌّ.",
+        "tr": "Un cono naranja."
+       }
+      ]
+     }
+    ]
    }
   },
   {

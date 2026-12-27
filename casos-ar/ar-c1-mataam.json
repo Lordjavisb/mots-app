@@ -158,7 +158,146 @@
         "onFail": "Vuelves a leer la hoja: «مُغْلَقٌ», cerrado.",
         "next": "s3"
       },
-      "art": "amman-rue"
+      "art": "amman-rue-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "waraqa",
+            "x": 56,
+            "y": 45,
+            "w": 11,
+            "h": 15,
+            "word": [
+              "الوَرَقَةُ",
+              "el papel"
+            ],
+            "acts": [
+              {
+                "v": "اِقْرَأْ",
+                "es": "Leer",
+                "fr": "وَرَقَةٌ مَكْتوبَةٌ بِاليَدِ.",
+                "tr": "Un papel escrito a mano.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "bab",
+            "x": 32,
+            "y": 31,
+            "w": 43,
+            "h": 44,
+            "word": [
+              "البابُ",
+              "la puerta"
+            ],
+            "acts": [
+              {
+                "v": "اُلْمُسْ",
+                "es": "Tocar",
+                "fr": "البابُ مُغْلَقٌ.",
+                "tr": "La puerta está cerrada."
+              }
+            ]
+          },
+          {
+            "id": "lafita",
+            "x": 21,
+            "y": 14,
+            "w": 59,
+            "h": 16,
+            "word": [
+              "اللّافِتَةُ",
+              "el letrero"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "لافِتَةٌ قَديمَةٌ.",
+                "tr": "Un letrero viejo."
+              }
+            ]
+          },
+          {
+            "id": "baharat",
+            "x": 0,
+            "y": 51,
+            "w": 30,
+            "h": 22,
+            "word": [
+              "البَهاراتُ",
+              "las especias"
+            ],
+            "acts": [
+              {
+                "v": "شُمَّ",
+                "es": "Oler",
+                "fr": "رائِحَةٌ طَيِّبَةٌ!",
+                "tr": "¡Huele bien!"
+              }
+            ]
+          },
+          {
+            "id": "qitta",
+            "x": 15,
+            "y": 77,
+            "w": 15,
+            "h": 9,
+            "word": [
+              "القِطَّةُ",
+              "el gato"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "قِطَّةٌ تَنْظُرُ إِلَيْكَ.",
+                "tr": "Un gato te mira."
+              }
+            ]
+          },
+          {
+            "id": "kursi",
+            "x": 70,
+            "y": 66,
+            "w": 19,
+            "h": 22,
+            "word": [
+              "الكُرْسِيُّ",
+              "la silla"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "كُرْسِيٌّ أَزْرَقُ. لا أَحَدَ عَلَيْهِ.",
+                "tr": "Una silla azul. No hay nadie sentado."
+              }
+            ]
+          },
+          {
+            "id": "nabta",
+            "x": 61,
+            "y": 63,
+            "w": 10,
+            "h": 20,
+            "word": [
+              "النَّبْتَةُ",
+              "la planta"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "نَبْتَةٌ صَغيرَةٌ.",
+                "tr": "Una planta pequeña."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s3",

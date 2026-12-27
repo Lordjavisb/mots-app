@@ -223,7 +223,7 @@
       "id": "s4",
       "place": "جَبَلُ القَلْعَةِ · el despacho del museo",
       "kind": "dialogue",
-      "art": "mathaf",
+      "art": "mathaf-v",
       "intro": "Yusuf saca la moneda de su despacho y te acompaña al pequeño museo de la Ciudadela. Allí, la doctora Nur pesa la moneda en una balanza pequeña y la mira con una lupa. No tarda ni un minuto.",
       "lines": [
         {
@@ -260,6 +260,145 @@
         "onFail": "La doctora pone las dos en la balanza: «الحَقيقِيَّةُ… أَثْقَلُ».",
         "clue": "nuskha",
         "next": "s5"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "umla",
+            "x": 33,
+            "y": 57,
+            "w": 8,
+            "h": 8,
+            "word": [
+              "العُمْلَةُ",
+              "la moneda"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "عُمْلَةٌ ذَهَبِيَّةٌ عَلى المِيزانِ.",
+                "tr": "Una moneda dorada en la balanza.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "mizan",
+            "x": 34,
+            "y": 44,
+            "w": 18,
+            "h": 21,
+            "word": [
+              "المِيزانُ",
+              "la balanza"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "ميزانٌ دَقيقٌ جِدّاً.",
+                "tr": "Una balanza muy precisa."
+              }
+            ]
+          },
+          {
+            "id": "adasa",
+            "x": 44,
+            "y": 65,
+            "w": 14,
+            "h": 8,
+            "word": [
+              "العَدَسَةُ",
+              "la lupa"
+            ],
+            "acts": [
+              {
+                "v": "خُذْ",
+                "es": "Coger",
+                "fr": "عَدَسَةٌ كَبيرَةٌ.",
+                "tr": "Una lupa grande."
+              }
+            ]
+          },
+          {
+            "id": "timthal",
+            "x": 53,
+            "y": 33,
+            "w": 13,
+            "h": 24,
+            "word": [
+              "التِّمْثالُ",
+              "el busto"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "تِمْثالٌ رومانِيٌّ قَديمٌ.",
+                "tr": "Un busto romano antiguo."
+              }
+            ]
+          },
+          {
+            "id": "khizana",
+            "x": 0,
+            "y": 18,
+            "w": 30,
+            "h": 50,
+            "word": [
+              "الخِزانَةُ",
+              "la vitrina"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "جِرارٌ قَديمَةٌ مِنَ الفَخّارِ.",
+                "tr": "Vasijas antiguas de barro."
+              }
+            ]
+          },
+          {
+            "id": "nafidha",
+            "x": 71,
+            "y": 12,
+            "w": 20,
+            "h": 34,
+            "word": [
+              "النّافِذَةُ",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "مِنَ النّافِذَةِ تَرى أَعْمِدَةَ القَلْعَةِ.",
+                "tr": "Desde la ventana ves las columnas de la Ciudadela."
+              }
+            ]
+          },
+          {
+            "id": "misbah",
+            "x": 66,
+            "y": 44,
+            "w": 14,
+            "h": 15,
+            "word": [
+              "المِصْباحُ",
+              "la lámpara"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "المِصْباحُ مُضاءٌ.",
+                "tr": "La lámpara está encendida."
+              }
+            ]
+          }
+        ]
       }
     },
     {

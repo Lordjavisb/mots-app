@@ -187,7 +187,146 @@
         "onFail": "Karim lee en voz alta: «Aide au relogement… Ils ne parlent pas de réparer, ils parlent de partir».",
         "next": "s3"
       },
-      "art": "hall"
+      "art": "hall-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "lettre",
+            "x": 40,
+            "y": 43,
+            "w": 10,
+            "h": 13,
+            "word": [
+              "la lettre",
+              "la carta"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Une lettre collée avec du ruban adhésif, juste à côté des boîtes aux lettres. Tu t'approches pour la lire.",
+                "tr": "Una carta pegada con cinta adhesiva, justo al lado de los buzones. Te acercas para leerla.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "boites",
+            "x": 3,
+            "y": 39,
+            "w": 35,
+            "h": 14,
+            "word": [
+              "les boîtes aux lettres",
+              "los buzones"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Quatre boîtes aux lettres en métal. Sur l'une d'elles, le nom a été arraché.",
+                "tr": "Cuatro buzones de metal. En uno de ellos han arrancado el nombre."
+              }
+            ]
+          },
+          {
+            "id": "tableau",
+            "x": 9,
+            "y": 13,
+            "w": 30,
+            "h": 19,
+            "word": [
+              "le tableau d'affichage",
+              "el tablón de anuncios"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Le tableau d'affichage est vide. Il ne reste que des punaises.",
+                "tr": "El tablón de anuncios está vacío. Solo quedan chinchetas."
+              }
+            ]
+          },
+          {
+            "id": "radiateur",
+            "x": 2,
+            "y": 64,
+            "w": 30,
+            "h": 27,
+            "word": [
+              "le radiateur",
+              "el radiador"
+            ],
+            "acts": [
+              {
+                "v": "Toucher",
+                "es": "Tocar",
+                "fr": "Le radiateur est froid.",
+                "tr": "El radiador está frío."
+              }
+            ]
+          },
+          {
+            "id": "poubelle",
+            "x": 49,
+            "y": 68,
+            "w": 12,
+            "h": 18,
+            "word": [
+              "la poubelle",
+              "el cubo de basura"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une poubelle presque vide.",
+                "tr": "Un cubo de basura casi vacío."
+              }
+            ]
+          },
+          {
+            "id": "escalier",
+            "x": 58,
+            "y": 15,
+            "w": 42,
+            "h": 65,
+            "word": [
+              "l'escalier",
+              "la escalera"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un vieil escalier en pierre avec une rampe en fer forgé.",
+                "tr": "Una escalera vieja de piedra con barandilla de hierro forjado."
+              }
+            ]
+          },
+          {
+            "id": "interrupteur",
+            "x": 45,
+            "y": 34,
+            "w": 4.5,
+            "h": 5,
+            "word": [
+              "l'interrupteur",
+              "el interruptor"
+            ],
+            "acts": [
+              {
+                "v": "Appuyer",
+                "es": "Pulsar",
+                "fr": "La lumière s'allume… et s'éteint trente secondes plus tard.",
+                "tr": "La luz se enciende… y se apaga treinta segundos después."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s3",

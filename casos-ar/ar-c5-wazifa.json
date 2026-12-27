@@ -358,7 +358,7 @@
    "id": "s7",
    "place": "الشميساني · la calle de la agencia",
    "kind": "dialogue",
-   "art": "wakala",
+   "art": "wakala-v",
    "intro": "Ante la persiana bajada de la agencia, el tendero de enfrente se acerca sin que le preguntes.",
    "lines": [
     {
@@ -391,6 +391,126 @@
     "clue": "ishaa",
     "type": "choice",
     "next": "s8"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "ishaar",
+      "x": 49,
+      "y": 45,
+      "w": 11,
+      "h": 15,
+      "word": [
+       "الإِشْعارُ",
+       "el aviso"
+      ],
+      "acts": [
+       {
+        "v": "اِقْرَأْ",
+        "es": "Leer",
+        "fr": "إِشْعارُ إِخْلاءٍ عَلَيْهِ خَتْمٌ رَسْمِيٌّ.",
+        "tr": "Un aviso de desalojo con sello oficial.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "bab",
+      "x": 36,
+      "y": 33,
+      "w": 36,
+      "h": 47,
+      "word": [
+       "البابُ المَعْدِنِيُّ",
+       "la persiana"
+      ],
+      "acts": [
+       {
+        "v": "اُلْمُسْ",
+        "es": "Tocar",
+        "fr": "البابُ مُغْلَقٌ بِقُفْلٍ.",
+        "tr": "La persiana está cerrada con candado."
+       }
+      ]
+     },
+     {
+      "id": "sunduq",
+      "x": 24,
+      "y": 46,
+      "w": 7,
+      "h": 11,
+      "word": [
+       "صُنْدوقُ البَريدِ",
+       "el buzón"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "الصُّنْدوقُ مَليءٌ بِالرَّسائِلِ. لا أَحَدَ يَفْتَحُهُ.",
+        "tr": "El buzón está lleno de cartas. Nadie lo abre."
+       }
+      ]
+     },
+     {
+      "id": "jaras",
+      "x": 31,
+      "y": 49,
+      "w": 5,
+      "h": 9,
+      "word": [
+       "الجَرَسُ",
+       "el portero automático"
+      ],
+      "acts": [
+       {
+        "v": "اِضْغَطْ",
+        "es": "Pulsar",
+        "fr": "لا أَحَدَ يُجيبُ.",
+        "tr": "No contesta nadie."
+       }
+      ]
+     },
+     {
+      "id": "lafita",
+      "x": 34,
+      "y": 13,
+      "w": 45,
+      "h": 11,
+      "word": [
+       "اللّافِتَةُ",
+       "el letrero"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "لافِتَةٌ سَوْداءُ مُطْفَأَةٌ.",
+        "tr": "Un letrero negro, apagado."
+       }
+      ]
+     },
+     {
+      "id": "asis",
+      "x": 76,
+      "y": 70,
+      "w": 16,
+      "h": 10,
+      "word": [
+       "الأَصيصُ",
+       "la maceta"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "أَصيصٌ فارِغٌ.",
+        "tr": "Una maceta vacía."
+       }
+      ]
+     }
+    ]
    }
   },
   {

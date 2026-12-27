@@ -189,7 +189,7 @@
    "id": "s3",
    "place": "الأَشْرَفِيَّةُ · casa de Abu Nabil",
    "kind": "document",
-   "art": "bayt-khayyat",
+   "art": "bayt-khayyat-v",
    "intro": "Rami consigue la llave. En la mesa del salón, entre carretes de hilo, hay un sobre del notario abierto.",
    "doc": {
     "type": "مَكْتَبُ الكاتِبِ العَدْلِ — عَمّان",
@@ -213,6 +213,145 @@
     "clue": "wasiyya",
     "type": "choice",
     "next": "s4"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "zarf",
+      "x": 32,
+      "y": 53,
+      "w": 12,
+      "h": 7,
+      "word": [
+       "الظَّرْفُ",
+       "el sobre"
+      ],
+      "acts": [
+       {
+        "v": "اِفْتَحْهُ",
+        "es": "Abrirlo",
+        "fr": "ظَرْفٌ مِنَ الكاتِبِ العَدْلِ.",
+        "tr": "Un sobre del notario.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "makina",
+      "x": 42,
+      "y": 42,
+      "w": 20,
+      "h": 14,
+      "word": [
+       "ماكينَةُ الخِياطَةِ",
+       "la máquina de coser"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "ماكينَةُ خِياطَةٍ قَديمَةٌ.",
+        "tr": "Una máquina de coser antigua."
+       }
+      ]
+     },
+     {
+      "id": "bakarat",
+      "x": 58,
+      "y": 50,
+      "w": 12,
+      "h": 8,
+      "word": [
+       "بَكَراتُ الخَيْطِ",
+       "los carretes de hilo"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "خُيوطٌ بِأَلْوانٍ كَثيرَةٍ.",
+        "tr": "Hilos de muchos colores."
+       }
+      ]
+     },
+     {
+      "id": "manikan",
+      "x": 6,
+      "y": 26,
+      "w": 19,
+      "h": 66,
+      "word": [
+       "المانِكانُ",
+       "el maniquí"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "مانِكانٌ عَلَيْهِ شَريطُ قِياسٍ.",
+        "tr": "Un maniquí con una cinta métrica."
+       }
+      ]
+     },
+     {
+      "id": "miqass",
+      "x": 61,
+      "y": 34,
+      "w": 9,
+      "h": 14,
+      "word": [
+       "المِقَصُّ",
+       "las tijeras"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "مِقَصٌّ كَبيرٌ عَلى الحائِطِ.",
+        "tr": "Unas tijeras grandes en la pared."
+       }
+      ]
+     },
+     {
+      "id": "salla",
+      "x": 20,
+      "y": 73,
+      "w": 16,
+      "h": 13,
+      "word": [
+       "السَّلَّةُ",
+       "la cesta"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "قِطَعُ قُماشٍ صَغيرَةٌ.",
+        "tr": "Trozos pequeños de tela."
+       }
+      ]
+     },
+     {
+      "id": "nafidha",
+      "x": 27,
+      "y": 8,
+      "w": 27,
+      "h": 40,
+      "word": [
+       "النّافِذَةُ",
+       "la ventana"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "النّافِذَةُ مُغْلَقَةٌ.",
+        "tr": "La ventana está cerrada."
+       }
+      ]
+     }
+    ]
    }
   },
   {

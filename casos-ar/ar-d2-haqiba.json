@@ -364,7 +364,7 @@
       "id": "s6",
       "place": "فُنْدُقُ الياسَمينِ · el cuarto de las maletas",
       "kind": "document",
-      "art": "haqaib",
+      "art": "haqaib-v",
       "intro": "Detrás de la recepción hay un cuarto pequeño para las maletas. Dentro solo queda una: azul, sin cinta. Lleva una etiqueta.",
       "doc": {
         "type": "بِطاقَةٌ عَلى الحَقيبَةِ",
@@ -388,6 +388,126 @@
         "onFail": "Marta lee la etiqueta en voz alta: «هانْس… الغُرْفَةُ سَبْعَةٌ».",
         "clue": "haqiba7",
         "next": "s7"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "haqiba",
+            "x": 40,
+            "y": 59,
+            "w": 24,
+            "h": 20,
+            "word": [
+              "الحَقيبَةُ",
+              "la maleta"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "حَقيبَةٌ زَرْقاءُ، بِلا شَريطٍ.",
+                "tr": "Una maleta azul, sin cinta.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "araba",
+            "x": 22,
+            "y": 51,
+            "w": 48,
+            "h": 40,
+            "word": [
+              "العَرَبَةُ",
+              "el carro"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "عَرَبَةُ حَقائِبَ.",
+                "tr": "Un carro de equipaje."
+              }
+            ]
+          },
+          {
+            "id": "rufuf",
+            "x": 0,
+            "y": 20,
+            "w": 76,
+            "h": 30,
+            "word": [
+              "الرُّفوفُ",
+              "las estanterías"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "الرُّفوفُ فارِغَةٌ.",
+                "tr": "Las estanterías están vacías."
+              }
+            ]
+          },
+          {
+            "id": "kamira",
+            "x": 34,
+            "y": 8,
+            "w": 12,
+            "h": 10,
+            "word": [
+              "الكاميرا",
+              "la cámara"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "كاميرا صَغيرَةٌ في السَّقْفِ.",
+                "tr": "Una cámara pequeña en el techo."
+              }
+            ]
+          },
+          {
+            "id": "mafatih",
+            "x": 80,
+            "y": 24,
+            "w": 19,
+            "h": 27,
+            "word": [
+              "لَوْحَةُ المَفاتيحِ",
+              "el tablero de llaves"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "مَفاتيحُ الغُرَفِ.",
+                "tr": "Las llaves de las habitaciones."
+              }
+            ]
+          },
+          {
+            "id": "nafidha",
+            "x": 53,
+            "y": 10,
+            "w": 23,
+            "h": 13,
+            "word": [
+              "النّافِذَةُ",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "نافِذَةٌ صَغيرَةٌ.",
+                "tr": "Una ventana pequeña."
+              }
+            ]
+          }
+        ]
       }
     },
     {

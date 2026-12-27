@@ -4672,7 +4672,7 @@ document.addEventListener('compositionend', e => { if (e.target.id === 'thQ') { 
 /* Ilustraciones de escena: art/<clave>.svg (dibujos planos). Para cambiar una por una imagen
    generada con IA basta con subir art/<clave>.webp y anotar aquí su extensión. */
 /* Lugares con ilustración pintada (webp); el resto usa el dibujo svg. */
-const ART_EXT = Object.fromEntries('agence antiquaire arriere-boutique arriere-boutique-v archives pasteur-palier daraj-bayt association bureau cafe commissariat conference consignes couloir entree-artistes fleuriste fourviere hall horlogerie hotel kiosque loge luthier maquette notaire nuit parc-lac pc-securite redaction regie roseraie rue-boulangerie salon siege telephone tente theatre traboule typo amana amman-rue epices makhbaz makhbaz-hadith makhbaz-maktab qahwa qahwa-hadith sabah zuhur funduq haqaib funduq-shurfa qalaa mathaf tadhkarat maqha-hayy dukkan bayt-khayyat daraj matbakh sinama-dakhil sinama madrasa wakala muhami aghwar yanbu nakhil-mamarr nakhil ghurfa tuhaf matbakh-abdoun maktaba bayt-hiba'.split(' ').map(a => [a, 'webp']));
+const ART_EXT = Object.fromEntries('agence antiquaire arriere-boutique arriere-boutique-v archives pasteur-palier daraj-bayt association bureau cafe commissariat conference consignes couloir entree-artistes fleuriste fourviere hall horlogerie hotel kiosque loge luthier maquette notaire nuit parc-lac pc-securite redaction regie roseraie rue-boulangerie salon siege telephone tente theatre traboule typo amana amman-rue epices makhbaz makhbaz-hadith makhbaz-maktab qahwa qahwa-hadith sabah zuhur funduq haqaib funduq-shurfa qalaa mathaf tadhkarat maqha-hayy dukkan bayt-khayyat daraj matbakh sinama-dakhil sinama madrasa wakala muhami aghwar yanbu nakhil-mamarr nakhil ghurfa tuhaf matbakh-abdoun maktaba bayt-hiba hall-v cafe-v rue-boulangerie-v maquette-v roseraie-v loge-v archives-v typo-v consignes-v amman-rue-v zuhur-v mathaf-v aghwar-v wakala-v sinama-dakhil-v makhbaz-maktab-v bayt-hiba-v bayt-khayyat-v haqaib-v maktaba-v'.split(' ').map(a => [a, 'webp']));
 /* Imagen sustituida: nombre nuevo (.2.webp) para que el móvil no siga mostrando la anterior. */
 ['antiquaire', 'commissariat', 'telephone', 'makhbaz-hadith', 'aghwar', 'nakhil'].forEach(a => { ART_EXT[a] = '2.webp'; });
 const artSrc = a => /[/.]/.test(a) ? (/^(https?:|\/)/.test(a) ? a : casesDir() + a) : 'art/' + a + '.' + (ART_EXT[a] || 'svg');
@@ -4709,7 +4709,7 @@ function searchPanelHtml(sc, sr) {
     html += `<button type="button" class="srch-bg" data-srch-close aria-label="Cerrar" tabindex="-1"></button>
     <article class="srch-sheet" role="dialog" aria-modal="true" aria-label="${esc(sp.word[1])}">
       <div class="srch-word"><button type="button" class="srch-say" data-srch-say="${esc(sp.id)}" aria-label="Escuchar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button>
-        <span><b ${cla()}>${esc(sp.word[0])}</b><small>${esc(sp.word[1])}</small></span>
+        <span><b ${cla()}>${esc(sp.word[0])}</b>${cl() === 'ar' && romOn() ? `<small class="srch-rom">${esc(translit(sp.word[0]))}</small>` : ''}<small>${esc(sp.word[1])}</small></span>
         <button type="button" class="srch-x" data-srch-close aria-label="Cerrar">×</button></div>
       <div class="srch-acts">${(sp.acts || []).map((a, i) => {
         const done = sr.acts.includes(sp.id + ':' + i);

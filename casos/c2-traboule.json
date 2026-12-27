@@ -269,7 +269,146 @@
         "onFail": "El camarero frunce el ceño, pero Karim lo arregla: «Un appareil photo, hier soir, quelqu'un vous l'a laissé ?».",
         "next": "s5b"
       },
-      "art": "cafe"
+      "art": "cafe-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "camera",
+            "x": 34,
+            "y": 9,
+            "w": 7,
+            "h": 10,
+            "word": [
+              "la caméra",
+              "la cámara"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une petite caméra, en haut, dans le coin. Elle filme la porte… et la rue.",
+                "tr": "Una cámara pequeña, arriba, en la esquina. Graba la puerta… y la calle.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "ardoise",
+            "x": 0,
+            "y": 13,
+            "w": 16,
+            "h": 26,
+            "word": [
+              "l'ardoise",
+              "la pizarra"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Le menu du jour : café, croissant, tartine.",
+                "tr": "El menú del día: café, cruasán, tostada."
+              }
+            ]
+          },
+          {
+            "id": "machine",
+            "x": 0,
+            "y": 40,
+            "w": 26,
+            "h": 14,
+            "word": [
+              "la machine à café",
+              "la cafetera"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une vieille machine à expresso. Elle fait beaucoup de bruit.",
+                "tr": "Una cafetera exprés vieja. Hace mucho ruido."
+              }
+            ]
+          },
+          {
+            "id": "journal",
+            "x": 24,
+            "y": 72,
+            "w": 23,
+            "h": 10,
+            "word": [
+              "le journal",
+              "el periódico"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Le journal d'hier. En première page, un article sur le Vieux Lyon.",
+                "tr": "El periódico de ayer. En portada, un artículo sobre el Vieux Lyon."
+              }
+            ]
+          },
+          {
+            "id": "tasse",
+            "x": 51,
+            "y": 71,
+            "w": 10,
+            "h": 8,
+            "word": [
+              "la tasse",
+              "la taza"
+            ],
+            "acts": [
+              {
+                "v": "Toucher",
+                "es": "Tocar",
+                "fr": "La tasse est encore chaude. Quelqu'un vient de partir.",
+                "tr": "La taza todavía está caliente. Alguien acaba de irse."
+              }
+            ]
+          },
+          {
+            "id": "portemanteau",
+            "x": 44,
+            "y": 36,
+            "w": 6,
+            "h": 30,
+            "word": [
+              "le portemanteau",
+              "el perchero"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Personne n'a laissé de manteau.",
+                "tr": "Nadie ha dejado el abrigo."
+              }
+            ]
+          },
+          {
+            "id": "vitrine",
+            "x": 50,
+            "y": 15,
+            "w": 46,
+            "h": 45,
+            "word": [
+              "la vitrine",
+              "el escaparate"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Par la vitrine, on voit la porte de la traboule, de l'autre côté de la rue.",
+                "tr": "Por el escaparate se ve la puerta de la traboule, al otro lado de la calle."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s5b",

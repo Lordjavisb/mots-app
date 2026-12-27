@@ -261,7 +261,146 @@
         "onFail": "Inès te enseña un cajón: las piezas «œ» y «Œ», gastadas de tanto uso.",
         "next": "s3t"
       },
-      "art": "typo"
+      "art": "typo-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "machine",
+            "x": 43,
+            "y": 58,
+            "w": 23,
+            "h": 15,
+            "word": [
+              "la machine à écrire",
+              "la máquina de escribir"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La vieille machine à écrire de Lucien. Une feuille est encore dedans, à moitié tapée.",
+                "tr": "La vieja máquina de escribir de Lucien. Todavía tiene una hoja dentro, a medio escribir.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "casses",
+            "x": 13,
+            "y": 32,
+            "w": 32,
+            "h": 38,
+            "word": [
+              "les casses",
+              "las cajas de tipos"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "Des centaines de petits tiroirs, pleins de lettres en plomb.",
+                "tr": "Cientos de cajoncitos llenos de letras de plomo."
+              }
+            ]
+          },
+          {
+            "id": "presse",
+            "x": 52,
+            "y": 34,
+            "w": 28,
+            "h": 26,
+            "word": [
+              "la presse",
+              "la prensa"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une vieille presse en fonte. Elle ne sert plus depuis longtemps.",
+                "tr": "Una prensa vieja de hierro fundido. Hace mucho que no se usa."
+              }
+            ]
+          },
+          {
+            "id": "rouleaux",
+            "x": 80,
+            "y": 44,
+            "w": 17,
+            "h": 11,
+            "word": [
+              "les rouleaux",
+              "los rodillos"
+            ],
+            "acts": [
+              {
+                "v": "Toucher",
+                "es": "Tocar",
+                "fr": "L'encre des rouleaux est sèche.",
+                "tr": "La tinta de los rodillos está seca."
+              }
+            ]
+          },
+          {
+            "id": "poele",
+            "x": 8,
+            "y": 59,
+            "w": 20,
+            "h": 26,
+            "word": [
+              "le poêle",
+              "la estufa"
+            ],
+            "acts": [
+              {
+                "v": "Toucher",
+                "es": "Tocar",
+                "fr": "Le poêle est froid. Personne ne l'a allumé depuis des mois.",
+                "tr": "La estufa está fría. Nadie la ha encendido desde hace meses."
+              }
+            ]
+          },
+          {
+            "id": "papier",
+            "x": 63,
+            "y": 58,
+            "w": 13,
+            "h": 9,
+            "word": [
+              "le papier",
+              "el papel"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Des paquets de papier, attachés avec de la ficelle.",
+                "tr": "Paquetes de papel atados con cordel."
+              }
+            ]
+          },
+          {
+            "id": "fenetre",
+            "x": 37,
+            "y": 10,
+            "w": 18,
+            "h": 33,
+            "word": [
+              "la fenêtre",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une grande fenêtre d'atelier. Dehors, il fait gris.",
+                "tr": "Un ventanal de taller. Fuera está gris."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s3t",

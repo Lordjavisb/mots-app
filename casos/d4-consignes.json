@@ -268,7 +268,146 @@
         "next": "s4",
         "fiche": "condition"
       },
-      "art": "consignes"
+      "art": "consignes-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "casier214",
+            "x": 34,
+            "y": 46,
+            "w": 8,
+            "h": 12,
+            "word": [
+              "la consigne 214",
+              "la taquilla 214"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La consigne 214. La porte est ouverte, mais la serrure n'a aucune trace d'effraction.",
+                "tr": "La taquilla 214. La puerta está abierta, pero la cerradura no tiene ninguna señal de haber sido forzada.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "casiers",
+            "x": 10,
+            "y": 27,
+            "w": 57,
+            "h": 46,
+            "word": [
+              "les casiers",
+              "las taquillas"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une longue rangée de casiers métalliques.",
+                "tr": "Una larga fila de taquillas metálicas."
+              }
+            ]
+          },
+          {
+            "id": "camera",
+            "x": 60,
+            "y": 8,
+            "w": 15,
+            "h": 9,
+            "word": [
+              "la caméra",
+              "la cámara"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une caméra de surveillance. Elle filme tout le couloir.",
+                "tr": "Una cámara de vigilancia. Graba todo el pasillo."
+              }
+            ]
+          },
+          {
+            "id": "extincteur",
+            "x": 71,
+            "y": 43,
+            "w": 9,
+            "h": 16,
+            "word": [
+              "l'extincteur",
+              "el extintor"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un extincteur rouge.",
+                "tr": "Un extintor rojo."
+              }
+            ]
+          },
+          {
+            "id": "borne",
+            "x": 80,
+            "y": 45,
+            "w": 17,
+            "h": 40,
+            "word": [
+              "la borne de paiement",
+              "el terminal de pago"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "On paie ici, avec une carte. Chaque ouverture est enregistrée.",
+                "tr": "Aquí se paga con tarjeta. Cada apertura queda registrada."
+              }
+            ]
+          },
+          {
+            "id": "sortie",
+            "x": 78,
+            "y": 17,
+            "w": 20,
+            "h": 10,
+            "word": [
+              "la sortie de secours",
+              "la salida de emergencia"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La sortie de secours donne sur l'escalier.",
+                "tr": "La salida de emergencia da a la escalera."
+              }
+            ]
+          },
+          {
+            "id": "poubelle",
+            "x": 3,
+            "y": 63,
+            "w": 18,
+            "h": 26,
+            "word": [
+              "la poubelle",
+              "la papelera"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La poubelle est pleine.",
+                "tr": "La papelera está llena."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s4",

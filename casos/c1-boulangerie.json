@@ -144,7 +144,165 @@
         "onFail": "Karim relee el cartel contigo: «Fermé aujourd'hui et demain… réouverture jeudi». Hoy es martes: abre el jueves.",
         "next": "s3"
       },
-      "art": "rue-boulangerie"
+      "art": "rue-boulangerie-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "affiche",
+            "x": 34,
+            "y": 47,
+            "w": 13,
+            "h": 15,
+            "word": [
+              "l'affiche",
+              "el cartel"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Un papier écrit à la main. Tu t'approches pour le lire.",
+                "tr": "Un papel escrito a mano. Te acercas para leerlo.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "enseigne",
+            "x": 20,
+            "y": 24,
+            "w": 62,
+            "h": 11,
+            "word": [
+              "l'enseigne",
+              "el rótulo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Sur l'enseigne, les lettres sont presque effacées.",
+                "tr": "En el rótulo, las letras están casi borradas."
+              }
+            ]
+          },
+          {
+            "id": "rideau",
+            "x": 28,
+            "y": 30,
+            "w": 45,
+            "h": 56,
+            "word": [
+              "le rideau de fer",
+              "la persiana metálica"
+            ],
+            "acts": [
+              {
+                "v": "Toucher",
+                "es": "Tocar",
+                "fr": "Le rideau de fer est fermé.",
+                "tr": "La persiana metálica está cerrada."
+              }
+            ]
+          },
+          {
+            "id": "boite",
+            "x": 18,
+            "y": 52,
+            "w": 10,
+            "h": 11,
+            "word": [
+              "la boîte aux lettres",
+              "el buzón"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une boîte aux lettres jaune, de La Poste.",
+                "tr": "Un buzón amarillo de Correos."
+              }
+            ]
+          },
+          {
+            "id": "velo",
+            "x": 0,
+            "y": 66,
+            "w": 30,
+            "h": 20,
+            "word": [
+              "le vélo",
+              "la bicicleta"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un vieux vélo. Il n'est pas attaché.",
+                "tr": "Una bicicleta vieja. No está atada."
+              }
+            ]
+          },
+          {
+            "id": "reverbere",
+            "x": 12,
+            "y": 7,
+            "w": 14,
+            "h": 28,
+            "word": [
+              "le réverbère",
+              "la farola"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un vieux réverbère accroché au mur.",
+                "tr": "Una farola antigua colgada de la pared."
+              }
+            ]
+          },
+          {
+            "id": "poubelle",
+            "x": 31,
+            "y": 74,
+            "w": 11,
+            "h": 16,
+            "word": [
+              "la poubelle",
+              "la papelera"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La poubelle est vide.",
+                "tr": "La papelera está vacía."
+              }
+            ]
+          },
+          {
+            "id": "fleurs",
+            "x": 73,
+            "y": 48,
+            "w": 27,
+            "h": 33,
+            "word": [
+              "les fleurs",
+              "las flores"
+            ],
+            "acts": [
+              {
+                "v": "Sentir",
+                "es": "Oler",
+                "fr": "Des roses et des marguerites. C'est la boutique de la fleuriste, juste à côté.",
+                "tr": "Rosas y margaritas. Es la tienda de la florista, justo al lado."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s3",

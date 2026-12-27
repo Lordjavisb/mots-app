@@ -227,7 +227,7 @@
    "id": "s4",
    "place": "الأَشْرَفِيَّةُ · dentro del cine",
    "kind": "dialogue",
-   "art": "sinama-dakhil",
+   "art": "sinama-dakhil-v",
    "intro": "Dentro, entre butacas rojas llenas de polvo, una mujer con casco toma medidas. Es una de las «dos personas» de Umm Fadi.",
    "lines": [
     {
@@ -277,6 +277,126 @@
     "clue": "mal",
     "type": "ask",
     "next": "s5"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "mukhattat",
+      "x": 64,
+      "y": 46,
+      "w": 26,
+      "h": 20,
+      "word": [
+       "المُخَطَّطُ",
+       "el plano"
+      ],
+      "acts": [
+       {
+        "v": "اِقْرَأْ",
+        "es": "Leer",
+        "fr": "مُخَطَّطُ التَّرْميمِ، وَمَعَهُ تَقْويمُ الأَشْغالِ.",
+        "tr": "El plano de la restauración, con el calendario de la obra.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "khuwdha",
+      "x": 22,
+      "y": 75,
+      "w": 14,
+      "h": 9,
+      "word": [
+       "الخوذَةُ",
+       "el casco"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "خوذَةٌ صَفْراءُ.",
+        "tr": "Un casco amarillo."
+       }
+      ]
+     },
+     {
+      "id": "sharit",
+      "x": 40,
+      "y": 69,
+      "w": 10,
+      "h": 10,
+      "word": [
+       "شَريطُ القِياسِ",
+       "la cinta métrica"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "شَريطُ قِياسٍ. أَحَدٌ يَأْخُذُ قِياساتٍ هُنا.",
+        "tr": "Una cinta métrica. Alguien toma medidas aquí."
+       }
+      ]
+     },
+     {
+      "id": "maqaid",
+      "x": 0,
+      "y": 58,
+      "w": 45,
+      "h": 35,
+      "word": [
+       "المَقاعِدُ",
+       "las butacas"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "مَقاعِدُ حَمْراءُ عَلَيْها غُبارٌ.",
+        "tr": "Butacas rojas llenas de polvo."
+       }
+      ]
+     },
+     {
+      "id": "shasha",
+      "x": 40,
+      "y": 33,
+      "w": 50,
+      "h": 25,
+      "word": [
+       "الشّاشَةُ",
+       "la pantalla"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "الشّاشَةُ مُغَطّاةٌ بِقُماشٍ.",
+        "tr": "La pantalla está tapada con una tela."
+       }
+      ]
+     },
+     {
+      "id": "ala",
+      "x": 46,
+      "y": 6,
+      "w": 24,
+      "h": 13,
+      "word": [
+       "آلَةُ العَرْضِ",
+       "el proyector"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "آلَةُ عَرْضٍ قَديمَةٌ.",
+        "tr": "Un proyector antiguo."
+       }
+      ]
+     }
+    ]
    }
   },
   {

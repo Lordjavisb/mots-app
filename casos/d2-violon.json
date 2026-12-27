@@ -262,7 +262,146 @@
         "onFail": "Clara repite despacio: «À l'entracte. La pause entre les deux parties».",
         "next": "s3"
       },
-      "art": "loge"
+      "art": "loge-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "etui",
+            "x": 33,
+            "y": 61,
+            "w": 35,
+            "h": 15,
+            "word": [
+              "l'étui",
+              "el estuche"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "L'étui est ouvert et vide. La serrure n'est pas cassée.",
+                "tr": "El estuche está abierto y vacío. La cerradura no está rota.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "porte",
+            "x": 75,
+            "y": 15,
+            "w": 25,
+            "h": 62,
+            "word": [
+              "la porte",
+              "la puerta"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La serrure de la porte est intacte. Personne ne l'a forcée.",
+                "tr": "La cerradura de la puerta está intacta. Nadie la ha forzado."
+              }
+            ]
+          },
+          {
+            "id": "miroir",
+            "x": 0,
+            "y": 25,
+            "w": 31,
+            "h": 32,
+            "word": [
+              "le miroir",
+              "el espejo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un miroir entouré d'ampoules. Deux ampoules sont grillées.",
+                "tr": "Un espejo rodeado de bombillas. Dos están fundidas."
+              }
+            ]
+          },
+          {
+            "id": "robe",
+            "x": 50,
+            "y": 28,
+            "w": 17,
+            "h": 35,
+            "word": [
+              "la robe",
+              "el vestido"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une robe longue pour le concert.",
+                "tr": "Un vestido largo para el concierto."
+              }
+            ]
+          },
+          {
+            "id": "partitions",
+            "x": 5,
+            "y": 55,
+            "w": 27,
+            "h": 9,
+            "word": [
+              "les partitions",
+              "las partituras"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Des partitions avec des notes au crayon.",
+                "tr": "Partituras con anotaciones a lápiz."
+              }
+            ]
+          },
+          {
+            "id": "fenetre",
+            "x": 17,
+            "y": 6,
+            "w": 28,
+            "h": 12,
+            "word": [
+              "la fenêtre",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une petite fenêtre avec des barreaux. Personne ne peut passer par là.",
+                "tr": "Una ventanita con barrotes. Por ahí no cabe nadie."
+              }
+            ]
+          },
+          {
+            "id": "sac",
+            "x": 63,
+            "y": 83,
+            "w": 22,
+            "h": 13,
+            "word": [
+              "le sac",
+              "la bolsa"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "Un sac en tissu. Il est vide.",
+                "tr": "Una bolsa de tela. Está vacía."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s3",

@@ -186,7 +186,7 @@
    "id": "s3",
    "place": "بيت هبة · el salón",
    "kind": "document",
-   "art": "bayt-hiba",
+   "art": "bayt-hiba-v",
    "intro": "Hiba deja sobre la mesa el último sobre y una de las fotos.",
    "doc": {
     "type": "الظرف والصورة",
@@ -209,6 +209,145 @@
     "clue": "nafidha",
     "type": "choice",
     "next": "s4"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "sura",
+      "x": 47,
+      "y": 64,
+      "w": 12,
+      "h": 7,
+      "word": [
+       "الصّورَةُ",
+       "la foto"
+      ],
+      "acts": [
+       {
+        "v": "اِقْلِبْها",
+        "es": "Darle la vuelta",
+        "fr": "صورَةٌ قَديمَةٌ بِالأَبْيَضِ وَالأَسْوَدِ.",
+        "tr": "Una foto antigua en blanco y negro.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "zarf",
+      "x": 40,
+      "y": 59,
+      "w": 13,
+      "h": 7,
+      "word": [
+       "الظَّرْفُ",
+       "el sobre"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "ظَرْفٌ مَفْتوحٌ، بِلا اسْمٍ.",
+        "tr": "Un sobre abierto, sin nombre."
+       }
+      ]
+     },
+     {
+      "id": "minfada",
+      "x": 61,
+      "y": 63,
+      "w": 10,
+      "h": 8,
+      "word": [
+       "المِنْفَضَةُ",
+       "el cenicero"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "سيجارَةٌ ما زالَتْ مُشْتَعِلَةً.",
+        "tr": "Un cigarrillo todavía encendido."
+       }
+      ]
+     },
+     {
+      "id": "maktaba",
+      "x": 5,
+      "y": 9,
+      "w": 30,
+      "h": 50,
+      "word": [
+       "المَكْتَبَةُ",
+       "la estantería"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "كُتُبٌ مُرَتَّبَةٌ بِعِنايَةٍ.",
+        "tr": "Libros ordenados con cuidado."
+       }
+      ]
+     },
+     {
+      "id": "hatif",
+      "x": 37,
+      "y": 42,
+      "w": 9,
+      "h": 7,
+      "word": [
+       "الهاتِفُ",
+       "el teléfono"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "هاتِفٌ قَديمٌ.",
+        "tr": "Un teléfono antiguo."
+       }
+      ]
+     },
+     {
+      "id": "nafidha",
+      "x": 56,
+      "y": 4,
+      "w": 44,
+      "h": 44,
+      "word": [
+       "النّافِذَةُ",
+       "la ventana"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "النّافِذَةُ تُطِلُّ عَلى عَمّانَ.",
+        "tr": "La ventana da a Ammán."
+       }
+      ]
+     },
+     {
+      "id": "nabta",
+      "x": 81,
+      "y": 38,
+      "w": 19,
+      "h": 33,
+      "word": [
+       "النَّبْتَةُ",
+       "la planta"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "نَبْتَةٌ كَبيرَةٌ.",
+        "tr": "Una planta grande."
+       }
+      ]
+     }
+    ]
    }
   },
   {

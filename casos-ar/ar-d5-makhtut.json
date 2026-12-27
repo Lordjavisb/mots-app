@@ -305,7 +305,7 @@
    "id": "s6",
    "place": "عبدون · el escritorio de Hisham",
    "kind": "document",
-   "art": "maktaba",
+   "art": "maktaba-v",
    "intro": "Salma os deja entrar en el despacho cuando Nadia sale. En el cajón, bajo una lupa, hay una carta sin enviar.",
    "doc": {
     "type": "رسالة لم ترسل — إلى المحامي",
@@ -332,6 +332,145 @@
     "clue": "hisham",
     "type": "gap",
     "next": "s7"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "durj",
+      "x": 42,
+      "y": 64,
+      "w": 20,
+      "h": 6,
+      "word": [
+       "الدُّرْجُ",
+       "el cajón"
+      ],
+      "acts": [
+       {
+        "v": "اِفْتَحْهُ",
+        "es": "Abrirlo",
+        "fr": "في الدُّرْجِ، تَحْتَ العَدَسَةِ، رِسالَةٌ لَمْ تُرْسَلْ.",
+        "tr": "En el cajón, bajo la lupa, hay una carta sin enviar.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "adasa",
+      "x": 42,
+      "y": 58,
+      "w": 12,
+      "h": 5,
+      "word": [
+       "العَدَسَةُ",
+       "la lupa"
+      ],
+      "acts": [
+       {
+        "v": "خُذْ",
+        "es": "Coger",
+        "fr": "عَدَسَةٌ ثَقيلَةٌ.",
+        "tr": "Una lupa pesada."
+       }
+      ]
+     },
+     {
+      "id": "awraq",
+      "x": 24,
+      "y": 59,
+      "w": 18,
+      "h": 9,
+      "word": [
+       "الأَوْراقُ",
+       "los papeles"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "أَوْراقٌ عَنِ المَخْطوطاتِ.",
+        "tr": "Papeles sobre manuscritos."
+       }
+      ]
+     },
+     {
+      "id": "khizana",
+      "x": 64,
+      "y": 23,
+      "w": 31,
+      "h": 45,
+      "word": [
+       "الخِزانَةُ الزُّجاجِيَّةُ",
+       "la vitrina"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "الخِزانَةُ فارِغَةٌ وَنَظيفَةٌ. لا زُجاجَ مَكْسورٌ.",
+        "tr": "La vitrina está vacía y limpia. No hay cristales rotos."
+       }
+      ]
+     },
+     {
+      "id": "kura",
+      "x": 46,
+      "y": 40,
+      "w": 17,
+      "h": 20,
+      "word": [
+       "الكُرَةُ الأَرْضِيَّةُ",
+       "el globo terráqueo"
+      ],
+      "acts": [
+       {
+        "v": "أَدِرْها",
+        "es": "Girarlo",
+        "fr": "الكُرَةُ تَدورُ بِبُطْءٍ.",
+        "tr": "El globo gira despacio."
+       }
+      ]
+     },
+     {
+      "id": "misbah",
+      "x": 16,
+      "y": 38,
+      "w": 10,
+      "h": 11,
+      "word": [
+       "المِصْباحُ",
+       "la lámpara"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "المِصْباحُ مُضاءٌ.",
+        "tr": "La lámpara está encendida."
+       }
+      ]
+     },
+     {
+      "id": "kutub",
+      "x": 0,
+      "y": 2,
+      "w": 55,
+      "h": 36,
+      "word": [
+       "الكُتُبُ",
+       "los libros"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "كُتُبٌ قَديمَةٌ جِدّاً.",
+        "tr": "Libros muy antiguos."
+       }
+      ]
+     }
+    ]
    }
   },
   {

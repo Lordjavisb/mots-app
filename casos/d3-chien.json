@@ -574,7 +574,146 @@
         "clue": "sac",
         "next": "s9"
       },
-      "art": "roseraie"
+      "art": "roseraie-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "panneau",
+            "x": 52,
+            "y": 40,
+            "w": 15,
+            "h": 10,
+            "word": [
+              "le panneau",
+              "el cartel"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "« Fermé pour travaux ». Mais derrière la grille, il n'y a ni machines ni ouvriers.",
+                "tr": "«Cerrado por obras». Pero detrás de la verja no hay ni máquinas ni obreros.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "grille",
+            "x": 26,
+            "y": 12,
+            "w": 46,
+            "h": 58,
+            "word": [
+              "la grille",
+              "la verja"
+            ],
+            "acts": [
+              {
+                "v": "Pousser",
+                "es": "Empujar",
+                "fr": "La grille est fermée à clé.",
+                "tr": "La verja está cerrada con llave."
+              }
+            ]
+          },
+          {
+            "id": "sac",
+            "x": 66,
+            "y": 74,
+            "w": 20,
+            "h": 19,
+            "word": [
+              "le sac poubelle",
+              "la bolsa de basura"
+            ],
+            "acts": [
+              {
+                "v": "Toucher",
+                "es": "Tocar",
+                "fr": "Un grand sac noir, bien fermé. Il est lourd.",
+                "tr": "Una bolsa negra grande, bien cerrada. Pesa mucho."
+              }
+            ]
+          },
+          {
+            "id": "banc",
+            "x": 3,
+            "y": 60,
+            "w": 27,
+            "h": 22,
+            "word": [
+              "le banc",
+              "el banco"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un banc vide.",
+                "tr": "Un banco vacío."
+              }
+            ]
+          },
+          {
+            "id": "reverbere",
+            "x": 13,
+            "y": 8,
+            "w": 10,
+            "h": 50,
+            "word": [
+              "le réverbère",
+              "la farola"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un vieux réverbère. Il est encore allumé.",
+                "tr": "Una farola antigua. Todavía está encendida."
+              }
+            ]
+          },
+          {
+            "id": "poubelle",
+            "x": 72,
+            "y": 57,
+            "w": 12,
+            "h": 16,
+            "word": [
+              "la poubelle",
+              "la papelera"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La poubelle est vide.",
+                "tr": "La papelera está vacía."
+              }
+            ]
+          },
+          {
+            "id": "roses",
+            "x": 78,
+            "y": 28,
+            "w": 22,
+            "h": 32,
+            "word": [
+              "les roses",
+              "las rosas"
+            ],
+            "acts": [
+              {
+                "v": "Sentir",
+                "es": "Oler",
+                "fr": "Les roses sentent très bon.",
+                "tr": "Las rosas huelen muy bien."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s9",

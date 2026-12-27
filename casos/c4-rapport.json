@@ -166,7 +166,127 @@
         }
       ],
       "next": "s4",
-      "art": "maquette"
+      "art": "maquette-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "rapport",
+            "x": 17,
+            "y": 45,
+            "w": 15,
+            "h": 8,
+            "word": [
+              "le rapport",
+              "el informe"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Le rapport est ouvert à la page 12. Il y a un graphique.",
+                "tr": "El informe está abierto por la página 12. Hay un gráfico.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "maquette",
+            "x": 32,
+            "y": 51,
+            "w": 46,
+            "h": 33,
+            "word": [
+              "la maquette",
+              "la maqueta"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La maquette du futur quartier : des immeubles neufs, des arbres… et plus aucune trace des anciens ateliers.",
+                "tr": "La maqueta del futuro barrio: edificios nuevos, árboles… y ni rastro de los antiguos talleres."
+              }
+            ]
+          },
+          {
+            "id": "panneaux",
+            "x": 0,
+            "y": 16,
+            "w": 50,
+            "h": 30,
+            "word": [
+              "les panneaux",
+              "los paneles"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Des images du projet, toutes en couleurs. Sur les images, il fait toujours beau.",
+                "tr": "Imágenes del proyecto, todas en color. En las imágenes siempre hace buen tiempo."
+              }
+            ]
+          },
+          {
+            "id": "presentoir",
+            "x": 5,
+            "y": 40,
+            "w": 10,
+            "h": 27,
+            "word": [
+              "le présentoir",
+              "el expositor"
+            ],
+            "acts": [
+              {
+                "v": "Prendre",
+                "es": "Coger",
+                "fr": "Tu prends une brochure. Le mot « démolition » n'apparaît nulle part.",
+                "tr": "Coges un folleto. La palabra «demolición» no aparece en ninguna parte."
+              }
+            ]
+          },
+          {
+            "id": "chaises",
+            "x": 0,
+            "y": 68,
+            "w": 40,
+            "h": 32,
+            "word": [
+              "les chaises",
+              "las sillas"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Des chaises vides pour les réunions publiques.",
+                "tr": "Sillas vacías para las reuniones públicas."
+              }
+            ]
+          },
+          {
+            "id": "baie",
+            "x": 62,
+            "y": 10,
+            "w": 38,
+            "h": 48,
+            "word": [
+              "la baie vitrée",
+              "el ventanal"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Par la baie vitrée, on voit la Saône et ses ponts.",
+                "tr": "Por el ventanal se ven el Saona y sus puentes."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s4",

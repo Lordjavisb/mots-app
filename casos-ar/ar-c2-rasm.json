@@ -163,7 +163,7 @@
       "id": "s3",
       "place": "جَبَلُ عَمّانَ · la floristería de la calle",
       "kind": "dialogue",
-      "art": "zuhur",
+      "art": "zuhur-v",
       "intro": "Enfrente de la pared blanca, Abu Fadi riega cubos de rosas y jazmines. Lleva treinta años en la calle.",
       "lines": [
         {
@@ -211,6 +211,145 @@
         "onFail": "Abu Fadi te mira sin entender. Le preguntas con «ماذا» y te lo cuenta.",
         "clue": "layl",
         "next": "s4"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "dihan",
+            "x": 67,
+            "y": 72,
+            "w": 21,
+            "h": 15,
+            "word": [
+              "عُلَبُ الدِّهانِ",
+              "las latas de pintura"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "الدِّهانُ أَبْيَضُ، وَما زالَ رَطْباً.",
+                "tr": "La pintura es blanca y todavía está fresca.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "jidar",
+            "x": 72,
+            "y": 18,
+            "w": 28,
+            "h": 52,
+            "word": [
+              "الجِدارُ",
+              "la pared"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "جِدارٌ أَبْيَضُ. تَحْتَ الدِّهانِ أَلْوانٌ قَديمَةٌ.",
+                "tr": "Una pared blanca. Debajo de la pintura hay colores antiguos."
+              }
+            ]
+          },
+          {
+            "id": "ustuwana",
+            "x": 54,
+            "y": 82,
+            "w": 18,
+            "h": 10,
+            "word": [
+              "أُسْطُوانَةُ الدِّهانِ",
+              "el rodillo"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "الأُسْطُوانَةُ بَيْضاءُ.",
+                "tr": "El rodillo está blanco."
+              }
+            ]
+          },
+          {
+            "id": "sullam",
+            "x": 40,
+            "y": 49,
+            "w": 19,
+            "h": 30,
+            "word": [
+              "السُّلَّمُ",
+              "la escalera de mano"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "سُلَّمٌ خَشَبِيٌّ.",
+                "tr": "Una escalera de madera."
+              }
+            ]
+          },
+          {
+            "id": "wurud",
+            "x": 0,
+            "y": 32,
+            "w": 38,
+            "h": 48,
+            "word": [
+              "الوُرودُ",
+              "las rosas"
+            ],
+            "acts": [
+              {
+                "v": "شُمَّ",
+                "es": "Oler",
+                "fr": "رائِحَةُ الوُرودِ جَميلَةٌ.",
+                "tr": "Las rosas huelen muy bien."
+              }
+            ]
+          },
+          {
+            "id": "mirashsha",
+            "x": 40,
+            "y": 64,
+            "w": 12,
+            "h": 9,
+            "word": [
+              "المِرَشَّةُ",
+              "la regadera"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "مِرَشَّةٌ فيها ماءٌ.",
+                "tr": "Una regadera con agua."
+              }
+            ]
+          },
+          {
+            "id": "mizalla",
+            "x": 5,
+            "y": 7,
+            "w": 52,
+            "h": 16,
+            "word": [
+              "المِظَلَّةُ",
+              "el toldo"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "مِظَلَّةُ مَحَلِّ الزُّهورِ.",
+                "tr": "El toldo de la floristería."
+              }
+            ]
+          }
+        ]
       }
     },
     {

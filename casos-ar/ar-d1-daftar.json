@@ -206,7 +206,146 @@
         "onFail": "Vuelves a leer la nota: «الخامِسَةَ صَباحًا».",
         "next": "s3"
       },
-      "art": "makhbaz-maktab"
+      "art": "makhbaz-maktab-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "mulahaza",
+            "x": 62,
+            "y": 34,
+            "w": 10,
+            "h": 11,
+            "word": [
+              "المُلاحَظَةُ",
+              "la nota"
+            ],
+            "acts": [
+              {
+                "v": "اِقْرَأْ",
+                "es": "Leer",
+                "fr": "مُلاحَظَةٌ عَنِ المَفاتيحِ.",
+                "tr": "Una nota sobre las llaves.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "bab",
+            "x": 75,
+            "y": 16,
+            "w": 25,
+            "h": 62,
+            "word": [
+              "البابُ",
+              "la puerta"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "القُفْلُ سَليمٌ.",
+                "tr": "La cerradura está intacta."
+              }
+            ]
+          },
+          {
+            "id": "raff",
+            "x": 21,
+            "y": 38,
+            "w": 30,
+            "h": 15,
+            "word": [
+              "الرَّفُّ",
+              "la estantería"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "في الرَّفِّ مَكانٌ فارِغٌ.",
+                "tr": "En la estantería hay un hueco."
+              }
+            ]
+          },
+          {
+            "id": "maktab",
+            "x": 20,
+            "y": 56,
+            "w": 48,
+            "h": 11,
+            "word": [
+              "المَكْتَبُ",
+              "el escritorio"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "فَواتيرُ وَأَوْراقٌ.",
+                "tr": "Facturas y papeles."
+              }
+            ]
+          },
+          {
+            "id": "ahkyas",
+            "x": 6,
+            "y": 66,
+            "w": 33,
+            "h": 30,
+            "word": [
+              "أَكْياسُ الطَّحينِ",
+              "los sacos de harina"
+            ],
+            "acts": [
+              {
+                "v": "اُلْمُسْ",
+                "es": "Tocar",
+                "fr": "طَحينٌ أَبْيَضُ.",
+                "tr": "Harina blanca."
+              }
+            ]
+          },
+          {
+            "id": "taqwim",
+            "x": 31,
+            "y": 18,
+            "w": 11,
+            "h": 17,
+            "word": [
+              "التَّقْويمُ",
+              "el calendario"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "تَقْويمُ هذا الشَّهْرِ.",
+                "tr": "El calendario de este mes."
+              }
+            ]
+          },
+          {
+            "id": "mizar",
+            "x": 3,
+            "y": 8,
+            "w": 15,
+            "h": 52,
+            "word": [
+              "المِئْزَرُ",
+              "el delantal"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "مِئْزَرٌ أَبْيَضُ عَلَيْهِ طَحينٌ.",
+                "tr": "Un delantal blanco con harina."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s3",
