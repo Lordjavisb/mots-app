@@ -268,14 +268,15 @@
       "id": "s4c",
       "place": "L'arrière-boutique",
       "kind": "task",
-      "art": "arriere-boutique",
+      "art": "arriere-boutique-v",
       "intro": "Théo sale a atender a un cliente y te quedas solo en la trastienda. Es tu oportunidad de registrarla.",
       "search": {
+        "ratio": 0.8,
         "spots": [
           {
             "id": "miroir",
-            "x": 29,
-            "y": 66,
+            "x": 26.1,
+            "y": 51,
             "w": 0,
             "h": 0,
             "word": [
@@ -293,8 +294,8 @@
           },
           {
             "id": "cartons",
-            "x": 63.2,
-            "y": 31,
+            "x": 65,
+            "y": 33.4,
             "w": 0,
             "h": 0,
             "word": [
@@ -312,8 +313,8 @@
           },
           {
             "id": "fauteuil",
-            "x": 60,
-            "y": 57,
+            "x": 58.6,
+            "y": 53.3,
             "w": 0,
             "h": 0,
             "word": [
@@ -331,8 +332,8 @@
           },
           {
             "id": "etabli",
-            "x": 86,
-            "y": 64.8,
+            "x": 87,
+            "y": 68.6,
             "w": 0,
             "h": 0,
             "word": [
@@ -351,7 +352,7 @@
           {
             "id": "tableaux",
             "x": 7,
-            "y": 76,
+            "y": 69.6,
             "w": 0,
             "h": 0,
             "word": [
@@ -369,8 +370,8 @@
           },
           {
             "id": "fenetre",
-            "x": 79.8,
-            "y": 17.2,
+            "x": 85.3,
+            "y": 19.5,
             "w": 0,
             "h": 0,
             "word": [
@@ -388,8 +389,8 @@
           },
           {
             "id": "ampoule",
-            "x": 68.4,
-            "y": 12.9,
+            "x": 69.9,
+            "y": 16,
             "w": 0,
             "h": 0,
             "word": [
@@ -407,8 +408,8 @@
           },
           {
             "id": "pulverisateur",
-            "x": 51,
-            "y": 81,
+            "x": 51.7,
+            "y": 77.5,
             "w": 0,
             "h": 0,
             "word": [
@@ -425,9 +426,28 @@
             ]
           },
           {
+            "id": "chiffon",
+            "x": 45.8,
+            "y": 88.1,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "le chiffon",
+              "el trapo"
+            ],
+            "acts": [
+              {
+                "v": "Toucher",
+                "es": "Tocar",
+                "fr": "Le chiffon est encore humide : Théo nettoyait le miroir il y a cinq minutes.",
+                "tr": "El trapo todavía está húmedo: Théo limpiaba el espejo hace cinco minutos."
+              }
+            ]
+          },
+          {
             "id": "postit",
-            "x": 36.8,
-            "y": 27.4,
+            "x": 34.5,
+            "y": 28.3,
             "w": 0,
             "h": 0,
             "word": [
