@@ -22,6 +22,28 @@
 .th-t{unicode-bidi:isolate}
 #thFicheTitle:focus{outline:none}
 .scene-art img{display:block;width:100%;height:100%;object-fit:cover}
+/* Escenas para registrar */
+.srch-art{position:relative;aspect-ratio:16/10!important}
+.srch-spot{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;min-width:44px;min-height:44px;transform:translate(-50%,-50%);border-radius:10px}
+.srch-spot:focus-visible{outline:2px solid #fff}
+.srch-spot i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,253,248,.85);box-shadow:0 0 0 3px rgba(255,253,248,.35),0 1px 4px rgba(0,0,0,.35);animation:srchPulse 2.4s ease-in-out infinite}
+.srch-spot.seen i{background:rgba(46,107,79,.9);box-shadow:0 0 0 3px rgba(255,253,248,.5);animation:none;width:12px;height:12px;margin:-6px 0 0 -6px}
+.srch-spot.sel i{background:var(--accent);width:18px;height:18px;margin:-9px 0 0 -9px;animation:none;box-shadow:0 0 0 4px rgba(255,253,248,.9)}
+@keyframes srchPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.srch-spot i{animation:none}}
+.srch-card{padding:14px 16px}
+.srch-word{display:flex;align-items:center;gap:12px}
+.srch-word>span{flex:1;display:flex;flex-direction:column}
+.srch-word b{font:600 22px/1.15 'Newsreader',Georgia,serif}.srch-word small{color:var(--muted);font-size:13px}
+.srch-say{width:38px;height:38px;border-radius:50%;border:0;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.srch-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.srch-act{display:flex;align-items:baseline;gap:8px;text-align:left;font:inherit;background:var(--surface);border:1px solid var(--hair2);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--ink)}
+.srch-act span{font-weight:700}.srch-act small{color:var(--muted)}
+.srch-res{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.srch-res p{margin:0 0 4px}.srch-v{font-weight:700;font-size:13px;color:var(--accent)}
+.srch-count{font-size:13px;color:var(--muted);margin:8px 0}
+.srch-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+
 .dialog .line.past{color:var(--muted)}
 .dialog .line.fresh{animation:vnIn .22s ease-out}
 @keyframes vnIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -4661,14 +4683,61 @@ function revealCount(sc) {
   const saved = (p.reveal && p.reveal[sc.id]) || 1;
   return Math.min(sc.lines.length, Math.max(C.reveal[k] || 1, saved));
 }
+/* ---------- Escenas para registrar: zonas tocables sobre la ilustración ----------
+   sc.search = { spots: [{ id, x, y, w, h (en % de la imagen), word: [fr, es], acts: [{ v, es, fr, tr, key }] }] }
+   Una acción con key:true es la pista que hay que encontrar; hasta entonces no aparece la prueba de la escena. */
+function searchState(sc) {
+  const p = curProg(), st = (p.search && p.search[sc.id]) || { seen: [], acts: [] };
+  const keys = sc.search.spots.flatMap(sp => (sp.acts || []).map((a, i) => a.key ? sp.id + ':' + i : null)).filter(Boolean);
+  return { seen: st.seen || [], acts: st.acts || [], done: keys.every(k => (st.acts || []).includes(k)), sel: C.srchSel && C.srchSel.scene === sc.id ? C.srchSel.id : null };
+}
+function searchArtHtml(sc, art, sr) {
+  const dots = sc.search.spots.map(sp => `<button type="button" class="srch-spot${sr.seen.includes(sp.id) ? ' seen' : ''}${sr.sel === sp.id ? ' sel' : ''}" data-srch="${esc(sp.id)}" style="left:${sp.x + sp.w / 2}%;top:${sp.y + sp.h / 2}%;width:${sp.w}%;height:${sp.h}%" aria-label="${esc(sp.word[1])}"><i aria-hidden="true"></i></button>`).join('');
+  return `<figure class="scene-art srch-art"><img src="${esc(artSrc(art))}" alt="" decoding="async">${dots}</figure>`;
+}
+function searchPanelHtml(sc, sr) {
+  const spots = sc.search.spots, n = spots.filter(sp => sr.seen.includes(sp.id)).length;
+  const sp = spots.find(x => x.id === sr.sel);
+  let html = '';
+  if (sp) {
+    const saved = S.saved[cl()] && S.saved[cl()].has(keyOf(sp.word[0], sp.word[1]));
+    html += `<article class="card srch-card" aria-live="polite">
+      <div class="srch-word"><button type="button" class="srch-say" data-srch-say="${esc(sp.id)}" aria-label="Escuchar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button>
+        <span><b ${cla()}>${esc(sp.word[0])}</b><small>${esc(sp.word[1])}</small></span>
+        <button type="button" class="btn-link srch-save" data-srch-save="${esc(sp.id)}">${saved ? 'En tu libreta ✓' : 'Guardar'}</button></div>
+      <div class="srch-acts">${(sp.acts || []).map((a, i) => {
+        const done = sr.acts.includes(sp.id + ':' + i);
+        return done ? `<div class="srch-res"><p class="srch-v" ${cla()}>${esc(a.v)}</p><p ${cla()}>${tapText(a.fr)}</p><p class="sub">${esc(a.tr)}</p></div>`
+          : `<button type="button" class="srch-act" data-srch-act="${esc(sp.id)}:${i}"><span ${cla()}>${esc(a.v)}</span><small>${esc(a.es)}</small></button>`;
+      }).join('')}</div></article>`;
+  } else {
+    html += `<p class="sub case-tip">${sr.done ? 'Puedes seguir registrando o continuar.' : 'Registra el lugar: toca los puntos de la imagen para ver qué es cada cosa y qué puedes hacer con ella.'}</p>`;
+  }
+  html += `<p class="srch-count">${n} de ${spots.length} objetos vistos · <button type="button" class="btn-link" data-srch-list>${C.srchList ? 'Ocultar la lista' : 'Ver la lista'}</button></p>`;
+  if (C.srchList) html += `<div class="srch-list">${spots.map(x => `<button type="button" class="tense" data-srch="${esc(x.id)}" aria-pressed="${sr.sel === x.id}">${esc(x.word[1])}${sr.seen.includes(x.id) ? ' ✓' : ''}</button>`).join('')}</div>`;
+  return html;
+}
+function searchAct(sc, id, i) {
+  const sp = sc.search.spots.find(x => x.id === id), a = sp && sp.acts[i];
+  if (!a) return;
+  setCaseProg(C.cur, p => { p.search = p.search || {}; const st = p.search[sc.id] = p.search[sc.id] || { seen: [], acts: [] }; if (!st.acts.includes(id + ':' + i)) st.acts.push(id + ':' + i); if (!st.seen.includes(id)) st.seen.push(id); return p; });
+  if (a.clue) addClue(a.clue);
+  if (a.key) showToast('Has encontrado algo importante.', null, null, 2200);
+  speak(a.fr, false, cl());
+}
 function sceneHtml(sc) {
   const c = curCase(), p = curProg();
   const intro = sc.needsClue && !hasClue(sc.needsClue) && sc.introNoClue ? sc.introNoClue : sc.intro;
   if (sc.gate && !C.gate) C.gate = gateInit(sc.gate);
   let html = sc.chapter ? `<div class="chapter"><p class="ch-title" ${cla()}>${esc(sc.chapter.title)}</p>${sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
   const art = sc.art || (c.art && c.art[sc.place]);
-  if (art) html += `<figure class="scene-art"><img src="${esc(artSrc(art))}" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>`;
+  const sr = sc.search && art ? searchState(sc) : null;
+  if (art) html += sr ? searchArtHtml(sc, art, sr) : `<figure class="scene-art"><img src="${esc(artSrc(art))}" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>`;
   html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
+  if (sr) {
+    html += searchPanelHtml(sc, sr);
+    if (!sr.done) return html;
+  }
   if (sc.kind === 'article') return html + articleHtml(sc);
   let gateReady = true;
   const spot = sc.gate && sc.gate.type === 'spot' ? sc.gate : null;
@@ -4907,6 +4976,18 @@ $('#caseBox').addEventListener('click', e => {
     return;
   }
   if (t.dataset.csayans !== undefined && sc && sc.gate) { speak(spokenAnswer(sc.gate), t.dataset.csayans === '1', cl()); return; }
+  if (t.dataset.srch !== undefined && sc && sc.search) {
+    C.srchSel = { scene: sc.id, id: t.dataset.srch };
+    setCaseProg(C.cur, p => { p.search = p.search || {}; const st = p.search[sc.id] = p.search[sc.id] || { seen: [], acts: [] }; if (!st.seen.includes(t.dataset.srch)) st.seen.push(t.dataset.srch); return p; });
+    const sp = sc.search.spots.find(x => x.id === t.dataset.srch); if (sp) speak(sp.word[0], false, cl());
+    renderCases();
+    const card = $('#caseBox .srch-card'); if (card && card.getBoundingClientRect().bottom > innerHeight) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  if (t.dataset.srchAct !== undefined && sc && sc.search) { const [id, i] = t.dataset.srchAct.split(':'); searchAct(sc, id, +i); renderCases(); return; }
+  if (t.dataset.srchSay !== undefined && sc && sc.search) { const sp = sc.search.spots.find(x => x.id === t.dataset.srchSay); if (sp) speak(sp.word[0], false, cl()); return; }
+  if (t.dataset.srchSave !== undefined && sc && sc.search) { const sp = sc.search.spots.find(x => x.id === t.dataset.srchSave); if (sp) { const L0 = S.lang; S.lang = cl(); toggleSave(sp.word[0], sp.word[1]).then(() => { S.lang = L0; renderCases(); }); } return; }
+  if (t.dataset.srchList !== undefined) { C.srchList = !C.srchList; renderCases(); return; }
   if (t.dataset.cq !== undefined && sc) {
     const i = +t.dataset.cq, q = sc.questions[i];
     setCaseProg(C.cur, p => { p.asked = p.asked || {}; p.asked[sc.id] = [...new Set([...(p.asked[sc.id] || []), i])]; return p; });

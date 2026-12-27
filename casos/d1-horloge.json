@@ -269,7 +269,189 @@
       "place": "L'arrière-boutique",
       "kind": "task",
       "art": "arriere-boutique",
-      "intro": "Théo sale a atender a un cliente. En el cristal del espejo se ha dejado un pósit con letras revueltas: lo que quiere esconder, lo cifra.",
+      "intro": "Théo sale a atender a un cliente y te quedas solo en la trastienda. Es tu oportunidad de registrarla.",
+      "search": {
+        "spots": [
+          {
+            "id": "miroir",
+            "x": 29,
+            "y": 66,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "le miroir",
+              "el espejo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un grand miroir avec un cadre doré. Il est propre d'un côté, sale de l'autre : Théo n'a pas fini.",
+                "tr": "Un espejo grande con marco dorado. Está limpio por un lado y sucio por el otro: Théo no ha terminado."
+              }
+            ]
+          },
+          {
+            "id": "cartons",
+            "x": 63.2,
+            "y": 31,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "les cartons",
+              "las cajas de cartón"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "Les cartons sont vides. Ils servent pour les livraisons.",
+                "tr": "Las cajas están vacías. Sirven para los envíos."
+              }
+            ]
+          },
+          {
+            "id": "fauteuil",
+            "x": 60,
+            "y": 57,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "le fauteuil",
+              "el sillón"
+            ],
+            "acts": [
+              {
+                "v": "Soulever le drap",
+                "es": "Levantar la sábana",
+                "fr": "Sous le drap, il y a un vieux fauteuil. Le tissu est déchiré.",
+                "tr": "Debajo de la sábana hay un sillón viejo. La tela está rota."
+              }
+            ]
+          },
+          {
+            "id": "etabli",
+            "x": 86,
+            "y": 64.8,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "l'établi",
+              "el banco de trabajo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Sur l'établi, il y a des outils : un marteau, une scie, des pinceaux.",
+                "tr": "En el banco hay herramientas: un martillo, una sierra, pinceles."
+              }
+            ]
+          },
+          {
+            "id": "tableaux",
+            "x": 7,
+            "y": 76,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "les tableaux",
+              "los cuadros"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Des tableaux posés contre le mur. Il y a de la poussière : personne ne les a touchés depuis longtemps.",
+                "tr": "Cuadros apoyados contra la pared. Tienen polvo: nadie los ha tocado desde hace tiempo."
+              }
+            ]
+          },
+          {
+            "id": "fenetre",
+            "x": 79.8,
+            "y": 17.2,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "la fenêtre",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "La fenêtre ne s'ouvre pas. De toute façon, elle est trop petite pour passer.",
+                "tr": "La ventana no se abre. De todos modos, es demasiado pequeña para pasar."
+              }
+            ]
+          },
+          {
+            "id": "ampoule",
+            "x": 68.4,
+            "y": 12.9,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "l'ampoule",
+              "la bombilla"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une ampoule sans abat-jour. La lumière est faible.",
+                "tr": "Una bombilla sin pantalla. La luz es débil."
+              }
+            ]
+          },
+          {
+            "id": "pulverisateur",
+            "x": 51,
+            "y": 81,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "le pulvérisateur",
+              "el pulverizador"
+            ],
+            "acts": [
+              {
+                "v": "Prendre",
+                "es": "Coger",
+                "fr": "C'est du produit pour les vitres. Rien d'important.",
+                "tr": "Es producto para limpiar cristales. Nada importante."
+              }
+            ]
+          },
+          {
+            "id": "postit",
+            "x": 36.8,
+            "y": 27.4,
+            "w": 0,
+            "h": 0,
+            "word": [
+              "le post-it",
+              "el pósit"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un post-it jaune, collé sur le verre du miroir.",
+                "tr": "Un pósit amarillo, pegado al cristal del espejo."
+              },
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Les lettres sont mélangées… C'est un message codé !",
+                "tr": "Las letras están revueltas… ¡Es un mensaje cifrado!",
+                "key": true
+              }
+            ]
+          }
+        ]
+      },
       "gate": {
         "type": "game",
         "prompt": "Descifra las palabras desordenadas del pósit de Théo.",
