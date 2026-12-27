@@ -1091,6 +1091,21 @@ html{touch-action:pan-x pan-y}
 .ab-tips li+li{margin-top:5px}
 .about .ab-note{margin:18px 0 0;padding:10px 12px;border-radius:12px;background:var(--ground);font-size:13.5px;color:var(--muted)}
 .about .btn-primary{width:100%}
+
+/* Fichas */
+.hint-buy{display:inline-flex;align-items:center;gap:8px}
+.ficha-cost{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 4px;border-radius:999px;background:rgba(217,169,46,.16);font-weight:700}
+.ficha-cost svg{width:16px;height:16px}
+.hint-poor{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted)}.hint-poor svg{flex:none;margin-top:1px}
+/* Oferta de traslado */
+.hm2-move{margin:22px 0 4px;padding:16px;border:1px dashed var(--hair2);border-radius:14px;background:#FBF8F1}
+.mv-paper{margin:0;font:italic 600 13px 'Newsreader',Georgia,serif;color:var(--muted)}
+.hm2-move h3{margin:4px 0 6px;font:600 21px/1.2 'Newsreader',Georgia,serif}
+.mv-txt{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--muted)}
+.mv-reqs{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.mv-reqs li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mv-reqs li b{font-weight:600;color:var(--muted);white-space:nowrap}
+.mv-reqs li.ok b{color:#2E6B4F}.mv-reqs li.ok span::before{content:'✓ ';color:#2E6B4F;font-weight:700}
+.hm2-move .btn-ghost{width:100%}.hm2-move .btn-ghost[disabled]{opacity:.5}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -1235,6 +1250,7 @@ html{touch-action:pan-x pan-y}
     <li>Nada suena solo: pulsa el altavoz para oír una palabra o un diálogo.</li>
     <li>En árabe, hasta B1, la lectura en letras latinas aparece debajo del texto.</li>
     <li>Cada día hay una palabra secreta que adivinar, y tu racha sube si practicas a diario.</li>
+    <li>Las fichas se ganan superando lecciones y resolviendo casos. Sirven para pedir pistas, que son caras: úsalas con cabeza.</li>
   </ul>
   <p class="ab-note">No necesitas cuenta: tu progreso se guarda en este móvil. Si borras los datos del navegador, se pierde.</p>
   <button type="button" class="btn-primary" id="aboutClose">Empezar</button>
@@ -2192,7 +2208,7 @@ function drawHome2() {
       ${alt ? `<button type="button" class="btn-link hm2-alt" data-desk-case="${esc(alt.k.id)}">Otro caso: <span lang="${S.lang}">${esc(alt.k.title)}</span></button>` : ''}
       ${continueHtml()}${deskProgressHtml()}
     </div>
-    <div class="hm2-full">${studyFolderHtml()}</div>`;
+    <div class="hm2-full">${studyFolderHtml()}${moveHtml(done, n)}</div>`;
   const note = `<button type="button" class="hm2-note" data-home="logros" aria-label="${liveStreak(P)} días de racha, ${today} XP hoy. Ver logros"><b>${ICON.flame}${liveStreak(P)}</b><small>${today} XP hoy</small></button>`;
   const box = $('#homeBox'), host = box.querySelector('#hm2Map');
   if (host && host.dataset.lang === S.lang && host.querySelector('.pl-embed')) {
@@ -2205,6 +2221,19 @@ function drawHome2() {
     hm2Drag(box.querySelector('#hm2Sheet'));
   }
   requestAnimationFrame(() => { hm2Snap(HM2.st, true); Plano.redraw(); });
+}
+/* Traslado a otra ciudad: de momento solo se anuncia (París aún no existe). Requisitos: todos los casos de la ciudad,
+   un poco más XP de la que dan esos casos con 3 estrellas y fichas. */
+const MOVES = { fr: { to: 'París', paper: 'Le Quotidien de Paris', title: 'Se busca reportero en París' } };
+function moveHtml(done, n) {
+  const m = MOVES[S.lang]; if (!m || !n) return '';
+  const P = loadProgress(), xpNeed = Math.ceil(n * 50 * 1.2 / 100) * 100, f = fichas();
+  const reqs = [[`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n], [`Tener ${xpNeed.toLocaleString('es-ES')} XP`, P.xp, xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
+  const ok = reqs.every(r => r[1] >= r[2]);
+  return `<article class="hm2-move"><p class="mv-paper">${esc(m.paper)} · Ofertas de empleo</p><h3>${esc(m.title)}</h3>
+    <p class="mv-txt">La redacción parisina busca a alguien con oficio. Si cumples los requisitos, puedes pedir el traslado.</p>
+    <ul class="mv-reqs">${reqs.map(r => `<li class="${r[1] >= r[2] ? 'ok' : ''}"><span>${r[0]}</span><b>${Math.min(r[1], r[2]).toLocaleString('es-ES')}/${r[2].toLocaleString('es-ES')}</b></li>`).join('')}</ul>
+    <button type="button" class="btn-ghost" data-hm2="move"${ok ? '' : ' disabled'}>Pedir el traslado a ${esc(m.to)}</button></article>`;
 }
 /* Tres posiciones: el caso (plegada), más progreso y formación (media), todo (desplegada) */
 function hm2Stops(sh) {
@@ -2276,7 +2305,7 @@ function deskProgressHtml() {
         <button type="button" class="stat stat-combo" data-home="logros" aria-label="Hoy ${today} de ${goal} XP, ${liveStreak(P)} días de racha, ${P.xp} XP en total. Ver logros">
           <span class="ring" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 58 58"><circle cx="29" cy="29" r="22" fill="none" stroke="var(--seg)" stroke-width="8"/><circle cx="29" cy="29" r="22" fill="none" stroke="${pct >= 1 ? '#2E6B4F' : 'var(--accent)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(pct * C2).toFixed(1)} ${C2.toFixed(1)}" transform="rotate(-90 29 29)"/></svg><span>${pct >= 1 ? '✓' : Math.round(pct * 100) + '%'}</span></span>
           <span class="combo-main">
-            <span class="combo-top"><span class="combo-n">${ICON.flame}<b>${liveStreak(P)}</b></span><span class="combo-n">${ICON.xp}<b>${P.xp}</b></span></span>
+            <span class="combo-top"><span class="combo-n">${ICON.flame}<b>${liveStreak(P)}</b></span><span class="combo-n">${ICON.xp}<b>${P.xp}</b></span><span class="combo-n">${ICON.ficha}<b>${fichas()}</b></span></span>
             <span class="combo-low"><span class="combo-bars">${bars}</span><small>${today >= goal ? today + ' XP hoy' : today + '/' + goal + ' XP'}</small></span>
           </span>
         </button>
@@ -2530,7 +2559,7 @@ $('#homeBox').addEventListener('change', e => {
 });
 $('#homeBox').addEventListener('click', e => {
   const hl = e.target.closest('[data-hm2]');
-  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
+  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'move') showToast('París todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.', null, null, 4000); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
   const pk = e.target.closest('[data-desk-case]');
   if (pk) { S.deskCase = pk.dataset.deskCase; drawHome(); return; }
   const gf = e.target.closest('[data-gfront]');
@@ -2721,6 +2750,27 @@ const dayStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '
 /* XP común a lecciones, casos y juegos: suma a la meta del día y a la racha.
    Los juegos tienen un tope diario para que no sustituyan a las lecciones */
 const GAME_XP_DAY = 60;
+/* ---------- Fichas: la moneda del juego. Se ganan al superar lecciones y al resolver casos; se gastan en pistas
+   y, más adelante, en el traslado a otra ciudad. Lo ganado se calcula siempre a partir del progreso (cuenta también
+   lo hecho antes de existir las fichas); solo se guarda lo gastado. ---------- */
+const FICHA_KEY = 'mots.fichas', HINT_COST = 6, MOVE_COST = 100;
+const FICHA_RULES = { lesson: 1, lesson3: 1, case: 10, case3: 5 };
+function fichasEarned(lang) {
+  let n = 0;
+  for (const [k, v] of Object.entries(loadProgress().lessons || {})) if (k.startsWith(lang + '-') && v.stars && !v.skipped) n += FICHA_RULES.lesson + (v.stars >= 3 ? FICHA_RULES.lesson3 : 0);
+  for (const [id, v] of Object.entries(loadCases().progress || {})) if (v.done && (id.startsWith('ar-') ? 'ar' : 'fr') === lang) n += FICHA_RULES.case + ((v.best || v.stars) >= 3 ? FICHA_RULES.case3 : 0);
+  return n;
+}
+function fichasSpentMap() { try { return JSON.parse(localStorage.getItem(FICHA_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function fichas(lang = S.lang) { return Math.max(0, fichasEarned(lang) - (fichasSpentMap()[lang] || 0)); }
+function spendFichas(n, lang = S.lang) {
+  if (fichas(lang) < n) return false;
+  const o = fichasSpentMap(); o[lang] = (o[lang] || 0) + n;
+  try { localStorage.setItem(FICHA_KEY, JSON.stringify(o)); } catch (e) { return false; }
+  return true;
+}
+const fichaTxt = n => `${n} ${n === 1 ? 'ficha' : 'fichas'}`;
+function fichaToast(n, why) { if (n > 0) setTimeout(() => showToast(`+${fichaTxt(n)} por ${why}`, null, null, 2600), 2600); }
 function awardXp(xp, src) {
   try { const l = loadLast(); l[S.lang] = Object.assign(l[S.lang] || {}, { did: Date.now() }); localStorage.setItem(LAST_KEY, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ }
   const p = loadProgress(), today = dayStr(new Date());
@@ -2811,6 +2861,8 @@ function finishLesson() {
     }
     xp = Math.round(L.score * 10) + 15 * Math.max(0, stars - prev.stars);
     if (boss && stars && !prev.stars) xp += 50;
+    const hadStars = prev.skipped ? 0 : prev.stars;
+    fichaToast((stars && !hadStars ? FICHA_RULES.lesson : 0) + (stars >= 3 && hadStars < 3 ? FICHA_RULES.lesson3 : 0), 'superar la lección');
     p.lessons[L.key] = { stars: Math.max(prev.stars, stars), best: Math.max(prev.best, ratio), plays: prev.plays + 1 };
   }
   p.xp += xp;
@@ -3620,6 +3672,7 @@ function openPractice() {
 
 /* ---------- Mapa ---------- */
 const ICON = {
+  ficha: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#D9A92E"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#8A6414" stroke-width="1.4"/><rect x="10.8" y="7" width="2.4" height="10" rx="1.2" fill="#8A6414"/></svg>',
   clock: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/></svg>',
   check: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   lock: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
@@ -4422,7 +4475,10 @@ function gateHtml(g) {
   if (thc) html += `<button type="button" class="th-link" data-theory="${esc(thc.id)}" data-th-lang="${cl()}">${BOOK} Teoría: ${esc(thc.title)}</button>`;
   if (!checked) {
     const helper = curCase().helper || (curCase().role === 'detective' ? 'Simone' : 'Karim');
-    html += st.hint && g.hint ? `<div class="fb warn"><strong>${esc(helper)}</strong><div class="why">${esc(g.hint)}</div></div>` : (g.hint ? `<button type="button" class="override" data-cact="hint">Pedir una pista a ${esc(helper)}</button>` : '');
+    const paid = st.hint || ((curProg() || {}).hints || []).includes(curScene().id), have = fichas(cl());
+    html += paid && g.hint ? `<div class="fb warn"><strong>${esc(helper)}</strong><div class="why">${esc(g.hint)}</div></div>`
+      : g.hint ? (have >= HINT_COST ? `<button type="button" class="override hint-buy" data-cact="hint">Pedir una pista a ${esc(helper)} <span class="ficha-cost">${ICON.ficha}${HINT_COST}</span></button>`
+        : `<p class="hint-poor">${ICON.ficha} Una pista de ${esc(helper)} cuesta ${HINT_COST} fichas y tienes ${have}. Se ganan superando lecciones y resolviendo casos.</p>`) : '';
     if (g.type !== 'game') html += `<button type="button" class="btn-primary" data-cact="check">${bt('check')}</button>`;
   } else {
     const ok = st.result === 'ok' || st.result === 'accents';
@@ -4586,6 +4642,7 @@ function finishCase() {
   const headline = art ? a.built.map(id => byId[id]).join(' ') : '';
   const caseXp = !pr.done && !pr.best ? 20 + 10 * stars : 10 * Math.max(0, stars - (pr.best || 0));
   if (caseXp) setTimeout(() => xpToast(awardXp(caseXp, 'case'), 'caso resuelto'), 400);
+  fichaToast((!pr.done ? FICHA_RULES.case : 0) + (stars >= 3 && (pr.best || 0) < 3 ? FICHA_RULES.case3 : 0), 'resolver el caso');
   setTimeout(() => typeof checkAch === 'function' && checkAch(), 1500);
   Object.assign(pr, { done: true, stars, lang: S.lang, finishedAt: Date.now(), best: Math.max(pr.best || 0, stars), outcome: { headline, headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
   const rw = c.rewards || {};
@@ -5252,7 +5309,16 @@ $('#caseBox').addEventListener('click', e => {
   else if (act === 'plan') { C.tab = 'plan'; renderNav(); renderCases(); window.scrollTo(0, 0); }
   else if (act === 'go') goScene(t.dataset.to);
   else if (act === 'notebook') { C.notebookOpen = !C.notebookOpen; renderCases(); }
-  else if (act === 'hint') { if (C.gate) { C.gate.hint = true; renderCases(); } }
+  else if (act === 'hint') {
+    if (!C.gate) return;
+    const sid = curScene().id;
+    if (!(curProg().hints || []).includes(sid)) {
+      if (!spendFichas(HINT_COST, cl())) { showToast('No tienes fichas suficientes.'); renderCases(); return; }
+      setCaseProg(C.cur, p => { p.hints = [...new Set([...(p.hints || []), sid])]; return p; });
+      showToast(`Has gastado ${HINT_COST} fichas. Te quedan ${fichas(cl())}.`, null, null, 2400);
+    }
+    C.gate.hint = true; renderCases();
+  }
   else if (act === 'check') checkGate();
   else if (act === 'next') afterGate();
   else if (act === 'publish') finishCase();
