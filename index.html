@@ -112,24 +112,9 @@
 #caseBox :is(.opt,.b-opt,.fact,.tile)[lang="ar"]{font-size:21px;text-align:right}
 #caseBox .clues li>span[lang="ar"],#caseBox .line>p[lang="ar"],#caseBox .qa p[lang="ar"]{display:block;text-align:right}
 .wpop-term[lang="ar"]{font-size:28px;text-align:right}
-/* Fondos pintados: el cuadro va en el lienzo de la página (html), que también pinta bajo las barras del sistema.
-   Escritorio: un despacho pintado por idioma. Pantalla de idiomas: árabe de fondo y el francés fundido encima. */
-body[data-view=langs],body[data-view=home]{background:transparent}
-html:has(body[data-view=langs]),html:has(body[data-view=home]){min-height:100lvh;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),var(--paint) center top/cover no-repeat,#D9D0C1;--paint:url(fondo-fr.webp)}
-html[data-lang=ar]:has(body[data-view=home]),html:has(body[data-view=langs]){--paint:url(fondo-ar.webp)}
-/* Despacho: un interior pintado por idioma (el plano ya aporta la ciudad) y un velo más ligero */
-html[data-lang=fr]:has(body[data-view=home]){--paint:url(despacho-fr.webp)}
-html[data-lang=ar]:has(body[data-view=home]){--paint:url(despacho-ar.webp)}
-/* Despacho: el cuadro es una cabecera ilustrada (ventana y ciudad) sin velo, que se funde con papel liso */
-html:has(body[data-view=home]){background:#F1EBDF}
-body[data-view=home]::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 400px);z-index:-1;pointer-events:none;background:var(--paint) center top/100% auto no-repeat;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-@media (min-width:521px){body[data-view=home]::before{background-size:520px auto}}
-/* Prueba: escritorio cenital (francés). Ocupa toda la pantalla, fijo, y los textos sueltos pasan a crema */
-html[data-lang=fr]:has(body[data-view=home]){background:#5E3F26}
-html[data-lang=fr] body[data-view=home]::before{position:fixed;height:auto;bottom:calc(-1 * env(safe-area-inset-bottom));min-height:100lvh;background:url(mesa-fr.webp) center/cover no-repeat;-webkit-mask-image:none;mask-image:none}
-html[data-lang=fr] body[data-view=home] .desk-title{color:#F6EFE2;text-shadow:0 2px 10px rgba(30,18,8,.7)}
-html[data-lang=fr] body[data-view=home] .home-link{color:#F6EFE2;text-shadow:0 1px 6px rgba(30,18,8,.8)}
-body[data-view=home] .desk-title{text-shadow:0 0 18px rgba(244,239,229,.9),0 0 4px rgba(244,239,229,.8)}
+/* Fondo pintado de la pantalla de idiomas: árabe de fondo y el francés fundido encima */
+body[data-view=langs]{background:transparent}
+html:has(body[data-view=langs]){min-height:100lvh;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),url(fondo-ar.webp) center top/cover no-repeat,#D9D0C1}
 body[data-view=langs]::before{content:'';position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),url(fondo-fr.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(165deg,#000 38%,transparent 72%);mask-image:linear-gradient(165deg,#000 38%,transparent 72%)}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .app{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 120px;min-height:100dvh}
@@ -752,8 +737,6 @@ html.no-anim button:active{transform:none!important}
 .gm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .gm-grid .btn-ghost{min-height:48px;padding:8px 10px;font-size:15px;line-height:1.15}
 .gm-mine{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px}
-@media (max-height:780px){.desk-slot .folder-meta{display:none}.desk-slot .fiche-meta{font-size:12.5px;margin-top:3px}.desk-title{margin-top:4px}.desk-prog .wk-bars{height:30px}}
-.rail-dot[aria-selected=true] .rom{color:inherit;opacity:.75}
 .nav-rom{display:block;font:italic 400 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-2px;white-space:nowrap}
 .nav-es{font:500 9.5px 'Archivo',sans-serif;color:var(--muted);margin-top:-3px}
 .nav button{gap:3px}
@@ -849,16 +832,6 @@ button.set-item:after{content:'›';float:right;margin-top:-30px;font-size:22px;
 #celAv{display:flex;justify-content:center;margin-bottom:-6px}
 #celAv .av{width:88px;height:88px;background:var(--avbg);border-radius:50%}
 .byline{margin:-4px 0 8px;font:600 13px 'Archivo',sans-serif;color:var(--muted)}
-.desk-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:6px -20px 0;padding:0 20px 14px;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.desk-rail::-webkit-scrollbar{display:none}
-.desk-slot{flex:0 0 calc(100% - 26px);scroll-snap-align:start;min-width:0}
-.desk-slot .stack-label{display:none}
-.desk-slot .tfolder,.desk-slot>.folder{margin-top:4px}
-.rail-dots{display:flex;justify-content:center;gap:8px;margin:20px 0 0}
-.rail-dot .rom{display:block;font-size:10.5px;line-height:1.1;margin-top:1px}.rail-dot [lang=ar]{line-height:1.1}
-.rail-dot{border:1px solid var(--hair2);background:rgba(252,253,251,.75);color:var(--muted);border-radius:999px;padding:6px 14px;font:600 13px 'Archivo',sans-serif;cursor:pointer;min-height:36px}
-.rail-dot[lang=ar]{font:700 16px 'Amiri',serif}
-.rail-dot[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .stack-label{margin:30px 0 0;font:600 15px 'Archivo',sans-serif;color:var(--muted)}
 .stack-label[lang="ar"]{font-family:'Amiri',serif;font-size:18px}
 .stack{position:relative;margin-top:34px}
@@ -1032,7 +1005,7 @@ body[data-gm] #view-games>h2{display:none}
 .opts.intruder{display:grid;grid-template-columns:1fr;gap:8px}
 .opts.intruder .opt{border-style:dashed}
 
-/* ---------- Prueba: despacho con el plano a pantalla completa ---------- */
+/* ---------- Despacho: el plano a pantalla completa ---------- */
 body.home2[data-view=home]::before{display:none}
 html:has(body.home2[data-view=home]){background:#ECE5D8;overflow:hidden;overscroll-behavior:none}
 body.home2[data-view=home]{overflow:hidden;overscroll-behavior:none}
@@ -1064,10 +1037,8 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-alt{display:block;padding:2px 0 10px;min-height:0;text-align:left}
 .hm2-mid .continue-card{margin-top:6px}
 .hm2-full .stack-label{margin-top:14px}
-.hm2-try{text-align:center;margin:14px 0 0}
-.hm2-trychip{margin-inline-start:auto;align-self:center;padding:6px 11px;border:0;border-radius:999px;background:#F7DE6A;color:#3A2E12;font:600 12.5px 'Archivo',sans-serif;text-shadow:none;cursor:pointer}
 
-/* La hoja del despacho nuevo late al entrar hasta que se abre una vez */
+/* La hoja del despacho late al entrar hasta que se abre una vez */
 .hm2-sheet.hint{animation:hm2nudge 1.3s ease-in-out .9s 3}
 .hm2-sheet.hint .hm2-grab i{animation:hm2grab 1.3s ease-in-out .9s 3}
 @keyframes hm2nudge{0%,55%,100%{translate:0 0}20%{translate:0 -16px}38%{translate:0 -6px}}
@@ -1885,7 +1856,7 @@ function setView(v) {
   const mode = modeOf(v);
   document.body.dataset.view = v;
   const tc = document.querySelector('meta[name=theme-color]');
-  if (tc) tc.content = v === 'home' ? (S.lang === 'ar' ? '#AD9681' : '#A9927D') : v === 'langs' ? '#D9D0C1' : '#DDE1D9';
+  if (tc) tc.content = v === 'home' ? '#ECE5D8' : v === 'langs' ? '#D9D0C1' : '#DDE1D9';
   document.body.dataset.mode = mode;
   if (v !== 'list') S.listRoot = false;
   S.reviewFrom = null;
@@ -1964,7 +1935,7 @@ function romRaw(text) { const m = ui().rom; return m && romOn() ? m[arKey(text)]
 /* En idiomas de derecha a izquierda, la lectura y la traducción se alinean bajo el original */
 /* Botones de avance en el idioma que estudias, como los diría una app de allí (en árabe, con su lectura) */
 const BTN_ES = { cont: 'Continuar', next: 'Continuar', finish: 'Terminar', check: 'Comprobar', start: 'Empezar', resume: 'Continuar', caseCont: 'Continuar el caso', caseStart: 'Empezar el caso', replay: 'Volver a jugar', plan: 'Ver el plano', repeat: 'Repetir', map: 'Abrir el recorrido', result: 'Ver resultado' };
-const esUI = () => S.view === 'home' && typeof home2 === 'function' && home2();
+const esUI = () => S.view === 'home';
 function bt(k) {
   if (esUI()) return esc(BTN_ES[k] || k);
   const t = (ui().btn || {})[k];
@@ -2177,72 +2148,17 @@ function gamesFolderHtml() {
     </div>`;
 }
 function drawHome() {
-  if (home2() && ui().cases && C.index) { drawHome2(); return; }
+  if (ui().cases && C.index) { drawHome2(); return; }
+  /* Sin casos (aún cargando, sin conexión o idioma sin casos): formación y progreso */
   document.body.classList.remove('home2');
   if (typeof Plano !== 'undefined' && Plano.unmountHome) Plano.unmountHome();
-  const has = !!ui().cases;
-  let inv;
-  if (has && C.index) {
-    const s = loadCases();
-    const entries = C.index.districts.flatMap(d => d.cases.map(k => ({ k, d, st: caseState(k, s) })));
-    const all = entries.filter(x => x.k.status === 'ready');
-    const done = all.filter(x => x.st === 'done').length;
-    /* Una sola carpeta: el caso en curso más reciente o, si no hay, el siguiente por nivel (primero el de periodista).
-       S.deskCase permite cambiar al otro caso disponible del mismo momento. */
-    const ORD = ['Alif', 'A1', 'A2', 'B1', 'B2', 'C1'], lv = x => ORD.indexOf(x.k.level || x.d.level);
-    const byLevel = [...all].sort((a, b) => lv(a) - lv(b) || ((a.k.role === 'detective') - (b.k.role === 'detective')));
-    const going = all.filter(x => x.st === 'going').sort((a, b) => ((s.progress[b.k.id] || {}).at || 0) - ((s.progress[a.k.id] || {}).at || 0));
-    const lead = going[0] || byLevel.find(x => x.st === 'open') || byLevel.find(x => x.st === 'locked') || byLevel[0];
-    const others = [...going, ...byLevel.filter(x => x.st === 'open')].filter((x, i, a) => a.indexOf(x) === i);
-    let front = (S.deskCase && others.find(x => x.k.id === S.deskCase)) || lead;
-    if (front) front = Object.assign({ role: front.k.role === 'detective' ? 'detective' : 'periodista', allDone: done === all.length, nDone: done, n: all.length }, front);
-    const alt = front && others.find(x => x.k.id !== front.k.id);
-    const role = x => { const r = (ui().roles || {})[x.k.role === 'detective' ? 'detective' : 'periodista'] || ''; return `<span ${uiAttr()}>${esc(r)}</span>${rom(r)}`; };
-    const p = front ? (s.progress[front.k.id] || {}) : {};
-    const isGoing = front && front.st === 'going';
-    inv = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.inv)}${rom(ui().doors.inv)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Investigación</small>` : ''}</p>
-      <div class="tfolder${ui().city === 'Lyon' ? ' folder-lyon' : ''}">
-        ${front ? `<div class="folder-body solo">
-            ${typeof Plano === 'undefined' ? '' : Plano.stripHtml('plStripDesk', 'pl-mini')}
-            <div class="fiche">
-              <svg class="fiche-clip" aria-hidden="true" viewBox="0 0 24 48" width="18" height="40"><path d="M8 34V9a4 4 0 0 1 8 0v27a6 6 0 0 1-12 0V12" fill="none" stroke="#7D8794" stroke-width="2.2" stroke-linecap="round"/></svg>
-              <p class="fiche-label"><span>${isGoing ? 'Caso en curso' : front.allDone ? 'Resuelto ✓' : front.st === 'locked' ? lockText(caseLevel(front.k)) : 'Caso disponible'}${front.st === 'locked' ? '' : ' · ' + esc(front.k.level || front.d.level)} · ${role(front)}</span></p>
-              <p class="fiche-title" lang="${S.lang}"><mark>${esc(front.k.title)}</mark></p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}
-
-            </div>
-            <p class="folder-meta">${front.allDone ? `Has resuelto los ${front.n} casos${ui().city ? ' de ' + esc(ui().city) : ''}. Puedes volver a jugarlos.` : front.st === 'locked' ? lockCount(caseLevel(front.k)) : `${front.nDone} de ${front.n} casos resueltos.`}${alt ? ` <button type="button" class="btn-link" data-desk-case="${esc(alt.k.id)}">Otro caso: <span lang="${S.lang}">${esc(alt.k.title)}</span></button>` : ''}</p>
-            ${front.st === 'locked' ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button>` : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${front.allDone ? ' data-replay="1"' : ''}>${isGoing ? bt('caseCont') : front.allDone ? bt('replay') : front.st === 'open' ? bt('caseStart') : bt('plan')}</button>`}
-          </div>` : ''}
-      </div>`;
-  } else {
-    inv = `<article class="folder folder-inv folder-off">
-        <span class="folder-tab" ${uiAttr()}>${esc(ui().doors.inv)}</span>
-        <div class="folder-body"><p class="folder-meta">${has ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p></div></article>`;
-  }
-  const study = studyFolderHtml();
-  if ((S.railIdx || 0) > 1) S.railIdx = 1;
-  $('#homeBox').innerHTML = `<h2 class="desk-title"><span ${uiAttr()}>${esc(ui().desk)}</span>${rom(ui().desk)}${ui().cases && C.index ? '<button type="button" class="hm2-trychip" data-home2="1">Probar diseño nuevo</button>' : ''}</h2>
+  $('#homeBox').innerHTML = `<h2 class="desk-title"><span ${uiAttr()}>${esc(ui().desk)}</span>${rom(ui().desk)}</h2>
     ${continueHtml()}${deskProgressHtml()}
-    <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}"><span ${uiAttr()}>${esc(t)}</span>${rom(t)}</button>`).join('')}</div>
-    <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>
-`;
-  if (typeof Plano !== 'undefined' && document.getElementById('plStripDesk')) Plano.mountStrip('plStripDesk', DESK_FOCUS);
-  /* Los expedientes van uno al lado del otro y se pasan con el dedo; se recuerda cuál estaba a la vista */
-  const rail = $('#deskRail');
-  if (rail) {
-    rail.scrollLeft = (S.railIdx || 0) * rail.clientWidth * 0.9;
-    const slots = [...rail.children];
-    const snapTo = () => { const i = slots.reduce((b, el, k) => Math.abs(el.offsetLeft - rail.scrollLeft - rail.offsetLeft) < Math.abs(slots[b].offsetLeft - rail.scrollLeft - rail.offsetLeft) ? k : b, 0); if (i !== S.railIdx) { S.railIdx = i; document.querySelectorAll('.rail-dot').forEach((d, k) => d.setAttribute('aria-selected', String(k === i))); } };
-    let t = null;
-    rail.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(snapTo, 80); }, { passive: true });
-    requestAnimationFrame(() => { const el = slots[S.railIdx || 0]; if (el) rail.scrollLeft = el.offsetLeft - rail.offsetLeft - 20; });
-  }
+    <p class="folder-meta">${ui().cases ? 'No se han podido cargar los casos. Comprueba la conexión.' : 'Próximamente: casos para investigar en este idioma.'}</p>
+    ${studyFolderHtml()}`;
 }
-
-/* ---------- Prueba: despacho como plano a pantalla completa con hoja deslizante ---------- */
-const HOME2_KEY = 'mots.home2';
-try { const q = new URLSearchParams(location.search).get('prueba'); if (q === 'plano') localStorage.setItem(HOME2_KEY, '1'); if (q === 'clasico') localStorage.removeItem(HOME2_KEY); } catch (e) { /* sin almacenamiento */ }
-const home2 = () => { try { return localStorage.getItem(HOME2_KEY) === '1'; } catch (e) { return false; } };
+/* ---------- Despacho: el plano a pantalla completa con una hoja deslizante ---------- */
+try { localStorage.removeItem('mots.home2'); } catch (e) { /* sin almacenamiento */ }
 const HM2 = { st: 0 };
 function deskFront() {
   const s = loadCases(), all = C.index.districts.flatMap(d => d.cases.map(k => ({ k, d, st: caseState(k, s) }))).filter(x => x.k.status === 'ready');
@@ -2276,8 +2192,7 @@ function drawHome2() {
       ${alt ? `<button type="button" class="btn-link hm2-alt" data-desk-case="${esc(alt.k.id)}">Otro caso: <span lang="${S.lang}">${esc(alt.k.title)}</span></button>` : ''}
       ${continueHtml()}${deskProgressHtml()}
     </div>
-    <div class="hm2-full">${studyFolderHtml()}
-      <p class="hm2-try"><button type="button" class="btn-link" data-home2="0">Volver al despacho clásico</button></p></div>`;
+    <div class="hm2-full">${studyFolderHtml()}</div>`;
   const note = `<button type="button" class="hm2-note" data-home="logros" aria-label="${liveStreak(P)} días de racha, ${today} XP hoy. Ver logros"><b>${ICON.flame}${liveStreak(P)}</b><small>${today} XP hoy</small></button>`;
   const box = $('#homeBox'), host = box.querySelector('#hm2Map');
   if (host && host.dataset.lang === S.lang && host.querySelector('.pl-embed')) {
@@ -2349,7 +2264,6 @@ function dailyTileHtml() {
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="7" width="6" height="6" rx="1.2" fill="#2E6B4F"/><rect x="9" y="7" width="6" height="6" rx="1.2" fill="#D9A92E"/><rect x="16" y="7" width="6" height="6" rx="1.2" fill="#8A8F98"/><rect x="2" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/><rect x="9" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/><rect x="16" y="14" width="6" height="6" rx="1.2" fill="none" stroke="#8A8F98" stroke-width="1.4"/></svg>
       <div><b>Palabra secreta</b><small>${esc(fecha)}${part}</small></div>${done ? `<span class="sd-tick" aria-hidden="true">${d.won ? '✓' : '·'}</span>` : ''}</button>`;
 }
-let DESK_FOCUS = null;
 function deskProgressHtml() {
   const P = loadProgress();
   const days = [];
@@ -2615,14 +2529,10 @@ $('#homeBox').addEventListener('change', e => {
   const p = loadProgress(); p.goal = +sel.value || 50; saveProgress(p); drawHome();
 });
 $('#homeBox').addEventListener('click', e => {
-  const h2 = e.target.closest('[data-home2]');
-  if (h2) { try { h2.dataset.home2 === '1' ? localStorage.setItem(HOME2_KEY, '1') : localStorage.removeItem(HOME2_KEY); } catch (err) { /* sin almacenamiento */ } window.scrollTo(0, 0); drawHome(); return; }
   const hl = e.target.closest('[data-hm2]');
   if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
   const pk = e.target.closest('[data-desk-case]');
   if (pk) { S.deskCase = pk.dataset.deskCase; drawHome(); return; }
-  const rd = e.target.closest('[data-rail]');
-  if (rd) { const i = +rd.dataset.rail, rail = $('#deskRail'), el = rail && rail.children[i]; if (el) rail.scrollTo({ left: el.offsetLeft - rail.offsetLeft - 20, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); S.railIdx = i; document.querySelectorAll('.rail-dot').forEach((d, k) => d.setAttribute('aria-selected', String(k === i))); return; }
   const gf = e.target.closest('[data-gfront]');
   if (gf) { S.gameFront = gf.dataset.gfront; drawHome(); return; }
   const sf = e.target.closest('[data-sfront]');
