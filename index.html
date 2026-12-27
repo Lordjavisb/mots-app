@@ -1064,6 +1064,7 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-mid .continue-card{margin-top:6px}
 .hm2-full .stack-label{margin-top:14px}
 .hm2-try{text-align:center;margin:14px 0 0}
+.hm2-trychip{margin-inline-start:auto;align-self:center;padding:6px 11px;border:0;border-radius:999px;background:#F7DE6A;color:#3A2E12;font:600 12.5px 'Archivo',sans-serif;text-shadow:none;cursor:pointer}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -2152,11 +2153,11 @@ function drawHome() {
   }
   const study = studyFolderHtml();
   if ((S.railIdx || 0) > 1) S.railIdx = 1;
-  $('#homeBox').innerHTML = `<h2 class="desk-title"><span ${uiAttr()}>${esc(ui().desk)}</span>${rom(ui().desk)}</h2>
+  $('#homeBox').innerHTML = `<h2 class="desk-title"><span ${uiAttr()}>${esc(ui().desk)}</span>${rom(ui().desk)}${ui().cases && C.index ? '<button type="button" class="hm2-trychip" data-home2="1">Probar diseño nuevo</button>' : ''}</h2>
     ${continueHtml()}${deskProgressHtml()}
     <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}"><span ${uiAttr()}>${esc(t)}</span>${rom(t)}</button>`).join('')}</div>
     <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>
-    ${ui().cases && C.index ? '<p class="hm2-try"><button type="button" class="btn-link" data-home2="1">Probar el despacho nuevo</button></p>' : ''}`;
+`;
   if (typeof Plano !== 'undefined' && document.getElementById('plStripDesk')) Plano.mountStrip('plStripDesk', DESK_FOCUS);
   /* Los expedientes van uno al lado del otro y se pasan con el dedo; se recuerda cuál estaba a la vista */
   const rail = $('#deskRail');
