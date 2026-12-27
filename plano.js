@@ -156,11 +156,27 @@ const Plano = (() => {
       raf = 0; if (!M.el) return; clamp();
       render();
       const box = M.el.querySelector('.pl-pins');
-      zonesNow.forEach((z, i) => { box.children[i].style.transform = `translate(${z.p[0] * M.s + M.x}px,${z.p[1] * M.s + M.y}px)`; });
-      declutter(box);
+      zonesNow.forEach((z, i) => { box.children[i].style.transform = `translate3d(${z.p[0] * M.s + M.x}px,${z.p[1] * M.s + M.y}px,0)`; });
+      if (!M.dragging) declutter(box);
+      edges();
     };
     if (now) go(); else raf = requestAnimationFrame(go);
   }
+  /* Avisos en el borde para los barrios con casos abiertos que quedan fuera de la vista */
+  function edges() {
+    const box = M.el.querySelector('.pl-edges'); if (!box) return;
+    const v = view(), W = v.clientWidth, H = v.clientHeight, ins = M.insets ? M.insets() : { top: 0, bottom: 0 };
+    const top = ins.top, bot = H - ins.bottom, m = 26, cx = W / 2, cy = (top + bot) / 2;
+    [...box.children].forEach(el => {
+      const z = zonesNow.find(q => q.d.id === el.dataset.z), x = z.p[0] * M.s + M.x, y = z.p[1] * M.s + M.y;
+      const inside = x > -10 && x < W + 10 && y > top - 10 && y < bot + 4;
+      if (inside || M.sel || bot - top < 120) { el.hidden = true; return; }
+      const dx = x - cx, dy = y - cy, hw = W / 2 - m, hh = (bot - top) / 2 - m, t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6));
+      el.hidden = false; el.style.transform = `translate3d(${cx + dx * t}px,${cy + dy * t}px,0)`;
+      el.querySelector('.pl-edge-ar').style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+    });
+  }
+  const edgesHtml = () => `<div class="pl-edges">${zonesNow.filter(z => z.st === 'open').map(z => `<button type="button" class="pl-edge pl-r-${zoneRole(z)}${z.cur ? ' pl-cur' : ''}" data-z="${esc(z.d.id)}" hidden aria-label="${esc(z.d.name)}, fuera de la vista"><span class="pl-edge-ar" aria-hidden="true"><i></i></span><span class="pl-edge-ic"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${ROLE_ICON[zoneRole(z)]}</svg></span></button>`).join('')}</div>`;
   let zonesNow = [], anim = 0;
   function zoomAt(s, cx, cy) { s = Math.min(M.fit * 4.2, Math.max(M.fit, s)); M.x = cx - (cx - M.x) * s / M.s; M.y = cy - (cy - M.y) * s / M.s; M.s = s; }
   function flyTo(s, x, y) {
@@ -239,10 +255,10 @@ const Plano = (() => {
     if (M.embed) unmountHome();
     if (M.open) return; M.open = true;
     let img; try { img = await loadImg(def().img); } catch (e) { M.open = false; showToast('No se ha podido cargar el plano. Comprueba la conexión.'); return; }
-    zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null;
+    zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null; M.insets = null;
     const el = M.el = document.createElement('div'); el.className = 'pl-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Plano de los casos');
     el.innerHTML = `<header class="pl-head"><button type="button" class="pl-back" data-pl="close">← Atrás</button><button type="button" class="pl-lbtn" data-pl="list"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>Casos</button><h2 ${hasAr(def().name) ? 'lang="ar"' : ''}>${esc(def().name)}${typeof romRaw === 'function' && romRaw(def().name) ? ` <small class="pl-hrom" lang="ar-Latn">${esc(romRaw(def().name))}</small>` : ''}</h2></header>
-      <div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>
+      <div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>${edgesHtml()}
       <div class="pl-zoom"><button type="button" data-pl="in" aria-label="Acercar">+</button><button type="button" data-pl="out" aria-label="Alejar">−</button></div></div>
       <section class="pl-card" hidden></section><section class="pl-listbox" hidden></section>`;
     document.body.append(el); tint(true); document.documentElement.classList.add('pl-lockscroll');
@@ -268,14 +284,14 @@ const Plano = (() => {
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = mid();
       moved += Math.hypot(m.x - last.x, m.y - last.y) + Math.abs(m.d - last.d);
       if (moved > 7 && !v.hasPointerCapture(e.pointerId)) { try { v.setPointerCapture(e.pointerId); } catch (err) { /* puntero ya suelto */ } }
-      if (moved > 7) { M.x += m.x - last.x; M.y += m.y - last.y; if (m.d && last.d) zoomAt(M.s * m.d / last.d, m.x, m.y); draw(); }
+      if (moved > 7) { M.dragging = true; M.x += m.x - last.x; M.y += m.y - last.y; if (m.d && last.d) zoomAt(M.s * m.d / last.d, m.x, m.y); draw(); }
       last = m;
     });
-    const up = e => { if (!pts.delete(e.pointerId)) return; if (pts.size) last = mid(); };
+    const up = e => { if (!pts.delete(e.pointerId)) return; if (pts.size) last = mid(); else if (M.dragging) { M.dragging = false; draw(); } };
     v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
     v.addEventListener('click', e => {
       if (moved > 7) { moved = 0; e.stopPropagation(); return; }
-      const p = e.target.closest('.pl-pin'); if (p) { select(p.dataset.z); return; }
+      const p = e.target.closest('.pl-pin,.pl-edge'); if (p) { select(p.dataset.z); return; }
       if (e.target.closest('.pl-zoom')) return;
       const r = v.getBoundingClientRect(), now = Date.now();
       if (now - tap < 300) { tap = 0; const cx = e.clientX - r.left, cy = e.clientY - r.top, s = M.s > M.fit * 2 ? M.fit : M.s * 2.2; flyTo(s, cx - (cx - M.x) * s / M.s, cy - (cy - M.y) * s / M.s); return; }
@@ -285,16 +301,16 @@ const Plano = (() => {
   }
 
   /* Prueba de inicio: el plano ocupa toda la pantalla del despacho, sin cabecera ni animación de despliegue */
-  async function mountHome(host) {
+  async function mountHome(host, insets) {
     if (M.open && !M.embed) return;
     if (M.embed) unmountHome();
     M.open = true; M.embed = true; const tok = M.tok = (M.tok || 0) + 1;
     let img; try { img = await loadImg(def().img); } catch (e) { if (tok === M.tok) M.open = M.embed = false; return; }
     if (tok !== M.tok) return;
     if (!host.isConnected || !M.embed) { M.open = M.embed = false; return; }
-    zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null;
+    zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null; M.insets = insets || null;
     const el = M.el = document.createElement('div'); el.className = 'pl-full pl-embed';
-    el.innerHTML = `<div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div></div>
+    el.innerHTML = `<div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>${edgesHtml()}</div>
       <section class="pl-card" hidden></section><section class="pl-listbox" hidden></section>`;
     host.replaceChildren(el); gestures(view()); fitView();
     const c = zonesNow.find(z => z.cur), v = view();

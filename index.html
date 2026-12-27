@@ -1034,7 +1034,8 @@ body[data-gm] #view-games>h2{display:none}
 
 /* ---------- Prueba: despacho con el plano a pantalla completa ---------- */
 body.home2[data-view=home]::before{display:none}
-html:has(body.home2[data-view=home]){background:#ECE5D8}
+html:has(body.home2[data-view=home]){background:#ECE5D8;overflow:hidden;overscroll-behavior:none}
+body.home2[data-view=home]{overflow:hidden;overscroll-behavior:none}
 body.home2[data-view=home] .modebar{position:relative;z-index:20}
 html body.home2[data-view=home] .home-link{color:var(--accent);text-shadow:none}
 body.home2[data-view=home] .app{padding-bottom:0}
@@ -1897,8 +1898,10 @@ function rom(text, force) {
 function romRaw(text) { const m = ui().rom; return m && romOn() ? m[arKey(text)] || '' : ''; }
 /* En idiomas de derecha a izquierda, la lectura y la traducción se alinean bajo el original */
 /* Botones de avance en el idioma que estudias, como los diría una app de allí (en árabe, con su lectura) */
-const BTN_ES = { cont: 'Continuar', next: 'Continuar', finish: 'Terminar', check: 'Comprobar', start: 'Empezar', resume: 'Continuar', caseCont: 'Continuar el caso', caseStart: 'Empezar el caso', replay: 'Volver a jugar', plan: 'Ver el plano', repeat: 'Repetir', map: 'Abrir el mapa', result: 'Ver resultado' };
+const BTN_ES = { cont: 'Continuar', next: 'Continuar', finish: 'Terminar', check: 'Comprobar', start: 'Empezar', resume: 'Continuar', caseCont: 'Continuar el caso', caseStart: 'Empezar el caso', replay: 'Volver a jugar', plan: 'Ver el plano', repeat: 'Repetir', map: 'Abrir el recorrido', result: 'Ver resultado' };
+const esUI = () => S.view === 'home' && typeof home2 === 'function' && home2();
 function bt(k) {
+  if (esUI()) return esc(BTN_ES[k] || k);
   const t = (ui().btn || {})[k];
   if (!t) return esc(BTN_ES[k] || k);
   const r = (ui().rom || {})[arKey(t)];
@@ -2062,7 +2065,7 @@ function levelInfo(lv) {
   return { lesson: null, pct: Math.round(100 * levelProgress(lv)) };
 }
 function studyFolderHtml() {
-  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.study)}${rom(ui().doors.study)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Formación</small>` : ''}</p>`;
+  const label = esUI() ? '<p class="stack-label">Formación</p>' : `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.study)}${rom(ui().doors.study)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Formación</small>` : ''}</p>`;
   if (!L.index || L.course !== S.lang) return `${label}<div class="tfolder"><div class="folder-body"><p class="folder-meta">Lecciones, repaso de errores y vocabulario.</p>
       <button type="button" class="btn-ghost" data-home="study">Abrir las lecciones</button></div></div>`;
   const lvls = L.index.levels, cur = Math.max(0, lvls.findIndex(l => l.id === L.level));
@@ -2194,10 +2197,10 @@ function drawHome2() {
   const { front, alt, done, n } = deskFront(), P = loadProgress(), today = (P.days || {})[dayStr(new Date())] || 0;
   const role = front && front.k.role === 'detective' ? 'detective' : 'periodista';
   const isGoing = front && front.st === 'going', locked = front && front.st === 'locked', allDone = done === n;
-  const roleTxt = (ui().roles || {})[role] || '';
+  const roleTxt = role === 'detective' ? 'Detective' : 'Periodista';
   const peek = front ? `<div class="hm2-case">
       <button type="button" class="hm2-ic hm2-${role}" data-hm2="zone" data-z="${esc(front.d.id)}" aria-label="Ver en el plano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${HM2_ICON[role]}</svg></button>
-      <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? lockText(caseLevel(front.k)) : 'Caso disponible'} · <span ${uiAttr()}>${esc(roleTxt)}</span> (${esc(front.k.level || front.d.level)})</p>
+      <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? lockText(caseLevel(front.k)) : 'Caso disponible'} · ${roleTxt} (${esc(front.k.level || front.d.level)})</p>
         <p class="hm2-title" ${cla()}>${esc(front.k.title)}</p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}</div></div>
     ${locked ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button>`
       : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${allDone ? ' data-replay="1"' : ''}>${isGoing ? bt('caseCont') : allDone ? bt('replay') : bt('caseStart')}</button>`}` : '';
@@ -2217,7 +2220,7 @@ function drawHome2() {
   } else {
     box.innerHTML = `<div class="hm2"><div class="hm2-map" id="hm2Map" data-lang="${S.lang}"></div>${note}<section class="hm2-sheet" id="hm2Sheet" aria-label="Tu despacho">${sheet}</section></div>`;
     HM2.st = 0;
-    Plano.mountHome(box.querySelector('#hm2Map')).then(() => { requestAnimationFrame(Plano.redraw); setTimeout(Plano.redraw, 500); if (document.fonts) document.fonts.ready.then(Plano.redraw); });
+    Plano.mountHome(box.querySelector('#hm2Map'), () => ({ top: 96, bottom: HM2.vis || 190 })).then(() => { requestAnimationFrame(Plano.redraw); setTimeout(Plano.redraw, 500); if (document.fonts) document.fonts.ready.then(Plano.redraw); });
     hm2Drag(box.querySelector('#hm2Sheet'));
   }
   requestAnimationFrame(() => { hm2Snap(HM2.st, true); Plano.redraw(); });
@@ -2233,29 +2236,36 @@ function hm2Snap(i, instant) {
   HM2.st = Math.max(0, Math.min(2, i)); const y = hm2Stops(sh)[HM2.st];
   sh.style.transition = instant ? 'none' : ''; sh._ty = y; sh.style.transform = `translateY(${y}px)`;
   sh.classList.toggle('open', HM2.st === 2); if (HM2.st < 2) sh.scrollTop = 0;
+  HM2.vis = sh.offsetHeight - y; if (typeof Plano !== 'undefined') setTimeout(Plano.redraw, instant ? 0 : 340);
 }
 function hm2Drag(sh) {
-  let y0 = null, t0 = 0, start = 0, moved = 0;
-  sh.addEventListener('pointerdown', e => {
-    if (HM2.st === 2 && !e.target.closest('.hm2-grab') && sh.scrollTop > 0) return;
-    y0 = e.clientY; start = sh._ty || 0; t0 = Date.now(); moved = 0;
-  });
-  addEventListener('pointermove', e => {
-    if (y0 === null || !sh.isConnected) return; const d = e.clientY - y0; moved = Math.max(moved, Math.abs(d));
-    if (moved < 8) return;
-    if (HM2.st === 2 && d < 0 && !e.target.closest('.hm2-grab')) { y0 = null; return; }
-    const st = hm2Stops(sh); sh.style.transition = 'none'; sh._ty = Math.max(-20, Math.min(st[0] + 40, start + d)); sh.style.transform = `translateY(${sh._ty}px)`;
-  });
-  const end = e => {
-    if (y0 === null) return; const d = e.clientY - y0, v = d / Math.max(1, Date.now() - t0); y0 = null;
-    if (moved < 8) return;
+  /* Con el dedo se usan eventos táctiles: así, desplegada, la hoja se desplaza por dentro y, si está arriba del todo, se puede bajar */
+  let y0 = null, t0 = 0, start = 0, moved = 0, mode = null;
+  const begin = (y, grab) => { y0 = y; start = sh._ty || 0; t0 = Date.now(); moved = 0; mode = HM2.st < 2 || grab ? 'drag' : 'maybe'; };
+  const move = (y, ev) => {
+    if (y0 === null) return false; const d = y - y0; moved = Math.max(moved, Math.abs(d));
+    if (mode === 'maybe') { if (moved < 6) return false; if (d > 0 && sh.scrollTop <= 0) { mode = 'drag'; y0 = y; start = sh._ty || 0; } else { y0 = null; return false; } }
+    if (moved < 6 && mode !== 'drag') return false;
+    if (ev && ev.cancelable) ev.preventDefault();
+    const st = hm2Stops(sh); sh.style.transition = 'none'; sh._ty = Math.max(-20, Math.min(st[0] + 40, start + (y - y0))); sh.style.transform = `translateY(${sh._ty}px)`;
+    return true;
+  };
+  const end = y => {
+    if (y0 === null) return; const d = y - y0, v = d / Math.max(1, Date.now() - t0); y0 = null;
+    if (moved < 6 || mode !== 'drag') { if (mode === 'drag') hm2Snap(HM2.st); return; }
     const st = hm2Stops(sh); let i;
-    if (Math.abs(v) > .5) i = HM2.st + (v < 0 ? 1 : -1);
+    if (Math.abs(v) > .45) i = HM2.st + (v < 0 ? 1 : -1);
     else i = st.reduce((b, q, k) => Math.abs(q - sh._ty) < Math.abs(st[b] - sh._ty) ? k : b, 0);
     hm2Snap(i);
-    const kill = ev => { ev.stopPropagation(); ev.preventDefault(); }; sh.addEventListener('click', kill, { capture: true, once: true }); setTimeout(() => sh.removeEventListener('click', kill, true), 50);
+    const kill = ev => { ev.stopPropagation(); ev.preventDefault(); }; sh.addEventListener('click', kill, { capture: true, once: true }); setTimeout(() => sh.removeEventListener('click', kill, true), 60);
   };
-  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  sh.addEventListener('touchstart', e => begin(e.touches[0].clientY, !!e.target.closest('.hm2-grab')), { passive: true });
+  sh.addEventListener('touchmove', e => { if (y0 !== null) move(e.touches[0].clientY, e); }, { passive: false });
+  sh.addEventListener('touchend', e => end(e.changedTouches[0].clientY));
+  sh.addEventListener('touchcancel', e => end(e.changedTouches[0].clientY));
+  sh.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') begin(e.clientY, !!e.target.closest('.hm2-grab')); });
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && sh.isConnected) move(e.clientY, null); });
+  addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && sh.isConnected) end(e.clientY); });
 }
 addEventListener('resize', () => { if (document.getElementById('hm2Sheet')) hm2Snap(HM2.st, true); });
 /* Progreso general, común a lecciones, casos y juegos */
