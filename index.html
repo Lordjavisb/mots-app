@@ -564,9 +564,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 
 /* ---------- Idiomas ---------- */
 #view-langs{padding-top:22px}
-#langsBox .words-door{margin-top:44px}
+#langsBox .words-door{margin-top:22px}
 .langs-q{margin:10px 0 0;font:400 20px 'Newsreader',Georgia,serif;color:var(--muted)}
-.lang-list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.lang-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
 .lang-list li{position:relative;overflow:hidden;background:var(--tint);border-radius:20px;padding:0 18px;box-shadow:var(--lift);border:1px solid rgba(27,35,51,.06)}
 .lang-list li::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.55),transparent 60%)}
 .lang-list .lang-name{color:var(--lc)}
@@ -591,12 +591,41 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .lang-glyph{position:absolute;right:52px;top:50%;transform:translateY(-52%);font:600 96px/1 'Newsreader',Georgia,serif;color:var(--lc);opacity:.1;pointer-events:none}
 .lang-glyph[lang=ar]{font:700 100px/1 'Amiri',serif;transform:translateY(-62%)}
 .lang-row:focus-visible,.words-door:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
-.words-door{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;margin-top:28px;padding:16px 18px 16px 30px;background:var(--surface);border:0;border-radius:16px;box-shadow:var(--lift);color:var(--ink);text-align:left;cursor:pointer;font:inherit;overflow:hidden}
+.words-door{position:relative;display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;margin-top:28px;padding:12px 14px 12px 30px;background:var(--surface);border:0;border-radius:16px;box-shadow:var(--lift);color:var(--ink);text-align:left;cursor:pointer;font:inherit;overflow:hidden}
 .words-door::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;background:#D9534F;opacity:.55}
 .wd-title{font:600 22px 'Newsreader',Georgia,serif}
+.words-door .lang-go{margin-left:auto;width:34px;height:34px;background:var(--ink)}.words-door>svg{color:#9B4A44;flex:none}.wd-title{font-size:20px}
 .wd-sub{font:400 14px 'Archivo',sans-serif;color:var(--muted)}
 .wd-lines{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 23px,#DCE4EC 23px 24px);opacity:.6;z-index:-1}
 .list-seg{margin:12px 0 8px}
+/* Mi libreta */
+.seg-n{font:600 11px 'Archivo',sans-serif;opacity:.7;margin:0 4px}
+.lib-card{background:var(--surface);border:1px solid var(--hair2);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 0 var(--line)}
+.lib-head{margin:0 0 10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:15px;color:var(--ink)}
+.lib-head b{font:600 26px/1 'Newsreader',Georgia,serif}
+.lib-head span{margin-left:auto;font-size:13px;font-weight:600;color:var(--accent)}
+.lib-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--seg)}
+.lib-bar i,.lib-legend i{display:block}.s2{background:#2E6B4F}.s1{background:#D9A92E}.s0{background:#C9C2B4}
+.lib-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 12px;font-size:12px;color:var(--muted)}
+.lib-legend span{display:flex;align-items:center;gap:5px}.lib-legend i{width:8px;height:8px;border-radius:50%}
+.lib-acts{display:flex;gap:8px}.lib-acts button{flex:1}
+.lib-empty p{margin:0 0 6px}
+.lib-field{margin-top:4px}
+.lib-list{list-style:none;margin:14px 0 0;padding:0 0 8px;background:var(--surface);border-radius:16px;box-shadow:0 2px 0 var(--line);border:1px solid var(--hair2);position:relative;overflow:hidden}
+.lib-list::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:1px;background:#D9534F;opacity:.45}
+.lib-grp{padding:12px 16px 2px 44px;font:600 12px 'Archivo',sans-serif;color:var(--muted)}
+.lib-item{display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 8px 8px 44px;border-bottom:1px solid #DCE4EE}
+.lib-item:last-of-type{border-bottom:0}
+.lib-item .item-main{flex:1;min-width:0}
+.lib-item .it-term{font:600 19px/1.2 'Newsreader',Georgia,serif}
+.lib-item .it-term[lang=ar]{font:700 22px/1.3 'Amiri',serif;text-align:left}
+.lib-rom{font:italic 12px 'Archivo',sans-serif;color:var(--muted)}
+.lib-item .sub{font-size:13.5px}
+.lib-dots{display:flex;gap:3px;flex:none}.lib-dots i{width:6px;height:6px;border-radius:50%;background:#DDD6C8}.lib-dots i.on{background:#2E6B4F}
+.lib-del{color:#A39A8B;flex:none;width:32px;height:32px}
+.lib-none{padding:18px 16px 10px 44px;color:var(--muted)}
+.lib-dict{padding:8px 16px 4px 44px}
+
 #view-langs{position:relative}
 .about-open{position:absolute;right:0;top:0;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--surface);box-shadow:var(--lift);color:var(--ink);font:600 15px 'Archivo',sans-serif;cursor:pointer}
 #view-langs .home-brand{padding-top:44px}
@@ -1013,19 +1042,19 @@ body[data-gm] #view-games>h2{display:none}
   </section>
 
   <section id="view-list" class="hidden" aria-label="Mi vocabulario">
-    <h2 style="margin-top:16px">Palabras guardadas</h2>
-    <div class="seg list-seg" role="group" aria-label="Idioma de la lista">
-      <button type="button" data-lang="fr" aria-pressed="true" lang="fr">Français</button>
-      <button type="button" data-lang="ar" class="ar" aria-pressed="false" lang="ar">العربية</button>
+    <h2 style="margin-top:16px">Mi libreta</h2>
+    <div class="seg list-seg" role="group" aria-label="Idioma de la libreta">
+      <button type="button" data-lang="fr" aria-pressed="true" lang="fr">Français <small class="seg-n" id="libNfr"></small></button>
+      <button type="button" data-lang="ar" class="ar" aria-pressed="false" dir="ltr"><span lang="ar" dir="rtl">العربية</span><small class="seg-n" id="libNar"></small></button>
     </div>
-    <div class="tag" id="listMeta"></div>
-    <div class="field" style="margin-top:14px">
+    <div id="libSum" class="lib-sum" aria-live="polite"></div>
+    <div class="field lib-field">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E574D" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="filterList" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar una palabra" aria-label="Buscar entre tus palabras o en el diccionario">
     </div>
-    <div class="gm-row"><button type="button" class="btn-primary" id="startReview2">Repasar</button><button type="button" class="btn-ghost" id="playWords">Jugar con tus palabras</button></div>
-    <ul id="wordList" class="list"></ul>
-    <article class="card backup" aria-labelledby="bkTitle">
+    <div class="tag" id="listMeta" hidden></div>
+    <ul id="wordList" class="lib-list"></ul>
+    <article class="card backup" aria-labelledby="bkTitle" hidden>
       <h3 class="u-title" id="bkTitle" style="margin-top:0">Copia de seguridad</h3>
       <p class="sub">Guarda en un archivo tu vocabulario, el progreso de las lecciones y las respuestas que hayas dado por buenas. Sirve para cambiar de móvil y, en iPhone, para pasar los datos entre Safari y la app instalada, que no los comparten.</p>
       <div class="actions">
@@ -1580,26 +1609,46 @@ async function toggleSave(term, gloss) {
 }
 
 /* ---------- Lista ---------- */
+/* Libreta: resumen (cuántas, cuántas tocan hoy, cómo de aprendidas), acciones y la lista agrupada por cuándo las guardaste */
+const libStage = r => !r.box ? 0 : r.box >= 4 ? 2 : 1;
 async function renderList() {
-  const cfg = LANGS[S.lang];
+  const cfg = LANGS[S.lang], today = dayStr(new Date());
   const all = (await dbAll(cfg.store)).sort((a, b) => b.savedAt - a.savedAt);
+  for (const c of Object.keys(LANGS)) { const el = $('#libN' + c); if (el) el.textContent = c === S.lang ? all.length || '' : (S.saved[c] && S.saved[c].size) || ''; }
   const f = normalize($('#filterList').value).toLowerCase();
-  const rows = all.filter(r => !f || (r.term + ' ' + r.gloss).toLowerCase().includes(f));
-  $('#listMeta').textContent = `Base de datos: ${cfg.label} · ${all.length} palabras`;
-  $('#wordList').innerHTML = rows.length
-    ? rows.map(r => `
-        <li class="item">
-          <div class="item-main">
-            <div class="it-term" ${cfg.rtl ? 'dir="rtl" lang="ar"' : ''}>${esc(r.term)}</div>
-            <div class="sub" dir="auto">${esc(r.gloss)}</div>
-          </div>
-          <button type="button" class="icon-btn" data-del="${esc(r.id)}" aria-label="Quitar ${esc(r.term)}">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E574D" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-          </button>
-        </li>`).join('')
-    : `<li class="item sub">${f ? 'No la tienes guardada.' : `Aún no tienes palabras guardadas en ${cfg.label.toLowerCase()}.`}</li>`;
+  const rows = all.filter(r => !f || normalize(r.term + ' ' + r.gloss).toLowerCase().includes(f));
+  const due = all.filter(r => !r.due || r.due <= today).length;
+  const st = [0, 0, 0]; all.forEach(r => st[libStage(r)]++);
+  const pct = n => all.length ? (100 * n / all.length).toFixed(1) : 0;
+  $('#libSum').innerHTML = all.length ? `<div class="lib-card">
+      <p class="lib-head"><b>${all.length}</b> ${all.length === 1 ? 'palabra' : 'palabras'} en ${esc(cfg.label.toLowerCase())}<span>${due ? `${due} para repasar hoy` : 'Nada pendiente hoy'}</span></p>
+      <div class="lib-bar" aria-hidden="true"><i class="s2" style="width:${pct(st[2])}%"></i><i class="s1" style="width:${pct(st[1])}%"></i><i class="s0" style="width:${pct(st[0])}%"></i></div>
+      <p class="lib-legend"><span><i class="s2"></i>${st[2]} aprendidas</span><span><i class="s1"></i>${st[1]} en camino</span><span><i class="s0"></i>${st[0]} nuevas</span></p>
+      <div class="lib-acts"><button type="button" class="btn-primary" data-libact="review">${due ? `Repasar ${due}` : 'Repasar igualmente'}</button><button type="button" class="btn-ghost" data-libact="play">Jugar con ellas</button></div>
+    </div>` : `<div class="lib-card lib-empty"><p><b>Tu libreta está vacía.</b></p><p class="sub">Toca cualquier palabra en una lección, una lectura o un caso y pulsa «Guardar». También puedes buscarla aquí arriba en el diccionario.</p></div>`;
+  const when = r => { const d = Math.floor((Date.now() - r.savedAt) / 864e5); return d < 1 ? 'Hoy' : d < 7 ? 'Esta semana' : d < 31 ? 'Este mes' : 'Antes'; };
+  let html = '', grp = '';
+  for (const r of rows) {
+    const g = when(r);
+    if (!f && g !== grp) { grp = g; html += `<li class="lib-grp">${g}</li>`; }
+    const tl = cfg.rtl && romOn() ? translit(r.term) : '';
+    const lv = r.box || 0, dots = Array.from({ length: SRS_DAYS.length }, (_, i) => `<i${i < lv ? ' class="on"' : ''}></i>`).join('');
+    html += `<li class="lib-item">
+        <div class="item-main">
+          <div class="it-term" ${cfg.rtl ? 'dir="rtl" lang="ar"' : ''}>${esc(r.term)}</div>${tl ? `<div class="lib-rom">${esc(tl)}</div>` : ''}
+          <div class="sub" dir="auto">${esc(r.gloss)}</div>
+        </div>
+        <span class="lib-dots" title="Nivel de repaso ${lv} de ${SRS_DAYS.length}" aria-label="Nivel de repaso ${lv} de ${SRS_DAYS.length}">${dots}</span>
+        <button type="button" class="icon-btn lib-del" data-del="${esc(r.id)}" aria-label="Quitar ${esc(r.term)}">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </li>`;
+  }
+  if (all.length && !rows.length) html = `<li class="lib-none">No la tienes en tu libreta.</li>`;
   const q = $('#filterList').value.trim();
-  if (q) $('#wordList').insertAdjacentHTML('beforeend', `<li class="item lib-dict"><button type="button" class="btn-ghost" data-libdict>Buscar «<span dir="auto">${esc(q)}</span>» en el diccionario</button></li>`);
+  if (q) html += `<li class="lib-dict"><button type="button" class="btn-ghost" data-libdict>Buscar «<span dir="auto">${esc(q)}</span>» en el diccionario</button></li>`;
+  $('#wordList').innerHTML = html;
+  $('#wordList').hidden = !html;
 }
 
 /* ---------- Repaso ---------- */
@@ -1873,7 +1922,10 @@ function renderLangs() {
         <span class="lang-glyph" aria-hidden="true">${x.glyph}</span>
         <span class="lang-head"><span class="lang-name" lang="${x.code}">${x.name}</span></span>
         <span class="lang-tag">Próximamente</span></div></li>`).join('');
-  $('#langsBox').innerHTML = `<ul class="lang-list">${rows}</ul>`;
+  $('#langsBox').innerHTML = `<button type="button" class="words-door" data-pick="words">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M10 8h6M10 12h4"/></svg>
+      <span class="wd-title">Mi libreta de palabras</span>${go}</button>
+    <ul class="lang-list">${rows}</ul>`;
 }
 $('#aboutOpen').addEventListener('click', () => $('#about').showModal());
 $('#celOk').addEventListener('click', () => $('#celebrate').close());
@@ -2395,15 +2447,20 @@ $('#wordList').addEventListener('click', async e => {
   if (e.target.closest('[data-libdict]')) { openDict($('#filterList').value.trim()); return; }
   const b = e.target.closest('[data-del]');
   if (!b) return;
-  const id = b.dataset.del;
-  await dbDel(LANGS[S.lang].store, id);
-  S.saved[S.lang].delete(id);
+  const id = b.dataset.del, store = LANGS[S.lang].store, lang = S.lang;
+  const rec = (await dbAll(store)).find(r => r.id === id);
+  await dbDel(store, id);
+  S.saved[lang].delete(id);
   updateCount();
   renderList();
+  if (rec) showToast(`«${rec.term}» quitada de tu libreta.`, 'Deshacer', async () => { await dbPut(store, rec); S.saved[lang].add(rec.term); updateCount(); if (S.view === 'list') renderList(); }, 4000);
 });
-$('#startReview2').addEventListener('click', () => { const from = S.listRoot ? 'words' : 'list'; setView('review'); S.reviewFrom = from; });
+$('#libSum').addEventListener('click', e => {
+  const b = e.target.closest('[data-libact]'); if (!b) return;
+  if (b.dataset.libact === 'play') { openGames('mine'); return; }
+  const from = S.listRoot ? 'words' : 'list'; setView('review'); S.reviewFrom = from;
+});
 $('#openList').addEventListener('click', () => setView('list'));
-$('#playWords').addEventListener('click', () => openGames('mine'));
 $('#reviewBox').addEventListener('click', e => {
   const b = e.target.closest('[data-action]');
   if (!b) return;
