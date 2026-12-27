@@ -892,6 +892,9 @@ button.set-item:after{content:'›';float:right;margin-top:-30px;font-size:22px;
 .gm-tile small{margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.3}
 .gm-tile em{margin-top:auto;padding-top:8px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
 .gm-tile:disabled{opacity:.55;cursor:default}
+.pr-reloj{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--accent-soft);border:1px solid var(--hair2);border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.pr-reloj svg{color:var(--accent);flex:none}.pr-reloj b{display:block;font:600 17px 'Newsreader',Georgia,serif}.pr-reloj small{display:block;font-size:13px;color:var(--muted)}
+.th-lvbar{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .gm-lab{margin:0 0 2px;font:600 12px 'Archivo',sans-serif;color:var(--muted)}
 #view-games .gm-themes{margin-top:2px}
 #view-games .gm-themes .tense{font-size:14px;padding:0 14px}
@@ -2006,6 +2009,7 @@ function studyFolderHtml() {
         <div class="tf-more">
           ${(PRACTICE_TOPICS[S.lang] || []).length ? `<button type="button" class="btn-ghost" data-home="practice" data-level="${esc(front.id)}">${ICON.target}<span>Práctica a la carta</span></button>` : ''}
           <button type="button" class="btn-ghost" data-home="gamelist" data-level="${esc(front.id)}">${ICON.games}<span>Vocabulario</span></button>
+          <button type="button" class="btn-ghost" data-home="theory" data-level="${esc(front.id)}">${ICON.book}<span>Teoría</span></button>
         </div>
       </div>
     </div>`;
@@ -2395,6 +2399,7 @@ $('#homeBox').addEventListener('click', e => {
   } else if (a === 'logros') { setView('logros'); return;
   } else if (a === 'game') { openGameDirect(b.dataset.gm, b.dataset.level || S.gameFront); return;
   } else if (a === 'gamemine') { openGames('mine'); GM.from = 'home'; return;
+  } else if (a === 'theory') { TH.level = b.dataset.level || null; TH.fromHome = true; setView('theory'); return;
   } else if (a === 'gamelist') { openGames('level'); GM.level = b.dataset.level || null; GM.from = 'home'; showGames(); return;
   } else if (a === 'continue') {
     const t = S.cont;
@@ -2420,7 +2425,7 @@ $('#goHome').addEventListener('click', () => {
   if (S.view === 'logros') { setView('home'); return; }
   if (S.view === 'avatar') { if (AV.mode === 'edit' && avLoad() && !AV.first) { AV.mode = 'menu'; showAvatar(); return; } avBack(); return; }
   if (S.view === 'games') {
-    if (GM.view && GM.direct) { gmLeave(); GM.direct = false; setView('home'); return; }
+    if (GM.view && GM.direct) { gmLeave(); GM.direct = false; setView(GM.back || 'home'); return; }
     if (GM.view) { gmLeave(); showGames(); window.scrollTo(0, 0); return; }
     if (GM.from === 'words') { S.listRoot = true; setView('list'); return; }
     setView(GM.from === 'home' ? 'home' : 'lessons'); return;
@@ -2438,7 +2443,7 @@ $('#navBox').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.tab) { closeDict(); C.tab = b.dataset.tab; setView('cases'); }
-  else { if (b.dataset.view === 'lessons' && L.phase === 'practice-setup') { L.phase = 'list'; L.fromHome = false; } setView(b.dataset.view); }
+  else { if (b.dataset.view === 'lessons' && L.phase === 'practice-setup') { L.phase = 'list'; L.fromHome = false; } if (b.dataset.view === 'theory') { TH.level = null; TH.fromHome = false; } setView(b.dataset.view); }
 });
 
 /* ---------- Eventos ---------- */
@@ -3416,6 +3421,8 @@ function startPractice(over) {
 }
 function practiceSetupHtml() {
   const cfg = practiceCfg();
+  const rl = L.level || (L.index && L.index.levels[0].id);
+  const relojCard = typeof relojInit === 'function' && !(L.course === 'ar' && rl === 'Alif') ? `<p class="kicker">Contra reloj</p><button type="button" class="pr-reloj" data-act="practice-reloj">${ICON.clock || ''}<span><b>Contrarreloj</b><small>${esc(relojDesc(L.course, rl))}</small></span></button>` : '';
   const topics = PRACTICE_TOPICS[L.course] || [];
   const tile = t => {
     const due = practiceDue(t.id).length;
@@ -3438,6 +3445,7 @@ function practiceSetupHtml() {
       <h3 class="u-title" style="margin-top:0">Práctica a la carta</h3>
       <p class="sub" style="margin:4px 0 0">Elige un tema. Cada ronda mezcla ejercicios nuevos generados al momento, ejercicios de las lecciones sobre ese tema y tus fallos pendientes.</p>
       ${tiles}
+      ${relojCard}
       ${tier}
       ${tenses}
       <p class="kicker">Ejercicios por ronda</p>
@@ -3454,6 +3462,7 @@ function openPractice() {
 
 /* ---------- Mapa ---------- */
 const ICON = {
+  clock: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/></svg>',
   check: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   lock: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   flag: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
@@ -3970,6 +3979,7 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.act === 'games') { openGames('level'); return; }
   if (t.dataset.act === 'practice-start') { L.vocabBack = false; startPractice(null); return; }
   if (t.dataset.act === 'practice-again') { startPractice(); return; }
+  if (t.dataset.act === 'practice-reloj') { openGameDirect('reloj', L.level || null, 'lessons'); return; }
   if (t.dataset.topic) { const c = practiceCfg(); c.topic = t.dataset.topic; savePracticeCfg(c); renderLessons(); return; }
   if (t.dataset.tier) { const c = practiceCfg(); c.tier = t.dataset.tier; savePracticeCfg(c); renderLessons(); return; }
   if (t.dataset.tense) {
@@ -4579,6 +4589,7 @@ $('#thBack').addEventListener('click', () => {
   if (f) showFiche(f, top.lang, top.scroll);
 });
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-th-all]')) { TH.level = null; drawTheory(); return; }
   const b = e.target.closest('[data-theory]');
   if (!b) return;
   e.preventDefault(); e.stopPropagation();
@@ -4618,13 +4629,16 @@ function drawTheory() {
       <div id="thResults" aria-live="polite"></div>`;
   }
   const q = fold(TH.q.trim());
-  const levels = [...new Set(d.fiches.map(f => f.level))];
+  const allLv = [...new Set(d.fiches.map(f => f.level))];
+  if (TH.level && !allLv.includes(TH.level)) TH.level = null;
+  const levels = allLv.filter(lv => !TH.level || q || lv === TH.level);
   const hit = f => !q || ficheIndex(f).includes(q);
   const groups = levels.map(lv => {
     const fs = d.fiches.filter(f => f.level === lv && hit(f));
     return fs.length ? `<p class="kicker">${esc(lv)}${d.levels && d.levels[lv] ? ' · ' + esc(d.levels[lv]) : ''}</p><div class="th-list">${fs.map(f => `<button type="button" class="th-item" data-theory="${esc(f.id)}"><span class="th-it" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</span><span class="th-is">${esc(f.sub || '')}</span></button>`).join('')}</div>` : '';
   }).join('');
-  $('#thResults').innerHTML = groups || '<p class="msg">Ninguna ficha coincide con la búsqueda.</p>';
+  const lvBar = TH.level && !q ? `<p class="th-lvbar">Teoría de ${esc(TH.level)} · <button type="button" class="btn-link" data-th-all>Ver todos los niveles</button></p>` : '';
+  $('#thResults').innerHTML = lvBar + (groups || '<p class="msg">Ninguna ficha coincide con la búsqueda.</p>');
 }
 document.addEventListener('input', e => {
   if (e.target.id !== 'thQ' || e.isComposing) return;
@@ -5134,6 +5148,7 @@ async function restoreHere(h) {
 <script src="plano.js"></script>
 <script src="juegos.js"></script>
 <script src="basicos.js"></script>
+<script src="gramfr.js"></script>
 <script src="escritura.js"></script>
 <script src="gramar.js"></script>
 <script src="avatar.js"></script>

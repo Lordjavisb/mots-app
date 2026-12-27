@@ -55,9 +55,9 @@ const GM_PICT = {
 const gmPict = k => `<svg class="gm-pict" viewBox="0 0 64 64" aria-hidden="true">${GM_PICT[k] || ''}</svg>`;
 function gamesFor(lang, level, src) {
   if (src === 'mine') return ['sopa', 'parejas', 'letras'];
-  if (lang === 'fr') return ['cruci', 'letras', 'reloj', 'oculta', 'sopa', 'parejas'];
+  if (lang === 'fr') return ['cruci', 'letras', 'oculta', 'sopa', 'parejas'];
   const u = typeof unirInit === 'function' ? ['unir'] : [];
-  return level === 'Alif' ? ['letras', ...u, 'oculta', 'solar', 'sopa', 'parejas'] : ['letras', ...u, 'oculta', 'reloj', 'solar', 'sopa', 'parejas'];
+  return level === 'Alif' ? ['letras', ...u, 'oculta', 'solar', 'sopa', 'parejas'] : ['letras', ...u, 'oculta', 'solar', 'sopa', 'parejas'];
 }
 function relojDesc(lang, level) {
   if (lang === 'ar') return level === 'A1' ? 'Un minuto de pronombres y posesivos: ¿cuántas aciertas?' : 'Un minuto de pasado: elige la forma correcta del verbo.';
@@ -548,9 +548,9 @@ function openGames(src) {
 }
 function gamesLevel() { return GM.src === 'mine' ? null : GM.level || (L.index && L.course === S.lang ? currentLevel().id : null); }
 /* Desde el escritorio: abre un juego de un nivel directamente; «Atrás» vuelve al escritorio */
-async function openGameDirect(kind, level) {
+async function openGameDirect(kind, level, back) {
   gmLeave();
-  GM.src = 'level'; GM.level = level || null; GM.from = 'home'; GM.direct = true;
+  GM.src = 'level'; GM.level = level || null; GM.from = 'home'; GM.direct = true; GM.back = back || 'home';
   setView('games');
   try { await gmData(S.lang); } catch (e) { return; }
   if (S.view === 'games' && !GM.view) startGame(kind);
@@ -724,7 +724,7 @@ $('#gamesBox').addEventListener('click', async e => {
     return;
   }
   if (b.dataset.gmQuick) { startQuick(b.dataset.gmQuick); return; }
-  if (b.dataset.gmMenu !== undefined) { const dir = GM.direct; gmLeave(); GM.direct = false; if (dir) { setView('home'); return; } showGames(); window.scrollTo(0, 0); return; }
+  if (b.dataset.gmMenu !== undefined) { const dir = GM.direct; gmLeave(); GM.direct = false; if (dir) { setView(GM.back || 'home'); return; } showGames(); window.scrollTo(0, 0); return; }
   if (b.dataset.gmAgain) {
     if (b.dataset.gmAgain === 'random' && GM.view.kind === 'oculta') {
       const st = ocultaInit(ocultaList(GM.view.st.lang || 'fr', GM.view.st.level), GM.view.st.level, false, GM.view.st.lang || 'fr');
