@@ -2255,8 +2255,8 @@ const MOVES = {
   ar: { to: 'Beirut', kick: 'Una propuesta de Rami · Ascenso', title: 'Un despacho propio en Beirut', txt: 'Un antiguo colega de Rami dirige una agencia de investigación en Beirut y busca a alguien para abrir un despacho. Rami te ha recomendado. Si cumples los requisitos, el puesto es tuyo.' } };
 function moveHtml(done, n) {
   const m = MOVES[S.lang]; if (!m || !n) return '';
-  /* XP: la que dan todos los casos con 3 estrellas (50 cada uno) más unas pocas lecciones (unos 500) */
-  const P = loadProgress(), xpNeed = Math.ceil((n * 50 + 500) / 100) * 100, f = fichas();
+  /* XP: 5.000, un umbral de constancia (las lecciones dan unos 100 XP cada una; los casos, 50 como mucho) */
+  const P = loadProgress(), xpNeed = 5000, f = fichas();
   const reqs = [[`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n], [`Tener ${xpNeed.toLocaleString('es-ES')} XP`, P.xp, xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
   const ok = reqs.every(r => r[1] >= r[2]);
   return `<article class="hm2-move"><p class="mv-paper">${esc(m.kick)}</p><h3>${esc(m.title)}</h3>
