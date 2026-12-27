@@ -23,9 +23,8 @@
 #thFicheTitle:focus{outline:none}
 .scene-art img{display:block;width:100%;height:100%;object-fit:cover}
 /* Escenas para registrar */
-.srch-art{position:relative;aspect-ratio:1/1!important;overflow:hidden}
-.srch-pan{position:absolute;top:0;height:100%;aspect-ratio:16/10}
-.srch-pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.srch-art{position:relative;overflow:hidden}
+.srch-tip{margin:0 0 12px;font-weight:600;color:var(--ink)}
 .srch-spot{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;min-width:44px;min-height:44px;transform:translate(-50%,-50%);border-radius:10px}
 .srch-spot:focus-visible{outline:2px solid #fff}
 .srch-spot i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,253,248,.85);box-shadow:0 0 0 3px rgba(255,253,248,.35),0 1px 4px rgba(0,0,0,.35);animation:srchPulse 2.4s ease-in-out infinite}
@@ -49,8 +48,6 @@
 .srch-act span{font-weight:700}.srch-act small{color:var(--muted)}
 .srch-res{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
 .srch-res p{margin:0 0 4px}.srch-v{font-weight:700;font-size:13px;color:var(--accent)}
-.srch-count{font-size:13px;color:var(--muted);margin:8px 0}
-.srch-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 
 .dialog .line.past{color:var(--muted)}
 .dialog .line.fresh{animation:vnIn .22s ease-out}
@@ -4699,25 +4696,15 @@ function searchState(sc) {
   const keys = searchSpots(sc).flatMap(sp => (sp.acts || []).map((a, i) => a.key ? sp.id + ':' + i : null)).filter(Boolean);
   return { seen: st.seen || [], acts: st.acts || [], done: keys.every(k => (st.acts || []).includes(k)), sel: C.srchSel && C.srchSel.scene === sc.id ? C.srchSel.id : null };
 }
-/* Encuadre fijo y vertical: se ve la franja de la ilustración centrada en search.focus (0–100); los objetos que quedan fuera no se usan */
-const SRCH_FRAME = 1, SRCH_IMG = 1.6;
-function searchSpots(sc) {
-  const f = (sc.search.focus ?? 50) / 100, half = SRCH_FRAME / SRCH_IMG / 2;
-  const lo = Math.max(0, Math.min(f - half, 1 - 2 * half)), hi = lo + 2 * half;
-  sc._srchLo = lo;
-  return sc.search.spots.filter(sp => sp.x / 100 > lo + 0.04 && sp.x / 100 < hi - 0.04);
-}
+/* La imagen se ve entera, con su proporción (search.ratio = ancho/alto; 1.6 por defecto, 0.8 para las pensadas en vertical) */
+function searchSpots(sc) { return sc.search.spots; }
 function searchArtHtml(sc, art, sr) {
-  const lo = sc._srchLo ?? 0;
-  const dots = searchSpots(sc).map(sp => `<button type="button" class="srch-spot${sr.seen.includes(sp.id) ? ' seen' : ''}${sr.sel === sp.id ? ' sel' : ''}" data-srch="${esc(sp.id)}" style="left:${sp.x}%;top:${sp.y}%" aria-label="${esc(sp.word[1])}"><i aria-hidden="true"></i></button>`).join('');
-  return `<figure class="scene-art srch-art"><div class="srch-pan" style="left:${(-lo * SRCH_IMG / SRCH_FRAME * 100).toFixed(2)}%"><img src="${esc(artSrc(art))}" alt="" decoding="async">${dots}</div></figure>`;
+  const dots = sc.search.spots.map(sp => `<button type="button" class="srch-spot${sr.seen.includes(sp.id) ? ' seen' : ''}${sr.sel === sp.id ? ' sel' : ''}" data-srch="${esc(sp.id)}" style="left:${sp.x}%;top:${sp.y}%" aria-label="${esc(sp.word[1])}"><i aria-hidden="true"></i></button>`).join('');
+  return `<figure class="scene-art srch-art" style="aspect-ratio:${sc.search.ratio || 1.6}"><img src="${esc(artSrc(art))}" alt="" decoding="async">${dots}</figure>`;
 }
 function searchPanelHtml(sc, sr) {
-  const spots = searchSpots(sc), n = spots.filter(sp => sr.seen.includes(sp.id)).length;
-  const sp = spots.find(x => x.id === sr.sel);
-  let html = `<p class="sub case-tip">${sr.done ? 'Has encontrado lo importante. Puedes seguir registrando o continuar.' : 'Registra el lugar: toca los puntos de la imagen para ver qué es cada cosa y qué puedes hacer con ella.'}</p>`;
-  html += `<p class="srch-count">${n} de ${spots.length} objetos vistos · <button type="button" class="btn-link" data-srch-list>${C.srchList ? 'Ocultar la lista' : 'Ver la lista'}</button></p>`;
-  if (C.srchList) html += `<div class="srch-list">${spots.map(x => `<button type="button" class="tense" data-srch="${esc(x.id)}" aria-pressed="${sr.sel === x.id}">${esc(x.word[1])}${sr.seen.includes(x.id) ? ' ✓' : ''}</button>`).join('')}</div>`;
+  const sp = sc.search.spots.find(x => x.id === sr.sel);
+  let html = sr.done ? '' : '<p class="srch-tip">Registra el lugar.</p>';
   if (sp) {
     const saved = S.saved[cl()] && S.saved[cl()].has(keyOf(sp.word[0], sp.word[1]));
     html += `<button type="button" class="srch-bg" data-srch-close aria-label="Cerrar" tabindex="-1"></button>
@@ -4750,8 +4737,11 @@ function sceneHtml(sc) {
   let html = sc.chapter ? `<div class="chapter"><p class="ch-title" ${cla()}>${esc(sc.chapter.title)}</p>${sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
   const art = sc.art || (c.art && c.art[sc.place]);
   const sr = sc.search && art ? searchState(sc) : null;
-  if (art) html += sr ? searchArtHtml(sc, art, sr) : `<figure class="scene-art"><img src="${esc(artSrc(art))}" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>`;
-  html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
+  if (sr) html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}` + searchArtHtml(sc, art, sr);
+  else {
+    if (art) html += `<figure class="scene-art"><img src="${esc(artSrc(art))}" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>`;
+    html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
+  }
   if (sr) {
     html += searchPanelHtml(sc, sr);
     if (!sr.done) return html;
@@ -5004,7 +4994,6 @@ $('#caseBox').addEventListener('click', e => {
   if (t.dataset.srchAct !== undefined && sc && sc.search) { const [id, i] = t.dataset.srchAct.split(':'); searchAct(sc, id, +i); renderCases(); return; }
   if (t.dataset.srchSay !== undefined && sc && sc.search) { const sp = sc.search.spots.find(x => x.id === t.dataset.srchSay); if (sp) speak(sp.word[0], false, cl()); return; }
   if (t.dataset.srchSave !== undefined && sc && sc.search) { const sp = sc.search.spots.find(x => x.id === t.dataset.srchSave); if (sp) { const L0 = S.lang; S.lang = cl(); toggleSave(sp.word[0], sp.word[1]).then(() => { S.lang = L0; renderCases(); }); } return; }
-  if (t.dataset.srchList !== undefined) { C.srchList = !C.srchList; renderCases(); return; }
   if (t.dataset.srchClose !== undefined) { C.srchSel = null; renderCases(); return; }
   if (t.dataset.cq !== undefined && sc) {
     const i = +t.dataset.cq, q = sc.questions[i];
