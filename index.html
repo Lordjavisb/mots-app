@@ -23,7 +23,12 @@
 #thFicheTitle:focus{outline:none}
 .scene-art img{display:block;width:100%;height:100%;object-fit:cover}
 /* Escenas para registrar */
-.srch-art{position:relative;aspect-ratio:16/10!important}
+.srch-art{position:relative;aspect-ratio:auto!important;height:min(54vh,400px);margin:0 -20px 4px!important;border-radius:0!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-shadow:none!important}
+.srch-art::-webkit-scrollbar{display:none}
+.srch-pan{position:relative;height:100%;aspect-ratio:16/10}
+.srch-pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.srch-hint{margin:0 0 10px;font-size:12px;color:var(--muted);text-align:center}
+@media (min-width:700px){.srch-art{margin:0 0 4px!important;border-radius:16px!important}}
 .srch-spot{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;min-width:44px;min-height:44px;transform:translate(-50%,-50%);border-radius:10px}
 .srch-spot:focus-visible{outline:2px solid #fff}
 .srch-spot i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,253,248,.85);box-shadow:0 0 0 3px rgba(255,253,248,.35),0 1px 4px rgba(0,0,0,.35);animation:srchPulse 2.4s ease-in-out infinite}
@@ -4693,7 +4698,7 @@ function searchState(sc) {
 }
 function searchArtHtml(sc, art, sr) {
   const dots = sc.search.spots.map(sp => `<button type="button" class="srch-spot${sr.seen.includes(sp.id) ? ' seen' : ''}${sr.sel === sp.id ? ' sel' : ''}" data-srch="${esc(sp.id)}" style="left:${sp.x + sp.w / 2}%;top:${sp.y + sp.h / 2}%;width:${sp.w}%;height:${sp.h}%" aria-label="${esc(sp.word[1])}"><i aria-hidden="true"></i></button>`).join('');
-  return `<figure class="scene-art srch-art"><img src="${esc(artSrc(art))}" alt="" decoding="async">${dots}</figure>`;
+  return `<figure class="scene-art srch-art"><div class="srch-pan"><img src="${esc(artSrc(art))}" alt="" decoding="async">${dots}</div></figure><p class="srch-hint">Desliza la imagen para recorrer todo el lugar.</p>`;
 }
 function searchPanelHtml(sc, sr) {
   const spots = sc.search.spots, n = spots.filter(sp => sr.seen.includes(sp.id)).length;
@@ -4943,6 +4948,12 @@ function renderCases() {
   const sc = curScene();
   if (!sc) { C.phase = 'premise'; renderCases(); return; }
   box.innerHTML = caseTop() + sceneHtml(sc);
+  const pan = box.querySelector('.srch-art');
+  if (pan) {
+    if (C.srchX && C.srchX.scene === sc.id) pan.scrollLeft = C.srchX.x;
+    else { pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; C.srchX = { scene: sc.id, x: pan.scrollLeft }; }
+    pan.addEventListener('scroll', () => { C.srchX = { scene: sc.id, x: pan.scrollLeft }; }, { passive: true });
+  }
   updateLessonReturn();
 }
 
