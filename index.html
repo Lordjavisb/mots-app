@@ -570,10 +570,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .lang-list li::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.55),transparent 60%)}
 .lang-list .lang-name{color:var(--lc)}
 
-.lang-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;column-gap:12px;row-gap:2px;width:100%;height:148px;padding:14px 2px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.lang-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;column-gap:12px;row-gap:2px;width:100%;height:96px;padding:14px 2px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
 .lang-row::before{content:'';position:absolute;left:-18px;top:18px;bottom:18px;width:4px;border-radius:0 3px 3px 0;background:transparent}
 .lang-last::before{background:var(--mark)}
-.lang-head{grid-column:1;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;min-height:46px}
+.lang-head{grid-column:1;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
+.lang-list .lang-soon{background:rgba(250,251,248,.55);box-shadow:none;border-style:dashed;border-color:rgba(27,35,51,.18)}
+.lang-soon .lang-row{height:64px;cursor:default}
+.lang-soon .lang-name{font-size:24px;color:var(--muted)}
+.lang-soon .lang-glyph{font-size:64px;color:var(--ink);opacity:.06}
+.lang-tag{grid-column:2;font:600 12px 'Archivo',sans-serif;color:var(--muted);background:rgba(27,35,51,.06);border-radius:999px;padding:4px 10px}
 .lang-name{font:600 36px/1.15 'Newsreader',Georgia,serif;letter-spacing:-.01em}
 .lang-name[lang="ar"]{font:700 36px/1.15 'Amiri',serif}
 .lang-rom{font:italic 400 15px 'Archivo',sans-serif;color:var(--muted)}
@@ -582,8 +587,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .lchip{white-space:nowrap;flex:none}
 .lchip{font:600 12px 'Archivo',sans-serif;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--lc);border:1px solid rgba(27,35,51,.08)}
 .lang-go{grid-column:2;grid-row:1/4;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--lc);color:#fff;box-shadow:0 3px 10px rgba(27,35,51,.18)}
-.lang-glyph{position:absolute;right:52px;top:50%;transform:translateY(-52%);font:600 120px/1 'Newsreader',Georgia,serif;color:var(--lc);opacity:.1;pointer-events:none}
-.lang-glyph[lang=ar]{font:700 124px/1 'Amiri',serif;transform:translateY(-62%)}
+.lang-glyph{position:absolute;right:52px;top:50%;transform:translateY(-52%);font:600 96px/1 'Newsreader',Georgia,serif;color:var(--lc);opacity:.1;pointer-events:none}
+.lang-glyph[lang=ar]{font:700 100px/1 'Amiri',serif;transform:translateY(-62%)}
 .lang-row:focus-visible,.words-door:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 .words-door{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;margin-top:28px;padding:16px 18px 16px 30px;background:var(--surface);border:0;border-radius:16px;box-shadow:var(--lift);color:var(--ink);text-align:left;cursor:pointer;font:inherit;overflow:hidden}
 .words-door::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;background:#D9534F;opacity:.55}
@@ -1777,7 +1782,7 @@ const modeOf = v => v === 'langs' ? 'langs' : v === 'home' || v === 'logros' || 
 function loadLast() { try { return JSON.parse(localStorage.getItem(LAST_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function saveLast(mode) {
   const l = loadLast();
-  l[S.lang] = { mode, at: Date.now() };
+  l[S.lang] = Object.assign(l[S.lang] || {}, { mode, at: Date.now() });
   try { localStorage.setItem(LAST_KEY, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ }
 }
 const NAV_ICONS = {
@@ -1850,33 +1855,24 @@ function agoText(t) {
   const days = Math.floor((Date.now() - t) / 864e5);
   return days <= 0 ? 'Practicado hoy.' : days === 1 ? 'Practicado ayer.' : `Practicado hace ${days} días.`;
 }
+/* Orden: primero el idioma en el que hiciste algo por última vez (entrar a estudiar o investigar, o ganar XP) */
+const langAct = l => l ? Math.max(l.at || 0, l.did || 0) : 0;
+const LANGS_SOON = [{ code: 'pt', name: 'Português', glyph: 'ã' }, { code: 'en', name: 'English', glyph: 'W' }];
 function renderLangs() {
   const last = loadLast();
-  const codes = Object.keys(LANG_UI).sort((a, b) => ((last[b] || {}).at || 0) - ((last[a] || {}).at || 0));
+  const codes = Object.keys(LANG_UI).sort((a, b) => langAct(last[b]) - langAct(last[a]));
+  const go = '<span class="lang-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></span>';
   const rows = codes.map((code, i) => {
-    const u = LANG_UI[code], l = last[code];
-    const bits = [];
-    const nc = langCaseCount(code), nl = lessonsDone(code), nw = S.saved[code] ? S.saved[code].size : 0;
-    if (u.cases && nc) bits.push(`${nc} ${nc === 1 ? 'caso' : 'casos'}`);
-    if (nl) bits.push(`${nl} ${nl === 1 ? 'lección' : 'lecciones'}`);
-    let lv = null;
-    try { lv = localStorage.getItem(code === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + code); } catch (e) { lv = null; }
-    const r = (u.rom || {})[arKey(u.name)];
-    return `<li style="--tint:${u.tint || 'var(--surface)'};--lc:${LANGS[code] ? LANGS[code].accent : 'var(--pen)'}"><button type="button" class="lang-row${i === 0 && l ? ' lang-last' : ''}" data-pick="${code}">
+    const u = LANG_UI[code], r = (u.rom || {})[arKey(u.name)];
+    return `<li style="--tint:${u.tint || 'var(--surface)'};--lc:${LANGS[code] ? LANGS[code].accent : 'var(--pen)'}"><button type="button" class="lang-row${i === 0 && langAct(last[code]) ? ' lang-last' : ''}" data-pick="${code}">
         <span class="lang-glyph" aria-hidden="true" lang="${code}">${esc(u.glyph || u.name.charAt(0))}</span>
         <span class="lang-head"><span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span>${r && pref('rom') ? `<span class="lang-rom" lang="${code}-Latn">${esc(r)}</span>` : ''}</span>
-        <span class="lang-meta">${esc(agoText(l && l.at))}</span>
-        <span class="lang-chips">${bits.map(b => `<span class="lchip">${esc(b)}</span>`).join('')}${nw ? `<span class="lchip">${nw} ${nw === 1 ? 'palabra' : 'palabras'}</span>` : ''}</span>
-        <span class="lang-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></span>
-      </button></li>`;
-  }).join('');
-  const counts = Object.keys(LANG_UI).map(c => ({ c, n: S.saved[c] ? S.saved[c].size : 0 })).filter(x => x.n);
-  const total = counts.reduce((a, x) => a + x.n, 0);
-  $('#langsBox').innerHTML = `<ul class="lang-list">${rows}</ul>
-    <button type="button" class="words-door" data-pick="words">
-      <span class="wd-title">Mi libreta de palabras</span>
-      <span class="wd-sub">${total ? counts.map(x => `${x.n} en ${x.c === 'fr' ? 'francés' : x.c === 'ar' ? 'árabe' : x.c}`).join(' y ') : 'Aún no has guardado ninguna palabra.'}</span>
-    </button>`;
+        ${go}</button></li>`;
+  }).join('') + LANGS_SOON.map(x => `<li class="lang-soon"><div class="lang-row" aria-disabled="true">
+        <span class="lang-glyph" aria-hidden="true">${x.glyph}</span>
+        <span class="lang-head"><span class="lang-name" lang="${x.code}">${x.name}</span></span>
+        <span class="lang-tag">Próximamente</span></div></li>`).join('');
+  $('#langsBox').innerHTML = `<ul class="lang-list">${rows}</ul>`;
 }
 $('#aboutOpen').addEventListener('click', () => $('#about').showModal());
 $('#celOk').addEventListener('click', () => $('#celebrate').close());
@@ -2497,6 +2493,7 @@ const dayStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '
    Los juegos tienen un tope diario para que no sustituyan a las lecciones */
 const GAME_XP_DAY = 60;
 function awardXp(xp, src) {
+  try { const l = loadLast(); l[S.lang] = Object.assign(l[S.lang] || {}, { did: Date.now() }); localStorage.setItem(LAST_KEY, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ }
   const p = loadProgress(), today = dayStr(new Date());
   let capped = false;
   if (src === 'game') {
