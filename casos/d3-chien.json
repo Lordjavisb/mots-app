@@ -2,9 +2,9 @@
   "id": "d3-chien",
   "level": "A1",
   "district": "tete-dor",
-  "role": "detective",
+  "role": "periodista",
   "title": "Le chien de la roseraie",
-  "premise": "Tu primer día en la Agence Morel, una pequeña agencia de detectives de Lyon. Biscotte, la perrita de una vecina mayor, se ha perdido esta mañana en el parque de la Tête d'Or. Parece un encargo sencillo, pero esta semana en el parque desaparecen más cosas que perros: bolsos, carteras, móviles. Y el parque cierra a las siete.",
+  "premise": "Tu primera semana en Le Courrier de Lyon. Una lectora mayor, Mme Roux, ha llamado a la redacción: Biscotte, su perrita, se ha perdido esta mañana en el parque de la Tête d'Or. Hélène te manda a escribir una nota breve, pero esta semana en el parque desaparecen más cosas que perros: bolsos, carteras, móviles. Y el parque cierra a las siete.",
   "grammarTags": [
     "presentations",
     "couleurs",
@@ -16,23 +16,14 @@
   "compose": [
     "s8"
   ],
-  "labels": {
-    "kicker": "Agence Morel, rapport pour Mme Roux",
-    "headline": "Conclusión del informe",
-    "facts": "¿Qué pones en el informe para Mme Roux?",
-    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado.",
-    "button": "Entregar el informe",
-    "done": "Entregado",
-    "published": "Tu informe"
-  },
   "characters": {
-    "simone": {
-      "name": "Simone Morel",
-      "role": "Directora de la Agence Morel",
+    "helene": {
+      "name": "Hélène Dumas",
+      "role": "Jefa de la sección local",
       "register": "tu",
       "voice": {
-        "rate": 0.9,
-        "pitch": 0.95,
+        "rate": 1.05,
+        "pitch": 1.05,
         "voice": 0
       }
     },
@@ -122,20 +113,20 @@
   "scenes": [
     {
       "id": "s1",
-      "place": "Agence Morel, quai de Serbie",
+      "place": "La rédaction",
       "kind": "dialogue",
-      "intro": "Lunes, 14:00. Una oficina pequeña, dos mesas y un mapa de Lyon en la pared. Simone Morel te da la mano.",
+      "intro": "Lunes, 14:00. La redacción de Le Courrier: mesas llenas de papeles y un mapa de Lyon en la pared. Hélène Dumas te da la mano.",
       "lines": [
         {
-          "who": "simone",
-          "fr": "Bonjour ! Je m'appelle Simone. Bienvenue à l'agence."
+          "who": "helene",
+          "fr": "Bonjour ! Je m'appelle Hélène. Bienvenue au journal."
         },
         {
-          "who": "simone",
-          "fr": "Aujourd'hui, une dame a perdu son chien au parc de la Tête d'Or."
+          "who": "helene",
+          "fr": "Aujourd'hui, une lectrice a perdu son chien au parc de la Tête d'Or."
         },
         {
-          "who": "simone",
+          "who": "helene",
           "fr": "Attention : cette semaine, il y a des voleurs dans le parc. Va voir Mme Roux, elle t'attend devant le lac."
         }
       ],
@@ -148,15 +139,15 @@
           "Son chat",
           "Son vélo"
         ],
-        "hint": "Escucha la segunda frase de Simone.",
-        "explain": "«Une dame a perdu son chien»: ha perdido a su perro. Y Simone avisa: esta semana hay ladrones (voleurs) en el parque.",
+        "hint": "Escucha la segunda frase de Hélène.",
+        "explain": "«Une lectrice a perdu son chien»: una lectora ha perdido a su perro. Y Hélène avisa: esta semana hay ladrones (voleurs) en el parque.",
         "tags": [
           "vocabulaire"
         ],
-        "onFail": "Simone sonríe: «Un chien. Ouaf, ouaf !».",
+        "onFail": "Hélène sonríe: «Un chien. Ouaf, ouaf !».",
         "next": "s2"
       },
-      "art": "agence"
+      "art": "redaction"
     },
     {
       "id": "s2",
@@ -265,7 +256,7 @@
       "lines": [
         {
           "who": "leo",
-          "fr": "Salut ! Tu es détective ? Pour de vrai ?"
+          "fr": "Salut ! Tu es journaliste ? Pour de vrai ?"
         },
         {
           "who": "leo",
@@ -453,12 +444,12 @@
     },
     {
       "id": "s7",
-      "place": "Parc de la Tête d'Or, au téléphone avec Simone",
+      "place": "Parc de la Tête d'Or, au téléphone avec Hélène",
       "kind": "task",
-      "intro": "Llamas a Simone. «Avant de courir partout, on réfléchit. Dis-moi ce que tu sais».",
+      "intro": "Llamas a Hélène. «Avant d'écrire, on réfléchit. Dis-moi ce que tu sais».",
       "gate": {
         "type": "board",
-        "prompt": "Completa el tablero con Simone.",
+        "prompt": "Completa el tablero con Hélène.",
         "slots": [
           {
             "label": "Biscotte a un collier…",
@@ -502,17 +493,17 @@
         "tags": [
           "deduction"
         ],
-        "onFail": "Simone corrige contigo cada casilla, despacio.",
+        "onFail": "Hélène corrige contigo cada casilla, despacio.",
         "next": "s7p"
       },
       "art": "parc-lac"
     },
     {
       "id": "s7p",
-      "place": "Parc de la Tête d'Or, au téléphone avec Simone",
+      "place": "Parc de la Tête d'Or, au téléphone avec Hélène",
       "kind": "task",
       "art": "parc-lac",
-      "intro": "Simone sigue al teléfono. «Bon. Le chien de Léo, on l'oublie ? Dis-moi tes deux indices.»",
+      "intro": "Hélène sigue al teléfono. «Bon. Le chien de Léo, on l'oublie ? Dis-moi tes deux indices.»",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -529,7 +520,7 @@
         ],
         "hint": "Una pista descarta al perro de Léo; otra dice hacia dónde corrió Biscotte.",
         "explain": "El perro que se fue con el señor llevaba collar rojo, así que no era Biscotte; y Josette la vio correr hacia la rosaleda. La hora o su afición por las bicis no dicen adónde fue.",
-        "onFail": "Simone te ayuda: «Le chien de Léo a un collier rouge… Et Josette, qu'est-ce qu'elle a vu ?»",
+        "onFail": "Hélène te ayuda: «Le chien de Léo a un collier rouge… Et Josette, qu'est-ce qu'elle a vu ?»",
         "tags": [
           "deduction"
         ],
@@ -562,7 +553,7 @@
       "gate": {
         "type": "order",
         "kicker": "Redacción",
-        "prompt": "Ordena la frase para tu informe.",
+        "prompt": "Ordena la frase para tu noticia.",
         "answer": "Biscotte est à côté d'un sac noir.",
         "hint": "Sujeto + verbo + dónde.",
         "explain": "Sujeto («Biscotte»), verbo («est») y lugar («à côté d'un sac noir»): al lado de una bolsa negra. Dentro hay seis carteras que no son de nadie de aquí.",
@@ -717,9 +708,9 @@
     },
     {
       "id": "s9",
-      "place": "Agence Morel, 18 h",
+      "place": "La rédaction, 18 h",
       "kind": "article",
-      "intro": "Biscotte duerme en brazos de Mme Roux. La policía se ha llevado la bolsa negra. Solo te falta el informe.",
+      "intro": "Biscotte duerme en brazos de Mme Roux. La policía se ha llevado la bolsa negra. Solo te falta escribir la noticia.",
       "headline": {
         "answer": "Biscotte a trouvé un sac volé",
         "tiles": [
@@ -762,14 +753,14 @@
         }
       ],
       "next": "end",
-      "art": "agence"
+      "art": "redaction"
     }
   ],
   "ending": {
     "base": "Mme Roux abraza a Biscotte, que no deja de mover la cola. En la bolsa negra la policía encuentra seis carteras robadas esa semana; dos vecinas recuperan sus documentos.",
-    "discreet": "El informe no dice nada del hijo. Mme Roux te trae una caja de bombones de la place Bellecour: «Il ne saura rien. Merci.»",
-    "indiscreet": "El informe hablaba del hijo. Mme Roux se lo enseña a la policía y alguien se lo cuenta a él. El domingo, el hijo aparece en su casa con folletos de residencias.",
-    "rumour": "Además, el informe acusaba al guarda. No estaba demostrado. Una semana después detienen al verdadero ladrón, un repartidor en bici, y M. Petit deja de saludarte.",
+    "discreet": "La noticia no dice nada del hijo. Mme Roux pasa por la redacción con una caja de bombones de la place Bellecour: «Il ne saura rien. Merci.»",
+    "indiscreet": "La noticia hablaba del hijo. Él la lee en el periódico, y el domingo aparece en casa de su madre con folletos de residencias.",
+    "rumour": "Además, la noticia acusaba al guarda. No estaba demostrado. Una semana después detienen al verdadero ladrón, un repartidor en bici; el periódico tiene que publicar una rectificación y M. Petit deja de saludarte.",
     "ifClue": {
       "pas-biscotte": "Gracias a que descartaste el perro de Léo, no perdiste la tarde siguiendo a un señor que solo paseaba a su perro."
     }

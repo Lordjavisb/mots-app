@@ -4,7 +4,7 @@
   "district": "fourviere",
   "role": "detective",
   "title": "Le violon de Fourvière",
-  "premise": "Les Nuits de Fourvière, el festival de verano de Lyon, celebra sus conciertos en el teatro romano de la colina. El domingo por la noche, durante el concierto, alguien se llevó de su camerino el violín italiano de la solista Clara Ferrand, valorado en dos millones de euros. La cerradura está intacta. El miércoles Clara debe volver a tocar, y el festival encarga a la Agence Morel un informe discreto. Tienes tres días, y alrededor de Clara todo el mundo parece tener algo que esconder.",
+  "premise": "Tus reportajes en Le Courrier han llamado la atención de Simone Morel, que dirige una pequeña agencia de detectives en el quai de Serbie. Sin dejar el periódico, empiezas a trabajar para ella. Primer encargo: Les Nuits de Fourvière, el festival de verano de Lyon, celebra sus conciertos en el teatro romano de la colina. El domingo por la noche, durante el concierto, alguien se llevó de su camerino el violín italiano de la solista Clara Ferrand, valorado en dos millones de euros. La cerradura está intacta. El miércoles Clara debe volver a tocar, y el festival encarga a la agencia un informe discreto. Tienes tres días, y alrededor de Clara todo el mundo parece tener algo que esconder.",
   "grammarTags": [
     "questions",
     "passe-compose",
@@ -167,8 +167,12 @@
       },
       "place": "Agence Morel, quai de Serbie",
       "kind": "dialogue",
-      "intro": "Lunes, 9:15. Simone deja el periódico sobre tu mesa: en portada, una foto del teatro romano iluminado.",
+      "intro": "Lunes, 9:15. Tu primer día en la Agence Morel. Simone deja el periódico sobre tu mesa: en portada, una foto del teatro romano iluminado.",
       "lines": [
+        {
+          "who": "simone",
+          "fr": "Bienvenue à l'agence. Ici, on n'écrit pas pour les lecteurs : on écrit pour le client."
+        },
         {
           "who": "simone",
           "fr": "Hier soir, aux Nuits de Fourvière, on a volé le violon de Clara Ferrand. Un violon italien de 1742."

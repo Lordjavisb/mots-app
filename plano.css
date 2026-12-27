@@ -62,7 +62,7 @@ button.pl-pin .pl-dot::before{content:'';position:absolute;inset:-7px;border-rad
 
 .pl-rom{display:block;margin-top:-4px;padding-bottom:3px;font:italic 400 11px/1.2 'Archivo',sans-serif;color:var(--muted);text-align:center}
 .pl-hrom{font:italic 400 14px 'Archivo',sans-serif;color:var(--muted);margin-left:6px}.pl-krom{font:italic 400 12px 'Archivo',sans-serif;opacity:.8}
-.pl-strip.pl-mini{height:140px;margin:0 0 8px;border-radius:12px;box-shadow:none;border:1px solid var(--line)}
+.pl-strip.pl-mini{height:150px;margin:0 0 8px;border-radius:12px;box-shadow:none;border:1px solid var(--line)}
 .pl-mini .pl-cta{padding:5px;font-size:0;gap:0;right:6px;bottom:6px}.pl-mini::after{background:linear-gradient(0deg,rgba(60,45,25,.10),transparent 30%)}
 .pl-mini .pl-pin:not(.pl-cur) .pl-name{display:none}
 .pl-mini .pl-mini-tag{position:absolute;right:8px;bottom:6px;z-index:2;font:600 11px 'Archivo',sans-serif;background:rgba(255,253,248,.9);border-radius:999px;padding:2px 8px;color:var(--ink)}

@@ -2,9 +2,9 @@
   "id": "d1-horloge",
   "level": "A2",
   "district": "brotteaux",
-  "role": "detective",
+  "role": "periodista",
   "title": "L'horloge de la rue Vendôme",
-  "premise": "Además del periódico, haces horas en la Agence Morel, una pequeña agencia de detectives privados de Lyon. Una anticuaria de Les Brotteaux ha llegado por la mañana y su reloj más valioso, herencia de su padre, ya no estaba. No hay cerradura forzada y solo dos personas tienen llaves: ella y el aprendiz al que trata como a un hijo. Antes de llamar al seguro, quiere saber qué ha pasado.",
+  "premise": "En Le Courrier te toca una historia de barrio en Les Brotteaux. Una anticuaria ha llegado por la mañana y su reloj más valioso, herencia de su padre, ya no estaba. No hay cerradura forzada y solo dos personas tienen llaves: ella y el aprendiz al que trata como a un hijo. Ha llamado al periódico porque nadie le hace caso: antes de llamar al seguro, quiere saber qué ha pasado.",
   "grammarTags": [
     "passe-compose",
     "imparfait",
@@ -12,22 +12,14 @@
     "description"
   ],
   "start": "s1",
-  "labels": {
-    "kicker": "Agence Morel, rapport pour Mme Vial",
-    "headline": "Conclusión del informe",
-    "facts": "¿Qué incluyes en el informe para la clienta?",
-    "factsHelp": "Toca para incluir o quitar. Escribe solo lo que hayas comprobado.",
-    "button": "Entregar el informe",
-    "done": "Entregado"
-  },
   "characters": {
-    "simone": {
-      "name": "Simone Morel",
-      "role": "Directora de la Agence Morel",
+    "helene": {
+      "name": "Hélène Dumas",
+      "role": "Jefa de la sección local",
       "register": "tu",
       "voice": {
-        "rate": 1.0,
-        "pitch": 0.95,
+        "rate": 1.05,
+        "pitch": 1.05,
         "voice": 0
       }
     },
@@ -75,20 +67,20 @@
   "scenes": [
     {
       "id": "s1",
-      "place": "Agence Morel, quai de Serbie",
+      "place": "La rédaction",
       "kind": "dialogue",
-      "intro": "Jueves, 9:40. Una oficina pequeña con vistas al Ródano. Simone Morel cuelga el teléfono y te tiende una tarjeta.",
+      "intro": "Jueves, 9:40. La redacción, con vistas al Ródano. Hélène Dumas cuelga el teléfono y te tiende una nota.",
       "lines": [
         {
-          "who": "simone",
-          "fr": "Une cliente, Mme Vial. Elle est antiquaire, rue Vendôme."
+          "who": "helene",
+          "fr": "Une lectrice, Mme Vial. Elle est antiquaire, rue Vendôme."
         },
         {
-          "who": "simone",
+          "who": "helene",
           "fr": "Une horloge ancienne a disparu de sa boutique cette nuit. Il n'y a pas d'effraction."
         },
         {
-          "who": "simone",
+          "who": "helene",
           "fr": "Elle veut savoir qui l'a prise avant d'appeler son assurance. Tu y vas, et tu fais attention à ce que les gens disent… et à ce qu'ils ne disent pas."
         }
       ],
@@ -102,14 +94,14 @@
           "Quand son assurance va la payer"
         ],
         "hint": "Busca el verbo «savoir»: «elle veut savoir qui…».",
-        "explain": "«Elle veut savoir qui l'a prise»: la clienta quiere saber quién se llevó el reloj antes de llamar al seguro. «L'» es el reloj (l'horloge, femenino).",
+        "explain": "«Elle veut savoir qui l'a prise»: la lectora quiere saber quién se llevó el reloj antes de llamar al seguro. «L'» es el reloj (l'horloge, femenino).",
         "tags": [
           "pronoms"
         ],
-        "onFail": "Simone repite sin impacientarse: «Qui a pris l'horloge. C'est tout ce qu'elle veut savoir».",
+        "onFail": "Hélène repite sin impacientarse: «Qui a pris l'horloge. C'est tout ce qu'elle veut savoir».",
         "next": "s2"
       },
-      "art": "agence"
+      "art": "redaction"
     },
     {
       "id": "s2",
@@ -614,7 +606,7 @@
       "place": "Horlogerie Bouvier",
       "kind": "task",
       "art": "horlogerie",
-      "intro": "Antes de llamar a Simone, repasas tu Carnet. Acusar a Théo sin pruebas sería muy grave; acusarlo con ellas, también lo es para Mme Vial.",
+      "intro": "Antes de llamar a Hélène, repasas tu Carnet. Acusar a Théo sin pruebas sería muy grave; acusarlo con ellas, también lo es para Mme Vial.",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -633,7 +625,7 @@
         ],
         "hint": "Quién sacó el reloj y qué hizo con él.",
         "explain": "A las 7:30 un joven metió el reloj en la furgoneta de Bouvier, y Bouvier dice que Théo se lo vendió. La deuda explica el porqué, y las llaves o las dudas apuntan a él, pero no prueban la venta.",
-        "onFail": "Simone: «Qui l'a sortie, et où est-elle allée ? Le reste, ce sont des raisons, pas des preuves.»",
+        "onFail": "Hélène: «Qui l'a sortie, et où est-elle allée ? Le reste, ce sont des raisons, pas des preuves.»",
         "tags": [
           "deduction"
         ],
@@ -642,9 +634,9 @@
     },
     {
       "id": "s7",
-      "place": "Agence Morel, 13 h",
+      "place": "La rédaction, 13 h",
       "kind": "article",
-      "intro": "Simone quiere el informe para la clienta antes de las dos. Solo lo comprobado. Y piensa en lo que Mme Vial necesita saber… y en lo que no.",
+      "intro": "Hélène quiere la noticia antes de las dos. Solo lo comprobado. Y piensa en lo que Mme Vial necesita leer en el periódico… y en lo que no.",
       "headline": {
         "answer": "Théo a vendu l'horloge à un horloger",
         "tiles": [
@@ -683,7 +675,7 @@
         }
       ],
       "next": "end",
-      "art": "agence"
+      "art": "redaction"
     }
   ],
   "clues": {
@@ -726,9 +718,9 @@
   },
   "ending": {
     "base": "M. Bouvier devuelve el reloj esa misma tarde, en su furgoneta blanca, sin mirar a nadie a los ojos. Mme Vial lo vuelve a colocar junto a la ventana y se queda mucho rato mirándolo.",
-    "discreet": "El informe no habla de Marco. Mme Vial despide a Théo, pero no lo denuncia. Una semana después, Simone te enseña una nota sin firma que alguien ha dejado en el buzón de la agencia: «Merci de ne pas avoir parlé de lui.»",
-    "indiscreet": "El informe hablaba de la deuda con Marco. Mme Vial, asustada, lo cuenta en la comisaría, y el nombre corre por el barrio. Dos días después, Théo aparece con la cara amoratada. No vuelve a la rue Vendôme.",
-    "rumour": "Además, el informe culpaba a los transportistas del martes. Déménagements Rhône Express amenaza con denunciar a la agencia, y Simone tiene que disculparse por teléfono: «Une hypothèse n'est pas une preuve».",
+    "discreet": "La noticia no habla de Marco. Mme Vial despide a Théo, pero no lo denuncia. Una semana después, Hélène te enseña una nota sin firma que alguien ha dejado en el buzón del periódico: «Merci de ne pas avoir parlé de lui.»",
+    "indiscreet": "La noticia hablaba de la deuda con Marco. El nombre corre por el barrio. Dos días después, Théo aparece con la cara amoratada. No vuelve a la rue Vendôme.",
+    "rumour": "Además, la noticia culpaba a los transportistas del martes. Déménagements Rhône Express amenaza con denunciar al periódico, y Hélène tiene que publicar una rectificación: «Une hypothèse n'est pas une preuve».",
     "ifClue": {}
   },
   "rewards": {
@@ -804,8 +796,8 @@
         "dudar"
       ],
       [
-        "le rapport",
-        "el informe"
+        "l’article",
+        "el artículo"
       ],
       [
         "vendre",
