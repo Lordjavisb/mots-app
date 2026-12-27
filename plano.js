@@ -195,13 +195,13 @@ const Plano = (() => {
     const z = zonesNow.find(q => q.d.id === id); if (!z) return;
     M.sel = id;
     const card = M.el.querySelector('.pl-card'); card.innerHTML = `<button type="button" class="pl-x" data-pl="unsel" aria-label="Cerrar la ficha">✕</button><div class="pl-cases${z.cs.length > 1 ? ' many' : ''}">${cardHtml(z)}</div>`;
-    card.hidden = false; void card.offsetHeight; card.classList.add('on');
+    card.hidden = false; void card.offsetHeight; card.classList.add('on'); M.el.classList.add('has-sel');
     M.el.querySelectorAll('.pl-pin').forEach(p => p.classList.toggle('pl-sel', p.dataset.z === id));
     const v = view(), s = M.fit * 2.1, room = Math.max(120, v.clientHeight - card.offsetHeight);
     flyTo(s, v.clientWidth / 2 - z.p[0] * s, room * .5 - z.p[1] * s);
   }
   function unselect() {
-    if (!M.sel) return; M.sel = null;
+    if (!M.sel) return; M.sel = null; M.el.classList.remove('has-sel');
     const card = M.el.querySelector('.pl-card'); card.classList.remove('on'); setTimeout(() => { if (!M.sel) card.hidden = true; }, 260);
     M.el.querySelectorAll('.pl-sel').forEach(p => p.classList.remove('pl-sel'));
     fitView(true);
@@ -236,6 +236,7 @@ const Plano = (() => {
   /* La barra de estado toma el color del plano mientras está abierto */
   function tint(on) { const m = document.querySelector('meta[name=theme-color]'); if (!m) return; if (on) { M.tc = m.content; m.content = '#ECE5D8'; } else if (M.tc) { m.content = M.tc; M.tc = null; } }
   async function open() {
+    if (M.embed) unmountHome();
     if (M.open) return; M.open = true;
     let img; try { img = await loadImg(def().img); } catch (e) { M.open = false; showToast('No se ha podido cargar el plano. Comprueba la conexión.'); return; }
     zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null;
@@ -250,7 +251,7 @@ const Plano = (() => {
     if (!calm() && M.canvas.animate) unfold(() => { if (M.el) draw(true); });
   }
   function close(fromHistory) {
-    if (!M.open || !M.el) return;
+    if (!M.open || !M.el || M.embed) return;
     const el = M.el; M.open = false; M.el = null; M.sel = null; M.canvas.width = M.canvas.height = 0; M.canvas = null; tint(false); cancelAnimationFrame(anim);
     document.documentElement.classList.remove('pl-lockscroll');
     el.classList.add('out'); setTimeout(() => el.remove(), calm() ? 0 : 200);
@@ -283,12 +284,37 @@ const Plano = (() => {
     v.addEventListener('wheel', e => { e.preventDefault(); const r = v.getBoundingClientRect(); zoomAt(M.s * Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top); draw(); }, { passive: false });
   }
 
+  /* Prueba de inicio: el plano ocupa toda la pantalla del despacho, sin cabecera ni animación de despliegue */
+  async function mountHome(host) {
+    if (M.open && !M.embed) return;
+    if (M.embed) unmountHome();
+    M.open = true; M.embed = true; const tok = M.tok = (M.tok || 0) + 1;
+    let img; try { img = await loadImg(def().img); } catch (e) { if (tok === M.tok) M.open = M.embed = false; return; }
+    if (tok !== M.tok) return;
+    if (!host.isConnected || !M.embed) { M.open = M.embed = false; return; }
+    zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null;
+    const el = M.el = document.createElement('div'); el.className = 'pl-full pl-embed';
+    el.innerHTML = `<div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div></div>
+      <section class="pl-card" hidden></section><section class="pl-listbox" hidden></section>`;
+    host.replaceChildren(el); gestures(view()); fitView();
+    const c = zonesNow.find(z => z.cur), v = view();
+    if (c) { const s2 = M.fit * 1.2; Object.assign(M, { s: s2, x: v.clientWidth / 2 - c.p[0] * s2, y: (v.clientHeight - 190) * .5 - c.p[1] * s2 }); draw(true); }
+  }
+  function unmountHome() {
+    if (!M.embed) return; M.tok = (M.tok || 0) + 1;
+    cancelAnimationFrame(anim); M.open = M.embed = false; M.sel = null;
+    if (M.el) M.el.remove(); M.el = null;
+    if (M.canvas) { M.canvas.width = M.canvas.height = 0; M.canvas = null; }
+  }
+  function showList() { if (!M.el) return; if (M.sel) unselect(); const lb = M.el.querySelector('.pl-listbox'); lb.innerHTML = listHtml(); lb.hidden = false; void lb.offsetHeight; lb.classList.add('on'); }
+  function focusZone(id) { if (M.el) select(id); }
+
   document.addEventListener('click', e => {
     if (e.target.closest('.pl-strip')) { open(); return; }
     if (!M.el || !M.el.contains(e.target)) return;
-    const c = e.target.closest('[data-plcase]'); if (c) { const id = c.dataset.plcase; close(); openCase(id); return; }
+    const c = e.target.closest('[data-plcase]'); if (c) { const id = c.dataset.plcase; close(); if (M.embed) enterInv('case'); openCase(id); return; }
     const lz = e.target.closest('[data-plz]'); if (lz) { const lb = M.el.querySelector('.pl-listbox'); lb.classList.remove('on'); lb.hidden = true; select(lz.dataset.plz); return; }
-    const q = e.target.closest('[data-pltrain]'); if (q) { const lv = q.dataset.pltrain; close(); goTraining(lv); return; }
+    const q = e.target.closest('[data-pltrain]'); if (q) { const lv = q.dataset.pltrain; close(); unmountHome(); goTraining(lv); return; }
     const b = e.target.closest('[data-pl]'); if (!b) return;
     if (b.dataset.pl === 'close') close();
     if (b.dataset.pl === 'list') { if (M.sel) unselect(); const lb = M.el.querySelector('.pl-listbox'); lb.innerHTML = listHtml(); lb.hidden = false; void lb.offsetHeight; lb.classList.add('on'); }
@@ -300,7 +326,8 @@ const Plano = (() => {
   addEventListener('popstate', () => { if (M.open && !(history.state && history.state.sheet === 'plano')) close(true); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && M.el) { if (M.sel) unselect(); else close(); } });
   addEventListener('resize', () => { if (M.el) { fitView(); if (M.sel) select(M.sel); } else mountStrip(); });
-  return { stripHtml, mountStrip, open, close };
+  const redraw = () => { if (M.el && M.embed) draw(true); };
+  return { stripHtml, mountStrip, open, close, redraw, mountHome, unmountHome, showList, focusZone };
 })();
 /* Si la app se restauró en la pestaña Plan antes de cargar este archivo, se vuelve a pintar */
 if (typeof C !== 'undefined' && C.index && C.tab === 'plan' && !document.getElementById('plStrip')) renderCases();

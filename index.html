@@ -1031,6 +1031,39 @@ body[data-gm] #view-games>h2{display:none}
 .pf.right{border:2px solid #2F7A50;background:#DCEFE3}.pf.wrong{border:2px solid var(--red);background:#F8DED9}
 .opts.intruder{display:grid;grid-template-columns:1fr;gap:8px}
 .opts.intruder .opt{border-style:dashed}
+
+/* ---------- Prueba: despacho con el plano a pantalla completa ---------- */
+body.home2[data-view=home]::before{display:none}
+html:has(body.home2[data-view=home]){background:#ECE5D8}
+body.home2[data-view=home] .modebar{position:relative;z-index:20}
+html body.home2[data-view=home] .home-link{color:var(--accent);text-shadow:none}
+body.home2[data-view=home] .app{padding-bottom:0}
+.hm2-map{position:fixed;inset:0;z-index:0;background:#ECE5D8}
+.hm2-map .pl-embed{position:absolute;inset:0;padding-top:0;animation:none;z-index:auto}
+.hm2::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 92px);z-index:1;pointer-events:none;background:linear-gradient(#ECE5D8 35%,rgba(236,229,216,0))}
+.hm2-note{position:fixed;z-index:3;left:14px;top:calc(max(20px,env(safe-area-inset-top)) + 66px);transform:rotate(-3deg);display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px 10px;border:0;background:#F7DE6A;color:#3A2E12;box-shadow:0 6px 14px rgba(60,45,20,.28);font:inherit;cursor:pointer}
+.hm2-note b{display:flex;align-items:center;gap:4px;font:700 20px/1 'Newsreader',Georgia,serif}.hm2-note b svg{width:16px;height:16px}
+.hm2-note small{font:600 12px 'Archivo',sans-serif;opacity:.8}
+.hm2-sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:560px;margin:0 auto;height:min(86dvh,760px);overflow:hidden;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(27,35,51,.22);padding:0 18px calc(18px + env(safe-area-inset-bottom));transition:transform .32s cubic-bezier(.2,.8,.3,1);touch-action:none;will-change:transform}
+.hm2-sheet.open{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+.hm2:has(.has-sel) .hm2-sheet,.hm2:has(.pl-listbox.on) .hm2-sheet{transform:translateY(105%)!important}
+.hm2:has(.has-sel) .hm2-note{opacity:0;pointer-events:none}
+.hm2-grab{display:flex;justify-content:center;padding:10px 0 8px;cursor:grab}.hm2-grab i{width:40px;height:5px;border-radius:3px;background:var(--hair2)}
+.hm2-peek{padding-bottom:12px}
+.hm2-case{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.hm2-ic{flex:none;width:42px;height:42px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:#F5D63B;color:var(--ink);box-shadow:0 2px 6px rgba(40,30,15,.25);cursor:pointer}
+.hm2-ct{flex:1;min-width:0}
+.hm2-kick{margin:0;font:500 13px/1.4 'Archivo',sans-serif;color:var(--muted)}
+.hm2-title{margin:1px 0 0;font:600 24px/1.15 'Newsreader',Georgia,serif}.hm2-title[lang=ar]{font:700 26px/1.5 'Amiri',serif}
+.hm2-peek .btn-primary{width:100%}
+.hm2-mid{padding-top:4px;border-top:1px solid var(--hair)}
+.hm2-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
+.hm2-count{font:500 14px 'Archivo',sans-serif;color:var(--muted)}
+.hm2-chip{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--hair2);border-radius:999px;background:none;color:var(--ink);font:600 13.5px 'Archivo',sans-serif;cursor:pointer}
+.hm2-alt{display:block;padding:2px 0 10px;min-height:0;text-align:left}
+.hm2-mid .continue-card{margin-top:6px}
+.hm2-full .stack-label{margin-top:14px}
+.hm2-try{text-align:center;margin:14px 0 0}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -1776,6 +1809,7 @@ function setLang(code) {
   if (typeof renderNav === 'function' && S.view) { renderNav(); if (S.view === 'home') renderHome(); }
 }
 function setView(v) {
+  if (v !== 'home' && typeof Plano !== 'undefined' && Plano.unmountHome) Plano.unmountHome();
   closeWordPop();
   closeTheory();
   if (v === 'cases' && !ui().cases) v = 'home';
@@ -2074,6 +2108,9 @@ function gamesFolderHtml() {
     </div>`;
 }
 function drawHome() {
+  if (home2() && ui().cases && C.index) { drawHome2(); return; }
+  document.body.classList.remove('home2');
+  if (typeof Plano !== 'undefined' && Plano.unmountHome) Plano.unmountHome();
   const has = !!ui().cases;
   let inv;
   if (has && C.index) {
@@ -2118,7 +2155,8 @@ function drawHome() {
   $('#homeBox').innerHTML = `<h2 class="desk-title"><span ${uiAttr()}>${esc(ui().desk)}</span>${rom(ui().desk)}</h2>
     ${continueHtml()}${deskProgressHtml()}
     <div class="rail-dots" role="tablist" aria-label="Expedientes">${[ui().doors.inv, ui().doors.study].map((t, i) => `<button type="button" role="tab" class="rail-dot" data-rail="${i}" aria-selected="${(S.railIdx || 0) === i}"><span ${uiAttr()}>${esc(t)}</span>${rom(t)}</button>`).join('')}</div>
-    <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>`;
+    <div class="desk-rail" id="deskRail" aria-label="Expedientes">${[inv, study].map((x, i) => `<section class="desk-slot" data-slot="${i}">${x}</section>`).join('')}</div>
+    ${ui().cases && C.index ? '<p class="hm2-try"><button type="button" class="btn-link" data-home2="1">Probar el despacho nuevo</button></p>' : ''}`;
   if (typeof Plano !== 'undefined' && document.getElementById('plStripDesk')) Plano.mountStrip('plStripDesk', DESK_FOCUS);
   /* Los expedientes van uno al lado del otro y se pasan con el dedo; se recuerda cuál estaba a la vista */
   const rail = $('#deskRail');
@@ -2131,6 +2169,94 @@ function drawHome() {
     requestAnimationFrame(() => { const el = slots[S.railIdx || 0]; if (el) rail.scrollLeft = el.offsetLeft - rail.offsetLeft - 20; });
   }
 }
+
+/* ---------- Prueba: despacho como plano a pantalla completa con hoja deslizante ---------- */
+const HOME2_KEY = 'mots.home2';
+try { const q = new URLSearchParams(location.search).get('prueba'); if (q === 'plano') localStorage.setItem(HOME2_KEY, '1'); if (q === 'clasico') localStorage.removeItem(HOME2_KEY); } catch (e) { /* sin almacenamiento */ }
+const home2 = () => { try { return localStorage.getItem(HOME2_KEY) === '1'; } catch (e) { return false; } };
+const HM2 = { st: 0 };
+function deskFront() {
+  const s = loadCases(), all = C.index.districts.flatMap(d => d.cases.map(k => ({ k, d, st: caseState(k, s) }))).filter(x => x.k.status === 'ready');
+  const ORD = ['Alif', 'A1', 'A2', 'B1', 'B2', 'C1'], lv = x => ORD.indexOf(x.k.level || x.d.level);
+  const byLevel = [...all].sort((a, b) => lv(a) - lv(b) || ((a.k.role === 'detective') - (b.k.role === 'detective')));
+  const going = all.filter(x => x.st === 'going').sort((a, b) => ((s.progress[b.k.id] || {}).at || 0) - ((s.progress[a.k.id] || {}).at || 0));
+  const lead = going[0] || byLevel.find(x => x.st === 'open') || byLevel.find(x => x.st === 'locked') || byLevel[0];
+  const others = [...going, ...byLevel.filter(x => x.st === 'open')].filter((x, i, a) => a.indexOf(x) === i);
+  const front = (S.deskCase && others.find(x => x.k.id === S.deskCase)) || lead;
+  return { front, alt: front && others.find(x => x.k.id !== front.k.id), done: all.filter(x => x.st === 'done').length, n: all.length };
+}
+const HM2_ICON = { periodista: '<path d="M5 6h11v12H6a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 9h3v8a1 1 0 0 1-2 0V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h5M8 12.5h5M8 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  detective: '<circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' };
+function drawHome2() {
+  document.body.classList.add('home2');
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = '#ECE5D8';
+  const { front, alt, done, n } = deskFront(), P = loadProgress(), today = (P.days || {})[dayStr(new Date())] || 0;
+  const role = front && front.k.role === 'detective' ? 'detective' : 'periodista';
+  const isGoing = front && front.st === 'going', locked = front && front.st === 'locked', allDone = done === n;
+  const roleTxt = (ui().roles || {})[role] || '';
+  const peek = front ? `<div class="hm2-case">
+      <button type="button" class="hm2-ic hm2-${role}" data-hm2="zone" data-z="${esc(front.d.id)}" aria-label="Ver en el plano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${HM2_ICON[role]}</svg></button>
+      <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? lockText(caseLevel(front.k)) : 'Caso disponible'} · <span ${uiAttr()}>${esc(roleTxt)}</span> (${esc(front.k.level || front.d.level)})</p>
+        <p class="hm2-title" ${cla()}>${esc(front.k.title)}</p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}</div></div>
+    ${locked ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button>`
+      : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${allDone ? ' data-replay="1"' : ''}>${isGoing ? bt('caseCont') : allDone ? bt('replay') : bt('caseStart')}</button>`}` : '';
+  const sheet = `<div class="hm2-grab" data-hm2="grab" aria-hidden="true"><i></i></div>
+    <div class="hm2-peek">${peek}</div>
+    <div class="hm2-mid">
+      <div class="hm2-row"><span class="hm2-count">${done} de ${n} casos resueltos</span><button type="button" class="hm2-chip" data-hm2="list"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>Todos los casos</button></div>
+      ${alt ? `<button type="button" class="btn-link hm2-alt" data-desk-case="${esc(alt.k.id)}">Otro caso: <span lang="${S.lang}">${esc(alt.k.title)}</span></button>` : ''}
+      ${continueHtml()}${deskProgressHtml()}
+    </div>
+    <div class="hm2-full">${studyFolderHtml()}
+      <p class="hm2-try"><button type="button" class="btn-link" data-home2="0">Volver al despacho clásico</button></p></div>`;
+  const note = `<button type="button" class="hm2-note" data-home="logros" aria-label="${liveStreak(P)} días de racha, ${today} XP hoy. Ver logros"><b>${ICON.flame}${liveStreak(P)}</b><small>${today} XP hoy</small></button>`;
+  const box = $('#homeBox'), host = box.querySelector('#hm2Map');
+  if (host && host.dataset.lang === S.lang && host.querySelector('.pl-embed')) {
+    box.querySelector('#hm2Sheet').innerHTML = sheet; box.querySelector('.hm2-note').outerHTML = note;
+  } else {
+    box.innerHTML = `<div class="hm2"><div class="hm2-map" id="hm2Map" data-lang="${S.lang}"></div>${note}<section class="hm2-sheet" id="hm2Sheet" aria-label="Tu despacho">${sheet}</section></div>`;
+    HM2.st = 0;
+    Plano.mountHome(box.querySelector('#hm2Map')).then(() => { requestAnimationFrame(Plano.redraw); setTimeout(Plano.redraw, 500); if (document.fonts) document.fonts.ready.then(Plano.redraw); });
+    hm2Drag(box.querySelector('#hm2Sheet'));
+  }
+  requestAnimationFrame(() => { hm2Snap(HM2.st, true); Plano.redraw(); });
+}
+/* Tres posiciones: el caso (plegada), más progreso y formación (media), todo (desplegada) */
+function hm2Stops(sh) {
+  const H = sh.offsetHeight;
+  const peek = Math.min(H, sh.querySelector('.hm2-mid').offsetTop + 6), mid = Math.min(H, sh.querySelector('.hm2-full').offsetTop + 4);
+  return [H - peek, H - mid, 0];
+}
+function hm2Snap(i, instant) {
+  const sh = document.getElementById('hm2Sheet'); if (!sh) return;
+  HM2.st = Math.max(0, Math.min(2, i)); const y = hm2Stops(sh)[HM2.st];
+  sh.style.transition = instant ? 'none' : ''; sh._ty = y; sh.style.transform = `translateY(${y}px)`;
+  sh.classList.toggle('open', HM2.st === 2); if (HM2.st < 2) sh.scrollTop = 0;
+}
+function hm2Drag(sh) {
+  let y0 = null, t0 = 0, start = 0, moved = 0;
+  sh.addEventListener('pointerdown', e => {
+    if (HM2.st === 2 && !e.target.closest('.hm2-grab') && sh.scrollTop > 0) return;
+    y0 = e.clientY; start = sh._ty || 0; t0 = Date.now(); moved = 0;
+  });
+  addEventListener('pointermove', e => {
+    if (y0 === null || !sh.isConnected) return; const d = e.clientY - y0; moved = Math.max(moved, Math.abs(d));
+    if (moved < 8) return;
+    if (HM2.st === 2 && d < 0 && !e.target.closest('.hm2-grab')) { y0 = null; return; }
+    const st = hm2Stops(sh); sh.style.transition = 'none'; sh._ty = Math.max(-20, Math.min(st[0] + 40, start + d)); sh.style.transform = `translateY(${sh._ty}px)`;
+  });
+  const end = e => {
+    if (y0 === null) return; const d = e.clientY - y0, v = d / Math.max(1, Date.now() - t0); y0 = null;
+    if (moved < 8) return;
+    const st = hm2Stops(sh); let i;
+    if (Math.abs(v) > .5) i = HM2.st + (v < 0 ? 1 : -1);
+    else i = st.reduce((b, q, k) => Math.abs(q - sh._ty) < Math.abs(st[b] - sh._ty) ? k : b, 0);
+    hm2Snap(i);
+    const kill = ev => { ev.stopPropagation(); ev.preventDefault(); }; sh.addEventListener('click', kill, { capture: true, once: true }); setTimeout(() => sh.removeEventListener('click', kill, true), 50);
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+}
+addEventListener('resize', () => { if (document.getElementById('hm2Sheet')) hm2Snap(HM2.st, true); });
 /* Progreso general, común a lecciones, casos y juegos */
 /* Acceso a la palabra del día junto a la racha (solo en los idiomas que tienen ese juego) */
 function dailyTileHtml() {
@@ -2411,6 +2537,10 @@ $('#homeBox').addEventListener('change', e => {
   const p = loadProgress(); p.goal = +sel.value || 50; saveProgress(p); drawHome();
 });
 $('#homeBox').addEventListener('click', e => {
+  const h2 = e.target.closest('[data-home2]');
+  if (h2) { try { h2.dataset.home2 === '1' ? localStorage.setItem(HOME2_KEY, '1') : localStorage.removeItem(HOME2_KEY); } catch (err) { /* sin almacenamiento */ } window.scrollTo(0, 0); drawHome(); return; }
+  const hl = e.target.closest('[data-hm2]');
+  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
   const pk = e.target.closest('[data-desk-case]');
   if (pk) { S.deskCase = pk.dataset.deskCase; drawHome(); return; }
   const rd = e.target.closest('[data-rail]');
