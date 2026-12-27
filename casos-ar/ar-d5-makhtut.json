@@ -4,7 +4,7 @@
  "level": "C1",
  "district": "abdoun",
  "role": "detective",
- "title": "أرملة الجامع",
+ "title": "أرملة جامع المخطوطات",
  "premise": "Hisham al-Sayrafi, coleccionista de manuscritos, murió hace dos semanas de un infarto en su biblioteca de Abdoun. Diez días después, su viuda denunció el robo de un manuscrito andalusí y reclamó al seguro cuatrocientos mil dinares. El perito de la aseguradora, amigo de Rami, no quiere pagar antes de entender.",
  "grammarTags": [
   "istithna",
@@ -104,7 +104,7 @@
    "place": "مقهى الحي",
    "kind": "dialogue",
    "art": "maqha-hayy",
-   "intro": "Llueve sobre Ammán. Rami ha traído un informe de la aseguradora y lo deja abierto entre las tazas.",
+   "intro": "Cae la tarde sobre Amán. Rami ha traído un informe de la aseguradora y lo deja abierto entre las tazas.",
    "lines": [
     {
      "who": "rami",
@@ -225,7 +225,7 @@
    "place": "جبل عمان · tienda de antigüedades",
    "kind": "dialogue",
    "art": "tuhaf",
-   "intro": "Farid, el anticuario, os recibe entre alfombras enrolladas. Tiene las manos manchadas de tinta marrón.",
+   "intro": "Farid, el anticuario, os recibe entre cajas de libros viejos y mapas enmarcados. Tiene las manos manchadas de tinta marrón.",
    "lines": [
     {
      "who": "farid",
@@ -306,7 +306,7 @@
    "place": "عبدون · el escritorio de Hisham",
    "kind": "document",
    "art": "maktaba-v",
-   "intro": "Salma os deja entrar en el despacho cuando Nadia sale. En el cajón, bajo una lupa, hay una carta sin enviar.",
+   "intro": "Salma os deja entrar en el despacho cuando Nadia sale. En el cajón hay una carta sin enviar.",
    "doc": {
     "type": "رسالة لم ترسل — إلى المحامي",
     "text": "عزيزي المحامي،\nلقد اكتشفت اليوم أن المخطوط الذي في الخزانة ليس إلا نسخة. لم أكد أصدق عيني.\nأرجو أن تأتي غدا صباحا؛ لا أريد أن أتكلم في الهاتف، ولا أن يسمعني أحد في البيت.\nهشام — ٢٨ آب"
@@ -317,13 +317,13 @@
     "answer": "يكد",
     "options": [
      "يكد",
-     "يكن",
-     "يعد",
-     "يزل"
+     "يكاد",
+     "كاد",
+     "تكد"
     ],
     "tr": "Hisham apenas podía creer lo que veía.",
     "hint": "«Casi no»: كادَ en negativo.",
-    "explain": "لم يكد + presente: apenas, casi no. يكد es el apocopado de يكاد. La carta es del 28 de agosto: Hisham murió al día siguiente.",
+    "explain": "لم يكد + presente: apenas, casi no. يكد es el apocopado de يكاد. La carta es del 28 de agosto: Hisham murió al día siguiente. Tras لم va el apocopado (يكد), no يكاد ni el pasado كاد; y el sujeto es masculino (هشام), no تكد.",
     "tags": [
      "kada"
     ],
@@ -350,8 +350,8 @@
        {
         "v": "اِفْتَحْهُ",
         "es": "Abrirlo",
-        "fr": "في الدُّرْجِ، تَحْتَ العَدَسَةِ، رِسالَةٌ لَمْ تُرْسَلْ.",
-        "tr": "En el cajón, bajo la lupa, hay una carta sin enviar.",
+        "fr": "في الدُّرْجِ رِسالَةٌ لَمْ تُرْسَلْ.",
+        "tr": "En el cajón hay una carta sin enviar.",
         "key": true
        }
       ]
@@ -370,7 +370,7 @@
        {
         "v": "خُذْ",
         "es": "Coger",
-        "fr": "عَدَسَةٌ ثَقيلَةٌ.",
+        "fr": "عَدَسَةٌ مُكَبِّرَةٌ ثَقيلَةٌ.",
         "tr": "Una lupa pesada."
        }
       ]
@@ -465,7 +465,7 @@
        {
         "v": "اُنْظُرْ",
         "es": "Mirar",
-        "fr": "كُتُبٌ قَديمَةٌ جِدّاً.",
+        "fr": "كُتُبٌ قَديمَةٌ جِدًّا.",
         "tr": "Libros muy antiguos."
        }
       ]
@@ -481,7 +481,7 @@
    "intro": "Rami: «El robo de la noche del sábado… ¿qué se robó en realidad? Demuéstramelo con dos pistas.»",
    "gate": {
     "prompt": "¿Qué pistas lo demuestran?",
-    "claim": "المخطوط الأصلي لم يسرق ليلة السبت: كان قد بيع قبل موت هشام، ولم يسرق إلا النسخة.",
+    "claim": "المخطوط الأصلي لم يسرق ليلة السبت: قبل موت هشام لم يكن في الخزانة إلا نسخة، ولم يسرق إلا النسخة.",
     "answer": [
      "daftar",
      "hisham"
@@ -628,8 +628,8 @@
     "viuda"
    ],
    [
-    "جامع",
-    "coleccionista"
+    "جامع مخطوطات",
+    "coleccionista de manuscritos"
    ],
    [
     "مخطوط",

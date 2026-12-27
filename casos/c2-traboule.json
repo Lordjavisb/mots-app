@@ -213,7 +213,7 @@
       "place": "Rue des Trois-Maries",
       "kind": "dialogue",
       "listenOnly": true,
-      "intro": "Junto a la puerta cerrada, un vecino mayor toma el sol en un banco. Habla bajo y no repite las cosas dos veces… salvo que se lo pidas.",
+      "intro": "Junto a la puerta de la traboule, abierta de nuevo desde las ocho, un vecino mayor toma el sol en un banco del patio. Habla bajo y no repite las cosas dos veces… salvo que se lo pidas.",
       "lines": [
         {
           "who": "bastien",
@@ -267,7 +267,10 @@
           "questions"
         ],
         "onFail": "El camarero frunce el ceño, pero Karim lo arregla: «Un appareil photo, hier soir, quelqu'un vous l'a laissé ?».",
-        "next": "s5b"
+        "next": "s5b",
+        "accept": [
+          "Excusez-moi, quelqu'un vous a laissé hier soir un appareil photo ?"
+        ]
       },
       "art": "cafe-v",
       "search": {
@@ -280,16 +283,15 @@
             "w": 7,
             "h": 10,
             "word": [
-              "la caméra",
-              "la cámara"
+              "la caméra de surveillance",
+              "la cámara de vigilancia"
             ],
             "acts": [
               {
                 "v": "Regarder",
                 "es": "Mirar",
                 "fr": "Une petite caméra, en haut, dans le coin. Elle filme la porte… et la rue.",
-                "tr": "Una cámara pequeña, arriba, en la esquina. Graba la puerta… y la calle.",
-                "key": true
+                "tr": "Una cámara pequeña, arriba, en la esquina. Graba la puerta… y la calle."
               }
             ]
           },
@@ -403,7 +405,8 @@
                 "v": "Regarder",
                 "es": "Mirar",
                 "fr": "Par la vitrine, on voit la porte de la traboule, de l'autre côté de la rue.",
-                "tr": "Por el escaparate se ve la puerta de la traboule, al otro lado de la calle."
+                "tr": "Por el escaparate se ve la puerta de la traboule, al otro lado de la calle.",
+                "key": true
               }
             ]
           }
@@ -487,11 +490,11 @@
       "intro": "¿Quién es ese «nuevo propietario»? Karim cruza el registro de la propiedad con los estatutos que las sociedades depositan en el greffe y te pasa sus notas.",
       "doc": {
         "type": "Notes de Karim — fichier immobilier et statuts au greffe",
-        "text": "Immeuble : 9, rue des Trois-Maries, Lyon 5e.\nPropriétaire actuel : SCI Trois-Maries.\nAssocié unique : Saône Horizon SAS.\nDate de la vente : 12 septembre.\nPropriétaire précédent : indivision Mercier."
+        "text": "Immeuble : 9, rue des Trois-Maries, Lyon 5e.\nPropriétaire actuel : SCI Trois-Maries.\nAssociés : Saône Horizon SAS (99 %), Saône Horizon Gestion (1 %).\nDate de la vente : 12 septembre.\nPropriétaire précédent : indivision Mercier."
       },
       "highlights": [
         {
-          "text": "Associé unique : Saône Horizon SAS",
+          "text": "Associés : Saône Horizon SAS (99 %)",
           "clue": "saone-horizon"
         }
       ],
@@ -509,7 +512,7 @@
         "tags": [
           "comprehension-ecrite"
         ],
-        "onFail": "Karim subraya dos líneas: «Propriétaire : SCI Trois-Maries. Associé unique : Saône Horizon. Ça te dit quelque chose ?».",
+        "onFail": "Karim subraya dos líneas: «Propriétaire : SCI Trois-Maries. Associé : Saône Horizon. Ça te dit quelque chose ?».",
         "clue": "saone-horizon",
         "next": "s8"
       },
@@ -619,7 +622,7 @@
   },
   "ending": {
     "base": "Ingrid recoge su cámara en el café y deja una reseña amable del hotel: «Personnel attentionné, même quand la ville ferme ses portes». Lucas te llama para darte las gracias.",
-    "discreet": "No has publicado el nombre de Ingrid: una turista que perdió una cámara no necesitaba salir en el periódico. Lucas lo agradece: «Tu as été correct. Repasse quand tu veux».",
+    "discreet": "No has publicado el nombre de Ingrid: una turista que perdió una cámara no necesitaba salir en el periódico. Lucas lo agradece: «Tu as été réglo. Repasse quand tu veux».",
     "indiscreet": "Ingrid escribe molesta al diario: no quería que su nombre apareciera en una noticia sobre una cámara que nunca le robaron. Lucas te sigue atendiendo, pero con más reserva.",
     "rumour": "Al día siguiente el diario rectifica: no hubo ningún robo. Hélène te lo recuerda sin levantar la voz: «Perdu n'est pas volé».",
     "ifFact": {
@@ -635,7 +638,7 @@
     ],
     "notebookPage": {
       "id": "p2",
-      "intro": "Cuando volvéis a devolver la cámara, M. Bastien te para: «Vous êtes du Courrier ? La journaliste aux cheveux gris, il y a deux ans, posait les mêmes questions». Saca de la cartera una hoja doblada que ella olvidó en el café. Es una página del cuaderno:",
+      "intro": "Cuando volvéis al patio para avisar de que la cámara ha aparecido, M. Bastien te para: «Vous êtes du Courrier ? La journaliste aux cheveux gris, il y a deux ans, posait les mêmes questions». Saca de la cartera una hoja doblada que ella olvidó en el café. Es una página del cuaderno:",
       "text": "Traboules – S.H. ?\n✗ rue du Bœuf (2018)\n✗ quai Romain-Rolland (2018)\n✗ rue Juiverie (2019)\n· 9, rue des Trois-Maries\n· rue Saint-Jean"
     },
     "unlocks": [

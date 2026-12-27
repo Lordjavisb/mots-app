@@ -4,7 +4,7 @@
   "district": "brotteaux",
   "role": "periodista",
   "title": "L'horloge de la rue Vendôme",
-  "premise": "En Le Courrier te toca una historia de barrio en Les Brotteaux. Una anticuaria ha llegado por la mañana y su reloj más valioso, herencia de su padre, ya no estaba. No hay cerradura forzada y solo dos personas tienen llaves: ella y el aprendiz al que trata como a un hijo. Ha llamado al periódico porque nadie le hace caso: antes de llamar al seguro, quiere saber qué ha pasado.",
+  "premise": "En el Courrier te toca una historia de barrio en Les Brotteaux. Una anticuaria ha llegado por la mañana y su reloj más valioso, herencia de su padre, ya no estaba. No hay cerradura forzada y solo dos personas tienen llaves: ella y el aprendiz al que trata como a un hijo. Ha llamado al periódico porque nadie le hace caso: antes de llamar al seguro, quiere saber qué ha pasado.",
   "grammarTags": [
     "passe-compose",
     "imparfait",
@@ -111,7 +111,7 @@
       "lines": [
         {
           "who": "vial",
-          "fr": "Merci d'être venu si vite. C'est une horloge comtoise de 1850."
+          "fr": "Merci, vous avez fait vite. C'est une horloge comtoise de 1850."
         },
         {
           "who": "vial",
@@ -167,7 +167,7 @@
       "id": "s3",
       "place": "Vial Antiquités, le comptoir",
       "kind": "document",
-      "intro": "Sobre el mostrador hay una agenda de papel abierta por esta semana. La comparten Mme Vial y su aprendiz.",
+      "intro": "Sobre el mostrador hay una agenda de papel abierta por esta semana. Mme Vial reconoce que casi nunca la mira: la lleva Théo.",
       "doc": {
         "type": "Agenda de la boutique",
         "text": "Mardi : livraison du buffet (Déménagements Rhône Express), 10 h.\nMercredi : M. Bouvier, horloger, a téléphoné. « Demain 7 h. Prix d'accord. » — T.\nJeudi : payer Marco !! 2 000 €. — T.\nVendredi : client pour la commode, 15 h."
@@ -236,7 +236,7 @@
           "clue": "theo-matin"
         }
       ],
-      "minQuestions": 2,
+      "minQuestions": 3,
       "gate": {
         "type": "choice",
         "prompt": "Qu'est-ce qui est bizarre dans les réponses de Théo ?",
@@ -552,7 +552,10 @@
           "questions"
         ],
         "onFail": "M. Bouvier levanta la lupa y espera. Lo intentas de nuevo, más despacio, y te entiende.",
-        "next": "s6b"
+        "next": "s6b",
+        "accept": [
+          "Bonjour monsieur, est-ce que ce matin quelqu'un vous a apporté une horloge comtoise ?"
+        ]
       },
       "art": "horlogerie"
     },
@@ -581,7 +584,7 @@
       "gate": {
         "type": "gap",
         "prompt": "Completa la frase de tus notas.",
-        "sentence": "Théo a apporté l'horloge chez M. Bouvier pour la ___.",
+        "sentence": "Théo a sorti l'horloge de la boutique pour la ___.",
         "answer": "vendre",
         "options": [
           "vendre",
@@ -589,13 +592,13 @@
           "cacher",
           "copier"
         ],
-        "tr": "Théo llevó el reloj al taller de M. Bouvier para venderlo.",
+        "tr": "Théo sacó el reloj de la tienda para venderlo.",
         "hint": "Huit cents euros…",
         "explain": "Théo no la llevó a arreglar: la vendió por 800 €, sin papeles, porque debía dinero a un tal Marco. «La» es el reloj (l'horloge).",
         "tags": [
           "pronoms"
         ],
-        "onFail": "M. Bouvier enseña el recibo arrugado: «Vendre, mon ami. Huit cents euros».",
+        "onFail": "M. Bouvier enseña el recibo arrugado: «Vendre, oui. Huit cents euros».",
         "clue": "vendue",
         "next": "s6p"
       },
@@ -638,21 +641,24 @@
       "kind": "article",
       "intro": "Hélène quiere la noticia antes de las dos. Solo lo comprobado. Y piensa en lo que Mme Vial necesita leer en el periódico… y en lo que no.",
       "headline": {
-        "answer": "Théo a vendu l'horloge à un horloger",
+        "answer": "L'horloge de la rue Vendôme retrouvée chez un horloger",
         "tiles": [
-          "Théo",
-          "a",
-          "vendu",
-          "l'horloge",
-          "à",
+          "L'horloge",
+          "de",
+          "la",
+          "rue",
+          "Vendôme",
+          "retrouvée",
+          "chez",
           "un",
           "horloger"
-        ]
+        ],
+        "accept": []
       },
       "facts": [
         {
           "id": "f1",
-          "fr": "Ce matin à 7 h 30, Théo a sorti l'horloge et l'a vendue 800 € à M. Bouvier.",
+          "fr": "Ce matin à 7 h 30, l'apprenti a sorti l'horloge et l'a vendue 800 € à M. Bouvier.",
           "verified": true,
           "required": true
         },

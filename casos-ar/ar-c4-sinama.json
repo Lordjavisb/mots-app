@@ -84,8 +84,8 @@
    "es": "Un lector dice que el dueño quiere vender el cine."
   },
   "rajulayn": {
-   "fr": "رَأَتْ أُمُّ فادي رَجُلَيْنِ يَقيسانِ جُدْرانَ السّينَما.",
-   "es": "Umm Fadi vio a dos hombres midiendo las paredes del cine."
+   "fr": "رَأَتْ أُمُّ فادي شَخْصَيْنِ يَقيسانِ جُدْرانَ السّينَما.",
+   "es": "Umm Fadi vio a dos personas midiendo las paredes del cine."
   },
   "tarkhis": {
    "fr": "طَلَبُ تَرْخيصٍ: السّينَما سَتَصيرُ مَكْتَبَةً وَمَرْكَزًا ثَقافِيًّا.",
@@ -96,8 +96,8 @@
    "es": "El señor Salim pagará la obra de su bolsillo."
   },
   "rabi": {
-   "fr": "إِذا وافَقَتِ البَلَدِيَّةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
-   "es": "Si el ayuntamiento da el permiso, la obra empieza en primavera."
+   "fr": "إِذا وافَقَتِ الأَمانَةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
+   "es": "Si la Amana da el permiso, la obra empieza en primavera."
   },
   "marid": {
    "fr": "السَّيِّدُ سَليمٌ مَريضٌ، وَلا يُريدُ أَنْ يَعْرِفَ الجيرانُ.",
@@ -167,27 +167,27 @@
     },
     {
      "who": "ummfadi",
-     "fr": "وَأَمْسِ رَأَيْتُ رَجُلَيْنِ يَقيسانِ الجُدْرانَ. أَنا خائِفَةٌ."
+     "fr": "وَأَمْسِ رَأَيْتُ شَخْصَيْنِ يَقيسانِ الجُدْرانَ. أَنا خائِفَةٌ."
     }
    ],
    "gate": {
     "prompt": "Completa tus notas.",
     "sentence": "رَأَتْ أُمُّ فادي ___ أَمامَ السّينَما.",
-    "answer": "رَجُلَيْنِ",
+    "answer": "شَخْصَيْنِ",
     "options": [
-     "رَجُلَيْنِ",
-     "رَجُلانِ",
-     "رِجالًا",
-     "رَجُلًا"
+     "شَخْصَيْنِ",
+     "شَخْصانِ",
+     "أَشْخاصًا",
+     "شَخْصًا"
     ],
-    "tr": "Umm Fadi vio a dos hombres delante del cine.",
-    "hint": "Dos hombres, y es el objeto de «vio».",
-    "explain": "Dual en ـَيْنِ porque es el objeto del verbo: رَأَتْ رَجُلَيْنِ. Como sujeto sería رَجُلانِ.",
+    "tr": "Umm Fadi vio a dos personas delante del cine.",
+    "hint": "Dos personas, y es el objeto de «vio».",
+    "explain": "Dual en ـَيْنِ porque es el objeto del verbo: رَأَتْ شَخْصَيْنِ. Como sujeto sería شَخْصانِ.",
     "tags": [
      "muthanna"
     ],
     "fiche": "ar-dual",
-    "onFail": "Umm Fadi levanta dos dedos: «رَجُلَيْنِ… اِثْنَيْنِ».",
+    "onFail": "Umm Fadi levanta dos dedos: «شَخْصَيْنِ… اِثْنَيْنِ».",
     "clue": "rajulayn",
     "type": "gap",
     "next": "s3"
@@ -198,9 +198,9 @@
    "place": "الأَشْرَفِيَّةُ · la puerta del cine",
    "kind": "document",
    "art": "sinama",
-   "intro": "En la puerta metálica del cine hay un papel con el sello del ayuntamiento.",
+   "intro": "En la puerta metálica del cine hay un papel con el sello de la Amana.",
    "doc": {
-    "type": "إِعْلانٌ مِنَ البَلَدِيَّةِ",
+    "type": "إِعْلانٌ مِنَ الأَمانَةِ",
     "text": "طَلَبُ تَرْخيصٍ رَقْمُ ٤١٢\nالمَبْنى: سينَما النُّجومِ، الأَشْرَفِيَّةُ\nالطَّلَبُ: تَغْييرُ اسْتِعْمالِ المَبْنى مِنْ «سينَما» إِلى «مَكْتَبَةٍ وَمَرْكَزٍ ثَقافِيٍّ»\nصاحِبُ الطَّلَبِ: سَليمٌ الخوري"
    },
    "gate": {
@@ -240,7 +240,7 @@
     },
     {
      "who": "rana",
-     "fr": "إِذا وافَقَتِ البَلَدِيَّةُ، نَبْدَأُ العَمَلَ في الرَّبيعِ."
+     "fr": "إِذا وافَقَتِ الأَمانَةُ، نَبْدَأُ العَمَلَ في الرَّبيعِ."
     }
    ],
    "gate": {
@@ -334,7 +334,7 @@
        {
         "v": "اُنْظُرْ",
         "es": "Mirar",
-        "fr": "شَريطُ قِياسٍ. أَحَدٌ يَأْخُذُ قِياساتٍ هُنا.",
+        "fr": "شَريطُ قِياسٍ. هُناكَ مَنْ يَأْخُذُ قِياساتٍ هُنا.",
         "tr": "Una cinta métrica. Alguien toma medidas aquí."
        }
       ]
@@ -408,7 +408,7 @@
    "lines": [
     {
      "who": "rana",
-     "fr": "الطَّلَبُ في البَلَدِيَّةِ مُنْذُ شَهْرَيْنِ."
+     "fr": "الطَّلَبُ في الأَمانَةِ مُنْذُ شَهْرَيْنِ."
     },
     {
      "who": "rana",
@@ -417,7 +417,7 @@
    ],
    "gate": {
     "prompt": "Completa tus notas.",
-    "sentence": "إِذا ___ البَلَدِيَّةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
+    "sentence": "إِذا ___ الأَمانَةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
     "answer": "وافَقَتِ",
     "options": [
      "وافَقَتِ",
@@ -425,14 +425,14 @@
      "سَتُوافِقُ",
      "وافَقَ"
     ],
-    "tr": "Si el ayuntamiento da el permiso, la obra empieza en primavera.",
+    "tr": "Si la Amana da el permiso, la obra empieza en primavera.",
     "hint": "Tras إِذا, el verbo va en pasado aunque se hable del futuro.",
-    "explain": "إِذا + pasado: إِذا وافَقَتِ. En femenino, porque البَلَدِيَّة lo es; la kasra enlaza con el artículo. سَتُوافِقُ (futuro) no va detrás de إِذا.",
+    "explain": "إِذا + pasado: إِذا وافَقَتِ. En femenino, porque الأَمانَة lo es; la kasra enlaza con el artículo. سَتُوافِقُ (futuro) no va detrás de إِذا.",
     "tags": [
      "shart"
     ],
     "fiche": "ar-condicional",
-    "onFail": "Rana lo repite: «إِذا وافَقَتِ البَلَدِيَّةُ…».",
+    "onFail": "Rana lo repite: «إِذا وافَقَتِ الأَمانَةُ…».",
     "clue": "rabi",
     "type": "gap",
     "next": "s6"
@@ -440,7 +440,7 @@
   },
   {
    "id": "s6",
-   "place": "الأَشْرَفِيَّةُ · casa de Salim",
+   "place": "الأَشْرَفِيَّةُ · al teléfono",
    "kind": "dialogue",
    "art": "telephone",
    "intro": "Llamas al señor Salim. Tarda en contestar; tose antes de hablar.",
@@ -491,7 +491,7 @@
     },
     {
      "who": "fadi",
-     "fr": "سَمِعْتُ رَجُلَيْنِ هُنا يَقولانِ إِنَّ السّينَما سَتُباعُ."
+     "fr": "سَمِعْتُ شَخْصَيْنِ هُنا يَقولانِ إِنَّ السّينَما سَتُباعُ."
     },
     {
      "who": "fadi",
@@ -507,7 +507,7 @@
      "نَعَمْ، كَلَّمَ السَّيِّدَ سَليمًا"
     ],
     "hint": "«لَمْ أَسْأَلْ أَحَدًا»",
-    "explain": "Fadi oyó a dos hombres en el café y no preguntó a nadie: es un rumor. لَمْ أَسْأَلْ: no pregunté (لَمْ + apocopado).",
+    "explain": "Fadi oyó a dos personas en el café y no preguntó a nadie: es un rumor. لَمْ أَسْأَلْ: no pregunté (لَمْ + apocopado).",
     "tags": [
      "nafy-lam"
     ],
@@ -537,7 +537,7 @@
      "shaia"
     ],
     "hint": "Una pista dice qué quiere hacer con el edificio; otra, quién paga.",
-    "explain": "La solicitud del ayuntamiento pide convertir el cine en biblioteca, y Salim pagará la obra con su dinero: no hay venta. Los dos hombres eran los arquitectos, y el café, un rumor.",
+    "explain": "La solicitud de la Amana pide convertir el cine en biblioteca, y Salim pagará la obra con su dinero: no hay venta. Los dos personas eran los arquitectos, y el café, un rumor.",
     "onFail": "Laila: «¿Qué decía el papel de la puerta? ¿Y quién paga?»",
     "tags": [
      "deduction"
@@ -553,7 +553,7 @@
    "art": "sabah",
    "intro": "Empiezas la noticia.",
    "gate": {
-    "kicker": "Noticia",
+    "kicker": "Redacción",
     "prompt": "Ordena la primera frase.",
     "answer": "سَليمٌ الخوري يُريدُ أَنْ يَجْعَلَ السّينَما مَكْتَبَةً",
     "hint": "Quién, qué quiere y qué hará con el cine.",
@@ -591,7 +591,7 @@
     },
     {
      "id": "f2",
-     "fr": "إِذا وافَقَتِ البَلَدِيَّةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
+     "fr": "إِذا وافَقَتِ الأَمانَةُ، يَبْدَأُ العَمَلُ في الرَّبيعِ.",
      "verified": true,
      "required": true
     },
@@ -616,7 +616,7 @@
   }
  ],
  "ending": {
-  "base": "La noticia sale el jueves. Umm Fadi la recorta y la pega en la puerta metálica del cine, junto al papel del ayuntamiento.",
+  "base": "La noticia sale el martes. Umm Fadi la recorta y la pega en la puerta metálica del cine, junto al papel de la Amana.",
   "discreet": "Salim te llama para darte las gracias. «لَمْ تَكْتُبْ عَنْ مَرَضي… شُكْرًا.» En primavera te invita a la apertura: la primera estantería lleva el nombre de su padre.",
   "indiscreet": "La noticia contaba que Salim está enfermo. Media Ashrafiyeh pasa por su casa con sopa y preguntas. Salim, agotado, deja de contestar al teléfono, también a ti.",
   "rumour": "Además, la noticia decía que el cine se iba a vender. Era el rumor del café. Al día siguiente, Laila tiene que publicar una corrección en la misma página.",
@@ -635,8 +635,8 @@
     "permiso, licencia"
    ],
    [
-    "البَلَدِيَّةُ",
-    "el ayuntamiento"
+    "الأَمانَةُ",
+    "la Amana (el ayuntamiento de Amán)"
    ],
    [
     "مُهَنْدِسٌ مِعْمارِيٌّ",
@@ -681,7 +681,7 @@
   ],
   [
    "الأشرفية",
-   "la Ashrafiyeh (barrio de Ammán)",
+   "la Ashrafiyeh (barrio de Amán)",
    "الأَشْرَفِيَّة"
   ],
   [
@@ -776,7 +776,7 @@
   ],
   [
    "نصلح",
-   "arreglamos",
+   "(que) arreglemos",
    "أَصْلَحَ"
   ],
   [

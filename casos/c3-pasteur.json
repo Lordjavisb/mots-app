@@ -110,7 +110,7 @@
         "type": "gap",
         "prompt": "Pasa la cita de M. Diallo a tus notas en estilo indirecto. Escribe la palabra que falta.",
         "source": "« Le gérant m'a dit que la pièce arriverait la semaine prochaine. »",
-        "sentence": "Selon M. Diallo, le gérant lui avait dit que la pièce arriverait la semaine ___.",
+        "sentence": "M. Diallo a raconté que le gérant lui avait dit que la pièce arriverait la semaine ___.",
         "answer": "suivante",
         "accept": [
           "d'après"
@@ -337,7 +337,7 @@
       "needsClue": "sci-pasteur",
       "doc": {
         "type": "Statuts déposés au greffe — extraits",
-        "text": "SCI Pasteur Patrimoine — Lyon 7e.\nObjet : acquisition et gestion d'immeubles.\nGérant : Thierry Vautrin.\nAssocié majoritaire : Saône Horizon SAS.\n\nSCI Trois-Maries — Lyon 5e.\nGérant : Thierry Vautrin.\nAssocié unique : Saône Horizon SAS."
+        "text": "SCI Pasteur Patrimoine — Lyon 7e.\nObjet : acquisition et gestion d'immeubles.\nGérant : Thierry Vautrin.\nAssocié majoritaire : Saône Horizon SAS.\n\nSCI Trois-Maries — Lyon 5e.\nGérant : Thierry Vautrin.\nAssociés : Saône Horizon SAS (99 %), Saône Horizon Gestion (1 %)."
       },
       "highlights": [
         {
@@ -493,7 +493,7 @@
       "gate": {
         "type": "gap",
         "prompt": "Completa tu nota con el pronombre relativo adecuado.",
-        "sentence": "C'est le rapport ___ Mireille parlait dans ses notes.",
+        "sentence": "C'est le rapport ___ Odile m'a parlé.",
         "answer": "dont",
         "options": [
           "dont",
@@ -501,7 +501,7 @@
           "qui",
           "où"
         ],
-        "tr": "Es el informe del que Mireille hablaba en sus notas.",
+        "tr": "Es el informe del que me ha hablado Odile.",
         "hint": "Se dice «parler de quelque chose».",
         "explain": "«Dont» sustituye a un complemento con «de»: parler de ce rapport → le rapport dont elle parlait.",
         "tags": [

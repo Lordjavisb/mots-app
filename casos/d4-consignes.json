@@ -48,7 +48,7 @@
       }
     },
     "vasseur": {
-      "name": "Éric Vasseur",
+      "name": "Éric Vernet",
       "role": "Técnico de mantenimiento de las taquillas",
       "register": "vous",
       "voice": {
@@ -70,7 +70,7 @@
     "samir": {
       "name": "Samir Haddad",
       "role": "Repartidor de Pli Express",
-      "register": "tu",
+      "register": "vous",
       "voice": {
         "rate": 1.15,
         "pitch": 1.0,
@@ -88,8 +88,8 @@
       "es": "Cada desaparición sigue a una apertura en modo mantenimiento con el código TECH-07, entre las 2:00 y las 3:00."
     },
     "vasseur-jour": {
-      "fr": "Vasseur affirme qu'il ne fait jamais de maintenance la nuit.",
-      "es": "Vasseur asegura que nunca hace mantenimiento de noche."
+      "fr": "Vernet affirme qu'il ne fait jamais de maintenance la nuit.",
+      "es": "Vernet asegura que nunca hace mantenimiento de noche."
     },
     "post-it": {
       "fr": "Le code TECH-07 était noté sur un post-it collé dans l'armoire électrique du niveau -1.",
@@ -213,7 +213,7 @@
       "id": "s3",
       "place": "Gare Part-Dieu, niveau -1, les consignes",
       "kind": "dialogue",
-      "intro": "Un pasillo de taquillas metálicas bajo luces de neón. Éric Vasseur, el técnico, cierra una puerta con el destornillador en la boca.",
+      "intro": "Un pasillo de taquillas metálicas bajo luces de neón. Éric Vernet, el técnico, cierra una puerta con el destornillador en la boca.",
       "lines": [
         {
           "who": "vasseur",
@@ -248,7 +248,7 @@
       "minQuestions": 4,
       "gate": {
         "type": "gap",
-        "prompt": "Completa la frase de Vasseur.",
+        "prompt": "Completa la frase de Vernet.",
         "sentence": "Le code est noté dans l'armoire au cas où le technicien ___ malade.",
         "answer": "serait",
         "options": [
@@ -263,7 +263,7 @@
         "tags": [
           "conditionnel"
         ],
-        "onFail": "Vasseur lo repite: «Au cas où je serais malade. Conditionnel, toujours».",
+        "onFail": "Vernet lo repite: «Au cas où je serais malade. Conditionnel, toujours».",
         "clue": "vasseur-jour",
         "next": "s4",
         "fiche": "condition"
@@ -325,8 +325,8 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Une caméra de surveillance. Elle filme tout le couloir.",
-                "tr": "Una cámara de vigilancia. Graba todo el pasillo."
+                "fr": "Une caméra de surveillance. Le petit voyant rouge est éteint.",
+                "tr": "Una cámara de vigilancia. La lucecita roja está apagada."
               }
             ]
           },
@@ -473,7 +473,7 @@
       "voicemail": {
         "who": "samir",
         "time": "Lundi, 23 h 40",
-        "fr": "Salut, c'est Samir, de Pli Express. Nadia m'a dit que tu voulais me parler. Je préfère être honnête tout de suite : le midi, je travaille dans un restaurant, alors je commence ma tournée tard et parfois je dépose les colis vers 19 h ou 20 h. Nadia n'est pas au courant. Mais je n'ai jamais rien pris, je te le jure. Rappelle-moi demain matin, avant dix heures."
+        "fr": "Bonjour, c'est Samir, de Pli Express. Nadia m'a dit que vous vouliez me parler. Je préfère être honnête tout de suite : le midi, je travaille dans un restaurant, alors je commence ma tournée tard et parfois je dépose les colis vers 19 h ou 20 h. Nadia n'est pas au courant. Mais je n'ai jamais rien pris, je vous le jure. Rappelez-moi demain matin, avant dix heures."
       },
       "gate": {
         "type": "gap",
@@ -582,11 +582,11 @@
         "options": [
           "Samir dépose parfois les colis tard, vers 19 h ou 20 h.",
           "Les ouvertures de nuit utilisent le code TECH-07.",
-          "Vasseur ne travaille jamais la nuit.",
+          "Vernet ne travaille jamais la nuit.",
           "Le compte BL69 a mis deux objets volés en vente le lendemain de leur réclamation."
         ],
         "hint": "Piensa en la hora a la que desaparecen los paquetes.",
-        "explain": "El retraso de Samir no explica nada: los paquetes desaparecen de madrugada, horas después de la entrega. Los otros tres datos encajan: alguien usa de noche el código TECH-07, aunque su titular, Vasseur, nunca trabaja de noche, y los objetos robados salen a la venta al día siguiente.",
+        "explain": "El retraso de Samir no explica nada: los paquetes desaparecen de madrugada, horas después de la entrega. Los otros tres datos encajan: alguien usa de noche el código TECH-07, aunque su titular, Vernet, nunca trabaja de noche, y los objetos robados salen a la venta al día siguiente.",
         "tags": [
           "deduction"
         ],
@@ -642,7 +642,10 @@
         ],
         "onFail": "Bruno contesta con evasivas. Repites la pregunta y por fin admite la ronda.",
         "next": "s9",
-        "confused": "Je ne comprends pas votre question. Et je n'ai pas que ça à faire."
+        "confused": "Je ne comprends pas votre question. Et je n'ai pas que ça à faire.",
+        "accept": [
+          "Que faisiez-vous à deux heures du matin au niveau -1 ?"
+        ]
       },
       "art": "pc-securite"
     },
@@ -672,7 +675,7 @@
             "label": "Où le voleur a-t-il trouvé le code ?",
             "options": [
               "Sur le post-it de l'armoire",
-              "Dans le téléphone de Vasseur",
+              "Dans le téléphone de Vernet",
               "Auprès de Samir"
             ],
             "answer": "Sur le post-it de l'armoire"
@@ -696,8 +699,8 @@
             "answer": "La caméra du niveau -1 est en panne"
           }
         ],
-        "hint": "Repasa: el registro de la taquilla, lo que dijo Vasseur y el libro de incidencias.",
-        "explain": "El código estaba en un pósit dentro de un armario que solo abren el técnico y la seguridad nocturna. Vasseur no está de noche; Bruno sí, y anota una ronda en el nivel -1 justo a la hora de las aperturas, con la cámara averiada. Samir llega tarde, pero de tarde, no de madrugada.",
+        "hint": "Repasa: el registro de la taquilla, lo que dijo Vernet y el libro de incidencias.",
+        "explain": "El código estaba en un pósit dentro de un armario que solo abren el técnico y la seguridad nocturna. Vernet no está de noche; Bruno sí, y anota una ronda en el nivel -1 justo a la hora de las aperturas, con la cámara averiada. Samir llega tarde, pero de tarde, no de madrugada.",
         "tags": [
           "deduction"
         ],
@@ -729,7 +732,7 @@
           "video"
         ],
         "hint": "Una pista da la hora de las aperturas; otra, dónde estaba Bruno a esa hora.",
-        "explain": "Las aperturas son entre las 2 y las 3, y la propia libro de incidencias de Bruno lo sitúa en el nivel -1 a las 2:05 esas noches. Su declaración dice lo contrario, la cámara rota solo explica por qué no hay imágenes y los anuncios apuntan a la reventa, no a su presencia.",
+        "explain": "Las aperturas son entre las 2 y las 3, y el propio libro de incidencias de Bruno lo sitúa en el nivel -1 a las 2:05 esas noches. Su declaración dice lo contrario, la cámara rota solo explica por qué no hay imágenes y los anuncios apuntan a la reventa, no a su presencia.",
         "onFail": "Simone pone las dos hojas juntas: «Entre 2 h et 3 h, les ouvertures. Et à 2 h 05… sa propre main courante.»",
         "tags": [
           "deduction"
@@ -739,9 +742,9 @@
     },
     {
       "id": "s10",
-      "place": "Gare Part-Dieu, PC sécurité, 23 h",
+      "place": "Gare Part-Dieu, bureau de la sûreté SNCF, 14 h",
       "kind": "dialogue",
-      "intro": "Con Simone y un responsable de seguridad de la SNCF, vuelves al puesto. Le pones delante las capturas de los anuncios.",
+      "intro": "La SNCF ha convocado a Bruno antes de su turno. Con Simone y un responsable de seguridad, le pones delante las capturas de los anuncios.",
       "lines": [
         {
           "who": "bruno",
@@ -767,7 +770,7 @@
         "answer": "Qui vous a donné le code TECH-07 ?",
         "reply": {
           "who": "bruno",
-          "fr": "… Personne. Il était sur un post-it, dans l'armoire. J'ai des dettes de jeu, et pas auprès d'une banque. Un homme m'envoyait les numéros des casiers par SMS, la veille. Je ne choisissais rien. L'insuline… je ne savais pas. Je vous le jure. Si je parle de lui, je suis mort."
+          "fr": "… Personne. Il était sur un post-it, dans l'armoire. J'ai des dettes de jeu, et pas auprès d'une banque. Je vidais les casiers et je revendais tout en ligne. Un homme m'envoyait les numéros des casiers par SMS, la veille. Je ne choisissais rien. L'insuline… je ne savais pas. Je vous le jure. Si je parle de lui, je suis mort."
         },
         "wrong": [
           {
@@ -881,8 +884,7 @@
         "hint": "El verbo introductor está en pasado; el imperfecto de la cita no cambia.",
         "explain": "En estilo indirecto en pasado, el imperfecto se mantiene: «Je ne choisissais rien» → «il a affirmé qu'il ne choisissait rien». Es su versión; habrá que comprobarla.",
         "tags": [
-          "discours-indirect",
-          "conditionnel"
+          "discours-indirect"
         ],
         "onFail": "Simone subraya «a affirmé»: «Imparfait dans la phrase d'origine, imparfait dans le rapport».",
         "next": "s14",
@@ -942,7 +944,7 @@
         },
         {
           "id": "f5",
-          "fr": "Le technicien Éric Vasseur était complice de l'agent de nuit.",
+          "fr": "Le technicien Éric Vernet était complice de l'agent de nuit.",
           "verified": false
         }
       ],
@@ -954,7 +956,7 @@
     "base": "Al día siguiente, la SNCF cambia todos los códigos de mantenimiento de la estación y repara la cámara del nivel -1. Nadia renueva con su cliente. Dos semanas después, Simone te deja el periódico abierto en la página de sucesos: Bruno Lefaure no se presentó a declarar y su coche apareció quemado en un descampado de Vénissieux. El número de los SMS ya no existe.",
     "discreet": "El informe no menciona el segundo empleo de Samir: no explicaba nada. Samir se entera por Nadia de que no salía en el papel y te manda un mensaje: «Merci. Vraiment».",
     "indiscreet": "El informe contaba lo del segundo empleo de Samir. El cliente de Pli Express exige que no vuelva a repartir sus pedidos y Nadia tiene que cambiarlo de ruta. Simone: «C'était vrai. Mais ça ne répondait à aucune question du client».",
-    "rumour": "Además, el informe acusaba a Éric Vasseur sin pruebas. Su empresa lo suspende una semana mientras se aclara todo. Él había avisado dos veces de que había que cambiar el código.",
+    "rumour": "Además, el informe acusaba a Éric Vernet sin pruebas. Su empresa lo suspende una semana mientras se aclara todo. Él había avisado dos veces de que había que cambiar el código.",
     "ifClue": {
       "video": "La cámara averiada figura como recomendación en el informe; la SNCF abre una revisión de todas las cámaras de la estación."
     }

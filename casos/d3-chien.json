@@ -115,11 +115,11 @@
       "id": "s1",
       "place": "La rédaction",
       "kind": "dialogue",
-      "intro": "Lunes, 14:00. La redacción de Le Courrier: mesas llenas de papeles y un mapa de Lyon en la pared. Hélène Dumas te da la mano.",
+      "intro": "Lunes, 14:00. La redacción de Le Courrier: mesas llenas de papeles y un mapa de Lyon en la pared. Hélène te llama a su mesa.",
       "lines": [
         {
           "who": "helene",
-          "fr": "Bonjour ! Je m'appelle Hélène. Bienvenue au journal."
+          "fr": "Bonjour ! Tu vas bien ? J'ai une petite histoire pour toi."
         },
         {
           "who": "helene",
@@ -556,7 +556,7 @@
         "prompt": "Ordena la frase para tu noticia.",
         "answer": "Biscotte est à côté d'un sac noir.",
         "hint": "Sujeto + verbo + dónde.",
-        "explain": "Sujeto («Biscotte»), verbo («est») y lugar («à côté d'un sac noir»): al lado de una bolsa negra. Dentro hay seis carteras que no son de nadie de aquí.",
+        "explain": "Sujeto («Biscotte»), verbo («est») y lugar («à côté d'un sac noir»): al lado de una bolsa negra. Dentro hay seis carteras robadas.",
         "tags": [
           "prepositions",
           "ordre"
@@ -622,8 +622,8 @@
               {
                 "v": "Toucher",
                 "es": "Tocar",
-                "fr": "Un grand sac noir, bien fermé. Il est lourd.",
-                "tr": "Una bolsa negra grande, bien cerrada. Pesa mucho."
+                "fr": "Un sac poubelle plein de feuilles mortes. Rien d'intéressant.",
+                "tr": "Una bolsa de basura llena de hojas secas. Nada interesante."
               }
             ]
           },
@@ -641,8 +641,8 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Un banc vide.",
-                "tr": "Un banco vacío."
+                "fr": "Un banc vide, devant la grille. Derrière, dans la roseraie, il y a un autre banc.",
+                "tr": "Un banco vacío, delante de la verja. Detrás, en la rosaleda, hay otro banco."
               }
             ]
           },
@@ -712,15 +712,15 @@
       "kind": "article",
       "intro": "Biscotte duerme en brazos de Mme Roux. La policía se ha llevado la bolsa negra. Solo te falta escribir la noticia.",
       "headline": {
-        "answer": "Biscotte a trouvé un sac volé",
+        "answer": "Biscotte retrouve des portefeuilles volés",
         "tiles": [
           "Biscotte",
-          "a",
-          "trouvé",
-          "un",
-          "sac",
-          "volé"
-        ]
+          "retrouve",
+          "des",
+          "portefeuilles",
+          "volés"
+        ],
+        "accept": []
       },
       "facts": [
         {
@@ -757,12 +757,12 @@
     }
   ],
   "ending": {
-    "base": "Mme Roux abraza a Biscotte, que no deja de mover la cola. En la bolsa negra la policía encuentra seis carteras robadas esa semana; dos vecinas recuperan sus documentos.",
+    "base": "Mme Roux abraza a Biscotte, que no deja de mover la cola. En la bolsa negra la policía encuentra seis carteras robadas esa semana; dos vecinas recuperan sus documentos. El cartel de obras era cosa del guarda, que cerraba la rosaleda a mediodía para comer tranquilo. Un repartidor en bici lo aprovechaba para esconder allí lo que robaba: la policía lo detiene esa semana.",
     "discreet": "La noticia no dice nada del hijo. Mme Roux pasa por la redacción con una caja de bombones de la place Bellecour: «Il ne saura rien. Merci.»",
     "indiscreet": "La noticia hablaba del hijo. Él la lee en el periódico, y el domingo aparece en casa de su madre con folletos de residencias.",
     "rumour": "Además, la noticia acusaba al guarda. No estaba demostrado. Una semana después detienen al verdadero ladrón, un repartidor en bici; el periódico tiene que publicar una rectificación y M. Petit deja de saludarte.",
     "ifClue": {
-      "pas-biscotte": "Gracias a que descartaste el perro de Léo, no perdiste la tarde siguiendo a un señor que solo paseaba a su perro."
+      "pas-biscotte": "Gracias a que descartaste el perro de Léo, no perdiste la tarde siguiendo a un señor que solo paseaba a su perro con la bolsa de la compra."
     }
   },
   "rewards": {

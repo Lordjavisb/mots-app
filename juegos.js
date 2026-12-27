@@ -630,7 +630,9 @@ async function gmThemeList(lang, level) {
   /* Sin duplicados: si un tema básico ya está entre los del nivel (La famille, Les couleurs…), se queda solo el del nivel */
   const norm = n => n.toLowerCase().replace(/^(les|le|la|l'|l’|el|los|las)\s*/, '').trim();
   const have = new Set(lv.map(t => norm(t.name)));
-  return { level: lv, basic: gmBasicThemes(lang).filter(t => !have.has(norm(t.name))) };
+  /* Temas que cubren lo mismo con otro nombre (en A1, «Au marché» ya es la comida) */
+  const SAME = { 'au marché': 'bx:comida' }, hide = new Set(lv.map(t => SAME[t.name.toLowerCase()]).filter(Boolean));
+  return { level: lv, basic: gmBasicThemes(lang).filter(t => !have.has(norm(t.name)) && !hide.has(t.id)) };
 }
 async function startQuick(id) {
   try { if (!L.index || L.course !== S.lang) await ensureLessons(null); } catch (e) { return; }

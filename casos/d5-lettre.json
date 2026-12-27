@@ -190,7 +190,7 @@
       ],
       "gate": {
         "type": "gap",
-        "prompt": "Completa tu primera nota de lectura.",
+        "prompt": "Completa tu nota marcando que el hecho no está comprobado.",
         "sentence": "D'après cette lettre, Lucien ___ accepté la vente six mois avant sa mort.",
         "answer": "aurait",
         "options": [
@@ -279,8 +279,8 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "La vieille machine à écrire de Lucien. Une feuille est encore dedans, à moitié tapée.",
-                "tr": "La vieja máquina de escribir de Lucien. Todavía tiene una hoja dentro, a medio escribir.",
+                "fr": "La vieille machine à écrire de Lucien. Le « e » frappe un peu de travers.",
+                "tr": "La vieja máquina de escribir de Lucien. La «e» sale un poco torcida.",
                 "key": true
               }
             ]
@@ -483,7 +483,8 @@
         "clue": "retraite",
         "next": "s5",
         "accept": [
-          "Quand avez-vous pris votre retraite ?"
+          "Quand avez-vous pris votre retraite ?",
+          "Quand exactement avez-vous pris votre retraite ?"
         ]
       },
       "art": "salon",

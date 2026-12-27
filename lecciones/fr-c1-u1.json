@@ -54,11 +54,11 @@
         {
           "type": "order",
           "answer": "Le rapport met en évidence plusieurs failles dans le dispositif de sécurité.",
-          "tr": "El informe pone de manifiesto varias fallas en el dispositivo de seguridad."
+          "tr": "El informe pone de manifiesto varias deficiencias en el dispositivo de seguridad."
         },
         {
           "type": "match",
-          "prompt": "Empareja cada falso amigo con su significado real.",
+          "prompt": "Empareja cada palabra con su significado real (atención a los falsos amigos).",
           "pairs": [
             [
               "la librairie",
@@ -87,13 +87,13 @@
           "sentence": "Cette mesure risque d'___ les tensions.",
           "options": [
             "exacerber",
-            "exaspérer",
+            "exaucer",
             "exalter",
             "exhorter"
           ],
           "answer": "exacerber",
           "tr": "Esta medida podría exacerbar las tensiones.",
-          "explain": "Exacerber = agravar (una tensión, un dolor). Exaspérer = irritar a alguien."
+          "explain": "Exacerber = agravar (una tensión, un dolor). Exaucer = conceder (un deseo)."
         },
         {
           "type": "gap",
@@ -118,7 +118,7 @@
             "met en cause de"
           ],
           "answer": "met en évidence",
-          "tr": "El informe pone de manifiesto varias fallas en el dispositivo de seguridad.",
+          "tr": "El informe pone de manifiesto varias deficiencias en el dispositivo de seguridad.",
           "explain": "Mettre en évidence = poner de relieve; mettre en œuvre = aplicar; mettre au point = poner a punto."
         },
         {
@@ -300,12 +300,12 @@
         },
         {
           "type": "order",
-          "answer": "Il est parti sans que personne ne s'en rende compte.",
+          "answer": "Il est parti sans que personne s'en rende compte.",
           "tr": "Se fue sin que nadie se diera cuenta."
         },
         {
           "type": "choice",
-          "sentence": "Il est parti sans que personne ne s'en ___ compte.",
+          "sentence": "Il est parti sans que personne s'en ___ compte.",
           "options": [
             "rende",
             "rend",

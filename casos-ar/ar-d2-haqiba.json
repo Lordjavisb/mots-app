@@ -92,7 +92,7 @@
       "es": "A las nueve, la maleta estaba debajo de la mesa."
     },
     "kamira": {
-      "fr": "الكاميرا في الاِسْتِقْبالِ لا تَعْمَلُ.",
+      "fr": "كاميرا المُراقَبَةِ في الاِسْتِقْبالِ لا تَعْمَلُ.",
       "es": "La cámara de la recepción no funciona."
     },
     "hans10": {
@@ -243,7 +243,7 @@
       "lines": [
         {
           "who": "abuomar",
-          "fr": "الكاميرا في الاِسْتِقْبالِ لا تَعْمَلُ. هٰذا سِرٌّ."
+          "fr": "كاميرا المُراقَبَةِ في الاِسْتِقْبالِ لا تَعْمَلُ. هٰذا سِرٌّ."
         },
         {
           "who": "abuomar",
@@ -253,9 +253,9 @@
       "gate": {
         "type": "choice",
         "prompt": "¿Qué no quiere Abu Omar que se escriba?",
-        "answer": "أَنَّ الكاميرا لا تَعْمَلُ",
+        "answer": "أَنَّ كاميرا المُراقَبَةِ لا تَعْمَلُ",
         "options": [
-          "أَنَّ الكاميرا لا تَعْمَلُ",
+          "أَنَّ كاميرا المُراقَبَةِ لا تَعْمَلُ",
           "أَنَّ الحَقيبَةَ زَرْقاءُ",
           "أَنَّ مارْتا مِنْ إِسْبانْيا"
         ],
@@ -297,7 +297,7 @@
           "arqam"
         ],
         "fiche": "ar-numeros",
-        "onFail": "Abu Omar pone el dedo en la línea: «الغُرْفَةُ سَبْعَةٌ… ٧».",
+        "onFail": "Abu Omar pone el dedo en la línea: «الغُرْفَةُ رَقْمُ سَبْعَةٍ… ٧».",
         "clue": "hans10",
         "next": "s5"
       }
@@ -385,7 +385,7 @@
         "tags": [
           "comprehension"
         ],
-        "onFail": "Marta lee la etiqueta en voz alta: «هانْس… الغُرْفَةُ سَبْعَةٌ».",
+        "onFail": "Marta lee la etiqueta en voz alta: «هانْس… الغُرْفَةُ رَقْمُ سَبْعَةٍ».",
         "clue": "haqiba7",
         "next": "s7"
       },
@@ -637,7 +637,7 @@
         },
         {
           "id": "f4",
-          "fr": "الكاميرا في الاِسْتِقْبالِ لا تَعْمَلُ.",
+          "fr": "كاميرا المُراقَبَةِ في الاِسْتِقْبالِ لا تَعْمَلُ.",
           "verified": true,
           "sensitive": true
         },

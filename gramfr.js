@@ -47,7 +47,7 @@ const GF_BANK = {
     ['Elle parle français ___ bien que sa mère.', 'aussi', ['autant', 'si', 'plus de'], 'Con un adverbio también se usa «aussi»: aussi bien que.']
   ],
   'fr-neg': [
-    ['Je ne mange ___ de viande.', 'jamais', ['plus', 'rien', 'personne'], '«Nunca»: ne… jamais.', 'No como nunca carne.'],
+    ['Je ne mange ___ de viande.', 'jamais', ['plus', 'rien', 'personne'], '«Nunca»: ne… jamais.', 'Nunca como carne.'],
     ['Il n\u2019habite ___ ici.', 'plus', ['pas encore', 'jamais', 'rien'], '«Ya no»: ne… plus.', 'Ya no vive aquí.'],
     ['Je n\u2019ai vu ___.', 'personne', ['rien', 'aucune', 'jamais'], '«Nadie»: ne… personne, que va detrás del participio.', 'No he visto a nadie.'],
     ['Elle n\u2019a ___ dit.', 'rien', ['personne', 'aucune', 'que'], '«Nada»: ne… rien, que va delante del participio.', 'No ha dicho nada.'],
@@ -66,11 +66,11 @@ const GF_BANK = {
     ['Je vais ___ Espagne cet été.', 'en', ['au', 'à', 'dans'], 'Países femeninos (casi todos los acabados en -e): «en».'],
     ['Il habite ___ Portugal.', 'au', ['en', 'à', 'aux'], 'Países masculinos: «au».'],
     ['Nous partons ___ États-Unis.', 'aux', ['au', 'en', 'à'], 'Países en plural: «aux».'],
-    ['Elle travaille ___ Madrid.', 'à', ['en', 'au', 'dans'], 'Ciudades: «à».'],
+    ['Elle travaille ___ Madrid.', 'à', ['en', 'au', 'chez'], 'Ciudades: «à».'],
     ['Ils vivent ___ Pays-Bas.', 'aux', ['au', 'en', 'à'], 'Les Pays-Bas es plural: «aux».'],
     ['Elle part ___ Japon.', 'au', ['en', 'à', 'aux'], 'Le Japon es masculino: «au».'],
     ['Je suis né ___ 1990.', 'en', ['à', 'dans', 'au'], 'Años: «en».'],
-    ['Le magasin ouvre ___ 9 heures.', 'à', ['en', 'dans', 'pour'], 'La hora exacta: «à».'],
+    ['Le magasin ouvre ___ 9 heures.', 'à', ['en', 'dans', 'pour'], 'La hora exacta: «à».', 'La tienda abre a las 9.'],
     ['Mon anniversaire est ___ mai.', 'en', ['au', 'à', 'dans'], 'Meses: «en mai» (o «au mois de mai»).'],
     ['___ printemps, il pleut souvent.', 'Au', ['En', 'Dans', 'À'], 'Estaciones: en été, en automne, en hiver… pero «au printemps».'],
     ['J\u2019habite ici ___ trois ans.', 'depuis', ['pendant', 'il y a', 'pour'], 'Algo que empezó y sigue: «depuis».', 'Vivo aquí desde hace tres años.'],

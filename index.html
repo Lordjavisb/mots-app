@@ -238,6 +238,7 @@ nav{z-index:5;position:fixed;left:0;right:0;bottom:0;background:rgba(250,251,248
 /* Lecciones */
 #view-lessons{--accent:#2F4B8C;--accent-soft:#E6EBF5}
 #view-cases{--accent:var(--pen);--accent-soft:#E3E8F4}
+html[data-lang=ar] #view-cases{--accent:#2E6B4F;--accent-soft:#E2EEE7}
 .case-top .sub{font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
 .d-empty{margin:8px 0 0 52px}
 .case-intro{font-size:15px;line-height:1.5;color:var(--muted);font-style:italic;margin:6px 0 0}
@@ -1118,6 +1119,9 @@ html{touch-action:pan-x pan-y}
 
 .case-ar{display:block;margin-top:2px;font:700 18px/1.5 'Amiri',serif;color:var(--muted);text-align:left;unicode-bidi:isolate}
 .hm2-ct .case-ar{font-size:19px}
+.toast{bottom:auto!important;top:calc(env(safe-area-inset-top) + 12px)!important;z-index:80}
+/* Despacho: con la hoja desplegada, el pósit se oculta */
+.hm2:has(.hm2-sheet.open) .hm2-note{opacity:0;pointer-events:none}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -1260,7 +1264,7 @@ html{touch-action:pan-x pan-y}
   <ul class="ab-tips">
     <li>Toca cualquier palabra en francés o árabe y verás su traducción.</li>
     <li>Nada suena solo: pulsa el altavoz para oír una palabra o un diálogo.</li>
-    <li>En árabe, hasta B1, la lectura en letras latinas aparece debajo del texto.</li>
+    <li>En las lecciones de árabe, hasta B1, la lectura en letras latinas aparece debajo del texto.</li>
     <li>Cada día hay una palabra secreta que adivinar, y tu racha sube si practicas a diario.</li>
     <li>Las fichas se ganan superando lecciones y resolviendo casos. Sirven para pedir pistas, que son caras: úsalas con cabeza.</li>
   </ul>
@@ -1919,7 +1923,7 @@ const LANG_UI = {
     btn: { cont: 'Continuer', next: 'Continuer', finish: 'Terminer', check: 'Vérifier', start: 'Commencer', resume: 'Reprendre', caseCont: "Reprendre l'enquête", caseStart: "Commencer l'enquête", replay: 'Rejouer', plan: 'Voir le plan', repeat: 'Refaire', map: 'Ouvrir le parcours', result: 'Voir le score' }, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon', orgs: { periodista: 'Le Courrier de Lyon', detective: 'Agence Morel' },
     doors: { inv: "L'enquête", study: 'La formation', games: 'Le vocabulaire' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
-    study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots', practice: 'Pratique', games: 'Vocabulaire', teoria: 'Théorie' }
+    study: { lessons: 'Parcours', theory: 'Théorie', review: 'Révisions', search: 'Mots', practice: 'Pratique', games: 'Vocabulaire', teoria: 'Théorie' }
   },
   ar: {
     name: 'العربية', glyph: 'ع', rtl: true,
@@ -2243,7 +2247,7 @@ function drawHome2() {
     box.innerHTML = `<div class="hm2"><div class="hm2-map" id="hm2Map" data-lang="${S.lang}"></div>${note}<section class="hm2-sheet" id="hm2Sheet" aria-label="Tu despacho">${sheet}</section></div>`;
     HM2.st = 0;
     try { if (!localStorage.getItem('mots.hm2open')) box.querySelector('#hm2Sheet').classList.add('hint'); } catch (e) { /* sin almacenamiento */ }
-    Plano.mountHome(box.querySelector('#hm2Map'), () => ({ top: 96, bottom: HM2.vis || 190 })).then(() => { requestAnimationFrame(Plano.redraw); setTimeout(Plano.redraw, 500); if (document.fonts) document.fonts.ready.then(Plano.redraw); });
+    Plano.mountHome(box.querySelector('#hm2Map'), () => ({ top: 160, bottom: HM2.vis || 190 })).then(() => { requestAnimationFrame(Plano.redraw); setTimeout(Plano.redraw, 500); if (document.fonts) document.fonts.ready.then(Plano.redraw); });
     hm2Drag(box.querySelector('#hm2Sheet'));
   }
   requestAnimationFrame(() => { hm2Snap(HM2.st, true); Plano.redraw(); });
@@ -2624,6 +2628,20 @@ $('#homeBox').addEventListener('click', e => {
     setView('lessons');
   }
 });
+
+/* Gesto «Atrás» del móvil: se guarda una entrada de historial de reserva. Al consumirla se hace lo mismo que el
+   botón «← Atrás» y se vuelve a armar; solo en la pantalla de idiomas se deja salir de la app. Las hojas que ya
+   gestionan su propio historial (plano, teoría) tienen su entrada encima y se cierran ellas. */
+function armBack() { try { if (!(history.state && history.state.mots)) history.pushState({ mots: 1 }, ''); } catch (e) { /* sin historial */ } }
+addEventListener('popstate', e => {
+  if (e.state && (e.state.sheet || e.state.mots)) return;
+  const dlg = document.querySelector('dialog[open]');
+  if (dlg) { dlg.close(); armBack(); return; }
+  if (S.view === 'cases' && C.srchSel) { C.srchSel = null; renderCases(); armBack(); return; }
+  if (S.view === 'langs') { try { history.back(); } catch (err) { /* sin historial */ } return; }
+  $('#goHome').click();
+  armBack();
+});
 /* «Atrás» retrocede siempre un solo paso: es el único botón de volver de la app */
 $('#goHome').addEventListener('click', () => {
   if (C.srchFull) { C.srchFull = null; C.srv = null; C.srchSel = null; renderCases(); return; }
@@ -2944,7 +2962,7 @@ function buildControl(u, exIds) {
 }
 
 /* Normalización para corregir: sin mayúsculas, puntuación ni guiones; apóstrofos unificados */
-const normFr = s => String(s).toLowerCase()
+const normFr = s => String(s).toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae')
   .replace(/[’‘`´]/g, "'")
   .replace(/[«»"“”]/g, ' ')
   .replace(/[-‐–—]/g, ' ')
@@ -3417,7 +3435,7 @@ function subjFor(form) {
 }
 function genConj(tenses) {
   const t = pick(tenses);
-  const inf = pick([...Object.keys(IRR), ...Object.keys(REG)]);
+  const inf = pick([...Object.keys(IRR), ...Object.keys(REG)].filter(x => t !== 'subj' || !['devoir', 'vouloir'].includes(x)));
   const v = frVerb(inf);
   const subj = subjFor(x => formOf(inf, t, x).main);
   const f = formOf(inf, t, subj);
@@ -3446,7 +3464,7 @@ const NOUNS = [
   { w: 'beurre', g: 'm', mass: 1 }, { w: 'café', g: 'm', mass: 1 }, { w: 'soupe', g: 'f', mass: 1 }, { w: 'ail', g: 'm', mass: 1 },
   { w: 'pomme', g: 'f', pl: 'pommes' }, { w: 'œuf', g: 'm', pl: 'œufs' }, { w: 'livre', g: 'm', pl: 'livres' },
   { w: 'orange', g: 'f', pl: 'oranges' }, { w: 'croissant', g: 'm', pl: 'croissants' }, { w: 'billet', g: 'm', pl: 'billets' },
-  { w: 'enfant', g: 'm', pl: 'enfants' }, { w: 'tomate', g: 'f', pl: 'tomates' }, { w: 'oignon', g: 'm', pl: 'oignons' }
+  { w: 'tomate', g: 'f', pl: 'tomates' }, { w: 'oignon', g: 'm', pl: 'oignons' }
 ];
 const PLACES = [
   { w: 'marché', a: 'au' }, { w: 'gare', a: 'à la' }, { w: 'aéroport', a: 'à l\u2019' }, { w: 'hôpital', a: 'à l\u2019' },
@@ -3472,7 +3490,7 @@ function genArt() {
   if (kind === 'part') {
     const n = pick(NOUNS.filter(x => x.mass));
     const v = pick(['Je voudrais', 'Nous achetons', 'Il y a', 'Tu prends']);
-    return artItem(`${v} ___ ${n.w}.`, partArt(n), ['du', 'de la', 'de l' + AP, 'des', 'le'].sort(() => Math.random() - 0.5),
+    return artItem(`${v} ___ ${n.w}.`, partArt(n), ['du', 'de la', 'de l' + AP, 'des', 'de'].sort(() => Math.random() - 0.5),
       `Cantidad indeterminada de algo que no se cuenta: partitivo (${n.g === 'm' ? 'masculino' : 'femenino'}${startsVowel(n.w) ? ', ante vocal' : ''}).`);
   }
   if (kind === 'neg') {
@@ -3485,7 +3503,9 @@ function genArt() {
   if (kind === 'qty') {
     const n = pick(NOUNS);
     const w = n.pl && !n.mass ? n.pl : n.w;
-    const q = pick(n.mass ? ['beaucoup', 'un peu', 'un kilo', 'assez', 'trop'] : ['beaucoup', 'un kilo', 'assez', 'trop']);
+    /* «un kilo» solo para comida (no para libros o billetes) */
+    const food = !['livre', 'billet'].includes(n.w);
+    const q = pick(n.mass ? ['beaucoup', 'un peu', 'un kilo', 'assez', 'trop'] : food ? ['beaucoup', 'un kilo', 'assez', 'trop'] : ['beaucoup', 'assez', 'trop']);
     return artItem(`J\u2019ai acheté ${q} ___ ${w}.`, deArt(w), ['de', 'd' + AP, 'des', 'du'].sort(() => Math.random() - 0.5),
       'Tras una expresión de cantidad (beaucoup, un kilo, assez…) va «de» sin artículo.');
   }
@@ -3516,7 +3536,8 @@ function genSubj() {
     const [lead, mood, why, tail] = pick(MOOD_TRIGGERS);
     const inf = pick(Object.keys(IRR).filter(x => !['vouloir', 'savoir'].includes(x)).concat(['finir', 'choisir', 'attendre', 'vendre', 'répondre', 'parler', 'travailler']));
     const subj = pick(FR_SUBJ.filter(x => x.s !== 'je' || !/^(Je |J)/.test(lead)));
-    if (subj.s === 'je' && /^Partons/.test(lead)) continue;
+    /* Mismo sujeto que «Partons» (nous) o que el hablante: el francés pide avant de + infinitivo */
+    if ((subj.s === 'je' || subj.s === 'nous') && /^Partons/.test(lead)) continue;
     const ind = conj(inf, 'pres', subj.p), sub = conj(inf, 'subj', subj.p);
     if (ind === sub) continue;
     const ans = mood === 'subj' ? sub : ind;
@@ -3526,7 +3547,7 @@ function genSubj() {
       /* Solo indicativo presente frente a subjuntivo: otro tiempo (futuro) podría ser también correcto */
       return { type: 'gap', prompt: '¿Indicativo o subjuntivo?', sentence, options: [ind, sub], answer: ans, explain: why, _gen: 'subj' };
     }
-    return { type: 'gap', prompt: `Conjuga «${inf}» en el modo que corresponda.`, sentence: sentence + ` (${inf})`, answer: ans, explain: why, _gen: 'subj' };
+    return { type: 'gap', prompt: `Conjuga «${inf}» en presente (de indicativo o de subjuntivo, según corresponda).`, sentence: sentence + ` (${inf})`, answer: ans, explain: why, _gen: 'subj' };
   }
   return genConj(['subj']);
 }
@@ -4353,8 +4374,9 @@ async function openCase(id) {
   }
   C.cur = id;
   const p = caseProg(id);
-  if (!p || p.done || !p.scene) {
-    setCaseProg(id, old => ({ scene: null, clues: [], fails: 0, asked: {}, done: false, best: old.best || 0 }));
+  /* Volver a jugar un caso resuelto no lo des-resuelve: se marca como repetición y conserva nota, fichas y pistas pagadas */
+  if (!p || !p.scene || (p.done && !p.replay)) {
+    setCaseProg(id, old => ({ scene: null, clues: [], fails: 0, asked: {}, done: !!old.done, replay: !!old.done, best: old.best || 0, stars: old.stars, finishedAt: old.finishedAt, outcome: old.outcome, lang: old.lang, hints: old.hints || [] }));
     C.phase = 'premise';
   } else C.phase = 'scene';
   if (!(C.gate && C.gate.game && C.gateFor === id + '/' + (caseProg(id) || {}).scene)) C.gate = null;
@@ -4673,7 +4695,7 @@ function finishCase() {
   if (caseXp) setTimeout(() => xpToast(awardXp(caseXp, 'case'), 'caso resuelto'), 400);
   fichaToast((!pr.done ? FICHA_RULES.case : 0) + (stars >= 3 && (pr.best || 0) < 3 ? FICHA_RULES.case3 : 0), 'resolver el caso');
   setTimeout(() => typeof checkAch === 'function' && checkAch(), 1500);
-  Object.assign(pr, { done: true, stars, lang: S.lang, finishedAt: Date.now(), best: Math.max(pr.best || 0, stars), outcome: { headline, headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
+  Object.assign(pr, { done: true, replay: false, stars, lang: S.lang, finishedAt: Date.now(), best: Math.max(pr.best || 0, stars), outcome: { headline, headlineOk, rumour, indiscreet, missing: missing.map(f => f.fr), fails: p.fails, facts: chosen.map(f => f.id), clues: [...(p.clues || [])], hasSensitive: art ? art.facts.some(f => f.sensitive) : false } });
   const rw = c.rewards || {};
   if (!rumour) for (const who of rw.tutoiement || []) s.tu[who] = true;
   if (rw.notebookPage) s.notebook[rw.notebookPage.id] = { case: C.cur, intro: rw.notebookPage.intro, text: rw.notebookPage.text };
@@ -4699,7 +4721,7 @@ async function addCaseVocab(pairs) {
   updateCount();
   if (C.phase === 'end') { const el = $('#caseVocab'); if (el) el.textContent = vocabLine(); }
 }
-const vocabLine = () => C.vocabAdded == null ? 'Añadiendo las palabras del caso a tu vocabulario…' : C.vocabAdded ? `${C.vocabAdded} palabras del caso añadidas a tu vocabulario de francés.` : 'Las palabras del caso ya estaban en tu vocabulario.';
+const vocabLine = () => C.vocabAdded == null ? 'Añadiendo las palabras del caso a tu vocabulario…' : C.vocabAdded ? `${C.vocabAdded} palabras del caso añadidas a tu vocabulario de ${cl() === 'ar' ? 'árabe' : 'francés'}.` : 'Las palabras del caso ya estaban en tu vocabulario.';
 
 function notebookHtml() {
   const c = curCase(), p = curProg();
@@ -4715,7 +4737,7 @@ function caseTop() {
   const i = Math.max(0, scenes.findIndex(s => s.id === p.scene));
   const n = (p.clues || []).length;
   return `<div class="l-top case-top">
-      <span class="sub case-where"><span ${cla()}>${esc(c.title)}</span>, escena ${i + 1} de ${scenes.length}</span>
+      <span class="sub case-where">${cl() === 'ar' && caseEntry(C.cur) && caseEntry(C.cur).es ? `<span lang="es">${esc(caseEntry(C.cur).es)}</span>` : `<span ${cla()}>${esc(c.title)}</span>`}, escena ${i + 1} de ${scenes.length}</span>
       <button type="button" class="btn-link" data-cact="notebook" aria-expanded="${C.notebookOpen}"><span ${uiAttr()}>${esc(ui().inv.carnet)}</span> (${n})</button>
     </div>${C.notebookOpen ? notebookHtml() : ''}`;
 }
@@ -5197,7 +5219,7 @@ function renderCases() {
   if (!C.cur || C.phase === 'list') { box.innerHTML = noCaseHtml(); updateLessonReturn(); return; }
   const c = curCase();
   if (C.phase === 'premise') {
-    box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p><h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom"${ra()}>${rom(c.title)}</p>` : ''}
+    box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p>${(() => { const k = caseEntry(C.cur); return k && arCase(k) ? `<h3 class="u-title" lang="es">${esc(k.es)}</h3>${caseTitleSub(k)}` : `<h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom"${ra()}>${rom(c.title)}</p>` : ''}`; })()}
       <p class="lesson-intro">${esc(c.premise)}</p>
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
       <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">${bt('start')}</button></article>`;
@@ -5510,6 +5532,7 @@ async function restoreHere(h) {
   if (known && here && here.view && (typeof openAvatar !== 'function' || typeof openGames !== 'function')) await new Promise(r => addEventListener('load', r, { once: true }));
   if (known && here && here.view) { try { await restoreHere(here); } catch (e) { setView('home'); } }
   else setView(known ? 'home' : 'langs');
+  armBack();
   /* La primera vez se propone crear el avatar */
   const askAv = () => { if (typeof avShouldAsk === 'function' && avShouldAsk()) openAvatar(true); };
   if (typeof avShouldAsk === 'function') askAv(); else window.addEventListener('load', askAv, { once: true });

@@ -224,12 +224,17 @@ const Plano = (() => {
     const box = M.el.querySelector('.pl-edges'); if (!box) return;
     const v = view(), W = v.clientWidth, H = v.clientHeight, ins = M.insets ? M.insets() : { top: 0, bottom: 0 };
     const top = ins.top, bot = H - ins.bottom, m = 26, cx = W / 2, cy = (top + bot) / 2;
+    const placedE = [];
     [...box.children].forEach(el => {
       const z = zonesNow.find(q => q.d.id === el.dataset.z), x = z.p[0] * M.s + M.x, y = z.p[1] * M.s + M.y;
       const inside = x > -10 && x < W + 10 && y > top - 10 && y < bot + 4;
       if (inside || M.sel || bot - top < 120) { el.hidden = true; return; }
       const dx = x - cx, dy = y - cy, hw = W / 2 - m, hh = (bot - top) / 2 - m, t = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6));
-      el.hidden = false; el.style.transform = `translate3d(${cx + dx * t}px,${cy + dy * t}px,0)`;
+      const ex = cx + dx * t, ey = cy + dy * t;
+      /* Si dos avisos caen casi en el mismo punto del borde, se deja solo el primero */
+      if (placedE.some(([px, py]) => Math.hypot(px - ex, py - ey) < 38)) { el.hidden = true; return; }
+      placedE.push([ex, ey]);
+      el.hidden = false; el.style.transform = `translate3d(${ex}px,${ey}px,0)`;
       el.querySelector('.pl-edge-ar').style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
     });
   }

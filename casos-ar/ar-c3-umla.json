@@ -58,7 +58,7 @@
       }
     },
     "umkarim": {
-      "name": "أُمّ كَريم",
+      "name": "أُمُّ كَريمٍ",
       "role": "Dueña de la tienda de recuerdos",
       "register": "vous",
       "voice": {
@@ -82,11 +82,11 @@
       "es": "La doctora Nur: «Esto es una réplica, no una moneda antigua.»"
     },
     "thalath": {
-      "fr": "في مَحَلِّ أُمِّ كَريم تُباعُ النُّسَخُ بِثَلاثَةِ دَنانيرَ.",
+      "fr": "في مَحَلِّ أُمِّ كَريمٍ تُباعُ النُّسَخُ بِثَلاثَةِ دَنانيرَ.",
       "es": "En la tienda de Umm Karim las réplicas se venden a tres dinares."
     },
     "ism": {
-      "fr": "أُمُّ كَريم لا تُريدُ اسْمَ ابْنِها في الجَريدَةِ.",
+      "fr": "أُمُّ كَريمٍ لا تُريدُ اسْمَ ابْنِها في الجَريدَةِ.",
       "es": "Umm Karim no quiere el nombre de su hijo en el periódico."
     }
   },
@@ -298,7 +298,7 @@
               {
                 "v": "اُنْظُرْ",
                 "es": "Mirar",
-                "fr": "ميزانٌ دَقيقٌ جِدّاً.",
+                "fr": "مِيزانٌ دَقيقٌ جِدًّا.",
                 "tr": "Una balanza muy precisa."
               }
             ]
@@ -317,7 +317,7 @@
               {
                 "v": "خُذْ",
                 "es": "Coger",
-                "fr": "عَدَسَةٌ كَبيرَةٌ.",
+                "fr": "عَدَسَةٌ مُكَبِّرَةٌ.",
                 "tr": "Una lupa grande."
               }
             ]
@@ -419,11 +419,15 @@
         {
           "who": "umkarim",
           "fr": "الوَلَدُ هُوَ ابْني، كَريمٌ. عُمْرُهُ أَحَدَ عَشَرَ عامًا. هُوَ صادِقٌ… لٰكِنْ لا أُريدُ اسْمَهُ في الجَريدَةِ."
+        },
+        {
+          "who": "umkarim",
+          "fr": "كَريمٌ لا يَأْتي إِلى المَحَلِّ أَبَدًا؛ لَمْ يَعْرِفِ النُّسْخَةَ."
         }
       ],
       "gate": {
         "type": "choice",
-        "prompt": "بِكَمْ تَبيعُ أُمُّ كَريم النُّسْخَةَ؟",
+        "prompt": "بِكَمْ تَبيعُ أُمُّ كَريمٍ النُّسْخَةَ؟",
         "answer": "بِثَلاثَةِ دَنانيرَ",
         "options": [
           "بِثَلاثَةِ دَنانيرَ",
@@ -552,9 +556,6 @@
       "intro": "Falta el titular y elegir qué publicas.",
       "headline": {
         "answer": "عُمْلَةُ القَلْعَةِ نُسْخَةٌ بِثَلاثَةِ دَنانيرَ",
-        "accept": [
-          "عُمْلَةُ القَلْعَةِ نُسْخَةٌ"
-        ],
         "tiles": [
           "عُمْلَةُ",
           "القَلْعَةِ",
@@ -589,7 +590,7 @@
         },
         {
           "id": "f5",
-          "fr": "الحارِسُ باعَ العُمْلَةَ.",
+          "fr": "الوَلَدُ باعَ العُمْلَةَ لِسائِحٍ بِخَمْسَةِ دَنانيرَ.",
           "verified": false
         }
       ],
@@ -600,7 +601,7 @@
     "base": "Tu noticia sale a mediodía. Por la tarde, la publicación de la «moneda de oro» ya no se comparte: los comentarios enlazan a tu artículo. La doctora Nur guarda la réplica en el museo, con una etiqueta: «نُسْخَةٌ — هَدِيَّةٌ مِنْ وَلَدٍ صادِقٍ».",
     "discreet": "La noticia no daba el nombre del niño. Al día siguiente, Umm Karim pasa por la redacción con una bolsa de dulces y una moneda réplica para Laila: «لِلصَّحيفَةِ الصّادِقَةِ».",
     "indiscreet": "La noticia daba el nombre y la edad de Karim. En el colegio le llaman «el de la moneda» toda la semana y Umm Karim no vuelve a hablar con el periódico. Laila: «كانَ صَحيحًا… لٰكِنَّهُ طِفْلٌ، وَطَلَبَتْ أُمُّهُ أَلّا نَكْتُبَ اسْمَهُ».",
-    "rumour": "Además, la noticia decía que el guarda había vendido la moneda. Era falso. Yusuf llama a la redacción, ofendido, y exige una rectificación.",
+    "rumour": "Además, la noticia repetía que Karim había vendido la moneda a un turista. Era falso, y en el colegio le llaman «el de los cinco dinares». Umm Karim exige una rectificación.",
     "ifClue": {}
   },
   "rewards": {

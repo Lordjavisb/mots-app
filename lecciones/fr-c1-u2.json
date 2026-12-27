@@ -49,7 +49,7 @@
             "a-t-elle"
           ],
           "answer": "a-t-il",
-          "tr": "Sin duda el director tiene razón.",
+          "tr": "Probablemente el director tenga razón.",
           "explain": "Sujeto nominal + verbo + pronombre repetido: le directeur a-t-il, con -t- eufónico."
         },
         {
@@ -123,7 +123,7 @@
         {
           "type": "listen",
           "answer": "Sans doute faudra-t-il revoir le calendrier.",
-          "tr": "Sin duda habrá que revisar el calendario."
+          "tr": "Probablemente habrá que revisar el calendario."
         }
       ]
     },
@@ -162,9 +162,9 @@
           "sentence": "Je ne ___ vous dire à quel point je regrette.",
           "options": [
             "saurais",
-            "sais pas",
-            "saurai jamais",
-            "savais"
+            "saurait",
+            "saurions",
+            "savoir"
           ],
           "answer": "saurais",
           "tr": "No sabría decirle cuánto lo lamento.",
@@ -210,7 +210,6 @@
             "Temía que viniera."
           ],
           "answer": "Temo que venga.",
-          "tr": "Je crains qu'il ne vienne.",
           "explain": "El ne expletivo no niega. «Temo que no venga» sería je crains qu'il ne vienne pas."
         },
         {
@@ -226,7 +225,7 @@
           "prompt": "Es más fácil de lo que pensaba.",
           "answer": "C'est plus facile que je ne le pensais.",
           "accept": [
-            "c'est plus facile que je {ne|} {le|} {pensais|croyais}"
+            "c'est plus facile que je{ ne|}{ le|} {pensais|croyais}"
           ],
           "explain": "El ne expletivo y el pronombre le son opcionales."
         },
@@ -455,8 +454,7 @@
             "Como lo sabía, no vino."
           ],
           "answer": "Si lo hubiera sabido, no habría venido.",
-          "tr": "S'il l'avait su, il ne serait pas venu.",
-          "explain": "Eût su = avait su: pluscuamperfecto de subjuntivo con valor de hipótesis pasada."
+          "explain": "Eût su = avait su: pluscuamperfecto de subjuntivo con valor de hipótesis pasada. Ejemplo: S'il l'avait su, il ne serait pas venu."
         },
         {
           "type": "reformulate",
@@ -614,7 +612,7 @@
     {
       "id": "l6",
       "title": "Locutions et proverbes",
-      "focus": "Locuciones de uso culto",
+      "focus": "Locuciones y refranes frecuentes",
       "intro": "Muchas locuciones francesas no tienen traducción literal. Conviene aprenderlas con su equivalente funcional: avoir du pain sur la planche (tener mucho trabajo), mettre la charrue avant les bœufs (empezar la casa por el tejado), ne pas être sorti de l'auberge (no haber salido del apuro), poser un lapin (dar plantón), prendre le taureau par les cornes (coger el toro por los cuernos).",
       "exercises": [
         {
@@ -627,7 +625,6 @@
             "cocinar para muchos"
           ],
           "answer": "tener mucho trabajo por delante",
-          "tr": "avoir du pain sur la planche",
           "explain": "Locución muy frecuente en el ámbito laboral."
         },
         {
@@ -691,7 +688,6 @@
             "hay que darse prisa"
           ],
           "answer": "ya no hay nada que hacer",
-          "tr": "les carottes sont cuites",
           "explain": "Expresa que una situación está perdida."
         },
         {

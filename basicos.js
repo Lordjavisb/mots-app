@@ -38,7 +38,8 @@ function frNum(n) {
   return (m === 1 ? 'un million' : frBelow1000(m) + ' millions') + (r ? ' ' + frNum(r) : '');
 }
 /* Ortografía rectificada de 1990: todo con guiones; se acepta también */
-const frNum1990 = n => frNum(n).replace(/ /g, '-');
+/* Ortografía de 1990: guiones entre todos los numerales, pero «million(s)» es un sustantivo y va separado */
+const frNum1990 = n => frNum(n).replace(/ /g, '-').replace(/-?\b(millions?)\b-?/g, ' $1 ').trim();
 function frNumEx(cfg) {
   const big = bxTier(cfg) === 'mas';
   const n = big ? pick([pick([101, 110, 180, 200, 201, 250, 300, 480, 999]), 100 + Math.floor(Math.random() * 900), 1000 + Math.floor(Math.random() * 9000), pick([1000, 2000, 1500, 1999, 2026, 10000, 21000, 80000, 100000, 1000000, 2500000])])
@@ -110,7 +111,7 @@ function clockSvg(h, m) {
 const digital = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
 
 /* Francés: hora con reloj de 12 horas (se evitan las 12 para no tener que elegir entre midi y minuit) */
-function frHourWord(h) { return h === 1 ? 'une heure' : frNum(h) + ' heures'; }
+function frHourWord(h) { return h === 1 ? 'une heure' : h === 21 ? 'vingt et une heures' : frNum(h) + ' heures'; }
 function frTime(h, m) {
   if (m === 0) return `Il est ${frHourWord(h)}`;
   if (m === 15) return `Il est ${frHourWord(h)} et quart`;
@@ -221,7 +222,7 @@ const BX_FR = {
   },
   ropa: {
     base: [['la chemise', 'la camisa'], ['le pantalon', 'el pantalón'], ['la jupe', 'la falda'], ['la robe', 'el vestido'], ['le pull', 'el jersey'], ['la veste', 'la chaqueta'],
-      ['le manteau', 'el abrigo'], ['les chaussures', 'los zapatos'], ['les chaussettes', 'los calcetines'], ['le t-shirt', 'la camiseta'], ['le chapeau', 'el sombrero'], ['le jean', 'el vaquero']],
+      ['le manteau', 'el abrigo'], ['les chaussures', 'los zapatos'], ['les chaussettes', 'los calcetines'], ['le t-shirt', 'la camiseta'], ['le chapeau', 'el sombrero'], ['le jean', 'los vaqueros (pantalón)']],
     mas: [["l'écharpe", 'la bufanda'], ['les gants', 'los guantes'], ['la ceinture', 'el cinturón'], ['la cravate', 'la corbata'], ['le costume', 'el traje'], ['les bottes', 'las botas'],
       ['le maillot de bain', 'el bañador'], ['le pyjama', 'el pijama'], ['le sac', 'el bolso'], ['les lunettes', 'las gafas'], ['la casquette', 'la gorra'], ['les baskets', 'las zapatillas de deporte']]
   },
@@ -413,7 +414,7 @@ const FR_FEM_N = [['une voiture', 'un coche'], ['une robe', 'un vestido'], ['une
 function frColEx(cfg) {
   const more = bxTier(cfg) === 'mas';
   if (Math.random() < (more ? 0.5 : 0.3)) {
-    const [n, nEs] = pick(FR_FEM_N), cands = Object.keys(FR_COL_F).filter(c => more || ['bleu', 'vert', 'noir', 'blanc', 'gris', 'violet'].includes(c)).concat(more ? ['marron', 'orange'] : ['rouge', 'jaune']);
+    const [n, nEs] = pick(FR_FEM_N), cands = Object.keys(FR_COL_F).filter(c => c !== 'blond' && (more || ['bleu', 'vert', 'noir', 'blanc', 'gris', 'violet'].includes(c))).concat(more ? ['marron', 'orange'] : ['rouge', 'jaune']);
     const c = pick(cands), f = FR_COL_F[c] || c;
     const why = c === 'marron' || c === 'orange' ? `«${c}» viene de un nombre (castaña, naranja) y no cambia: ${n} ${c}.` : FR_COL_F[c] ? (c === 'blanc' ? 'Femenino irregular: blanc → blanche.' : c === 'violet' ? 'violet → violette (se dobla la t).' : `Femenino: se añade -e → ${f}.`) : `Los adjetivos que ya acaban en -e no cambian: ${n} ${c}.`;
     return { type: 'gap', prompt: `Concuerda el color «${c}».`, sentence: `${cap(n)} ___.`, answer: f, explain: why, _gen: 'b-col' };
@@ -470,7 +471,7 @@ function arPregEx(cfg) {
 
 /* Saludos: situaciones */
 const FR_SIT = [['Entras en una tienda por la mañana.', 'bonjour'], ['Te despides de alguien a quien verás mañana.', 'à demain'], ['Te vas a dormir.', 'bonne nuit'], ['Pides algo a un desconocido, educadamente.', "s'il vous plaît"],
-  ['Pides algo a un amigo.', "s'il te plaît"], ['Te dan las gracias.', 'de rien'], ['Llegas a una cena a las nueve de la noche.', 'bonsoir'], ['Quieres llamar la atención de un camarero.', 'excusez-moi']];
+  ['Pides algo a un amigo.', "s'il te plaît"], ['Te dan las gracias.', 'de rien'], ['Llegas a una cena a las nueve de la noche.', 'bonsoir'], ['Interrumpes a un desconocido para preguntarle una dirección.', 'excusez-moi']];
 const FR_SIT_MAS = [['Alguien empieza a comer.', 'bon appétit'], ['Te presentan a alguien.', 'enchanté'], ['Una amiga ha aprobado el examen.', 'félicitations'], ['Pisas sin querer a alguien en el metro.', 'désolé'],
   ['Te despides de un compañero a media mañana y lo verás por la tarde.', 'à tout à l’heure'], ['Un cliente te da las gracias (registro formal).', 'je vous en prie'], ['Un amigo tiene un examen difícil mañana.', 'bon courage']];
 function frSalEx(cfg) {
@@ -498,8 +499,8 @@ function frProfEx(cfg) {
   const items = tierItems(BX_FR_PROF, cfg), [m, f, es] = pick(items);
   if (Math.random() < 0.45 && m !== f) {
     const why = /eur$/.test(m) && /euse$/.test(f) ? '-eur → -euse cuando viene de un verbo (servir → serveur).' : /teur$/.test(m) && /trice$/.test(f) ? '-teur → -trice.'
-      : /ier$/.test(m) ? '-ier → -ière.' : /ien$/.test(m) ? '-ien → -ienne.' : /eur$/.test(m) ? 'Algunas profesiones en -eur añaden -e: professeure, ingénieure.' : 'Femenino con -e.';
-    return { type: 'gap', prompt: 'Escribe el femenino.', sentence: `${m} (${es}) → ___`, answer: f, explain: why, _gen: 'b-prof' };
+      : /ier$/.test(m) ? '-ier → -ière.' : /ien$/.test(m) ? '-ien → -ienne.' : /er$/.test(m) && /ère$/.test(f) ? '-er → -ère (con acento grave).' : /eur$/.test(m) ? 'Algunas profesiones en -eur añaden -e: professeure, ingénieure.' : 'Femenino con -e.';
+    return { type: 'gap', prompt: 'Escribe el femenino.', sentence: `${m} (${es}) → ___`, answer: f, accept: m === 'professeur' ? ['professeur'] : [], explain: why, _gen: 'b-prof' };
   }
   return vocabFr(items.map(x => [x[0], x[2]]), 'b-prof', { note: w => { const it = items.find(x => x[0] === w); return it && it[1] !== it[0] ? `Femenino: ${it[1]}.` : 'Igual en masculino y femenino.'; } });
 }
@@ -549,7 +550,7 @@ function frOrdEx(cfg) {
   const w = frOrd(n), r = Math.random();
   const why = n === 1 ? 'premier / première; en abreviatura 1er / 1re.' : /un$/.test(frNum(n)) ? '«Un» en un número compuesto da «-unième»: vingt et unième.' : n === 5 || /cinq$/.test(frNum(n)) ? 'cinq → cinquième (se añade u).'
     : n === 9 || /neuf$/.test(frNum(n)) ? 'neuf → neuvième (la f pasa a v).' : 'Se añade -ième al número; si acaba en -e, se quita: quatre → quatrième.';
-  if (r < 0.5) return { type: 'gap', prompt: 'Escribe el ordinal en letras.', sentence: `${n} → ___`, answer: w, accept: [w.replace(/ /g, '-')], explain: why, _gen: 'b-ord' };
+  if (r < 0.5) return { type: 'gap', prompt: 'Escribe el ordinal en letras.', sentence: `${n} → ___`, answer: w, accept: n === 1 ? ['première'] : [w.replace(/ /g, '-')], explain: why, _gen: 'b-ord' };
   const others = [n + 1, n - 1, n + 10].filter(x => x > 0 && x !== n).slice(0, 3).map(frOrd);
   if (n === 1) others.push('unième');
   return { type: 'choice', prompt: `¿Cómo se dice «${n === 1 ? 'primero' : n + '.º'}»?`, options: bxShuffle([w, ...bxPickN(others, 3)]), answer: w, explain: why, _gen: 'b-ord' };

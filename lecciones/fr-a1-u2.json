@@ -299,7 +299,7 @@
           "sentence": "Le billet coûte ___ euros (75).",
           "options": [
             "soixante-quinze",
-            "septante-cinq",
+            "soixante-dix-cinq",
             "soixante-cinq",
             "quatre-vingt-quinze"
           ],
@@ -452,7 +452,7 @@
           "prompt": "¿Tienen una mesa para dos?",
           "answer": "Vous avez une table pour deux ?",
           "accept": [
-            "{vous avez|avez vous|est ce que vous avez} une table pour deux {personnes|}"
+            "{vous avez|avez vous|est ce que vous avez} une table pour {deux|2}{ personnes|}"
           ],
           "explain": "Pregunta con entonación, inversión o est-ce que."
         },

@@ -439,7 +439,7 @@
         ],
         "tr": "El robo ocurrió entre las nueve y cincuenta y las once.",
         "hint": "Clara volvió a la sala cuando empezó la segunda parte.",
-        "explain": "La segunda parte empieza a las 21:50 («neuf heures cinquante») y Clara descubre el robo a las 23:00. En la hora de 12 horas, 21:50 son «neuf heures cinquante» o «dix heures moins dix».",
+        "explain": "La segunda parte empieza a las 21:50 («neuf heures cinquante») y Clara descubre el robo a las 23:00. En el formato de 12 horas, 21:50 son «neuf heures cinquante» o «dix heures moins dix».",
         "tags": [
           "heure"
         ],
@@ -456,7 +456,7 @@
       "lines": [
         {
           "who": "paul",
-          "fr": "Gardien, oui. Je suis à l'entrée des artistes tous les soirs du festival."
+          "fr": "Oui, c'est moi, le gardien. Je suis à l'entrée des artistes tous les soirs du festival."
         },
         {
           "who": "paul",
@@ -503,7 +503,11 @@
         ],
         "onFail": "Paul se cruza de brazos. Reformulas sin suponer nada y él contesta lo mismo: que no se movió de allí.",
         "clue": "paul-dit",
-        "next": "s5"
+        "next": "s5",
+        "accept": [
+          "Est-ce que vous avez quitté l'entrée ?",
+          "Est-ce que pendant le concert vous avez quitté l'entrée ?"
+        ]
       },
       "art": "entree-artistes"
     },
@@ -543,7 +547,7 @@
         "answer": "Où étiez-vous entre dix heures moins dix et onze heures ?",
         "reply": {
           "who": "julien",
-          "fr": "Sur scène, au premier rang de l'orchestre. Deux mille personnes m'ont vu jouer. Demandez au chef d'orchestre."
+          "fr": "Sur scène, au premier rang de l'orchestre. Des milliers de personnes m'ont vu jouer. Demandez au chef d'orchestre."
         },
         "wrong": [
           {
@@ -682,7 +686,10 @@
         ],
         "onFail": "Paul te da una respuesta vaga. Le pones el registro delante, preguntas por qué, y al final cede.",
         "clue": "paul-match",
-        "next": "s9"
+        "next": "s9",
+        "accept": [
+          "Pourquoi êtes-vous sorti ?"
+        ]
       },
       "art": "entree-artistes"
     },
@@ -703,6 +710,10 @@
         {
           "who": "garnier",
           "fr": "Quand j'ai lu le journal ce matin, j'ai tout de suite compris. Je l'ai mis dans mon coffre."
+        },
+        {
+          "who": "garnier",
+          "fr": "Il m'a laissé sa carte : « Hugo Lenoir, agent artistique ». J'allais appeler la police quand votre patronne a téléphoné."
         }
       ],
       "questions": [
@@ -871,13 +882,13 @@
           "ici",
           "?",
           "Quand",
-          "sa",
+          "votre",
           "sœur"
         ],
         "answer": "Pourquoi avez-vous apporté le violon de Clara ici ?",
         "reply": {
           "who": "hugo",
-          "fr": "… Vous savez déjà tout, n'est-ce pas ? Le poker, les dettes… Un homme de Genève voulait ce violon. Clara aurait reçu une copie parfaite. Elle n'aurait jamais rien entendu, croyez-moi."
+          "fr": "… Vous savez déjà tout, n'est-ce pas ? Le poker, les dettes… Un homme de Genève voulait ce violon. Dans quelques semaines, j'aurais « retrouvé » le violon : une copie parfaite. Clara n'aurait jamais entendu la différence, croyez-moi."
         },
         "wrong": [
           {
@@ -885,7 +896,7 @@
             "fr": "Lundi… Mais attendez, qui êtes-vous ? Monsieur Garnier, qui est cette personne ?"
           },
           {
-            "match": "Pourquoi avez-vous apporté le violon de sa sœur ici ?",
+            "match": "Pourquoi avez-vous apporté le violon de votre sœur ici ?",
             "fr": "Ma sœur ? Euh… oui, c'est le violon de ma sœur. Elle veut le vendre."
           }
         ],
@@ -897,7 +908,10 @@
         ],
         "onFail": "Hugo se agarra a su mentira. Repites la pregunta nombrando a Clara y se le acaban las excusas.",
         "clue": "aveu",
-        "next": "s12"
+        "next": "s12",
+        "accept": [
+          "Pourquoi avez-vous apporté ici le violon de Clara ?"
+        ]
       },
       "art": "luthier"
     },
@@ -974,13 +988,13 @@
       "intro": "Ahora la cita. En un informe no se copia lo que dijo Hugo en directo: se pasa a estilo indirecto.",
       "doc": {
         "type": "Tes notes",
-        "text": "Hugo Lenoir : « Je voulais seulement savoir combien il valait. »"
+        "text": "Hugo Lenoir : « Un homme de Genève voulait ce violon. »"
       },
       "gate": {
         "type": "gap",
         "kicker": "Redacción",
         "prompt": "Pasa la frase de Hugo a estilo indirecto.",
-        "sentence": "Hugo Lenoir a affirmé qu'il ___ seulement savoir combien valait le violon.",
+        "sentence": "Hugo Lenoir a affirmé qu'un homme de Genève ___ ce violon.",
         "answer": "voulait",
         "options": [
           "voulait",
@@ -988,9 +1002,9 @@
           "voudra",
           "a voulu"
         ],
-        "tr": "Hugo Lenoir afirmó que solo quería saber cuánto valía el violín.",
+        "tr": "Hugo Lenoir afirmó que un hombre de Ginebra quería ese violín.",
         "hint": "El verbo introductor está en pasado («a affirmé»).",
-        "explain": "Con un verbo introductor en pasado («a affirmé»), el imperfecto de la cita se mantiene: «je voulais» → «il voulait». Es lo que él dice; el lutier y la copia cuentan otra historia.",
+        "explain": "Con un verbo introductor en pasado («a affirmé»), el imperfecto de la cita se mantiene: «voulait».",
         "tags": [
           "discours-indirect",
           "imparfait"
