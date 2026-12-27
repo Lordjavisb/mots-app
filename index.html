@@ -1106,6 +1106,12 @@ html{touch-action:pan-x pan-y}
 .mv-reqs li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mv-reqs li b{font-weight:600;color:var(--muted);white-space:nowrap}
 .mv-reqs li.ok b{color:#2E6B4F}.mv-reqs li.ok span::before{content:'✓ ';color:#2E6B4F;font-weight:700}
 .hm2-move .btn-ghost{width:100%}.hm2-move .btn-ghost[disabled]{opacity:.5}
+
+.hm2-note{flex-direction:column;align-items:stretch;padding:0;cursor:default}
+.hm2-note>button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.hn-main{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px 6px}
+.hn-fichas{display:flex;align-items:center;gap:5px;padding:5px 12px 9px;border-top:1px dashed rgba(58,46,18,.25)!important}
+.hn-fichas b{font:700 16px/1 'Newsreader',Georgia,serif}.hn-fichas svg{width:16px;height:16px}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -2210,7 +2216,7 @@ function drawHome2() {
     </div>
     <div class="hm2-full">${studyFolderHtml()}${moveHtml(done, n)}</div>`;
   const nf = fichas();
-  const note = `<button type="button" class="hm2-note" data-hm2="fichas" aria-label="${fichaTxt(nf)}. Cómo se ganan"><b>${ICON.ficha}${nf}</b><small>${nf === 1 ? 'ficha' : 'fichas'}</small></button>`;
+  const note = `<div class="hm2-note"><button type="button" class="hn-main" data-home="logros" aria-label="${liveStreak(P)} días de racha, ${today} XP hoy. Ver logros"><b>${ICON.flame}${liveStreak(P)}</b><small>${today} XP hoy</small></button><button type="button" class="hn-fichas" data-hm2="fichas" aria-label="${fichaTxt(nf)}">${ICON.ficha}<b>${nf}</b></button></div>`;
   const box = $('#homeBox'), host = box.querySelector('#hm2Map');
   if (host && host.dataset.lang === S.lang && host.querySelector('.pl-embed')) {
     box.querySelector('#hm2Sheet').innerHTML = sheet; box.querySelector('.hm2-note').outerHTML = note;
@@ -2560,7 +2566,7 @@ $('#homeBox').addEventListener('change', e => {
 });
 $('#homeBox').addEventListener('click', e => {
   const hl = e.target.closest('[data-hm2]');
-  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') showToast(`Las fichas se ganan superando lecciones (1, y otra con 3 estrellas) y resolviendo casos (10, y 5 más con 3 estrellas). Una pista cuesta ${HINT_COST}.`, null, null, 6000); else if (a === 'move') showToast('París todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.', null, null, 4000); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
+  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') showToast('Fichas: las ganas con lecciones y casos, y sirven para pedir pistas.', null, null, 4000); else if (a === 'move') showToast('París todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.', null, null, 4000); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
   const pk = e.target.closest('[data-desk-case]');
   if (pk) { S.deskCase = pk.dataset.deskCase; drawHome(); return; }
   const gf = e.target.closest('[data-gfront]');
