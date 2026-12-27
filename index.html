@@ -2250,16 +2250,19 @@ function drawHome2() {
 }
 /* Traslado a otra ciudad: de momento solo se anuncia (París aún no existe). Requisitos: todos los casos de la ciudad,
    un poco más XP de la que dan esos casos con 3 estrellas y fichas. */
-const MOVES = { fr: { to: 'París', paper: 'Le Quotidien de Paris', title: 'Se busca reportero en París' } };
+const MOVES = {
+  fr: { to: 'París', kick: 'Agence Morel · Ascenso', title: 'Una oficina propia en París', txt: 'Simone Morel abre una oficina de la agencia en París y quiere que la dirijas tú. Si cumples los requisitos, puedes aceptar el puesto.' },
+  ar: { to: 'Beirut', kick: 'Una propuesta de Rami · Ascenso', title: 'Un despacho propio en Beirut', txt: 'Un antiguo colega de Rami dirige una agencia de investigación en Beirut y busca a alguien para abrir un despacho. Rami te ha recomendado. Si cumples los requisitos, el puesto es tuyo.' } };
 function moveHtml(done, n) {
   const m = MOVES[S.lang]; if (!m || !n) return '';
-  const P = loadProgress(), xpNeed = Math.ceil(n * 50 * 1.2 / 100) * 100, f = fichas();
+  /* XP: la que dan todos los casos con 3 estrellas (50 cada uno) más unas pocas lecciones (unos 500) */
+  const P = loadProgress(), xpNeed = Math.ceil((n * 50 + 500) / 100) * 100, f = fichas();
   const reqs = [[`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n], [`Tener ${xpNeed.toLocaleString('es-ES')} XP`, P.xp, xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
   const ok = reqs.every(r => r[1] >= r[2]);
-  return `<article class="hm2-move"><p class="mv-paper">${esc(m.paper)} · Ofertas de empleo</p><h3>${esc(m.title)}</h3>
-    <p class="mv-txt">La redacción parisina busca a alguien con oficio. Si cumples los requisitos, puedes pedir el traslado.</p>
+  return `<article class="hm2-move"><p class="mv-paper">${esc(m.kick)}</p><h3>${esc(m.title)}</h3>
+    <p class="mv-txt">${esc(m.txt)}</p>
     <ul class="mv-reqs">${reqs.map(r => `<li class="${r[1] >= r[2] ? 'ok' : ''}"><span>${r[0]}</span><b>${Math.min(r[1], r[2]).toLocaleString('es-ES')}/${r[2].toLocaleString('es-ES')}</b></li>`).join('')}</ul>
-    <button type="button" class="btn-ghost" data-hm2="move"${ok ? '' : ' disabled'}>Pedir el traslado a ${esc(m.to)}</button></article>`;
+    <button type="button" class="btn-ghost" data-hm2="move"${ok ? '' : ' disabled'}>Aceptar el puesto en ${esc(m.to)}</button></article>`;
 }
 /* Tres posiciones: el caso (plegada), más progreso y formación (media), todo (desplegada) */
 function hm2Stops(sh) {
@@ -2585,7 +2588,7 @@ $('#homeBox').addEventListener('change', e => {
 });
 $('#homeBox').addEventListener('click', e => {
   const hl = e.target.closest('[data-hm2]');
-  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') infoDialog('Fichas', `<p class="ab-lead">Las ganas superando lecciones y resolviendo casos. Sirven para pedir pistas en los casos (cada una cuesta ${HINT_COST}).</p>`); else if (a === 'move') showToast('París todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.', null, null, 4000); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
+  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') infoDialog('Fichas', `<p class="ab-lead">Las ganas superando lecciones y resolviendo casos. Sirven para pedir pistas en los casos (cada una cuesta ${HINT_COST}).</p>`); else if (a === 'move') infoDialog((MOVES[S.lang] || {}).to || 'Traslado', `<p class="ab-lead">${esc((MOVES[S.lang] || {}).to || 'La nueva ciudad')} todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.</p>`); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
   const pk = e.target.closest('[data-desk-case]');
   if (pk) { S.deskCase = pk.dataset.deskCase; drawHome(); return; }
   const gf = e.target.closest('[data-gfront]');
