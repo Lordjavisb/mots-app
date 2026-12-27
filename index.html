@@ -25,13 +25,10 @@
 /* Escenas para registrar */
 .srch-art{position:relative;overflow:hidden}
 .srch-tip{margin:0 0 12px;font-weight:600;color:var(--ink)}
-.srch-spot{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;min-width:44px;min-height:44px;transform:translate(-50%,-50%);border-radius:10px}
-.srch-spot:focus-visible{outline:2px solid #fff}
-.srch-spot i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(255,253,248,.85);box-shadow:0 0 0 3px rgba(255,253,248,.35),0 1px 4px rgba(0,0,0,.35);animation:srchPulse 2.4s ease-in-out infinite}
-.srch-spot.seen i{background:rgba(46,107,79,.9);box-shadow:0 0 0 3px rgba(255,253,248,.5);animation:none;width:12px;height:12px;margin:-6px 0 0 -6px}
-.srch-spot.sel i{background:var(--accent);width:18px;height:18px;margin:-9px 0 0 -9px;animation:none;box-shadow:0 0 0 4px rgba(255,253,248,.9)}
-@keyframes srchPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-@media (prefers-reduced-motion:reduce){.srch-spot i{animation:none}}
+.srch-zone{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.srch-zone.sel{box-shadow:0 0 0 2px rgba(255,253,248,.95),0 0 0 4px rgba(27,35,51,.35);background:rgba(255,253,248,.12)}
+.srch-zone:focus-visible{outline:2px solid #fff}
+.srch-n{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:4px;font:600 11px/1 'Archivo',sans-serif;color:#fff;background:rgba(27,35,51,.55);border-radius:999px;padding:4px 8px;pointer-events:none}
 .srch-bg{position:fixed;inset:0;z-index:60;background:rgba(27,35,51,.35);border:0}
 .srch-sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--surface);border-radius:20px 20px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(27,35,51,.25);max-height:75vh;overflow:auto;animation:srchUp .22s ease-out}
 @keyframes srchUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -4699,8 +4696,10 @@ function searchState(sc) {
 /* La imagen se ve entera, con su proporción (search.ratio = ancho/alto; 1.6 por defecto, 0.8 para las pensadas en vertical) */
 function searchSpots(sc) { return sc.search.spots; }
 function searchArtHtml(sc, art, sr) {
-  const dots = sc.search.spots.map(sp => `<button type="button" class="srch-spot${sr.seen.includes(sp.id) ? ' seen' : ''}${sr.sel === sp.id ? ' sel' : ''}" data-srch="${esc(sp.id)}" style="left:${sp.x}%;top:${sp.y}%" aria-label="${esc(sp.word[1])}"><i aria-hidden="true"></i></button>`).join('');
-  return `<figure class="scene-art srch-art" style="aspect-ratio:${sc.search.ratio || 1.6}"><img src="${esc(artSrc(art))}" alt="" decoding="async">${dots}</figure>`;
+  const sp = sc.search.spots, seen = sp.filter(x => sr.seen.includes(x.id)).length;
+  /* Zonas invisibles con la forma del objeto; las grandes van debajo y las pequeñas encima */
+  const zones = [...sp].sort((a, b) => b.w * b.h - a.w * a.h).map(x => `<button type="button" class="srch-zone${sr.sel === x.id ? ' sel' : ''}" data-srch="${esc(x.id)}" style="left:${x.x}%;top:${x.y}%;width:${x.w}%;height:${x.h}%" aria-label="${esc(x.word[1])}"></button>`).join('');
+  return `<figure class="scene-art srch-art" style="aspect-ratio:${sc.search.ratio || 1.6}"><img src="${esc(artSrc(art))}" alt="" decoding="async">${zones}<span class="srch-n" aria-label="${seen} de ${sp.length} objetos examinados"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>${seen}/${sp.length}</span></figure>`;
 }
 function searchPanelHtml(sc, sr) {
   const sp = sc.search.spots.find(x => x.id === sr.sel);
