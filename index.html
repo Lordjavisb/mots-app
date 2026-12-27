@@ -1112,6 +1112,7 @@ html{touch-action:pan-x pan-y}
 .hn-fichas{display:flex;align-items:center;gap:5px;padding:9px 12px 1px}
 .hn-fichas b{font:700 20px/1 'Newsreader',Georgia,serif}.hn-fichas svg{width:19px;height:19px}
 .hn-xp{padding:2px 12px 10px;font:600 12px 'Archivo',sans-serif!important;opacity:.8}
+.info-dlg h2{font:600 26px/1.15 'Newsreader',Georgia,serif}.info-dlg .ab-lead{font-size:16px;color:var(--ink)}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -1261,6 +1262,8 @@ html{touch-action:pan-x pan-y}
   <p class="ab-note">No necesitas cuenta: tu progreso se guarda en este móvil. Si borras los datos del navegador, se pierde.</p>
   <button type="button" class="btn-primary" id="aboutClose">Empezar</button>
 </dialog>
+
+<dialog id="info" class="about info-dlg" aria-labelledby="infoTitle"><h2 id="infoTitle" tabindex="-1"></h2><div id="infoBody"></div><button type="button" class="btn-primary" id="infoClose">Entendido</button></dialog>
 
 <dialog id="celebrate" class="celebrate" aria-labelledby="celTitle">
   <div id="celAv" aria-hidden="true"></div>
@@ -2071,6 +2074,13 @@ function renderLangs() {
       <span class="wd-title">Mi libreta de palabras</span>${go}</button>
     <ul class="lang-list">${rows}</ul>`;
 }
+/* Ventana breve de información, con el mismo estilo que «¿Qué es Mots?» */
+function infoDialog(title, html) {
+  const d = $('#info'); $('#infoTitle').textContent = title; $('#infoBody').innerHTML = html;
+  if (!d.open) d.showModal(); $('#infoTitle').focus({ preventScroll: true });
+}
+$('#infoClose').addEventListener('click', () => $('#info').close());
+$('#info').addEventListener('click', e => { if (e.target !== e.currentTarget) return; const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); });
 $('#aboutOpen').addEventListener('click', () => $('#about').showModal());
 $('#celOk').addEventListener('click', () => $('#celebrate').close());
 $('#celAll').addEventListener('click', () => { $('#celebrate').close(); setView('logros'); });
@@ -2566,7 +2576,7 @@ $('#homeBox').addEventListener('change', e => {
 });
 $('#homeBox').addEventListener('click', e => {
   const hl = e.target.closest('[data-hm2]');
-  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') showToast('Fichas: las ganas con lecciones y casos, y sirven para pedir pistas.', null, null, 4000); else if (a === 'move') showToast('París todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.', null, null, 4000); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
+  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') infoDialog('Fichas', `<p class="ab-lead">Las ganas superando lecciones y resolviendo casos. Sirven para pedir pistas en los casos (cada una cuesta ${HINT_COST}).</p>`); else if (a === 'move') showToast('París todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.', null, null, 4000); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
   const pk = e.target.closest('[data-desk-case]');
   if (pk) { S.deskCase = pk.dataset.deskCase; drawHome(); return; }
   const gf = e.target.closest('[data-gfront]');
