@@ -1016,7 +1016,7 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-map .pl-embed{position:absolute;inset:0;padding-top:0;animation:none;z-index:auto}
 .hm2::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 92px);z-index:1;pointer-events:none;background:linear-gradient(#ECE5D8 35%,rgba(236,229,216,0))}
 .hm2-note{position:fixed;z-index:3;left:14px;top:calc(max(20px,env(safe-area-inset-top)) + 66px);transform:rotate(-3deg);display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px 10px;border:0;background:#F7DE6A;color:#3A2E12;box-shadow:0 6px 14px rgba(60,45,20,.28);font:inherit;cursor:pointer}
-.hm2-note b{display:flex;align-items:center;gap:4px;font:700 20px/1 'Newsreader',Georgia,serif}.hm2-note b svg{width:16px;height:16px}
+.hm2-note b{display:flex;align-items:center;gap:5px;font:700 20px/1 'Newsreader',Georgia,serif}.hm2-note b svg{width:19px;height:19px}
 .hm2-note small{font:600 12px 'Archivo',sans-serif;opacity:.8}
 .hm2-sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:560px;margin:0 auto;height:min(86dvh,760px);overflow:hidden;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(27,35,51,.22);padding:0 18px calc(18px + env(safe-area-inset-bottom));transition:transform .32s cubic-bezier(.2,.8,.3,1);touch-action:none;will-change:transform}
 .hm2-sheet.open{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
@@ -1094,7 +1094,7 @@ html{touch-action:pan-x pan-y}
 
 /* Fichas */
 .hint-buy{display:inline-flex;align-items:center;gap:8px}
-.ficha-cost{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 4px;border-radius:999px;background:rgba(217,169,46,.16);font-weight:700}
+.ficha-cost{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 4px;border-radius:999px;background:rgba(94,100,109,.12);font-weight:700}
 .ficha-cost svg{width:16px;height:16px}
 .hint-poor{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted)}.hint-poor svg{flex:none;margin-top:1px}
 /* Oferta de traslado */
@@ -2209,7 +2209,8 @@ function drawHome2() {
       ${continueHtml()}${deskProgressHtml()}
     </div>
     <div class="hm2-full">${studyFolderHtml()}${moveHtml(done, n)}</div>`;
-  const note = `<button type="button" class="hm2-note" data-home="logros" aria-label="${liveStreak(P)} días de racha, ${today} XP hoy. Ver logros"><b>${ICON.flame}${liveStreak(P)}</b><small>${today} XP hoy</small></button>`;
+  const nf = fichas();
+  const note = `<button type="button" class="hm2-note" data-hm2="fichas" aria-label="${fichaTxt(nf)}. Cómo se ganan"><b>${ICON.ficha}${nf}</b><small>${nf === 1 ? 'ficha' : 'fichas'}</small></button>`;
   const box = $('#homeBox'), host = box.querySelector('#hm2Map');
   if (host && host.dataset.lang === S.lang && host.querySelector('.pl-embed')) {
     box.querySelector('#hm2Sheet').innerHTML = sheet; box.querySelector('.hm2-note').outerHTML = note;
@@ -2305,7 +2306,7 @@ function deskProgressHtml() {
         <button type="button" class="stat stat-combo" data-home="logros" aria-label="Hoy ${today} de ${goal} XP, ${liveStreak(P)} días de racha, ${P.xp} XP en total. Ver logros">
           <span class="ring" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 58 58"><circle cx="29" cy="29" r="22" fill="none" stroke="var(--seg)" stroke-width="8"/><circle cx="29" cy="29" r="22" fill="none" stroke="${pct >= 1 ? '#2E6B4F' : 'var(--accent)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(pct * C2).toFixed(1)} ${C2.toFixed(1)}" transform="rotate(-90 29 29)"/></svg><span>${pct >= 1 ? '✓' : Math.round(pct * 100) + '%'}</span></span>
           <span class="combo-main">
-            <span class="combo-top"><span class="combo-n">${ICON.flame}<b>${liveStreak(P)}</b></span><span class="combo-n">${ICON.xp}<b>${P.xp}</b></span><span class="combo-n">${ICON.ficha}<b>${fichas()}</b></span></span>
+            <span class="combo-top"><span class="combo-n">${ICON.flame}<b>${liveStreak(P)}</b></span><span class="combo-n">${ICON.xp}<b>${P.xp}</b></span></span>
             <span class="combo-low"><span class="combo-bars">${bars}</span><small>${today >= goal ? today + ' XP hoy' : today + '/' + goal + ' XP'}</small></span>
           </span>
         </button>
@@ -2559,7 +2560,7 @@ $('#homeBox').addEventListener('change', e => {
 });
 $('#homeBox').addEventListener('click', e => {
   const hl = e.target.closest('[data-hm2]');
-  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'move') showToast('París todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.', null, null, 4000); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
+  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') showToast(`Las fichas se ganan superando lecciones (1, y otra con 3 estrellas) y resolviendo casos (10, y 5 más con 3 estrellas). Una pista cuesta ${HINT_COST}.`, null, null, 6000); else if (a === 'move') showToast('París todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.', null, null, 4000); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
   const pk = e.target.closest('[data-desk-case]');
   if (pk) { S.deskCase = pk.dataset.deskCase; drawHome(); return; }
   const gf = e.target.closest('[data-gfront]');
@@ -3672,7 +3673,7 @@ function openPractice() {
 
 /* ---------- Mapa ---------- */
 const ICON = {
-  ficha: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#D9A92E"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#8A6414" stroke-width="1.4"/><rect x="10.8" y="7" width="2.4" height="10" rx="1.2" fill="#8A6414"/></svg>',
+  ficha: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#A4A9B0"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#5E646D" stroke-width="1.4"/><rect x="10.8" y="7" width="2.4" height="10" rx="1.2" fill="#5E646D"/></svg>',
   clock: '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6M12 2v3"/></svg>',
   check: '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   lock: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
