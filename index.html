@@ -1082,6 +1082,21 @@ details.nb-case>summary::-webkit-details-marker{display:none}
 details.nb-case>summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;align-self:center;transition:transform .2s}
 details.nb-case[open]>summary::after{transform:rotate(-135deg)}
 details.nb-case:not([open]){opacity:.85}
+
+/* Imagen investigable de borde a borde en el móvil, con zonas pequeñas más fáciles de acertar */
+@media (max-width:560px){.srch-art{margin-left:-20px;margin-right:-20px;border-radius:0;box-shadow:none}}
+.srch-zone::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,40px);height:max(100%,40px);transform:translate(-50%,-50%)}
+.srch-fullbtn{position:absolute;right:8px;top:8px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(27,35,51,.55);color:#fff;cursor:pointer}
+.srv-lock,.srv-lock body{overflow:hidden}
+.srv{position:fixed;inset:0;z-index:55;background:#14181F;animation:srvIn .18s ease-out}
+@keyframes srvIn{from{opacity:0}}
+.srv-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.srv-pan{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.srv-pan img{display:block;width:100%;height:100%;pointer-events:none}
+.srv-x{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 12px);z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,253,248,.92);color:var(--ink);font:600 16px 'Archivo',sans-serif;cursor:pointer}
+.srv-n{position:absolute;left:14px;top:calc(env(safe-area-inset-top) + 22px);z-index:2;font:600 12px 'Archivo',sans-serif;color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 10px}
+.srv-tip{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);margin:0;text-align:center;font:500 13px 'Archivo',sans-serif;color:rgba(255,255,255,.75);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.srv{animation:none}}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -1827,6 +1842,7 @@ function setLang(code) {
   if (typeof renderNav === 'function' && S.view) { renderNav(); if (S.view === 'home') renderHome(); }
 }
 function setView(v) {
+  try { if (C.srchFull) { C.srchFull = null; C.srv = null; document.documentElement.classList.remove('srv-lock'); } } catch (e) { /* aún sin casos */ }
   if (v !== 'home' && typeof Plano !== 'undefined' && Plano.unmountHome) Plano.unmountHome();
   closeWordPop();
   closeTheory();
@@ -2609,6 +2625,7 @@ $('#homeBox').addEventListener('click', e => {
 });
 /* «Atrás» retrocede siempre un solo paso: es el único botón de volver de la app */
 $('#goHome').addEventListener('click', () => {
+  if (C.srchFull) { C.srchFull = null; C.srv = null; C.srchSel = null; renderCases(); return; }
   const m = modeOf(S.view);
   if (S.view === 'logros') { setView('home'); return; }
   if (S.view === 'avatar') { if (AV.mode === 'edit' && avLoad() && !AV.first) { AV.mode = 'menu'; showAvatar(); return; } avBack(); return; }
@@ -4874,6 +4891,45 @@ function caseNudge() {
     el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); setTimeout(() => el.classList.remove('nudge'), 2200);
   }, 120);
 }
+/* Registro a pantalla completa: la escena se puede ampliar con dos dedos y las zonas siguen funcionando */
+function srvFit(ratio) { const W = innerWidth, H = innerHeight, bw = Math.min(W, H * ratio), bh = bw / ratio; return { W, H, bw, bh }; }
+function srvHtml(sc, art, sr) {
+  const r = sc.search.ratio || 1.6, f = srvFit(r), v = C.srv || (C.srv = { s: 1, x: (f.W - f.bw) / 2, y: (f.H - f.bh) / 2 });
+  const sp = sc.search.spots, seen = sp.filter(x => sr.seen.includes(x.id)).length;
+  const zones = [...sp].sort((a, b) => b.w * b.h - a.w * a.h).map(x => `<button type="button" class="srch-zone${sr.sel === x.id ? ' sel' : ''}" data-srch="${esc(x.id)}" style="left:${x.x}%;top:${x.y}%;width:${x.w}%;height:${x.h}%" aria-label="${esc(x.word[1])}"></button>`).join('');
+  return `<div class="srv" role="dialog" aria-modal="true" aria-label="Registro a pantalla completa"><div class="srv-stage">
+      <div class="srv-pan" style="width:${f.bw}px;height:${f.bh}px;transform:translate(${v.x}px,${v.y}px) scale(${v.s})"><img src="${esc(artSrc(art))}" alt="" draggable="false">${zones}</div></div>
+      <button type="button" class="srv-x" data-srv-close aria-label="Cerrar la pantalla completa">✕</button>
+      <span class="srv-n">${seen}/${sp.length}</span>${seen ? '' : '<p class="srv-tip">Pellizca para acercar · toca los objetos</p>'}</div>`;
+}
+const SRV = { pts: new Map(), moved: 0, last: null, tap: 0 };
+function srvApply() {
+  const el = document.querySelector('.srv-pan'), v = C.srv; if (!el || !v) return;
+  const sc = curScene(), f = srvFit((sc && sc.search && sc.search.ratio) || 1.6), w = f.bw * v.s, h = f.bh * v.s;
+  v.s = Math.max(1, Math.min(4, v.s));
+  v.x = w <= f.W ? (f.W - w) / 2 : Math.min(0, Math.max(f.W - w, v.x));
+  v.y = h <= f.H ? (f.H - h) / 2 : Math.min(0, Math.max(f.H - h, v.y));
+  el.style.transform = `translate(${v.x}px,${v.y}px) scale(${v.s})`;
+}
+function srvZoom(s, cx, cy) { const v = C.srv; s = Math.max(1, Math.min(4, s)); v.x = cx - (cx - v.x) * s / v.s; v.y = cy - (cy - v.y) * s / v.s; v.s = s; srvApply(); }
+const srvMid = () => { const a = [...SRV.pts.values()], b = a[1] || a[0]; return { x: (a[0].x + b.x) / 2, y: (a[0].y + b.y) / 2, d: a[1] ? Math.hypot(a[0].x - b.x, a[0].y - b.y) : 0 }; };
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.srv-stage')) return; if (!SRV.pts.size) SRV.moved = 0; SRV.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); SRV.last = srvMid(); });
+addEventListener('pointermove', e => {
+  if (!SRV.pts.has(e.pointerId) || !C.srv) return;
+  SRV.pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = srvMid(), l = SRV.last;
+  SRV.moved += Math.hypot(m.x - l.x, m.y - l.y) + Math.abs(m.d - l.d);
+  if (SRV.moved > 7) { C.srv.x += m.x - l.x; C.srv.y += m.y - l.y; if (m.d && l.d) srvZoom(C.srv.s * m.d / l.d, m.x, m.y); else srvApply(); }
+  SRV.last = m;
+});
+['pointerup', 'pointercancel'].forEach(t => addEventListener(t, e => { if (SRV.pts.delete(e.pointerId) && SRV.pts.size) SRV.last = srvMid(); }));
+document.addEventListener('click', e => {
+  if (!e.target.closest('.srv-stage')) return;
+  if (SRV.moved > 7) { SRV.moved = 0; e.stopPropagation(); e.preventDefault(); return; }
+  if (e.target.closest('.srch-zone')) return;
+  const now = Date.now(); if (now - SRV.tap < 320) { SRV.tap = 0; srvZoom(C.srv.s > 1.5 ? 1 : 2.5, e.clientX, e.clientY); } else SRV.tap = now;
+}, true);
+document.addEventListener('wheel', e => { if (!e.target.closest('.srv-stage') || !C.srv) return; e.preventDefault(); srvZoom(C.srv.s * Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
+addEventListener('resize', () => { if (document.querySelector('.srv') && C.srv) { const sc = curScene(), f = srvFit((sc.search && sc.search.ratio) || 1.6), p = document.querySelector('.srv-pan'); p.style.width = f.bw + 'px'; p.style.height = f.bh + 'px'; srvApply(); } });
 function searchState(sc) {
   const p = curProg(), st = (p.search && p.search[sc.id]) || { seen: [], acts: [] };
   const keys = searchSpots(sc).flatMap(sp => (sp.acts || []).map((a, i) => a.key ? sp.id + ':' + i : null)).filter(Boolean);
@@ -4885,7 +4941,7 @@ function searchArtHtml(sc, art, sr) {
   const sp = sc.search.spots, seen = sp.filter(x => sr.seen.includes(x.id)).length;
   /* Zonas invisibles con la forma del objeto; las grandes van debajo y las pequeñas encima */
   const zones = [...sp].sort((a, b) => b.w * b.h - a.w * a.h).map(x => `<button type="button" class="srch-zone${sr.sel === x.id ? ' sel' : ''}" data-srch="${esc(x.id)}" style="left:${x.x}%;top:${x.y}%;width:${x.w}%;height:${x.h}%" aria-label="${esc(x.word[1])}"></button>`).join('');
-  return `<figure class="scene-art srch-art" style="aspect-ratio:${sc.search.ratio || 1.6}"><img src="${esc(artSrc(art))}" alt="" decoding="async">${zones}<span class="srch-n" aria-label="${seen} de ${sp.length} objetos examinados"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>${seen}/${sp.length}</span></figure>`;
+  return `<figure class="scene-art srch-art" style="aspect-ratio:${sc.search.ratio || 1.6}"><img src="${esc(artSrc(art))}" alt="" decoding="async">${zones}<button type="button" class="srch-fullbtn" data-srv-open aria-label="Ver a pantalla completa"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><span class="srch-n" aria-label="${seen} de ${sp.length} objetos examinados"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>${seen}/${sp.length}</span></figure>`;
 }
 function searchPanelHtml(sc, sr) {
   const sp = sc.search.spots.find(x => x.id === sr.sel);
@@ -4923,7 +4979,7 @@ function sceneHtml(sc) {
   let html = sc.chapter ? `<div class="chapter"><p class="ch-title" ${cla()}>${esc(sc.chapter.title)}</p>${sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
   const art = sc.art || (c.art && c.art[sc.place]);
   const sr = sc.search && art ? searchState(sc) : null;
-  if (sr) html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}` + searchArtHtml(sc, art, sr);
+  if (sr) html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}` + searchArtHtml(sc, art, sr) + (C.srchFull === sc.id ? srvHtml(sc, art, sr) : '');
   else {
     if (art) html += `<figure class="scene-art"><img src="${esc(artSrc(art))}" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>`;
     html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
@@ -5101,6 +5157,8 @@ function caseListHtml() {
 }
 function renderCases() {
   const box = $('#caseBox');
+  if (C.srchFull && !(S.view === 'cases' && C.phase === 'scene' && curScene() && curScene().id === C.srchFull)) { C.srchFull = null; C.srv = null; }
+  document.documentElement.classList.toggle('srv-lock', !!C.srchFull);
   if (!C.index) return;
   if (C.tab === 'plan') { box.innerHTML = caseListHtml(); if (typeof Plano !== 'undefined') Plano.mountStrip(); updateLessonReturn(); return; }
   if (C.tab === 'carnet') { renderCarnet(box); updateLessonReturn(); return; }
@@ -5183,7 +5241,9 @@ $('#caseBox').addEventListener('click', e => {
   if (t.dataset.srchAct !== undefined && sc && sc.search) { const [id, i] = t.dataset.srchAct.split(':'); searchAct(sc, id, +i); renderCases(); return; }
   if (t.dataset.srchSay !== undefined && sc && sc.search) { const sp = sc.search.spots.find(x => x.id === t.dataset.srchSay); if (sp) speak(sp.word[0], false, cl()); return; }
   if (t.dataset.srchSave !== undefined && sc && sc.search) { const sp = sc.search.spots.find(x => x.id === t.dataset.srchSave); if (sp) { const L0 = S.lang; S.lang = cl(); toggleSave(sp.word[0], sp.word[1]).then(() => { S.lang = L0; renderCases(); }); } return; }
-  if (t.dataset.srchClose !== undefined) { C.srchSel = null; renderCases(); caseNudge(); return; }
+  if (t.dataset.srchClose !== undefined) { C.srchSel = null; renderCases(); if (!C.srchFull) caseNudge(); return; }
+  if (t.dataset.srvOpen !== undefined && sc && sc.search) { C.srchFull = sc.id; C.srv = null; document.documentElement.classList.add('srv-lock'); renderCases(); return; }
+  if (t.dataset.srvClose !== undefined) { C.srchFull = null; C.srv = null; document.documentElement.classList.remove('srv-lock'); renderCases(); caseNudge(); return; }
   if (t.dataset.cq !== undefined && sc) {
     const i = +t.dataset.cq, q = sc.questions[i];
     setCaseProg(C.cur, p => { p.asked = p.asked || {}; p.asked[sc.id] = [...new Set([...(p.asked[sc.id] || []), i])]; return p; });
