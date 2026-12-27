@@ -1040,8 +1040,8 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-full .stack-label{margin-top:14px}
 
 /* La hoja del despacho late al entrar hasta que se abre una vez */
-.hm2-sheet.hint{animation:hm2nudge 1.3s ease-in-out .9s 3}
-.hm2-sheet.hint .hm2-grab i{animation:hm2grab 1.3s ease-in-out .9s 3}
+.hm2-sheet.hint{animation:hm2nudge 1.3s ease-in-out .7s 2}
+.hm2-sheet.hint .hm2-grab i{animation:hm2grab 1.3s ease-in-out .7s 2}
 @keyframes hm2nudge{0%,55%,100%{translate:0 0}20%{translate:0 -16px}38%{translate:0 -6px}}
 @keyframes hm2grab{0%,100%{width:40px;background:var(--hair2)}20%{width:56px;background:var(--accent)}}
 /* Lo que aparece tras registrar un lugar late una vez */
@@ -1933,7 +1933,7 @@ function setView(v) {
   if (mode === 'inv' || mode === 'study') saveLast(mode);
   renderNav();
   if (v === 'langs') renderLangs();
-  if (v === 'home') renderHome();
+  if (v === 'home') { renderHome(); requestAnimationFrame(hm2Pulse); }
   if (v === 'list') renderList();
   if (v === 'review') startReview();
   if (v === 'lessons') showLessons();
@@ -2280,8 +2280,7 @@ function drawHome2() {
     box.querySelector('#hm2Sheet').innerHTML = sheet; box.querySelector('.hm2-note').outerHTML = note;
   } else {
     box.innerHTML = `<div class="hm2"><div class="hm2-map" id="hm2Map" data-lang="${S.lang}"></div>${note}<section class="hm2-sheet" id="hm2Sheet" aria-label="Tu despacho">${sheet}</section></div>`;
-    HM2.st = 0;
-    try { if (!localStorage.getItem('mots.hm2open')) box.querySelector('#hm2Sheet').classList.add('hint'); } catch (e) { /* sin almacenamiento */ }
+    HM2.st = 0; requestAnimationFrame(hm2Pulse);
     Plano.mountHome(box.querySelector('#hm2Map'), () => ({ top: 160, bottom: HM2.vis || 190 })).then(() => { requestAnimationFrame(Plano.redraw); setTimeout(Plano.redraw, 500); if (document.fonts) document.fonts.ready.then(Plano.redraw); });
     hm2Drag(box.querySelector('#hm2Sheet'));
   }
@@ -2309,9 +2308,14 @@ function hm2Stops(sh) {
   const peek = Math.min(H, sh.querySelector('.hm2-mid').offsetTop + 6), mid = Math.min(H, sh.querySelector('.hm2-full').offsetTop + 4);
   return [H - peek, H - mid, 0];
 }
+/* Latido de la hoja al entrar en el despacho (al abrir la app o volver al plano): indica que se puede subir */
+function hm2Pulse() {
+  const sh = document.getElementById('hm2Sheet'); if (!sh || HM2.st !== 0) return;
+  sh.classList.remove('hint'); void sh.offsetWidth; sh.classList.add('hint');
+}
 function hm2Snap(i, instant) {
   const sh = document.getElementById('hm2Sheet'); if (!sh) return;
-  if (!instant && i > 0) { sh.classList.remove('hint'); try { localStorage.setItem('mots.hm2open', '1'); } catch (e) { /* sin almacenamiento */ } }
+  if (!instant && i > 0) sh.classList.remove('hint');
   HM2.st = Math.max(0, Math.min(2, i)); const y = hm2Stops(sh)[HM2.st];
   sh.style.transition = instant ? 'none' : ''; sh._ty = y; sh.style.transform = `translateY(${y}px)`;
   sh.classList.toggle('open', HM2.st === 2); if (HM2.st < 2) sh.scrollTop = 0;
