@@ -60,9 +60,31 @@ const Plano = (() => {
     });
     return cv;
   }
-  const pinHtml = (z, tag) => `<${tag} class="pl-pin pl-${z.st}${z.cur ? ' pl-cur' : ''}" data-z="${esc(z.d.id)}"${tag === 'button' ? ` type="button" aria-label="${esc(z.d.name + ', nivel ' + z.d.level + (z.st === 'locked' ? ', bloqueado' : z.st === 'done' ? ', resuelto' : ''))}"` : ''}>
-      <span class="pl-dot">${z.st === 'done' ? '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : z.st === 'locked' ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' : esc(z.d.level)}</span>
+  /* Marcador de ubicación: periódico (periodista) o lupa (detective); resuelto, en verde con ✓; bloqueado, con candado */
+  const ROLE_ICON = {
+    periodista: '<path d="M5 6h11v12H6a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 9h3v8a1 1 0 0 1-2 0V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h5M8 12.5h5M8 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    detective: '<circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+  };
+  const zoneRole = z => { const c = z.cs.find(x => x.st !== 'done' && x.st !== 'soon') || z.cs[0]; return c && c.k.role === 'detective' ? 'detective' : 'periodista'; };
+  const pinGlyph = z => z.st === 'done' ? '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    : z.st === 'locked' ? '<rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/>' : ROLE_ICON[zoneRole(z)];
+  const roleName = r => r === 'detective' ? 'caso de detective' : 'caso de periodista';
+  const pinHtml = (z, tag) => `<${tag} class="pl-pin pl-${z.st} pl-r-${zoneRole(z)}${z.cur ? ' pl-cur' : ''}" data-z="${esc(z.d.id)}"${tag === 'button' ? ` type="button" aria-label="${esc(z.d.name + ', ' + roleName(zoneRole(z)) + (z.st === 'locked' ? ', bloqueado' : z.st === 'done' ? ', resuelto' : ''))}"` : ''}>
+      <span class="pl-dot"><svg viewBox="0 0 24 24" width="${z.st === 'locked' ? 15 : 19}" height="${z.st === 'locked' ? 15 : 19}" aria-hidden="true">${pinGlyph(z)}</svg></span>
       <span class="pl-name"${hasAr(z.label) ? ' lang="ar"' : ''}>${esc(z.label)}${typeof romRaw === 'function' && romRaw(z.label) ? `<small class="pl-rom" lang="ar-Latn">${esc(romRaw(z.label))}</small>` : ''}</span></${tag}>`;
+
+  /* Lista de casos dentro del plano */
+  function listHtml() {
+    const ORD = ['Alif', 'A1', 'A2', 'B1', 'B2', 'C1'];
+    const rows = zonesNow.flatMap(z => z.cs.map(c => ({ z, ...c }))).filter(r => r.st !== 'soon')
+      .sort((a, b) => ORD.indexOf(a.k.level || a.z.d.level) - ORD.indexOf(b.k.level || b.z.d.level) || ((a.k.role === 'detective') - (b.k.role === 'detective')));
+    const stTxt = { going: 'En curso', done: 'Resuelto', locked: 'Bloqueado', open: '' };
+    return `<button type="button" class="pl-x" data-pl="nolist" aria-label="Cerrar la lista">✕</button><p class="pl-list-h">Casos</p><ul class="pl-list">${rows.map(r => {
+      const role = r.k.role === 'detective' ? 'detective' : 'periodista';
+      return `<li><button type="button" class="pl-li pl-li-${r.st}" data-plz="${esc(r.z.d.id)}"><span class="pl-li-ic pl-r-${role}"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">${ROLE_ICON[role]}</svg></span>
+        <span class="pl-li-main"><b ${cla()}>${esc(r.k.title)}</b>${rom(r.k.title) ? `<small class="pl-li-rom" lang="ar-Latn">${rom(r.k.title).replace(/<[^>]+>/g, '')}</small>` : ''}<small>${role === 'detective' ? 'Detective' : 'Periodista'} · <span ${cla()}>${esc(r.z.d.name)}</span> (${esc(r.k.level || r.z.d.level)})</small></span>
+        ${stTxt[r.st] ? `<span class="pl-li-st">${stTxt[r.st]}</span>` : ''}</button></li>`; }).join('')}</ul>`;
+  }
 
   /* Franja plegada */
   const stripHtml = (id = 'plStrip', cls = '') => `<button type="button" class="pl-strip${cls ? ' ' + cls : ''}" id="${id}" aria-label="Abrir el plano">
@@ -81,7 +103,7 @@ const Plano = (() => {
     cv.width = cv.height = 0; /* libera la memoria del plano entero */
     el.querySelector('.pl-strip-map').replaceChildren(out);
     const box = el.querySelector('.pl-strip-pins');
-    const near = zs.map(z => ({ z, x: z.p[0] * k + ox, y: z.p[1] * k + oy })).filter(o => o.x > 24 && o.x < W - 24 && o.y > 22 && o.y < H - 40);
+    const near = zs.map(z => ({ z, x: z.p[0] * k + ox, y: z.p[1] * k + oy })).filter(o => o.x > 24 && o.x < W - 24 && o.y > 50 && o.y < H - 30);
     box.innerHTML = near.map(o => pinHtml(o.z, 'span')).join('');
     [...box.children].forEach((p, i) => { p.style.transform = `translate(${near[i].x}px,${near[i].y}px)`; });
     declutter(box);
@@ -162,7 +184,7 @@ const Plano = (() => {
       const lv = caseLevel(k), best = p.best || p.stars || 0;
       const act = st === 'open' || st === 'going' || st === 'done';
       return `<article class="pl-case pl-case-${st}"><img src="${esc(artSrc(PLANO_ART[k.id] || 'cafe'))}" alt="" width="1280" height="800">
-        <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span>${typeof romRaw === 'function' && romRaw(z.d.name) ? ` <span class="pl-krom" lang="ar-Latn">${esc(romRaw(z.d.name))}</span>` : ''} · ${esc(k.level || z.d.level)}${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
+        <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span>${typeof romRaw === 'function' && romRaw(z.d.name) ? ` <span class="pl-krom" lang="ar-Latn">${esc(romRaw(z.d.name))}</span>` : ''} · ${k.role === 'detective' ? 'Detective' : 'Periodista'} (${esc(k.level || z.d.level)})${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
         <h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}
         ${act ? `<button type="button" class="btn-primary" data-plcase="${esc(k.id)}">${st === 'going' ? bt('caseCont') : st === 'done' ? bt('replay') : bt('caseStart')}</button>`
           : st === 'locked' ? `<p class="pl-lock">${lockText(lv)}. ${lockCount(lv)}</p><button type="button" class="btn-primary" data-pltrain="${esc(lv)}">${bt('map')} ${esc(lv)}</button>`
@@ -218,10 +240,10 @@ const Plano = (() => {
     let img; try { img = await loadImg(def().img); } catch (e) { M.open = false; showToast('No se ha podido cargar el plano. Comprueba la conexión.'); return; }
     zonesNow = zones(); M.canvas = paint(img, zonesNow); M.sel = null;
     const el = M.el = document.createElement('div'); el.className = 'pl-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Plano de los casos');
-    el.innerHTML = `<header class="pl-head"><button type="button" class="pl-back" data-pl="close">← Atrás</button><h2 ${hasAr(def().name) ? 'lang="ar"' : ''}>${esc(def().name)}${typeof romRaw === 'function' && romRaw(def().name) ? ` <small class="pl-hrom" lang="ar-Latn">${esc(romRaw(def().name))}</small>` : ''}</h2></header>
+    el.innerHTML = `<header class="pl-head"><button type="button" class="pl-back" data-pl="close">← Atrás</button><button type="button" class="pl-lbtn" data-pl="list"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>Casos</button><h2 ${hasAr(def().name) ? 'lang="ar"' : ''}>${esc(def().name)}${typeof romRaw === 'function' && romRaw(def().name) ? ` <small class="pl-hrom" lang="ar-Latn">${esc(romRaw(def().name))}</small>` : ''}</h2></header>
       <div class="pl-view"><canvas class="pl-sheet" aria-hidden="true"></canvas><div class="pl-pins">${zonesNow.map(z => pinHtml(z, 'button')).join('')}</div>
       <div class="pl-zoom"><button type="button" data-pl="in" aria-label="Acercar">+</button><button type="button" data-pl="out" aria-label="Alejar">−</button></div></div>
-      <section class="pl-card" hidden></section>`;
+      <section class="pl-card" hidden></section><section class="pl-listbox" hidden></section>`;
     document.body.append(el); tint(true); document.documentElement.classList.add('pl-lockscroll');
     try { history.pushState({ sheet: 'plano' }, ''); } catch (e) { /* sin historial */ }
     gestures(view()); fitView(); el.querySelector('.pl-back').focus({ preventScroll: true });
@@ -265,9 +287,12 @@ const Plano = (() => {
     if (e.target.closest('.pl-strip')) { open(); return; }
     if (!M.el || !M.el.contains(e.target)) return;
     const c = e.target.closest('[data-plcase]'); if (c) { const id = c.dataset.plcase; close(); openCase(id); return; }
+    const lz = e.target.closest('[data-plz]'); if (lz) { const lb = M.el.querySelector('.pl-listbox'); lb.classList.remove('on'); lb.hidden = true; select(lz.dataset.plz); return; }
     const q = e.target.closest('[data-pltrain]'); if (q) { const lv = q.dataset.pltrain; close(); goTraining(lv); return; }
     const b = e.target.closest('[data-pl]'); if (!b) return;
     if (b.dataset.pl === 'close') close();
+    if (b.dataset.pl === 'list') { if (M.sel) unselect(); const lb = M.el.querySelector('.pl-listbox'); lb.innerHTML = listHtml(); lb.hidden = false; void lb.offsetHeight; lb.classList.add('on'); }
+    if (b.dataset.pl === 'nolist') { const lb = M.el.querySelector('.pl-listbox'); lb.classList.remove('on'); setTimeout(() => { lb.hidden = true; }, 220); }
     if (b.dataset.pl === 'unsel') unselect();
     if (b.dataset.pl === 'in') zoomBtn(1.6);
     if (b.dataset.pl === 'out') zoomBtn(1 / 1.6);

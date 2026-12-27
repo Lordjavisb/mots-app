@@ -1810,7 +1810,7 @@ const LANG_UI = {
     btn: { cont: 'Continuer', next: 'Continuer', finish: 'Terminer', check: 'Vérifier', start: 'Commencer', resume: 'Reprendre', caseCont: "Reprendre l'enquête", caseStart: "Commencer l'enquête", replay: 'Rejouer', plan: 'Voir le plan', repeat: 'Refaire', map: 'Ouvrir le parcours', result: 'Voir le score' }, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
     doors: { inv: "L'enquête", study: 'La formation', games: 'Le vocabulaire' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
-    study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots' }
+    study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots', practice: 'Pratique', games: 'Vocabulaire', teoria: 'Théorie' }
   },
   ar: {
     name: 'العربية', glyph: 'ع', rtl: true,
@@ -1819,14 +1819,14 @@ const LANG_UI = {
     rom: {
       'العربية': 'al-ʿarabiyya', 'مكتبك': 'maktabuk', 'التحقيق': 'at-taḥqīq', 'الدراسة': 'ad-dirāsa',
       'القضية': 'al-qaḍiyya', 'متابعة': 'mutābaʿa', 'سينما النجوم': 'sīnamā n-nujūm', 'الأشرفية': 'al-ashrafiyya', 'الدرج الأخير': 'ad-daraj al-akhīr', 'وظائف في الخليج': 'waẓāʾif fī l-khalīj', 'الشميساني': 'ash-shumaysānī', 'صور يوم الأربعاء': 'ṣuwar yawm al-arbiʿāʾ', 'أرملة الجامع': 'armalat al-jāmiʿ', 'عبدون': 'ʿabdūn', 'الماء العكر': 'al-māʾ al-ʿakir', 'التالي': 'at-tālī', 'إنهاء': 'inhāʾ', 'تحقق': 'taḥaqqaq', 'ابدأ': 'ibdaʾ', 'إعادة': 'iʿāda', 'النتيجة': 'an-natīja', 'الألعاب': 'al-alʿāb', 'المفردات': 'al-mufradāt', 'الدفتر': 'ad-daftar', 'السجل': 'as-sijill', 'الخريطة': 'al-kharīṭa',
-      'المسار': 'al-masār', 'القواعد': 'al-qawāʿid', 'المراجعة': 'al-murājaʿa', 'الكلمات': 'al-kalimāt',
+      'المسار': 'al-masār', 'التدريب': 'at-tadrīb', 'القواعد': 'al-qawāʿid', 'المراجعة': 'al-murājaʿa', 'الكلمات': 'al-kalimāt',
       'صحفي': 'ṣaḥafiyy', 'محقق': 'muḥaqqiq', 'صحيفة الصباح': 'ṣaḥīfat aṣ-ṣabāḥ', 'عمان': 'ʿammān',
       'وسط البلد': 'wasaṭ al-balad', 'جبل اللويبدة': 'jabal al-luwaybida', 'جبل عمان': 'jabal ʿammān',
       'مطعم أبي خليل مغلق': 'maṭʿam abī khalīl mughlaq', 'دفتر الوصفات': 'daftar al-waṣafāt', 'رسم شارع الرينبو': 'rasm shāriʿ ar-raynbū', 'الحقيبة الزرقاء': 'al-ḥaqība az-zarqāʾ', 'العملة الرومانية': 'al-ʿumla ar-rūmāniyya', 'جبل القلعة': 'jabal al-qalʿa'
     }, city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
     doors: { inv: 'التحقيق', study: 'الدراسة', games: 'المفردات' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
-    study: { lessons: 'المسار', theory: 'القواعد', review: 'المراجعة', search: 'الكلمات' }
+    study: { lessons: 'المسار', theory: 'القواعد', review: 'المراجعة', search: 'الكلمات', practice: 'التدريب', games: 'المفردات', teoria: 'القواعد' }
   }
 };
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
@@ -1879,10 +1879,13 @@ const NAV_ICONS = {
   lessons: '<path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2V5z"/><path d="M4 20a2 2 0 0 0 2 1h14v-3"/>',
   review: '<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v12"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-  theory: '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>'
+  theory: '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>',
+  teoria: '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>',
+  practice: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  games: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
 };
 /* Hasta A2, cada etiqueta en el idioma que estudias lleva debajo su traducción */
-const ES_LABEL = { games: 'Vocabulario', case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', inv: 'Investigación', study: 'Formación' };
+const ES_LABEL = { games: 'Vocabulario', case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', practice: 'Práctica', teoria: 'Teoría', inv: 'Investigación', study: 'Formación' };
 function bilingual() {
   if (!pref('trad')) return false;
   if (S.lang === 'ar') return true;
@@ -1915,8 +1918,10 @@ function renderNav() {
   if (mode === 'inv') {
     box.innerHTML = ['case', 'carnet', 'registre', 'plan'].map(t => navBtn(t, ui().inv[t], `data-view="cases" data-tab="${t}"`, C.tab === t)).join('');
   } else if (mode === 'study') {
-    const cur = S.view === 'list' ? 'search' : S.view;
-    box.innerHTML = ['lessons', 'theory', 'review', 'search'].map(v => navBtn(v, ui().study[v], `data-view="${v}"`, cur === v)).join('');
+    /* Las mismas cuatro entradas que la carpeta de formación del despacho */
+    const prac = S.view === 'lessons' && (L.phase === 'practice-setup' || (L.lesson && L.lesson.kind === 'practice'));
+    const cur = prac ? 'practice' : S.view === 'games' ? 'games' : S.view === 'theory' ? 'teoria' : S.view === 'lessons' ? 'lessons' : '';
+    box.innerHTML = ['lessons', 'practice', 'games', 'teoria'].map(v => navBtn(v, ui().study[v], `data-nav="${v}"`, cur === v)).join('');
   } else box.innerHTML = '';
   const mav = $('#modeAv'); if (mav && typeof avBtnHtml === 'function' && !mav.firstChild) mav.innerHTML = avBtnHtml(46);
   $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mi libreta' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
@@ -2460,6 +2465,15 @@ $('#navBox').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.tab) { closeDict(); C.tab = b.dataset.tab; setView('cases'); }
+  else if (b.dataset.nav) {
+    const n = b.dataset.nav;
+    if (typeof GM !== 'undefined' && GM.view) gmLeave();
+    L.vocabBack = false;
+    if (n === 'lessons') { if (L.phase !== 'list') { L.phase = 'list'; L.fromHome = false; } setView('lessons'); }
+    else if (n === 'practice') { L.fromHome = false; setView('lessons'); openPractice(); renderNav(); }
+    else if (n === 'games') { openGames('level'); }
+    else if (n === 'teoria') { TH.level = null; TH.fromHome = false; setView('theory'); }
+  }
   else { if (b.dataset.view === 'lessons' && L.phase === 'practice-setup') { L.phase = 'list'; L.fromHome = false; } if (b.dataset.view === 'theory') { TH.level = null; TH.fromHome = false; } setView(b.dataset.view); }
 });
 
@@ -3474,6 +3488,7 @@ function openPractice() {
   closeSheet();
   L.phase = 'practice-setup';
   renderLessons();
+  renderNav();
   window.scrollTo(0, 0);
 }
 
@@ -3840,6 +3855,7 @@ function pinAv() {
 document.addEventListener('click', () => setTimeout(pinAv, 30));
 addEventListener('resize', () => { const b = document.querySelector('#modeAv .av-btn.pinned'); if (b) { b.classList.remove('pinned'); b.style.position = ''; } pinAv(); });
 function renderLessons() {
+  if (S.view === 'lessons') setTimeout(renderNav);
   const box = $('#lessonBox');
   if (!L.index) return;
   if (L.phase === 'list') { renderMap(); return; }
