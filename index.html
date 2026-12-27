@@ -120,9 +120,11 @@ html[data-lang=ar]:has(body[data-view=home]),html:has(body[data-view=langs]){--p
 /* Despacho: un interior pintado por idioma (el plano ya aporta la ciudad) y un velo más ligero */
 html[data-lang=fr]:has(body[data-view=home]){--paint:url(despacho-fr.webp)}
 html[data-lang=ar]:has(body[data-view=home]){--paint:url(despacho-ar.webp)}
-html:has(body[data-view=home]){background:#BCAB98}
-/* Capa fija que ocupa toda la pantalla, también bajo la barra de inicio del iPhone */
-body[data-view=home]::before{content:'';position:fixed;left:0;right:0;top:0;bottom:calc(-1 * env(safe-area-inset-bottom));min-height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.34),rgba(244,239,229,.5)),var(--paint) center top/cover no-repeat}
+/* Despacho: el cuadro es una cabecera ilustrada (ventana y ciudad) sin velo, que se funde con papel liso */
+html:has(body[data-view=home]){background:#F1EBDF}
+body[data-view=home]::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 400px);z-index:-1;pointer-events:none;background:var(--paint) center top/100% auto no-repeat;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+@media (min-width:521px){body[data-view=home]::before{background-size:520px auto}}
+body[data-view=home] .desk-title{text-shadow:0 0 18px rgba(244,239,229,.9),0 0 4px rgba(244,239,229,.8)}
 body[data-view=langs]::before{content:'';position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),url(fondo-fr.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(165deg,#000 38%,transparent 72%);mask-image:linear-gradient(165deg,#000 38%,transparent 72%)}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .app{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 120px;min-height:100dvh}
