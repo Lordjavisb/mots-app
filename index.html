@@ -1115,6 +1115,9 @@ html{touch-action:pan-x pan-y}
 .info-dlg h2{font:600 26px/1.15 'Newsreader',Georgia,serif}.info-dlg .ab-lead{font-size:16px;color:var(--ink)}
 /* Avisos arriba: el de versión nueva y todos en el despacho, donde abajo los tapa la hoja */
 .toast.top,body.home2[data-view=home] .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 12px);z-index:80}
+
+.case-ar{display:block;margin-top:2px;font:700 18px/1.5 'Amiri',serif;color:var(--muted);text-align:left;unicode-bidi:isolate}
+.hm2-ct .case-ar{font-size:19px}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -2001,10 +2004,13 @@ function bilingual() {
   if (!lv) { try { lv = localStorage.getItem(levelKey()); } catch (e) { lv = null; } }
   return !lv || ['A1', 'A2'].includes(lv);
 }
+/* Títulos de caso: en árabe, el título en castellano manda y el árabe va debajo, donde iba la transliteración */
+const arCase = k => cl() === 'ar' && !!k.es;
+function caseTitleSub(k) { return arCase(k) ? `<span class="case-ar" lang="ar" dir="rtl">${esc(k.title)}</span>` : ''; }
 function navBtn(key, label, attrs, cur) {
   return `<button type="button" ${attrs}${cur ? ' aria-current="page"' : ''}>
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[key]}</svg>
-      <span ${uiAttr()}>${esc(label)}</span>${rom(label) ? `<small class="nav-rom" lang="${S.lang}-Latn">${esc(ui().rom[arKey(label)])}</small>` : ''}${bilingual() && ES_LABEL[key] ? `<small class="nav-es" lang="es">${ES_LABEL[key]}</small>` : ''}</button>`;
+      <span lang="es">${esc(ES_LABEL[key] || label)}</span></button>`;
 }
 /* Respuesta visual al pulsar: una onda corta desde el punto de contacto, en cualquier botón */
 document.addEventListener('pointerdown', e => {
@@ -2035,8 +2041,9 @@ function renderNav() {
   $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mi libreta' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
   document.querySelectorAll('[data-title]').forEach(h => {
     const k = h.dataset.title;
-    const t = k === 'cases' ? ui().inv[C.tab] : ui().study[k];
-    if (t) { h.innerHTML = `<span ${uiAttr()}>${esc(t)}</span>${rom(t)}`; h.removeAttribute('lang'); h.dir = 'auto'; }
+    const prac = k === 'lessons' && (L.phase === 'practice-setup' || (L.lesson && L.lesson.kind === 'practice'));
+    const t = prac ? 'Práctica' : k === 'cases' ? ES_LABEL[C.tab] : ES_LABEL[k];
+    if (t) { h.textContent = t; h.setAttribute('lang', 'es'); h.dir = 'ltr'; }
   });
 }
 
@@ -2216,14 +2223,14 @@ function drawHome2() {
   const peek = front ? `<div class="hm2-case">
       <button type="button" class="hm2-ic hm2-${role}" data-hm2="zone" data-z="${esc(front.d.id)}" aria-label="Ver en el plano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${HM2_ICON[role]}</svg></button>
       <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? lockText(caseLevel(front.k)) : 'Caso disponible'} · ${roleTxt} (${esc(front.k.level || front.d.level)})</p>
-        <p class="hm2-title" ${cla()}>${esc(front.k.title)}</p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}</div></div>
+        ${arCase(front.k) ? `<p class="hm2-title" lang="es">${esc(front.k.es)}</p>${caseTitleSub(front.k)}` : `<p class="hm2-title" ${cla()}>${esc(front.k.title)}</p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}`}</div></div>
     ${locked ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button>`
       : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${allDone ? ' data-replay="1"' : ''}>${isGoing ? bt('caseCont') : allDone ? bt('replay') : bt('caseStart')}</button>`}` : '';
   const sheet = `<div class="hm2-grab" data-hm2="grab" aria-hidden="true"><i></i></div>
     <div class="hm2-peek">${peek}</div>
     <div class="hm2-mid">
       <div class="hm2-row"><span class="hm2-count">${done} de ${n} casos resueltos</span><button type="button" class="hm2-chip" data-hm2="list"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>Todos los casos</button></div>
-      ${alt ? `<button type="button" class="btn-link hm2-alt" data-desk-case="${esc(alt.k.id)}">Otro caso: <span lang="${S.lang}">${esc(alt.k.title)}</span></button>` : ''}
+      ${alt ? `<button type="button" class="btn-link hm2-alt" data-desk-case="${esc(alt.k.id)}">Otro caso: ${arCase(alt.k) ? `<span lang="es">${esc(alt.k.es)}</span>` : `<span lang="${S.lang}">${esc(alt.k.title)}</span>`}</button>` : ''}
       ${continueHtml()}${deskProgressHtml()}
     </div>
     <div class="hm2-full">${studyFolderHtml()}${moveHtml(done, n)}</div>`;
@@ -5081,7 +5088,7 @@ function uneHtml(s, lead) {
     const done = C.index.districts.flatMap(d => d.cases).every(k => caseState(k, s) === 'done');
     return `<article class="une">
         <p class="une-kicker">${done ? 'Todos los casos resueltos' : lead.st === 'going' ? 'Tu caso abierto' : 'Siguiente caso'} <span>${esc(lead.d.name)}, nivel ${esc(lead.d.level)}</span></p>
-        <h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}
+        ${arCase(lead.k) ? `<h3 class="une-title" lang="es">${esc(lead.k.es)}</h3>${caseTitleSub(lead.k)}` : `<h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}`}
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
         ${lead.st === 'locked' ? `<p class="folder-meta">${lockText(caseLevel(lead.k))}. ${lockCount(caseLevel(lead.k))}</p><button type="button" class="btn-primary" data-train="${esc(caseLevel(lead.k))}">${bt('map')} ${esc(caseLevel(lead.k))}</button>`
@@ -5113,7 +5120,7 @@ async function renderCarnet(box) {
   const sections = started.map(x => {
     const c = C.data[x.k.id], p = s.progress[x.k.id];
     const clues = (p.clues || []).map(k => c && c.clues[k]).filter(Boolean);
-    return `<details class="nb-case"${x.k.id === curId ? ' open' : ''}><summary class="front-h"><span class="nbc-title" ${cla()}>${esc(x.k.title)}</span><span>${esc(x.d.name)} · ${clues.length} ${clues.length === 1 ? 'pista' : 'pistas'}</span></summary>
+    return `<details class="nb-case"${x.k.id === curId ? ' open' : ''}><summary class="front-h">${arCase(x.k) ? `<span class="nbc-title" lang="es">${esc(x.k.es)}${caseTitleSub(x.k)}</span>` : `<span class="nbc-title" ${cla()}>${esc(x.k.title)}</span>`}<span>${esc(x.d.name)} · ${clues.length} ${clues.length === 1 ? 'pista' : 'pistas'}</span></summary>
         ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span ${cla()}>${tapWords(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">No anotaste pistas en este caso.</p>'}</details>`;
   }).join('');
   const pages = Object.values(s.notebook);
@@ -5165,7 +5172,7 @@ function caseListHtml() {
     const act = st === 'open' || st === 'going' || st === 'done';
     return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : st === 'locked' ? `data-train="${esc(caseLevel(k))}" data-ask="1"` : 'disabled'}>
         <span class="som-lvl">${esc(k.level || d.level)}</span>
-        <span class="som-main${ui().rtl ? ' rtl' : ''}"><span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}</span></span>
+        <span class="som-main">${arCase(k) ? `<span class="som-title" lang="es">${esc(k.es)}</span>${caseTitleSub(k)}` : `<span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}`}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)}${k.role === 'detective' ? ', caso de detective' : ''}</span></span>
         <span class="som-state">${state}</span></button></li>`;
   }).join('');
   return `<div class="front">
