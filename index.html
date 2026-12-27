@@ -892,6 +892,14 @@ button.set-item:after{content:'›';float:right;margin-top:-30px;font-size:22px;
 .gm-tile small{margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.3}
 .gm-tile em{margin-top:auto;padding-top:8px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
 .gm-tile:disabled{opacity:.55;cursor:default}
+.gm-lab{margin:0 0 2px;font:600 12px 'Archivo',sans-serif;color:var(--muted)}
+#view-games .gm-themes{margin-top:2px}
+#view-games .gm-themes .tense{font-size:14px;padding:0 14px}
+.gm-lab-q{margin-top:20px}
+.gm-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.gm-q{text-align:left;background:var(--surface);border:1px solid var(--hair2);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.gm-q b{font:600 15px 'Newsreader',Georgia,serif}.gm-q small{font-size:12px;color:var(--muted);line-height:1.3}
+
 .gm-tile:active:not(:disabled),.gm-daily:active{transform:translateY(1px)}
 
 .gm-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1088,8 +1096,8 @@ body[data-gm] #view-games>h2{display:none}
     <h2>Logros</h2>
     <div id="logrosBox" style="margin-top:8px"></div>
   </section>
-  <section id="view-games" class="hidden" aria-label="Juegos">
-    <h2>Juegos</h2>
+  <section id="view-games" class="hidden" aria-label="Vocabulario">
+    <h2>Vocabulario</h2>
     <div id="gamesBox" style="margin-top:8px"></div>
   </section>
 
@@ -1772,7 +1780,7 @@ const LANG_UI = {
   fr: {
     name: 'Français', glyph: 'Ç', rtl: false,
     btn: { cont: 'Continuer', next: 'Continuer', finish: 'Terminer', check: 'Vérifier', start: 'Commencer', resume: 'Reprendre', caseCont: "Reprendre l'enquête", caseStart: "Commencer l'enquête", replay: 'Rejouer', plan: 'Voir le plan', repeat: 'Refaire', map: 'Ouvrir le parcours', result: 'Voir le score' }, roles: { periodista: 'Journaliste', detective: 'Détective' }, cases: 'casos/index.json', city: 'Lyon', desk: 'Ton bureau', tint: '#E9EEF8', agency: 'Agence Morel', paper: 'Le Courrier de Lyon',
-    doors: { inv: "L'enquête", study: 'La formation', games: 'Les jeux' },
+    doors: { inv: "L'enquête", study: 'La formation', games: 'Le vocabulaire' },
     inv: { case: 'Affaire', carnet: 'Carnet', registre: 'Registre', plan: 'Plan' },
     study: { lessons: 'Parcours', theory: 'Grammaire', review: 'Révisions', search: 'Mots' }
   },
@@ -1782,13 +1790,13 @@ const LANG_UI = {
     /* Escritura no latina: hasta B1, cada rótulo lleva al lado su lectura en nuestro alfabeto */
     rom: {
       'العربية': 'al-ʿarabiyya', 'مكتبك': 'maktabuk', 'التحقيق': 'at-taḥqīq', 'الدراسة': 'ad-dirāsa',
-      'القضية': 'al-qaḍiyya', 'متابعة': 'mutābaʿa', 'سينما النجوم': 'sīnamā n-nujūm', 'الأشرفية': 'al-ashrafiyya', 'الدرج الأخير': 'ad-daraj al-akhīr', 'وظائف في الخليج': 'waẓāʾif fī l-khalīj', 'الشميساني': 'ash-shumaysānī', 'صور يوم الأربعاء': 'ṣuwar yawm al-arbiʿāʾ', 'أرملة الجامع': 'armalat al-jāmiʿ', 'عبدون': 'ʿabdūn', 'الماء العكر': 'al-māʾ al-ʿakir', 'التالي': 'at-tālī', 'إنهاء': 'inhāʾ', 'تحقق': 'taḥaqqaq', 'ابدأ': 'ibdaʾ', 'إعادة': 'iʿāda', 'النتيجة': 'an-natīja', 'الألعاب': 'al-alʿāb', 'الدفتر': 'ad-daftar', 'السجل': 'as-sijill', 'الخريطة': 'al-kharīṭa',
+      'القضية': 'al-qaḍiyya', 'متابعة': 'mutābaʿa', 'سينما النجوم': 'sīnamā n-nujūm', 'الأشرفية': 'al-ashrafiyya', 'الدرج الأخير': 'ad-daraj al-akhīr', 'وظائف في الخليج': 'waẓāʾif fī l-khalīj', 'الشميساني': 'ash-shumaysānī', 'صور يوم الأربعاء': 'ṣuwar yawm al-arbiʿāʾ', 'أرملة الجامع': 'armalat al-jāmiʿ', 'عبدون': 'ʿabdūn', 'الماء العكر': 'al-māʾ al-ʿakir', 'التالي': 'at-tālī', 'إنهاء': 'inhāʾ', 'تحقق': 'taḥaqqaq', 'ابدأ': 'ibdaʾ', 'إعادة': 'iʿāda', 'النتيجة': 'an-natīja', 'الألعاب': 'al-alʿāb', 'المفردات': 'al-mufradāt', 'الدفتر': 'ad-daftar', 'السجل': 'as-sijill', 'الخريطة': 'al-kharīṭa',
       'المسار': 'al-masār', 'القواعد': 'al-qawāʿid', 'المراجعة': 'al-murājaʿa', 'الكلمات': 'al-kalimāt',
       'صحفي': 'ṣaḥafiyy', 'محقق': 'muḥaqqiq', 'صحيفة الصباح': 'ṣaḥīfat aṣ-ṣabāḥ', 'عمان': 'ʿammān',
       'وسط البلد': 'wasaṭ al-balad', 'جبل اللويبدة': 'jabal al-luwaybida', 'جبل عمان': 'jabal ʿammān',
       'مطعم أبي خليل مغلق': 'maṭʿam abī khalīl mughlaq', 'دفتر الوصفات': 'daftar al-waṣafāt', 'رسم شارع الرينبو': 'rasm shāriʿ ar-raynbū', 'الحقيبة الزرقاء': 'al-ḥaqība az-zarqāʾ', 'العملة الرومانية': 'al-ʿumla ar-rūmāniyya', 'جبل القلعة': 'jabal al-qalʿa'
     }, city: 'Amán', desk: 'مكتبك', tint: '#E6F1EA', paper: 'صحيفة الصباح',
-    doors: { inv: 'التحقيق', study: 'الدراسة', games: 'الألعاب' },
+    doors: { inv: 'التحقيق', study: 'الدراسة', games: 'المفردات' },
     inv: { case: 'القضية', carnet: 'الدفتر', registre: 'السجل', plan: 'الخريطة' },
     study: { lessons: 'المسار', theory: 'القواعد', review: 'المراجعة', search: 'الكلمات' }
   }
@@ -1846,7 +1854,7 @@ const NAV_ICONS = {
   theory: '<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>'
 };
 /* Hasta A2, cada etiqueta en el idioma que estudias lleva debajo su traducción */
-const ES_LABEL = { games: 'Juegos', case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', inv: 'Investigación', study: 'Formación' };
+const ES_LABEL = { games: 'Vocabulario', case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', inv: 'Investigación', study: 'Formación' };
 function bilingual() {
   if (!pref('trad')) return false;
   if (S.lang === 'ar') return true;
@@ -1997,14 +2005,14 @@ function studyFolderHtml() {
         <button type="button" class="btn-ghost" data-home="study" data-level="${esc(front.id)}">${bt('map')} ${esc(front.id)}</button>
         <div class="tf-more">
           ${(PRACTICE_TOPICS[S.lang] || []).length ? `<button type="button" class="btn-ghost" data-home="practice" data-level="${esc(front.id)}">${ICON.target}<span>Práctica a la carta</span></button>` : ''}
-          <button type="button" class="btn-ghost" data-home="gamelist" data-level="${esc(front.id)}">${ICON.games}<span>Juegos</span></button>
+          <button type="button" class="btn-ghost" data-home="gamelist" data-level="${esc(front.id)}">${ICON.games}<span>Vocabulario</span></button>
         </div>
       </div>
     </div>`;
 }
 /* Tercer expediente: los juegos, con el reto del día arriba */
 function gamesFolderHtml() {
-  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.games)}${rom(ui().doors.games)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Juegos</small>` : ''}</p>`;
+  const label = `<p class="stack-label" ${uiAttr()}>${esc(ui().doors.games)}${rom(ui().doors.games)}${bilingual() ? ` <small class="lbl-es" lang="es" dir="ltr">· Vocabulario</small>` : ''}</p>`;
   if (typeof gamesFor !== 'function' || !L.index || L.course !== S.lang) return `${label}<div class="tfolder"><div class="folder-body"><p class="folder-meta">Sopas de letras, crucigramas y más, con el vocabulario de cada nivel.</p>
       <button type="button" class="btn-ghost" data-home="gamelist">Ver los juegos</button></div></div>`;
   const tabs = L.index.levels;
@@ -2418,6 +2426,7 @@ $('#goHome').addEventListener('click', () => {
     setView(GM.from === 'home' ? 'home' : 'lessons'); return;
   }
   if (m === 'home' || m === 'words') { S.listRoot = false; setView('langs'); return; }
+  if (S.view === 'lessons' && L.vocabBack) { L.vocabBack = false; L.practiceOver = null; L.phase = 'list'; setView('games'); return; }
   if (S.view === 'lessons' && L.phase !== 'list' && L.fromHome) { L.phase = 'list'; L.fromHome = false; setView('home'); return; }
   if (S.view === 'lessons' && L.phase !== 'list') { L.phase = 'list'; renderLessons(); window.scrollTo(0, 0); return; }
   if (S.view === 'cases' && C.tab === 'case' && C.cur && (C.phase === 'premise' || C.phase === 'end')) { exitCase(); return; }
@@ -3354,7 +3363,8 @@ function practiceCfg() {
   const all = loadPractice();
   const topics = PRACTICE_TOPICS[L.course] || [];
   const cfg = Object.assign({ topic: topics[0] && topics[0].id, n: 10, tenses: ['pres', 'pc', 'imp', 'fut'] }, all[L.course] || {});
-  if (!topics.some(t => t.id === cfg.topic)) cfg.topic = topics[0] && topics[0].id;
+  const vis = topics.filter(t => !t.basic || t.group);
+  if (!vis.some(t => t.id === cfg.topic)) cfg.topic = (vis[0] || topics[0] || {}).id;
   return cfg;
 }
 function savePracticeCfg(cfg) {
@@ -3389,8 +3399,9 @@ function buildPractice(cfg) {
   }
   return { topic, exercises: shuffle([...errs, ...bank, ...gen]), counts: { errs: errs.length, bank: bank.length, gen: gen.length } };
 }
-function startPractice() {
-  const cfg = practiceCfg();
+function startPractice(over) {
+  if (over !== undefined) L.practiceOver = over || null;
+  const cfg = Object.assign(practiceCfg(), L.practiceOver || {});
   const built = buildPractice(cfg);
   if (!built.exercises.length) return;
   L.unit = { id: 'practica', file: null, lang: L.index.lang, title: 'Práctica', lessons: [] };
@@ -3416,7 +3427,7 @@ function practiceSetupHtml() {
   const gram = topics.filter(t => !t.basic), basics = topics.filter(t => t.basic && !t.group), escr = topics.filter(t => t.group === 'escritura'), curT = topics.find(t => t.id === cfg.topic);
   const tiles = `${escr.length ? `<p class="kicker">Lectura y escritura</p><div class="topics basics">${escr.map(tile).join('')}</div>` : ''}
       ${gram.length ? `<p class="kicker">Gramática</p><div class="topics">${gram.map(tile).join('')}</div>` : ''}
-      ${basics.length ? `<p class="kicker">Básicos</p><div class="topics basics">${basics.map(tile).join('')}</div>` : ''}`;
+`;
   const tierDesc = curT && (curT.tiers || (curT.basic ? curT.desc.split(' / ') : null));
   const tier = tierDesc ? `<p class="kicker">Nivel del tema</p>
       <div class="tense-row">${[['base', 'Esencial'], ['mas', 'Ampliación']].map(([k, n], i) => `<button type="button" class="tense" data-tier="${k}" aria-pressed="${(cfg.tier || 'base') === k}">${n}</button>`).join('')}</div>
@@ -3825,7 +3836,7 @@ function renderLessons() {
         ${resultHtml()}
         <div class="actions">
           ${L.outcome.practice
-            ? '<button type="button" class="btn-ghost" data-act="exit">Ver el mapa</button><button type="button" class="btn-primary" data-act="practice-again">Otra ronda</button>'
+            ? `<button type="button" class="btn-ghost" data-act="exit">${L.vocabBack ? 'Volver a Vocabulario' : 'Ver el mapa'}</button><button type="button" class="btn-primary" data-act="practice-again">Otra ronda</button>`
             : L.outcome.review
             ? '<button type="button" class="btn-primary" data-act="exit">Ver el mapa</button>'
             : L.outcome.stars
@@ -3957,7 +3968,8 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.act === 'review') { startReviewLesson(); return; }
   if (t.dataset.act === 'practice') { openPractice(); return; }
   if (t.dataset.act === 'games') { openGames('level'); return; }
-  if (t.dataset.act === 'practice-start' || t.dataset.act === 'practice-again') { startPractice(); return; }
+  if (t.dataset.act === 'practice-start') { L.vocabBack = false; startPractice(null); return; }
+  if (t.dataset.act === 'practice-again') { startPractice(); return; }
   if (t.dataset.topic) { const c = practiceCfg(); c.topic = t.dataset.topic; savePracticeCfg(c); renderLessons(); return; }
   if (t.dataset.tier) { const c = practiceCfg(); c.tier = t.dataset.tier; savePracticeCfg(c); renderLessons(); return; }
   if (t.dataset.tense) {
@@ -3982,7 +3994,7 @@ $('#lessonBox').addEventListener('click', e => {
   if (t.dataset.ml !== undefined) { matchPick('l', t.dataset.ml); return; }
   if (t.dataset.mr !== undefined) { matchPick('r', t.dataset.mr); return; }
   const act = t.dataset.act;
-  if (act === 'exit') { L.phase = 'list'; renderLessons(); }
+  if (act === 'exit') { L.phase = 'list'; if (L.vocabBack) { L.vocabBack = false; L.practiceOver = null; setView('games'); return; } renderLessons(); }
   else if (act === 'begin' || act === 'restart') { L.mistakes = []; L.results = []; L.score = 0; L.outcome = null; L.ei = -1; nextExercise(); }
   else if (act === 'override') overrideAnswer();
   else if (act === 'lookup') {

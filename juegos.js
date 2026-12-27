@@ -583,7 +583,7 @@ async function showGames() {
     const need = GM.src === 'mine' ? (k === 'parejas' ? GM.mine.all >= 6 : GM.mine.fit >= (k === 'sopa' ? 5 : 3)) : true;
     const best = k === 'reloj' ? (gmLoad().reloj || {})[lang + '-' + level] : null;
     const txt = k === 'reloj' ? relojDesc(lang, level).split(':')[0] + '.' : GAME_SHORT[k] || d.desc;
-    const meta = !need ? `Necesitas al menos ${k === 'parejas' ? 6 : k === 'sopa' ? 5 : 3} palabras` : best ? `Mejor marca: ${best}` : '';
+    const meta = !need ? `Necesitas al menos ${k === 'parejas' ? 6 : k === 'sopa' ? 5 : 3} palabras` : best ? `Mejor marca: ${best}` : GM.src !== 'mine' && GM.theme && GM.theme !== 'mix' && ['reloj', 'solar', 'unir'].includes(k) ? 'No depende del tema' : '';
     return `<li><button type="button" class="gm-tile" data-gm="${k}" ${need ? '' : 'disabled'} aria-label="${esc(d.name)}. ${esc(txt)}">${gmPict(k)}<b>${esc(d.name)}</b><small>${esc(txt)}</small>${meta ? `<em>${esc(meta)}</em>` : ''}</button></li>`;
   };
   let daily = '';
@@ -598,12 +598,51 @@ async function showGames() {
   const pick = `<div class="gm-src" role="tablist" aria-label="Qué palabras usar">
       ${levels.map(l => `<button type="button" role="tab" class="tense" aria-selected="${GM.src !== 'mine' && l.id === level}" aria-pressed="${GM.src !== 'mine' && l.id === level}" data-gm-level="${esc(l.id)}">${esc(l.id)}</button>`).join('')}
       <span class="gm-src-sep" aria-hidden="true"></span><button type="button" role="tab" class="tense" aria-pressed="${GM.src === 'mine'}" aria-selected="${GM.src === 'mine'}" data-gm-level="mine">Mi libreta</button></div>`;
-  box.innerHTML = `${pick}${note}${daily}<ul class="gm-grid">${list}</ul>`;
+  let themeRow = '', quick = '';
+  if (GM.src !== 'mine') {
+    const tl = await gmThemeList(lang, level);
+    const all = [...tl.level, ...tl.basic];
+    if (!all.some(t => t.id === GM.theme)) GM.theme = 'mix';
+    const chip = t => `<button type="button" class="tense" data-gm-theme="${t.id}" aria-pressed="${GM.theme === t.id}">${esc(t.name)}</button>`;
+    themeRow = `<p class="gm-lab">Tema</p><div class="gm-src gm-themes" role="group" aria-label="Tema de vocabulario">${chip({ id: 'mix', name: 'Al azar' })}${tl.level.map(chip).join('')}${tl.basic.length ? '<span class="gm-src-sep" aria-hidden="true"></span>' + tl.basic.map(chip).join('') : ''}</div>`;
+    const qt = (PRACTICE_TOPICS[lang] || []).filter(t => GM_QUICK.includes(t.id));
+    if (qt.length) quick = `<p class="gm-lab gm-lab-q">Ejercicios rápidos</p><div class="gm-quick">${qt.map(t => `<button type="button" class="gm-q" data-gm-quick="${t.id}"><b>${esc(t.name)}</b><small>${esc(t.desc.split(' / ')[0])}</small></button>`).join('')}</div>`;
+  }
+  box.innerHTML = `${pick}${note}${themeRow}${daily}<ul class="gm-grid">${list}</ul>${quick}`;
+}
+/* ---------- Temas de vocabulario: los del nivel y los básicos (de basicos.js) ---------- */
+const GM_BX = [['familia', 'Familia'], ['casa', 'La casa'], ['comida', 'Comida'], ['ropa', 'Ropa'], ['cuerpo', 'El cuerpo'], ['colores', 'Colores'], ['dias', 'Días y meses'], ['tiempo', 'El tiempo'], ['saludos', 'Saludos'], ['preguntas', 'Preguntas']];
+const GM_QUICK = ['b-num', 'b-time', 'b-ord', 'b-prep', 'b-prof', 'b-pais'];
+function gmBasicThemes(lang) {
+  const src = typeof BX_FR !== 'undefined' ? (lang === 'ar' ? BX_AR : BX_FR) : null;
+  if (!src) return [];
+  return GM_BX.filter(([k]) => src[k]).map(([k, name]) => {
+    const items = [...(src[k].base || []), ...(src[k].mas || [])];
+    const words = items.map(x => lang === 'ar' ? { d: x[0], clue: x[2], g: gridWord(x[0], lang) } : { d: x[0], clue: x[1], g: gridWord(x[0], lang) })
+      .filter(w => w.clue).map(w => (w.g && ([...w.g].length < 3 || [...w.g].length > 10) ? { ...w, g: null } : w));
+    return { id: 'bx:' + k, name, words };
+  });
+}
+async function gmThemeList(lang, level) {
+  const lv = (await gmWords(lang, level, 'level')).map((t, i) => ({ id: 'lv:' + i, name: t.name.replace(' + tu libreta', ''), words: t.words }));
+  return { level: lv, basic: gmBasicThemes(lang) };
+}
+async function startQuick(id) {
+  try { if (!L.index || L.course !== S.lang) await ensureLessons(null); } catch (e) { return; }
+  const lv = gamesLevel();
+  L.vocabBack = true; L.phase = 'list';
+  setView('lessons');
+  startPractice({ topic: id, n: 10, tier: ['Alif', 'A1', 'A2'].includes(lv) || !lv ? 'base' : 'mas' });
 }
 async function startGame(kind) {
   const lang = S.lang, level = gamesLevel(), src = GM.src;
-  const themes = await gmWords(lang, level, src);
-  const theme = src === 'mine' ? themes[0] : pick(themes);
+  let themes = await gmWords(lang, level, src), chosen = null;
+  if (src !== 'mine' && GM.theme && GM.theme !== 'mix') {
+    const tl = await gmThemeList(lang, level);
+    chosen = [...tl.level, ...tl.basic].find(t => t.id === GM.theme) || null;
+    if (chosen) themes = [chosen];
+  }
+  const theme = src === 'mine' ? themes[0] : chosen || pick(themes);
   const words = theme.words;
   let st;
   if (kind === 'sopa') {
@@ -623,7 +662,7 @@ async function startGame(kind) {
   else if (kind === 'letras') st = letrasInit(words, lang);
   else if (kind === 'solar') st = solarInit(GM.data.ar.solar);
   else if (kind === 'unir') st = unirInit();
-  st.theme = kind === 'solar' || kind === 'unir' || kind === 'reloj' || kind === 'oculta' || (kind === 'parejas' && st.cards[0] && lang === 'ar' && arBase(st.cards.find(c => c.lang === 'ar').text).length === 1) ? '' : kind === 'cruci' && src !== 'mine' ? 'Vocabulario del nivel' : theme.name;
+  st.theme = kind === 'solar' || kind === 'unir' || kind === 'reloj' || kind === 'oculta' || (kind === 'parejas' && st.cards[0] && lang === 'ar' && arBase(st.cards.find(c => c.lang === 'ar').text).length === 1) ? '' : kind === 'cruci' && src !== 'mine' && !chosen ? 'Vocabulario del nivel' : theme.name;
   GM.view = { kind, st };
   st._rr = () => { if (S.view === 'games' && GM.view && GM.view.st === st) drawGame(); };
   drawGame();
@@ -676,7 +715,15 @@ $('#gamesBox').addEventListener('click', async e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.gm) { try { await startGame(b.dataset.gm); } catch (err) { showToast('No se ha podido abrir el juego.', null, null, 2500); } return; }
-  if (b.dataset.gmLevel) { const v = b.dataset.gmLevel; if (v === 'mine') { GM.src = 'mine'; GM.level = null; } else { GM.src = 'level'; GM.level = v; } showGames(); return; }
+  if (b.dataset.gmLevel) { const v = b.dataset.gmLevel; if (v === 'mine') { GM.src = 'mine'; GM.level = null; } else { GM.src = 'level'; GM.level = v; } if ((GM.theme || '').startsWith('lv:')) GM.theme = 'mix'; showGames(); return; }
+  if (b.dataset.gmTheme) {
+    GM.theme = b.dataset.gmTheme;
+    const row = $('#gamesBox .gm-themes'), x = row ? row.scrollLeft : 0;
+    await showGames();
+    const r2 = $('#gamesBox .gm-themes'); if (r2) r2.scrollLeft = x;
+    return;
+  }
+  if (b.dataset.gmQuick) { startQuick(b.dataset.gmQuick); return; }
   if (b.dataset.gmMenu !== undefined) { const dir = GM.direct; gmLeave(); GM.direct = false; if (dir) { setView('home'); return; } showGames(); window.scrollTo(0, 0); return; }
   if (b.dataset.gmAgain) {
     if (b.dataset.gmAgain === 'random' && GM.view.kind === 'oculta') {
