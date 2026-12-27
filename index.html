@@ -1097,6 +1097,11 @@ details.nb-case:not([open]){opacity:.85}
 .srv-n{position:absolute;left:14px;top:calc(env(safe-area-inset-top) + 22px);z-index:2;font:600 12px 'Archivo',sans-serif;color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 10px}
 .srv-tip{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);margin:0;text-align:center;font:500 13px 'Archivo',sans-serif;color:rgba(255,255,255,.75);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.srv{animation:none}}
+
+/* Escenas investigables: sin zoom de página sobre la imagen (para eso está la pantalla completa) y el texto algo más arriba y separado */
+.srch-art{touch-action:pan-y}
+#caseBox .kicker:has(+ .case-intro + .srch-art),#caseBox .kicker:has(+ .srch-art){margin-top:4px}
+#caseBox .case-intro:has(+ .srch-art){margin:4px 0 18px}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -4928,6 +4933,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('.srch-zone')) return;
   const now = Date.now(); if (now - SRV.tap < 320) { SRV.tap = 0; srvZoom(C.srv.s > 1.5 ? 1 : 2.5, e.clientX, e.clientY); } else SRV.tap = now;
 }, true);
+/* iOS: el pellizco sobre la imagen no amplía la página */
+['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest('.srch-art,.srv')) e.preventDefault(); }, { passive: false }));
 document.addEventListener('wheel', e => { if (!e.target.closest('.srv-stage') || !C.srv) return; e.preventDefault(); srvZoom(C.srv.s * Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
 addEventListener('resize', () => { if (document.querySelector('.srv') && C.srv) { const sc = curScene(), f = srvFit((sc.search && sc.search.ratio) || 1.6), p = document.querySelector('.srv-pan'); p.style.width = f.bw + 'px'; p.style.height = f.bh + 'px'; srvApply(); } });
 function searchState(sc) {
