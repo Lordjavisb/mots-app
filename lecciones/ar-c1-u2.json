@@ -295,7 +295,10 @@
      "type": "order",
      "answer": "كانَ يَمْشي في الشّارِعِ وَحْدَهُ",
      "tr": "Caminaba solo por la calle.",
-     "explain": "يَمْشي: presente de مَشى, verbo defectivo. وَحْدَهُ: él solo."
+     "explain": "يَمْشي: presente de مَشى, verbo defectivo. وَحْدَهُ: él solo.",
+     "accept": [
+      "كانَ يَمْشي وَحْدَهُ في الشّارِعِ"
+     ]
     }
    ]
   },
@@ -433,7 +436,10 @@
      "type": "order",
      "answer": "نَظَرًا لِلظُّروفِ تَمَّ تَأْجيلُ الحَفْلِ",
      "tr": "Dadas las circunstancias, se aplazó la fiesta.",
-     "explain": "نَظَرًا لِـ + nombre: dado. تَمَّ + maṣdar: se aplazó."
+     "explain": "نَظَرًا لِـ + nombre: dado. تَمَّ + maṣdar: se aplazó.",
+     "accept": [
+      "تَمَّ تَأْجيلُ الحَفْلِ نَظَرًا لِلظُّروفِ"
+     ]
     }
    ]
   },
@@ -544,7 +550,7 @@
     },
     {
      "type": "gap",
-     "sentence": "سَأَلَني عَنْ ___ عُدْتُ مُتَأَخِّرًا.",
+     "sentence": "سَأَلَني عَنْ ___ عَوْدَتي مُتَأَخِّرًا.",
      "options": [
       "سَبَبِ",
       "لِماذا",
@@ -552,7 +558,7 @@
       "هَلْ"
      ],
      "answer": "سَبَبِ",
-     "tr": "Me preguntó el motivo por el que volví tarde.",
+     "tr": "Me preguntó el motivo de mi vuelta tan tarde.",
      "explain": "سَأَلَ عَنْ + nombre: سَأَلَني عَنْ سَبَبِ…"
     },
     {

@@ -53,7 +53,12 @@
       return { type: 'choice', prompt: '¿Qué persona y qué tiempo son?', sentence: ans, options: [lab(pr, t), ...ol], answer: lab(pr, t), explain: `${ans}: ${tr}. ${t.ex}${formNote}`, _gen: 'arconj' };
     }
     if (kind === 'gap') {
-      return { type: 'gap', sentence: `${pr.ar} ___ ${v.o} ${t.adv}.`, options: [ans, ...opts.map(x => x.f)], answer: ans, tr, explain: `${t.ex}${formNote}`, _gen: 'arconj' };
+      /* Solo otras personas del mismo tiempo: con أَمْسِ o كُلَّ يَوْمٍ, otro tiempo de la misma persona también sería correcto.
+         Ante un objeto con artículo, la forma toma vocal de enlace (فَتَحَتِ البابَ, لَمْ أَشْرَبِ الشّايَ, فَتَحْتُمُ البابَ) */
+      const link = f => /^ال/.test(v.o) ? f.replace(/تُمْ$/, 'تُمُ').replace(/ْ$/, 'ِ') : f;
+      const same = []; const seen2 = new Set([ans]);
+      for (const x of shuffle(P.map(p2 => conj(v, p2, t.k)))) { if (!seen2.has(x)) { seen2.add(x); same.push(x); } if (same.length === 3) break; }
+      return { type: 'gap', prompt: `Completa en ${t.es}.`, sentence: `${pr.ar} ___ ${v.o} ${t.adv}.`, options: [link(ans), ...same.map(link)], answer: link(ans), tr, explain: `${t.ex}${formNote}${link(ans) !== ans ? ' Ante el artículo, la forma toma una vocal de enlace.' : ''}`, _gen: 'arconj' };
     }
     return { type: 'choice', prompt: `Conjuga «${v.es}» con ${pr.ar} (${pr.es}) en ${t.es}.`, options: [ans, ...opts.map(x => x.f)], answer: ans, explain: `${t.ex}${formNote}`, _gen: 'arconj' };
   }
@@ -69,7 +74,7 @@
   const A = [
     { m: 'كَبير', f: 'كَبيرَة', pl: 'كِبار', es: ['grande', 'grande', 'grandes', 'grandes'] }, { m: 'صَغير', f: 'صَغيرَة', pl: 'صِغار', es: ['pequeño', 'pequeña', 'pequeños', 'pequeñas'] },
     { m: 'جَديد', f: 'جَديدَة', pl: 'جُدُد', es: ['nuevo', 'nueva', 'nuevos', 'nuevas'] }, { m: 'طَويل', f: 'طَويلَة', pl: 'طِوال', es: ['largo', 'larga', 'largos', 'largas'], esH: ['alto', 'alta', 'altos', 'altas'] },
-    { m: 'جَميل', f: 'جَميلَة', pl: null, es: ['bonito', 'bonita', 'bonitos', 'bonitas'] }, { m: 'قَديم', f: 'قَديمَة', pl: null, es: ['viejo', 'vieja', 'viejos', 'viejas'] }];
+    { m: 'جَميل', f: 'جَميلَة', pl: null, es: ['bonito', 'bonita', 'bonitos', 'bonitas'], esH: ['guapo', 'guapa', 'guapos', 'guapas'] }, { m: 'قَديم', f: 'قَديمَة', pl: null, es: ['viejo', 'vieja', 'viejos', 'viejas'] }];
   const tan = w => w + 'ٌ';
   const fpl = a => a.f.replace(/َ?ة$/, '') + 'ات';
   function agree(n, plural, a) {
@@ -79,7 +84,7 @@
   }
   const rule = (n, plural) => !plural ? `${n.sg} es ${n.g === 'f' ? 'femenino' : 'masculino'}: adjetivo en ${n.g === 'f' ? 'femenino' : 'masculino'} singular.`
     : !n.h ? `${n.pl} es plural de cosa: el adjetivo va en femenino singular.`
-    : n.g === 'f' ? `${n.pl} son personas en femenino: adjetivo en plural femenino, ـات.` : `${n.pl} son personas en masculino: adjetivo en plural (aquí, plural roto).`;
+    : n.g === 'f' ? `${n.pl} son personas en femenino: adjetivo en plural femenino, ـات (también se admite el plural roto: بَناتٌ صِغارٌ).` : `${n.pl} son personas en masculino: adjetivo en plural (aquí, plural roto).`;
   function genArAdj(tier) {
     const kind = pick(tier === 'mas' ? ['agree-pl', 'agree-pl', 'agree-pl', 'plural', 'meaning'] : ['agree-sg', 'agree-sg', 'def', 'plural', 'meaning']);
     if (kind === 'plural' || kind === 'meaning') {
@@ -90,16 +95,18 @@
     if (kind === 'def') {
       const n = pick(N), a = pick(A), adj = n.g === 'f' ? a.f : a.m, esA = ((n.h && a.esH) || a.es)[n.eg === 'f' ? 1 : 0];
       const art = n.eg === 'f' ? 'la' : 'el';
-      const opts = [`ال${n.sg}ُ ال${adj}ُ`, `ال${n.sg}ُ ${adj}ٌ`, `${n.sg}ٌ ${adj}ٌ`, `${n.sg}ٌ ال${adj}ُ`];
+      const SUNL = 'تثدذرزسشصضطظلن', al = w => 'ال' + (SUNL.includes(w[0]) ? w[0] + 'ّ' + w.slice(1) : w);
+      const opts = [`${al(n.sg)}ُ ${al(adj)}ُ`, `${al(n.sg)}ُ ${adj}ٌ`, `${n.sg}ٌ ${adj}ٌ`, `${n.sg}ٌ ${al(adj)}ُ`];
       const which = pick([0, 1, 2]);
       const es = [`${art} ${n.es} ${esA}`, `${art} ${n.es} es ${esA}`, `${n.eg === 'f' ? 'una' : 'un'} ${n.es} ${esA}`][which];
       return { type: 'choice', prompt: `¿Cómo se dice «${es}»?`, options: opts, answer: opts[which], explain: 'Si el adjetivo acompaña al nombre, copia su artículo: البَيْتُ الكَبيرُ (la casa grande). Si no lo lleva, es el predicado: البَيْتُ كَبيرٌ (la casa es grande). Sin artículo los dos: un nombre con su adjetivo.', _gen: 'aradj' };
     }
     const plural = kind === 'agree-pl';
     let n, a;
-    do { n = pick(N); a = pick(A); } while (plural && n.h && n.g === 'm' && !a.pl);
+    do { n = pick(N); a = pick(A); } while ((plural && n.h && n.g === 'm' && !a.pl) || (n.h && a.m === 'قَديم') || (!n.h && a.m === 'طَويل' && !['شارِع', 'كِتاب', 'قَلَم', 'سَيّارَة'].includes(n.sg)));
     const ans = tan(agree(n, plural, a));
-    const cand = [a.m, a.f, a.pl, fpl(a)].filter(Boolean).map(tan);
+    /* Con personas en femenino plural, el plural roto (بَناتٌ كِبارٌ) también es correcto: no se ofrece como distractor */
+    const cand = [a.m, a.f, plural && n.h && n.g === 'f' ? null : a.pl, fpl(a)].filter(Boolean).map(tan);
     const opts = [ans, ...shuffle([...new Set(cand)].filter(x => x !== ans))].slice(0, 4);
     const noun = plural ? (n.dip ? n.pl + 'ُ' : tan(n.pl)) : tan(n.sg);
     const esA = ((n.h && a.esH) || a.es)[(plural ? 2 : 0) + (n.eg === 'f' ? 1 : 0)];
@@ -174,7 +181,7 @@ const GA_BANK = {
     "لا",
     "ما"
    ],
-   "Futuro negativo: لَنْ + presente con fatha final: أُسافِرَ.",
+   "Futuro negativo: لَنْ + presente con fatḥa final: أُسافِرَ.",
    "Mañana no viajaré."
   ],
   [
@@ -262,7 +269,7 @@ const GA_BANK = {
     "نَرْجِعْ",
     "رَجَعْنا"
    ],
-   "Tras لَنْ, presente con fatha final: نَرْجِعَ.",
+   "Tras لَنْ, presente con fatḥa final: نَرْجِعَ.",
    "No volveremos a la oficina."
   ],
   [
@@ -440,8 +447,8 @@ const GA_BANK = {
     "عَمّانٍ",
     "العَمّانِ"
    ],
-   "Muchos nombres de ciudad son diptotos: en genitivo llevan fatha y no tanwīn: عَمّانَ.",
-   "La Universidad de Ammán está cerca."
+   "Muchos nombres de ciudad son diptotos: en genitivo llevan fatḥa y no tanwīn: عَمّانَ.",
+   "La Universidad de Amán está cerca."
   ],
   [
    "___ الطّالِبِ جَديدَةٌ.",
@@ -477,7 +484,7 @@ const GA_BANK = {
    "Esta es la puerta de la casa de mi vecino."
   ],
   [
-   "___ المَدْرَسَةِ في الاِجْتِماعِ.",
+   "___ المَدْرَسَةِ في الِاجْتِماعِ.",
    "مُعَلِّمو",
    [
     "مُعَلِّمونَ",
@@ -495,7 +502,7 @@ const GA_BANK = {
     "السَّيّارَةَ",
     "سَيّارَةً"
    ],
-   "Primer término como complemento directo: acusativo (fatha), pero sin tanwīn ni artículo.",
+   "Primer término como complemento directo: acusativo (fatḥa), pero sin tanwīn ni artículo.",
    "Vi el coche del director."
   ],
   [
@@ -851,7 +858,7 @@ const GA_BANK = {
     "أَحْمَدٍ",
     "أَحْمَدًا"
    ],
-   "لَعَلَّ es hermana de إِنَّ: sujeto en acusativo. أَحْمَدُ es diptoto: en acusativo, fatha sin tanwīn.",
+   "لَعَلَّ es hermana de إِنَّ: sujeto en acusativo. أَحْمَدُ es diptoto: en acusativo, fatḥa sin tanwīn.",
    "Quizá Ahmad venga mañana."
   ],
   [
@@ -878,11 +885,11 @@ const GA_BANK = {
   ],
   [
    "أَعْرِفُ أَنَّ ___ صَعْبٌ.",
-   "الاِمْتِحانَ",
+   "الِامْتِحانَ",
    [
-    "الاِمْتِحانُ",
+    "الِامْتِحانُ",
     "اِمْتِحانٌ",
-    "الاِمْتِحانِ"
+    "الِامْتِحانِ"
    ],
    "أَنَّ «que» también pone el sujeto en acusativo.",
    "Sé que el examen es difícil."
@@ -1020,7 +1027,7 @@ const GA_BANK = {
    "En la ciudad hay jardines bonitos."
   ],
   [
-   "سَيَكونُ الاِجْتِماعُ ___.",
+   "سَيَكونُ الِاجْتِماعُ ___.",
    "طَويلًا",
    [
     "طَويلٌ",

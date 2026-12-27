@@ -1517,49 +1517,84 @@ function hintFor(pairs) {
   return pairs[0].from === 'ar' ? 'Árabe → castellano.' : 'Castellano → árabe.';
 }
 
-/* ---------- Transliteración árabe (aproximada, solo texto vocalizado) ---------- */
-const CONS = { 'ء':'ʾ','ب':'b','ت':'t','ث':'th','ج':'j','ح':'ḥ','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'ṣ','ض':'ḍ','ط':'ṭ','ظ':'ẓ','ع':'ʿ','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ة':'a','ى':'ā','ا':'','آ':'ʾā','أ':'ʾ','إ':'ʾ','ؤ':'ʾ','ئ':'ʾ' };
-const VOW = { 'َ':'a', 'ُ':'u', 'ِ':'i', 'ً':'an', 'ٌ':'un', 'ٍ':'in', 'ْ':'' };
+/* ---------- Transliteración árabe (texto vocalizado; deduce las vocales largas y el artículo) ---------- */
+const CONS = { 'ء':'ʾ','ب':'b','ت':'t','ث':'th','ج':'j','ح':'ḥ','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'ṣ','ض':'ḍ','ط':'ṭ','ظ':'ẓ','ع':'ʿ','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ة':'t','ى':'','ا':'','آ':'ā','أ':'ʾ','إ':'ʾ','ؤ':'ʾ','ئ':'ʾ' };
+const VOW = { 'َ':'a', 'ُ':'u', 'ِ':'i', 'ً':'an', 'ٌ':'un', 'ٍ':'in', 'ْ':'0' };
+const SUN = 'تثدذرزسشصضطظلن';
 function translitWord(word) {
-  const units = [];
-  for (const ch of word) {
-    if (ch === 'ـ' || ch === 'ٱ') continue;
-    if (CONS[ch] !== undefined) units.push({ b: ch, t: CONS[ch], v: '', d: false });
-    else if (ch === 'ّ') { if (units.length) units[units.length - 1].d = true; }
-    else if (VOW[ch] !== undefined) { if (units.length) units[units.length - 1].v = VOW[ch]; }
-    else if (/[ً-ْ]/.test(ch)) continue;
-    else units.push({ raw: ch });
+  /* Allāh: la alif suele ir sin escribir */
+  const bare = word.replace(/[\u064B-\u0652\u0670ـ]/g, '');
+  const fin = (word.match(/[\u064E-\u0650]$/) || [''])[0];
+  if (bare === 'الله') return 'allāh' + ({ 'َ': 'a', 'ُ': 'u', 'ِ': 'i' }[fin] || '');
+  if (bare === 'لله') return 'lillāh' + ({ 'ِ': 'i' }[fin] || '');
+  const U = [];
+  for (const ch of word.replace(/ـ/g, '').replace(/ٱ/g, 'ا')) {
+    if (CONS[ch] !== undefined) U.push({ b: ch, v: '', d: false, dag: false });
+    else if (ch === 'ّ') { if (U.length) U[U.length - 1].d = true; }
+    else if (ch === 'ٰ') { if (U.length) U[U.length - 1].dag = true; }
+    else if (VOW[ch] !== undefined) { if (U.length) U[U.length - 1].v = VOW[ch]; }
+    else if (/[\u064B-\u065F]/.test(ch)) continue;
+    else U.push({ raw: ch });
   }
-  const article = units.length > 1 && units[0].b === 'ا' && !units[0].v && units[1].b === 'ل';
-  const parts = [];
-  units.forEach((u, idx) => {
-    if (u.raw !== undefined) { parts.push({ t: u.raw, v: '' }); return; }
-    let t = u.t, v = u.v;
-    if (article && idx === 0) { parts.push({ t: 'a', v: '' }); return; }
-    if (article && idx === 1) { parts.push({ t: 'l-', v: v }); return; }
-    if (u.b === 'ا' || u.b === 'ى' || u.b === 'آ') {
-      if (u.b === 'آ') { parts.push({ t: 'ʾā', v: '' }); return; }
-      const prev = parts.filter(p => !p.raw).pop();
-      if (idx === 0 && !v) return;
-      if (!v && prev && prev.v === 'a') { prev.v = 'ā'; return; }
-      if (!v) return;
-      parts.push({ t: '', v: v });
-      return;
+  let out = '', i = 0;
+  /* Proclíticos de una letra (و ف ب ل ك) seguidos del artículo */
+  const isArt = k => U[k] && U[k].b === 'ا' && U[k + 1] && U[k + 1].b === 'ل' && U[k + 2] && !U[k + 2].raw;
+  const proc = U[0] && 'وفبلك'.includes(U[0].b) && U[0].v && U[0].v !== '0';
+  const art = (k, pre) => {
+    const nx = U[k + 2], sun = SUN.includes(nx.b) && nx.d;
+    out += pre ? pre + '-' : 'a';
+    out += sun ? CONS[nx.b] + '-' : (pre ? 'l-' : 'l-');
+    if (sun) nx.d = false;
+    return k + 2;
+  };
+  if (proc && isArt(1)) i = art(1, CONS[U[0].b] + U[0].v);
+  else if (proc && U[1] && U[1].b === 'ل' && U[0].b === 'ل' && U[1].v === '0') { /* لِلْ = li + al */ out += 'li-l-'; i = 2; }
+  else if (isArt(0) && (!U[0].v || U[0].v === 'a' || U[0].v === 'i')) i = art(0, '');
+  let lastV = '';
+  const put = (t, v) => { out += t + v; lastV = v; };
+  for (; i < U.length; i++) {
+    const u = U[i], nx = U[i + 1];
+    if (u.raw !== undefined) { out += u.raw; lastV = ''; continue; }
+    const first = i === 0 || out === '' || /-$/.test(out);
+    const vv = u.v === '0' ? '' : u.v;
+    if (u.b === 'ا') {
+      if (first) { out += vv || 'i'; lastV = vv || 'i'; continue; }            /* alif de unión inicial: i */
+      if (lastV === 'ū') continue;                                             /* ـوا final */
+      if (/an$/.test(lastV)) continue;                                         /* ـًا */
+      if (vv) { put('', vv); continue; }
+      out = out.replace(/a$/, '') + 'ā'; lastV = 'ā'; continue;                /* alif de prolongación */
     }
-    if ((u.b === 'و' || u.b === 'ي') && !v && idx > 0) {
-      const prev = parts[parts.length - 1];
-      if (prev && u.b === 'و' && prev.v === 'u') { prev.v = 'ū'; return; }
-      if (prev && u.b === 'ي' && prev.v === 'i') { prev.v = 'ī'; return; }
+    if (u.b === 'ى') {
+      if (/an$/.test(lastV)) continue;
+      out = out.replace(/[ai]$/, '') + 'ā'; lastV = 'ā'; continue;
     }
-    if (u.b === 'ة') { parts.push({ t: 'a', v: '' }); return; }
+    if (u.b === 'آ') { put(first ? '' : 'ʾ', 'ā'); continue; }
+    if ((u.b === 'أ' || u.b === 'إ') && first) { put('', vv || (u.b === 'إ' ? 'i' : 'a')); continue; }
+    if (u.b === 'ة') {
+      if (vv) { if (!/[aā]$/.test(out)) out += 'a'; put('t', vv); continue; }
+      if (!/[aā]$/.test(out)) out += 'a';
+      lastV = 'a'; continue;
+    }
+    /* و / ي delante de ة, ا o ى son consonantes (con fatḥa implícita): ثَمانِية, نِهايَة */
+    const consYW = nx && (nx.b === 'ة' || ((nx.b === 'ا' || nx.b === 'ى') && !(u.b === 'و' && i + 2 >= U.length && !nx.v)));
+    if ((u.b === 'و' || u.b === 'ي') && !vv && !u.d && !first && !consYW) {
+      if (lastV === 'a') { put(u.b === 'و' ? 'w' : 'y', ''); continue; }
+      if (u.b === 'و') { out = out.replace(/u$/, '') + 'ū'; lastV = 'ū'; continue; }
+      out = out.replace(/i$/, '') + 'ī'; lastV = 'ī'; continue;
+    }
+    let t = CONS[u.b];
     if (u.d) t = t + t;
-    parts.push({ t, v });
-  });
-  return parts.map(p => p.t + p.v).join('');
+    let v = vv;
+    if (u.dag) v = (v || '') + 'ā';
+    /* Consonante sin vocal escrita seguida de alif o ى: fatḥa implícita */
+    if (!v && u.v !== '0' && nx && (nx.b === 'ا' || nx.b === 'ى') && !nx.v) v = '';
+    put(t, v);
+  }
+  return out.replace(/ā{2,}/g, 'ā').replace(/aā/g, 'ā').replace(/iī/g, 'ī').replace(/uū/g, 'ū');
 }
 function translit(text) {
-  if (!/[ً-ْ]/.test(text)) return null;
-  return text.split(/(\s+)/).map(w => hasAr(w) ? translitWord(w) : w).join('');
+  if (!/[\u064B-\u0652]/.test(text)) return null;
+  return text.split(/(\s+)/).map(w => /[\u0600-\u06FF]/.test(w) ? translitWord(w) : w).join('');
 }
 
 /* ---------- Búsqueda ---------- */

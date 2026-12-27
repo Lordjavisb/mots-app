@@ -151,10 +151,12 @@ function escSignosEx(cfg) {
   }
   if (kind === 'tanwin') {
     const nounSrc = typeof BX_AR !== 'undefined' ? ['familia', 'cuerpo', 'comida', 'ropa', 'casa'].flatMap(k => BX_AR[k].base.concat(BX_AR[k].mas)).concat(BX_AR_PROF.base) : bank;
-    const nouns = nounSrc.filter(x => !/\s/.test(x[0]) && !/[aiu]$/.test(x[1]) && !/\u0651$/.test(x[0]) && !/^ال/.test(arBare(x[0])) && /[^ةاى]$/.test(arBare(x[0])) && !/[āīū]$/.test(x[1]) && !/^al-|^a[ṭṣḍzrtdnsl]-/.test(x[1]));
+    const nouns = nounSrc.filter(x => !/\s/.test(x[0]) && !/[aiu]$/.test(x[1]) && !/\u0651$/.test(x[0]) && !/^ال/.test(arBare(x[0])) && /[^ةاى]$/.test(arBare(x[0])) && !/[āīū]$/.test(x[1]) && !/^al-|^a[ṭṣḍzrtdnsl]-/.test(x[1])
+      /* Sin díptotos (patrón maCāCiC: أَقارِب، مَلابِس), duales (ـان) ni plurales en ـات, que no admiten este tanwīn */
+      && !/^[^aiuāīū]a[^aiuāīū]{1,2}ā[^aiuāīū]i[^aiuāīū]$/.test(x[1]) && !/^a[^aiuāīū]{1,2}ā[^aiuāīū]i[^aiuāīū]$/.test(x[1]) && !/ān$/.test(x[1]) && !/āt$/.test(x[1]));
     const [w, tr, es] = pick(nouns);
     const t = pick([['\u064C', 'un', 'nominativo'], ['\u064D', 'in', 'genitivo'], ['\u064B', 'an', 'acusativo']]);
-    const word = w.replace(/[\u064B-\u0652]$/, '') + t[0] + (t[1] === 'an' ? 'ا' : '');
+    const word = w.replace(/[\u064B-\u0652]$/, '') + t[0] + (t[1] === 'an' && !/ء$/.test(arBare(w)) ? 'ا' : '');
     const right = tr + t[1];
     return { type: 'choice', prompt: 'El tanwīn añade -n al final. ¿Cómo se lee?', sentence: word, options: bxShuffle([right, tr, tr + ['un', 'in', 'an'].filter(x => x !== t[1])[0]]), answer: right,
       explain: `${word} = ${right}: «${es}», indeterminado (${t[2]}). ${t[1] === 'an' ? 'El tanwīn -an suele ir con una alif de apoyo que no se pronuncia.' : 'El tanwīn se escribe doblando el signo de la vocal.'}`, _gen: 'e-signos' };

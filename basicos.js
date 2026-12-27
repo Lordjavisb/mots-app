@@ -146,7 +146,7 @@ function frTimeEx(cfg) {
 const AR_HOUR = [null, ['الواحِدة', 'al-wāḥida'], ['الثّانِية', 'ath-thāniya'], ['الثّالِثة', 'ath-thālitha'], ['الرّابِعة', 'ar-rābiʿa'], ['الخامِسة', 'al-khāmisa'],
   ['السّادِسة', 'as-sādisa'], ['السّابِعة', 'as-sābiʿa'], ['الثّامِنة', 'ath-thāmina'], ['التّاسِعة', 'at-tāsiʿa'], ['العاشِرة', 'al-ʿāshira'],
   ['الحادِيةَ عَشْرةَ', 'al-ḥādiya ʿashra'], ['الثّانِيةَ عَشْرةَ', 'ath-thāniya ʿashra']];
-const AR_MIN = { 0: ['', ''], 15: [' وَالرُّبْع', ' wa-r-rubʿ'], 30: [' وَالنِّصْف', ' wa-n-niṣf'], 20: [' وَالثُّلْث', ' wa-th-thulth'], 40: [' إِلّا ثُلْثاً', ' illā thulthan'], 45: [' إِلّا رُبْعاً', ' illā rubʿan'] };
+const AR_MIN = { 0: ['', ''], 15: [' وَالرُّبْع', ' wa-r-rubʿ'], 30: [' وَالنِّصْف', ' wa-n-niṣf'], 20: [' وَالثُّلْث', ' wa-th-thulth'], 40: [' إِلّا ثُلْثًا', ' illā thulthan'], 45: [' إِلّا رُبْعًا', ' illā rubʿan'] };
 function arTime(h, m) {
   const hh = m > 30 ? h % 12 + 1 : h, [a, at] = AR_HOUR[hh], [b, bt] = AR_MIN[m];
   return ['السّاعة ' + a + b, 'as-sāʿa ' + at + bt];
@@ -259,25 +259,25 @@ const BX_FR_PAIS = {
 
 const BX_AR = {
   dias: {
-    base: [['الأَحَد', 'al-aḥad', 'domingo'], ['الاِثْنَيْن', 'al-ithnayn', 'lunes'], ['الثُّلاثاء', 'ath-thulāthāʾ', 'martes'], ['الأَرْبِعاء', 'al-arbiʿāʾ', 'miércoles'],
+    base: [['الأَحَد', 'al-aḥad', 'domingo'], ['الِاثْنَيْن', 'al-ithnayn', 'lunes'], ['الثُّلاثاء', 'ath-thulāthāʾ', 'martes'], ['الأَرْبِعاء', 'al-arbiʿāʾ', 'miércoles'],
       ['الخَمِيس', 'al-khamīs', 'jueves'], ['الجُمُعة', 'al-jumuʿa', 'viernes'], ['السَّبْت', 'as-sabt', 'sábado'],
       ['يَنايِر', 'yanāyir', 'enero'], ['فِبْرايِر', 'fibrāyir', 'febrero'], ['مارِس', 'māris', 'marzo'], ['أَبْرِيل', 'abrīl', 'abril'], ['مايُو', 'māyū', 'mayo'], ['يُونْيُو', 'yūnyū', 'junio'],
       ['يُولْيُو', 'yūlyū', 'julio'], ['أُغُسْطُس', 'ughusṭus', 'agosto'], ['سِبْتَمْبِر', 'sibtambir', 'septiembre'], ['أُكْتُوبَر', 'uktūbar', 'octubre'], ['نُوفَمْبِر', 'nūfambir', 'noviembre'], ['دِيسَمْبِر', 'dīsambir', 'diciembre'],
       ['الرَّبِيع', 'ar-rabīʿ', 'la primavera'], ['الصَّيْف', 'aṣ-ṣayf', 'el verano'], ['الخَرِيف', 'al-kharīf', 'el otoño'], ['الشِّتاء', 'ash-shitāʾ', 'el invierno']],
-    mas: [['أَمْسِ', 'amsi', 'ayer'], ['اليَوْم', 'al-yawm', 'hoy'], ['غَداً', 'ghadan', 'mañana'], ['الأُسْبُوع', 'al-usbūʿ', 'la semana'], ['الشَّهْر', 'ash-shahr', 'el mes'], ['السَّنة', 'as-sana', 'el año'],
+    mas: [['أَمْسِ', 'amsi', 'ayer'], ['اليَوْم', 'al-yawm', 'hoy'], ['غَدًا', 'ghadan', 'mañana'], ['الأُسْبُوع', 'al-usbūʿ', 'la semana'], ['الشَّهْر', 'ash-shahr', 'el mes'], ['السَّنة', 'as-sana', 'el año'],
       ['عُطْلة نِهايةِ الأُسْبُوع', 'ʿuṭlat nihāyat al-usbūʿ', 'el fin de semana'], ['الصَّباح', 'aṣ-ṣabāḥ', 'la mañana'], ['المَساء', 'al-masāʾ', 'la tarde-noche'], ['اللَّيْل', 'al-layl', 'la noche'],
       ['كانُون الثّانِي', 'kānūn ath-thānī', 'enero (en el Levante)'], ['شُباط', 'shubāṭ', 'febrero (en el Levante)'], ['آذار', 'ādhār', 'marzo (en el Levante)'], ['نَيْسان', 'naysān', 'abril (en el Levante)'],
       ['أَيّار', 'ayyār', 'mayo (en el Levante)'], ['حَزِيران', 'ḥazīrān', 'junio (en el Levante)'], ['تَمُّوز', 'tammūz', 'julio (en el Levante)'], ['آب', 'āb', 'agosto (en el Levante)'],
       ['أَيْلُول', 'aylūl', 'septiembre (en el Levante)'], ['تِشْرِين الأَوَّل', 'tishrīn al-awwal', 'octubre (en el Levante)'], ['تِشْرِين الثّانِي', 'tishrīn ath-thānī', 'noviembre (en el Levante)'], ['كانُون الأَوَّل', 'kānūn al-awwal', 'diciembre (en el Levante)']]
   },
   saludos: {
-    base: [['مَرْحَباً', 'marḥaban', 'hola'], ['السَّلامُ عَلَيْكُم', 'as-salāmu ʿalaykum', 'la paz sea con vosotros (saludo)'], ['وَعَلَيْكُمُ السَّلام', 'wa-ʿalaykumu s-salām', 'y con vosotros la paz (respuesta)'],
+    base: [['مَرْحَبًا', 'marḥaban', 'hola'], ['السَّلامُ عَلَيْكُم', 'as-salāmu ʿalaykum', 'la paz sea con vosotros (saludo)'], ['وَعَلَيْكُمُ السَّلام', 'wa-ʿalaykumu s-salām', 'y con vosotros la paz (respuesta)'],
       ['صَباحُ الخَيْر', 'ṣabāḥ al-khayr', 'buenos días'], ['صَباحُ النُّور', 'ṣabāḥ an-nūr', 'buenos días (respuesta)'], ['مَساءُ الخَيْر', 'masāʾ al-khayr', 'buenas tardes'],
-      ['مَعَ السَّلامة', 'maʿa s-salāma', 'adiós'], ['شُكْراً', 'shukran', 'gracias'], ['عَفْواً', 'ʿafwan', 'de nada / perdón'], ['مِنْ فَضْلِك', 'min faḍlik', 'por favor'],
+      ['مَعَ السَّلامة', 'maʿa s-salāma', 'adiós'], ['شُكْرًا', 'shukran', 'gracias'], ['عَفْوًا', 'ʿafwan', 'de nada / perdón'], ['مِنْ فَضْلِك', 'min faḍlik', 'por favor'],
       ['نَعَم', 'naʿam', 'sí'], ['لا', 'lā', 'no'], ['كَيْفَ حالُك؟', 'kayfa ḥāluk?', '¿cómo estás?'], ['بِخَيْر', 'bi-khayr', 'bien']],
-    mas: [['أَهْلاً وَسَهْلاً', 'ahlan wa-sahlan', 'bienvenido'], ['تَشَرَّفْنا', 'tasharrafnā', 'encantado'], ['الحَمْدُ لِلّه', 'al-ḥamdu lillāh', 'gracias a Dios (bien)'],
+    mas: [['أَهْلًا وَسَهْلًا', 'ahlan wa-sahlan', 'bienvenido'], ['تَشَرَّفْنا', 'tasharrafnā', 'encantado'], ['الحَمْدُ لِلّه', 'al-ḥamdu lillāh', 'gracias a Dios (bien)'],
       ['مَساءُ النُّور', 'masāʾ an-nūr', 'buenas tardes (respuesta)'], ['آسِف', 'āsif', 'lo siento'], ['تُصْبِحُ عَلى خَيْر', 'tuṣbiḥu ʿalā khayr', 'buenas noches (al despedirse)'],
-      ['شُكْراً جَزِيلاً', 'shukran jazīlan', 'muchas gracias'], ['إِنْ شاءَ الله', 'in shāʾa llāh', 'si Dios quiere, ojalá'], ['مَبْرُوك', 'mabrūk', 'enhorabuena'], ['بِالْهَناء وَالشِّفاء', 'bi-l-hanāʾ wa-sh-shifāʾ', 'que aproveche']]
+      ['شُكْرًا جَزِيلًا', 'shukran jazīlan', 'muchas gracias'], ['إِنْ شاءَ الله', 'in shāʾa llāh', 'si Dios quiere, ojalá'], ['مَبْرُوك', 'mabrūk', 'enhorabuena'], ['بِالْهَناء وَالشِّفاء', 'bi-l-hanāʾ wa-sh-shifāʾ', 'que aproveche']]
   },
   preguntas: {
     base: [['مَنْ', 'man', 'quién'], ['ما', 'mā', 'qué (con nombres)'], ['ماذا', 'mādhā', 'qué (con verbos)'], ['أَيْنَ', 'ayna', 'dónde'], ['مَتى', 'matā', 'cuándo'],
@@ -454,17 +454,17 @@ function frPregEx(cfg) {
 }
 const AR_Q_SENT = {
   base: [['___ تَسْكُنُ؟ — في عَمّان.', 'أَيْنَ', '¿Dónde vives? — En Amán.'], ['___ هذا؟ — هذا أَخِي.', 'مَنْ', '¿Quién es este? — Es mi hermano.'], ['___ اسْمُكَ؟ — اسْمِي سامِي.', 'ما', '¿Cómo te llamas? — Me llamo Sami.'],
-    ['___ تَشْرَبُ؟ — شاي.', 'ماذا', '¿Qué bebes? — Té.'], ['___ يَبْدَأُ الدَّرْسُ؟ — غَداً.', 'مَتى', '¿Cuándo empieza la clase? — Mañana.'], ['___ حالُكَ؟ — بِخَيْر.', 'كَيْفَ', '¿Cómo estás? — Bien.'],
+    ['___ تَشْرَبُ؟ — شاي.', 'ماذا', '¿Qué bebes? — Té.'], ['___ يَبْدَأُ الدَّرْسُ؟ — غَدًا.', 'مَتى', '¿Cuándo empieza la clase? — Mañana.'], ['___ حالُكَ؟ — بِخَيْر.', 'كَيْفَ', '¿Cómo estás? — Bien.'],
     ['___ عُمْرُكَ؟ — ثَلاثون سَنةً.', 'كَمْ', '¿Cuántos años tienes? — Treinta.'], ['___ تَتَكَلَّمُ العَرَبِيّة؟ — نَعَم.', 'هَلْ', '¿Hablas árabe? — Sí.'], ['___ تَدْرُسُ العَرَبِيّة؟ — لِأَنِّي أُحِبُّها.', 'لِماذا', '¿Por qué estudias árabe? — Porque me gusta.']],
-  mas: [['___ أَنْتَ؟ — مِنْ إِسْبانْيا.', 'مِنْ أَيْنَ', '¿De dónde eres? — De España.'], ['___ تَذْهَبُ؟ — إِلى السُّوق.', 'إِلى أَيْنَ', '¿Adónde vas? — Al mercado.'], ['___ هذا القَمِيص؟ — بِعِشْرِين دِيناراً.', 'بِكَمْ', '¿Cuánto cuesta esta camisa? — Veinte dinares.'],
+  mas: [['___ أَنْتَ؟ — مِنْ إِسْبانْيا.', 'مِنْ أَيْنَ', '¿De dónde eres? — De España.'], ['___ تَذْهَبُ؟ — إِلى السُّوق.', 'إِلى أَيْنَ', '¿Adónde vas? — Al mercado.'], ['___ هذا القَمِيص؟ — بِعِشْرِين دِينارًا.', 'بِكَمْ', '¿Cuánto cuesta esta camisa? — Veinte dinares.'],
     ['___ تَسْكُنُ؟ — مَعَ عائِلَتِي.', 'مَعَ مَنْ', '¿Con quién vives? — Con mi familia.'], ['___ تَعْمَلُ هُنا؟ — مُنْذُ سَنَتَيْن.', 'مُنْذُ مَتى', '¿Desde cuándo trabajas aquí? — Desde hace dos años.'], ['___ كِتابٍ تُرِيد؟ — هذا.', 'أَيّ', '¿Qué libro quieres? — Este.']]
 };
 function arPregEx(cfg) {
   if (Math.random() < 0.6) {
     const list = AR_Q_SENT[bxTier(cfg)], [s, a, es] = pick(list);
     const all = BX_AR.preguntas.base.concat(BX_AR.preguntas.mas);
-    return { type: 'gap', prompt: 'Completa con la palabra interrogativa.', sentence: s, options: bxOpts(a, list.map(x => x[1])), optRom: Object.fromEntries(all.map(x => [x[0], x[1]])), answer: a, tr: es,
-      explain: a === 'ما' || a === 'ماذا' ? '«Mā» va delante de nombres (mā smuk?); «mādhā», delante de verbos (mādhā tashrab?).' : `${a} (${bxRomOf(all.map(x => ({ ar: x[0], tr: x[1] })), a)}).`, _gen: 'b-preg' };
+    return { type: 'gap', prompt: 'Completa con la palabra interrogativa.', sentence: s, options: bxOpts(a, list.map(x => x[1]).filter(x => !((a === 'ماذا' && x === 'ما') || (a === 'ما' && x === 'ماذا') || (a === 'كَيْفَ' && x === 'ما')))), optRom: Object.fromEntries(all.map(x => [x[0], x[1]])), answer: a, tr: es,
+      explain: a === 'ما' || a === 'ماذا' ? '«Mā» va sobre todo delante de nombres (mā smuk?) y «mādhā» delante de verbos (mādhā tashrab?), aunque «mā» también puede preguntar ante un verbo.' : `${a} (${bxRomOf(all.map(x => ({ ar: x[0], tr: x[1] })), a)}).`, _gen: 'b-preg' };
   }
   return vocabAr(tierItems(BX_AR.preguntas, cfg), 'b-preg', { noListen: true });
 }
@@ -482,8 +482,8 @@ function frSalEx(cfg) {
   return vocabFr(tierItems(BX_FR.saludos, cfg), 'b-sal');
 }
 const AR_SIT = [['Alguien te dice «as-salāmu ʿalaykum».', 'وَعَلَيْكُمُ السَّلام'], ['Alguien te dice «ṣabāḥ al-khayr».', 'صَباحُ النُّور'], ['Te despides.', 'مَعَ السَّلامة'],
-  ['Te dan algo.', 'شُكْراً'], ['Te dan las gracias.', 'عَفْواً'], ['Te preguntan «kayfa ḥāluk?».', 'بِخَيْر'], ['Pides algo educadamente.', 'مِنْ فَضْلِك']];
-const AR_SIT_MAS = [['Alguien te dice «masāʾ al-khayr».', 'مَساءُ النُّور'], ['Te presentan a alguien.', 'تَشَرَّفْنا'], ['Recibes a un invitado en casa.', 'أَهْلاً وَسَهْلاً'], ['Un amigo se ha comprometido.', 'مَبْرُوك'],
+  ['Te dan algo.', 'شُكْرًا'], ['Te dan las gracias.', 'عَفْوًا'], ['Te preguntan «kayfa ḥāluk?».', 'بِخَيْر'], ['Pides algo educadamente.', 'مِنْ فَضْلِك']];
+const AR_SIT_MAS = [['Alguien te dice «masāʾ al-khayr».', 'مَساءُ النُّور'], ['Te presentan a alguien.', 'تَشَرَّفْنا'], ['Recibes a un invitado en casa.', 'أَهْلًا وَسَهْلًا'], ['Un amigo se ha comprometido.', 'مَبْرُوك'],
   ['Te despides de alguien por la noche.', 'تُصْبِحُ عَلى خَيْر'], ['Hablas de un plan para mañana y deseas que salga bien.', 'إِنْ شاءَ الله']];
 function arSalEx(cfg) {
   if (Math.random() < 0.45) {

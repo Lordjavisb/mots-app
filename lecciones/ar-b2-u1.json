@@ -130,19 +130,23 @@
      "sentence": "تَعاوَنَ الجيرانُ ___ تَنْظيفِ الحَيِّ.",
      "options": [
       "في",
-      "عَلى",
+      "عَنْ",
       "مِنْ",
       "إِلى"
      ],
      "answer": "في",
      "tr": "Los vecinos colaboraron en la limpieza del barrio.",
-     "explain": "تَعاوَنَ في: colaborar en algo. تَعاوَنَ مَعَ: colaborar con alguien."
+     "explain": "تَعاوَنَ في (o عَلى) + tarea: colaborar en algo; تَعاوَنَ مَعَ: colaborar con alguien."
     },
     {
      "type": "order",
      "answer": "يَجْتَمِعُ الطُّلّابُ في المَكْتَبَةِ كُلَّ يَوْمٍ",
      "tr": "Los estudiantes se reúnen en la biblioteca cada día.",
-     "explain": "Presente de la forma VIII: يَجْتَمِعُ. La تـ interior se mantiene."
+     "explain": "Presente de la forma VIII: يَجْتَمِعُ. La تـ interior se mantiene.",
+     "accept": [
+      "يَجْتَمِعُ الطُّلّابُ كُلَّ يَوْمٍ في المَكْتَبَةِ",
+      "كُلَّ يَوْمٍ يَجْتَمِعُ الطُّلّابُ في المَكْتَبَةِ"
+     ]
     }
    ]
   },
@@ -213,7 +217,7 @@
       "aceptación"
      ],
      "answer": "recepción, acogida",
-     "explain": "Es el maṣdar de اِسْتَقْبَلَ. En un hotel, la recepción es الاِسْتِقْبال. مُسْتَقْبَل (futuro) sale de la misma raíz."
+     "explain": "Es el maṣdar de اِسْتَقْبَلَ. En un hotel, la recepción es الِاسْتِقْبال. مُسْتَقْبَل (futuro) sale de la misma raíz."
     },
     {
      "type": "choice",
@@ -418,7 +422,10 @@
      "type": "order",
      "answer": "تُرْسَلُ الرَّسائِلُ كُلَّ صَباحٍ",
      "tr": "Las cartas se envían cada mañana.",
-     "explain": "Pasiva de presente de أَرْسَلَ: تُرْسَلُ. Va en femenino porque الرَّسائِل es plural de cosa."
+     "explain": "Pasiva de presente de أَرْسَلَ: تُرْسَلُ. Va en femenino porque الرَّسائِل es plural de cosa.",
+     "accept": [
+      "كُلَّ صَباحٍ تُرْسَلُ الرَّسائِلُ"
+     ]
     }
    ]
   },

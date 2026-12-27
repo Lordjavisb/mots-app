@@ -126,7 +126,7 @@
     },
     {
      "type": "gap",
-     "sentence": "القاعَةُ ___ لِلْاجْتِماعِ.",
+     "sentence": "القاعَةُ ___ لِلِاجْتِماعِ.",
      "options": [
       "مَحْجوزَةٌ",
       "حاجِزَةٌ",
@@ -247,9 +247,9 @@
       "شَكَرْتُهُ شُكْرًا جَزيلًا",
       "شَكَرَني شُكْرًا جَزيلًا",
       "شَكَرْتُها شُكْرًا جَزيلًا",
-      "شَكَرْتُهُ كَثيرًا"
+      "شَكَرْتُهُ قَليلًا"
      ],
-     "tr": "Le di las gracias de todo corazón."
+     "tr": "Le di las gracias (a él) de todo corazón."
     },
     {
      "type": "gap",
@@ -320,7 +320,7 @@
      "sentence": "لا أَعْرِفُ في المَدينَةِ ___ أَخي.",
      "options": [
       "إِلّا",
-      "غَيْرُ",
+      "مَعَ",
       "لٰكِنْ",
       "حَتّى"
      ],
@@ -405,15 +405,15 @@
     },
     {
      "type": "choice",
-     "prompt": "¿Qué significa «لا إِلٰهَ إِلّا اللّٰهُ»?",
+     "prompt": "¿Qué significa «لا يَعْرِفُ هٰذا السِّرَّ إِلّا جَدّي»?",
      "options": [
-      "No hay más dios que Dios.",
-      "Dios no existe.",
-      "Dios es grande.",
-      "En nombre de Dios."
+      "Solo mi abuelo conoce este secreto.",
+      "Mi abuelo no conoce este secreto.",
+      "Mi abuelo conoce todos los secretos.",
+      "Este secreto no es de mi abuelo."
      ],
-     "answer": "No hay más dios que Dios.",
-     "explain": "Es la fórmula de fe del islam y un ejemplo clásico de excepción: لا … إِلّا."
+     "answer": "Solo mi abuelo conoce este secreto.",
+     "explain": "لا … إِلّا: nadie salvo…, solo. Es un ejemplo clásico de excepción."
     },
     {
      "type": "order",
@@ -666,7 +666,7 @@
       "لَنْ يَأْتِيَ اليَوْمَ",
       "قَدْ لا تَأْتي اليَوْمَ"
      ],
-     "tr": "Puede que hoy no venga."
+     "tr": "Puede que (él) no venga hoy."
     },
     {
      "type": "gap",
@@ -675,7 +675,7 @@
       "لَقَدْ",
       "لَعَلَّ",
       "إِنَّما",
-      "رُبَّما"
+      "كادَ"
      ],
      "answer": "لَقَدْ",
      "tr": "¡Ya te lo conté todo!",
@@ -809,7 +809,7 @@
      "prompt": "¿Qué es la «دارِجَة»?",
      "options": [
       "el dialecto del Magreb",
-      "el árabe del Corán",
+      "el árabe clásico",
       "el árabe de la prensa",
       "el dialecto de Egipto"
      ],

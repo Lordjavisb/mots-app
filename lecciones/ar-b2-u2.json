@@ -425,7 +425,7 @@
    "id": "l4",
    "title": "Números del 11 al 1000",
    "focus": "Contar cosas más allá de diez",
-   "intro": "Del 11 al 19 el número no se declina y el nombre va en acusativo singular: أَحَدَ عَشَرَ كِتابًا. De 13 a 19, la primera parte lleva la polaridad inversa del nombre, como del 3 al 10: ثَلاثَةَ عَشَرَ رَجُلًا, ثَلاثَ عَشْرَةَ امْرَأَةً. Las decenas (عِشْرونَ, ثَلاثونَ…) no cambian de género y también llevan el nombre en acusativo singular: عِشْرونَ سَنَةً. Como sujeto terminan en ـونَ y en los demás casos en ـينَ. مِئَة (cien) y أَلْف (mil) llevan el nombre en genitivo singular: مِئَةُ رِيالٍ.",
+   "intro": "Del 11 al 19 el número no se declina, salvo el 12: اِثْنا عَشَرَ (sujeto) / اِثْنَيْ عَشَرَ (objeto, tras preposición) y el nombre va en acusativo singular: أَحَدَ عَشَرَ كِتابًا. De 13 a 19, la primera parte lleva la polaridad inversa del nombre, como del 3 al 10: ثَلاثَةَ عَشَرَ رَجُلًا, ثَلاثَ عَشْرَةَ امْرَأَةً. Las decenas (عِشْرونَ, ثَلاثونَ…) no cambian de género y también llevan el nombre en acusativo singular: عِشْرونَ سَنَةً. Como sujeto terminan en ـونَ y en los demás casos en ـينَ. مِئَة (cien) y أَلْف (mil) llevan el nombre en genitivo singular: مِئَةُ رِيالٍ.",
    "exercises": [
     {
      "type": "match",
@@ -542,13 +542,13 @@
      "type": "gap",
      "sentence": "في المَدينَةِ أَكْثَرُ مِنْ مِئَتَيْ ___.",
      "options": [
-      "مَسْجِدٍ",
-      "مَسْجِدًا",
-      "مَساجِدَ",
-      "مَسْجِدٌ"
+      "مَطْعَمٍ",
+      "مَطْعَمًا",
+      "مَطاعِمَ",
+      "مَطْعَمٌ"
      ],
-     "answer": "مَسْجِدٍ",
-     "tr": "En la ciudad hay más de doscientas mezquitas.",
+     "answer": "مَطْعَمٍ",
+     "tr": "En la ciudad hay más de doscientos restaurantes.",
      "explain": "مِئَتانِ (200) es el dual de مِئَة; en iḍāfa pierde la ن y lleva el nombre en genitivo singular."
     },
     {
@@ -662,7 +662,7 @@
       "لا تَتَكَلَّمي بِصَوْتٍ عالٍ",
       "لا يَتَكَلَّمُ بِصَوْتٍ عالٍ"
      ],
-     "tr": "No hables alto."
+     "tr": "No hables alto (a un hombre)."
     },
     {
      "type": "gap",
@@ -693,7 +693,11 @@
      "type": "order",
      "answer": "أَرْسِلْ لي الصّورَةَ مِنْ فَضْلِكَ",
      "tr": "Mándame la foto, por favor.",
-     "explain": "Imperativo de la forma IV: أَرْسِلْ, con hamza y fatha."
+     "explain": "Imperativo de la forma IV: أَرْسِلْ, con hamza y fatha.",
+     "accept": [
+      "مِنْ فَضْلِكَ أَرْسِلْ لي الصّورَةَ",
+      "أَرْسِلْ الصّورَةَ لي مِنْ فَضْلِكَ"
+     ]
     }
    ]
   },

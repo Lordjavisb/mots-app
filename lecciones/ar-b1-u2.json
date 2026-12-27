@@ -280,7 +280,10 @@
      "type": "order",
      "answer": "كانَ أَبي يَعْمَلُ في المِيناءِ",
      "tr": "Mi padre trabajaba en el puerto.",
-     "explain": "كانَ va primero, luego el sujeto (أَبي) y el verbo en presente."
+     "explain": "كانَ va primero, luego el sujeto (أَبي) y el verbo en presente.",
+     "accept": [
+      "أَبي كانَ يَعْمَلُ في المِيناءِ"
+     ]
     }
    ]
   },
@@ -748,13 +751,13 @@
      "sentence": "وَصَلَ القِطارُ ___ ساعَةٍ.",
      "options": [
       "قَبْلَ",
-      "مُنْذُ",
+      "لِأَنَّ",
       "حَتّى",
       "خِلالَ"
      ],
      "answer": "قَبْلَ",
      "tr": "El tren llegó hace una hora.",
-     "explain": "قَبْلَ + cantidad de tiempo, con un pasado: hace."
+     "explain": "قَبْلَ + cantidad de tiempo, con un pasado: hace. También se dice مُنْذُ ساعَةٍ con este sentido."
     },
     {
      "type": "choice",
@@ -833,7 +836,10 @@
      "type": "order",
      "answer": "أَعْمَلُ هُنا مُنْذُ ثَلاثِ سَنَواتٍ",
      "tr": "Trabajo aquí desde hace tres años.",
-     "explain": "مُنْذُ + número en genitivo: ثَلاثِ سَنَواتٍ."
+     "explain": "مُنْذُ + número en genitivo: ثَلاثِ سَنَواتٍ.",
+     "accept": [
+      "مُنْذُ ثَلاثِ سَنَواتٍ أَعْمَلُ هُنا"
+     ]
     }
    ]
   },

@@ -228,14 +228,14 @@
     },
     {
      "type": "listen",
-     "answer": "هَلْ جَرَّبْتَ المَنْسَفَ؟",
+     "answer": "هَلْ جَرَّبْتَ الكِبَّةَ؟",
      "options": [
-      "هَلْ جَرَّبْتَ المَنْسَفَ؟",
-      "هَلْ جَرَّبْتِ المَنْسَفَ؟",
-      "هَلْ تُجَرِّبُ المَنْسَفَ؟",
-      "هَلْ أَكَلْتَ المَنْسَفَ؟"
+      "هَلْ جَرَّبْتَ الكِبَّةَ؟",
+      "هَلْ جَرَّبْتُمُ الكِبَّةَ؟",
+      "هَلْ تُجَرِّبُ الكِبَّةَ؟",
+      "هَلْ أَكَلْتَ الكِبَّةَ؟"
      ],
-     "tr": "¿Has probado el mansaf?"
+     "tr": "¿Has probado el kibbeh? (a un hombre)"
     },
     {
      "type": "choice",
@@ -389,7 +389,7 @@
     },
     {
      "type": "gap",
-     "sentence": "___ صَديقي في المَطارِ.",
+     "sentence": "أَمْسِ ___ صَديقي في المَطارِ.",
      "options": [
       "قابَلْتُ",
       "قَبِلْتُ",
@@ -397,7 +397,7 @@
       "مُقابَلَةٌ"
      ],
      "answer": "قابَلْتُ",
-     "tr": "Me encontré con mi amigo en el aeropuerto.",
+     "tr": "Ayer me encontré con mi amigo en el aeropuerto.",
      "explain": "قابَلَ (forma III): encontrarse con alguien. قَبِلَ (forma I) es aceptar."
     },
     {
@@ -468,7 +468,7 @@
     },
     {
      "type": "gap",
-     "sentence": "المَحَلُّ ___ في السّاعَةِ التّاسِعَةِ.",
+     "sentence": "المَحَلُّ ___ كُلَّ يَوْمٍ في السّاعَةِ التّاسِعَةِ.",
      "options": [
       "يُغْلِقُ",
       "يَغْلِقُ",
@@ -476,7 +476,7 @@
       "مُغْلَقٌ"
      ],
      "answer": "يُغْلِقُ",
-     "tr": "La tienda cierra a las nueve.",
+     "tr": "La tienda cierra todos los días a las nueve.",
      "explain": "Presente de la forma IV: prefijo con u, يُغْلِقُ. Es una costumbre, en presente."
     },
     {
@@ -528,15 +528,15 @@
     },
     {
      "type": "gap",
-     "sentence": "مَنْ ___ هٰذِهِ الهَدِيَّةَ؟",
+     "sentence": "مَنْ ___ هٰذِهِ الهَدِيَّةَ أَمْسِ؟",
      "options": [
       "أَعْطاكَ",
       "أَعْطَيْتَ",
-      "يُعْطيني",
+      "يُعْطيكَ",
       "عَطاءٌ"
      ],
      "answer": "أَعْطاكَ",
-     "tr": "¿Quién te dio este regalo?",
+     "tr": "¿Quién te dio este regalo ayer?",
      "explain": "أَعْطى (forma IV) + ـكَ: te dio."
     },
     {
@@ -555,7 +555,10 @@
      "type": "order",
      "answer": "سَأُرْسِلُ لَكَ صورَةً",
      "tr": "Te mandaré una foto.",
-     "explain": "سَـ + presente de la forma IV: سَأُرْسِلُ."
+     "explain": "سَـ + presente de la forma IV: سَأُرْسِلُ.",
+     "accept": [
+      "سَأُرْسِلُ صورَةً لَكَ"
+     ]
     }
    ]
   },
@@ -646,7 +649,7 @@
      "options": [
       "تَعَرَّفْتُ عَلى جيرانٍ جُدُدٍ",
       "تَعَرَّفْنا عَلى جيرانٍ جُدُدٍ",
-      "عَرَفْتُ جيرانًا جُدُدًا",
+      "زُرْتُ جيرانًا جُدُدًا",
       "أَتَعَرَّفُ عَلى جيرانٍ جُدُدٍ"
      ],
      "tr": "Conocí a vecinos nuevos."
@@ -729,7 +732,7 @@
     },
     {
      "type": "gap",
-     "sentence": "أَمْسِ ___ جَدَّتي في إِرْبِدَ.",
+     "sentence": "أَمْسِ ___ جَدَّتي في حَلَبَ.",
      "options": [
       "زُرْتُ",
       "زارْتُ",
@@ -737,7 +740,7 @@
       "زِيارَةٌ"
      ],
      "answer": "زُرْتُ",
-     "tr": "Ayer visité a mi abuela en Irbid.",
+     "tr": "Ayer visité a mi abuela en Alepo.",
      "explain": "Con «yo», la ā de زارَ se acorta en u: زُرْتُ."
     },
     {

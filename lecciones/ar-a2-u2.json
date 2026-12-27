@@ -118,7 +118,7 @@
       "تَسْكُنُ"
      ],
      "answer": "نَسْكُنُ",
-     "tr": "Vivimos en Ammán.",
+     "tr": "Vivimos en Amán.",
      "explain": "Con «nosotros» el prefijo es نَـ."
     },
     {
@@ -273,7 +273,7 @@
     },
     {
      "type": "choice",
-     "prompt": "¿Cómo se dice «Tareq no trabaja hoy»?",
+     "prompt": "¿Cómo se dice «Tariq no trabaja hoy»?",
      "options": [
       "طارِقٌ لا يَعْمَلُ اليَوْمَ",
       "طارِقٌ لَنْ يَعْمَلَ غَدًا",
@@ -668,7 +668,7 @@
       "كَبيرٌ"
      ],
      "answer": "أَكْبَرُ",
-     "tr": "El Cairo es más grande que Ammán.",
+     "tr": "El Cairo es más grande que Amán.",
      "explain": "Comparativo: أَفْعَلُ + مِنْ. No cambia con el femenino."
     },
     {
@@ -765,7 +765,7 @@
     },
     {
      "type": "gap",
-     "sentence": "هٰذِهِ الهَدِيَّةُ ___.",
+     "sentence": "يا سارَةُ، هٰذِهِ الهَدِيَّةُ ___.",
      "options": [
       "لَكِ",
       "لَكَ",
@@ -807,7 +807,7 @@
       "هَلْ رَأَيْتَهُ اليَوْمَ؟",
       "هَلْ رَأَيْتَها اليَوْمَ؟",
       "هَلْ رَأَيْتَني اليَوْمَ؟",
-      "هَلْ رَأَيْتُهُ اليَوْمَ؟"
+      "هَلْ رَأَيْتُمْ أَحَدًا اليَوْمَ؟"
      ],
      "tr": "¿Lo has visto hoy?"
     },
@@ -828,7 +828,11 @@
      "type": "order",
      "answer": "سَأَكْتُبُ لَكَ رِسالَةً غَدًا",
      "tr": "Mañana te escribiré una carta.",
-     "explain": "لَكَ: para ti, a ti. El objeto directo (رِسالَةً) va después."
+     "explain": "لَكَ: para ti, a ti. El objeto directo (رِسالَةً) va después.",
+     "accept": [
+      "سَأَكْتُبُ رِسالَةً لَكَ غَدًا",
+      "غَدًا سَأَكْتُبُ لَكَ رِسالَةً"
+     ]
     }
    ]
   },
@@ -836,7 +840,7 @@
    "id": "lec",
    "title": "Lectura: Tariq en Jerash",
    "focus": "Lectura y comprensión",
-   "intro": "Tariq vive en Jerash, la ciudad de las ruinas romanas, a unos 50 km de Ammán. Desde aquí el texto lleva solo las vocales que evitan dudas, como en los libros para estudiantes. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+   "intro": "Tariq vive en Jerash, la ciudad de las ruinas romanas, a unos 50 km de Amán. Desde aquí el texto lleva solo las vocales que evitan dudas, como en los libros para estudiantes. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
    "lines": [
     [
      "يسكن طارق في جرش، وهي مدينة صغيرة قريبة من عمّان.",
@@ -899,7 +903,7 @@
       "أكبر": "akbar",
       "أبعد": "abʿad"
      },
-     "tr": "Jerash es más pequeña que Ammán.",
+     "tr": "Jerash es más pequeña que Amán.",
      "explain": "جرش أصغر من عمّان. El comparativo أَفْعَل + مِن: أصغر من, «más pequeña que»."
     },
     {
@@ -955,7 +959,7 @@
       "لأن أصدقاءه هناك": "li-anna aṣdiqāʾahu hunāka",
       "لأن جرش بعيدة": "li-anna Jarash baʿīda"
      },
-     "tr": "¿Por qué quiere vivir en Ammán?",
+     "tr": "¿Por qué quiere vivir en Amán?",
      "explain": "لأن الجامعة هناك أكبر: porque allí la universidad es más grande."
     },
     {
