@@ -639,7 +639,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .lib-bar i,.lib-legend i{display:block}.s2{background:#2E6B4F}.s1{background:#D9A92E}.s0{background:#C9C2B4}
 .lib-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 12px;font-size:12px;color:var(--muted)}
 .lib-legend span{display:flex;align-items:center;gap:5px}.lib-legend i{width:8px;height:8px;border-radius:50%}
-.lib-acts{display:flex;gap:8px}.lib-acts button{flex:1}
+.lib-acts{display:flex;gap:8px;align-items:stretch}.lib-acts>button{flex:1 1 0;margin:0!important;min-height:52px;display:flex;align-items:center;justify-content:center}
 .lib-empty p{margin:0 0 6px}
 .lib-field{margin-top:4px}
 .lib-list{list-style:none;margin:14px 0 0;padding:0 0 8px;background:var(--surface);border-radius:16px;box-shadow:0 2px 0 var(--line);border:1px solid var(--hair2);position:relative;overflow:hidden}
@@ -1066,6 +1066,22 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-full .stack-label{margin-top:14px}
 .hm2-try{text-align:center;margin:14px 0 0}
 .hm2-trychip{margin-inline-start:auto;align-self:center;padding:6px 11px;border:0;border-radius:999px;background:#F7DE6A;color:#3A2E12;font:600 12.5px 'Archivo',sans-serif;text-shadow:none;cursor:pointer}
+
+/* La hoja del despacho nuevo late al entrar hasta que se abre una vez */
+.hm2-sheet.hint{animation:hm2nudge 1.3s ease-in-out .9s 3}
+.hm2-sheet.hint .hm2-grab i{animation:hm2grab 1.3s ease-in-out .9s 3}
+@keyframes hm2nudge{0%,55%,100%{translate:0 0}20%{translate:0 -16px}38%{translate:0 -6px}}
+@keyframes hm2grab{0%,100%{width:40px;background:var(--hair2)}20%{width:56px;background:var(--accent)}}
+/* Lo que aparece tras registrar un lugar late una vez */
+.nudge{animation:nudge 1s ease-in-out 2}
+@keyframes nudge{0%,100%{transform:none;box-shadow:var(--lift,none)}30%{transform:scale(1.025);box-shadow:0 0 0 4px var(--accent-soft,rgba(31,64,148,.18)),0 8px 24px rgba(27,35,51,.18)}60%{transform:scale(.995)}}
+@media (prefers-reduced-motion:reduce){.hm2-sheet.hint,.hm2-sheet.hint .hm2-grab i,.nudge{animation:none}}
+/* Cuaderno: casos plegables */
+details.nb-case>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}
+details.nb-case>summary::-webkit-details-marker{display:none}
+details.nb-case>summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;align-self:center;transition:transform .2s}
+details.nb-case[open]>summary::after{transform:rotate(-135deg)}
+details.nb-case:not([open]){opacity:.85}
 </style>
 <link rel="stylesheet" href="plano.css">
 </head>
@@ -2220,6 +2236,7 @@ function drawHome2() {
   } else {
     box.innerHTML = `<div class="hm2"><div class="hm2-map" id="hm2Map" data-lang="${S.lang}"></div>${note}<section class="hm2-sheet" id="hm2Sheet" aria-label="Tu despacho">${sheet}</section></div>`;
     HM2.st = 0;
+    try { if (!localStorage.getItem('mots.hm2open')) box.querySelector('#hm2Sheet').classList.add('hint'); } catch (e) { /* sin almacenamiento */ }
     Plano.mountHome(box.querySelector('#hm2Map'), () => ({ top: 96, bottom: HM2.vis || 190 })).then(() => { requestAnimationFrame(Plano.redraw); setTimeout(Plano.redraw, 500); if (document.fonts) document.fonts.ready.then(Plano.redraw); });
     hm2Drag(box.querySelector('#hm2Sheet'));
   }
@@ -2233,6 +2250,7 @@ function hm2Stops(sh) {
 }
 function hm2Snap(i, instant) {
   const sh = document.getElementById('hm2Sheet'); if (!sh) return;
+  if (!instant && i > 0) { sh.classList.remove('hint'); try { localStorage.setItem('mots.hm2open', '1'); } catch (e) { /* sin almacenamiento */ } }
   HM2.st = Math.max(0, Math.min(2, i)); const y = hm2Stops(sh)[HM2.st];
   sh.style.transition = instant ? 'none' : ''; sh._ty = y; sh.style.transform = `translateY(${y}px)`;
   sh.classList.toggle('open', HM2.st === 2); if (HM2.st < 2) sh.scrollTop = 0;
@@ -4845,6 +4863,17 @@ function revealCount(sc) {
 /* ---------- Escenas para registrar: zonas tocables sobre la ilustración ----------
    sc.search = { spots: [{ id, x, y, w, h (en % de la imagen), word: [fr, es], acts: [{ v, es, fr, tr, key }] }] }
    Una acción con key:true es la pista que hay que encontrar; hasta entonces no aparece la prueba de la escena. */
+/* Tras completar el registro, lo que aparece debajo de la imagen late una vez para que no pase desapercibido */
+function caseNudge() {
+  if (!C.nudge) return; C.nudge = null;
+  const m = document.querySelector('#caseBox .srch-after'); let el = m && m.nextElementSibling;
+  while (el && (el.hidden || el.matches('p.sub,.case-tip'))) el = el.nextElementSibling;
+  if (!el) return;
+  setTimeout(() => {
+    el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); setTimeout(() => el.classList.remove('nudge'), 2200);
+  }, 120);
+}
 function searchState(sc) {
   const p = curProg(), st = (p.search && p.search[sc.id]) || { seen: [], acts: [] };
   const keys = searchSpots(sc).flatMap(sp => (sp.acts || []).map((a, i) => a.key ? sp.id + ':' + i : null)).filter(Boolean);
@@ -4881,10 +4910,11 @@ function searchPanelHtml(sc, sr) {
 function searchAct(sc, id, i) {
   const sp = sc.search.spots.find(x => x.id === id), a = sp && sp.acts[i];
   if (!a) return;
+  const before = searchState(sc).done;
   setCaseProg(C.cur, p => { p.search = p.search || {}; const st = p.search[sc.id] = p.search[sc.id] || { seen: [], acts: [] }; if (!st.acts.includes(id + ':' + i)) st.acts.push(id + ':' + i); if (!st.seen.includes(id)) st.seen.push(id); return p; });
   if (a.clue) addClue(a.clue);
-  if (a.key) showToast('Has encontrado algo importante.', null, null, 2200);
-  speak(a.fr, false, cl());
+  if (!before && searchState(sc).done) { C.nudge = sc.id; showToast('Ha aparecido algo nuevo debajo de la imagen.', null, null, 2600); }
+  else if (a.key) showToast('Has encontrado algo importante.', null, null, 2200);
 }
 function sceneHtml(sc) {
   const c = curCase(), p = curProg();
@@ -4901,6 +4931,7 @@ function sceneHtml(sc) {
   if (sr) {
     html += searchPanelHtml(sc, sr);
     if (!sr.done) return html;
+    html += '<i class="srch-after" hidden></i>';
   }
   if (sc.kind === 'article') return html + articleHtml(sc);
   let gateReady = true;
@@ -4999,11 +5030,14 @@ async function renderCarnet(box) {
   const s = loadCases();
   const started = allCaseEntries().filter(x => s.progress[x.k.id] && ((s.progress[x.k.id].clues || []).length || s.progress[x.k.id].done));
   if (started.some(x => !C.data[x.k.id])) { box.innerHTML = '<p class="msg">Abriendo tu ' + esc(ui().inv.carnet) + '…</p>'; await ensureCases(started.map(x => x.k.id)); if (C.tab !== 'carnet') return; }
+  /* Abierto, solo el caso en curso (el abierto ahora o, si no, el último que tocaste) */
+  const curId = C.cur || (started.filter(x => !s.progress[x.k.id].done).sort((a, b) => (s.progress[b.k.id].at || 0) - (s.progress[a.k.id].at || 0))[0] || {}).k?.id;
+  started.sort((a, b) => (b.k.id === curId) - (a.k.id === curId));
   const sections = started.map(x => {
     const c = C.data[x.k.id], p = s.progress[x.k.id];
     const clues = (p.clues || []).map(k => c && c.clues[k]).filter(Boolean);
-    return `<section class="nb-case"><h3 class="front-h"><span class="nbc-title" ${cla()}>${esc(x.k.title)}</span><span>${esc(x.d.name)}</span></h3>
-        ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span ${cla()}>${tapWords(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">No anotaste pistas en este caso.</p>'}</section>`;
+    return `<details class="nb-case"${x.k.id === curId ? ' open' : ''}><summary class="front-h"><span class="nbc-title" ${cla()}>${esc(x.k.title)}</span><span>${esc(x.d.name)} · ${clues.length} ${clues.length === 1 ? 'pista' : 'pistas'}</span></summary>
+        ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span ${cla()}>${tapWords(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">No anotaste pistas en este caso.</p>'}</details>`;
   }).join('');
   const pages = Object.values(s.notebook);
   box.innerHTML = `<div class="front">
@@ -5143,14 +5177,13 @@ $('#caseBox').addEventListener('click', e => {
   if (t.dataset.srch !== undefined && sc && sc.search) {
     C.srchSel = { scene: sc.id, id: t.dataset.srch };
     setCaseProg(C.cur, p => { p.search = p.search || {}; const st = p.search[sc.id] = p.search[sc.id] || { seen: [], acts: [] }; if (!st.seen.includes(t.dataset.srch)) st.seen.push(t.dataset.srch); return p; });
-    const sp = sc.search.spots.find(x => x.id === t.dataset.srch); if (sp) speak(sp.word[0], false, cl());
     renderCases();
     return;
   }
   if (t.dataset.srchAct !== undefined && sc && sc.search) { const [id, i] = t.dataset.srchAct.split(':'); searchAct(sc, id, +i); renderCases(); return; }
   if (t.dataset.srchSay !== undefined && sc && sc.search) { const sp = sc.search.spots.find(x => x.id === t.dataset.srchSay); if (sp) speak(sp.word[0], false, cl()); return; }
   if (t.dataset.srchSave !== undefined && sc && sc.search) { const sp = sc.search.spots.find(x => x.id === t.dataset.srchSave); if (sp) { const L0 = S.lang; S.lang = cl(); toggleSave(sp.word[0], sp.word[1]).then(() => { S.lang = L0; renderCases(); }); } return; }
-  if (t.dataset.srchClose !== undefined) { C.srchSel = null; renderCases(); return; }
+  if (t.dataset.srchClose !== undefined) { C.srchSel = null; renderCases(); caseNudge(); return; }
   if (t.dataset.cq !== undefined && sc) {
     const i = +t.dataset.cq, q = sc.questions[i];
     setCaseProg(C.cur, p => { p.asked = p.asked || {}; p.asked[sc.id] = [...new Set([...(p.asked[sc.id] || []), i])]; return p; });
