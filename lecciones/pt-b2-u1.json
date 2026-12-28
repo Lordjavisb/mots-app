@@ -1,0 +1,816 @@
+{
+  "id": "pt-b2-u1",
+  "lang": "pt",
+  "level": "B2",
+  "title": "Matices y registro",
+  "description": "El futuro de subjuntivo, la pasiva, los conectores, el registro formal y las hipótesis pasadas.",
+  "region": "Minho",
+  "theme": "village",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Quando puderes",
+      "focus": "El futuro do conjuntivo",
+      "tags": [
+        "conj",
+        "subj"
+      ],
+      "intro": "Un tiempo vivo en portugués que el español ha perdido: se usa con se, quando, enquanto, logo que, assim que, quem y onde cuando se habla del futuro: quando chegares, telefona-me. Se forma desde eles en perfeito sin -am: falaram → falar, fizeram → fizer, foram → for, tiveram → tiver, vieram → vier, puderam → puder.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Quando ___ a casa, telefona-me. (chegar, tu)",
+          "answer": "chegares",
+          "tr": "Cuando llegues a casa, llámame.",
+          "explain": "Chegaram → chegar, chegares."
+        },
+        {
+          "type": "choice",
+          "sentence": "Se ___ tempo, passa por cá.",
+          "options": [
+            "tiveres",
+            "tens de",
+            "tivesses",
+            "tenhas"
+          ],
+          "answer": "tiveres",
+          "tr": "Si tienes tiempo, pásate por aquí.",
+          "explain": "Condición posible en el futuro: se + futuro do conjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Logo que eu ___ alguma coisa, digo-te.",
+          "options": [
+            "souber",
+            "saiba",
+            "sei de",
+            "soubesse"
+          ],
+          "answer": "souber",
+          "tr": "En cuanto sepa algo, te lo digo.",
+          "explain": "Souberam → souber."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Quem ___ participar deve inscrever-se. (querer)",
+          "answer": "quiser",
+          "tr": "Quien quiera participar debe inscribirse.",
+          "explain": "Quiseram → quiser."
+        },
+        {
+          "type": "order",
+          "answer": "Faz como quiseres.",
+          "tr": "Haz lo que quieras."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "logo que",
+              "en cuanto"
+            ],
+            [
+              "enquanto",
+              "mientras"
+            ],
+            [
+              "sempre que",
+              "siempre que"
+            ],
+            [
+              "quem quiser",
+              "quien quiera"
+            ],
+            [
+              "seja como for",
+              "sea como sea"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Si llueve mañana, nos quedamos en casa.",
+          "answer": "Se chover amanhã, ficamos em casa.",
+          "accept": [
+            "se {amanhã chover|chover amanhã} {nós |}ficamos em casa"
+          ],
+          "explain": "Tras se con sentido futuro no va el presente, sino chover (futuro do conjuntivo)."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Cambia la hipótesis irreal por una posible.",
+          "source": "Se fosses ao Minho, visitavas a minha aldeia.",
+          "answer": "Se fores ao Minho, visita a minha aldeia.",
+          "accept": [
+            "se fores ao minho {visita|visitas|visitarás} a minha aldeia"
+          ],
+          "tr": "Si vas al Miño, visita mi pueblo.",
+          "explain": "Fosses → fores."
+        },
+        {
+          "type": "choice",
+          "sentence": "Enquanto ele não ___, não começamos.",
+          "options": [
+            "vier",
+            "vem a",
+            "venha a",
+            "vir a"
+          ],
+          "answer": "vier",
+          "tr": "Mientras no venga, no empezamos.",
+          "explain": "Vir: vieram → vier. Ojo: vir es el futuro do conjuntivo de ver."
+        },
+        {
+          "type": "listen",
+          "answer": "Se puderes, traz os documentos.",
+          "tr": "Si puedes, trae los documentos."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Foi vendido, vende-se",
+      "focus": "Voz pasiva y se",
+      "intro": "Pasiva con ser + participio concordado + por: a carta foi escrita pelo réu. Por se contrae: por + o = pelo, por + a = pela. El resultado se dice con estar: a porta está fechada. Más frecuente, la construcción con se, que concuerda: vendem-se casas; alugam-se quartos. A gente + 3.ª persona = nosotros, en registro coloquial.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "A capela foi ___ no século XII. (construir)",
+          "answer": "construída",
+          "tr": "La capilla fue construida en el siglo XII.",
+          "explain": "El participio concuerda con a capela."
+        },
+        {
+          "type": "choice",
+          "sentence": "O quadro foi roubado ___ antigo segurança.",
+          "options": [
+            "pelo",
+            "por o",
+            "para o",
+            "do"
+          ],
+          "answer": "pelo",
+          "tr": "El cuadro fue robado por el antiguo vigilante.",
+          "explain": "Por + o = pelo."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ casas nesta rua.",
+          "options": [
+            "Vendem-se",
+            "Vende-se",
+            "Se vendem",
+            "Vendem-lhes"
+          ],
+          "answer": "Vendem-se",
+          "tr": "Se venden casas en esta calle.",
+          "explain": "El verbo concuerda con casas."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásala a voz pasiva.",
+          "source": "A polícia encontrou a arma.",
+          "answer": "A arma foi encontrada pela polícia.",
+          "tr": "El arma fue encontrada por la policía.",
+          "explain": "Foi + participio femenino + pela."
+        },
+        {
+          "type": "order",
+          "answer": "Os documentos foram destruídos antes da chegada da polícia.",
+          "tr": "Los documentos fueron destruidos antes de la llegada de la policía."
+        },
+        {
+          "type": "translate",
+          "prompt": "Se dice que el río esconde un puente.",
+          "answer": "Diz-se que o rio esconde uma ponte.",
+          "accept": [
+            "{diz se|dizem} que o rio {esconde|tem escondida} uma ponte"
+          ],
+          "explain": "Falso género: a ponte es femenino."
+        },
+        {
+          "type": "choice",
+          "sentence": "A gente ___ sempre aqui.",
+          "options": [
+            "janta",
+            "jantamos",
+            "jantam",
+            "jantas"
+          ],
+          "answer": "janta",
+          "tr": "Cenamos siempre aquí.",
+          "explain": "A gente lleva el verbo en tercera persona del singular."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "pelo contrário",
+              "al contrario"
+            ],
+            [
+              "pela manhã",
+              "por la mañana"
+            ],
+            [
+              "aluga-se",
+              "se alquila"
+            ],
+            [
+              "proibido",
+              "prohibido"
+            ],
+            [
+              "a ponte",
+              "el puente"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "O contrato já está ___.",
+          "options": [
+            "assinado",
+            "assinada",
+            "assinou",
+            "a assinar-se"
+          ],
+          "answer": "assinado",
+          "tr": "El contrato ya está firmado.",
+          "explain": "Resultado: estar + participio."
+        },
+        {
+          "type": "listen",
+          "answer": "A carta foi escrita por outra pessoa.",
+          "tr": "La carta fue escrita por otra persona."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Andar a, ir fazendo, acabar de",
+      "focus": "Perífrasis verbales",
+      "intro": "Andar a + infinitivo: algo que se hace desde hace un tiempo (anda a mentir). Ir + gerundio: poco a poco (vai melhorando). Acabar de + infinitivo: acabo de chegar. Acabar por: terminar haciendo (acabou por confessar). Voltar a: repetir (voltou a ligar). Deixar de: dejar de. Estar para / prestes a: estar a punto de. O gerúndio equivale también a «al»: saindo, fechou a porta; más usual, ao sair.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Ele ___ a mentir há meses.",
+          "options": [
+            "anda",
+            "vai",
+            "está de",
+            "acaba"
+          ],
+          "answer": "anda",
+          "tr": "Lleva meses mintiendo.",
+          "explain": "Andar a + infinitivo: actividad prolongada."
+        },
+        {
+          "type": "choice",
+          "sentence": "Depois de três horas, ela acabou ___ confessar.",
+          "options": [
+            "por",
+            "de",
+            "a",
+            "em"
+          ],
+          "answer": "por",
+          "tr": "Después de tres horas, terminó confesando.",
+          "explain": "Acabar por = terminar haciendo. Acabar de = acabar de."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "Ele voltou ___ telefonar às dez.",
+          "answer": "a",
+          "tr": "Volvió a llamar a las diez.",
+          "explain": "Voltar a + infinitivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "O doente ___ melhorando.",
+          "options": [
+            "vai",
+            "está a",
+            "anda de",
+            "fica a"
+          ],
+          "answer": "vai",
+          "tr": "El enfermo va mejorando.",
+          "explain": "Ir + gerundio: progresión."
+        },
+        {
+          "type": "order",
+          "answer": "Ao entrar, reparei no vidro partido.",
+          "tr": "Al entrar, me fijé en el cristal roto."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «voltar a».",
+          "source": "Ele mentiu outra vez.",
+          "answer": "Ele voltou a mentir.",
+          "tr": "Volvió a mentir.",
+          "explain": "Voltar a + infinitivo = hacer otra vez."
+        },
+        {
+          "type": "translate",
+          "prompt": "Acabo de hablar con el testigo.",
+          "answer": "Acabei de falar com a testemunha.",
+          "accept": [
+            "{eu |}{acabei|acabo} de falar com a testemunha"
+          ],
+          "explain": "En portugués se prefiere el pasado: acabei de falar. Testemunha es siempre femenino."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "deixar de",
+              "dejar de"
+            ],
+            [
+              "voltar a",
+              "volver a"
+            ],
+            [
+              "acabar por",
+              "terminar por"
+            ],
+            [
+              "estar prestes a",
+              "estar a punto de"
+            ],
+            [
+              "pôr-se a",
+              "ponerse a"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "Deixei ___ fumar em março.",
+          "options": [
+            "de",
+            "a",
+            "por",
+            "em"
+          ],
+          "answer": "de",
+          "tr": "Dejé de fumar en marzo.",
+          "explain": "Deixar de + infinitivo."
+        },
+        {
+          "type": "listen",
+          "answer": "Estávamos prestes a desistir.",
+          "tr": "Estábamos a punto de rendirnos."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Causa, consequência, concessão",
+      "focus": "Conectores lógicos",
+      "intro": "Causa: já que, visto que, dado que, devido a, por causa de. Consecuencia: por isso, portanto, de modo que, daí que (+ conjuntivo). Contraste: contudo, todavia, no entanto, ao passo que. Concesión: embora + conjuntivo, apesar de + infinitivo, ainda que + conjuntivo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ não havia provas, o caso foi arquivado.",
+          "options": [
+            "Visto que",
+            "Embora",
+            "Por causa de",
+            "De modo que"
+          ],
+          "answer": "Visto que",
+          "tr": "Dado que no había pruebas, el caso se archivó.",
+          "explain": "Causa ya conocida: visto que + indicativo."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ estivesse cansado, continuou a trabalhar.",
+          "options": [
+            "Embora",
+            "Apesar de",
+            "Mesmo se",
+            "Visto que"
+          ],
+          "answer": "Embora",
+          "tr": "Aunque estaba cansado, siguió trabajando.",
+          "explain": "Embora + conjuntivo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "O voo foi cancelado devido ___ mau tempo. (a + o)",
+          "answer": "ao",
+          "tr": "El vuelo se canceló debido al mal tiempo.",
+          "explain": "Devido a + o = ao."
+        },
+        {
+          "type": "choice",
+          "sentence": "Falou baixo, ___ ninguém o ouviu.",
+          "options": [
+            "de modo que",
+            "já que",
+            "apesar de",
+            "embora"
+          ],
+          "answer": "de modo que",
+          "tr": "Habló bajo, de modo que nadie lo oyó.",
+          "explain": "Consecuencia real: indicativo."
+        },
+        {
+          "type": "order",
+          "answer": "Apesar de chover, a feira não foi cancelada.",
+          "tr": "A pesar de llover, la feria no se canceló."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "já que",
+              "ya que"
+            ],
+            [
+              "contudo",
+              "no obstante"
+            ],
+            [
+              "por causa de",
+              "a causa de"
+            ],
+            [
+              "ao passo que",
+              "mientras que"
+            ],
+            [
+              "daí",
+              "de ahí"
+            ]
+          ]
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une las frases con «embora».",
+          "source": "É rico. Vive com pouco.",
+          "answer": "Embora seja rico, vive com pouco.",
+          "accept": [
+            "vive com pouco embora seja rico"
+          ],
+          "tr": "Aunque es rico, vive con poco.",
+          "explain": "Embora + conjuntivo: seja."
+        },
+        {
+          "type": "translate",
+          "prompt": "A pesar de estar enferma, vino.",
+          "answer": "Apesar de estar doente, veio.",
+          "accept": [
+            "apesar de estar doente {ela |}veio",
+            "{ela |}veio apesar de estar doente"
+          ],
+          "explain": "Apesar de + infinitivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "O irmão é tímido, ___ ela fala com toda a gente.",
+          "options": [
+            "ao passo que",
+            "dado que",
+            "por isso",
+            "a fim de"
+          ],
+          "answer": "ao passo que",
+          "tr": "El hermano es tímido, mientras que ella habla con todo el mundo.",
+          "explain": "Contraste: ao passo que."
+        },
+        {
+          "type": "listen",
+          "answer": "Dado que ninguém respondeu, decidimos entrar.",
+          "tr": "Dado que nadie respondió, decidimos entrar."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "O registo formal",
+      "focus": "Escribir en registro cuidado",
+      "intro": "Encabezamiento: Exmo. Senhor / Exma. Senhora. Vimos por este meio solicitar… Agradecemos que… (+ conjuntivo). Ficamos a aguardar a sua resposta. Com os melhores cumprimentos. En portugués cuidado, el posesivo formal es o seu / a sua, y el tratamiento V. Ex.ª. Se evitan as coisas y a gente: usa os assuntos, nós.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Vimos ___ este meio solicitar uma reunião.",
+          "options": [
+            "por",
+            "em",
+            "com",
+            "de"
+          ],
+          "answer": "por",
+          "tr": "Por la presente solicitamos una reunión.",
+          "explain": "Fórmula fija: por este meio."
+        },
+        {
+          "type": "choice",
+          "sentence": "Agradecemos que nos ___ os documentos em falta.",
+          "options": [
+            "envie",
+            "envia",
+            "enviou",
+            "enviar-nos"
+          ],
+          "answer": "envie",
+          "tr": "Le agradecemos que nos envíe los documentos que faltan.",
+          "explain": "Agradecer que + conjuntivo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "solicitar",
+              "solicitar"
+            ],
+            [
+              "em anexo",
+              "adjunto"
+            ],
+            [
+              "o prazo",
+              "el plazo"
+            ],
+            [
+              "a reclamação",
+              "la reclamación"
+            ],
+            [
+              "o requerimento",
+              "la instancia"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Ficamos a ___ a sua resposta. (esperar, formal)",
+          "answer": "aguardar",
+          "tr": "Quedamos a la espera de su respuesta.",
+          "explain": "Aguardar es la variante formal de esperar."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es la versión formal de «Quero o meu dinheiro de volta»?",
+          "options": [
+            "Solicito o reembolso do montante pago.",
+            "Dá-me o dinheiro, se faz favor.",
+            "Queria a massa outra vez.",
+            "Preciso do meu dinheiro já."
+          ],
+          "answer": "Solicito o reembolso do montante pago.",
+          "explain": "Verbo formal (solicitar) y nombres en lugar de verbos: o reembolso, o montante."
+        },
+        {
+          "type": "order",
+          "answer": "Junto envio a fotocópia do contrato.",
+          "tr": "Adjunto envío la fotocopia del contrato."
+        },
+        {
+          "type": "translate",
+          "prompt": "En caso de duda, no dude en contactarnos.",
+          "answer": "Em caso de dúvida, não hesite em contactar-nos.",
+          "accept": [
+            "{em caso de|se tiver} {dúvida|dúvidas|alguma dúvida} não hesite em {contactar nos|nos contactar}"
+          ],
+          "explain": "Hesitar em. En Portugal se escribe contactar, con c."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro formal con «Vossa Excelência».",
+          "source": "Podes mandar a resposta?",
+          "answer": "Poderia Vossa Excelência enviar a resposta?",
+          "accept": [
+            "{poderia|pode} vossa excelência {enviar|mandar|remeter} a resposta"
+          ],
+          "tr": "¿Podría usted enviar la respuesta?",
+          "explain": "Vossa Excelência lleva el verbo en tercera persona."
+        },
+        {
+          "type": "choice",
+          "sentence": "O pagamento deve ser efetuado ___ ao dia 30.",
+          "options": [
+            "até",
+            "para",
+            "desde",
+            "por"
+          ],
+          "answer": "até",
+          "tr": "El pago debe efectuarse hasta el día 30.",
+          "explain": "Até + a + o: até ao."
+        },
+        {
+          "type": "listen",
+          "answer": "Lamentamos o incómodo causado.",
+          "tr": "Lamentamos las molestias ocasionadas."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Se tivesse sabido",
+      "focus": "Hipótesis sobre el pasado",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Se + tivesse + participio, teria + participio: se tivesse sabido, teria ido. Hablando, la segunda parte puede ir con tinha: se tivesse sabido, tinha ido. Con efecto en el presente: se tivesses estudado, agora sabias a resposta. Devia ter dito = debería haber dicho.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Se eu ___ sabido, teria vindo mais cedo. (ter)",
+          "answer": "tivesse",
+          "tr": "Si lo hubiera sabido, habría venido antes.",
+          "explain": "Tivesse + participio."
+        },
+        {
+          "type": "choice",
+          "sentence": "Se tivessem trancado a porta, o ladrão não ___.",
+          "options": [
+            "teria entrado",
+            "tivesse entrado",
+            "entrou",
+            "terá entrado"
+          ],
+          "answer": "teria entrado",
+          "tr": "Si hubieran cerrado con llave, el ladrón no habría entrado.",
+          "explain": "Principal: teria + participio."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ ter avisado a polícia.",
+          "options": [
+            "Devias",
+            "Devesses",
+            "Deverás a",
+            "Devido"
+          ],
+          "answer": "Devias",
+          "tr": "Deberías haber avisado a la policía.",
+          "explain": "Reproche: devias ter + participio."
+        },
+        {
+          "type": "order",
+          "answer": "Se não tivesse chovido, teríamos saído.",
+          "tr": "Si no hubiera llovido, habríamos salido."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Se tivesses estudado, agora ___ a resposta. (saber)",
+          "answer": "sabias",
+          "accept": [
+            "saberias"
+          ],
+          "tr": "Si hubieras estudiado, ahora sabrías la respuesta.",
+          "explain": "Causa pasada, efecto presente: imperfecto o condicional."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "arrepender-se",
+              "arrepentirse"
+            ],
+            [
+              "o erro",
+              "el error"
+            ],
+            [
+              "evitar",
+              "evitar"
+            ],
+            [
+              "a culpa",
+              "la culpa"
+            ],
+            [
+              "caso contrário",
+              "de lo contrario"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Si me lo hubieras dicho, te habría ayudado.",
+          "answer": "Se mo tivesses dito, ter-te-ia ajudado.",
+          "accept": [
+            "se {mo |me |}tivesses dito {isso |}{ter te ia ajudado|tinha te ajudado|eu tinha te ajudado|eu teria te ajudado}"
+          ],
+          "explain": "Con el condicional, el pronombre va dentro (ter-te-ia); hablando se prefiere tinha-te ajudado."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Transforma en hipótesis.",
+          "source": "Não vi o sinal, por isso não parei.",
+          "answer": "Se tivesse visto o sinal, teria parado.",
+          "accept": [
+            "se {eu |}tivesse visto o sinal {eu |}{teria|tinha} parado"
+          ],
+          "tr": "Si hubiera visto la señal, habría parado.",
+          "explain": "Se cambia el signo de las dos frases."
+        },
+        {
+          "type": "choice",
+          "sentence": "Sem a tua ajuda, eu nunca ___ conseguido.",
+          "options": [
+            "teria",
+            "tivesse",
+            "terei a",
+            "tenho"
+          ],
+          "answer": "teria",
+          "tr": "Sin tu ayuda, nunca lo habría conseguido.",
+          "explain": "Sem + nombre equivale a la condición."
+        },
+        {
+          "type": "listen",
+          "answer": "Se me tivesses ligado, eu tinha ido buscar-te.",
+          "tr": "Si me hubieras llamado, habría ido a buscarte."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: O regresso do lobo",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Nas serras do Minho, o lobo nunca desapareceu por completo, mas durante décadas poucos o viam. Hoje, sempre que surge um rebanho atacado, a discussão recomeça. Os pastores alegam que as indemnizações chegam tarde e que, se nada for feito, ninguém quererá continuar com o gado. Os biólogos, por seu lado, lembram que o animal está protegido por lei e que os cães de guarda, quando são bem treinados, reduzem os ataques. Embora as posições pareçam irreconciliáveis, há aldeias onde pastores e investigadores trabalham juntos: uns emprestam os terrenos, outros instalam cercas. «Não gosto do lobo», admite um criador de cabras, «mas gostaria ainda menos de uma serra sem ele.»",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué se dice de la presencia del lobo en el Miño?",
+          "options": [
+            "Que nunca llegó a desaparecer del todo",
+            "Que se reintrodujo hace poco",
+            "Que se extinguió",
+            "Que ha invadido los pueblos"
+          ],
+          "answer": "Que nunca llegó a desaparecer del todo"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿De qué se quejan los pastores?",
+          "options": [
+            "De que las indemnizaciones llegan tarde",
+            "De los perros guardianes",
+            "De que hay demasiados biólogos",
+            "De que no hay turismo"
+          ],
+          "answer": "De que las indemnizaciones llegan tarde"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Se nada for feito, ninguém quererá continuar com o gado» expresa…",
+          "options": [
+            "Una condición posible de futuro",
+            "Un hecho pasado",
+            "Una orden",
+            "Una hipótesis imposible"
+          ],
+          "answer": "Una condición posible de futuro",
+          "explain": "For: futuro do conjuntivo de ser."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué defienden los biólogos?",
+          "options": [
+            "Que los perros bien adiestrados reducen los ataques",
+            "Que hay que retirar los rebaños",
+            "Que la ley debe cambiar",
+            "Que las vallas no sirven"
+          ],
+          "answer": "Que los perros bien adiestrados reducen los ataques"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué quiere decir el criador de cabras?",
+          "options": [
+            "Que, pese a todo, prefiere que el lobo siga ahí",
+            "Que odia la sierra",
+            "Que quiere cazar al lobo",
+            "Que va a vender las cabras"
+          ],
+          "answer": "Que, pese a todo, prefiere que el lobo siga ahí"
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Embora as posições ___ irreconciliáveis, há diálogo. (parecer)",
+          "answer": "pareçam",
+          "tr": "Aunque las posturas parezcan irreconciliables, hay diálogo.",
+          "explain": "Embora + conjuntivo; pareço → pareçam."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,981 @@
+{
+  "id": "pt-d5-testamento",
+  "lang": "pt",
+  "level": "C1",
+  "district": "lapa",
+  "role": "detective",
+  "title": "O testamento da viscondessa",
+  "premise": "Doña Leopoldina de Sá, vizcondesa de Alvor sin fortuna aparente, muere al caer por la escalera de su palacete de la Lapa. Tres semanas después aparece un codicilo de 1987 que lo deja todo a su ahijado, un anticuario encantador. La criada, que llevaba cuarenta años con ella, se queda en la calle. Es la criada quien llama a la agencia, desde una cabina.",
+  "grammarTags": [
+    "registo-formal",
+    "ortografia",
+    "conjuntivo-composto",
+    "rumor"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s10",
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Agência Valadares, relatório para o tribunal",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado y lo que responda a la pregunta del tribunal.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "elvira": {
+      "name": "Elvira Fontes",
+      "role": "Criada de la vizcondesa",
+      "register": "vous",
+      "voice": {
+        "rate": 0.92,
+        "pitch": 1.04,
+        "voice": 0
+      }
+    },
+    "bernardo": {
+      "name": "Bernardo Sá Pessanha",
+      "role": "Ahijado y heredero",
+      "register": "vous",
+      "voice": {
+        "rate": 1.02,
+        "pitch": 0.98,
+        "voice": 1
+      }
+    },
+    "abrantes": {
+      "name": "Dr. Abrantes",
+      "role": "Notario",
+      "register": "vous",
+      "voice": {
+        "rate": 0.86,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "lourenco": {
+      "name": "Lourenço de Sá",
+      "role": "Sobrino de la vizcondesa",
+      "register": "vous",
+      "voice": {
+        "rate": 1.12,
+        "pitch": 1.05,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Agência Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Lunes, lluvia. Elvira Fontes no quiere quitarse el abrigo. Trae una lata de galletas atada con una cinta.",
+      "chapter": {
+        "title": "Dia 1 · Segunda-feira",
+        "text": "Una lata de galletas."
+      },
+      "lines": [
+        {
+          "who": "elvira",
+          "fr": "A senhora viscondessa desceu aquela escada durante oitenta e quatro anos. De noite, às escuras, com o gato ao colo."
+        },
+        {
+          "who": "elvira",
+          "fr": "E vai cair logo na semana em que mandou chamar o notário?"
+        },
+        {
+          "who": "elvira",
+          "fr": "O menino Bernardo diz que há um papel. Que ela o teria escrito em 1987 e guardado num livro."
+        },
+        {
+          "who": "elvira",
+          "fr": "Em 1987 ela nem o podia ver. Chamava-lhe «o penduricalho»."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que a Elvira insinua sobre o documento?",
+        "answer": "Que não corresponde ao que a viscondessa sentia na altura",
+        "options": [
+          "Que não corresponde ao que a viscondessa sentia na altura",
+          "Que foi escrito pelo notário por engano",
+          "Que a viscondessa lho mostrou antes de morrer"
+        ],
+        "hint": "¿Cómo llamaba la vizcondesa a su ahijado en 1987?",
+        "explain": "«Nem o podia ver»: no lo soportaba. «Penduricalho», colgajo, adorno inútil. Nadie deja la casa a quien llama así.",
+        "onFail": "Amélia escribe una palabra en su libreta y la gira para que la leas: «penduricalho».",
+        "tags": [
+          "compreensao"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Palacete da Lapa",
+      "kind": "dialogue",
+      "art": "lx-palacete",
+      "intro": "Una escalera de piedra con alfombra roja, retratos torcidos y un cubo que recoge una gotera. Bernardo Sá Pessanha os abre con la bata del difunto vizconde.",
+      "lines": [
+        {
+          "who": "bernardo",
+          "fr": "Entrem, entrem. A madrinha adorava visitas. Uma perda irreparável."
+        },
+        {
+          "who": "bernardo",
+          "fr": "Foi a Elvira que a encontrou, às sete da manhã. Eu estava no Porto, numa feira de antiguidades."
+        },
+        {
+          "who": "bernardo",
+          "fr": "O codicilo apareceu dentro d'Os Maias. Tinha de ser. A madrinha tinha sentido de humor."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Quando mandou ela chamar o notário?",
+          "answer": "Ouvi dizer que na segunda. Queria acrescentar qualquer coisa a favor da criada, imagine.",
+          "clue": "criada"
+        },
+        {
+          "ask": "Quem tem chave do palacete?",
+          "answer": "A Elvira, eu, e o primo Lourenço, que só aparece para pedir dinheiro.",
+          "clue": "chaves"
+        },
+        {
+          "ask": "Quando arranjaram o tapete da escada?",
+          "answer": "O tapete? Está como sempre esteve. Que pergunta curiosa.",
+          "clue": "tapete"
+        },
+        {
+          "ask": "Como sabe que ela escreveu o codicilo em 1987?",
+          "answer": "Pela data, ora essa. E pela letra. Conheço-lhe a letra melhor do que a minha.",
+          "clue": "data"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de Elvira en registro de rumor.",
+        "sentence": "Segundo o afilhado, a viscondessa ___ escrito o codicilo em 1987.",
+        "answer": "teria",
+        "tr": "Según el ahijado, la vizcondesa habría escrito el codicilo en 1987.",
+        "hint": "Lo afirma otro; tú no lo das por cierto.",
+        "explain": "Condicional composto para una información atribuida: «teria escrito». «Tinha escrito» lo daría por seguro.",
+        "onFail": "Amélia, al salir, en voz baja: «Teria. Diz sempre teria, até o provares.»",
+        "tags": [
+          "rumor"
+        ],
+        "options": [
+          "teria",
+          "tinha",
+          "tivesse",
+          "tenha"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "varao",
+            "word": [
+              "o varão do tapete",
+              "la varilla de la alfombra"
+            ],
+            "acts": [
+              {
+                "v": "Tocar",
+                "es": "Tocar",
+                "fr": "O do nono degrau está solto. Os parafusos são novos; os outros, de latão velho.",
+                "tr": "La del noveno peldaño está suelta. Los tornillos son nuevos; los demás, de latón viejo.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "retrato",
+            "word": [
+              "o retrato",
+              "el retrato"
+            ],
+            "acts": [
+              {
+                "v": "Endireitar",
+                "es": "Enderezar",
+                "fr": "A viscondessa aos vinte anos. Já olhava de lado.",
+                "tr": "La vizcondesa a los veinte años. Ya miraba de reojo."
+              }
+            ]
+          },
+          {
+            "id": "balde",
+            "word": [
+              "o balde",
+              "el cubo"
+            ],
+            "acts": [
+              {
+                "v": "Esvaziar",
+                "es": "Vaciar",
+                "fr": "A água cai do teto há pelo menos dois invernos.",
+                "tr": "El agua cae del techo desde hace al menos dos inviernos."
+              }
+            ]
+          },
+          {
+            "id": "estante",
+            "word": [
+              "a estante",
+              "la estantería"
+            ],
+            "acts": [
+              {
+                "v": "Procurar",
+                "es": "Buscar",
+                "fr": "Um espaço vazio entre dois volumes: aí estava Os Maias.",
+                "tr": "Un hueco entre dos volúmenes: ahí estaba Os Maias."
+              }
+            ]
+          },
+          {
+            "id": "gato",
+            "word": [
+              "o gato",
+              "el gato"
+            ],
+            "acts": [
+              {
+                "v": "Chamar",
+                "es": "Llamar",
+                "fr": "Recusa-se a passar do oitavo degrau.",
+                "tr": "Se niega a pasar del octavo peldaño."
+              }
+            ]
+          },
+          {
+            "id": "telefone",
+            "word": [
+              "o telefone",
+              "el teléfono"
+            ],
+            "acts": [
+              {
+                "v": "Levantar",
+                "es": "Descolgar",
+                "fr": "Sem linha. Cortaram-na por falta de pagamento.",
+                "tr": "Sin línea. La cortaron por falta de pago."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Agência Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Amélia pone bajo la lámpara una copia del codicilo y una carta auténtica, sacada de la lata de galletas. Las dos llevan fecha de marzo de 1987 y las dos están escritas a máquina.",
+      "doc": {
+        "type": "Codicilo, datado de 12 de março de 1987",
+        "text": "Eu, Leopoldina de Sá, no pleno uso das minhas faculdades, declaro o seguinte. Deixo o palacete e tudo o que contém ao meu afilhado Bernardo. Faço-o como prova do afeto que sempre lhe tive. Peço ao notário que dê a este ato a direção que a lei exige. À criada Elvira nada deixo."
+      },
+      "doc2": {
+        "type": "Carta de Leopoldina de Sá à Elvira, 20 de março de 1987",
+        "text": "Elvira: agradeço-lhe a acção de ontem, que foi óptima. Não conheço outra pessoa com tanto carácter nem com tão pouca gramática. Peço-lhe que vá à direcção dos Correios e reclame a encomenda. Leopoldina"
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "Una frase del codicilo no pudo escribirse así en 1987. ¿Cuál?",
+        "answer": "Peço ao notário que dê a este ato a direção que a lei exige.",
+        "hint": "Compara la ortografía de las palabras parecidas en los dos papeles.",
+        "explain": "En 1987 se escribía «acto» y «direcção». «Ato» y «direção» son del Acordo Ortográfico de 1990, que en Portugal no se aplicó hasta 2009. La carta auténtica dice «acção», «óptima», «direcção».",
+        "onFail": "Amélia rodea una letra que no está: «Falta aqui um c. Em 1987 estava lá.»",
+        "tags": [
+          "ortografia"
+        ],
+        "clue": "ortografia",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Cartório do Dr. Abrantes",
+      "kind": "dialogue",
+      "art": "lx-notario",
+      "intro": "Un despacho forrado de carpetas de cuero. El notario habla con los ojos cerrados y no ha abierto un paraguas en su vida.",
+      "lines": [
+        {
+          "who": "abrantes",
+          "fr": "A senhora viscondessa telefonou-me na segunda-feira. Queria que eu lá fosse na quinta. Morreu na quarta."
+        },
+        {
+          "who": "abrantes",
+          "fr": "O codicilo foi-me entregue em mão, já aberto. O que, em rigor, dá que pensar."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale qué quería cambiar la vizcondesa en su testamento.",
+        "tiles": [
+          "O",
+          "que",
+          "é",
+          "que",
+          "a",
+          "viscondessa",
+          "queria",
+          "alterar",
+          "no",
+          "testamento",
+          "?",
+          "quem",
+          "Porque"
+        ],
+        "answer": "O que é que a viscondessa queria alterar no testamento?",
+        "reply": {
+          "who": "abrantes",
+          "fr": "Desejava legar o palacete à criada, com a obrigação de cuidar do gato. O testamento em vigor, de 2003, deixa-o ao sobrinho Lourenço. O afilhado não figura em lado nenhum. Nunca figurou."
+        },
+        "wrong": [
+          {
+            "match": "Porque é que a viscondessa queria alterar o testamento?",
+            "fr": "As razões dos meus clientes morrem com eles. Os factos, esses, posso dá-los."
+          }
+        ],
+        "hint": "«O que é que» + sujeto + verbo.",
+        "explain": "Preguntar por el qué obtiene un hecho; preguntar por el porqué, el secreto profesional. El testamento vigente es de 2003, y Bernardo no aparece.",
+        "onFail": "El notario abre un ojo. Reformulas para pedirle un hecho, no una razón.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "testamento-2003",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "A tua casa, 23 h 47",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "Un mensaje de Lourenço de Sá, el sobrino. Música de bar y un vaso que se deja sobre el mármol.",
+      "voicemail": {
+        "who": "lourenco",
+        "time": "Segunda-feira, 23 h 41",
+        "fr": "É o Lourenço de Sá. Dizem-me que andam a fazer perguntas. Pois façam-nas ao Bernardo. Na terça à noite, a véspera da queda, passei pela Lapa para pedir um adiantamento à minha tia. O carro dele estava à porta. Achei estranho, porque me tinha dito que estava no Porto. E ouvi-o martelar. Às onze da noite, imagine! Se eu tivesse subido, talvez ela ainda estivesse viva. Mas não subi. Não me orgulho disso.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "Na véspera da queda, o ___ do Bernardo estava à porta do palacete.",
+        "answer": "carro",
+        "tr": "La víspera de la caída, el coche de Bernardo estaba en la puerta del palacete.",
+        "hint": "Lo que Lourenço vio aparcado.",
+        "explain": "Bernardo decía estar en Oporto. Lourenço vio su coche y oyó martillazos a las once de la noche, la víspera.",
+        "onFail": "Vuelves a ponerlo: «O carro dele estava à porta.»",
+        "tags": [
+          "escuta"
+        ],
+        "clue": "martelo",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Agência Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Bernardo ha entregado, muy amable, su coartada: el programa de la feria y una factura de hotel. Amélia ha pedido algo menos amable: el registro de peajes.",
+      "chapter": {
+        "title": "Dia 2 · Terça-feira",
+        "text": "La letra y los kilómetros."
+      },
+      "doc": {
+        "type": "Declaração de Bernardo Sá Pessanha",
+        "text": "Cheguei ao Porto na segunda-feira à tarde. Participei na feira de antiguidades até quinta. Não regressei a Lisboa antes de quarta-feira, quando me deram a notícia. Dormi sempre no mesmo hotel, como consta da fatura."
+      },
+      "doc2": {
+        "type": "Registo de portagens, viatura de B. Sá Pessanha",
+        "text": "seg. 14:10 Lisboa → Porto\nter. 19:35 Porto → Lisboa\nqua. 00:20 Lisboa → Porto\nqua. 10:15 Porto → Lisboa"
+      },
+      "highlights": [
+        {
+          "text": "ter. 19:35 Porto → Lisboa",
+          "clue": "portagem"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de la declaración desmienten los peajes?",
+        "answer": "Não regressei a Lisboa antes de quarta-feira, quando me deram a notícia.",
+        "hint": "Mira el martes por la tarde.",
+        "explain": "Salió de Oporto el martes a las 19:35 y volvió a salir de Lisboa pasada la medianoche. Tuvo unas dos horas en el palacete, justo cuando Lourenço oyó el martillo.",
+        "onFail": "Amélia hace la cuenta en el margen: tres horas de ida, dos de martillo, tres de vuelta.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "mentira",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Palacete da Lapa",
+      "kind": "dialogue",
+      "art": "lx-palacete-escada",
+      "intro": "Elvira os hace entrar por la puerta de servicio. Sube la escalera pegada a la pared, sin pisar la alfombra.",
+      "lines": [
+        {
+          "who": "elvira",
+          "fr": "O varão do nono degrau. Vejam. Tirei o pó a estes varões todas as semanas da minha vida."
+        },
+        {
+          "who": "elvira",
+          "fr": "Este parafuso não é nosso. Os nossos são de latão, do tempo do avô dela. Este é de loja."
+        },
+        {
+          "who": "elvira",
+          "fr": "E está desapertado meia volta. Meia volta, percebem? O suficiente para o tapete correr."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Quem costumava descer primeiro de manhã?",
+          "answer": "A senhora. Às seis e meia, sempre, para dar de comer ao gato.",
+          "clue": "manha"
+        },
+        {
+          "ask": "O senhor Bernardo sabia disso?",
+          "answer": "Toda a gente sabia. Era motivo de troça à mesa.",
+          "clue": "rotina"
+        },
+        {
+          "ask": "Tem aqui a máquina de escrever dela?",
+          "answer": "Está no sótão, com a fita seca há vinte anos. O menino Bernardo pediu-ma emprestada em setembro.",
+          "clue": "maquina"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de Elvira.",
+        "sentence": "Duvido que ela ___ caído sozinha.",
+        "answer": "tenha",
+        "tr": "Dudo que se haya caído sola.",
+        "hint": "Duda en presente sobre un hecho pasado.",
+        "explain": "Conjuntivo compuesto: duvido que + tenha + participio.",
+        "onFail": "Elvira niega con la cabeza: «Que tenha caído, caiu. Sozinha, não.»",
+        "tags": [
+          "conjuntivo-composto"
+        ],
+        "clue": "parafuso",
+        "options": [
+          "tenha",
+          "tem",
+          "tivesse-se",
+          "terá"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Cuatro casillas. El gato, que Elvira ha dejado «só por hoje», se ha dormido encima de la tiza.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem escreveu o codicilo?",
+            "options": [
+              "A viscondessa",
+              "Bernardo Sá Pessanha",
+              "O Dr. Abrantes"
+            ],
+            "answer": "Bernardo Sá Pessanha"
+          },
+          {
+            "label": "Quando foi escrito?",
+            "options": [
+              "Em 1987",
+              "Em 2003",
+              "Depois do acordo ortográfico"
+            ],
+            "answer": "Depois do acordo ortográfico"
+          },
+          {
+            "label": "Como caiu a viscondessa?",
+            "options": [
+              "Tropeçou no gato",
+              "Alguém desapertou o varão do tapete",
+              "Empurraram-na de manhã"
+            ],
+            "answer": "Alguém desapertou o varão do tapete"
+          },
+          {
+            "label": "Porquê nessa quarta-feira?",
+            "options": [
+              "Porque a feira acabava",
+              "Porque o notário vinha na quinta",
+              "Porque era o aniversário dela"
+            ],
+            "answer": "Porque o notário vinha na quinta"
+          }
+        ],
+        "hint": "Cuenta los días desde la llamada al notario. Y cuenta las letras.",
+        "explain": "Bernardo necesitaba que muriera antes del jueves: el nuevo testamento habría dejado sin sentido cualquier codicilo antiguo. Preparó la escalera el martes por la noche y esperó en Oporto a que ella bajara a dar de comer al gato.",
+        "onFail": "El gato abre un ojo. Amélia corrige sin despertarlo del todo.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8p"
+      }
+    },
+    {
+      "id": "s8p",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«A falsificação está provada», dice Amélia. «A escada, ainda não.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "O herdeiro estava em Lisboa na noite anterior à queda e mexeu na escada.",
+        "answer": [
+          "portagem",
+          "martelo"
+        ],
+        "options": [
+          "portagem",
+          "martelo",
+          "ortografia",
+          "data",
+          "rotina",
+          "testamento-2003"
+        ],
+        "hint": "Una pista viene de una máquina; la otra, de un sobrino con mala conciencia.",
+        "explain": "Los peajes lo sitúan en Lisboa; Lourenço vio el coche y oyó el martillo. La ortografía prueba que el codicilo es falso, pero no quién aflojó la varilla.",
+        "onFail": "Amélia aparta la carta: «A ortografia prende-o por burla. Eu quero-o pela escada.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Cartório do Dr. Abrantes",
+      "kind": "dialogue",
+      "art": "lx-notario",
+      "intro": "Lectura formal del codicilo. Bernardo ha venido de luto riguroso, con un alfiler de corbata que perteneció al vizconde.",
+      "chapter": {
+        "title": "Dia 3 · Quarta-feira",
+        "text": "Una clase de ortografía."
+      },
+      "lines": [
+        {
+          "who": "bernardo",
+          "fr": "Isto é um formalismo, suponho. A letra é dela, a assinatura é dela, a máquina é dela."
+        },
+        {
+          "who": "abrantes",
+          "fr": "Queira ter a bondade de responder ao que lhe perguntarem."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale cómo pudo la vizcondesa escribir en 1987 con una ortografía que no existía.",
+        "tiles": [
+          "Como",
+          "podia",
+          "a",
+          "viscondessa",
+          "escrever",
+          "em",
+          "1987",
+          "com",
+          "uma",
+          "ortografia",
+          "que",
+          "ainda",
+          "não",
+          "existia",
+          "?",
+          "Porque",
+          "quando"
+        ],
+        "answer": "Como podia a viscondessa escrever em 1987 com uma ortografia que ainda não existia?",
+        "reply": {
+          "who": "bernardo",
+          "fr": "… Ato. Direção. Meu Deus. Passei três noites a imitar-lhe a assinatura, a envelhecer o papel com chá… e esqueci-me de um «c». Ela teria adorado isto. Ter-se-ia rido durante uma semana."
+        },
+        "wrong": [
+          {
+            "match": "Porque podia a viscondessa escrever em 1987 com uma ortografia que ainda não existia?",
+            "fr": "Porque… a madrinha sempre foi uma mulher à frente do seu tempo."
+          }
+        ],
+        "hint": "Lo imposible se pregunta con «Como podia…».",
+        "explain": "«Como podia…?» expone la contradicción entera. No hay respuesta posible: solo confesión o silencio.",
+        "onFail": "Bernardo sonríe al notario. El notario no sonríe. Repites la pregunta y pones la carta de 1987 al lado.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "confissao",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe irá al tribunal. Amélia ha sacado el diccionario bueno.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla.",
+        "tiles": [
+          "O codicilo atribuído a Leopoldina de Sá",
+          "é posterior a 2009,",
+          "porquanto utiliza uma grafia",
+          "que não vigorava à data nele indicada.",
+          "Acresce que o seu único beneficiário",
+          "se encontrava em Lisboa na noite que antecedeu a queda."
+        ],
+        "answer": "O codicilo atribuído a Leopoldina de Sá é posterior a 2009, porquanto utiliza uma grafia que não vigorava à data nele indicada. Acresce que o seu único beneficiário se encontrava em Lisboa na noite que antecedeu a queda.",
+        "hint": "«Porquanto» introduce la causa; «acresce que», la segunda prueba.",
+        "explain": "Registro formal: «porquanto» (puesto que), «vigorava» (estaba en vigor), «acresce que» (a ello se suma que).",
+        "onFail": "Amélia lee en voz alta, con voz de juez: «Porquanto.» Le gusta la palabra.",
+        "tags": [
+          "registo-formal"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La última frase del informe, en estilo indirecto.",
+      "doc": {
+        "type": "Os teus apontamentos",
+        "text": "Bernardo Sá Pessanha: «Passei três noites a imitar-lhe a assinatura.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Pasa la frase a estilo indirecto.",
+        "sentence": "Bernardo admitiu que ___ três noites a imitar a assinatura da madrinha.",
+        "answer": "tinha passado",
+        "tr": "Bernardo admitió que había pasado tres noches imitando la firma de su madrina.",
+        "hint": "Pasado del pasado.",
+        "explain": "«Admitiu que» + mais-que-perfeito: tinha passado (en registro cuidado, también «passara» o «havia passado»).",
+        "onFail": "Amélia escribe las tres variantes: tinha passado, havia passado, passara. «Escolhe a que o juiz ler mais depressa.»",
+        "tags": [
+          "discurso-indireto"
+        ],
+        "kicker": "Redacción",
+        "options": [
+          "tinha passado",
+          "passou",
+          "passasse",
+          "terá passado"
+        ],
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Agência Valadares, 22 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Queda decidir qué entra. El gato sigue aquí.",
+      "headline": {
+        "answer": "O codicilo de 1987 foi escrito depois de 2009",
+        "tiles": [
+          "O",
+          "codicilo",
+          "de",
+          "1987",
+          "foi",
+          "escrito",
+          "depois",
+          "de",
+          "2009"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "O texto usa a grafia do Acordo Ortográfico, que não vigorava em 1987.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "A viatura do beneficiário entrou em Lisboa na véspera da queda.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "O varão do nono degrau tinha um parafuso novo e desapertado.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "O sobrinho passou pelo palacete nessa noite para pedir dinheiro.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "O notário sabia que o codicilo era falso e calou-se.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "A viscondessa tinha pedido ao notário que alterasse o testamento.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "criada": {
+      "fr": "A viscondessa queria deixar alguma coisa à criada.",
+      "es": "La vizcondesa quería dejarle algo a la criada."
+    },
+    "chaves": {
+      "fr": "Têm chave a Elvira, o Bernardo e o Lourenço.",
+      "es": "Tienen llave Elvira, Bernardo y Lourenço."
+    },
+    "tapete": {
+      "fr": "O Bernardo diz que ninguém mexeu no tapete.",
+      "es": "Bernardo dice que nadie tocó la alfombra."
+    },
+    "data": {
+      "fr": "O codicilo tem data de 12 de março de 1987.",
+      "es": "El codicilo lleva fecha de 12 de marzo de 1987."
+    },
+    "ortografia": {
+      "fr": "O codicilo usa uma ortografia posterior a 1987.",
+      "es": "El codicilo usa una ortografía posterior a 1987."
+    },
+    "testamento-2003": {
+      "fr": "O testamento em vigor é de 2003 e não menciona o Bernardo.",
+      "es": "El testamento vigente es de 2003 y no menciona a Bernardo."
+    },
+    "martelo": {
+      "fr": "Na véspera da queda, o Lourenço viu o carro do Bernardo e ouviu-o martelar.",
+      "es": "La víspera de la caída, Lourenço vio el coche de Bernardo y lo oyó dar martillazos."
+    },
+    "portagem": {
+      "fr": "As portagens mostram que o Bernardo voltou a Lisboa na terça à noite.",
+      "es": "Los peajes muestran que Bernardo volvió a Lisboa el martes por la noche."
+    },
+    "mentira": {
+      "fr": "A declaração do Bernardo é falsa.",
+      "es": "La declaración de Bernardo es falsa."
+    },
+    "manha": {
+      "fr": "A viscondessa descia sempre às seis e meia.",
+      "es": "La vizcondesa bajaba siempre a las seis y media."
+    },
+    "rotina": {
+      "fr": "Toda a gente conhecia a rotina dela.",
+      "es": "Todo el mundo conocía su rutina."
+    },
+    "maquina": {
+      "fr": "O Bernardo pediu a máquina de escrever em setembro.",
+      "es": "Bernardo pidió prestada la máquina de escribir en septiembre."
+    },
+    "parafuso": {
+      "fr": "O varão do nono degrau tem um parafuso novo, desapertado.",
+      "es": "La varilla del noveno peldaño tiene un tornillo nuevo, aflojado."
+    },
+    "confissao": {
+      "fr": "O Bernardo admitiu a falsificação.",
+      "es": "Bernardo admitió la falsificación."
+    }
+  },
+  "ending": {
+    "base": "El tribunal anula el codicilo. Lourenço hereda la casa, las goteras y a Elvira, que le presenta una lista de condiciones escrita a mano. Él firma sin leerla. El gato se queda en la agencia.",
+    "discreet": "No mencionaste que Lourenço había ido a pedir dinero: declaró él mismo ante el juez, sobrio y con la corbata torcida.",
+    "indiscreet": "El abogado de Bernardo usa tu frase sobre Lourenço para sembrar dudas durante dos meses. Elvira tiene que contar en público, tres veces, lo que gastaba el sobrino.",
+    "rumour": "Acusaste al notario sin pruebas. El Dr. Abrantes te manda una carta de once páginas, en ortografía de 1945, sin una sola falta.",
+    "ifClue": {
+      "maquina": "La máquina de escribir aparece en la trastienda de Bernardo, con una cinta nueva y la letra «c» intacta."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o testamento",
+        "el testamento"
+      ],
+      [
+        "o codicilo",
+        "el codicilo"
+      ],
+      [
+        "o afilhado",
+        "el ahijado"
+      ],
+      [
+        "a madrinha",
+        "la madrina"
+      ],
+      [
+        "a criada",
+        "la criada"
+      ],
+      [
+        "o palacete",
+        "el palacete"
+      ],
+      [
+        "o degrau",
+        "el peldaño"
+      ],
+      [
+        "o varão",
+        "la varilla, la barra"
+      ],
+      [
+        "o parafuso",
+        "el tornillo"
+      ],
+      [
+        "desapertar",
+        "aflojar"
+      ],
+      [
+        "a queda",
+        "la caída"
+      ],
+      [
+        "a véspera",
+        "la víspera"
+      ],
+      [
+        "a portagem",
+        "el peaje"
+      ],
+      [
+        "a viatura",
+        "el vehículo"
+      ],
+      [
+        "vigorar",
+        "estar en vigor"
+      ],
+      [
+        "a burla",
+        "la estafa"
+      ],
+      [
+        "herdar",
+        "heredar"
+      ],
+      [
+        "a grafia",
+        "la grafía"
+      ]
+    ],
+    "tutoiement": [
+      "elvira"
+    ]
+  },
+  "glossary": [
+    [
+      "penduricalho",
+      "colgajo, adorno inútil",
+      "penduricalho"
+    ],
+    [
+      "teria escrito",
+      "habría escrito",
+      "escrever"
+    ],
+    [
+      "acrescentar",
+      "añadir",
+      "acrescentar"
+    ],
+    [
+      "fosse",
+      "fuera",
+      "ir"
+    ],
+    [
+      "façam-nas",
+      "háganlas",
+      "fazer"
+    ],
+    [
+      "martelar",
+      "dar martillazos",
+      "martelar"
+    ],
+    [
+      "tivesse subido",
+      "hubiera subido",
+      "subir"
+    ],
+    [
+      "pediu-ma",
+      "me la pidió",
+      "pedir"
+    ],
+    [
+      "percebem",
+      "entienden",
+      "perceber"
+    ],
+    [
+      "correr",
+      "deslizarse",
+      "correr"
+    ],
+    [
+      "perguntarem",
+      "pregunten",
+      "perguntar"
+    ],
+    [
+      "ter-se-ia rido",
+      "se habría reído",
+      "rir-se"
+    ],
+    [
+      "porquanto",
+      "puesto que",
+      "porquanto"
+    ],
+    [
+      "antecedeu",
+      "precedió",
+      "anteceder"
+    ],
+    [
+      "mandou chamar",
+      "mandó llamar",
+      "mandar"
+    ]
+  ]
+}

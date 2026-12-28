@@ -1,0 +1,763 @@
+{
+  "id": "pt-c3-cacilheiro",
+  "lang": "pt",
+  "level": "B1",
+  "district": "cais-sodre",
+  "role": "periodista",
+  "title": "O homem do cacilheiro",
+  "premise": "En el último barco de la noche entre Cais do Sodré y Cacilhas aparece un abrigo doblado sobre un banco. En el bolsillo, la cartera de Álvaro Reis, contable de una casa de subastas. Él no está. La policía draga el río; el barrio ya lo ha dado por muerto. Leonor te pide que cuentes solo lo que puedas demostrar.",
+  "grammarTags": [
+    "discurso-indireto",
+    "perfeito",
+    "mais-que-perfeito"
+  ],
+  "start": "s1",
+  "helper": "Nélson",
+  "compose": [
+    "s8",
+    "s9"
+  ],
+  "labels": {
+    "kicker": "Gazeta das Colinas",
+    "headline": "Titular",
+    "facts": "¿Qué frases entran en la noticia?",
+    "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+    "button": "Publicar",
+    "done": "Publicado",
+    "published": "Tu noticia"
+  },
+  "characters": {
+    "leonor": {
+      "name": "Leonor Bastos",
+      "role": "Jefa de la sección local",
+      "register": "tu",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "nazare": {
+      "name": "Nazaré Pinto",
+      "role": "Marinera del cacilheiro",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "helena": {
+      "name": "Helena Reis",
+      "role": "Mujer de Álvaro",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 1.08,
+        "voice": 0
+      }
+    },
+    "alvaro": {
+      "name": "Álvaro Reis",
+      "role": "Contable",
+      "register": "vous",
+      "voice": {
+        "rate": 0.98,
+        "pitch": 0.92,
+        "voice": 1
+      }
+    },
+    "odete": {
+      "name": "Dona Odete",
+      "role": "Dueña de la pensión",
+      "register": "vous",
+      "voice": {
+        "rate": 0.92,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "A redação",
+      "kind": "dialogue",
+      "art": "lx-redacao",
+      "intro": "Lunes, 8:40. Leonor ha extendido sobre la mesa tres periódicos de la competencia. Los tres titulan igual.",
+      "lines": [
+        {
+          "who": "leonor",
+          "fr": "«Homem afoga-se no Tejo.» Os três dizem o mesmo e nenhum tem um corpo."
+        },
+        {
+          "who": "leonor",
+          "fr": "O casaco apareceu ontem à noite, no barco das onze e vinte."
+        },
+        {
+          "who": "leonor",
+          "fr": "O homem chama-se Álvaro Reis e trabalha na Leiloeira Avelar. Tem mulher, não tem filhos."
+        },
+        {
+          "who": "leonor",
+          "fr": "Se ele tiver caído ao rio, contamos. Se não tiver, também."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que incomoda a Leonor nos outros jornais?",
+        "answer": "Que deem por certa uma morte sem corpo",
+        "options": [
+          "Que deem por certa uma morte sem corpo",
+          "Que não digam o nome do homem",
+          "Que tenham publicado a notícia antes dela"
+        ],
+        "hint": "«Nenhum tem um corpo.»",
+        "explain": "Los tres dan la muerte por segura sin que haya aparecido nadie. «Nenhum» = ninguno.",
+        "onFail": "Leonor tacha la palabra «afoga-se» en los tres periódicos con el mismo rotulador.",
+        "tags": [
+          "opiniao"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "A bordo do cacilheiro",
+      "kind": "dialogue",
+      "art": "lx-cacilheiro",
+      "intro": "El barco cabecea amarrado al muelle. Nazaré enrolla un cabo mientras habla.",
+      "lines": [
+        {
+          "who": "nazare",
+          "fr": "Fui eu que encontrei o casaco. Estava dobrado, muito direitinho, no último banco."
+        },
+        {
+          "who": "nazare",
+          "fr": "Quem cai ao rio não dobra o casaco, pois não?"
+        },
+        {
+          "who": "nazare",
+          "fr": "A polícia perguntou-me se tinha ouvido alguma coisa. Nada. O rio estava calmo."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Quantos passageiros havia?",
+          "answer": "Poucos, era domingo. A máquina conta as entradas e as saídas.",
+          "clue": "contagem"
+        },
+        {
+          "ask": "Viu o Álvaro Reis a bordo?",
+          "answer": "Vi um homem com aquele casaco a entrar. A sair… agora que penso nisso, não reparei.",
+          "clue": "entrou"
+        },
+        {
+          "ask": "Faltava alguma coisa no barco?",
+          "answer": "Olhe que sim! Desapareceu um impermeável amarelo da tripulação.",
+          "clue": "impermeavel"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas en estilo indirecto.",
+        "sentence": "A polícia perguntou à Nazaré se ela ___ ouvido alguma coisa.",
+        "answer": "tinha",
+        "tr": "La policía preguntó a Nazaré si había oído algo.",
+        "hint": "Lo que oyó es anterior a la pregunta.",
+        "explain": "Pregunta en pasado + hecho anterior: mais-que-perfeito, «tinha ouvido».",
+        "onFail": "Nazaré lo repite más despacio: «Se eu tinha ouvido.»",
+        "tags": [
+          "discurso-indireto"
+        ],
+        "options": [
+          "tinha",
+          "tem",
+          "teve",
+          "teria a"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "banco",
+            "word": [
+              "o último banco",
+              "el último banco"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Está seco. Quem aqui se sentou não estava molhado.",
+                "tr": "Está seco. Quien se sentó aquí no estaba mojado.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "colete",
+            "word": [
+              "o colete salva-vidas",
+              "el chaleco salvavidas"
+            ],
+            "acts": [
+              {
+                "v": "Contar",
+                "es": "Contar",
+                "fr": "Estão todos no lugar.",
+                "tr": "Están todos en su sitio."
+              }
+            ]
+          },
+          {
+            "id": "porta",
+            "word": [
+              "a porta da tripulação",
+              "la puerta de la tripulación"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Está aberta. Dá para um vestiário com cacifos.",
+                "tr": "Está abierta. Da a un vestuario con taquillas."
+              }
+            ]
+          },
+          {
+            "id": "janela",
+            "word": [
+              "a janela",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Só abre um palmo. Ninguém passa por aqui.",
+                "tr": "Solo se abre un palmo. Nadie pasa por aquí."
+              }
+            ]
+          },
+          {
+            "id": "corda",
+            "word": [
+              "a corda",
+              "la cuerda"
+            ],
+            "acts": [
+              {
+                "v": "Tocar",
+                "es": "Tocar",
+                "fr": "Áspera e fria, cheira a sal.",
+                "tr": "Áspera y fría, huele a sal."
+              }
+            ]
+          },
+          {
+            "id": "cartaz",
+            "word": [
+              "o cartaz de segurança",
+              "el cartel de seguridad"
+            ],
+            "acts": [
+              {
+                "v": "Ler",
+                "es": "Leer",
+                "fr": "«Em caso de homem ao mar, dê o alarme.» Ninguém deu.",
+                "tr": "«En caso de hombre al agua, dé la alarma.» Nadie la dio."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Gabinete da travessia",
+      "kind": "document",
+      "art": "lx-cais",
+      "intro": "Una oficina con vistas a los muelles. El encargado imprime el registro sin hacer preguntas: también a él le parece raro.",
+      "doc": {
+        "type": "Contagem de passageiros, domingo",
+        "text": "22 h 40 Cais do Sodré – Cacilhas: 58 entradas, 58 saídas\n23 h 00 Cacilhas – Cais do Sodré: 27 entradas, 27 saídas\n23 h 20 Cais do Sodré – Cacilhas: 41 entradas, 41 saídas\nTripulação: 3"
+      },
+      "highlights": [
+        {
+          "text": "41 entradas, 41 saídas",
+          "clue": "saidas"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que provam os números da viagem das 23 h 20?",
+        "answer": "Que ninguém caiu ao rio durante a viagem",
+        "options": [
+          "Que ninguém caiu ao rio durante a viagem",
+          "Que houve um passageiro sem bilhete",
+          "Que o Álvaro Reis não chegou a embarcar"
+        ],
+        "hint": "Compara entradas y salidas.",
+        "explain": "Entraron 41 personas y salieron 41. Si Álvaro subió, también bajó: no cayó al río.",
+        "onFail": "El encargado pone los dos dedos sobre los dos «41» y levanta las cejas.",
+        "tags": [
+          "deducao"
+        ],
+        "clue": "saidas",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Em casa da Helena",
+      "kind": "dialogue",
+      "art": "lx-sala-helena",
+      "intro": "Un piso ordenado hasta el último libro. En la entrada, una maleta mediana que no llega a ocultar detrás del paragüero.",
+      "lines": [
+        {
+          "who": "helena",
+          "fr": "Já disse tudo à polícia. O meu marido saiu às dez e não voltou."
+        },
+        {
+          "who": "helena",
+          "fr": "Não, não estava deprimido. Estava… com pressa."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale si Álvaro había recibido amenazas.",
+        "tiles": [
+          "O",
+          "seu",
+          "marido",
+          "tinha",
+          "recebido",
+          "ameaças",
+          "?",
+          "Porque",
+          "Quando"
+        ],
+        "answer": "O seu marido tinha recebido ameaças?",
+        "reply": {
+          "who": "helena",
+          "fr": "… Há três semanas começaram a telefonar de noite. Nunca diziam nada. Ele tinha descoberto qualquer coisa nas contas da leiloeira. Não me pergunte mais."
+        },
+        "wrong": [
+          {
+            "match": "Quando tinha o seu marido recebido ameaças?",
+            "fr": "Eu não falei de ameaças. Quem é que lhe disse isso?"
+          },
+          {
+            "match": "Porque tinha o seu marido recebido ameaças?",
+            "fr": "Se eu soubesse porquê, dormia de noite."
+          }
+        ],
+        "hint": "Pregunta de sí o no, con el pluscuamperfecto: tinha + participio.",
+        "explain": "«Tinha recebido» sitúa las amenazas antes de la desaparición, sin afirmar que las hubo.",
+        "onFail": "Helena mira la maleta, luego a ti. Lo intentas con más cuidado.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas",
+          "mais-que-perfeito"
+        ],
+        "clue": "ameacas",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "A redação, 21 h 15",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "El contestador del diario parpadea. El mensaje es del viernes, dos días antes de la desaparición. Nadie lo había escuchado.",
+      "voicemail": {
+        "who": "alvaro",
+        "time": "Sexta-feira, 19 h 52",
+        "fr": "Boa noite. Trabalho na Leiloeira Avelar e tenho documentos que vos podem interessar. Há dois anos que vendemos painéis de azulejos roubados de igrejas e palácios. As cópias ficam nas paredes; os verdadeiros vão para fora. Se me acontecer alguma coisa, procurem na Rua Nova do Carvalho. Perguntem por Vítor Lemos.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "Os painéis verdadeiros vão para fora e nas paredes ficam as ___.",
+        "answer": "cópias",
+        "tr": "Los paneles auténticos salen fuera y en las paredes se quedan las copias.",
+        "hint": "Lo contrario de un original.",
+        "explain": "Roban los paneles auténticos y dejan copias en su lugar. Por eso nadie los echa en falta.",
+        "onFail": "Vuelves a ponerlo: «As cópias ficam nas paredes.»",
+        "tags": [
+          "escuta"
+        ],
+        "accept": [
+          "copias",
+          "cópia"
+        ],
+        "clue": "azulejos",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Pensão na Rua Nova do Carvalho",
+      "kind": "document",
+      "art": "lx-pensao",
+      "intro": "Los fluorescentes de los bares tiñen de rosa el portal. Dona Odete gira el libro de registro para que lo leas y se va a la cocina, sin decir nada.",
+      "doc": {
+        "type": "Livro de hóspedes, domingo",
+        "text": "Quarto 3 – casal Moreira – 2 noites\nQuarto 5 – Vítor Lemos – entrada às 23 h 55 – pagou uma semana, em dinheiro\nQuarto 8 – J. Pires – 1 noite\nNota: o hóspede do 5 chegou de impermeável amarelo e sem mala."
+      },
+      "highlights": [
+        {
+          "text": "o hóspede do 5 chegou de impermeável amarelo",
+          "clue": "cinco"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Quem é, provavelmente, o hóspede do quarto 5?",
+        "answer": "O Álvaro Reis, com outro nome",
+        "options": [
+          "O Álvaro Reis, com outro nome",
+          "Um marinheiro da tripulação",
+          "Um cliente da leiloeira"
+        ],
+        "hint": "Une el nombre del mensaje con la prenda que faltaba en el barco.",
+        "explain": "El impermeable amarillo robado del barco y el nombre que Álvaro dejó en el contestador: salió entre los pasajeros, vestido de marinero.",
+        "onFail": "Dona Odete asoma la cabeza: «Do barco não era. Tinha as mãos de quem trabalha com papéis.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Quarto 5",
+      "kind": "dialogue",
+      "art": "lx-pensao",
+      "intro": "Tarda en abrir. Está sin afeitar y tiene una carpeta azul bajo el brazo, como si fuera a salir corriendo con ella.",
+      "lines": [
+        {
+          "who": "alvaro",
+          "fr": "Não caí ao rio. Vesti o impermeável, misturei-me com os passageiros e apanhei um táxi de volta."
+        },
+        {
+          "who": "alvaro",
+          "fr": "Quis que me dessem por morto. Pelo menos até entregar isto a alguém."
+        },
+        {
+          "who": "alvaro",
+          "fr": "Vítor Lemos? É um nome que encontrei nas contas mais antigas, de 1989. Era motorista. Deixou de receber em novembro desse ano e nunca mais aparece."
+        },
+        {
+          "who": "alvaro",
+          "fr": "Não publiquem onde estou. Por favor."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que o Álvaro fingiu ter caído ao rio?",
+        "answer": "Para ganhar tempo sem que o procurassem",
+        "options": [
+          "Para ganhar tempo sem que o procurassem",
+          "Para que a mulher recebesse o seguro",
+          "Para fugir com o dinheiro da leiloeira"
+        ],
+        "hint": "«Quis que me dessem por morto. Pelo menos até…»",
+        "explain": "Quería que lo creyeran muerto hasta entregar los documentos: a un muerto no lo busca nadie.",
+        "onFail": "Álvaro señala la carpeta: «Só precisava de uns dias.»",
+        "tags": [
+          "conjuntivo"
+        ],
+        "clue": "vivo",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "A redação",
+      "kind": "task",
+      "art": "lx-redacao",
+      "intro": "Leonor quiere la entradilla ya. Tres datos y ni un adjetivo.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla.",
+        "tiles": [
+          "Ao contrário do que se noticiou,",
+          "ninguém caiu ao Tejo na noite de domingo:",
+          "os registos da travessia mostram",
+          "que saíram do barco tantas pessoas",
+          "como as que tinham entrado."
+        ],
+        "answer": "Ao contrário do que se noticiou, ninguém caiu ao Tejo na noite de domingo: os registos da travessia mostram que saíram do barco tantas pessoas como as que tinham entrado.",
+        "hint": "«Ao contrário do que…» abre; «tantas… como» cierra.",
+        "explain": "Primero el desmentido, luego el hecho y al final la prueba, con la comparación «tantas pessoas como as que tinham entrado».",
+        "onFail": "Leonor mueve los trozos de papel: «Primeiro o desmentido. Depois a prova.»",
+        "tags": [
+          "conectores"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "A redação",
+      "kind": "task",
+      "art": "lx-redacao",
+      "intro": "Falta la cita. No se puede decir dónde está, pero sí lo que dijo.",
+      "doc": {
+        "type": "Os teus apontamentos",
+        "text": "Álvaro Reis: «Tenho documentos sobre a leiloeira.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Pasa la frase a estilo indirecto.",
+        "sentence": "Álvaro Reis afirmou que ___ documentos sobre a leiloeira.",
+        "answer": "tinha",
+        "tr": "Álvaro Reis afirmó que tenía documentos sobre la casa de subastas.",
+        "hint": "El verbo introductor está en pasado.",
+        "explain": "«Afirmou que» + imperfecto: el presente de la cita (tenho) pasa a tinha.",
+        "onFail": "Leonor corrige a lápiz: «Afirmou que tinha.»",
+        "tags": [
+          "discurso-indireto"
+        ],
+        "kicker": "Redacción",
+        "options": [
+          "tinha",
+          "tem",
+          "teria tido",
+          "tivesse"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "A redação, 23 h",
+      "kind": "article",
+      "art": "lx-redacao",
+      "intro": "La portada espera. Cada frase tiene un precio.",
+      "headline": {
+        "answer": "O contabilista da leiloeira está vivo",
+        "tiles": [
+          "O",
+          "contabilista",
+          "da",
+          "leiloeira",
+          "está",
+          "vivo"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Saíram do barco quarenta e uma pessoas, tantas como as que entraram.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Álvaro Reis afirma ter documentos sobre a venda de azulejos roubados.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "Está escondido numa pensão da Rua Nova do Carvalho.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "Álvaro Reis caiu ao rio e morreu afogado.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "Um casaco dobrado foi a única coisa que ficou a bordo.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "contagem": {
+      "fr": "A máquina conta as entradas e as saídas.",
+      "es": "La máquina cuenta las entradas y las salidas."
+    },
+    "entrou": {
+      "fr": "A Nazaré viu entrar um homem com aquele casaco.",
+      "es": "Nazaré vio entrar a un hombre con ese abrigo."
+    },
+    "impermeavel": {
+      "fr": "Desapareceu um impermeável amarelo da tripulação.",
+      "es": "Desapareció un impermeable amarillo de la tripulación."
+    },
+    "saidas": {
+      "fr": "Entraram 41 pessoas e saíram 41.",
+      "es": "Entraron 41 personas y salieron 41."
+    },
+    "ameacas": {
+      "fr": "O Álvaro recebia telefonemas de noite e tinha descoberto algo nas contas.",
+      "es": "Álvaro recibía llamadas de noche y había descubierto algo en las cuentas."
+    },
+    "azulejos": {
+      "fr": "A leiloeira vende azulejos roubados e deixa cópias nas paredes.",
+      "es": "La casa de subastas vende azulejos robados y deja copias en las paredes."
+    },
+    "cinco": {
+      "fr": "O hóspede do quarto 5 chegou de impermeável amarelo.",
+      "es": "El huésped de la habitación 5 llegó con un impermeable amarillo."
+    },
+    "vivo": {
+      "fr": "O Álvaro Reis está vivo.",
+      "es": "Álvaro Reis está vivo."
+    }
+  },
+  "ending": {
+    "base": "La portada de la Gazeta deja en ridículo a otras tres. Álvaro declara el martes ante la fiscalía, con abogada. La Leiloeira Avelar comunica que «sempre colaborou com a justiça».",
+    "discreet": "No dijiste dónde estaba. Esa noche, dos hombres preguntan por él en seis pensiones de Cais do Sodré. En ninguna saben nada.",
+    "indiscreet": "Cuando llega la policía, la habitación 5 está vacía y la ventana, abierta. Álvaro llama tres días después desde otra ciudad: «Eu tinha-lhe pedido uma coisa. Uma.»",
+    "rumour": "Diste por muerto a un hombre vivo. Helena recibe coronas de flores durante una semana.",
+    "ifFact": {
+      "f2": "Severina llama desde la Mouraria: ha rascado con una uña el panel del barco, y la pintura se ha ido."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o casaco",
+        "el abrigo"
+      ],
+      [
+        "a carteira",
+        "la cartera"
+      ],
+      [
+        "afogar-se",
+        "ahogarse"
+      ],
+      [
+        "a leiloeira",
+        "la casa de subastas"
+      ],
+      [
+        "o leilão",
+        "la subasta"
+      ],
+      [
+        "o contabilista",
+        "el contable"
+      ],
+      [
+        "a tripulação",
+        "la tripulación"
+      ],
+      [
+        "o impermeável",
+        "el impermeable"
+      ],
+      [
+        "dobrar",
+        "doblar"
+      ],
+      [
+        "a ameaça",
+        "la amenaza"
+      ],
+      [
+        "fingir",
+        "fingir"
+      ],
+      [
+        "esconder-se",
+        "esconderse"
+      ],
+      [
+        "o hóspede",
+        "el huésped"
+      ],
+      [
+        "o motorista",
+        "el chófer"
+      ],
+      [
+        "desmentir",
+        "desmentir"
+      ],
+      [
+        "dar por morto",
+        "dar por muerto"
+      ]
+    ],
+    "tutoiement": [
+      "alvaro"
+    ],
+    "notebookPage": {
+      "id": "pt3",
+      "lang": "pt",
+      "intro": "La tercera postal estaba entre las páginas del libro de huéspedes. Dona Odete te la da al salir: «Vem cá parar todos os anos, sempre por novembro. O senhor Baltazar morava no 5.» Una bahía al atardecer, con un cerro redondo que no es de Lisboa.",
+      "text": "O homem que conduzia os camiões chamava-se Vítor Lemos. Perguntem por ele. — B."
+    },
+    "unlocks": [
+      "pt-c4-armazem"
+    ]
+  },
+  "glossary": [
+    [
+      "afoga-se",
+      "se ahoga",
+      "afogar-se"
+    ],
+    [
+      "caído",
+      "caído",
+      "cair"
+    ],
+    [
+      "direitinho",
+      "muy recto",
+      "direito"
+    ],
+    [
+      "reparei",
+      "me fijé",
+      "reparar"
+    ],
+    [
+      "misturei-me",
+      "me mezclé",
+      "misturar-se"
+    ],
+    [
+      "dessem",
+      "dieran",
+      "dar"
+    ],
+    [
+      "vesti",
+      "me puse",
+      "vestir"
+    ],
+    [
+      "noticiou",
+      "se informó",
+      "noticiar"
+    ],
+    [
+      "vos",
+      "os",
+      "vós"
+    ],
+    [
+      "deem",
+      "den",
+      "dar"
+    ]
+  ]
+}

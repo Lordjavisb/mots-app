@@ -1,0 +1,968 @@
+{
+  "id": "pt-d4-noivo",
+  "lang": "pt",
+  "level": "B2",
+  "district": "oriente",
+  "role": "detective",
+  "title": "O noivo perfeito",
+  "premise": "Teresa Quintela, viuda, 61 años, conoció a Marc por internet. Ingeniero, viajero, atento. En cinco meses le ha transferido 94.000 euros, y Marc nunca ha encendido la cámara. Ahora le pide más, y tiene fotografías privadas. Teresa no quiere que se entere su hija. Amélia acepta el caso con una condición: que no borre ni un mensaje.",
+  "grammarTags": [
+    "conjuntivo",
+    "condicional",
+    "futuro-conjuntivo",
+    "discurso-indireto"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s10",
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Agência Valadares, relatório para Teresa Quintela",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Lo leerán el banco y la fiscalía. No todo lo cierto hace falta.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora de la Agência Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "teresa": {
+      "name": "Teresa Quintela",
+      "role": "Clienta",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "nuno": {
+      "name": "Nuno Barros",
+      "role": "Gestor de cuenta del banco",
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 1.02,
+        "voice": 1
+      }
+    },
+    "sandra": {
+      "name": "Sandra Melo",
+      "role": "Titular de la cuenta",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.12,
+        "voice": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Agência Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Miércoles, 18:30, fuera de horario. Teresa ha pedido que no hubiera nadie en la sala de espera.",
+      "chapter": {
+        "title": "Dia 1 · Quarta-feira",
+        "text": "Lo que cuesta contarlo."
+      },
+      "lines": [
+        {
+          "who": "teresa",
+          "fr": "Não sou parva. Fui diretora de escola durante trinta anos."
+        },
+        {
+          "who": "teresa",
+          "fr": "Ele escrevia-me todas as noites. Sabia ouvir. Há quanto tempo é que ninguém me ouvia?"
+        },
+        {
+          "who": "teresa",
+          "fr": "Ontem mandou-me isto: se eu não transferir mais vinte mil euros até segunda, envia as fotografias à minha filha."
+        },
+        {
+          "who": "amelia",
+          "fr": "Não vai transferir nada. E não vai apagar nada. Combinado?"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que a Teresa pede, sem o dizer?",
+        "answer": "Que não a julguem",
+        "options": [
+          "Que não a julguem",
+          "Que encontrem o Marc para casar com ele",
+          "Que avisem a filha"
+        ],
+        "hint": "«Não sou parva.»",
+        "explain": "Parva = tonta. Se justifica antes de que nadie la acuse: teme el juicio, más que el dinero.",
+        "onFail": "Amélia le acerca un vaso de agua: «Ninguém aqui acha que seja parva.»",
+        "tags": [
+          "compreensao"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Parque das Nações, apartamento da Teresa",
+      "kind": "dialogue",
+      "art": "lx-apartamento",
+      "intro": "Un piso alto con el río al fondo y el teleférico pasando en silencio. El portátil está abierto sobre la mesa del comedor, girado hacia la pared.",
+      "lines": [
+        {
+          "who": "teresa",
+          "fr": "Conheci-o em março, três semanas depois de ter vendido a casa da minha mãe."
+        },
+        {
+          "who": "teresa",
+          "fr": "Dizia que era engenheiro numa plataforma, no mar do Norte. Por isso nunca podia ligar a câmara."
+        },
+        {
+          "who": "teresa",
+          "fr": "Mandou-me flores no meu aniversário. Rosas brancas, que são as minhas preferidas."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Quem sabia que tinha vendido a casa?",
+          "answer": "A minha filha, o notário e o banco. Mais ninguém.",
+          "clue": "casa"
+        },
+        {
+          "ask": "Tinha-lhe dito que gostava de rosas brancas?",
+          "answer": "Não. Pensei que fosse coincidência.",
+          "clue": "rosas"
+        },
+        {
+          "ask": "Para que conta transferiu o dinheiro?",
+          "answer": "Para uma conta portuguesa, em nome de Sandra Melo. Era «a secretária dele».",
+          "clue": "sandra"
+        },
+        {
+          "ask": "Ele alguma vez se enganou?",
+          "answer": "Uma vez. Perguntou-me se já tinha resgatado o depósito. Eu nunca lhe tinha falado de depósito nenhum.",
+          "clue": "deposito"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de Teresa.",
+        "sentence": "Pensei que ___ coincidência.",
+        "answer": "fosse",
+        "tr": "Pensé que era una coincidencia.",
+        "hint": "Pensar que, en pasado y con duda.",
+        "explain": "«Pensei que fosse»: con pensar en pasado, el portugués usa a menudo el imperfeito do conjuntivo para algo que resultó no ser cierto.",
+        "onFail": "Teresa lo repite despacio, casi con rabia: «Que fosse coincidência.»",
+        "tags": [
+          "conjuntivo"
+        ],
+        "options": [
+          "fosse",
+          "era-se",
+          "for",
+          "seja"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "portatil",
+            "word": [
+              "o portátil",
+              "el portátil"
+            ],
+            "acts": [
+              {
+                "v": "Virar",
+                "es": "Girar",
+                "fr": "Cinco meses de mensagens. As dele chegam sempre depois das dezoito e nunca ao domingo.",
+                "tr": "Cinco meses de mensajes. Los de él llegan siempre después de las seis y nunca en domingo.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "rosas",
+            "word": [
+              "as rosas secas",
+              "las rosas secas"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Brancas. Guardou o cartão: «Para a mulher que merece tudo. M.»",
+                "tr": "Blancas. Guardó la tarjeta: «Para la mujer que se lo merece todo. M.»"
+              }
+            ]
+          },
+          {
+            "id": "foto",
+            "word": [
+              "a fotografia da filha",
+              "la foto de la hija"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Uma mulher de trinta anos, com um capacete de obra.",
+                "tr": "Una mujer de treinta años, con un casco de obra."
+              }
+            ]
+          },
+          {
+            "id": "varanda",
+            "word": [
+              "a varanda",
+              "el balcón"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "O Tejo parece um mar. Lá em baixo, um banco com o anúncio aceso.",
+                "tr": "El Tajo parece un mar. Abajo, un banco con el rótulo encendido."
+              }
+            ]
+          },
+          {
+            "id": "agenda",
+            "word": [
+              "a agenda",
+              "la agenda"
+            ],
+            "acts": [
+              {
+                "v": "Folhear",
+                "es": "Hojear",
+                "fr": "«Banco, Nuno, 10 h.» Repete-se todos os meses.",
+                "tr": "«Banco, Nuno, 10 h.» Se repite todos los meses."
+              }
+            ]
+          },
+          {
+            "id": "carta",
+            "word": [
+              "a carta do banco",
+              "la carta del banco"
+            ],
+            "acts": [
+              {
+                "v": "Ler",
+                "es": "Leer",
+                "fr": "«Prezada cliente, informamos que o seu depósito vence em março.»",
+                "tr": "«Estimada clienta: le informamos de que su depósito vence en marzo.»"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Agência Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Amélia imprime la conversación entera. Ocupa dos carpetas. Subraya en rojo lo que no encaja.",
+      "doc": {
+        "type": "Mensagens de «Marc», excerto",
+        "text": "12/03: Boa noite, Teresa. Li o seu perfil e fiquei curioso. Vive em Lisboa?\n28/03: Uma mulher como a Teresa não devia estar sozinha numa casa com vista para o rio.\n15/04: Já resgatou o depósito? O dinheiro parado perde valor.\n02/06: Assim que receber o meu pagamento, devolvo-lhe tudo.\n19/08: Se até segunda não fizer a transferência, a sua filha vai receber uma surpresa."
+      },
+      "highlights": [
+        {
+          "text": "Já resgatou o depósito?",
+          "clue": "resgate"
+        },
+        {
+          "text": "uma casa com vista para o rio",
+          "clue": "vista"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Que mensagem mostra que «Marc» tinha informação privada?",
+        "answer": "A de 15 de abril, sobre o depósito",
+        "options": [
+          "A de 15 de abril, sobre o depósito",
+          "A de 12 de março, sobre o perfil",
+          "A de 2 de junho, sobre o pagamento"
+        ],
+        "hint": "Teresa no había contado una de esas cosas.",
+        "explain": "Pregunta por un depósito del que ella nunca le habló. Solo la hija, el notario y el banco conocían su dinero, y del depósito, el banco.",
+        "onFail": "Amélia pone la regla debajo del 15 de abril: «Ela nunca lhe falou disto. Quem falou?».",
+        "tags": [
+          "futuro-conjuntivo"
+        ],
+        "clue": "resgate",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Agência bancária",
+      "kind": "dialogue",
+      "art": "lx-banco",
+      "intro": "Cristal, moqueta gris y un ramo de rosas blancas de plástico en el mostrador. Nuno Barros sonríe con todos los dientes.",
+      "lines": [
+        {
+          "who": "nuno",
+          "fr": "A dona Teresa? Uma cliente encantadora. Bem lhe disse que tivesse cuidado com a internet."
+        },
+        {
+          "who": "nuno",
+          "fr": "Por lei, não posso revelar movimentos. Mas digo-lhe uma coisa: ninguém a obrigou a transferir."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale si alguien más, en la oficina, podía consultar la cuenta de Teresa.",
+        "tiles": [
+          "Mais",
+          "alguém",
+          "na",
+          "agência",
+          "podia",
+          "consultar",
+          "a",
+          "conta",
+          "da",
+          "dona",
+          "Teresa",
+          "?",
+          "ninguém",
+          "Porque"
+        ],
+        "answer": "Mais alguém na agência podia consultar a conta da dona Teresa?",
+        "reply": {
+          "who": "nuno",
+          "fr": "Só eu. Sou o gestor dela há seis anos. Quer dizer, o sistema regista todas as consultas. Podem verificar, se quiserem."
+        },
+        "wrong": [
+          {
+            "match": "Mais ninguém na agência podia consultar a conta da dona Teresa?",
+            "fr": "Mais ninguém, exatamente. Então já sabia a resposta."
+          }
+        ],
+        "hint": "«Mais alguém» = alguien más.",
+        "explain": "«Mais alguém» pregunta; «mais ninguém» casi afirma. Nuno presume de sistema, y ese sistema lo registra todo.",
+        "onFail": "Nuno se recoloca la corbata. Repites la pregunta con «alguém».",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "gestor",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "A tua casa, 22 h 40",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "Un mensaje de voz de un número desconocido. Una mujer joven, con ruido de trenes detrás.",
+      "voicemail": {
+        "who": "sandra",
+        "time": "Quinta-feira, 22 h 31",
+        "fr": "Boa noite. Chamo-me Sandra Melo. Uma senhora da vossa agência deixou-me um cartão no correio. Eu não sou secretária de ninguém. Um rapaz que conheci no ginásio pediu-me que abrisse uma conta, porque a dele estava bloqueada. Eu levantava o dinheiro e entregava-lho, e ele dava-me cem euros de cada vez. Se eu soubesse o que era, nunca teria aceitado. Amanhã às seis estou na Gare do Oriente. Não venham com a polícia.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "A Sandra levantava o ___ e entregava-o a um rapaz.",
+        "answer": "dinheiro",
+        "tr": "Sandra sacaba el dinero y se lo entregaba a un chico.",
+        "hint": "¿Qué se saca de una cuenta?",
+        "explain": "Levantar dinheiro = sacar dinero. Sandra es una «mula»: presta su cuenta sin saber muy bien para qué.",
+        "onFail": "Vuelves a ponerlo: «Eu levantava o dinheiro e entregava-lho.»",
+        "tags": [
+          "escuta"
+        ],
+        "clue": "mula",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Agência Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "La hija de Teresa trabaja en una obra; la abogada de Amélia, en los juzgados. A mediodía hay una orden y un registro del banco.",
+      "chapter": {
+        "title": "Dia 2 · Sexta-feira",
+        "text": "El sistema lo registra todo."
+      },
+      "doc": {
+        "type": "E-mail de Nuno Barros à Agência Valadares",
+        "text": "Confirmo que sou o gestor da cliente. Consulto a conta uma vez por mês, na véspera das nossas reuniões. Nunca acedi à conta fora do horário da agência. Lamento profundamente a situação da dona Teresa."
+      },
+      "doc2": {
+        "type": "Registo de acessos à conta de T. Quintela",
+        "text": "11/03 17:42 N. Barros (véspera de reunião)\n14/04 20:55 N. Barros (acesso remoto)\n01/06 21:10 N. Barros (acesso remoto)\n18/08 22:03 N. Barros (acesso remoto)"
+      },
+      "highlights": [
+        {
+          "text": "14/04 20:55 N. Barros (acesso remoto)",
+          "clue": "acessos"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase del correo desmiente el registro?",
+        "answer": "Nunca acedi à conta fora do horário da agência.",
+        "hint": "Mira las horas y compáralas con las fechas de los mensajes de «Marc».",
+        "explain": "Entró de noche, en remoto, el 14 de abril, el 1 de junio y el 18 de agosto: la víspera de tres mensajes de «Marc».",
+        "onFail": "Amélia alinea los dos papeles: 14 y 15 de abril. 1 y 2 de junio. 18 y 19 de agosto.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "mente",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Gare do Oriente",
+      "kind": "dialogue",
+      "art": "lx-oriente",
+      "intro": "Las costillas blancas de la estación, los trenes de las seis. Sandra lleva la capucha puesta y no deja de mirar la escalera mecánica.",
+      "lines": [
+        {
+          "who": "sandra",
+          "fr": "Ele chama-se Nuno. Tem um fato caro e diz sempre que está quase a ficar rico."
+        },
+        {
+          "who": "sandra",
+          "fr": "Da última vez trazia dois telemóveis. Um deles tocou, e no ecrã aparecia a fotografia de uma senhora mais velha."
+        },
+        {
+          "who": "sandra",
+          "fr": "Se eu contar isto à polícia, prendem-me?"
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Tem alguma coisa escrita por ele?",
+          "answer": "As mensagens todas. Diz sempre quanto devo levantar e a que horas.",
+          "clue": "provas-sandra"
+        },
+        {
+          "ask": "Havia mais senhoras?",
+          "answer": "Acho que três. Uma vez queixou-se de que «a de Cascais» fazia muitas perguntas.",
+          "clue": "tres"
+        },
+        {
+          "ask": "Porque decidiu falar?",
+          "answer": "Porque a minha avó também se chama Teresa."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la pregunta de Sandra.",
+        "sentence": "Se eu ___ isto à polícia, prendem-me?",
+        "answer": "contar",
+        "tr": "Si le cuento esto a la policía, ¿me detienen?",
+        "hint": "Condición real, mirando al futuro.",
+        "explain": "Se + futuro do conjuntivo: contar. Es una posibilidad real, no una hipótesis lejana (se contasse).",
+        "onFail": "Sandra lo repite, mirando al andén: «Se eu contar…».",
+        "tags": [
+          "futuro-conjuntivo"
+        ],
+        "options": [
+          "contar",
+          "conto",
+          "contasse",
+          "conte"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Amélia pone cuatro sillas alrededor de la pizarra. En una se sienta Teresa.",
+      "chapter": {
+        "title": "Dia 3 · Sábado",
+        "text": "Quedan dos días."
+      },
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem é o «Marc»?",
+            "options": [
+              "Um engenheiro estrangeiro",
+              "Nuno Barros",
+              "Um amigo da filha"
+            ],
+            "answer": "Nuno Barros"
+          },
+          {
+            "label": "Como sabia do dinheiro?",
+            "options": [
+              "A filha contou-lhe",
+              "Consultava a conta da vítima",
+              "Leu-o no perfil"
+            ],
+            "answer": "Consultava a conta da vítima"
+          },
+          {
+            "label": "Quem recebia as transferências?",
+            "options": [
+              "O notário",
+              "Uma rapariga que não sabia de nada",
+              "O próprio Nuno, em seu nome"
+            ],
+            "answer": "Uma rapariga que não sabia de nada"
+          },
+          {
+            "label": "Porque nunca ligava a câmara?",
+            "options": [
+              "Porque estava no mar",
+              "Porque a Teresa o conhecia",
+              "Porque o telemóvel era velho"
+            ],
+            "answer": "Porque a Teresa o conhecia"
+          }
+        ],
+        "hint": "Ella lo veía todos los meses, a las diez.",
+        "explain": "Teresa llevaba seis años sentándose delante de «Marc». La cámara era lo único que él no podía encender.",
+        "onFail": "Teresa se levanta y corrige la última casilla ella misma. No le tiembla la mano.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8p"
+      }
+    },
+    {
+      "id": "s8p",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La abogada lo quiere atado antes del lunes.",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Foi o gestor de conta quem escreveu as mensagens assinadas por «Marc».",
+        "answer": [
+          "acessos",
+          "resgate"
+        ],
+        "options": [
+          "acessos",
+          "resgate",
+          "sandra",
+          "rosas",
+          "tres",
+          "casa"
+        ],
+        "hint": "Las fechas hablan solas: una víspera y un mensaje.",
+        "explain": "Nuno consulta la cuenta la noche del 14 de abril; el 15, «Marc» pregunta por el depósito, un dato que solo tenía el banco. Las rosas o la cuenta de Sandra no bastan para identificar al autor.",
+        "onFail": "La abogada niega con la cabeza: «Flores não são provas. Datas, sim.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Agência bancária, segunda-feira",
+      "kind": "dialogue",
+      "art": "lx-banco",
+      "intro": "Teresa entra a las diez, como todos los meses. Se sienta delante de Nuno y pone el móvil sobre la mesa. Tú te quedas de pie, junto a las rosas de plástico.",
+      "chapter": {
+        "title": "Dia 4 · Segunda-feira",
+        "text": "La reunión de siempre."
+      },
+      "lines": [
+        {
+          "who": "nuno",
+          "fr": "Dona Teresa! Não contava consigo hoje. Sente-se, por favor."
+        },
+        {
+          "who": "teresa",
+          "fr": "Já estou sentada, Nuno. Sentei-me aqui setenta vezes."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pídele que escriba a «Marc» desde el móvil de Teresa… y pregúntale por qué suena el suyo.",
+        "tiles": [
+          "Porque",
+          "toca",
+          "o",
+          "seu",
+          "telemóvel",
+          "quando",
+          "ela",
+          "escreve",
+          "ao",
+          "Marc",
+          "?",
+          "Onde",
+          "Como"
+        ],
+        "answer": "Porque toca o seu telemóvel quando ela escreve ao Marc?",
+        "reply": {
+          "who": "nuno",
+          "fr": "… Isto não é o que parece. Eu ia devolver. Ia devolver tudo assim que… A senhora estava tão sozinha, dona Teresa. Eu até lhe fiz companhia."
+        },
+        "wrong": [
+          {
+            "match": "Onde toca o seu telemóvel quando ela escreve ao Marc?",
+            "fr": "No meu bolso, onde é que havia de ser? É só uma coincidência."
+          },
+          {
+            "match": "Como toca o seu telemóvel quando ela escreve ao Marc?",
+            "fr": "Como toca? Vibra. Não estou a perceber."
+          }
+        ],
+        "hint": "Quieres que explique lo inexplicable: «Porque…».",
+        "explain": "«Porque toca…?» le obliga a dar una causa. Con «onde» o «como» puede contestar algo cierto y vacío.",
+        "onFail": "Teresa escribe otra vez: «Boa tarde, Marc.» Algo vibra en el bolsillo de Nuno. Repites la pregunta.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "confissao",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe, para la fiscalía y para el banco.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla.",
+        "tiles": [
+          "Embora se apresentasse como engenheiro estrangeiro,",
+          "o autor das mensagens trabalhava a duzentos metros da vítima.",
+          "Na véspera de cada pedido de dinheiro,",
+          "consultava a conta dela fora de horas,",
+          "de modo que sabia sempre quanto podia pedir."
+        ],
+        "answer": "Embora se apresentasse como engenheiro estrangeiro, o autor das mensagens trabalhava a duzentos metros da vítima. Na véspera de cada pedido de dinheiro, consultava a conta dela fora de horas, de modo que sabia sempre quanto podia pedir.",
+        "hint": "«Embora» abre con el engaño; «de modo que» cierra con la consecuencia.",
+        "explain": "Concesión (embora + conjuntivo), hecho, método y consecuencia real (de modo que + indicativo).",
+        "onFail": "Amélia coloca la primera tira: «Começa pela máscara. Depois tira-a.»",
+        "tags": [
+          "conectores",
+          "conjuntivo"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La amenaza debe constar, en estilo indirecto.",
+      "doc": {
+        "type": "Mensagem de «Marc», 19 de agosto",
+        "text": "«Se até segunda não fizer a transferência, a sua filha vai receber uma surpresa.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Pasa la amenaza a estilo indirecto.",
+        "sentence": "Ameaçou-a dizendo que, se não ___ a transferência, a filha receberia uma surpresa.",
+        "answer": "fizesse",
+        "tr": "La amenazó diciendo que, si no hacía la transferencia, la hija recibiría una sorpresa.",
+        "hint": "El futuro do conjuntivo también retrocede.",
+        "explain": "Se + futuro do conjuntivo (fizer) → se + imperfeito do conjuntivo (fizesse) cuando la amenaza se cuenta en pasado.",
+        "onFail": "Amélia escribe las dos formas, una debajo de otra: «fizer, fizesse». Tacha la primera.",
+        "tags": [
+          "discurso-indireto"
+        ],
+        "kicker": "Redacción",
+        "options": [
+          "fizesse",
+          "fizer",
+          "faz",
+          "fazia-a"
+        ],
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Agência Valadares, 20 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Teresa ha leído el borrador. Solo ha pedido que cambies una palabra: donde ponía «vítima», quiere que ponga «cliente».",
+      "headline": {
+        "answer": "O noivo da internet era o gestor de conta",
+        "tiles": [
+          "O",
+          "noivo",
+          "da",
+          "internet",
+          "era",
+          "o",
+          "gestor",
+          "de",
+          "conta"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "O gestor consultou a conta fora de horas na véspera de três mensagens.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "As transferências iam para a conta de uma terceira pessoa, que as entregava em mão.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "A cliente tinha enviado fotografias privadas.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "A titular da conta era cúmplice e ficava com metade do dinheiro.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "Há indícios de, pelo menos, mais duas vítimas.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "casa": {
+      "fr": "Só a filha, o notário e o banco sabiam da venda da casa.",
+      "es": "Solo la hija, el notario y el banco sabían de la venta de la casa."
+    },
+    "rosas": {
+      "fr": "Mandou-lhe rosas brancas sem ela lhe ter dito que gostava.",
+      "es": "Le mandó rosas blancas sin que ella le hubiera dicho que le gustaban."
+    },
+    "sandra": {
+      "fr": "A conta está em nome de Sandra Melo.",
+      "es": "La cuenta está a nombre de Sandra Melo."
+    },
+    "deposito": {
+      "fr": "«Marc» sabia de um depósito de que ela nunca falou.",
+      "es": "«Marc» sabía de un depósito del que ella nunca habló."
+    },
+    "resgate": {
+      "fr": "A 15 de abril, «Marc» perguntou pelo depósito.",
+      "es": "El 15 de abril, «Marc» preguntó por el depósito."
+    },
+    "vista": {
+      "fr": "Sabia que a casa tinha vista para o rio.",
+      "es": "Sabía que la casa tenía vistas al río."
+    },
+    "gestor": {
+      "fr": "Só o Nuno Barros consultava a conta.",
+      "es": "Solo Nuno Barros consultaba la cuenta."
+    },
+    "mula": {
+      "fr": "A Sandra levantava o dinheiro e entregava-o a um rapaz.",
+      "es": "Sandra sacaba el dinero y se lo entregaba a un chico."
+    },
+    "acessos": {
+      "fr": "A 14 de abril à noite, o Nuno consultou a conta.",
+      "es": "El 14 de abril por la noche, Nuno consultó la cuenta."
+    },
+    "mente": {
+      "fr": "O Nuno mentiu sobre os acessos fora de horas.",
+      "es": "Nuno mintió sobre los accesos fuera de horario."
+    },
+    "provas-sandra": {
+      "fr": "A Sandra guarda todas as mensagens dele.",
+      "es": "Sandra guarda todos sus mensajes."
+    },
+    "tres": {
+      "fr": "Pode haver três vítimas.",
+      "es": "Puede haber tres víctimas."
+    },
+    "confissao": {
+      "fr": "O Nuno confessou à frente da Teresa.",
+      "es": "Nuno confesó delante de Teresa."
+    }
+  },
+  "ending": {
+    "base": "El banco devuelve el dinero en seis semanas y pide que no se le nombre. Teresa cambia de banco y de cerradura. Las fotografías desaparecen con el segundo móvil, que Nuno arrojó al río y un buzo encontró por ochenta euros.",
+    "discreet": "Las fotografías no aparecen en el informe: bastaba con la amenaza. Teresa se lo cuenta a su hija ella misma, un domingo, con el portátil cerrado.",
+    "indiscreet": "La frase sobre las fotografías se filtra a un foro. Teresa deja de contestar al teléfono; quien llama es su hija, y no para dar las gracias.",
+    "rumour": "Escribiste que Sandra era cómplice. La detienen en el trabajo. Las pruebas la dejan libre al tercer día, sin empleo.",
+    "ifClue": {
+      "tres": "La de Cascais aparece la semana siguiente en la agencia. Trae a la tercera del brazo."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o noivo",
+        "el novio, el prometido"
+      ],
+      [
+        "parvo",
+        "tonto"
+      ],
+      [
+        "o gestor de conta",
+        "el gestor de cuenta"
+      ],
+      [
+        "o depósito",
+        "el depósito"
+      ],
+      [
+        "resgatar",
+        "rescatar, cancelar"
+      ],
+      [
+        "transferir",
+        "transferir"
+      ],
+      [
+        "levantar dinheiro",
+        "sacar dinero"
+      ],
+      [
+        "a chantagem",
+        "el chantaje"
+      ],
+      [
+        "ameaçar",
+        "amenazar"
+      ],
+      [
+        "o telemóvel",
+        "el móvil"
+      ],
+      [
+        "o ecrã",
+        "la pantalla"
+      ],
+      [
+        "aceder",
+        "acceder"
+      ],
+      [
+        "fora de horas",
+        "fuera de horario"
+      ],
+      [
+        "o cúmplice",
+        "el cómplice"
+      ],
+      [
+        "a rapariga",
+        "la chica"
+      ],
+      [
+        "o fato",
+        "el traje"
+      ],
+      [
+        "combinado",
+        "de acuerdo"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "mandou-me",
+      "me mandó",
+      "mandar"
+    ],
+    [
+      "vence",
+      "vence",
+      "vencer"
+    ],
+    [
+      "tivesse cuidado",
+      "tuviera cuidado",
+      "ter"
+    ],
+    [
+      "obrigou",
+      "obligó",
+      "obrigar"
+    ],
+    [
+      "quiserem",
+      "quieren",
+      "querer"
+    ],
+    [
+      "abrisse",
+      "abriera",
+      "abrir"
+    ],
+    [
+      "soubesse",
+      "supiera",
+      "saber"
+    ],
+    [
+      "prendem-me",
+      "me detienen",
+      "prender"
+    ],
+    [
+      "acedi",
+      "accedí",
+      "aceder"
+    ],
+    [
+      "havia de",
+      "habría de",
+      "haver"
+    ],
+    [
+      "apresentasse",
+      "presentara",
+      "apresentar"
+    ],
+    [
+      "receber",
+      "reciba",
+      "receber"
+    ],
+    [
+      "queixou-se",
+      "se quejó",
+      "queixar-se"
+    ]
+  ]
+}

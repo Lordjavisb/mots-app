@@ -1,0 +1,1001 @@
+{
+  "id": "pt-c4-armazem",
+  "lang": "pt",
+  "level": "B2",
+  "district": "marvila",
+  "role": "detective",
+  "title": "O armazém 14",
+  "premise": "Una nave de Marvila, a orillas del Tajo, arde de madrugada con cuatrocientas cajas de azulejos antiguos dentro. Las aseguraba la Leiloeira Avelar por tres millones de euros. Entre los escombros aparece el cuerpo del vigilante, Américo Sousa. El informe oficial habla de un cortocircuito. Su viuda contrata a la agencia con los ahorros de un entierro.",
+  "grammarTags": [
+    "passiva",
+    "conjuntivo",
+    "conectores",
+    "condicional"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s11",
+    "s12"
+  ],
+  "labels": {
+    "kicker": "Agência Valadares, relatório para o Ministério Público",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para la fiscalía?",
+    "factsHelp": "Toca para incluir o quitar. Lo leerá un abogado contrario: solo lo comprobado y lo pertinente.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora de la Agência Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "sonia": {
+      "name": "Sónia Prates",
+      "role": "Jefa de bomberos",
+      "register": "vous",
+      "voice": {
+        "rate": 1.02,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "vidal": {
+      "name": "Paulo Vidal",
+      "role": "Jefe de seguridad de la Leiloeira",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "gloria": {
+      "name": "Glória Sousa",
+      "role": "Viuda del vigilante",
+      "register": "vous",
+      "voice": {
+        "rate": 0.86,
+        "pitch": 0.98,
+        "voice": 0
+      }
+    },
+    "rodrigo": {
+      "name": "Rodrigo Avelar",
+      "role": "Director de la Leiloeira Avelar",
+      "register": "vous",
+      "voice": {
+        "rate": 0.98,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Agência Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Jueves, 8:50. En la silla de los clientes, una mujer con el bolso en las rodillas. Amélia ha servido café para tres y nadie lo ha tocado.",
+      "chapter": {
+        "title": "Dia 1 · Quinta-feira",
+        "text": "Una viuda, un sobre y una pregunta."
+      },
+      "lines": [
+        {
+          "who": "gloria",
+          "fr": "O Américo não devia estar lá. Trocaram-lhe o turno à última da hora."
+        },
+        {
+          "who": "gloria",
+          "fr": "Dizem que adormeceu a fumar. O meu marido deixou de fumar há vinte anos."
+        },
+        {
+          "who": "gloria",
+          "fr": "Não quero dinheiro. Quero que alguém me explique porque é que a porta estava trancada por fora."
+        },
+        {
+          "who": "amelia",
+          "fr": "Trancada por fora. Quem lhe disse isso?"
+        },
+        {
+          "who": "gloria",
+          "fr": "Um bombeiro. Pediu-me que não repetisse."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Que pormenor contradiz a versão oficial?",
+        "answer": "A porta ter sido trancada por fora",
+        "options": [
+          "A porta ter sido trancada por fora",
+          "O marido ter pedido para mudar de turno",
+          "O armazém não ter seguro"
+        ],
+        "hint": "¿Qué no puede explicar un cortocircuito?",
+        "explain": "Un cortocircuito no cierra puertas. «Trancada por fora»: cerrada con llave desde fuera.",
+        "onFail": "Amélia gira una llave imaginaria en el aire: «Por fora, percebes? Ele não podia sair.»",
+        "tags": [
+          "infinitivo-pessoal"
+        ],
+        "clue": "trancada",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Marvila, armazém 14",
+      "kind": "dialogue",
+      "art": "lx-armazem",
+      "intro": "Vigas negras, agua hasta los tobillos y miles de fragmentos azules y blancos. Sónia Prates camina delante, probando el suelo con una barra.",
+      "lines": [
+        {
+          "who": "sonia",
+          "fr": "O relatório oficial fala de curto-circuito. Foi escrito antes de eu entregar o meu."
+        },
+        {
+          "who": "sonia",
+          "fr": "O fogo começou em três sítios ao mesmo tempo. Se fosse um curto-circuito, teria começado num."
+        },
+        {
+          "who": "sonia",
+          "fr": "E há outra coisa. Repare nos azulejos: o barro antigo aguenta mil graus. Estes estalaram como pratos de loja."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "A porta estava mesmo trancada?",
+          "answer": "Quando chegámos, tivemos de a cortar. O cadeado estava do lado de fora.",
+          "clue": "cadeado"
+        },
+        {
+          "ask": "A que horas foi dado o alarme?",
+          "answer": "Às quatro e dez, por um pescador. O alarme do armazém não tocou: tinha sido desligado.",
+          "clue": "alarme"
+        },
+        {
+          "ask": "O que quer dizer com «pratos de loja»?",
+          "answer": "Que são modernos. Imitações. Não sou perita, mas já apaguei fogos em igrejas.",
+          "clue": "imitacoes"
+        },
+        {
+          "ask": "O armazém já tinha ardido alguma vez?",
+          "answer": "Tem graça que pergunte. Em novembro de 1989. Também houve um morto no rio, nessa semana.",
+          "clue": "ardeu"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "Se ___ um curto-circuito, o fogo teria começado num único sítio.",
+        "answer": "fosse",
+        "tr": "Si fuera un cortocircuito, el fuego habría empezado en un solo punto.",
+        "hint": "Hipótesis que la propia Sónia descarta.",
+        "explain": "Se + imperfeito do conjuntivo (fosse) para lo irreal; la principal, en condicional compuesto.",
+        "onFail": "Sónia te enseña los tres círculos negros en el suelo: «Se fosse. Mas não foi.»",
+        "tags": [
+          "condicional",
+          "conjuntivo"
+        ],
+        "options": [
+          "fosse",
+          "era",
+          "for",
+          "seria"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "cadeado",
+            "word": [
+              "o cadeado",
+              "el candado"
+            ],
+            "acts": [
+              {
+                "v": "Examinar",
+                "es": "Examinar",
+                "fr": "Fechado e deformado pelo calor. Está do lado de fora da porta.",
+                "tr": "Cerrado y deformado por el calor. Está por fuera de la puerta.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "azulejo",
+            "word": [
+              "um azulejo partido",
+              "un azulejo roto"
+            ],
+            "acts": [
+              {
+                "v": "Virar",
+                "es": "Dar la vuelta",
+                "fr": "No verso há uma marca impressa: «Made in…». O resto ardeu.",
+                "tr": "En el reverso hay una marca impresa: «Made in…». El resto se quemó."
+              }
+            ]
+          },
+          {
+            "id": "bidao",
+            "word": [
+              "o bidão",
+              "el bidón"
+            ],
+            "acts": [
+              {
+                "v": "Cheirar",
+                "es": "Oler",
+                "fr": "Vazio. Ainda cheira a gasóleo.",
+                "tr": "Vacío. Todavía huele a gasóleo."
+              }
+            ]
+          },
+          {
+            "id": "caixote",
+            "word": [
+              "os caixotes",
+              "los cajones"
+            ],
+            "acts": [
+              {
+                "v": "Contar",
+                "es": "Contar",
+                "fr": "Metade não tinha nada dentro.",
+                "tr": "La mitad no tenía nada dentro."
+              }
+            ]
+          },
+          {
+            "id": "cadeira",
+            "word": [
+              "a cadeira do guarda",
+              "la silla del vigilante"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Ao lado, um termo de café e umas palavras cruzadas por acabar.",
+                "tr": "Al lado, un termo de café y un crucigrama sin terminar."
+              }
+            ]
+          },
+          {
+            "id": "quadro",
+            "word": [
+              "o quadro elétrico",
+              "el cuadro eléctrico"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Intacto. O curto-circuito não foi aqui.",
+                "tr": "Intacto. El cortocircuito no fue aquí."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Agência Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "El segundo informe, el que nadie ha publicado, llega en un sobre sin remite.",
+      "doc": {
+        "type": "Relatório técnico dos bombeiros (não divulgado)",
+        "text": "Foram identificados três focos de incêndio independentes.\nForam encontrados vestígios de gasóleo junto a cada um deles.\nO sistema de alarme foi desligado às 3 h 22 com o código do responsável de segurança.\nA vítima foi encontrada junto à porta, com ferimentos nas mãos.\nRecomenda-se a abertura de um inquérito-crime."
+      },
+      "highlights": [
+        {
+          "text": "desligado às 3 h 22 com o código do responsável de segurança",
+          "clue": "codigo"
+        },
+        {
+          "text": "A vítima foi encontrada junto à porta, com ferimentos nas mãos.",
+          "clue": "maos"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que se conclui da posição da vítima?",
+        "answer": "Que tentou sair e não conseguiu",
+        "options": [
+          "Que tentou sair e não conseguiu",
+          "Que tentou apagar o fogo sozinha",
+          "Que adormeceu antes do incêndio"
+        ],
+        "hint": "Junto a la puerta y con heridas en las manos.",
+        "explain": "Américo estaba despierto y golpeó la puerta. No se durmió fumando.",
+        "onFail": "Amélia deja el papel boca abajo. «Não estava a dormir, não.»",
+        "tags": [
+          "passiva"
+        ],
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Sede da Leiloeira Avelar",
+      "kind": "dialogue",
+      "art": "lx-leiloeira",
+      "intro": "Mármol, orquídeas y un catálogo abierto por la página de los azulejos. Paulo Vidal, jefe de seguridad, ocupa demasiado sitio en un sillón demasiado pequeño.",
+      "lines": [
+        {
+          "who": "vidal",
+          "fr": "Uma tragédia. O Américo era como da família."
+        },
+        {
+          "who": "vidal",
+          "fr": "Quem fazia aquela noite era eu. Tive uma indisposição e pedi-lhe que me substituísse. Ainda não durmo."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale quién conocía el código de la alarma además de él.",
+        "tiles": [
+          "Além",
+          "do",
+          "senhor,",
+          "quem",
+          "conhecia",
+          "o",
+          "código",
+          "do",
+          "alarme",
+          "?",
+          "Porque",
+          "quando"
+        ],
+        "answer": "Além do senhor, quem conhecia o código do alarme?",
+        "reply": {
+          "who": "vidal",
+          "fr": "Ninguém. Quer dizer… o doutor Rodrigo também, suponho. É o dono. Mas não estou a ver onde quer chegar."
+        },
+        "wrong": [
+          {
+            "match": "Porque conhecia o código do alarme?",
+            "fr": "Porque sou o responsável de segurança. Que pergunta."
+          },
+          {
+            "match": "Além do senhor, quando conhecia o código do alarme?",
+            "fr": "Não percebi. Quer repetir, mais devagar?"
+          }
+        ],
+        "hint": "«Além do senhor» = además de usted; luego, «quem».",
+        "explain": "«Além de» + nombre abre la pregunta y no lo acusa: le pides otro nombre, y él te da el del dueño.",
+        "onFail": "Vidal se ajusta el reloj. Repites la pregunta y esta vez se le escapa un nombre.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "codigo-dois",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "A tua casa, 0 h 20",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "Un mensaje de voz de Glória Sousa. Habla muy bajo, como si alguien durmiera en la habitación de al lado.",
+      "voicemail": {
+        "who": "gloria",
+        "time": "Sexta-feira, 0 h 12",
+        "fr": "Desculpe a hora. Estive a arrumar a roupa do Américo e encontrei o caderno dele. Apontava tudo, era a mania dele. Na segunda-feira escreveu que tinham saído dois camiões do armazém, de noite, e que o senhor Vidal lhe disse que não tinha visto nada. Está sublinhado. Se ele não tivesse escrito aquilo, talvez ainda cá estivesse.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "Na segunda-feira à noite saíram dois ___ do armazém.",
+        "answer": "camiões",
+        "tr": "El lunes por la noche salieron dos camiones del almacén.",
+        "hint": "Plural irregular de camião.",
+        "explain": "Camião → camiões. Las cajas auténticas salieron del almacén antes del incendio, y Américo lo vio.",
+        "onFail": "Vuelves a ponerlo: «tinham saído dois camiões do armazém, de noite».",
+        "tags": [
+          "escuta"
+        ],
+        "accept": [
+          "camioes",
+          "caminhões"
+        ],
+        "clue": "camioes",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Agência Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Dos papeles de la misma empresa con dos días de diferencia.",
+      "chapter": {
+        "title": "Dia 2 · Sexta-feira",
+        "text": "Los números también arden."
+      },
+      "doc": {
+        "type": "Declaração à seguradora, assinada por R. Avelar",
+        "text": "No momento do incêndio encontravam-se quatrocentos caixotes de azulejos dos séculos XVII e XVIII no armazém 14. Todos tinham sido avaliados por um perito independente. Nenhum caixote saiu do armazém nos trinta dias anteriores. O prejuízo ascende a três milhões de euros."
+      },
+      "doc2": {
+        "type": "Guia de transporte, segunda-feira",
+        "text": "Origem: Lisboa, armazém 14\nDestino: Antuérpia, porto franco\nCarga: 212 caixotes, «material de construção»\nSaída: 23 h 40, dois camiões\nAutorizado por: P. Vidal"
+      },
+      "highlights": [
+        {
+          "text": "Carga: 212 caixotes, «material de construção»",
+          "clue": "guia"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de la declaración desmiente la guía de transporte?",
+        "answer": "Nenhum caixote saiu do armazém nos trinta dias anteriores.",
+        "hint": "La guía es del lunes; el incendio, de la madrugada del miércoles.",
+        "explain": "El lunes salieron 212 cajas hacia Amberes, declaradas como material de construcción. La declaración a la aseguradora es falsa.",
+        "onFail": "Amélia pone un dedo en cada papel: «Nenhum. Duzentos e doze.»",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "mentira",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Cuatro datos en la pizarra. «Três levam-nos a algum lado. Um só faz barulho.»",
+      "gate": {
+        "type": "choice",
+        "prompt": "¿Qué dato sobra en la pizarra?",
+        "answer": "O armazém tinha sido pintado no verão passado.",
+        "options": [
+          "O armazém tinha sido pintado no verão passado.",
+          "O alarme foi desligado com o código do responsável de segurança.",
+          "Duzentos e doze caixotes saíram para Antuérpia na segunda-feira.",
+          "O guarda tinha apontado a saída dos camiões no caderno."
+        ],
+        "hint": "¿Cuál no ayuda a explicar ni el fuego ni la muerte?",
+        "explain": "La pintura no explica nada. Los otros tres encajan: vaciaron el almacén de piezas auténticas, desconectaron la alarma y el testigo lo había apuntado.",
+        "onFail": "Amélia borra la línea de la pintura con el pulgar.",
+        "tags": [
+          "deducao"
+        ],
+        "style": "intruder",
+        "kicker": "El intruso",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La pizarra, otra vez vacía.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem deu a ordem?",
+            "options": [
+              "Paulo Vidal",
+              "Rodrigo Avelar",
+              "Américo Sousa"
+            ],
+            "answer": "Rodrigo Avelar"
+          },
+          {
+            "label": "Quem a executou?",
+            "options": [
+              "Um pescador",
+              "Sónia Prates",
+              "Paulo Vidal"
+            ],
+            "answer": "Paulo Vidal"
+          },
+          {
+            "label": "O que ardeu, afinal?",
+            "options": [
+              "Azulejos do século XVII",
+              "Imitações e caixotes vazios",
+              "Material de construção"
+            ],
+            "answer": "Imitações e caixotes vazios"
+          },
+          {
+            "label": "Porque trocaram o turno?",
+            "options": [
+              "Porque o Vidal estava doente",
+              "Porque o guarda tinha visto os camiões",
+              "Para poupar um salário"
+            ],
+            "answer": "Porque o guarda tinha visto os camiões"
+          }
+        ],
+        "hint": "¿Quién cobra los tres millones? ¿Quién firmó la salida de los camiones?",
+        "explain": "Avelar firma la declaración y cobra; Vidal autoriza los camiones y pone su código. Vendieron lo auténtico en Amberes, quemaron las copias y encerraron con ellas al único testigo.",
+        "onFail": "Amélia corrige con dos flechas: una para el dinero, otra para la llave.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8p"
+      }
+    },
+    {
+      "id": "s8p",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«A fraude, qualquer juiz a vê. O homicídio é que é preciso prová-lo.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "A morte do guarda não foi um acidente: alguém o fechou lá dentro sabendo o que ele tinha visto.",
+        "answer": [
+          "cadeado",
+          "camioes"
+        ],
+        "options": [
+          "cadeado",
+          "camioes",
+          "guia",
+          "ardeu",
+          "imitacoes",
+          "codigo-dois"
+        ],
+        "hint": "Una pista demuestra que no podía salir; la otra, por qué estorbaba.",
+        "explain": "El candado por fuera prueba que lo encerraron; el cuaderno prueba que había visto los camiones y que Vidal lo sabía. La guía demuestra el fraude, no la muerte.",
+        "onFail": "Amélia devuelve la guía a su carpeta: «Isso é o dinheiro. Eu perguntei pelo homem.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Sede da Leiloeira Avelar",
+      "kind": "dialogue",
+      "art": "lx-leiloeira",
+      "intro": "Rodrigo Avelar te recibe de pie, junto a un retrato de su padre. Detrás del cristal, el catálogo de la próxima subasta: Amberes, dentro de nueve días.",
+      "lines": [
+        {
+          "who": "rodrigo",
+          "fr": "O meu pai fundou esta casa com um camião e uma balança. Não vou permitir que a difamem."
+        },
+        {
+          "who": "rodrigo",
+          "fr": "Se tiver alguma prova, entregue-a. Se não tiver, a saída é por ali."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale cómo pudieron arder cajas que ya habían salido hacia Amberes.",
+        "tiles": [
+          "Como",
+          "podem",
+          "ter",
+          "ardido",
+          "caixotes",
+          "que",
+          "já",
+          "tinham",
+          "saído",
+          "para",
+          "Antuérpia",
+          "?",
+          "Porque",
+          "Quando"
+        ],
+        "answer": "Como podem ter ardido caixotes que já tinham saído para Antuérpia?",
+        "reply": {
+          "who": "rodrigo",
+          "fr": "… Quem lhe deu esse papel? Foi o Vidal, não foi? Esse homem não sabe fazer nada em silêncio. Ouça: o que eu lhe disse foi que resolvesse o assunto. Não lhe perguntei como."
+        },
+        "wrong": [
+          {
+            "match": "Porque podem ter ardido caixotes que já tinham saído para Antuérpia?",
+            "fr": "Não sei de que caixotes está a falar."
+          },
+          {
+            "match": "Quando podem ter ardido caixotes que já tinham saído para Antuérpia?",
+            "fr": "Na quarta-feira, como toda a gente sabe. Mais alguma coisa?"
+          }
+        ],
+        "hint": "Encierra la contradicción en la pregunta: «Como podem ter…».",
+        "explain": "«Como podem ter ardido…?»: infinitivo compuesto tras poder. La pregunta contiene la prueba y no admite un sí o un no.",
+        "onFail": "Avelar consulta la hora. Le pones la guía encima del catálogo y repites la pregunta.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "ordem",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Em casa da Glória Sousa",
+      "kind": "dialogue",
+      "art": "lx-sala-gloria",
+      "intro": "Una cocina pequeña, el cuaderno de Américo sobre el hule. Le cuentas lo que has averiguado antes de entregárselo a nadie.",
+      "lines": [
+        {
+          "who": "gloria",
+          "fr": "Então não estava a dormir."
+        },
+        {
+          "who": "gloria",
+          "fr": "Sabe que isso me alivia? É horrível, mas alivia. Toda a gente me dizia que a culpa tinha sido dele."
+        },
+        {
+          "who": "gloria",
+          "fr": "Quando o processo chegar ao tribunal, quero que leiam o caderno em voz alta. Com os erros de ortografia e tudo."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de Glória.",
+        "sentence": "Quando o processo ___ ao tribunal, quer que leiam o caderno.",
+        "answer": "chegar",
+        "tr": "Cuando el caso llegue al tribunal, quiere que lean el cuaderno.",
+        "hint": "Quando + futuro.",
+        "explain": "Hacia el futuro, «quando» pide futuro do conjuntivo: chegar. En español sería «llegue»; en portugués, «chegue» no vale aquí.",
+        "onFail": "Glória lo repite, marcando la fecha que aún no existe: «Quando chegar.»",
+        "tags": [
+          "futuro-conjuntivo"
+        ],
+        "options": [
+          "chegar",
+          "chega",
+          "chegue",
+          "chegasse"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Agência Valadares, 19 h",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe irá al Ministério Público. Amélia pide frases que aguanten a un abogado.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla.",
+        "tiles": [
+          "Dois dias antes do incêndio,",
+          "os azulejos autênticos foram retirados do armazém 14.",
+          "O que ardeu na madrugada de quarta-feira",
+          "foram imitações,",
+          "ao passo que o único homem que tinha visto sair os camiões",
+          "ficou trancado lá dentro."
+        ],
+        "answer": "Dois dias antes do incêndio, os azulejos autênticos foram retirados do armazém 14. O que ardeu na madrugada de quarta-feira foram imitações, ao passo que o único homem que tinha visto sair os camiões ficou trancado lá dentro.",
+        "hint": "«Ao passo que» enlaza el fuego con el hombre.",
+        "explain": "Cronología y contraste: primero la salida de las piezas, luego lo que ardió, y «ao passo que» para oponer las copias a la vida de Américo.",
+        "onFail": "Amélia mueve la última tira al final: «O homem fica para o fim. É o que têm de recordar.»",
+        "tags": [
+          "conectores"
+        ],
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La frase de Avelar es la clave, y hay que transcribirla sin un error.",
+      "doc": {
+        "type": "Os teus apontamentos",
+        "text": "Rodrigo Avelar a Paulo Vidal: «Resolva o assunto.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Pasa la orden a estilo indirecto.",
+        "sentence": "Rodrigo Avelar disse a Paulo Vidal que ___ o assunto.",
+        "answer": "resolvesse",
+        "tr": "Rodrigo Avelar le dijo a Paulo Vidal que resolviera el asunto.",
+        "hint": "Orden contada en pasado.",
+        "explain": "Imperativo → imperfeito do conjuntivo cuando el verbo introductor está en pasado: disse que resolvesse (o «disse para resolver»).",
+        "onFail": "Amélia lo lee en alto: «Que resolvesse. É uma ordem, não é uma notícia.»",
+        "tags": [
+          "discurso-indireto"
+        ],
+        "kicker": "Redacción",
+        "options": [
+          "resolvesse",
+          "resolveu",
+          "resolvia",
+          "resolver"
+        ],
+        "next": "s13"
+      }
+    },
+    {
+      "id": "s13",
+      "place": "Agência Valadares, 21 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Un informe para la fiscalía y una copia para Glória.",
+      "headline": {
+        "answer": "O guarda foi fechado no armazém antes do incêndio",
+        "tiles": [
+          "O",
+          "guarda",
+          "foi",
+          "fechado",
+          "no",
+          "armazém",
+          "antes",
+          "do",
+          "incêndio"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "O cadeado da porta estava fechado do lado de fora.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Duzentos e doze caixotes tinham saído para Antuérpia dois dias antes.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "O alarme foi desligado com o código de Paulo Vidal.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Um bombeiro revelou à viúva um dado do relatório não divulgado.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Os bombeiros receberam dinheiro para falsificar o relatório.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "O caderno da vítima regista a saída de dois camiões.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "trancada": {
+      "fr": "A porta estava trancada por fora.",
+      "es": "La puerta estaba cerrada con llave por fuera."
+    },
+    "cadeado": {
+      "fr": "O cadeado estava do lado de fora.",
+      "es": "El candado estaba por la parte de fuera."
+    },
+    "alarme": {
+      "fr": "O alarme não tocou: tinha sido desligado.",
+      "es": "La alarma no sonó: la habían desconectado."
+    },
+    "imitacoes": {
+      "fr": "Os azulejos que arderam eram imitações.",
+      "es": "Los azulejos que ardieron eran imitaciones."
+    },
+    "ardeu": {
+      "fr": "O armazém 14 já tinha ardido em novembro de 1989.",
+      "es": "El almacén 14 ya había ardido en noviembre de 1989."
+    },
+    "codigo": {
+      "fr": "O alarme foi desligado às 3 h 22 com o código da segurança.",
+      "es": "La alarma se desconectó a las 3:22 con el código de seguridad."
+    },
+    "maos": {
+      "fr": "A vítima tentou sair: tinha ferimentos nas mãos.",
+      "es": "La víctima intentó salir: tenía heridas en las manos."
+    },
+    "codigo-dois": {
+      "fr": "Só o Vidal e o Rodrigo Avelar conheciam o código.",
+      "es": "Solo Vidal y Rodrigo Avelar conocían el código."
+    },
+    "camioes": {
+      "fr": "O guarda viu sair dois camiões na segunda à noite, e o Vidal sabia-o.",
+      "es": "El vigilante vio salir dos camiones el lunes por la noche, y Vidal lo sabía."
+    },
+    "guia": {
+      "fr": "212 caixotes seguiram para Antuérpia como «material de construção».",
+      "es": "212 cajas salieron hacia Amberes como «material de construcción»."
+    },
+    "mentira": {
+      "fr": "A declaração à seguradora é falsa.",
+      "es": "La declaración a la aseguradora es falsa."
+    },
+    "ordem": {
+      "fr": "O Rodrigo Avelar disse ao Vidal que «resolvesse o assunto».",
+      "es": "Rodrigo Avelar le dijo a Vidal que «resolviera el asunto»."
+    }
+  },
+  "ending": {
+    "base": "La fiscalía bloquea la subasta de Amberes. Paulo Vidal entra en prisión preventiva; Rodrigo Avelar, no: su abogado llega antes que la policía. En la puerta del almacén 14 alguien deja un crucigrama terminado.",
+    "discreet": "No mencionaste al bombero que habló con la viuda. Sónia Prates te manda un trozo de azulejo auténtico, envuelto en papel de periódico.",
+    "indiscreet": "El informe delata al bombero que habló con Glória. Le abren un expediente, y Sónia Prates no vuelve a contestarte al teléfono.",
+    "rumour": "Acusaste a los bomberos sin pruebas y el abogado de Avelar lo agradece: su primer escrito empieza citándote.",
+    "ifClue": {
+      "ardeu": "Amélia abre un cajón que siempre está cerrado. Dentro hay un recorte de noviembre de 1989: «Jornalista da Gazeta afogado no Tejo.»"
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o armazém",
+        "el almacén"
+      ],
+      [
+        "o incêndio",
+        "el incendio"
+      ],
+      [
+        "o cadeado",
+        "el candado"
+      ],
+      [
+        "trancar",
+        "cerrar con llave"
+      ],
+      [
+        "o turno",
+        "el turno"
+      ],
+      [
+        "à última da hora",
+        "a última hora"
+      ],
+      [
+        "o curto-circuito",
+        "el cortocircuito"
+      ],
+      [
+        "o gasóleo",
+        "el gasóleo"
+      ],
+      [
+        "o caixote",
+        "el cajón, la caja"
+      ],
+      [
+        "o camião",
+        "el camión"
+      ],
+      [
+        "o perito",
+        "el perito"
+      ],
+      [
+        "o prejuízo",
+        "la pérdida, el daño"
+      ],
+      [
+        "a seguradora",
+        "la aseguradora"
+      ],
+      [
+        "o inquérito",
+        "la investigación"
+      ],
+      [
+        "aguentar",
+        "aguantar"
+      ],
+      [
+        "aliviar",
+        "aliviar"
+      ],
+      [
+        "difamar",
+        "difamar"
+      ]
+    ],
+    "tutoiement": [
+      "gloria"
+    ],
+    "notebookPage": {
+      "id": "pt4",
+      "lang": "pt",
+      "intro": "Glória te acompaña a la puerta y se acuerda de algo: «Isto estava dentro do caderno. Ele achou-o no armazém, no dia em que começou a trabalhar.» Una postal: una escalera de azulejos amarillos, verdes y rojos que sube entre casas. La letra ya la conoces.",
+      "text": "O armazém 14 já ardeu uma vez, na noite em que eu morri. — B."
+    },
+    "unlocks": [
+      "pt-c5-postal"
+    ]
+  },
+  "glossary": [
+    [
+      "trocaram-lhe",
+      "le cambiaron",
+      "trocar"
+    ],
+    [
+      "repetisse",
+      "repitiera",
+      "repetir"
+    ],
+    [
+      "estalaram",
+      "se rajaron",
+      "estalar"
+    ],
+    [
+      "aguenta",
+      "aguanta",
+      "aguentar"
+    ],
+    [
+      "substituísse",
+      "sustituyera",
+      "substituir"
+    ],
+    [
+      "encontravam-se",
+      "se encontraban",
+      "encontrar-se"
+    ],
+    [
+      "ascende",
+      "asciende",
+      "ascender"
+    ],
+    [
+      "resolvesse",
+      "resolviera",
+      "resolver"
+    ],
+    [
+      "tivesse escrito",
+      "hubiera escrito",
+      "escrever"
+    ],
+    [
+      "leiam",
+      "lean",
+      "ler"
+    ],
+    [
+      "divulgado",
+      "difundido",
+      "divulgar"
+    ],
+    [
+      "permitir",
+      "permitir",
+      "permitir"
+    ]
+  ]
+}

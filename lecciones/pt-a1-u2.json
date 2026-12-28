@@ -1,0 +1,794 @@
+{
+  "id": "pt-a1-u2",
+  "lang": "pt",
+  "level": "A1",
+  "title": "Tiempo libre y salidas",
+  "description": "El tiempo, las aficiones, el tren, el restaurante y la ropa.",
+  "region": "Sintra",
+  "theme": "montagne",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Que tempo faz?",
+      "focus": "El tiempo y las estaciones",
+      "intro": "Está calor, está frio, está sol, está vento: en Portugal el tiempo se dice sobre todo con estar. Chove (llueve), está a chover (está lloviendo), neva (nieva). Estaciones: a primavera, o verão, o outono, o inverno. Meses en minúscula: em janeiro, em agosto.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Hoje ___ muito calor.",
+          "options": [
+            "está",
+            "é",
+            "há de",
+            "tem"
+          ],
+          "answer": "está",
+          "tr": "Hoy hace mucho calor.",
+          "explain": "El tiempo se expresa con estar: está calor, está frio."
+        },
+        {
+          "type": "choice",
+          "sentence": "No inverno ___ muito no Norte.",
+          "options": [
+            "chove",
+            "chuva",
+            "chover",
+            "chovem"
+          ],
+          "answer": "chove",
+          "tr": "En invierno llueve mucho en el norte.",
+          "explain": "Chover es impersonal: solo se usa en tercera persona. A chuva es el nombre."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o verão",
+              "el verano"
+            ],
+            [
+              "o inverno",
+              "el invierno"
+            ],
+            [
+              "a chuva",
+              "la lluvia"
+            ],
+            [
+              "o vento",
+              "el viento"
+            ],
+            [
+              "a neve",
+              "la nieve"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el mes.",
+          "sentence": "O Natal é em ___.",
+          "answer": "dezembro",
+          "tr": "La Navidad es en diciembre.",
+          "explain": "Los meses van en minúscula."
+        },
+        {
+          "type": "order",
+          "answer": "Em agosto está muito calor.",
+          "tr": "En agosto hace mucho calor."
+        },
+        {
+          "type": "translate",
+          "prompt": "Hoy hace frío y viento.",
+          "answer": "Hoje está frio e vento.",
+          "accept": [
+            "hoje está frio e {está |}vento",
+            "hoje {faz|está} frio e {há|faz|está} vento"
+          ],
+          "explain": "Está frio, está vento."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon la frase en negativo.",
+          "source": "Está sol.",
+          "answer": "Não está sol.",
+          "tr": "No hace sol.",
+          "explain": "Não delante del verbo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Leva o guarda-chuva: está ___ chover.",
+          "options": [
+            "a",
+            "em",
+            "de",
+            "para"
+          ],
+          "answer": "a",
+          "tr": "Coge el paraguas: está lloviendo.",
+          "explain": "Lo que ocurre ahora: estar a + infinitivo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa con el nombre de la estación.",
+          "sentence": "Em julho estamos no ___.",
+          "answer": "verão",
+          "tr": "En julio estamos en verano.",
+          "explain": "No verão, no inverno, no outono, na primavera."
+        },
+        {
+          "type": "listen",
+          "answer": "Hoje está muito vento.",
+          "tr": "Hoy hace mucho viento."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Gostar de",
+      "focus": "Gustos y aficiones",
+      "intro": "Gostar siempre lleva de y concuerda con la persona: eu gosto de música, tu gostas de música. De se une al artículo: de + o = do, de + a = da, de + os = dos, de + as = das. Tocar un instrumento: tocar guitarra. Jugar a algo: jogar futebol, sin preposición.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Eu gosto ___ praia.",
+          "options": [
+            "da",
+            "de a",
+            "na",
+            "a"
+          ],
+          "answer": "da",
+          "tr": "Me gusta la playa.",
+          "explain": "De + a = da."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Nós ___ de cinema. (gostar)",
+          "answer": "gostamos",
+          "tr": "Nos gusta el cine.",
+          "explain": "La persona es el sujeto: nós gostamos."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ela gosta ___ cães.",
+          "options": [
+            "de",
+            "a",
+            "os",
+            "em"
+          ],
+          "answer": "de",
+          "tr": "Le gustan los perros.",
+          "explain": "En general, sin artículo: gostar de cães."
+        },
+        {
+          "type": "translate",
+          "prompt": "Me gusta mucho el fado.",
+          "answer": "Gosto muito do fado.",
+          "accept": [
+            "{eu |}gosto muito {de|do} fado"
+          ],
+          "explain": "Gostar de + o = do; hablando en general también vale de fado."
+        },
+        {
+          "type": "order",
+          "answer": "Eles jogam futebol ao domingo.",
+          "tr": "Juegan al fútbol los domingos."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ler",
+              "leer"
+            ],
+            [
+              "nadar",
+              "nadar"
+            ],
+            [
+              "dançar",
+              "bailar"
+            ],
+            [
+              "cozinhar",
+              "cocinar"
+            ],
+            [
+              "passear",
+              "pasear"
+            ]
+          ]
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pasa la pregunta a «tu».",
+          "source": "Você gosta de ler?",
+          "answer": "Tu gostas de ler?",
+          "accept": [
+            "{tu |}gostas de ler"
+          ],
+          "tr": "¿Te gusta leer?",
+          "explain": "En Portugal tu es la forma entre amigos; você puede sonar distante."
+        },
+        {
+          "type": "choice",
+          "sentence": "O Rui toca ___.",
+          "options": [
+            "guitarra",
+            "a guitarra de",
+            "na guitarra",
+            "da guitarra"
+          ],
+          "answer": "guitarra",
+          "tr": "Rui toca la guitarra.",
+          "explain": "Tocar + instrumento."
+        },
+        {
+          "type": "choice",
+          "sentence": "Não gosto ___ inverno.",
+          "options": [
+            "do",
+            "de o",
+            "no",
+            "o"
+          ],
+          "answer": "do",
+          "tr": "No me gusta el invierno.",
+          "explain": "De + o = do."
+        },
+        {
+          "type": "listen",
+          "answer": "Gostas de música portuguesa?",
+          "tr": "¿Te gusta la música portuguesa?"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Apanhar o comboio",
+      "focus": "Billetes, horarios y números",
+      "intro": "En Portugal el tren es o comboio y el autobús, o autocarro. Apanhar o comboio = coger el tren. O bilhete de ida e volta, o cais (andén), a linha (vía). Números: vinte e um, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem. 16, 17 y 19 son dezasseis, dezassete, dezanove.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Queria um bilhete de ida e ___.",
+          "options": [
+            "volta",
+            "vinda",
+            "vuelta",
+            "regresso a"
+          ],
+          "answer": "volta",
+          "tr": "Quería un billete de ida y vuelta.",
+          "explain": "Ida e volta."
+        },
+        {
+          "type": "choice",
+          "sentence": "A que horas ___ o comboio para Sintra?",
+          "options": [
+            "parte",
+            "partem",
+            "sais",
+            "vai-se"
+          ],
+          "answer": "parte",
+          "tr": "¿A qué hora sale el tren para Sintra?",
+          "explain": "Parte o sai: tercera persona."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el número en letras.",
+          "sentence": "São ___ euros. (17)",
+          "answer": "dezassete",
+          "tr": "Son diecisiete euros.",
+          "explain": "En Portugal: dezasseis, dezassete, dezanove, con a."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o comboio",
+              "el tren"
+            ],
+            [
+              "o autocarro",
+              "el autobús"
+            ],
+            [
+              "o elétrico",
+              "el tranvía"
+            ],
+            [
+              "o cais",
+              "el andén"
+            ],
+            [
+              "o atraso",
+              "el retraso"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "O comboio parte às dez e um quarto.",
+          "tr": "El tren sale a las diez y cuarto."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Cuánto cuesta el billete?",
+          "answer": "Quanto custa o bilhete?",
+          "accept": [
+            "quanto {custa|é} o bilhete"
+          ],
+          "explain": "Quanto custa…? o quanto é…?"
+        },
+        {
+          "type": "choice",
+          "sentence": "O comboio parte da linha ___. (3)",
+          "options": [
+            "três",
+            "treze",
+            "terceiro",
+            "trinta"
+          ],
+          "answer": "três",
+          "tr": "El tren sale de la vía tres.",
+          "explain": "Tres = três, con acento circunflejo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al plural.",
+          "source": "O comboio está atrasado.",
+          "answer": "Os comboios estão atrasados.",
+          "tr": "Los trenes llevan retraso.",
+          "explain": "Está pasa a estão."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eu ___ o autocarro às oito. (apanhar)",
+          "answer": "apanho",
+          "tr": "Cojo el autobús a las ocho.",
+          "explain": "Apanhar o autocarro; en Brasil se dice pegar o ônibus."
+        },
+        {
+          "type": "listen",
+          "answer": "A que horas parte o comboio?",
+          "tr": "¿A qué hora sale el tren?"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "No restaurante",
+      "focus": "Verbos en -er y en -ir",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Verbos en -er: eu como, tu comes, ele come, nós comemos, eles comem. En -ir: eu abro, tu abres, ele abre, nós abrimos, eles abrem. Pedir cambia en eu: eu peço, tu pedes. Tomar de una bebida es beber. A ementa (la carta), o prato do dia, a sobremesa (el postre), o empregado (el camarero).",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eu ___ peixe às sextas. (comer)",
+          "answer": "como",
+          "tr": "Como pescado los viernes.",
+          "explain": "Verbos en -er con eu: -o."
+        },
+        {
+          "type": "choice",
+          "sentence": "O que é que vocês ___?",
+          "options": [
+            "bebem",
+            "bebe",
+            "bebemos",
+            "bebes"
+          ],
+          "answer": "bebem",
+          "tr": "¿Qué bebéis?",
+          "explain": "Verbos en -er con vocês: -em."
+        },
+        {
+          "type": "choice",
+          "sentence": "Eu ___ o bacalhau.",
+          "options": [
+            "peço",
+            "pedo",
+            "pido",
+            "pede"
+          ],
+          "answer": "peço",
+          "tr": "Yo pido el bacalao.",
+          "explain": "Pedir es irregular en la primera persona: eu peço."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a ementa",
+              "la carta"
+            ],
+            [
+              "o garfo",
+              "el tenedor"
+            ],
+            [
+              "a colher",
+              "la cuchara"
+            ],
+            [
+              "o copo",
+              "el vaso"
+            ],
+            [
+              "a sobremesa",
+              "el postre"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Para mim, a sopa e o peixe grelhado.",
+          "tr": "Para mí, la sopa y el pescado a la plancha."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Qué hay de postre?",
+          "answer": "O que há de sobremesa?",
+          "accept": [
+            "{o que|que} {há|têm|tem} {de|para} sobremesa",
+            "o que é que {há|têm} {de|para} sobremesa"
+          ],
+          "explain": "Falso amigo: a sobremesa es el postre, no la charla de después."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "O restaurante ___ ao meio-dia. (abrir)",
+          "answer": "abre",
+          "tr": "El restaurante abre a mediodía.",
+          "explain": "Verbos en -ir con ele: -e."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon la frase en negativo.",
+          "source": "Eu bebo vinho.",
+          "answer": "Eu não bebo vinho.",
+          "tr": "No bebo vino.",
+          "explain": "Não + verbo."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ um copo de água, se faz favor?",
+          "options": [
+            "Pode trazer",
+            "Podes traz",
+            "Pode traz",
+            "Trazer"
+          ],
+          "answer": "Pode trazer",
+          "tr": "¿Puede traer un vaso de agua, por favor?",
+          "explain": "Poder + infinitivo: pode trazer."
+        },
+        {
+          "type": "listen",
+          "answer": "Queria ver a ementa, se faz favor.",
+          "tr": "Quería ver la carta, por favor."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "As roupas",
+      "focus": "Colores y este, esse, aquele",
+      "intro": "Los demostrativos funcionan como en español: este (aquí), esse (ahí), aquele (allí); en femenino esta, essa, aquela; y para cosas sin nombre, isto, isso, aquilo. Se unen a em y de: neste, nesse, naquele, deste, dessa. Colores: vermelho, azul, amarelo, verde, preto, branco. Cor de laranja y cor-de-rosa no cambian.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ camisa aqui é muito cara.",
+          "options": [
+            "Esta",
+            "Este",
+            "Isto",
+            "Aquela"
+          ],
+          "answer": "Esta",
+          "tr": "Esta camisa de aquí es muy cara.",
+          "explain": "Camisa es femenino y está cerca: esta."
+        },
+        {
+          "type": "choice",
+          "sentence": "O que é ___?",
+          "options": [
+            "isto",
+            "este",
+            "esta",
+            "estes"
+          ],
+          "answer": "isto",
+          "tr": "¿Qué es esto?",
+          "explain": "Para algo sin nombre: isto, isso, aquilo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a camisola",
+              "el jersey"
+            ],
+            [
+              "as calças",
+              "los pantalones"
+            ],
+            [
+              "os sapatos",
+              "los zapatos"
+            ],
+            [
+              "o vestido",
+              "el vestido"
+            ],
+            [
+              "o casaco",
+              "la chaqueta, el abrigo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Concuerda el adjetivo.",
+          "sentence": "Tenho uma saia ___. (preto)",
+          "answer": "preta",
+          "tr": "Tengo una falda negra.",
+          "explain": "Saia es femenino: preta."
+        },
+        {
+          "type": "order",
+          "answer": "Aqueles sapatos são muito bonitos.",
+          "tr": "Aquellos zapatos son muy bonitos."
+        },
+        {
+          "type": "translate",
+          "prompt": "Este vestido es demasiado caro.",
+          "answer": "Este vestido é demasiado caro.",
+          "accept": [
+            "este vestido é {demasiado|muito} caro"
+          ],
+          "explain": "Demasiado no cambia ante un adjetivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "As calças são ___.",
+          "options": [
+            "azuis",
+            "azul",
+            "azules",
+            "azulas"
+          ],
+          "answer": "azuis",
+          "tr": "Los pantalones son azules.",
+          "explain": "Los acabados en -ul hacen el plural en -uis: azul, azuis."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe em + este en una sola palabra.",
+          "sentence": "___ loja há saldos. (en esta)",
+          "answer": "Nesta",
+          "tr": "En esta tienda hay rebajas.",
+          "explain": "Em + esta = nesta."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al plural.",
+          "source": "Esse casaco é verde.",
+          "answer": "Esses casacos são verdes.",
+          "tr": "Esos abrigos son verdes.",
+          "explain": "Esse, esses; verde, verdes."
+        },
+        {
+          "type": "listen",
+          "answer": "Quanto custam estes sapatos?",
+          "tr": "¿Cuánto cuestan estos zapatos?"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Este fim de semana",
+      "focus": "Querer, poder y ter de",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Querer: quero, queres, quer, queremos, querem. Poder: posso, podes, pode, podemos, podem. La obligación se dice con ter de + infinitivo: tenho de trabalhar. Dever expresa consejo o probabilidad. Para proponer un plan: vamos ao cinema?, que tal um café?",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eu não ___ sair hoje. (poder)",
+          "answer": "posso",
+          "tr": "Hoy no puedo salir.",
+          "explain": "Poder es irregular en eu: posso."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ela ___ ir à praia.",
+          "options": [
+            "quer",
+            "quere",
+            "quero",
+            "queres"
+          ],
+          "answer": "quer",
+          "tr": "Quiere ir a la playa.",
+          "explain": "Querer con ela: quer, sin -e final."
+        },
+        {
+          "type": "choice",
+          "sentence": "Tenho ___ trabalhar no sábado.",
+          "options": [
+            "de",
+            "a",
+            "por",
+            "em"
+          ],
+          "answer": "de",
+          "tr": "Tengo que trabajar el sábado.",
+          "explain": "Ter de + infinitivo = tener que."
+        },
+        {
+          "type": "translate",
+          "prompt": "Tengo que llamar a mi madre.",
+          "answer": "Tenho de ligar à minha mãe.",
+          "accept": [
+            "{eu |}tenho {de|que} {ligar|telefonar} {à|para a} minha mãe"
+          ],
+          "explain": "Llamar por teléfono = ligar o telefonar, con a."
+        },
+        {
+          "type": "order",
+          "answer": "Queres jantar comigo no sábado?",
+          "tr": "¿Quieres cenar conmigo el sábado?"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "amanhã",
+              "mañana"
+            ],
+            [
+              "hoje",
+              "hoy"
+            ],
+            [
+              "ontem",
+              "ayer"
+            ],
+            [
+              "depois",
+              "después"
+            ],
+            [
+              "cedo",
+              "temprano"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Nós ___ ficar em casa. (querer)",
+          "answer": "queremos",
+          "tr": "Queremos quedarnos en casa.",
+          "explain": "Ficar em casa = quedarse en casa."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a «vocês».",
+          "source": "Tu podes vir connosco?",
+          "answer": "Vocês podem vir connosco?",
+          "tr": "¿Podéis venir con nosotros?",
+          "explain": "Connosco = con nosotros; se escribe en una sola palabra."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ tal um passeio em Sintra?",
+          "options": [
+            "Que",
+            "O que",
+            "Qual",
+            "Como"
+          ],
+          "answer": "Que",
+          "tr": "¿Qué tal un paseo por Sintra?",
+          "explain": "Que tal + nombre sirve para proponer."
+        },
+        {
+          "type": "listen",
+          "answer": "Não posso, tenho de estudar.",
+          "tr": "No puedo, tengo que estudiar."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: Um sábado em Sintra",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "No sábado, o Tiago e a Rita vão a Sintra. Apanham o comboio no Rossio às nove e meia. A viagem demora quarenta minutos. Em Sintra está frio e há nevoeiro, mas não chove. Primeiro, visitam o palácio; depois, comem travesseiros numa pastelaria antiga. A Rita gosta muito do jardim. O Tiago está cansado e quer voltar cedo, porque no domingo tem de trabalhar. Compram dois bilhetes para o comboio das cinco.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cómo van a Sintra?",
+          "options": [
+            "En tren, desde Rossio",
+            "En coche",
+            "En autobús",
+            "A pie"
+          ],
+          "answer": "En tren, desde Rossio"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuánto dura el viaje?",
+          "options": [
+            "Cuarenta minutos",
+            "Una hora",
+            "Media hora",
+            "Catorce minutos"
+          ],
+          "answer": "Cuarenta minutos"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué tiempo hace?",
+          "options": [
+            "Hace frío y hay niebla",
+            "Llueve mucho",
+            "Hace sol y calor",
+            "Nieva"
+          ],
+          "answer": "Hace frío y hay niebla",
+          "explain": "Nevoeiro = niebla."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué son los «travesseiros» en este texto?",
+          "options": [
+            "Un dulce",
+            "Una almohada",
+            "Un jardín",
+            "Un billete"
+          ],
+          "answer": "Un dulce",
+          "explain": "Travesseiro es también almohada, pero aquí es el dulce típico de Sintra: los comen en una pastelería."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué quiere volver pronto Tiago?",
+          "options": [
+            "Porque el domingo trabaja",
+            "Porque llueve",
+            "Porque no le gusta el palacio",
+            "Porque pierde el tren"
+          ],
+          "answer": "Porque el domingo trabaja"
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "No domingo, o Tiago tem ___ trabalhar.",
+          "answer": "de",
+          "accept": [
+            "que"
+          ],
+          "tr": "El domingo Tiago tiene que trabajar.",
+          "explain": "Ter de + infinitivo."
+        }
+      ]
+    }
+  ]
+}

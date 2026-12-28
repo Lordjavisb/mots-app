@@ -1,0 +1,806 @@
+{
+  "id": "pt-c1-u2",
+  "lang": "pt",
+  "level": "C1",
+  "title": "Registro y variedades",
+  "description": "El orden de la frase, Portugal y Brasil, niveles de lengua, tiempos compuestos, rumor y refranes.",
+  "region": "Douro",
+  "theme": "vignes",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "A ordem da frase",
+      "focus": "Inversión y énfasis por posición",
+      "intro": "En la lengua cuidada, el sujeto pospuesto presenta información nueva: faltam provas; chegou uma carta. Inversión tras incisos: —Não sei —respondeu ela. Con adverbios iniciales: aqui jaz, assim se fez. Gerundio y participio absolutos: terminada a reunião, saiu; chegado o momento. Anteposición: disso não falo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ a reunião, todos saíram em silêncio.",
+          "options": [
+            "Terminada",
+            "Terminado",
+            "Terminando-se a",
+            "Terminar"
+          ],
+          "answer": "Terminada",
+          "tr": "Terminada la reunión, todos salieron en silencio.",
+          "explain": "El participio absoluto concuerda con a reunião."
+        },
+        {
+          "type": "choice",
+          "sentence": "«Não sei», ___.",
+          "options": [
+            "respondeu ela",
+            "ela respondeu a",
+            "respondeu-lhe que",
+            "a respondeu"
+          ],
+          "answer": "respondeu ela",
+          "tr": "«No lo sé», respondió ella.",
+          "explain": "En el inciso, verbo + sujeto."
+        },
+        {
+          "type": "order",
+          "answer": "Faltam duas páginas no processo.",
+          "tr": "Faltan dos páginas en el expediente."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Empieza por el participio.",
+          "source": "Depois de assinar o contrato, viajou.",
+          "answer": "Assinado o contrato, viajou.",
+          "tr": "Firmado el contrato, viajó.",
+          "explain": "Participio concordado + nombre."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "___ o momento, ninguém falou. (chegar)",
+          "answer": "Chegado",
+          "tr": "Llegado el momento, nadie habló.",
+          "explain": "Concuerda con o momento."
+        },
+        {
+          "type": "choice",
+          "sentence": "Assim ___ fez a fortuna da família.",
+          "options": [
+            "se",
+            "lhe",
+            "que",
+            "o que"
+          ],
+          "answer": "se",
+          "tr": "Así se hizo la fortuna de la familia.",
+          "explain": "Assim atrae el pronombre delante."
+        },
+        {
+          "type": "translate",
+          "prompt": "De eso no hablo.",
+          "answer": "Disso não falo.",
+          "accept": [
+            "{disso|sobre isso} {eu |}não falo"
+          ],
+          "explain": "El complemento va delante para darle relieve."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o processo",
+              "el expediente, el proceso"
+            ],
+            [
+              "doravante",
+              "de aquí en adelante"
+            ],
+            [
+              "outrora",
+              "antaño"
+            ],
+            [
+              "porventura",
+              "por ventura, acaso"
+            ],
+            [
+              "quiçá",
+              "quizá"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "Raras vezes ___ tanta gente nesta quinta.",
+          "options": [
+            "se viu",
+            "viu-se",
+            "ser vista",
+            "vira-se-á"
+          ],
+          "answer": "se viu",
+          "tr": "Raras veces se ha visto a tanta gente en esta finca.",
+          "explain": "La expresión negativa inicial atrae el pronombre."
+        },
+        {
+          "type": "listen",
+          "answer": "Dito isto, passemos ao ponto seguinte.",
+          "tr": "Dicho esto, pasemos al punto siguiente."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Portugal e Brasil",
+      "focus": "Dos normas, una lengua",
+      "intro": "En Brasil: você como trato normal; estou fazendo (no estou a fazer); pronombre delante, incluso al inicio (me chamo Ana); ter por haver (tem gente); a gente por nós. Léxico: trem / comboio, ônibus / autocarro, café da manhã / pequeno-almoço, celular / telemóvel, banheiro / casa de banho, geladeira / frigorífico. En Portugal se reducen las vocales átonas; en Brasil, d y t ante i suenan casi «dyi», «chi».",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cuál de estas frases es de Brasil?",
+          "options": [
+            "Estou esperando o ônibus.",
+            "Estou à espera do autocarro.",
+            "Estou a esperar o autocarro.",
+            "Fico à espera do autocarro."
+          ],
+          "answer": "Estou esperando o ônibus.",
+          "explain": "Estar + gerundio y ônibus son brasileños."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o trem",
+              "o comboio"
+            ],
+            [
+              "o celular",
+              "o telemóvel"
+            ],
+            [
+              "o café da manhã",
+              "o pequeno-almoço"
+            ],
+            [
+              "o banheiro",
+              "a casa de banho"
+            ],
+            [
+              "a geladeira",
+              "o frigorífico"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "En Lisboa: «Chamo-me Rui.» En Río: «___ Rui.»",
+          "options": [
+            "Me chamo",
+            "Chamo-se",
+            "Chamei-me",
+            "Me chama"
+          ],
+          "answer": "Me chamo",
+          "tr": "«Me llamo Rui».",
+          "explain": "En Brasil el pronombre puede abrir la frase."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a la norma de Portugal.",
+          "source": "Você está falando no celular?",
+          "answer": "Estás a falar ao telemóvel?",
+          "accept": [
+            "{tu |}estás a falar {ao|no} telemóvel",
+            "{você |o senhor |}está a falar {ao|no} telemóvel"
+          ],
+          "tr": "¿Estás hablando por el móvil?",
+          "explain": "Estar a + infinitivo; telemóvel."
+        },
+        {
+          "type": "choice",
+          "sentence": "En Río preguntan: «___ um banheiro aqui?»",
+          "options": [
+            "Tem",
+            "Há-se",
+            "Está",
+            "Fica-se"
+          ],
+          "answer": "Tem",
+          "tr": "«¿Hay un baño aquí?»",
+          "explain": "En Brasil, ter sustituye a haver al hablar."
+        },
+        {
+          "type": "order",
+          "answer": "A gente pegou o ônibus errado.",
+          "tr": "Cogimos el autobús equivocado (Brasil)."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Dónde puedo coger el tren? (Portugal)",
+          "answer": "Onde posso apanhar o comboio?",
+          "accept": [
+            "onde {é que |}{eu |}posso apanhar o comboio"
+          ],
+          "explain": "En Brasil: onde posso pegar o trem?"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Rapariga» es…",
+          "options": [
+            "Chica en Portugal, pero ofensivo en partes de Brasil",
+            "Ofensivo en los dos países",
+            "Una prenda de ropa",
+            "Un tipo de baile"
+          ],
+          "answer": "Chica en Portugal, pero ofensivo en partes de Brasil",
+          "explain": "En Brasil se dice moça o garota."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "En Brasil: estou trabalhando. En Portugal: estou ___ trabalhar.",
+          "answer": "a",
+          "tr": "Estoy trabajando.",
+          "explain": "Estar a + infinitivo."
+        },
+        {
+          "type": "listen",
+          "answer": "Você quer tomar café da manhã com a gente?",
+          "tr": "¿Quieres desayunar con nosotros? (Brasil)"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Níveis de língua",
+      "focus": "Coloquial, corriente y cuidado",
+      "intro": "Coloquial: fixe (guay), malta (la gente, la peña), gajo (tío), bué (mucho), giro (mono, chulo), chatear (dar la lata), massa (pasta, dinero), tá (está), pá (muletilla). Corriente: pessoal, homem, muito. Cuidado: numerário, indivíduo, porventura. El contexto decide: una declaración policial no dice gajo; un amigo no dice o indivíduo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es la versión más formal?",
+          "options": [
+            "O indivíduo ausentou-se do local.",
+            "O homem saiu dali.",
+            "O gajo pirou-se.",
+            "O tipo foi-se embora."
+          ],
+          "answer": "O indivíduo ausentou-se do local.",
+          "explain": "Indivíduo, ausentar-se y local son de registro formal."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "fixe",
+              "guay"
+            ],
+            [
+              "o gajo",
+              "el tío"
+            ],
+            [
+              "a malta",
+              "la peña"
+            ],
+            [
+              "a massa",
+              "la pasta (dinero)"
+            ],
+            [
+              "giro",
+              "chulo, mono"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "Pá, esta música é mesmo ___!",
+          "options": [
+            "fixe",
+            "aprazível",
+            "vigente",
+            "exígua"
+          ],
+          "answer": "fixe",
+          "tr": "¡Tío, esta música mola mucho!",
+          "explain": "Pá y mesmo piden un adjetivo coloquial."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente.",
+          "source": "O gajo tem bué da massa.",
+          "answer": "O homem tem muito dinheiro.",
+          "tr": "El hombre tiene mucho dinero.",
+          "explain": "Gajo → homem; bué da → muito; massa → dinheiro."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "«Não me ___!» = no me des la lata. (chatear)",
+          "answer": "chateies",
+          "tr": "«¡No me des la lata!»",
+          "explain": "Imperativo negativo con tu: não me chateies."
+        },
+        {
+          "type": "choice",
+          "sentence": "Numa ata de tribunal escreve-se «a testemunha ___».",
+          "options": [
+            "declarou",
+            "bufou",
+            "mandou vir",
+            "disse tipo"
+          ],
+          "answer": "declarou",
+          "tr": "En un acta judicial se escribe «el testigo declaró».",
+          "explain": "Declarar es neutro y formal; bufar es «chivarse»."
+        },
+        {
+          "type": "order",
+          "answer": "A malta combinou ir jantar fora.",
+          "tr": "La peña ha quedado para cenar fuera."
+        },
+        {
+          "type": "translate",
+          "prompt": "¡Qué vestido tan mono! (coloquial)",
+          "answer": "Que vestido tão giro!",
+          "accept": [
+            "que vestido {tão |mais |}giro"
+          ],
+          "explain": "Giro = mono, chulo; en Brasil no se usa."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Dar uma vista de olhos» es…",
+          "options": [
+            "Echar un vistazo",
+            "Dar un susto",
+            "Llorar",
+            "Vigilar"
+          ],
+          "answer": "Echar un vistazo",
+          "explain": "Registro corriente."
+        },
+        {
+          "type": "listen",
+          "answer": "Deixa-te de tretas e diz-me a verdade.",
+          "tr": "Déjate de cuentos y dime la verdad."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Quando tiveres lido",
+      "focus": "Los tiempos compuestos del conjuntivo",
+      "tags": [
+        "conj",
+        "subj"
+      ],
+      "intro": "Presente de haver no: ter + participio. Tenha feito (haya hecho): espero que tenha chegado. Tivesse feito (hubiera hecho). Futuro composto: tiver feito, para lo que estará acabado antes de otro hecho futuro: quando tiveres lido o processo, falamos. Infinitivo personal compuesto: por termos chegado tarde.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Espero que ela já ___ recebido a carta.",
+          "options": [
+            "tenha",
+            "tem",
+            "tiver",
+            "teria"
+          ],
+          "answer": "tenha",
+          "tr": "Espero que ya haya recibido la carta.",
+          "explain": "Tenha + participio."
+        },
+        {
+          "type": "choice",
+          "sentence": "Quando ___ acabado, chama-me.",
+          "options": [
+            "tiveres",
+            "tenhas",
+            "tens",
+            "terias"
+          ],
+          "answer": "tiveres",
+          "tr": "Cuando hayas terminado, llámame.",
+          "explain": "Futuro do conjuntivo composto."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Agiu como se nada ___ acontecido. (ter)",
+          "answer": "tivesse",
+          "tr": "Actuó como si nada hubiera pasado.",
+          "explain": "Como se + tivesse + participio."
+        },
+        {
+          "type": "order",
+          "answer": "Duvido que tenham lido o contrato todo.",
+          "tr": "Dudo que hayan leído todo el contrato."
+        },
+        {
+          "type": "choice",
+          "sentence": "Foram multados por ___ estacionado mal.",
+          "options": [
+            "terem",
+            "terão",
+            "tenham",
+            "tiverem"
+          ],
+          "answer": "terem",
+          "tr": "Los multaron por haber aparcado mal.",
+          "explain": "Infinitivo personal compuesto."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Transforma con «lamento que».",
+          "source": "Perdeste o comboio.",
+          "answer": "Lamento que tenhas perdido o comboio.",
+          "tr": "Lamento que hayas perdido el tren.",
+          "explain": "Pasado visto desde el presente: tenhas perdido."
+        },
+        {
+          "type": "translate",
+          "prompt": "Si ya han salido, vuelve a casa.",
+          "answer": "Se já tiverem saído, volta para casa.",
+          "accept": [
+            "se {eles |}já tiverem saído volta {para|a} casa"
+          ],
+          "explain": "Hipótesis abierta sobre algo ya acabado: tiverem saído."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "tenha dito",
+              "haya dicho"
+            ],
+            [
+              "tivesse visto",
+              "hubiera visto"
+            ],
+            [
+              "tiver feito",
+              "haya hecho (futuro)"
+            ],
+            [
+              "ter sido",
+              "haber sido"
+            ],
+            [
+              "terem vindo",
+              "que hayan venido"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Não creio que ele ___ sido honesto connosco. (ter)",
+          "answer": "tenha",
+          "tr": "No creo que haya sido honesto con nosotros.",
+          "explain": "Opinión negada sobre el pasado."
+        },
+        {
+          "type": "listen",
+          "answer": "Só acredito quando tiver visto o documento.",
+          "tr": "Solo lo creeré cuando haya visto el documento."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Terá fugido",
+      "focus": "El futuro y el condicional de la información no confirmada",
+      "tags": [
+        "conj"
+      ],
+      "intro": "En prensa, el futuro perfecto marca que algo no está confirmado: o suspeito terá fugido para o Brasil (habría huido). Con condicional: segundo a mesma fonte, haveria outra testemunha. Otras marcas: alegado, presumível, ao que tudo indica, segundo fonte policial. El español usa el condicional; el portugués de Portugal prefiere el futuro.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Segundo a polícia, o suspeito ___ fugido de barco.",
+          "options": [
+            "terá",
+            "tenha",
+            "tivesse",
+            "tem"
+          ],
+          "answer": "terá",
+          "tr": "Según la policía, el sospechoso habría huido en barco.",
+          "explain": "Terá + participio: información no confirmada."
+        },
+        {
+          "type": "choice",
+          "sentence": "O ___ autor do crime foi ouvido ontem.",
+          "options": [
+            "alegado",
+            "alegre",
+            "aludido-se",
+            "alegante"
+          ],
+          "answer": "alegado",
+          "tr": "El presunto autor del delito declaró ayer.",
+          "explain": "Alegado = presunto."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "As duas empresas ___ assinado um acordo secreto. (ter, no confirmado)",
+          "answer": "terão",
+          "tr": "Las dos empresas habrían firmado un acuerdo secreto.",
+          "explain": "Terão + participio."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Marca que la información no está confirmada.",
+          "source": "O diretor recebeu dinheiro.",
+          "answer": "O diretor terá recebido dinheiro.",
+          "tr": "El director habría recibido dinero.",
+          "explain": "Recebeu → terá recebido."
+        },
+        {
+          "type": "order",
+          "answer": "Ao que tudo indica, o incêndio foi provocado.",
+          "tr": "Todo apunta a que el incendio fue provocado."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o alegado",
+              "el presunto"
+            ],
+            [
+              "a fonte",
+              "la fuente"
+            ],
+            [
+              "o boato",
+              "el rumor"
+            ],
+            [
+              "desmentir",
+              "desmentir"
+            ],
+            [
+              "apurar",
+              "averiguar"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Habría huido a Brasil.",
+          "answer": "Terá fugido para o Brasil.",
+          "accept": [
+            "{ele |ela |}{terá|teria} fugido {para|ao} {o |}brasil"
+          ],
+          "explain": "Terá fugido es la fórmula de la prensa portuguesa."
+        },
+        {
+          "type": "choice",
+          "prompt": "«A vítima terá sido envenenada» significa que…",
+          "options": [
+            "Es probable, pero no está confirmado",
+            "Está confirmado",
+            "Ocurrirá mañana",
+            "Es falso"
+          ],
+          "answer": "Es probable, pero no está confirmado",
+          "explain": "El futuro compuesto toma distancia."
+        },
+        {
+          "type": "choice",
+          "sentence": "A empresa ___ as acusações.",
+          "options": [
+            "desmentiu",
+            "desmentou",
+            "mentiu a",
+            "desmintiu"
+          ],
+          "answer": "desmentiu",
+          "tr": "La empresa desmintió las acusaciones.",
+          "explain": "Desmentir: desmentiu, regular en pasado."
+        },
+        {
+          "type": "listen",
+          "answer": "Segundo fonte próxima, haveria uma segunda carta.",
+          "tr": "Según una fuente cercana, habría una segunda carta."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Provérbios",
+      "focus": "Refranes y sabiduría popular",
+      "intro": "Quem não arrisca não petisca (quien no arriesga no gana). Devagar se vai ao longe (despacito se llega lejos). Mais vale um pássaro na mão do que dois a voar. Água mole em pedra dura tanto bate até que fura (la gota horada la piedra). Quem cala consente. Longe da vista, longe do coração. Deus escreve direito por linhas tortas.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Quem não arrisca não ___.",
+          "options": [
+            "petisca",
+            "pesca",
+            "arisca",
+            "ganha nada"
+          ],
+          "answer": "petisca",
+          "tr": "Quien no arriesga no gana.",
+          "explain": "Petiscar = picar, tapear."
+        },
+        {
+          "type": "choice",
+          "sentence": "Água mole em pedra dura tanto bate até que ___.",
+          "options": [
+            "fura",
+            "dura",
+            "cura",
+            "seca"
+          ],
+          "answer": "fura",
+          "tr": "La constancia todo lo consigue.",
+          "explain": "Furar = agujerear."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "quem cala consente",
+              "quien calla otorga"
+            ],
+            [
+              "devagar se vai ao longe",
+              "despacito se llega lejos"
+            ],
+            [
+              "gato escaldado de água fria tem medo",
+              "gato escaldado del agua fría huye"
+            ],
+            [
+              "em terra de cegos quem tem um olho é rei",
+              "en el país de los ciegos el tuerto es rey"
+            ],
+            [
+              "cão que ladra não morde",
+              "perro ladrador, poco mordedor"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Mais vale tarde do que nunca.",
+          "tr": "Más vale tarde que nunca."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "Longe da vista, longe do ___.",
+          "answer": "coração",
+          "tr": "Ojos que no ven, corazón que no siente.",
+          "explain": "El refrán portugués habla de distancia."
+        },
+        {
+          "type": "choice",
+          "prompt": "Te dicen «Quem vê caras não vê corações». ¿Qué te advierten?",
+          "options": [
+            "Que las apariencias engañan",
+            "Que alguien está enamorado",
+            "Que mires a la cara",
+            "Que no hay prisa"
+          ],
+          "answer": "Que las apariencias engañan",
+          "explain": "Equivale a «las apariencias engañan»."
+        },
+        {
+          "type": "translate",
+          "prompt": "Perro ladrador, poco mordedor.",
+          "answer": "Cão que ladra não morde.",
+          "explain": "Ladrar y morder: ladra, morde."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Completa el refrán que resume la situación.",
+          "source": "Ele ficou calado perante a acusação. Quem cala…",
+          "answer": "Quem cala consente.",
+          "accept": [
+            "consente"
+          ],
+          "tr": "Quien calla otorga.",
+          "explain": "Consentir: consente."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ escreve direito por linhas tortas.",
+          "options": [
+            "Deus",
+            "O diabo",
+            "O tempo",
+            "Ninguém"
+          ],
+          "answer": "Deus",
+          "tr": "Dios escribe derecho con renglones torcidos.",
+          "explain": "Refrán idéntico al español."
+        },
+        {
+          "type": "listen",
+          "answer": "Devagar se vai ao longe.",
+          "tr": "Despacito se llega lejos."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: Uma carta do Rio",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee la carta con calma. Quien la escribe es un portugués que vive en Río: fíjate en cómo mezcla las dos normas. La tienes disponible en cada pregunta y puedes escucharla en voz alta.",
+      "passage": "Meu caro Henrique: quando tiveres lido esta carta até ao fim, perceberás por que demorei tanto a escrevê-la. Cheguei ao Rio há onze anos e ainda há quem me pergunte, no elevador, se sou «lá da terrinha». Aprendi a dizer trem, ônibus e café da manhã; mas quando me zango, dizem-me, volto a comer as vogais. Moro em Santa Teresa, num sobrado com vista para a baía. De manhã, o bonde passa por baixo da janela e, por um segundo, julgo que é o vinte e oito. Terão dito, em Lisboa, que fugi por dinheiro. Não desmintas nada: quem cala consente, e a mim convém-me esse silêncio. Tivesse eu ficado, e não haveria carta nenhuma. Um abraço do teu amigo, que aqui tem outro nome.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Desde cuándo vive en Río el autor?",
+          "options": [
+            "Desde hace once años",
+            "Desde hace un año",
+            "Acaba de llegar",
+            "Nació allí"
+          ],
+          "answer": "Desde hace once años"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Volto a comer as vogais» quiere decir que…",
+          "options": [
+            "Recupera el acento de Portugal",
+            "Le entra hambre",
+            "Habla más despacio",
+            "Olvida las palabras"
+          ],
+          "answer": "Recupera el acento de Portugal",
+          "explain": "En Portugal las vocales átonas casi desaparecen."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué confunde el «bonde» con «o vinte e oito»?",
+          "options": [
+            "Porque le recuerda al tranvía 28 de Lisboa",
+            "Porque pasa a las 28",
+            "Porque es el mismo tren",
+            "Porque tiene 28 años"
+          ],
+          "answer": "Porque le recuerda al tranvía 28 de Lisboa",
+          "explain": "O bonde = el tranvía, en Brasil."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Terão dito que fugi por dinheiro» expresa…",
+          "options": [
+            "Una suposición sobre lo que se dice",
+            "Un hecho comprobado",
+            "Una orden",
+            "Un deseo"
+          ],
+          "answer": "Una suposición sobre lo que se dice"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué se deduce del final?",
+          "options": [
+            "Que se fue porque corría peligro y vive con otra identidad",
+            "Que quiere volver pronto",
+            "Que Henrique lo denunció",
+            "Que hizo fortuna"
+          ],
+          "answer": "Que se fue porque corría peligro y vive con otra identidad",
+          "explain": "Tivesse eu ficado = si me hubiera quedado."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Quando ___ lido a carta, perceberás. (ter, tu)",
+          "answer": "tiveres",
+          "tr": "Cuando hayas leído la carta, lo entenderás.",
+          "explain": "Futuro do conjuntivo composto."
+        }
+      ]
+    }
+  ]
+}

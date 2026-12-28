@@ -1,0 +1,742 @@
+{
+  "id": "pt-d2-noiva",
+  "lang": "pt",
+  "level": "A2",
+  "district": "graca",
+  "role": "periodista",
+  "title": "A noiva da Feira da Ladra",
+  "premise": "Nélson compró un vestido de novia en la Feira da Ladra, el rastro de Lisboa, para un reportaje. En el dobladillo había una carta cosida, sin abrir, fechada el 24 de abril de 1974. ¿Quién era la novia, y por qué no la leyó nunca?",
+  "grammarTags": [
+    "imperfeito",
+    "perfeito",
+    "pronomes"
+  ],
+  "start": "s1",
+  "helper": "Nélson",
+  "labels": {
+    "kicker": "Gazeta das Colinas",
+    "headline": "Titular",
+    "facts": "¿Qué frases entran en la noticia?",
+    "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+    "button": "Publicar",
+    "done": "Publicado",
+    "published": "Tu noticia"
+  },
+  "characters": {
+    "nelson": {
+      "name": "Nélson Tavares",
+      "role": "Fotógrafo de la Gazeta",
+      "register": "tu",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 0.95,
+        "voice": 1
+      }
+    },
+    "zeferino": {
+      "name": "Zeferino",
+      "role": "Vendedor de la feria",
+      "register": "vous",
+      "voice": {
+        "rate": 1.12,
+        "pitch": 0.88,
+        "voice": 1
+      }
+    },
+    "madalena": {
+      "name": "Madalena Couto",
+      "role": "Modista jubilada",
+      "register": "vous",
+      "voice": {
+        "rate": 0.88,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "duarte": {
+      "name": "Duarte Couto",
+      "role": "Sobrino de Madalena",
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "A redação",
+      "kind": "dialogue",
+      "art": "lx-redacao",
+      "intro": "Sábado, 11:00. Sobre tu mesa hay un vestido de novia amarillento, abierto por el dobladillo.",
+      "lines": [
+        {
+          "who": "nelson",
+          "fr": "Comprei-o hoje de manhã na Feira da Ladra, por quinze euros."
+        },
+        {
+          "who": "nelson",
+          "fr": "Quando o abri para o fotografar, encontrei isto na bainha. Estava cosido por dentro."
+        },
+        {
+          "who": "nelson",
+          "fr": "É uma carta. Nunca ninguém a abriu… até hoje."
+        },
+        {
+          "who": "nelson",
+          "fr": "Se o vestido apareceu na feira, a noiva morreu ou foi roubada."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa con el pronombre.",
+        "sentence": "O vestido? O Nélson comprou-___ na Feira da Ladra.",
+        "answer": "o",
+        "tr": "¿El vestido? Nélson lo compró en la Feira da Ladra.",
+        "hint": "El vestido es masculino singular.",
+        "explain": "Complemento directo masculino: comprou-o. Solo pasa a «-lo» tras -r, -s o -z: comprá-lo.",
+        "onFail": "Nélson levanta el vestido: «Comprei-o. O vestido. O!».",
+        "tags": [
+          "pronomes"
+        ],
+        "options": [
+          "o",
+          "a",
+          "lhe",
+          "lo"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "A redação",
+      "kind": "document",
+      "art": "lx-noiva-carta",
+      "intro": "El papel cruje al desdoblarlo. La tinta azul apenas se ha borrado.",
+      "doc": {
+        "type": "Carta",
+        "text": "Lisboa, 24 de abril de 1974\nMadalena:\nEscrevo depressa. Hoje à noite o quartel sai para a rua e eu saio com eles. Não posso dizer mais.\nCoso esta carta no teu vestido porque sei que o vais vestir no sábado.\nSe tudo correr bem, casamos num país diferente. Se eu não estiver na igreja, já sabes porquê.\nTeu, Artur"
+      },
+      "highlights": [
+        {
+          "text": "Hoje à noite o quartel sai para a rua e eu saio com eles.",
+          "clue": "quartel"
+        },
+        {
+          "text": "Se tudo correr bem, casamos num país diferente.",
+          "clue": "sabado"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que o Artur podia faltar ao casamento?",
+        "answer": "Porque ia participar na revolução",
+        "options": [
+          "Porque ia participar na revolução",
+          "Porque já não gostava da Madalena",
+          "Porque estava doente"
+        ],
+        "hint": "Mira la fecha: la noche del 24 al 25 de abril de 1974.",
+        "explain": "Esa noche, los militares salieron de los cuarteles y acabaron con la dictadura: la Revolución de los Claveles. Artur era soldado.",
+        "onFail": "Nélson apunta la fecha en un papel y la subraya dos veces: «25 de Abril!».",
+        "tags": [
+          "historia"
+        ],
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Feira da Ladra, Campo de Santa Clara",
+      "kind": "dialogue",
+      "art": "lx-feira",
+      "intro": "Mantas en el suelo, relojes parados, muñecas sin brazo. Zeferino recuerda cada cosa que vende y a quién se la compró.",
+      "lines": [
+        {
+          "who": "zeferino",
+          "fr": "O vestido? Vendi-o hoje, sim. A um rapaz com uma máquina fotográfica."
+        },
+        {
+          "who": "zeferino",
+          "fr": "Trouxeram-mo na terça, com uns talheres de prata e um relógio de parede."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale a quién le compró el vestido.",
+        "tiles": [
+          "A",
+          "quem",
+          "comprou",
+          "o",
+          "vestido",
+          "?",
+          "Quanto",
+          "Onde"
+        ],
+        "answer": "A quem comprou o vestido?",
+        "reply": {
+          "who": "zeferino",
+          "fr": "A um rapaz de mota. Vem todas as terças e traz sempre coisas da mesma casa. Coisas boas, de gente antiga. Deixou-me um número: Duarte."
+        },
+        "wrong": [
+          {
+            "match": "Quanto comprou o vestido?",
+            "fr": "Quanto paguei? Isso é segredo do negócio, amigo."
+          },
+          {
+            "match": "Onde comprou o vestido?",
+            "fr": "Aqui, onde havia de ser? As pessoas vêm ter comigo."
+          }
+        ],
+        "hint": "«A quem» = a quién.",
+        "explain": "Comprar a alguém: la preposición va delante del interrogativo, «A quem comprou…?».",
+        "onFail": "Zeferino se encoge de hombros. Lo repites despacio y saca una libreta.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "duarte",
+        "next": "s4"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "lista",
+            "word": [
+              "o caderno",
+              "el cuaderno"
+            ],
+            "acts": [
+              {
+                "v": "Ler",
+                "es": "Leer",
+                "fr": "O caderno do vendedor: datas, objetos e preços.",
+                "tr": "El cuaderno del vendedor: fechas, objetos y precios.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "relogio",
+            "word": [
+              "o relógio de parede",
+              "el reloj de pared"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Parou às três e dez.",
+                "tr": "Se paró a las tres y diez."
+              }
+            ]
+          },
+          {
+            "id": "boneca",
+            "word": [
+              "a boneca",
+              "la muñeca"
+            ],
+            "acts": [
+              {
+                "v": "Pegar",
+                "es": "Coger",
+                "fr": "Só tem um braço, mas sorri.",
+                "tr": "Solo tiene un brazo, pero sonríe."
+              }
+            ]
+          },
+          {
+            "id": "discos",
+            "word": [
+              "os discos",
+              "los discos"
+            ],
+            "acts": [
+              {
+                "v": "Procurar",
+                "es": "Buscar",
+                "fr": "Discos de fado e uma capa com um cravo vermelho.",
+                "tr": "Discos de fado y una funda con un clavel rojo."
+              }
+            ]
+          },
+          {
+            "id": "talheres",
+            "word": [
+              "os talheres",
+              "los cubiertos"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "De prata, com as letras M. C.",
+                "tr": "De plata, con las letras M. C."
+              }
+            ]
+          },
+          {
+            "id": "manta",
+            "word": [
+              "a manta",
+              "la manta"
+            ],
+            "acts": [
+              {
+                "v": "Levantar",
+                "es": "Levantar",
+                "fr": "Por baixo só há pó.",
+                "tr": "Debajo solo hay polvo."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Campo de Santa Clara",
+      "kind": "document",
+      "art": "lx-feira",
+      "intro": "Zeferino te deja mirar su libreta. Apunta lo que compra con letra diminuta.",
+      "doc": {
+        "type": "Caderno do Zeferino",
+        "text": "terça, dia 3: 6 garfos de prata (Duarte) – 40 €\nterça, dia 10: 1 candeeiro (Duarte) – 15 €\nterça, dia 17: 1 vestido de noiva, 1 relógio de parede (Duarte) – 55 €\nTodos com as letras M. C."
+      },
+      "highlights": [
+        {
+          "text": "Todos com as letras M. C.",
+          "clue": "letras"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase.",
+        "sentence": "O Duarte vendia objetos ___ as terças-feiras.",
+        "answer": "todas",
+        "tr": "Duarte vendía objetos todos los martes.",
+        "hint": "Concuerda con «as terças-feiras».",
+        "explain": "Todas as terças: femenino plural. Tudo va solo, sin nombre: «vende tudo».",
+        "onFail": "Zeferino cuenta con los dedos: «Todas as terças. Três, dez, dezassete.»",
+        "tags": [
+          "todo"
+        ],
+        "options": [
+          "todas",
+          "todos",
+          "tudo",
+          "cada"
+        ],
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Rua da Voz do Operário",
+      "kind": "task",
+      "art": "lx-noiva-carta",
+      "intro": "Las iniciales, la carta y un vecino de la feria os llevan hasta un portal de la Graça. En el timbre pone «M. Couto, modista».",
+      "gate": {
+        "type": "order",
+        "prompt": "Ordena lo que dices al telefonillo.",
+        "answer": "Boa tarde, encontrámos uma coisa que é sua.",
+        "tr": "Buenas tardes, hemos encontrado una cosa que es suya.",
+        "hint": "Saludo, verbo en pasado con «nós» y, al final, «que é sua».",
+        "onFail": "No contesta nadie. Pruebas otra vez, más claro, y la puerta se abre con un zumbido.",
+        "tags": [
+          "possessivos"
+        ],
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Em casa da Madalena",
+      "kind": "dialogue",
+      "art": "lx-casa-madalena",
+      "intro": "Un salón con una máquina de coser junto a la ventana y marcas claras en la pared, donde antes colgaban cosas. Madalena toca el vestido como si quemara.",
+      "lines": [
+        {
+          "who": "madalena",
+          "fr": "Fui eu que o fiz. Demorei quatro meses."
+        },
+        {
+          "who": "madalena",
+          "fr": "No sábado, dia 27, esperei três horas à porta da igreja, com cravos por toda a parte. Ele não apareceu."
+        },
+        {
+          "who": "madalena",
+          "fr": "Nunca mais soube dele. Pensei sempre que tinha fugido."
+        },
+        {
+          "who": "madalena",
+          "fr": "Guardei o vestido no armário do corredor. Há anos que não o abria. Quem é que vo-lo deu?"
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Quem costuma vir cá a casa?",
+          "answer": "O meu sobrinho Duarte. Vem à segunda-feira ajudar-me com as limpezas. Só o tenho a ele.",
+          "clue": "sobrinho"
+        },
+        {
+          "ask": "Falta-lhe mais alguma coisa?",
+          "answer": "O relógio… Ele disse que o levou a arranjar.",
+          "clue": "relogio"
+        },
+        {
+          "ask": "Porque não abriu a bainha?",
+          "answer": "Porque nunca o vesti. Não sabia nada do Artur desde quarta-feira e fui de saia e blusa.",
+          "clue": "saia"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que a Madalena pensou durante todos estes anos?",
+        "answer": "Que o Artur a tinha abandonado",
+        "options": [
+          "Que o Artur a tinha abandonado",
+          "Que o Artur tinha morrido na guerra",
+          "Que a carta estava no vestido"
+        ],
+        "hint": "«Pensei sempre que tinha fugido.»",
+        "explain": "Creyó que había huido. No se puso el vestido, así que nunca encontró la carta.",
+        "onFail": "Madalena lo repite, más para ella que para ti: «Pensei que tinha fugido.»",
+        "tags": [
+          "mais-que-perfeito"
+        ],
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Em casa da Madalena",
+      "kind": "document",
+      "art": "lx-casa-madalena",
+      "intro": "Sobre la nevera hay una nota de Duarte. La comparas con lo que has copiado de la libreta de Zeferino.",
+      "doc": {
+        "type": "Bilhete do Duarte",
+        "text": "Tia, o relógio está no relojoeiro.\nOs garfos de prata estão na gaveta da sala.\nO candeeiro partiu-se e deitei-o fora.\nBeijinhos, Duarte"
+      },
+      "doc2": {
+        "type": "Caderno do Zeferino",
+        "text": "dia 3: 6 garfos de prata (Duarte)\ndia 10: 1 candeeiro, em bom estado (Duarte)\ndia 17: 1 vestido de noiva, 1 relógio de parede, a funcionar (Duarte)"
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "Los tres objetos se vendieron, pero solo una frase de la nota afirma que siguen en casa. ¿Cuál?",
+        "answer": "Os garfos de prata estão na gaveta da sala.",
+        "hint": "Busca un objeto que, según Duarte, no ha salido del piso.",
+        "explain": "Los tenedores no están en el cajón: Zeferino los compró el día 3. Del reloj y de la lámpara, Duarte se inventa otra excusa.",
+        "onFail": "Abres el cajón del salón. Hay servilletas, un dedal y ningún tenedor.",
+        "tags": [
+          "lugar"
+        ],
+        "clue": "garfos",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Na escada do prédio",
+      "kind": "task",
+      "art": "lx-noiva-carta",
+      "intro": "Nélson quiere estar seguro antes de decirle nada a Madalena.",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "O Duarte tem levado objetos da casa da tia para os vender na feira.",
+        "answer": [
+          "letras",
+          "garfos"
+        ],
+        "options": [
+          "letras",
+          "garfos",
+          "quartel",
+          "sabado",
+          "saia"
+        ],
+        "hint": "Una pista prueba de quién son los objetos; la otra, que él miente sobre dónde están.",
+        "explain": "Los objetos de la feria llevan las iniciales M. C., y los tenedores no están donde dice la nota. La carta de Artur cuenta otra historia.",
+        "onFail": "Nélson aparta la carta: «Isso é de 1974. Precisamos de hoje.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Em casa da Madalena",
+      "kind": "dialogue",
+      "art": "lx-casa-madalena",
+      "intro": "Duarte llega con una bolsa vacía. Se queda en la puerta al ver el vestido sobre la mesa.",
+      "lines": [
+        {
+          "who": "duarte",
+          "fr": "Tia, eu ia dizer-te. Fiquei sem trabalho em janeiro."
+        },
+        {
+          "who": "madalena",
+          "fr": "Podias ter-me pedido. Dava-te o relógio e dava-te a casa toda."
+        },
+        {
+          "who": "madalena",
+          "fr": "Mas o vestido, Duarte. O vestido."
+        },
+        {
+          "who": "nelson",
+          "fr": "Dona Madalena… há uma carta. É para si."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que magoa mais a Madalena?",
+        "answer": "Que ele tenha vendido o vestido",
+        "options": [
+          "Que ele tenha vendido o vestido",
+          "Que ele esteja desempregado",
+          "Que o relógio esteja avariado"
+        ],
+        "hint": "Fíjate en lo que repite.",
+        "explain": "«Mas o vestido, Duarte. O vestido.» El reloj se lo habría dado.",
+        "onFail": "Nadie contesta. Se oye la máquina de coser del vecino.",
+        "tags": [
+          "conversa"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "A redação",
+      "kind": "article",
+      "art": "lx-redacao",
+      "intro": "Madalena ha leído la carta sola, con la puerta cerrada. Al salir ha dicho: «Escreva. Mas escreva bem.»",
+      "headline": {
+        "answer": "A carta que esperou meio século",
+        "tiles": [
+          "A",
+          "carta",
+          "que",
+          "esperou",
+          "meio",
+          "século"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Uma carta de 24 de abril de 1974 esteve escondida num vestido de noiva.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "O noivo era soldado e saiu do quartel nessa noite.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "Um familiar vendeu os objetos da casa na feira.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "O noivo fugiu com outra mulher.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "A noiva só leu a carta esta semana.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "quartel": {
+      "fr": "O Artur saiu do quartel na noite de 24 de abril.",
+      "es": "Artur salió del cuartel la noche del 24 de abril."
+    },
+    "sabado": {
+      "fr": "O casamento era no sábado, dia 27.",
+      "es": "La boda era el sábado, día 27."
+    },
+    "duarte": {
+      "fr": "Quem vendeu o vestido chama-se Duarte.",
+      "es": "Quien vendió el vestido se llama Duarte."
+    },
+    "letras": {
+      "fr": "Os objetos da feira têm as letras M. C., de Madalena Couto.",
+      "es": "Los objetos de la feria llevan las letras M. C., de Madalena Couto."
+    },
+    "sobrinho": {
+      "fr": "O Duarte é sobrinho da Madalena e vem à segunda.",
+      "es": "Duarte es sobrino de Madalena y viene los lunes."
+    },
+    "relogio": {
+      "fr": "Disse que levou o relógio a arranjar.",
+      "es": "Dijo que había llevado el reloj a arreglar."
+    },
+    "saia": {
+      "fr": "A Madalena nunca vestiu o vestido.",
+      "es": "Madalena nunca se puso el vestido."
+    },
+    "garfos": {
+      "fr": "Os garfos não estão na gaveta, como o Duarte escreveu.",
+      "es": "Los tenedores no están en el cajón, como escribió Duarte."
+    }
+  },
+  "ending": {
+    "base": "Una lectora llama el domingo: su padre sirvió con Artur. Murió aquella misma madrugada, en un accidente de camión camino de Lisboa. Llevaba un anillo en el bolsillo. Avisaron a sus padres, en Beja; a ella no la avisó nadie.",
+    "discreet": "No contaste lo de Duarte. Madalena le ha dado trabajo: ahora cose él los bajos, y ella le grita que no tiene paciencia.",
+    "indiscreet": "Todo el barrio sabe ya quién vendía las cosas. Duarte se marcha a Suiza sin despedirse, y Madalena vuelve a quedarse esperando.",
+    "rumour": "No había otra mujer. Madalena recorta la noticia, tacha esa frase con un lápiz rojo y te la manda por correo.",
+    "ifClue": {
+      "saia": "Madalena cuelga el vestido en la ventana, por fin, a la luz."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "a noiva",
+        "la novia (en la boda)"
+      ],
+      [
+        "o vestido",
+        "el vestido"
+      ],
+      [
+        "a bainha",
+        "el dobladillo"
+      ],
+      [
+        "coser",
+        "coser"
+      ],
+      [
+        "a feira",
+        "el mercadillo"
+      ],
+      [
+        "os talheres",
+        "los cubiertos"
+      ],
+      [
+        "a prata",
+        "la plata"
+      ],
+      [
+        "o garfo",
+        "el tenedor"
+      ],
+      [
+        "a gaveta",
+        "el cajón"
+      ],
+      [
+        "o candeeiro",
+        "la lámpara"
+      ],
+      [
+        "o relógio",
+        "el reloj"
+      ],
+      [
+        "o quartel",
+        "el cuartel"
+      ],
+      [
+        "a igreja",
+        "la iglesia"
+      ],
+      [
+        "o sobrinho",
+        "el sobrino"
+      ],
+      [
+        "vestir",
+        "ponerse (ropa)"
+      ],
+      [
+        "fugir",
+        "huir"
+      ],
+      [
+        "demorar",
+        "tardar"
+      ]
+    ],
+    "tutoiement": [
+      "madalena"
+    ]
+  },
+  "glossary": [
+    [
+      "cosido",
+      "cosido",
+      "coser"
+    ],
+    [
+      "trouxeram-mo",
+      "me lo trajeron",
+      "trazer"
+    ],
+    [
+      "vendi-o",
+      "lo vendí",
+      "vender"
+    ],
+    [
+      "correr bem",
+      "salir bien",
+      "correr"
+    ],
+    [
+      "coso",
+      "coso",
+      "coser"
+    ],
+    [
+      "soube",
+      "supe",
+      "saber"
+    ],
+    [
+      "vo-lo deu",
+      "os lo dio",
+      "dar"
+    ],
+    [
+      "deitei-o fora",
+      "la tiré",
+      "deitar fora"
+    ],
+    [
+      "partiu-se",
+      "se rompió",
+      "partir"
+    ],
+    [
+      "fiquei sem",
+      "me quedé sin",
+      "ficar"
+    ],
+    [
+      "dava-te",
+      "te daba, te habría dado",
+      "dar"
+    ]
+  ]
+}

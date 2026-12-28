@@ -1,0 +1,794 @@
+{
+  "id": "pt-a1-u1",
+  "lang": "pt",
+  "level": "A1",
+  "title": "Primeros pasos",
+  "description": "Presentarse, la familia, la casa, la hora, el café y la ciudad.",
+  "region": "Lisboa",
+  "theme": "ville",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Apresentar-se",
+      "focus": "Ser, ter y saludos",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Ser: eu sou, tu és, ele/ela é, nós somos, vocês são, eles são. Ter (tener): eu tenho, tu tens, ele tem, nós temos, vocês têm, eles têm. Para decir el nombre: chamo-me Javier. En una frase afirmativa el pronombre va detrás del verbo, unido con guion.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eu ___ espanhol. (ser)",
+          "answer": "sou",
+          "tr": "Soy español.",
+          "explain": "Ser con eu: eu sou."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Nós ___ dois filhos. (ter)",
+          "answer": "temos",
+          "tr": "Tenemos dos hijos.",
+          "explain": "Ter con nós: nós temos."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ela ___ trinta anos.",
+          "options": [
+            "tem",
+            "é",
+            "tens",
+            "está"
+          ],
+          "answer": "tem",
+          "tr": "Tiene treinta años.",
+          "explain": "La edad se dice con ter, como en español con «tener»."
+        },
+        {
+          "type": "order",
+          "answer": "Nós temos dois filhos.",
+          "tr": "Tenemos dos hijos."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "bom dia",
+              "buenos días"
+            ],
+            [
+              "adeus",
+              "adiós"
+            ],
+            [
+              "obrigado",
+              "gracias (lo dice un hombre)"
+            ],
+            [
+              "por favor",
+              "por favor"
+            ],
+            [
+              "muito prazer",
+              "mucho gusto"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Me llamo Javier y vivo en Madrid.",
+          "answer": "Chamo-me Javier e moro em Madrid.",
+          "accept": [
+            "{eu |}chamo me javier e {moro|vivo} em madrid"
+          ],
+          "explain": "Llamarse = chamar-se. Vivir en una ciudad: morar em o viver em."
+        },
+        {
+          "type": "choice",
+          "sentence": "De onde ___ vocês?",
+          "options": [
+            "são",
+            "é",
+            "somos",
+            "és"
+          ],
+          "answer": "são",
+          "tr": "¿De dónde sois?",
+          "explain": "Ser con vocês: vocês são."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon la frase en negativo.",
+          "source": "Eu sou português.",
+          "answer": "Eu não sou português.",
+          "tr": "No soy portugués.",
+          "explain": "La negación es una sola palabra, não, delante del verbo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Uma mulher agradece: «___».",
+          "options": [
+            "Obrigada",
+            "Obrigado",
+            "Obrigados",
+            "Obrigar"
+          ],
+          "answer": "Obrigada",
+          "tr": "Una mujer da las gracias: «Gracias».",
+          "explain": "Obrigado concuerda con quien habla: un hombre dice obrigado; una mujer, obrigada."
+        },
+        {
+          "type": "listen",
+          "answer": "Eu sou espanhol.",
+          "tr": "Soy español."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "A família",
+      "focus": "Artículos y posesivos",
+      "tags": [
+        "art"
+      ],
+      "intro": "Artículos determinados: o, a, os, as. Indeterminados: um, uma, uns, umas. En Portugal el posesivo suele llevar artículo delante y concuerda con la cosa poseída: o meu pai, a minha mãe, os meus pais, as minhas irmãs.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ minha irmã mora no Porto.",
+          "options": [
+            "A",
+            "O",
+            "As",
+            "Um"
+          ],
+          "answer": "A",
+          "tr": "Mi hermana vive en Oporto.",
+          "explain": "Irmã es femenino singular: a minha irmã."
+        },
+        {
+          "type": "choice",
+          "sentence": "São os ___ pais.",
+          "options": [
+            "meus",
+            "meu",
+            "minhas",
+            "minha"
+          ],
+          "answer": "meus",
+          "tr": "Son mis padres.",
+          "explain": "Pais es masculino plural: os meus pais."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o pai",
+              "el padre"
+            ],
+            [
+              "a mãe",
+              "la madre"
+            ],
+            [
+              "o irmão",
+              "el hermano"
+            ],
+            [
+              "a filha",
+              "la hija"
+            ],
+            [
+              "os avós",
+              "los abuelos"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Tenho um irmão e duas irmãs.",
+          "tr": "Tengo un hermano y dos hermanas."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el artículo indeterminado.",
+          "sentence": "Tenho ___ irmão e duas irmãs.",
+          "answer": "um",
+          "tr": "Tengo un hermano y dos hermanas.",
+          "explain": "Irmão es masculino singular: um irmão."
+        },
+        {
+          "type": "translate",
+          "prompt": "Mi hermano tiene dos hijos.",
+          "answer": "O meu irmão tem dois filhos.",
+          "accept": [
+            "{o |}meu irmão tem {dois|2} filhos"
+          ],
+          "explain": "En Portugal el posesivo lleva artículo: o meu irmão. El dos tiene femenino: dois filhos, duas filhas."
+        },
+        {
+          "type": "choice",
+          "sentence": "É a ___ amiga Clara.",
+          "options": [
+            "minha",
+            "meu",
+            "minhas",
+            "mim"
+          ],
+          "answer": "minha",
+          "tr": "Es mi amiga Clara.",
+          "explain": "Amiga es femenino singular: a minha amiga."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al plural.",
+          "source": "O primo é simpático.",
+          "answer": "Os primos são simpáticos.",
+          "tr": "Los primos son simpáticos.",
+          "explain": "Artículo, nombre, verbo y adjetivo pasan al plural."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el artículo determinado.",
+          "sentence": "___ tio da Marta é médico.",
+          "answer": "O",
+          "tr": "El tío de Marta es médico.",
+          "explain": "Tio es masculino singular. Con nombres de persona conocida también se usa artículo: a Marta."
+        },
+        {
+          "type": "listen",
+          "answer": "A minha irmã mora no Porto.",
+          "tr": "Mi hermana vive en Oporto."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Em casa",
+      "focus": "Há, estar y las contracciones con em",
+      "tags": [
+        "art"
+      ],
+      "intro": "Há = hay (del verbo haver): há uma cozinha. Para situar algo se usa estar: o gato está no sofá. Em se une al artículo: em + o = no, em + a = na, em + os = nos, em + as = nas, em + um = num. Otras: em cima de (encima de), debaixo de (debajo de), ao lado de (al lado de).",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "O gato está ___ da mesa. (debajo de)",
+          "options": [
+            "debaixo",
+            "em cima",
+            "dentro",
+            "atrás"
+          ],
+          "answer": "debaixo",
+          "tr": "El gato está debajo de la mesa.",
+          "explain": "Debaixo de = debajo de; em cima de = encima de."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe em + artículo en una sola palabra.",
+          "sentence": "A mãe está ___ cozinha.",
+          "answer": "na",
+          "tr": "La madre está en la cocina.",
+          "explain": "Em + a = na."
+        },
+        {
+          "type": "choice",
+          "sentence": "Os livros estão ___ quarto.",
+          "options": [
+            "no",
+            "na",
+            "em o",
+            "nos"
+          ],
+          "answer": "no",
+          "tr": "Los libros están en el dormitorio.",
+          "explain": "Quarto es masculino: em + o = no."
+        },
+        {
+          "type": "translate",
+          "prompt": "En mi piso hay dos dormitorios.",
+          "answer": "No meu apartamento há dois quartos.",
+          "accept": [
+            "{no meu apartamento|na minha casa|no meu andar} {há|tem} {dois|2} quartos",
+            "há {dois|2} quartos no meu {apartamento|andar}"
+          ],
+          "explain": "Há = hay. Dormitorio = quarto."
+        },
+        {
+          "type": "order",
+          "answer": "A casa de banho fica ao lado do quarto.",
+          "tr": "El baño está al lado del dormitorio."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a cozinha",
+              "la cocina"
+            ],
+            [
+              "a casa de banho",
+              "el cuarto de baño"
+            ],
+            [
+              "a sala",
+              "el salón"
+            ],
+            [
+              "a janela",
+              "la ventana"
+            ],
+            [
+              "a cadeira",
+              "la silla"
+            ]
+          ]
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon la frase en negativo.",
+          "source": "Há um elevador.",
+          "answer": "Não há elevador.",
+          "accept": [
+            "não há {um |nenhum |}elevador"
+          ],
+          "tr": "No hay ascensor.",
+          "explain": "Não há + nombre, normalmente sin artículo."
+        },
+        {
+          "type": "choice",
+          "sentence": "É uma casa ___.",
+          "options": [
+            "branca",
+            "branco",
+            "brancas",
+            "brancos"
+          ],
+          "answer": "branca",
+          "tr": "Es una casa blanca.",
+          "explain": "Casa es femenino singular: branca."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Nós ___ num apartamento grande. (morar)",
+          "answer": "moramos",
+          "tr": "Vivimos en un piso grande.",
+          "explain": "Verbos en -ar con nós: -amos. Num = em + um."
+        },
+        {
+          "type": "listen",
+          "answer": "O gato está debaixo da mesa.",
+          "tr": "El gato está debajo de la mesa."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "As horas e o dia",
+      "focus": "La hora y los verbos en -ar",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Que horas são? São oito horas, são oito e meia, são nove menos um quarto. Con la una, mediodía y medianoche va en singular: é uma hora, é meio-dia. A qué hora: às oito, à uma, ao meio-dia. Verbos en -ar: eu falo, tu falas, ele fala, nós falamos, vocês falam, eles falam.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se dice «son las ocho y media»?",
+          "options": [
+            "São oito e meia.",
+            "É oito e meia.",
+            "Estão oito e meia.",
+            "São oito e média."
+          ],
+          "answer": "São oito e meia.",
+          "explain": "La hora se dice con ser en plural; «y media» es e meia."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eu ___ às nove. (começar)",
+          "answer": "começo",
+          "tr": "Empiezo a las nueve.",
+          "explain": "Verbos en -ar con eu: -o."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Nós ___ ao meio-dia. (almoçar)",
+          "answer": "almoçamos",
+          "tr": "Comemos a mediodía.",
+          "explain": "Almoçar es la comida del mediodía; jantar, la cena."
+        },
+        {
+          "type": "order",
+          "answer": "São nove menos um quarto.",
+          "tr": "Son las nueve menos cuarto."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o meio-dia",
+              "el mediodía"
+            ],
+            [
+              "a meia-noite",
+              "la medianoche"
+            ],
+            [
+              "a manhã",
+              "la mañana"
+            ],
+            [
+              "a tarde",
+              "la tarde"
+            ],
+            [
+              "a noite",
+              "la noche"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Qué hora es?",
+          "answer": "Que horas são?",
+          "explain": "En portugués se pregunta en plural: que horas são?"
+        },
+        {
+          "type": "choice",
+          "sentence": "O banco abre ___ oito e meia.",
+          "options": [
+            "às",
+            "as",
+            "a",
+            "nas"
+          ],
+          "answer": "às",
+          "tr": "El banco abre a las ocho y media.",
+          "explain": "A + as = às, con acento grave."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a nós.",
+          "source": "Eu trabalho ao sábado.",
+          "answer": "Nós trabalhamos ao sábado.",
+          "accept": [
+            "{nós |}trabalhamos {ao sábado|aos sábados}"
+          ],
+          "tr": "Trabajamos los sábados.",
+          "explain": "Ao sábado (en singular) indica costumbre: los sábados."
+        },
+        {
+          "type": "choice",
+          "sentence": "Eles ___ português e inglês.",
+          "options": [
+            "falam",
+            "falas",
+            "falamos",
+            "fala"
+          ],
+          "answer": "falam",
+          "tr": "Hablan portugués e inglés.",
+          "explain": "Verbos en -ar con eles: -am."
+        },
+        {
+          "type": "listen",
+          "answer": "Eu começo às nove.",
+          "tr": "Empiezo a las nueve."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "No café",
+      "focus": "Pedir y los días de la semana",
+      "intro": "Para pedir con cortesía: queria um café, se faz favor. En Lisboa un café solo es uma bica; con leche en vaso, um galão. La cuenta: a conta. Días de la semana: segunda-feira (lunes), terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado y domingo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ um café, se faz favor.",
+          "options": [
+            "Queria",
+            "Queres",
+            "Querem",
+            "Quero-me"
+          ],
+          "answer": "Queria",
+          "tr": "Quería un café, por favor.",
+          "explain": "Queria es la forma cortés de pedir."
+        },
+        {
+          "type": "translate",
+          "prompt": "La cuenta, por favor.",
+          "answer": "A conta, se faz favor.",
+          "accept": [
+            "{queria |}a conta {se faz favor|por favor|faz favor}"
+          ],
+          "explain": "En Portugal, por favor y se faz favor son equivalentes."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o pão",
+              "el pan"
+            ],
+            [
+              "a água",
+              "el agua"
+            ],
+            [
+              "o leite",
+              "la leche"
+            ],
+            [
+              "a cerveja",
+              "la cerveza"
+            ],
+            [
+              "o bolo",
+              "el pastel"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Queria dois cafés e um pastel de nata.",
+          "tr": "Quería dos cafés y un pastel de nata."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué día es «quarta-feira»?",
+          "options": [
+            "Miércoles",
+            "Martes",
+            "Jueves",
+            "Viernes"
+          ],
+          "answer": "Miércoles",
+          "explain": "Los días laborables se cuentan desde el domingo: segunda (2.ª) es lunes, así que quarta (4.ª) es miércoles."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el día.",
+          "sentence": "Hoje é segunda-feira; amanhã é ___-feira.",
+          "answer": "terça",
+          "tr": "Hoy es lunes; mañana es martes.",
+          "explain": "Segunda, terça, quarta, quinta, sexta."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Hazlo más cortés con «queria».",
+          "source": "Quero uma mesa para dois.",
+          "answer": "Queria uma mesa para dois.",
+          "accept": [
+            "queria uma mesa para {dois|2|duas pessoas}{ por favor| se faz favor|}"
+          ],
+          "tr": "Quería una mesa para dos.",
+          "explain": "Quero suena directo; queria (imperfecto) suaviza la petición."
+        },
+        {
+          "type": "choice",
+          "sentence": "Quanto ___ um galão?",
+          "options": [
+            "custa",
+            "custam",
+            "custo",
+            "é que"
+          ],
+          "answer": "custa",
+          "tr": "¿Cuánto cuesta un café con leche?",
+          "explain": "Singular: quanto custa; plural: quanto custam os bolos."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "O café ___ ao domingo. (fechar)",
+          "answer": "fecha",
+          "tr": "El café cierra los domingos.",
+          "explain": "Verbos en -ar con ele/ela: -a."
+        },
+        {
+          "type": "listen",
+          "answer": "Queria uma água sem gás.",
+          "tr": "Quería un agua sin gas."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Na cidade",
+      "focus": "Ir, a contraída e indicaciones",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Ir: eu vou, tu vais, ele vai, nós vamos, vocês vão, eles vão. A + o = ao, a + a = à: vou ao cinema, à praia. Ir a es una visita breve; ir para, quedarse o volver al lugar habitual: vou para casa. El medio de transporte lleva de: de comboio, de metro, de carro. Indicaciones: em frente (todo recto), à esquerda, à direita.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Vou ___ cinema hoje à noite.",
+          "options": [
+            "ao",
+            "à",
+            "a o",
+            "no"
+          ],
+          "answer": "ao",
+          "tr": "Voy al cine esta noche.",
+          "explain": "Cinema es masculino: a + o = ao."
+        },
+        {
+          "type": "choice",
+          "sentence": "Nós vamos ___ estação.",
+          "options": [
+            "à",
+            "ao",
+            "às",
+            "na"
+          ],
+          "answer": "à",
+          "tr": "Vamos a la estación.",
+          "explain": "Estação es femenino: a + a = à."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Vocês ___ ao banco? (ir)",
+          "answer": "vão",
+          "tr": "¿Vais al banco?",
+          "explain": "Ir con vocês: vão."
+        },
+        {
+          "type": "order",
+          "answer": "Vou de metro para o trabalho.",
+          "tr": "Voy en metro al trabajo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "em frente",
+              "todo recto"
+            ],
+            [
+              "à esquerda",
+              "a la izquierda"
+            ],
+            [
+              "à direita",
+              "a la derecha"
+            ],
+            [
+              "a rua",
+              "la calle"
+            ],
+            [
+              "o semáforo",
+              "el semáforo"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Dónde está la estación, por favor?",
+          "answer": "Onde fica a estação, se faz favor?",
+          "accept": [
+            "{desculpe |}onde {fica|é|está} a estação{ se faz favor| por favor|}"
+          ],
+          "explain": "Para situar edificios se usa mucho ficar: onde fica…?"
+        },
+        {
+          "type": "choice",
+          "sentence": "Eles ___ ao museu ao domingo.",
+          "options": [
+            "vão",
+            "vamos",
+            "vai",
+            "vais"
+          ],
+          "answer": "vão",
+          "tr": "Van al museo los domingos.",
+          "explain": "Ir con eles: vão."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Corrige la contracción.",
+          "source": "Vou a o mercado.",
+          "answer": "Vou ao mercado.",
+          "tr": "Voy al mercado.",
+          "explain": "A + o se escribe siempre junto: ao."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa la indicación.",
+          "sentence": "Vire à ___ depois do semáforo. (izquierda)",
+          "answer": "esquerda",
+          "tr": "Gire a la izquierda después del semáforo.",
+          "explain": "À esquerda = a la izquierda."
+        },
+        {
+          "type": "listen",
+          "answer": "Nós vamos à estação.",
+          "tr": "Vamos a la estación."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: Um dia da Marta",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Chamo-me Marta. Tenho vinte e seis anos e moro em Lisboa, num apartamento pequeno perto da estação de Santa Apolónia. Sou enfermeira. De manhã, apanho o metro às sete horas. À noite, janto em casa com o meu irmão, o Hugo. Ele é estudante. Ao sábado, vamos ao mercado ou à praia. Gosto muito da minha cidade, mas as casas são caras.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Dónde vive Marta?",
+          "options": [
+            "En un piso pequeño cerca de una estación",
+            "En una casa grande en el centro",
+            "Con sus padres, fuera de Lisboa",
+            "En una residencia de estudiantes"
+          ],
+          "answer": "En un piso pequeño cerca de una estación"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es su profesión?",
+          "options": [
+            "Enfermera",
+            "Estudiante",
+            "Profesora",
+            "Cocinera"
+          ],
+          "answer": "Enfermera",
+          "explain": "Enfermeira = enfermera."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿A qué hora coge el metro?",
+          "options": [
+            "A las siete",
+            "A las ocho",
+            "A las seis",
+            "A las nueve"
+          ],
+          "answer": "A las siete"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Quién es Hugo?",
+          "options": [
+            "Su hermano, que es estudiante",
+            "Su novio, que es enfermero",
+            "Su hijo",
+            "Un compañero de trabajo"
+          ],
+          "answer": "Su hermano, que es estudiante"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué le parece malo de Lisboa?",
+          "options": [
+            "El precio de las casas",
+            "El metro",
+            "El tiempo",
+            "El ruido"
+          ],
+          "answer": "El precio de las casas"
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Ao sábado, nós ___ ao mercado ou à praia. (ir)",
+          "answer": "vamos",
+          "tr": "Los sábados vamos al mercado o a la playa.",
+          "explain": "Ir: nós vamos."
+        }
+      ]
+    }
+  ]
+}

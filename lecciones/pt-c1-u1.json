@@ -1,0 +1,811 @@
+{
+  "id": "pt-c1-u1",
+  "lang": "pt",
+  "level": "C1",
+  "title": "Precisión y estilo",
+  "description": "Falsos amigos, argumentación, mesóclisis, locuciones, escritura profesional y tiempos literarios.",
+  "region": "Açores",
+  "theme": "cote",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Os falsos amigos",
+      "focus": "Parónimos y falsos amigos",
+      "intro": "Los parecidos engañan: esquisito (raro), polvo (pulpo), largo (ancho), oficina (taller), escritório (oficina), apelido (apellido), acordar (despertarse), esperto (listo), borracha (goma), propina (tasa universitaria), rato (ratón), talher (cubierto), exprimir (expresar), assinatura (firma, suscripción). Parónimos: descrição / discrição, comprimento / cumprimento, eminente / iminente.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Un lisboeta te dice que la sala es «muito larga». ¿Cómo es?",
+          "options": [
+            "Muy ancha",
+            "Muy larga",
+            "Muy oscura",
+            "Muy alta"
+          ],
+          "answer": "Muy ancha",
+          "explain": "Largo = ancho. Nuestro «largo» se dice comprido."
+        },
+        {
+          "type": "choice",
+          "sentence": "O carro está na ___: rebentou um pneu.",
+          "options": [
+            "oficina",
+            "escritório",
+            "fábrica",
+            "garaje"
+          ],
+          "answer": "oficina",
+          "tr": "El coche está en el taller: ha reventado un neumático.",
+          "explain": "Oficina = taller; oficina se dice escritório."
+        },
+        {
+          "type": "choice",
+          "sentence": "Pediu-me ___: ninguém pode saber.",
+          "options": [
+            "discrição",
+            "descrição",
+            "discreção",
+            "descripção"
+          ],
+          "answer": "discrição",
+          "tr": "Me pidió discreción: nadie puede saberlo.",
+          "explain": "Discrição (discreción) frente a descrição (descripción)."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o polvo",
+              "el pulpo"
+            ],
+            [
+              "o pó",
+              "el polvo"
+            ],
+            [
+              "a borracha",
+              "la goma"
+            ],
+            [
+              "o rato",
+              "el ratón"
+            ],
+            [
+              "esperto",
+              "listo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "A queda do governo está ___: é uma questão de horas. (inminente)",
+          "answer": "iminente",
+          "tr": "La caída del gobierno es inminente: es cuestión de horas.",
+          "explain": "Iminente = a punto de ocurrir; eminente = ilustre."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Corrige el falso amigo.",
+          "source": "Trabalho numa oficina com vista para o mar e dois computadores.",
+          "answer": "Trabalho num escritório com vista para o mar e dois computadores.",
+          "tr": "Trabajo en una oficina con vistas al mar y dos ordenadores.",
+          "explain": "Oficina = taller."
+        },
+        {
+          "type": "order",
+          "answer": "O comprimento da mesa não chega a dois metros.",
+          "tr": "El largo de la mesa no llega a dos metros."
+        },
+        {
+          "type": "translate",
+          "prompt": "Mi apellido es español.",
+          "answer": "O meu apelido é espanhol.",
+          "accept": [
+            "{o |}meu apelido é espanhol"
+          ],
+          "explain": "Apelido = apellido; apodo se dice alcunha."
+        },
+        {
+          "type": "choice",
+          "sentence": "As ___ da universidade subiram outra vez.",
+          "options": [
+            "propinas",
+            "gorjetas",
+            "matrículas-se",
+            "taxas moderadas"
+          ],
+          "answer": "propinas",
+          "tr": "Las tasas de la universidad han vuelto a subir.",
+          "explain": "Propina = matrícula universitaria; la propina del bar es a gorjeta."
+        },
+        {
+          "type": "listen",
+          "answer": "Que cheiro tão esquisito nesta sala!",
+          "tr": "¡Qué olor tan raro en esta sala!"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Articular um raciocínio",
+      "focus": "Conectores del discurso argumentativo",
+      "intro": "Ordenar: antes de mais, em primeiro lugar, por último. Añadir: acresce que, para além disso. Precisar: ou seja, isto é, nomeadamente (en particular, a saber). Ceder y rebatir: é certo que… mas; não obstante; ora. Concluir: em suma, em síntese, posto isto. Quanto a, no que diz respeito a, no que toca a.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "O relatório tem falhas, ___ na parte financeira.",
+          "options": [
+            "nomeadamente",
+            "posto isto",
+            "outrossim que",
+            "em suma"
+          ],
+          "answer": "nomeadamente",
+          "tr": "El informe tiene fallos, en particular en la parte financiera.",
+          "explain": "Nomeadamente introduce un ejemplo concreto."
+        },
+        {
+          "type": "choice",
+          "sentence": "O autor afirma que não sabia. ___, a carta prova o contrário.",
+          "options": [
+            "Ora",
+            "Isto é",
+            "Portanto",
+            "Nomeadamente"
+          ],
+          "answer": "Ora",
+          "tr": "El autor afirma que no lo sabía. Ahora bien, la carta demuestra lo contrario.",
+          "explain": "Ora introduce una premisa que rebate la anterior."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "No que diz ___ aos custos, falta informação.",
+          "answer": "respeito",
+          "tr": "En lo que respecta a los costes, falta información.",
+          "explain": "No que diz respeito a."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "em suma",
+              "en suma"
+            ],
+            [
+              "ou seja",
+              "o sea"
+            ],
+            [
+              "antes de mais",
+              "antes que nada"
+            ],
+            [
+              "não obstante",
+              "no obstante"
+            ],
+            [
+              "posto isto",
+              "dicho esto"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "É certo que houve progressos, mas são insuficientes.",
+          "tr": "Es cierto que ha habido avances, pero son insuficientes."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye «além disso» por «acresce que».",
+          "source": "O projeto é caro. Além disso, ninguém o pediu.",
+          "answer": "O projeto é caro. Acresce que ninguém o pediu.",
+          "tr": "El proyecto es caro. A ello se suma que nadie lo ha pedido.",
+          "explain": "Acresce que + frase."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ de uma solução, é um novo problema.",
+          "options": [
+            "Longe de ser",
+            "Mais que",
+            "Em vez",
+            "Senão"
+          ],
+          "answer": "Longe de ser",
+          "tr": "Lejos de ser una solución, es un nuevo problema.",
+          "explain": "Longe de + infinitivo."
+        },
+        {
+          "type": "translate",
+          "prompt": "En cuanto al plazo, no hay cambios.",
+          "answer": "Quanto ao prazo, não há alterações.",
+          "accept": [
+            "{quanto ao|no que toca ao|no que diz respeito ao} prazo não há {alterações|mudanças|alteração}"
+          ],
+          "explain": "Quanto a + o = ao."
+        },
+        {
+          "type": "choice",
+          "sentence": "O argumento assenta ___ um equívoco.",
+          "options": [
+            "em",
+            "de",
+            "a",
+            "por"
+          ],
+          "answer": "em",
+          "tr": "El argumento se basa en un malentendido.",
+          "explain": "Assentar em = basarse en."
+        },
+        {
+          "type": "listen",
+          "answer": "Em suma, faltam provas e sobram suspeitas.",
+          "tr": "En suma, faltan pruebas y sobran sospechas."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Dir-se-ia",
+      "focus": "La mesóclise",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Con futuro y condicional, si nada atrae el pronombre, este se coloca dentro del verbo: dir-lhe-ei (le diré), far-se-á (se hará), dar-te-ia (te daría), vê-lo-emos (lo veremos). Si hay una palabra que atrae, va delante: não lhe direi. Es propia del registro formal; al hablar se evita con ir + infinitivo: vou dizer-lhe.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ a verdade no momento certo.",
+          "options": [
+            "Dir-lhe-ei",
+            "Direi-lhe",
+            "Lhe direi",
+            "Dizer-lhe-ei"
+          ],
+          "answer": "Dir-lhe-ei",
+          "tr": "Le diré la verdad en el momento oportuno.",
+          "explain": "Futuro: el pronombre va entre la raíz y la terminación."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "A reunião realizar-___-á na sexta-feira.",
+          "answer": "se",
+          "tr": "La reunión se celebrará el viernes.",
+          "explain": "Realizar-se-á."
+        },
+        {
+          "type": "choice",
+          "sentence": "Não ___ mais nada.",
+          "options": [
+            "lhe direi",
+            "dir-lhe-ei",
+            "direi-lhe",
+            "lhe dir-ei"
+          ],
+          "answer": "lhe direi",
+          "tr": "No le diré nada más.",
+          "explain": "Não atrae el pronombre: se acaba la mesóclisis."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro formal con mesóclisis.",
+          "source": "Vai-se fazer justiça.",
+          "answer": "Far-se-á justiça.",
+          "tr": "Se hará justicia.",
+          "explain": "Fazer: fará → far-se-á."
+        },
+        {
+          "type": "order",
+          "answer": "Dir-se-ia que a casa está abandonada.",
+          "tr": "Se diría que la casa está abandonada."
+        },
+        {
+          "type": "translate",
+          "prompt": "Te lo daría si pudiera.",
+          "answer": "Dar-to-ia se pudesse.",
+          "accept": [
+            "{dar to ia|dava to|to daria} se pudesse"
+          ],
+          "explain": "Te + o = to, dentro del condicional: dar-to-ia."
+        },
+        {
+          "type": "choice",
+          "sentence": "Tratando-se de um crime, a lei ___.",
+          "options": [
+            "aplicar-se-á",
+            "aplicará-se",
+            "se aplicará",
+            "aplicar-á-se"
+          ],
+          "answer": "aplicar-se-á",
+          "tr": "Tratándose de un delito, se aplicará la ley.",
+          "explain": "Aplicará + se = aplicar-se-á."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "far-se-á",
+              "se hará"
+            ],
+            [
+              "ver-se-á",
+              "se verá"
+            ],
+            [
+              "dir-lhe-ia",
+              "le diría"
+            ],
+            [
+              "tê-lo-ei",
+              "lo tendré"
+            ],
+            [
+              "dar-nos-ão",
+              "nos darán"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se diría «Entregar-lhe-ei o dossiê» en una conversación?",
+          "options": [
+            "Vou entregar-lhe o dossiê.",
+            "Entregarei-lhe o dossiê.",
+            "Lhe vou entregar o dossiê.",
+            "Entrego-ei-lhe o dossiê."
+          ],
+          "answer": "Vou entregar-lhe o dossiê.",
+          "explain": "Ir + infinitivo evita la mesóclisis."
+        },
+        {
+          "type": "listen",
+          "answer": "Encontrar-nos-emos no lugar do costume.",
+          "tr": "Nos encontraremos en el lugar de siempre."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Expressões idiomáticas",
+      "focus": "Locuciones frecuentes",
+      "intro": "Fazer das tripas coração (hacer de tripas corazón), ter lata (tener cara dura), estar com os azeites (estar de mal humor), dar com a língua nos dentes (irse de la lengua), ficar a ver navios (quedarse con las ganas), meter a pata na poça (meter la pata), pôr as mãos no fogo por (poner la mano en el fuego por), à última da hora (a última hora).",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "«Deu com a língua nos dentes» significa que alguien…",
+          "options": [
+            "Se fue de la lengua",
+            "Se mordió la lengua",
+            "Habló muy deprisa",
+            "Se quedó callado"
+          ],
+          "answer": "Se fue de la lengua",
+          "explain": "Dar com a língua nos dentes = revelar un secreto."
+        },
+        {
+          "type": "choice",
+          "sentence": "Prometeram-lhe a herança e ele ficou a ver ___.",
+          "options": [
+            "navios",
+            "barcos",
+            "estrelas",
+            "comboios"
+          ],
+          "answer": "navios",
+          "tr": "Le prometieron la herencia y se quedó con las ganas.",
+          "explain": "Ficar a ver navios."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "Não falo com o chefe hoje: está com os ___. (de mal humor)",
+          "answer": "azeites",
+          "tr": "Hoy no hablo con el jefe: está de mal humor.",
+          "explain": "Estar com os azeites."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ter lata",
+              "tener cara dura"
+            ],
+            [
+              "dar o braço a torcer",
+              "dar el brazo a torcer"
+            ],
+            [
+              "fazer vista grossa",
+              "hacer la vista gorda"
+            ],
+            [
+              "estar feito ao bife",
+              "estar perdido"
+            ],
+            [
+              "num abrir e fechar de olhos",
+              "en un abrir y cerrar de ojos"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "Que ___! Entrou sem pagar e ainda pediu troco.",
+          "options": [
+            "lata",
+            "prata",
+            "tampa",
+            "placa"
+          ],
+          "answer": "lata",
+          "tr": "¡Qué cara! Entró sin pagar y encima pidió el cambio.",
+          "explain": "Que lata! = ¡qué cara dura!"
+        },
+        {
+          "type": "order",
+          "answer": "Não ponho as mãos no fogo por ninguém.",
+          "tr": "No pongo la mano en el fuego por nadie."
+        },
+        {
+          "type": "translate",
+          "prompt": "Metí la pata.",
+          "answer": "Meti a pata na poça.",
+          "accept": [
+            "{eu |}meti {a pata na poça|a pata|o pé na argola|água}"
+          ],
+          "explain": "Meter a pata na poça."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Fizeram vista grossa» quiere decir que…",
+          "options": [
+            "Fingieron no ver",
+            "Necesitan gafas",
+            "Miraron con atención",
+            "Se enfadaron"
+          ],
+          "answer": "Fingieron no ver",
+          "explain": "Igual que «hacer la vista gorda»."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «à última da hora».",
+          "source": "Cancelaram no último momento.",
+          "answer": "Cancelaram à última da hora.",
+          "accept": [
+            "cancelaram à última hora"
+          ],
+          "tr": "Cancelaron a última hora.",
+          "explain": "En Portugal: à última da hora."
+        },
+        {
+          "type": "listen",
+          "answer": "Ele não dá o braço a torcer.",
+          "tr": "No da su brazo a torcer."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Redigir um parecer",
+      "focus": "Escritura profesional e impersonal",
+      "intro": "O parecer es el dictamen o informe con opinión. Estilo impersonal: verifica-se que, conclui-se que, importa salientar que, afigura-se. Nominalización: a análise dos dados em vez de analisar. Fórmulas: face ao exposto, salvo melhor opinião, para os devidos efeitos, nos termos do artigo 5.º. Recomenda-se que + conjuntivo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ ao exposto, recomenda-se o arquivamento.",
+          "options": [
+            "Face",
+            "Cara",
+            "Diante",
+            "Frente a"
+          ],
+          "answer": "Face",
+          "tr": "A la vista de lo expuesto, se recomienda el archivo.",
+          "explain": "Face ao exposto."
+        },
+        {
+          "type": "choice",
+          "sentence": "Recomenda-se que a empresa ___ o sistema.",
+          "options": [
+            "reveja",
+            "revê",
+            "rever",
+            "revirá"
+          ],
+          "answer": "reveja",
+          "tr": "Se recomienda que la empresa revise el sistema.",
+          "explain": "Rever: revejo → reveja."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "Verifica-___ que os valores não coincidem.",
+          "answer": "se",
+          "tr": "Se comprueba que los valores no coinciden.",
+          "explain": "Construcción impersonal con se."
+        },
+        {
+          "type": "choice",
+          "sentence": "Importa ___ que os dados são provisórios.",
+          "options": [
+            "salientar",
+            "sobressair",
+            "subtrair",
+            "ressaltar-se de"
+          ],
+          "answer": "salientar",
+          "tr": "Conviene destacar que los datos son provisionales.",
+          "explain": "Salientar = destacar algo; sobressair = sobresalir."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o parecer",
+              "el dictamen"
+            ],
+            [
+              "o arquivamento",
+              "el archivo (de un caso)"
+            ],
+            [
+              "salientar",
+              "destacar"
+            ],
+            [
+              "o anexo",
+              "el anexo"
+            ],
+            [
+              "vigente",
+              "en vigor"
+            ]
+          ]
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Nominaliza el verbo inicial.",
+          "source": "Analisámos os registos e detetámos duas falhas.",
+          "answer": "A análise dos registos detetou duas falhas.",
+          "accept": [
+            "a análise dos registos {detetou|revelou|permitiu detetar} duas falhas"
+          ],
+          "tr": "El análisis de los registros detectó dos fallos.",
+          "explain": "Analisar → a análise."
+        },
+        {
+          "type": "order",
+          "answer": "Conclui-se que a assinatura não é autêntica.",
+          "tr": "Se concluye que la firma no es auténtica."
+        },
+        {
+          "type": "translate",
+          "prompt": "Salvo mejor opinión, el contrato es nulo.",
+          "answer": "Salvo melhor opinião, o contrato é nulo.",
+          "explain": "Fórmula habitual en dictámenes."
+        },
+        {
+          "type": "choice",
+          "sentence": "O contrato foi rescindido nos ___ da cláusula 8.ª.",
+          "options": [
+            "termos",
+            "modos",
+            "prazos de",
+            "efeitos"
+          ],
+          "answer": "termos",
+          "tr": "El contrato se rescindió conforme a la cláusula 8.ª.",
+          "explain": "Nos termos de = conforme a."
+        },
+        {
+          "type": "listen",
+          "answer": "Afigura-se necessário ouvir ambas as partes.",
+          "tr": "Parece necesario oír a ambas partes."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Fora, dissera, partira",
+      "focus": "El mais-que-perfeito simples (reconocer)",
+      "tags": [
+        "conj"
+      ],
+      "intro": "En textos literarios: falara = tinha falado, dissera = tinha dito, fora = tinha sido / tinha ido, partira = tinha partido. Se forma desde eles en perfeito sin -m: falaram → falara. Cuidado: se parece a nuestro «hablara», pero no es subjuntivo: quando chegou, ela já partira = cuando llegó, ella ya se había marchado. Restos vivos al hablar: quem me dera!, tomara!",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "«Ele dissera tudo ao padre» significa…",
+          "options": [
+            "Se lo había dicho todo al cura",
+            "Se lo dijera todo al cura",
+            "Se lo diría todo al cura",
+            "Se lo dirá todo al cura"
+          ],
+          "answer": "Se lo había dicho todo al cura",
+          "explain": "Dissera = tinha dito: indicativo, no subjuntivo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a la forma compuesta usual.",
+          "source": "O barco já partira.",
+          "answer": "O barco já tinha partido.",
+          "accept": [
+            "o barco já havia partido"
+          ],
+          "tr": "El barco ya había zarpado.",
+          "explain": "Partira = tinha partido."
+        },
+        {
+          "type": "choice",
+          "sentence": "«Fora ele quem escondera a arma»: fora equivale a ___.",
+          "options": [
+            "tinha sido",
+            "fosse",
+            "seria",
+            "vai ser"
+          ],
+          "answer": "tinha sido",
+          "tr": "«Había sido él quien había escondido el arma».",
+          "explain": "Fora = tinha sido."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe la forma simple.",
+          "sentence": "Ela tinha falado → ela ___.",
+          "answer": "falara",
+          "tr": "Ella había hablado.",
+          "explain": "Falaram sin -m: falara."
+        },
+        {
+          "type": "order",
+          "answer": "Nunca vira o mar tão escuro.",
+          "tr": "Nunca había visto el mar tan oscuro."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "quem me dera",
+              "ojalá"
+            ],
+            [
+              "partira",
+              "había partido"
+            ],
+            [
+              "vira",
+              "había visto"
+            ],
+            [
+              "soubera",
+              "había sabido"
+            ],
+            [
+              "fizera",
+              "había hecho"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "___ me dera viver nos Açores!",
+          "options": [
+            "Quem",
+            "Que",
+            "Como",
+            "Oxalá"
+          ],
+          "answer": "Quem",
+          "tr": "¡Ojalá viviera en las Azores!",
+          "explain": "Quem me dera es una expresión fija de deseo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Había llegado de noche. (forma simple)",
+          "answer": "Chegara de noite.",
+          "accept": [
+            "{ele |ela |eu |}chegara {de|à} noite"
+          ],
+          "explain": "Chegaram sin -m: chegara."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál de estas formas es subjuntivo?",
+          "options": [
+            "falasse",
+            "falara",
+            "dissera",
+            "fizera"
+          ],
+          "answer": "falasse",
+          "explain": "El subjuntivo imperfecto portugués siempre acaba en -sse."
+        },
+        {
+          "type": "listen",
+          "answer": "Quem me dera ter mais tempo!",
+          "tr": "¡Ojalá tuviera más tiempo!"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: O último baleeiro",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Quando a caça à baleia foi proibida, nos anos oitenta, mestre Amaro já passara trinta anos no mar. Começara aos catorze, à força de remos, e fora arpoador numa época em que ninguém punha em causa o ofício. Dir-se-ia que a proibição o arruinaria; não foi o caso. Uma empresa de turismo contratou-o para fazer exatamente aquilo que sempre fizera: ficar numa torre em terra, de binóculos, a procurar o sopro das baleias. Só mudou o que acontece a seguir. Em vez de homens com arpões, saem barcos com máquinas fotográficas. Perguntam-lhe por vezes se sente remorsos. «Remorsos, não. Saudades, também não», responde, sem dar o braço a torcer. E acrescenta, após um silêncio que os jornalistas nunca transcrevem: «Mas agora, quando elas mergulham, fico contente.»",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "«Já passara trinta anos no mar» indica una acción…",
+          "options": [
+            "Anterior a la prohibición",
+            "Posterior a la prohibición",
+            "Hipotética",
+            "Simultánea y puntual"
+          ],
+          "answer": "Anterior a la prohibición",
+          "explain": "Passara = tinha passado."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué parecía previsible, según el texto?",
+          "options": [
+            "Que la prohibición lo arruinaría",
+            "Que se haría turista",
+            "Que seguiría cazando",
+            "Que emigraría"
+          ],
+          "answer": "Que la prohibición lo arruinaría",
+          "explain": "Dir-se-ia que…: se diría que…"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué ha cambiado en su trabajo?",
+          "options": [
+            "Lo que ocurre después de avistar la ballena",
+            "El lugar desde donde mira",
+            "El instrumento que usa",
+            "El horario"
+          ],
+          "answer": "Lo que ocurre después de avistar la ballena"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué insinúa el «silencio que los periodistas nunca transcriben»?",
+          "options": [
+            "Que se pierde el matiz más sincero de su respuesta",
+            "Que Amaro no sabe hablar",
+            "Que los periodistas mienten",
+            "Que se arrepiente de la entrevista"
+          ],
+          "answer": "Que se pierde el matiz más sincero de su respuesta"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Sin dar o braço a torcer» muestra que Amaro…",
+          "options": [
+            "No cede ante la pregunta",
+            "Está herido",
+            "Se burla de los turistas",
+            "No entiende la pregunta"
+          ],
+          "answer": "No cede ante la pregunta"
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "Dir-se-___ que a proibição o arruinaria. (condicional)",
+          "answer": "ia",
+          "tr": "Se diría que la prohibición lo arruinaría.",
+          "explain": "Mesóclisis con condicional: dir-se-ia."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,812 @@
+{
+  "id": "pt-b2-u2",
+  "lang": "pt",
+  "level": "B2",
+  "title": "Argumentar con matices",
+  "description": "Opinión y modo, concesión, énfasis, tiempo y condición.",
+  "region": "Madeira",
+  "theme": "cote",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Acho que é, não acho que seja",
+      "focus": "Indicativo o conjuntivo tras la opinión",
+      "tags": [
+        "conj",
+        "subj"
+      ],
+      "intro": "Afirmar una opinión: indicativo (acho que ele tem razão). Negarla o dudar: conjuntivo (não acho que ele tenha razão, duvido que, é possível que, é pouco provável que). É verdade que, é evidente que, é certo que: indicativo. Es una pena, me alegro, es extraño que: conjuntivo (é pena que, ainda bem que + indicativo).",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Não acho que ela ___ culpada.",
+          "options": [
+            "seja",
+            "é",
+            "será a",
+            "fosse-se"
+          ],
+          "answer": "seja",
+          "tr": "No creo que sea culpable.",
+          "explain": "Opinión negada: conjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "É evidente que ele ___.",
+          "options": [
+            "mente",
+            "minta",
+            "mentisse",
+            "mentir"
+          ],
+          "answer": "mente",
+          "tr": "Es evidente que miente.",
+          "explain": "Certeza: indicativo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Duvido que eles ___ a proposta. (aceitar)",
+          "answer": "aceitem",
+          "tr": "Dudo que acepten la propuesta.",
+          "explain": "Duda: conjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ainda bem que ___ a tempo.",
+          "options": [
+            "chegaste",
+            "chegues",
+            "chegasses",
+            "chegares"
+          ],
+          "answer": "chegaste",
+          "tr": "Menos mal que has llegado a tiempo.",
+          "explain": "Ainda bem que + indicativo, a diferencia de «me alegro de que»."
+        },
+        {
+          "type": "order",
+          "answer": "É pena que não possas ficar.",
+          "tr": "Es una pena que no puedas quedarte."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Niega la opinión.",
+          "source": "Acho que ele diz a verdade.",
+          "answer": "Não acho que ele diga a verdade.",
+          "tr": "No creo que diga la verdad.",
+          "explain": "Diz → diga."
+        },
+        {
+          "type": "translate",
+          "prompt": "Es posible que haya alguien dentro.",
+          "answer": "É possível que haja alguém lá dentro.",
+          "accept": [
+            "é possível que {haja|esteja} alguém {lá dentro|dentro|aí dentro|no interior}"
+          ],
+          "explain": "Haver: haja."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "é provável que",
+              "es probable que"
+            ],
+            [
+              "duvido que",
+              "dudo que"
+            ],
+            [
+              "é óbvio que",
+              "es obvio que"
+            ],
+            [
+              "é pena que",
+              "es una pena que"
+            ],
+            [
+              "ainda bem que",
+              "menos mal que"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "É certo que o prazo ___ ontem.",
+          "options": [
+            "terminou",
+            "termine",
+            "terminasse",
+            "terminar"
+          ],
+          "answer": "terminou",
+          "tr": "Es cierto que el plazo terminó ayer.",
+          "explain": "É certo que: indicativo."
+        },
+        {
+          "type": "listen",
+          "answer": "Não me parece que seja boa ideia.",
+          "tr": "No me parece que sea buena idea."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Embora, mesmo que, por mais que",
+      "focus": "Oponer y conceder",
+      "tags": [
+        "subj"
+      ],
+      "intro": "Embora, ainda que, se bem que, mesmo que + conjuntivo: siempre, aunque el hecho sea real (el español dice «aunque llueve»). Mesmo que mira a una hipótesis: mesmo que chova. Por mais que + conjuntivo: por mais que tente. Apesar de + infinitivo. Mesmo se + futuro o imperfeito do conjuntivo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Embora ___ muito, a levada não fecha.",
+          "options": [
+            "chova",
+            "chove",
+            "chover",
+            "choverá"
+          ],
+          "answer": "chova",
+          "tr": "Aunque llueve mucho, el sendero no cierra.",
+          "explain": "Embora siempre pide conjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ que me paguem, não assino.",
+          "options": [
+            "Mesmo",
+            "Embora de",
+            "Apesar",
+            "Ainda se"
+          ],
+          "answer": "Mesmo",
+          "tr": "Aunque me paguen, no firmo.",
+          "explain": "Hipótesis extrema: mesmo que + conjuntivo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Por mais que eu ___, não me lembro. (tentar)",
+          "answer": "tente",
+          "tr": "Por más que lo intento, no me acuerdo.",
+          "explain": "Por mais que + conjuntivo."
+        },
+        {
+          "type": "order",
+          "answer": "Ainda que fosse verdade, não provava nada.",
+          "tr": "Aunque fuera verdad, no probaría nada."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye «apesar de» por «embora».",
+          "source": "Apesar de ter dinheiro, vive mal.",
+          "answer": "Embora tenha dinheiro, vive mal.",
+          "tr": "Aunque tiene dinero, vive mal.",
+          "explain": "Embora + tenha."
+        },
+        {
+          "type": "translate",
+          "prompt": "Aunque es tarde, quiero hablar contigo.",
+          "answer": "Embora seja tarde, quero falar contigo.",
+          "accept": [
+            "{embora|ainda que|se bem que} seja tarde {eu |}quero falar contigo"
+          ],
+          "explain": "En español, indicativo; en portugués, conjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Trabalha muito; ___, ganha pouco.",
+          "options": [
+            "ainda assim",
+            "embora",
+            "já que",
+            "a não ser"
+          ],
+          "answer": "ainda assim",
+          "tr": "Trabaja mucho; aun así, gana poco.",
+          "explain": "Ainda assim enlaza con la frase anterior."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ainda assim",
+              "aun así"
+            ],
+            [
+              "mesmo que",
+              "aunque (hipótesis)"
+            ],
+            [
+              "em todo o caso",
+              "en todo caso"
+            ],
+            [
+              "de qualquer forma",
+              "de todas formas"
+            ],
+            [
+              "pelo menos",
+              "al menos"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Se bem que não ___ a certeza, desconfio dele. (ter)",
+          "answer": "tenha",
+          "tr": "Aunque no tengo la certeza, desconfío de él.",
+          "explain": "Se bem que + conjuntivo."
+        },
+        {
+          "type": "listen",
+          "answer": "Por muito que negue, ninguém acredita nele.",
+          "tr": "Por mucho que lo niegue, nadie le cree."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Foi ele que…",
+      "focus": "Poner de relieve",
+      "intro": "É que refuerza cualquier elemento: eu é que sei; onde é que moras? Ser + elemento + que / quem: foi a Ana que telefonou, foi a Ana quem telefonou. O que me preocupa é… Ser también se intercala detrás del verbo al hablar: quero é dormir. Lá con valor irónico o negativo: sei lá! (¡yo qué sé!).",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ o porteiro que abriu a porta.",
+          "options": [
+            "Foi",
+            "Era-se",
+            "É que",
+            "Foram"
+          ],
+          "answer": "Foi",
+          "tr": "Fue el portero quien abrió la puerta.",
+          "explain": "Ser en el mismo tiempo que el verbo: foi… que abriu."
+        },
+        {
+          "type": "choice",
+          "sentence": "Eu ___ pago hoje.",
+          "options": [
+            "é que",
+            "que é",
+            "sou de",
+            "é"
+          ],
+          "answer": "é que",
+          "tr": "Hoy pago yo.",
+          "explain": "É que pone el foco en eu."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon de relieve «a Rita» con «foi… que».",
+          "source": "A Rita encontrou o anel.",
+          "answer": "Foi a Rita que encontrou o anel.",
+          "accept": [
+            "foi a rita {que|quem} encontrou o anel"
+          ],
+          "tr": "Fue Rita quien encontró el anillo.",
+          "explain": "Foi… que."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "O ___ me preocupa é o silêncio dele.",
+          "answer": "que",
+          "tr": "Lo que me preocupa es su silencio.",
+          "explain": "O que = lo que."
+        },
+        {
+          "type": "order",
+          "answer": "Onde é que deixaste as chaves?",
+          "tr": "¿Dónde has dejado las llaves?"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Sei lá!» significa…",
+          "options": [
+            "¡Yo qué sé!",
+            "¡Lo sé!",
+            "¡Está allí!",
+            "¡Ya voy!"
+          ],
+          "answer": "¡Yo qué sé!",
+          "explain": "Lá quita valor a la afirmación."
+        },
+        {
+          "type": "translate",
+          "prompt": "Fui yo quien llamó.",
+          "answer": "Fui eu que telefonei.",
+          "accept": [
+            "fui eu {que telefonei|que liguei|quem telefonou|quem ligou}"
+          ],
+          "explain": "Con que, el verbo concuerda con eu; con quem, va en tercera persona."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "sobretudo",
+              "sobre todo"
+            ],
+            [
+              "precisamente",
+              "precisamente"
+            ],
+            [
+              "nem sequer",
+              "ni siquiera"
+            ],
+            [
+              "afinal",
+              "al final, resulta que"
+            ],
+            [
+              "de facto",
+              "de hecho"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "sentence": "Quero ___ dormir.",
+          "options": [
+            "é",
+            "que",
+            "sou",
+            "lá"
+          ],
+          "answer": "é",
+          "tr": "Lo que quiero es dormir.",
+          "explain": "Uso coloquial de é para enfatizar lo que sigue."
+        },
+        {
+          "type": "listen",
+          "answer": "Afinal, foi o irmão que mentiu.",
+          "tr": "Al final, fue el hermano quien mintió."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Assim que, até que, antes que",
+      "focus": "Conjunciones de tiempo y su modo",
+      "tags": [
+        "conj",
+        "subj"
+      ],
+      "intro": "Hacia el futuro: quando, assim que, logo que, enquanto, sempre que + futuro do conjuntivo. Antes que, até que + presente do conjuntivo. Hechos pasados o habituales: indicativo (assim que chegou, saiu). Con preposición, infinitivo personal: antes de saíres, depois de eles saírem, até chegarmos.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Assim que ele ___, avisa-me.",
+          "options": [
+            "chegar",
+            "chegue",
+            "chega-se",
+            "chegasse"
+          ],
+          "answer": "chegar",
+          "tr": "En cuanto llegue, avísame.",
+          "explain": "Futuro: futuro do conjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Fecha a janela antes que ___.",
+          "options": [
+            "chova",
+            "chover",
+            "choverá",
+            "chove"
+          ],
+          "answer": "chova",
+          "tr": "Cierra la ventana antes de que llueva.",
+          "explain": "Antes que + presente do conjuntivo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Fica aqui até eu ___. (voltar)",
+          "answer": "voltar",
+          "tr": "Quédate aquí hasta que vuelva.",
+          "explain": "Até + infinitivo personal; en eu no lleva terminación."
+        },
+        {
+          "type": "choice",
+          "sentence": "Assim que ___ a notícia, telefonou à irmã.",
+          "options": [
+            "soube",
+            "souber",
+            "saiba",
+            "sabendo-se"
+          ],
+          "answer": "soube",
+          "tr": "En cuanto supo la noticia, llamó a su hermana.",
+          "explain": "Hecho pasado: indicativo."
+        },
+        {
+          "type": "order",
+          "answer": "Depois de saírem, trancaram a porta.",
+          "tr": "Después de salir, cerraron con llave."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Cambia «antes que» por «antes de» + infinitivo.",
+          "source": "Falo contigo antes que saias.",
+          "answer": "Falo contigo antes de saíres.",
+          "accept": [
+            "falo contigo antes de {tu |}saíres"
+          ],
+          "tr": "Hablo contigo antes de que salgas.",
+          "explain": "Sair: saíres, con tilde."
+        },
+        {
+          "type": "translate",
+          "prompt": "Mientras haya luz, seguimos.",
+          "answer": "Enquanto houver luz, continuamos.",
+          "accept": [
+            "enquanto houver luz {nós |}{continuamos|seguimos}"
+          ],
+          "explain": "Haver: houveram → houver."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "entretanto",
+              "mientras tanto"
+            ],
+            [
+              "de seguida",
+              "enseguida"
+            ],
+            [
+              "à medida que",
+              "a medida que"
+            ],
+            [
+              "por enquanto",
+              "por ahora"
+            ],
+            [
+              "mal",
+              "apenas, en cuanto"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Sempre que ___, telefona. (poder, tu)",
+          "answer": "puderes",
+          "tr": "Siempre que puedas, llama.",
+          "explain": "Puderam → puderes."
+        },
+        {
+          "type": "listen",
+          "answer": "Mal ela saiu, o telefone tocou.",
+          "tr": "Apenas salió ella, sonó el teléfono."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Caso, desde que, a não ser que",
+      "focus": "Condiciones",
+      "tags": [
+        "subj"
+      ],
+      "intro": "Caso + conjuntivo: caso precises de ajuda. Desde que, contanto que, com a condição de que + conjuntivo (siempre que). A não ser que, a menos que + conjuntivo (a menos que). Se + futuro do conjuntivo. Sem que + conjuntivo. En lugar de «si no»: senão, pegado: despacha-te, senão perdemos o barco.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Caso ___ ajuda, liga-me.",
+          "options": [
+            "precises de",
+            "precisas de",
+            "precisares",
+            "precisas"
+          ],
+          "answer": "precises de",
+          "tr": "En caso de que necesites ayuda, llámame.",
+          "explain": "Caso + presente do conjuntivo; precisar de."
+        },
+        {
+          "type": "choice",
+          "sentence": "Empresto-te o carro ___ o devolvas hoje.",
+          "options": [
+            "desde que",
+            "a não ser que",
+            "sem que",
+            "caso"
+          ],
+          "answer": "desde que",
+          "tr": "Te presto el coche siempre que lo devuelvas hoy.",
+          "explain": "Condición exigida: desde que + conjuntivo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Vamos a pé, a não ser que ___. (chover)",
+          "answer": "chova",
+          "tr": "Vamos a pie, a menos que llueva.",
+          "explain": "A não ser que + presente do conjuntivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Despacha-te, ___ perdemos o barco.",
+          "options": [
+            "senão",
+            "se não",
+            "se",
+            "caso"
+          ],
+          "answer": "senão",
+          "tr": "Date prisa, si no perdemos el barco.",
+          "explain": "Senão (junto) = de lo contrario."
+        },
+        {
+          "type": "order",
+          "answer": "Entrou sem que ninguém desse por isso.",
+          "tr": "Entró sin que nadie se diera cuenta."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Cambia «se» por «caso».",
+          "source": "Se houver problemas, avisa.",
+          "answer": "Caso haja problemas, avisa.",
+          "tr": "En caso de que haya problemas, avisa.",
+          "explain": "Houver → haja: caso pide presente do conjuntivo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Puedes quedarte con la condición de que no digas nada.",
+          "answer": "Podes ficar, desde que não digas nada.",
+          "accept": [
+            "podes ficar {desde que|com a condição de que|contanto que} não digas nada",
+            "podes ficar com a condição de não dizeres nada"
+          ],
+          "explain": "Desde que = siempre que."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "contanto que",
+              "siempre y cuando"
+            ],
+            [
+              "a menos que",
+              "a menos que"
+            ],
+            [
+              "senão",
+              "si no, de lo contrario"
+            ],
+            [
+              "caso",
+              "en caso de que"
+            ],
+            [
+              "à condição",
+              "con condiciones"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Se eles ___ a tempo, jantamos juntos. (vir)",
+          "answer": "vierem",
+          "tr": "Si vienen a tiempo, cenamos juntos.",
+          "explain": "Vieram → vierem."
+        },
+        {
+          "type": "listen",
+          "answer": "Aceito, desde que seja por escrito.",
+          "tr": "Acepto, siempre que sea por escrito."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Para sairmos ou para que saiamos?",
+      "focus": "Infinitivo personal, impersonal o conjuntivo",
+      "tags": [
+        "conj",
+        "subj"
+      ],
+      "intro": "Mismo sujeto: infinitivo sin conjugar (queremos sair). Sujeto distinto tras preposición: infinitivo personal (para eles saírem). Con querer que, esperar que: conjuntivo (quero que saiam). Tras verbos de percepción: vi-os sair o vi eles saírem (coloquial). El infinitivo personal evita ambigüedades: é bom ajudarmos os vizinhos.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Queremos ___ cedo.",
+          "options": [
+            "sair",
+            "sairmos",
+            "saiamos",
+            "saímos"
+          ],
+          "answer": "sair",
+          "tr": "Queremos salir pronto.",
+          "explain": "Mismo sujeto: infinitivo sin conjugar."
+        },
+        {
+          "type": "choice",
+          "sentence": "Abri a porta para eles ___.",
+          "options": [
+            "entrarem",
+            "entrar-lhes",
+            "entrem",
+            "entraram-se"
+          ],
+          "answer": "entrarem",
+          "tr": "Abrí la puerta para que entraran.",
+          "explain": "Para + sujeto + infinitivo personal."
+        },
+        {
+          "type": "choice",
+          "sentence": "Quero que vocês ___ isto.",
+          "options": [
+            "vejam",
+            "verem",
+            "veem",
+            "virem"
+          ],
+          "answer": "vejam",
+          "tr": "Quiero que veáis esto.",
+          "explain": "Querer que + conjuntivo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Convém nós ___ com calma. (falar)",
+          "answer": "falarmos",
+          "tr": "Conviene que hablemos con calma.",
+          "explain": "Convém + infinitivo personal."
+        },
+        {
+          "type": "order",
+          "answer": "O facto de terem fugido não prova nada.",
+          "tr": "El hecho de que huyeran no prueba nada."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Cambia el conjuntivo por el infinitivo personal.",
+          "source": "É provável que eles cheguem tarde.",
+          "answer": "É provável eles chegarem tarde.",
+          "tr": "Es probable que lleguen tarde.",
+          "explain": "É provável + sujeto + infinitivo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Lo hice sin que ellos lo supieran.",
+          "answer": "Fi-lo sem eles saberem.",
+          "accept": [
+            "{fi lo|fiz isso|fiz o} sem {eles |}{saberem|que eles soubessem|o saberem}"
+          ],
+          "explain": "Sem + infinitivo personal; fiz + o = fi-lo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "convém",
+              "conviene"
+            ],
+            [
+              "basta",
+              "basta"
+            ],
+            [
+              "o facto de",
+              "el hecho de"
+            ],
+            [
+              "em vez de",
+              "en vez de"
+            ],
+            [
+              "no caso de",
+              "en caso de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Vi os suspeitos ___ do prédio. (sair, forma sin conjugar)",
+          "answer": "sair",
+          "accept": [
+            "saírem"
+          ],
+          "tr": "Vi a los sospechosos salir del edificio.",
+          "explain": "Tras ver, lo más común es sair; saírem también es posible."
+        },
+        {
+          "type": "listen",
+          "answer": "Basta assinarem aqui.",
+          "tr": "Basta con que firmen aquí."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: As levadas e os turistas",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "As levadas da Madeira, canais abertos na rocha a partir do século XV para levar a água do norte ao sul da ilha, tornaram-se um dos percursos pedestres mais procurados do país. É pena que o êxito tenha um preço: há dias em que se formam filas à beira de precipícios. O governo regional passou a cobrar uma taxa em alguns trilhos, desde que se garanta que o dinheiro serve para os manter. Os guias aplaudem; alguns habitantes, não. «Por mais que me expliquem, não percebo por que hei de pagar para andar onde o meu avô trabalhou», diz um agricultor. Quem gere os trilhos responde que, sem controlo, acabará por não haver levada nenhuma para visitar.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Para qué se construyeron las levadas?",
+          "options": [
+            "Para llevar agua del norte al sur",
+            "Para el turismo",
+            "Para defender la isla",
+            "Para transportar piedra"
+          ],
+          "answer": "Para llevar agua del norte al sur"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué problema ha traído el éxito?",
+          "options": [
+            "Colas en zonas peligrosas",
+            "La falta de agua",
+            "El cierre de hoteles",
+            "La subida del precio de la vivienda"
+          ],
+          "answer": "Colas en zonas peligrosas"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué condición se pone a la tasa?",
+          "options": [
+            "Que el dinero sirva para mantener los senderos",
+            "Que la paguen solo los guías",
+            "Que dure un año",
+            "Que no afecte a extranjeros"
+          ],
+          "answer": "Que el dinero sirva para mantener los senderos",
+          "explain": "Desde que + conjuntivo: siempre que."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Por que hei de pagar» equivale a…",
+          "options": [
+            "Por qué tengo que pagar",
+            "Cuándo pagaré",
+            "Por qué he pagado",
+            "Con qué voy a pagar"
+          ],
+          "answer": "Por qué tengo que pagar",
+          "explain": "Haver de + infinitivo: obligación o intención."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es el argumento de los gestores?",
+          "options": [
+            "Sin control, las levadas desaparecerán",
+            "Los agricultores ganan dinero",
+            "Los turistas prefieren pagar",
+            "La tasa es provisional"
+          ],
+          "answer": "Sin control, las levadas desaparecerán"
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "É pena que o êxito ___ um preço. (ter)",
+          "answer": "tenha",
+          "tr": "Es una pena que el éxito tenga un precio.",
+          "explain": "É pena que + conjuntivo."
+        }
+      ]
+    }
+  ]
+}

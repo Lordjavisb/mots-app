@@ -1,0 +1,669 @@
+{
+  "id": "pt-c1-azulejo",
+  "lang": "pt",
+  "level": "A1",
+  "district": "alfama",
+  "role": "periodista",
+  "title": "O azulejo que falta",
+  "premise": "Primer día en la Gazeta das Colinas, un diario pequeño con la redacción en la Baixa de Lisboa. En la Rua da Regueira, en Alfama, cada mañana faltan azulejos en la misma pared y el barrio habla de un ladrón. Tienes que averiguar quién se los lleva y por qué.",
+  "grammarTags": [
+    "presente",
+    "ter",
+    "dias"
+  ],
+  "start": "s1",
+  "helper": "Nélson",
+  "labels": {
+    "kicker": "Gazeta das Colinas",
+    "headline": "Titular",
+    "facts": "¿Qué frases entran en la noticia?",
+    "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+    "button": "Publicar",
+    "done": "Publicado",
+    "published": "Tu noticia"
+  },
+  "characters": {
+    "leonor": {
+      "name": "Leonor Bastos",
+      "role": "Jefa de la sección local",
+      "register": "tu",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "idalina": {
+      "name": "Dona Idalina",
+      "role": "Vecina de la Rua da Regueira",
+      "register": "vous",
+      "voice": {
+        "rate": 1.2,
+        "pitch": 1.2,
+        "voice": 0
+      }
+    },
+    "rosa": {
+      "name": "Dona Rosa",
+      "role": "Dueña del café",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "amadeu": {
+      "name": "Senhor Amadeu",
+      "role": "Ceramista jubilado",
+      "register": "vous",
+      "voice": {
+        "rate": 0.88,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "A redação",
+      "kind": "dialogue",
+      "art": "lx-redacao",
+      "intro": "Martes, 9:10. La redacción ocupa el tercer piso de un edificio de la Baixa, sin ascensor. Leonor te recibe de pie, con un café en la mano.",
+      "lines": [
+        {
+          "who": "leonor",
+          "fr": "Bom dia! Hoje é o teu primeiro dia na Gazeta."
+        },
+        {
+          "who": "leonor",
+          "fr": "Em Alfama faltam azulejos numa parede. Os vizinhos estão preocupados."
+        },
+        {
+          "who": "leonor",
+          "fr": "Vais à Rua da Regueira, falas com as pessoas e escreves dez linhas até às cinco."
+        },
+        {
+          "who": "leonor",
+          "fr": "O Nélson vai contigo."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que tens de fazer?",
+        "answer": "Escrever uma notícia curta para hoje",
+        "options": [
+          "Escrever uma notícia curta para hoje",
+          "Comprar azulejos em Alfama",
+          "Escrever um artigo longo para quinta-feira"
+        ],
+        "hint": "Fíjate en «dez linhas» y en «até às cinco».",
+        "explain": "Leonor pide diez líneas para las cinco de la tarde: una noticia corta y con hora límite.",
+        "onFail": "Sales sin tener clara la hora. A las cuatro, Leonor llama a Nélson: «Até às cinco!». Toca darse prisa.",
+        "tags": [
+          "horas"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Rua da Regueira",
+      "kind": "document",
+      "art": "lx-alfama-painel",
+      "intro": "Una calle estrecha con ropa tendida. En la pared de azulejos hay huecos y, pegado con cinta, un papel escrito a mano.",
+      "doc": {
+        "type": "Papel na parede",
+        "text": "NÃO MEXER, POR FAVOR.\nVolto na quinta-feira às 9 h.\nPerguntas: café da Dona Rosa."
+      },
+      "highlights": [
+        {
+          "text": "Volto na quinta-feira às 9 h.",
+          "clue": "quinta"
+        },
+        {
+          "text": "Perguntas: café da Dona Rosa.",
+          "clue": "rosa"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O papel diz «quinta-feira». Que dia é?",
+        "answer": "Jueves",
+        "options": [
+          "Jueves",
+          "Miércoles",
+          "Viernes",
+          "Lunes"
+        ],
+        "hint": "La semana portuguesa se cuenta desde el domingo: segunda-feira es lunes.",
+        "explain": "El número del nombre cuenta desde el domingo: segunda (2.ª) es lunes, terça, martes, quarta, miércoles, y quinta, jueves.",
+        "onFail": "Nélson cuenta con los dedos: «Segunda, terça, quarta… quinta é depois de amanhã.»",
+        "tags": [
+          "dias"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "papel",
+            "word": [
+              "o papel",
+              "el papel"
+            ],
+            "acts": [
+              {
+                "v": "Ler",
+                "es": "Leer",
+                "fr": "Um papel escrito à mão. Aproximas-te para o ler.",
+                "tr": "Un papel escrito a mano. Te acercas para leerlo.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "azulejos",
+            "word": [
+              "os azulejos",
+              "los azulejos"
+            ],
+            "acts": [
+              {
+                "v": "Contar",
+                "es": "Contar",
+                "fr": "São azuis e brancos. Faltam sete.",
+                "tr": "Son azules y blancos. Faltan siete."
+              }
+            ]
+          },
+          {
+            "id": "roupa",
+            "word": [
+              "a roupa",
+              "la ropa tendida"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Uma toalha e duas camisas numa corda.",
+                "tr": "Una toalla y dos camisas en una cuerda."
+              }
+            ]
+          },
+          {
+            "id": "gato",
+            "word": [
+              "o gato",
+              "el gato"
+            ],
+            "acts": [
+              {
+                "v": "Chamar",
+                "es": "Llamar",
+                "fr": "O gato olha para ti e não se mexe.",
+                "tr": "El gato te mira y no se mueve."
+              }
+            ]
+          },
+          {
+            "id": "porta",
+            "word": [
+              "a porta",
+              "la puerta"
+            ],
+            "acts": [
+              {
+                "v": "Bater",
+                "es": "Llamar",
+                "fr": "Bates à porta. Ninguém abre.",
+                "tr": "Llamas a la puerta. Nadie abre."
+              }
+            ]
+          },
+          {
+            "id": "escada",
+            "word": [
+              "a escada",
+              "la escalera"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Uma escada de pedra que sobe até ao castelo.",
+                "tr": "Una escalera de piedra que sube hasta el castillo."
+              }
+            ]
+          },
+          {
+            "id": "vaso",
+            "word": [
+              "o vaso",
+              "la maceta"
+            ],
+            "acts": [
+              {
+                "v": "Cheirar",
+                "es": "Oler",
+                "fr": "Um vaso com manjerico. Cheira bem.",
+                "tr": "Una maceta de albahaca. Huele bien."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Rua da Regueira",
+      "kind": "dialogue",
+      "art": "lx-alfama-largo",
+      "intro": "Una vecina os observa desde la ventana del primer piso. No hace falta que le preguntéis: baja ella.",
+      "lines": [
+        {
+          "who": "idalina",
+          "fr": "São jornalistas? Até que enfim!"
+        },
+        {
+          "who": "idalina",
+          "fr": "Eu vejo tudo desta janela. Às seis da manhã vem um homem com um saco e um martelo."
+        },
+        {
+          "who": "idalina",
+          "fr": "Tira dois ou três azulejos e vai-se embora."
+        },
+        {
+          "who": "idalina",
+          "fr": "Eu acho que é um ladrão! Vende os azulejos aos turistas."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "A senhora conhece o homem?",
+          "answer": "Não vejo a cara. Mas anda devagar, é velho.",
+          "clue": "velho"
+        },
+        {
+          "ask": "Ele vem todos os dias?",
+          "answer": "Vem de segunda a quarta."
+        },
+        {
+          "ask": "Tem uma fotografia?",
+          "answer": "Eu? Não, eu não sei tirar fotografias com isso."
+        }
+      ],
+      "minQuestions": 1,
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que a Dona Idalina viu?",
+        "answer": "Um homem que tira azulejos de manhã cedo",
+        "options": [
+          "Um homem que tira azulejos de manhã cedo",
+          "Um homem que vende azulejos aos turistas",
+          "Um turista com um martelo e um saco"
+        ],
+        "hint": "Separa lo que ha visto de lo que cree. «Eu acho que…» introduce una opinión.",
+        "explain": "Ha visto a un hombre que quita azulejos a las seis. Que los venda es lo que ella cree («eu acho que»), no un hecho.",
+        "onFail": "Nélson, en voz baja: «Ela viu um homem com um martelo. O resto é o que ela acha». Primera regla del oficio.",
+        "tags": [
+          "opiniao"
+        ],
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Café da Dona Rosa",
+      "kind": "task",
+      "art": "lx-cafe",
+      "intro": "Tres mesas, una vitrina con pasteles y la radio puesta. A una desconocida se le habla de «a senhora», con el verbo en tercera persona.",
+      "gate": {
+        "type": "order",
+        "prompt": "Ordena la pregunta para Dona Rosa.",
+        "answer": "Bom dia, a senhora conhece o homem dos azulejos?",
+        "tr": "Buenos días, ¿conoce usted al hombre de los azulejos?",
+        "hint": "Empieza por el saludo; «a senhora» va delante del verbo.",
+        "onFail": "Dona Rosa te mira sin entender. Nélson lo repite despacio: «Bom dia, a senhora conhece o homem dos azulejos?». Sonríe.",
+        "tags": [
+          "tratamento"
+        ],
+        "next": "s4b"
+      }
+    },
+    {
+      "id": "s4b",
+      "place": "Café da Dona Rosa",
+      "kind": "dialogue",
+      "art": "lx-cafe",
+      "intro": "Dona Rosa baja la radio y mira hacia la puerta antes de hablar.",
+      "lines": [
+        {
+          "who": "rosa",
+          "fr": "Conheço, claro. É o senhor Amadeu. Tem oitenta e dois anos."
+        },
+        {
+          "who": "rosa",
+          "fr": "Os azulejos estão soltos e caem. Ele leva-os para a oficina e arranja-os."
+        },
+        {
+          "who": "rosa",
+          "fr": "Mas não tem autorização da câmara. Por isso vem tão cedo."
+        },
+        {
+          "who": "rosa",
+          "fr": "Não escreva isso, está bem? A oficina é ali, no número doze."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que o senhor Amadeu leva os azulejos?",
+        "answer": "Porque estão soltos e ele arranja-os",
+        "options": [
+          "Porque estão soltos e ele arranja-os",
+          "Porque os vende na feira",
+          "Porque trabalha para a câmara"
+        ],
+        "hint": "«Arranjar» no es «arrancar».",
+        "explain": "«Leva-os para a oficina e arranja-os»: los repara. Arranjar = arreglar. Y oficina es taller, no oficina.",
+        "onFail": "Dona Rosa hace el gesto de pegar algo con las manos: «Ele arranja, percebe? Arranja!».",
+        "tags": [
+          "pronomes"
+        ],
+        "clue": "amadeu",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "A oficina do senhor Amadeu",
+      "kind": "document",
+      "art": "lx-oficina-azulejos",
+      "intro": "Un taller diminuto que huele a barro. Sobre la mesa hay seis azulejos limpios, en fila, y un cuaderno abierto.",
+      "doc": {
+        "type": "Caderno do senhor Amadeu",
+        "text": "segunda-feira: 2 azulejos\nterça-feira: 3 azulejos\nquarta-feira: 1 azulejo\nNa parede faltam 7."
+      },
+      "highlights": [
+        {
+          "text": "Na parede faltam 7.",
+          "clue": "setimo"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Haz la cuenta.",
+        "sentence": "O senhor Amadeu tem seis azulejos, mas na parede faltam ___.",
+        "answer": "sete",
+        "tr": "El señor Amadeu tiene seis azulejos, pero en la pared faltan siete.",
+        "hint": "Suma: dos, tres y uno.",
+        "explain": "2 + 3 + 1 = 6, y en la pared faltan 7. Hay un azulejo que no se llevó él.",
+        "onFail": "Cuentas en voz alta con Nélson: seis en la mesa, siete huecos en la pared.",
+        "tags": [
+          "numeros"
+        ],
+        "options": [
+          "sete",
+          "seis",
+          "oito",
+          "cinco"
+        ],
+        "next": "s5b"
+      }
+    },
+    {
+      "id": "s5b",
+      "place": "A oficina do senhor Amadeu",
+      "kind": "dialogue",
+      "art": "lx-oficina-azulejos",
+      "intro": "El señor Amadeu no parece sorprendido de veros. Se limpia las manos en el delantal.",
+      "lines": [
+        {
+          "who": "amadeu",
+          "fr": "Na quinta-feira ponho os seis azulejos na parede."
+        },
+        {
+          "who": "amadeu",
+          "fr": "O sétimo não fui eu. Esse era o mais antigo."
+        },
+        {
+          "who": "amadeu",
+          "fr": "Um dia estava lá; no outro, não. Alguém sabia o que levava."
+        }
+      ],
+      "gate": {
+        "type": "game",
+        "prompt": "Busca en la sopa de letras las palabras del taller.",
+        "game": {
+          "kind": "sopa",
+          "size": 8,
+          "words": [
+            [
+              "azulejo",
+              "azulejo"
+            ],
+            [
+              "parede",
+              "pared"
+            ],
+            [
+              "cola",
+              "cola, pegamento"
+            ],
+            [
+              "azul",
+              "azul"
+            ],
+            [
+              "branco",
+              "blanco"
+            ]
+          ],
+          "reveal": "Seis azulejos arranjados. Um azulejo antigo que ninguém encontra.",
+          "revealTitle": "Os teus apontamentos"
+        },
+        "explain": "Azulejo, parede, cola, azul y branco: el vocabulario del taller, para tu cuaderno.",
+        "tags": [
+          "vocabulario"
+        ],
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "A redação, 16 h 30",
+      "kind": "article",
+      "art": "lx-redacao",
+      "intro": "De vuelta en la redacción. Escribe solo lo que has comprobado: el titular y las frases que entran en la noticia.",
+      "headline": {
+        "answer": "Um vizinho arranja os azulejos de Alfama",
+        "tiles": [
+          "Um",
+          "vizinho",
+          "arranja",
+          "os",
+          "azulejos",
+          "de",
+          "Alfama"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Um vizinho leva os azulejos soltos e arranja-os.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Na quinta-feira, seis azulejos voltam à parede.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "O vizinho não tem autorização da câmara.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "Um ladrão vende os azulejos aos turistas.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "Um azulejo antigo desapareceu e ninguém sabe onde está.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "quinta": {
+      "fr": "Volta na quinta-feira às 9 h.",
+      "es": "Vuelve el jueves a las 9."
+    },
+    "rosa": {
+      "fr": "A Dona Rosa, do café, sabe alguma coisa.",
+      "es": "Dona Rosa, la del café, sabe algo."
+    },
+    "velho": {
+      "fr": "O homem é velho e anda devagar.",
+      "es": "El hombre es mayor y camina despacio."
+    },
+    "amadeu": {
+      "fr": "O senhor Amadeu arranja os azulejos soltos.",
+      "es": "El señor Amadeu repara los azulejos sueltos."
+    },
+    "setimo": {
+      "fr": "Faltam sete azulejos, mas ele só levou seis.",
+      "es": "Faltan siete azulejos, pero él solo se llevó seis."
+    }
+  },
+  "ending": {
+    "base": "El jueves a las nueve, media calle mira cómo el señor Amadeu devuelve los azulejos a la pared. Donde falta el séptimo, deja el hueco vacío.",
+    "discreet": "Dona Rosa te pone un café sin cobrártelo: no contaste lo del permiso.",
+    "indiscreet": "El viernes aparece un inspector municipal. El señor Amadeu paga una multa y Dona Rosa deja de saludarte durante un mes.",
+    "rumour": "Al día siguiente, la Gazeta publica una rectificación: no había ningún ladrón vendiendo azulejos. Leonor te recuerda que «eu acho que» no es una fuente.",
+    "ifFact": {
+      "f5": "Tres personas llaman al diario por el azulejo antiguo. Una cuelga sin decir su nombre."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "a parede",
+        "la pared"
+      ],
+      [
+        "o azulejo",
+        "el azulejo"
+      ],
+      [
+        "solto",
+        "suelto"
+      ],
+      [
+        "arranjar",
+        "arreglar"
+      ],
+      [
+        "a oficina",
+        "el taller"
+      ],
+      [
+        "o martelo",
+        "el martillo"
+      ],
+      [
+        "o saco",
+        "la bolsa"
+      ],
+      [
+        "o vizinho",
+        "el vecino"
+      ],
+      [
+        "a câmara",
+        "el ayuntamiento"
+      ],
+      [
+        "a autorização",
+        "el permiso"
+      ],
+      [
+        "devagar",
+        "despacio"
+      ],
+      [
+        "cedo",
+        "temprano"
+      ],
+      [
+        "o ladrão",
+        "el ladrón"
+      ],
+      [
+        "levar",
+        "llevarse"
+      ],
+      [
+        "faltar",
+        "faltar"
+      ]
+    ],
+    "tutoiement": [
+      "amadeu"
+    ],
+    "notebookPage": {
+      "id": "pt1",
+      "lang": "pt",
+      "intro": "Esa tarde, al abrir el cajón de tu mesa, encuentras una postal antigua del tranvía 28. No tiene sello de Lisboa ni remitente; el matasellos está borrado. Va dirigida «à redação». Nélson la reconoce: «Já chegaram outras. São do Baltazar, dizem. Trabalhava nessa mesa. Morreu em 1989.» Detrás, una sola línea:",
+      "text": "Falta sempre um azulejo. Conta-os. — B."
+    },
+    "unlocks": [
+      "pt-c2-fado"
+    ]
+  },
+  "glossary": [
+    [
+      "volto",
+      "vuelvo",
+      "voltar"
+    ],
+    [
+      "vai-se embora",
+      "se va",
+      "ir-se embora"
+    ],
+    [
+      "tira",
+      "quita",
+      "tirar"
+    ],
+    [
+      "caem",
+      "se caen",
+      "cair"
+    ],
+    [
+      "desapareceu",
+      "desapareció",
+      "desaparecer"
+    ],
+    [
+      "ponho",
+      "pongo",
+      "pôr"
+    ],
+    [
+      "levava",
+      "se llevaba",
+      "levar"
+    ]
+  ]
+}

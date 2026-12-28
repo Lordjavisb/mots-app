@@ -22,6 +22,18 @@ const PLANOS = {
     'shmeisani': { p: [720, 380], l: 'الشميساني', a: [350,250,650,180,950,250,980,450,850,520,600,480,380,420] },
     'abdoun': { p: [720, 2120], l: 'عبدون', a: [450,1950,520,1750,640,1750,760,1800,900,1650,1050,1950,1000,2350,700,2550,450,2450,400,2200] },
     'jabal-amman': { p: [330, 1460], a: [30,1150,400,1100,560,1080,620,1100,600,1300,580,1550,520,1750,450,1950,250,2050,80,1950,30,1500] }
+  } },
+  lisboa: { img: 'art/plano-lisboa.webp', name: 'Lisboa', cart: [215, 2405], z: {
+    'oriente': { p: [1130, 420], l: 'Oriente', a: [900,180,1220,180,1290,420,1270,640,960,660,860,420] },
+    'marvila': { p: [1080, 880], a: [900,690,1260,680,1250,900,1190,1110,930,1090,860,880] },
+    'graca': { p: [830, 1160], l: 'Graça', a: [690,1000,900,960,980,1120,930,1290,760,1290,670,1150] },
+    'mouraria': { p: [610, 1290], a: [480,1140,660,1140,740,1300,700,1430,520,1430,440,1290] },
+    'alfama': { p: [900, 1450], a: [770,1320,960,1310,1040,1440,990,1590,800,1600,720,1450] },
+    'chiado': { p: [440, 1560], a: [330,1440,520,1450,560,1580,520,1690,350,1690,280,1570] },
+    'baixa': { p: [640, 1620], a: [560,1460,700,1450,780,1610,760,1770,570,1780,540,1620] },
+    'cais-sodre': { p: [520, 1840], l: 'Cais do Sodré', a: [380,1720,560,1790,660,1800,640,1900,480,1930,330,1860] },
+    'lapa': { p: [250, 1760], a: [110,1610,290,1600,350,1740,330,1890,180,1920,80,1790] },
+    'belem': { p: [200, 2110], l: 'Belém', a: [60,1960,260,1950,340,2050,330,2200,170,2240,40,2170] }
   } }
 };
 /* Ilustración de la tarjeta: el sitio más propio de cada caso, no la redacción donde empiezan casi todos */
@@ -29,7 +41,9 @@ const PLANO_ART = { 'c1-boulangerie': 'rue-boulangerie', 'c2-traboule': 'traboul
   'd1-horloge': 'antiquaire', 'd2-violon': 'theatre', 'd3-chien': 'parc-lac', 'd4-consignes': 'consignes', 'd5-lettre': 'typo',
   'ar-c1-mataam': 'amman-rue', 'ar-d2-haqiba': 'funduq', 'ar-d1-daftar': 'makhbaz', 'ar-c2-rasm': 'zuhur', 'ar-c3-umla': 'qalaa',
   'ar-c4-sinama': 'sinama', 'ar-d3-daraj': 'daraj',
-  'ar-c5-wazifa': 'wakala', 'ar-d4-suwar': 'nakhil-mamarr', 'ar-d5-makhtut': 'maktaba', 'ar-c6-maa': 'madrasa' };
+  'ar-c5-wazifa': 'wakala', 'ar-d4-suwar': 'nakhil-mamarr', 'ar-d5-makhtut': 'maktaba', 'ar-c6-maa': 'madrasa',
+  'pt-c1-azulejo': 'lx-alfama-painel', 'pt-d1-mala': 'lx-eletrico-rua', 'pt-c2-fado': 'lx-fado', 'pt-d2-noiva': 'lx-feira', 'pt-c3-cacilheiro': 'lx-cais', 'pt-d3-quarto23': 'lx-livraria',
+  'pt-c4-armazem': 'lx-armazem', 'pt-d4-noivo': 'lx-oriente', 'pt-c5-postal': 'lx-cemiterio', 'pt-d5-testamento': 'lx-palacete' };
 
 const Plano = (() => {
   const M = { open: false, s: 1, x: 0, y: 0, fit: 1, el: null, canvas: null, sel: null, imgs: {} };
@@ -261,7 +275,7 @@ const Plano = (() => {
     return z.cs.map(({ k, st, p }) => {
       const lv = caseLevel(k), best = p.best || p.stars || 0;
       const act = st === 'open' || st === 'going' || st === 'done';
-      return `<article class="pl-case pl-case-${st}"><img src="${esc(artSrc(PLANO_ART[k.id] || 'cafe'))}" alt="" width="1280" height="800">
+      return `<article class="pl-case pl-case-${st}">${artReady(PLANO_ART[k.id] || 'cafe') ? `<img src="${esc(artSrc(PLANO_ART[k.id] || 'cafe'))}" alt="" width="1280" height="800">` : ''}
         <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span>${typeof romRaw === 'function' && romRaw(z.d.name) ? ` <span class="pl-krom" lang="ar-Latn">${esc(romRaw(z.d.name))}</span>` : ''} · ${esc(orgOf(k.role))} (${esc(k.level || z.d.level)})${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
         ${arCase(k) ? `<h3 lang="es">${esc(k.es)}</h3>${caseTitleSub(k)}` : `<h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}`}
         ${act ? `<button type="button" class="btn-primary" data-plcase="${esc(k.id)}">${st === 'going' ? bt('caseCont') : st === 'done' ? bt('replay') : bt('caseStart')}</button>`

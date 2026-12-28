@@ -1,0 +1,828 @@
+{
+  "id": "pt-b1-u1",
+  "lang": "pt",
+  "level": "B1",
+  "title": "Contar, opinar y relacionar ideas",
+  "description": "Los pasados, el futuro, la opinión, los relativos, el estilo indirecto y el orden de los pronombres.",
+  "region": "Coimbra",
+  "theme": "ville",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Perfeito ou imperfeito?",
+      "focus": "Elegir el tiempo del relato",
+      "tags": [
+        "conj"
+      ],
+      "intro": "El perfeito cuenta lo que pasó; el imperfeito, lo que había alrededor: chovia quando saímos. Algunos verbos cambian de sentido: soube (me enteré) / sabia (sabía); conheci (conocí) / conhecia (conocía); quis (quise, lo intenté) / queria (quería). Una acción en curso en el pasado: estava a + infinitivo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ quando saímos de casa.",
+          "options": [
+            "Chovia",
+            "Choveu",
+            "Chove",
+            "Choverá"
+          ],
+          "answer": "Chovia",
+          "tr": "Llovía cuando salimos de casa.",
+          "explain": "Situación de fondo: imperfecto."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Enquanto eu ___, tocaram à porta. (cozinhar)",
+          "answer": "cozinhava",
+          "accept": [
+            "estava a cozinhar"
+          ],
+          "tr": "Mientras cocinaba, llamaron a la puerta.",
+          "explain": "Lo que estaba en marcha, en imperfecto; lo que lo interrumpe, en perfeito."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ da notícia pelo jornal.",
+          "options": [
+            "Soube",
+            "Sabia",
+            "Sei",
+            "Saberei"
+          ],
+          "answer": "Soube",
+          "tr": "Me enteré de la noticia por el periódico.",
+          "explain": "Saber en perfeito = enterarse."
+        },
+        {
+          "type": "choice",
+          "sentence": "Quando era estudante, ___ num quarto alugado.",
+          "options": [
+            "vivia",
+            "vivi",
+            "viveria",
+            "vivo"
+          ],
+          "answer": "vivia",
+          "tr": "Cuando era estudiante, vivía en una habitación alquilada.",
+          "explain": "Situación habitual: imperfecto."
+        },
+        {
+          "type": "order",
+          "answer": "Estava a ler quando a luz se apagou.",
+          "tr": "Estaba leyendo cuando se apagó la luz."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "de repente",
+              "de repente"
+            ],
+            [
+              "enquanto",
+              "mientras"
+            ],
+            [
+              "naquele dia",
+              "aquel día"
+            ],
+            [
+              "todas as noites",
+              "todas las noches"
+            ],
+            [
+              "por fim",
+              "por fin"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Conocí a Ana en Coímbra.",
+          "answer": "Conheci a Ana em Coimbra.",
+          "accept": [
+            "{eu |}conheci a ana em coimbra"
+          ],
+          "explain": "Conocer por primera vez: perfeito, conheci."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon los verbos en pasado.",
+          "source": "Ela está em casa quando eu chego.",
+          "answer": "Ela estava em casa quando eu cheguei.",
+          "accept": [
+            "ela estava em casa quando {eu |}cheguei"
+          ],
+          "tr": "Ella estaba en casa cuando llegué.",
+          "explain": "Situación: estava. Hecho puntual: cheguei."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ela ___ entrar, mas a porta estava fechada.",
+          "options": [
+            "quis",
+            "queria-se",
+            "quererá",
+            "quisera a"
+          ],
+          "answer": "quis",
+          "tr": "Quiso entrar, pero la puerta estaba cerrada.",
+          "explain": "Intento concreto que fracasa: quis."
+        },
+        {
+          "type": "listen",
+          "answer": "Estávamos a jantar quando ele telefonou.",
+          "tr": "Estábamos cenando cuando llamó."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Futuro e condicional",
+      "focus": "Proyectos, suposiciones e hipótesis",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Futuro: infinitivo + -ei, -ás, -á, -emos, -ão: falarei, falarás. Condicional: -ia, -ias, -ia, -íamos, -iam: falaria. Tres verbos pierden sílaba: dizer (direi), fazer (farei), trazer (trarei). Al hablar, el futuro se usa sobre todo para suponer: será verdade? (¿será verdad?). El condicional se sustituye a menudo por el imperfecto: eu ia contigo.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "No próximo ano nós ___ para Coimbra. (mudar, futuro)",
+          "answer": "mudaremos",
+          "tr": "El año que viene nos mudaremos a Coímbra.",
+          "explain": "Infinitivo + -emos."
+        },
+        {
+          "type": "choice",
+          "sentence": "Eu ___ o mesmo no teu lugar.",
+          "options": [
+            "faria",
+            "fazeria",
+            "farei-a",
+            "fizera-ia"
+          ],
+          "answer": "faria",
+          "tr": "Yo haría lo mismo en tu lugar.",
+          "explain": "Fazer pierde -ze-: faria."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ que ele já chegou?",
+          "options": [
+            "Será",
+            "Seria-se",
+            "Serão",
+            "É-se"
+          ],
+          "answer": "Será",
+          "tr": "¿Habrá llegado ya?",
+          "explain": "Será que…? expresa una suposición."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Ela ___ a verdade amanhã. (dizer, futuro)",
+          "answer": "dirá",
+          "tr": "Dirá la verdad mañana.",
+          "explain": "Dizer: direi, dirás, dirá."
+        },
+        {
+          "type": "order",
+          "answer": "Gostaria de visitar a biblioteca da universidade.",
+          "tr": "Me gustaría visitar la biblioteca de la universidad."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o projeto",
+              "el proyecto"
+            ],
+            [
+              "talvez",
+              "quizás"
+            ],
+            [
+              "provavelmente",
+              "probablemente"
+            ],
+            [
+              "com certeza",
+              "seguro"
+            ],
+            [
+              "no futuro",
+              "en el futuro"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Qué harías tú?",
+          "answer": "O que farias tu?",
+          "accept": [
+            "{o que|que} {é que |}{tu |}{farias|fazias}{ tu|}"
+          ],
+          "explain": "Condicional farias o, hablando, el imperfecto fazias."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al futuro simple.",
+          "source": "Eles vão trazer os documentos.",
+          "answer": "Eles trarão os documentos.",
+          "tr": "Traerán los documentos.",
+          "explain": "Trazer: trarei, trará, trarão."
+        },
+        {
+          "type": "choice",
+          "sentence": "A esta hora ela ___ em casa.",
+          "options": [
+            "estará",
+            "esteve",
+            "estar",
+            "estivesse"
+          ],
+          "answer": "estará",
+          "tr": "A esta hora estará en casa.",
+          "explain": "Suposición sobre el presente: futuro."
+        },
+        {
+          "type": "listen",
+          "answer": "Seria melhor esperar até amanhã.",
+          "tr": "Sería mejor esperar hasta mañana."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Dar a opinião",
+      "focus": "Acho que, na minha opinião y conectores",
+      "intro": "Acho que, penso que, parece-me que, na minha opinião. Achar es el verbo más común para opinar: acho que sim, acho que não. Conectores: porque, por isso, no entanto, além disso, em contrapartida, por um lado… por outro. Concordo contigo, não concordo, tens razão.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ que a praxe devia acabar.",
+          "options": [
+            "Acho",
+            "Hallo",
+            "Acho de",
+            "Encontro"
+          ],
+          "answer": "Acho",
+          "tr": "Creo que las novatadas deberían acabar.",
+          "explain": "Achar que = creer que. Encontrar solo vale para hallar algo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Está caro; ___, a qualidade é boa.",
+          "options": [
+            "no entanto",
+            "por isso",
+            "porque",
+            "portanto"
+          ],
+          "answer": "no entanto",
+          "tr": "Es caro; sin embargo, la calidad es buena.",
+          "explain": "No entanto = sin embargo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Não concordo ___ essa decisão.",
+          "options": [
+            "com",
+            "de",
+            "a",
+            "em"
+          ],
+          "answer": "com",
+          "tr": "No estoy de acuerdo con esa decisión.",
+          "explain": "Concordar com = estar de acuerdo con."
+        },
+        {
+          "type": "translate",
+          "prompt": "Creo que tienes razón.",
+          "answer": "Acho que tens razão.",
+          "accept": [
+            "{eu |}{acho|penso|creio} que {tens|tem} razão"
+          ],
+          "explain": "Tener razón = ter razão."
+        },
+        {
+          "type": "order",
+          "answer": "Por um lado é prático, por outro é caro.",
+          "tr": "Por un lado es práctico; por otro, es caro."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "por isso",
+              "por eso"
+            ],
+            [
+              "no entanto",
+              "sin embargo"
+            ],
+            [
+              "além disso",
+              "además"
+            ],
+            [
+              "portanto",
+              "por lo tanto"
+            ],
+            [
+              "em vez de",
+              "en vez de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa: además.",
+          "sentence": "É longe e, ___ disso, é perigoso.",
+          "answer": "além",
+          "tr": "Está lejos y, además, es peligroso.",
+          "explain": "Além disso = además."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une las frases con «por isso».",
+          "source": "Perdi o comboio. Cheguei tarde.",
+          "answer": "Perdi o comboio, por isso cheguei tarde.",
+          "accept": [
+            "perdi o comboio {e |}por isso cheguei tarde"
+          ],
+          "tr": "Perdí el tren, por eso llegué tarde.",
+          "explain": "Por isso introduce la consecuencia."
+        },
+        {
+          "type": "choice",
+          "sentence": "— Achas que chove? — Acho que ___.",
+          "options": [
+            "não",
+            "não acho",
+            "nada",
+            "nunca"
+          ],
+          "answer": "não",
+          "tr": "— ¿Crees que llueve? — Creo que no.",
+          "explain": "Acho que sim / acho que não."
+        },
+        {
+          "type": "listen",
+          "answer": "Na minha opinião, devíamos ouvir os vizinhos.",
+          "tr": "En mi opinión, deberíamos escuchar a los vecinos."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Os relativos",
+      "focus": "Que, quem, onde y cujo",
+      "intro": "Que vale para personas y cosas: o livro que li. Quem va tras preposición y solo para personas: a pessoa com quem falei. Onde para lugares; aonde, con movimiento. O que = lo que. Cujo, cuja concuerda con lo poseído y no admite artículo detrás: o autor cujos livros li. La preposición no se omite: o filme de que te falei.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "O homem ___ telefonou não disse o nome.",
+          "options": [
+            "que",
+            "quem",
+            "cujo",
+            "onde"
+          ],
+          "answer": "que",
+          "tr": "El hombre que llamó no dijo su nombre.",
+          "explain": "Sujeto: que."
+        },
+        {
+          "type": "choice",
+          "sentence": "A colega com ___ trabalho é do Porto.",
+          "options": [
+            "quem",
+            "que",
+            "qual",
+            "cuja"
+          ],
+          "answer": "quem",
+          "tr": "La compañera con la que trabajo es de Oporto.",
+          "explain": "Persona tras preposición: quem."
+        },
+        {
+          "type": "choice",
+          "sentence": "É o livro de ___ te falei.",
+          "options": [
+            "que",
+            "quem",
+            "cujo",
+            "qual"
+          ],
+          "answer": "que",
+          "tr": "Es el libro del que te hablé.",
+          "explain": "Falar de: la preposición va delante del relativo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "É a rua ___ nasci. (lugar)",
+          "answer": "onde",
+          "accept": [
+            "em que"
+          ],
+          "tr": "Es la calle donde nací.",
+          "explain": "Lugar: onde o em que."
+        },
+        {
+          "type": "choice",
+          "sentence": "O escritor ___ casa visitámos morreu cedo.",
+          "options": [
+            "cuja",
+            "cujo",
+            "cuja a",
+            "de quem a"
+          ],
+          "answer": "cuja",
+          "tr": "El escritor cuya casa visitamos murió joven.",
+          "explain": "Cuja concuerda con casa y no lleva artículo."
+        },
+        {
+          "type": "order",
+          "answer": "Não percebi o que ele disse.",
+          "tr": "No entendí lo que dijo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o que",
+              "lo que"
+            ],
+            [
+              "quem",
+              "quien"
+            ],
+            [
+              "tudo o que",
+              "todo lo que"
+            ],
+            [
+              "aquilo que",
+              "aquello que"
+            ],
+            [
+              "onde",
+              "donde"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "El piso que compré es pequeño.",
+          "answer": "O apartamento que comprei é pequeno.",
+          "accept": [
+            "{o apartamento|o andar|a casa} que comprei é {pequeno|pequena}"
+          ],
+          "explain": "Que como complemento directo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une las frases con «que».",
+          "source": "Vi um filme. O filme era triste.",
+          "answer": "Vi um filme que era triste.",
+          "accept": [
+            "o filme que vi era triste"
+          ],
+          "tr": "Vi una película que era triste.",
+          "explain": "El relativo sustituye a o filme."
+        },
+        {
+          "type": "listen",
+          "answer": "Esta é a mulher de quem te falei.",
+          "tr": "Esta es la mujer de la que te hablé."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "O discurso indireto",
+      "focus": "Contar lo que dijo otro",
+      "intro": "Con disse que, los tiempos retroceden: presente → imperfeito (disse que estava), perfeito → mais-que-perfeito (disse que tinha saído), futuro → condicional (disse que viria). Una orden: pediu-me para sair / disse-me para sair. Preguntas: perguntou se…, perguntou onde… Hoje pasa a naquele dia; amanhã, a no dia seguinte.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "«Estou cansada.» Ela disse que ___ cansada.",
+          "options": [
+            "estava",
+            "está-se",
+            "estivera-se",
+            "esteja"
+          ],
+          "answer": "estava",
+          "tr": "Dijo que estaba cansada.",
+          "explain": "Presente → imperfecto."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "«Virei amanhã.» Ele disse que ___ no dia seguinte. (vir)",
+          "answer": "viria",
+          "accept": [
+            "vinha"
+          ],
+          "tr": "Dijo que vendría al día siguiente.",
+          "explain": "Futuro → condicional; hablando también vale vinha."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ele perguntou-me ___ eu conhecia a vítima.",
+          "options": [
+            "se",
+            "que",
+            "o que",
+            "como que"
+          ],
+          "answer": "se",
+          "tr": "Me preguntó si conocía a la víctima.",
+          "explain": "Pregunta de sí o no: perguntou se."
+        },
+        {
+          "type": "choice",
+          "sentence": "A chefe pediu-me ___ esperar.",
+          "options": [
+            "para",
+            "que",
+            "de",
+            "a que"
+          ],
+          "answer": "para",
+          "tr": "La jefa me pidió que esperara.",
+          "explain": "Pedir / dizer para + infinitivo transmite una orden."
+        },
+        {
+          "type": "order",
+          "answer": "Ela respondeu que não tinha visto ninguém.",
+          "tr": "Respondió que no había visto a nadie."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "afirmar",
+              "afirmar"
+            ],
+            [
+              "perguntar",
+              "preguntar"
+            ],
+            [
+              "responder",
+              "responder"
+            ],
+            [
+              "avisar",
+              "avisar"
+            ],
+            [
+              "negar",
+              "negar"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Dijo que no sabía nada.",
+          "answer": "Disse que não sabia nada.",
+          "accept": [
+            "{ele |ela |}{disse|dizia} que não sabia {de |}nada"
+          ],
+          "explain": "Presente (não sei) → imperfecto (não sabia)."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pasa a estilo indirecto (empieza por «Ele disse que»).",
+          "source": "«Perdi a chave.»",
+          "answer": "Ele disse que tinha perdido a chave.",
+          "accept": [
+            "ele disse que {tinha|havia} perdido a chave",
+            "ele disse que perdera a chave"
+          ],
+          "tr": "Dijo que había perdido la llave.",
+          "explain": "Perfeito → mais-que-perfeito."
+        },
+        {
+          "type": "choice",
+          "sentence": "«Amanhã» no discurso indireto: ___.",
+          "options": [
+            "no dia seguinte",
+            "no dia anterior",
+            "naquele dia",
+            "hoje"
+          ],
+          "answer": "no dia seguinte",
+          "tr": "«Mañana» en estilo indirecto: al día siguiente.",
+          "explain": "Las referencias de tiempo también cambian."
+        },
+        {
+          "type": "listen",
+          "answer": "Perguntou-me onde eu estava na noite do crime.",
+          "tr": "Me preguntó dónde estaba yo la noche del crimen."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "O lugar dos pronomes",
+      "focus": "Próclise, ênclise y contracciones mo, lho",
+      "intro": "Regla general: detrás del verbo con guion (disse-me). Pasa delante con negación, interrogativos, que, porque, quando, se, já, também, sempre, só, todos, ninguém. Tras preposición, delante del infinitivo: para me ajudar. Dos pronombres se funden: me + o = mo, te + o = to, lhe + o = lho, lhes + a = lha.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Acho que ele ___ ontem.",
+          "options": [
+            "me telefonou",
+            "telefonou-me",
+            "telefonou me a",
+            "me telefonar"
+          ],
+          "answer": "me telefonou",
+          "tr": "Creo que me llamó ayer.",
+          "explain": "En una subordinada con que, el pronombre va delante."
+        },
+        {
+          "type": "choice",
+          "sentence": "Todos ___ na festa.",
+          "options": [
+            "se divertiram",
+            "divertiram-se-lhes",
+            "divertiram",
+            "se divertir"
+          ],
+          "answer": "se divertiram",
+          "tr": "Todos se divirtieron en la fiesta.",
+          "explain": "Todos atrae el pronombre."
+        },
+        {
+          "type": "choice",
+          "sentence": "O relatório? Já ___ entreguei. (a ele)",
+          "options": [
+            "lho",
+            "lhe",
+            "o lhe",
+            "mo"
+          ],
+          "answer": "lho",
+          "tr": "¿El informe? Ya se lo entregué.",
+          "explain": "Lhe + o = lho; já lo atrae delante."
+        },
+        {
+          "type": "gap",
+          "prompt": "Contrae me + o.",
+          "sentence": "O livro? Ela deu-___ ontem.",
+          "answer": "mo",
+          "tr": "¿El libro? Me lo dio ayer.",
+          "explain": "Me + o = mo."
+        },
+        {
+          "type": "order",
+          "answer": "Ninguém me avisou da mudança.",
+          "tr": "Nadie me avisó del cambio."
+        },
+        {
+          "type": "translate",
+          "prompt": "No me lo digas ahora.",
+          "answer": "Não mo digas agora.",
+          "accept": [
+            "não {mo|me} digas {isso |}agora"
+          ],
+          "explain": "Me + o = mo, delante por la negación. Hablando se oye mucho não me digas isso."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon la frase en negativo.",
+          "source": "Ele entregou-lhe a carta.",
+          "answer": "Ele não lhe entregou a carta.",
+          "tr": "No le entregó la carta.",
+          "explain": "Não atrae el pronombre."
+        },
+        {
+          "type": "choice",
+          "sentence": "Vim cedo para ___ ajudar.",
+          "options": [
+            "te",
+            "tu",
+            "ti",
+            "a ti"
+          ],
+          "answer": "te",
+          "tr": "He venido pronto para ayudarte.",
+          "explain": "Tras preposición, el pronombre puede ir delante del infinitivo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "dá-mo",
+              "dámelo"
+            ],
+            [
+              "diz-lhe",
+              "dile"
+            ],
+            [
+              "fá-lo",
+              "lo hace"
+            ],
+            [
+              "vê-la",
+              "verla"
+            ],
+            [
+              "trá-lo",
+              "lo trae"
+            ]
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Quando o vi, reconheci-o logo.",
+          "tr": "Cuando lo vi, lo reconocí enseguida."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: A última república",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Em Coimbra, uma república é uma casa onde vivem estudantes que partilham despesas, refeições e tradições. A casa de que hoje falamos funcionava desde os anos cinquenta numa rua da Alta. No mês passado, os moradores souberam que o prédio tinha sido vendido e que teriam de sair até ao verão. «Aqui aprendi a cozinhar e a discutir política», contou-nos um antigo morador, cujo filho também lá viveu. A autarquia afirma que procura uma solução; os estudantes, no entanto, desconfiam das promessas. Por isso, penduraram uma faixa na janela: «Daqui ninguém nos tira.»",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué es una «república» en el texto?",
+          "options": [
+            "Una casa compartida de estudiantes",
+            "Un partido político",
+            "Un edificio del ayuntamiento",
+            "Un restaurante universitario"
+          ],
+          "answer": "Una casa compartida de estudiantes"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué supieron los residentes el mes pasado?",
+          "options": [
+            "Que el edificio se había vendido",
+            "Que la casa era de los años cincuenta",
+            "Que el alquiler bajaba",
+            "Que tenían que pagar la reforma"
+          ],
+          "answer": "Que el edificio se había vendido",
+          "explain": "Souberam = se enteraron."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué se dice del antiguo residente?",
+          "options": [
+            "Que su hijo también vivió allí",
+            "Que compró el edificio",
+            "Que trabaja en el ayuntamiento",
+            "Que nunca aprendió a cocinar"
+          ],
+          "answer": "Que su hijo también vivió allí",
+          "explain": "Cujo filho = cuyo hijo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué piensan los estudiantes de las promesas?",
+          "options": [
+            "Desconfían de ellas",
+            "Las celebran",
+            "No las conocen",
+            "Las consideran suficientes"
+          ],
+          "answer": "Desconfían de ellas"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Quién es «a autarquia»?",
+          "options": [
+            "El gobierno municipal",
+            "La universidad",
+            "El propietario",
+            "La asociación de estudiantes"
+          ],
+          "answer": "El gobierno municipal"
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Souberam que o prédio ___ sido vendido. (ter)",
+          "answer": "tinha",
+          "tr": "Supieron que el edificio había sido vendido.",
+          "explain": "Pasado anterior a otro pasado: tinha sido."
+        }
+      ]
+    }
+  ]
+}

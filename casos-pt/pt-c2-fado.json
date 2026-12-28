@@ -1,0 +1,788 @@
+{
+  "id": "pt-c2-fado",
+  "lang": "pt",
+  "level": "A2",
+  "district": "mouraria",
+  "role": "periodista",
+  "title": "O fado interrompido",
+  "premise": "En la casa de fados de la Severina, en plena Mouraria, se fue la luz durante una canción. Cuando volvió, faltaba la caja con 1.850 euros. Todos señalan a Nilo, el pinche de cocina, que lleva allí dos semanas. Leonor quiere la historia completa, no la primera versión.",
+  "grammarTags": [
+    "perfeito",
+    "imperfeito",
+    "horas"
+  ],
+  "start": "s1",
+  "helper": "Nélson",
+  "labels": {
+    "kicker": "Gazeta das Colinas",
+    "headline": "Titular",
+    "facts": "¿Qué frases entran en la noticia?",
+    "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+    "button": "Publicar",
+    "done": "Publicado",
+    "published": "Tu noticia"
+  },
+  "characters": {
+    "severina": {
+      "name": "Severina Lopes",
+      "role": "Dueña de la casa de fados",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.9,
+        "voice": 0
+      }
+    },
+    "nilo": {
+      "name": "Nilo Andrade",
+      "role": "Pinche de cocina",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    },
+    "dina": {
+      "name": "Dina Marques",
+      "role": "Fadista",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "tiago": {
+      "name": "Tiago Lopes",
+      "role": "Hijo de Severina",
+      "register": "vous",
+      "voice": {
+        "rate": 1.12,
+        "pitch": 1.05,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "A redação",
+      "kind": "document",
+      "art": "lx-redacao",
+      "intro": "Viernes, 10:00. Leonor te pasa el móvil: el mensaje ha llegado de madrugada, sin firma.",
+      "doc": {
+        "type": "Mensagem",
+        "text": "Ontem à noite roubaram a caixa na Casa da Severina.\nA luz foi-se às dez e quarenta, a meio de um fado.\nA dona diz que foi o rapaz da cozinha, mas ele não saiu de lá.\nPerguntem pelo quadro da luz."
+      },
+      "highlights": [
+        {
+          "text": "A luz foi-se às dez e quarenta",
+          "clue": "luz"
+        },
+        {
+          "text": "Perguntem pelo quadro da luz.",
+          "clue": "quadro"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Quem escreveu a mensagem não acredita…",
+        "answer": "que o rapaz da cozinha é culpado",
+        "options": [
+          "que o rapaz da cozinha é culpado",
+          "que roubaram a caixa",
+          "que a luz se foi abaixo"
+        ],
+        "hint": "«Mas ele não saiu de lá.»",
+        "explain": "El autor del mensaje cuenta lo que dice la dueña y lo desmiente: el chico no salió de la cocina.",
+        "onFail": "Leonor relee en voz alta: «mas ele não saiu de lá. Mas!».",
+        "tags": [
+          "opiniao"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Casa da Severina",
+      "kind": "dialogue",
+      "art": "lx-fado",
+      "intro": "De día, sin público, la sala parece más pequeña: doce mesas, dos guitarras colgadas y un gran panel de azulejos con un barco.",
+      "lines": [
+        {
+          "who": "severina",
+          "fr": "Foi horrível. A Dina estava a cantar e, de repente, ficou tudo às escuras."
+        },
+        {
+          "who": "severina",
+          "fr": "Durou três ou quatro minutos. Quando a luz voltou, a caixa já não estava no balcão."
+        },
+        {
+          "who": "severina",
+          "fr": "Eram mil oitocentos e cinquenta euros. O dinheiro da semana!"
+        },
+        {
+          "who": "severina",
+          "fr": "Foi o Nilo. Está cá há duas semanas e já desapareceu dinheiro."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Viu o Nilo com a caixa?",
+          "answer": "Ver, não vi. Mas quem havia de ser?",
+          "clue": "naoviu"
+        },
+        {
+          "ask": "Onde fica o quadro da luz?",
+          "answer": "No corredor, ao lado da porta das traseiras. Está sempre fechado à chave.",
+          "clue": "corredor"
+        },
+        {
+          "ask": "Quem tem a chave do quadro?",
+          "answer": "Eu e o meu filho, o Tiago.",
+          "clue": "chave"
+        },
+        {
+          "ask": "O painel de azulejos é antigo?",
+          "answer": "Era do meu avô. Pelo menos, foi o que sempre me disseram.",
+          "clue": "painel"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "A Dina ___ quando a luz se apagou.",
+        "answer": "estava a cantar",
+        "tr": "Dina estaba cantando cuando se fue la luz.",
+        "hint": "Una acción en marcha interrumpida por otra.",
+        "explain": "«A Dina estava a cantar e, de repente…»: imperfecto (estava a + infinitivo) para lo que ocurría; perfeito para lo que interrumpe.",
+        "onFail": "Severina repite el gesto de cantar: «Estava a cantar, estava a meio do fado!».",
+        "tags": [
+          "imperfeito"
+        ],
+        "options": [
+          "estava a cantar",
+          "cantou",
+          "canta",
+          "tem cantado"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "balcao",
+            "word": [
+              "o balcão",
+              "la barra"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "No balcão há uma marca de pó, quadrada: ali estava a caixa.",
+                "tr": "En la barra hay una marca cuadrada de polvo: ahí estaba la caja.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "guitarra",
+            "word": [
+              "a guitarra portuguesa",
+              "la guitarra portuguesa"
+            ],
+            "acts": [
+              {
+                "v": "Tocar",
+                "es": "Tocar",
+                "fr": "Doze cordas. O som fica no ar.",
+                "tr": "Doce cuerdas. El sonido se queda en el aire."
+              }
+            ]
+          },
+          {
+            "id": "painel",
+            "word": [
+              "o painel de azulejos",
+              "el panel de azulejos"
+            ],
+            "acts": [
+              {
+                "v": "Tocar",
+                "es": "Tocar",
+                "fr": "Os azulejos são lisos e brilhantes de mais para serem antigos.",
+                "tr": "Los azulejos son demasiado lisos y brillantes para ser antiguos."
+              }
+            ]
+          },
+          {
+            "id": "xaile",
+            "word": [
+              "o xaile",
+              "el mantón"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "O xaile preto da fadista, numa cadeira.",
+                "tr": "El mantón negro de la fadista, en una silla."
+              }
+            ]
+          },
+          {
+            "id": "vela",
+            "word": [
+              "a vela",
+              "la vela"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Velas gastas em todas as mesas.",
+                "tr": "Velas gastadas en todas las mesas."
+              }
+            ]
+          },
+          {
+            "id": "porta",
+            "word": [
+              "a porta das traseiras",
+              "la puerta trasera"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Dá para um corredor estreito.",
+                "tr": "Da a un pasillo estrecho."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "O corredor",
+      "kind": "document",
+      "art": "lx-fado-corredor",
+      "intro": "El cuadro eléctrico tiene la cerradura intacta. Al lado, en un clavo, la hoja donde se apuntan los pedidos de cocina con la hora.",
+      "doc": {
+        "type": "Pedidos da cozinha, quinta-feira",
+        "text": "22 h 31 – mesa 4: caldo verde (Nilo)\n22 h 38 – mesa 7: bacalhau (Nilo)\n22 h 40 – ACABOU A LUZ\n22 h 41 – mesa 2: chouriço assado, servido com uma vela (Nilo)\n22 h 44 – voltou a luz"
+      },
+      "highlights": [
+        {
+          "text": "22 h 41 – mesa 2: chouriço assado, servido com uma vela (Nilo)",
+          "clue": "nilo-mesa"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Onde estava o Nilo às 22 h 41?",
+        "answer": "A servir a mesa 2",
+        "options": [
+          "A servir a mesa 2",
+          "No corredor, junto ao quadro",
+          "Na rua, a fumar"
+        ],
+        "hint": "Mira la línea de las 22 h 41.",
+        "explain": "Durante el apagón, Nilo sirvió un chorizo asado a la mesa 2 con una vela. Hay clientes que lo vieron.",
+        "onFail": "Pasas el dedo por la hoja: 22 h 41, mesa 2, Nilo. En plena oscuridad.",
+        "tags": [
+          "horas"
+        ],
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "A cozinha",
+      "kind": "dialogue",
+      "art": "lx-fado-cozinha",
+      "intro": "Nilo friega una olla enorme. Responde sin girarse, como quien ya ha contestado a lo mismo muchas veces.",
+      "lines": [
+        {
+          "who": "nilo",
+          "fr": "A senhora Severina já decidiu que fui eu. Porque sou o último a chegar."
+        },
+        {
+          "who": "nilo",
+          "fr": "Quando a luz se apagou, acendi uma vela e continuei a trabalhar."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale si vio a alguien en el pasillo.",
+        "tiles": [
+          "Viu",
+          "alguém",
+          "no",
+          "corredor",
+          "?",
+          "Porque",
+          "ninguém"
+        ],
+        "answer": "Viu alguém no corredor?",
+        "reply": {
+          "who": "nilo",
+          "fr": "Vi, sim. O Tiago passou por mim antes de se apagar a luz. Levava uma lanterna acesa. Achei estranho: a luz ainda não tinha ido abaixo."
+        },
+        "wrong": [
+          {
+            "match": "Porque viu alguém no corredor?",
+            "fr": "Porque tenho olhos! Mas qual é a pergunta?"
+          },
+          {
+            "match": "Viu ninguém no corredor?",
+            "fr": "Não vi ninguém, ou se vi alguém? Assim não percebo."
+          }
+        ],
+        "hint": "Pregunta de sí o no: basta el verbo en pasado y «alguém».",
+        "explain": "«Viu alguém…?» no necesita ninguna partícula: solo la entonación. Alguém en preguntas; ninguém, con negación.",
+        "onFail": "Nilo cierra el grifo. Reformulas y esta vez contesta.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas",
+          "perfeito"
+        ],
+        "clue": "lanterna",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "O beco",
+      "kind": "dialogue",
+      "art": "lx-mouraria-beco",
+      "intro": "Dina fuma en el callejón, bajo una fotografía en blanco y negro de una fadista del barrio. Habla bajo.",
+      "lines": [
+        {
+          "who": "dina",
+          "fr": "A mensagem? Fui eu que a mandei. O Nilo é boa pessoa."
+        },
+        {
+          "who": "dina",
+          "fr": "O Tiago deve dinheiro a muita gente. Aposta em tudo: futebol, cavalos, cartas."
+        },
+        {
+          "who": "dina",
+          "fr": "Na quarta-feira, dois homens vieram cá perguntar por ele. A mãe não sabe de nada."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Que homens eram esses?",
+          "answer": "Não disseram o nome. Disseram só: «Até sexta-feira.»",
+          "clue": "sexta"
+        },
+        {
+          "ask": "O Tiago estava na sala durante o fado?",
+          "answer": "Estava ao balcão, ao pé da caixa. Depois, já não o vi.",
+          "clue": "balcao"
+        },
+        {
+          "ask": "Desde quando joga o Tiago?",
+          "answer": "Desde que o pai morreu, há três anos."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que o Tiago precisava de dinheiro?",
+        "answer": "Porque tinha dívidas de jogo",
+        "options": [
+          "Porque tinha dívidas de jogo",
+          "Porque queria comprar uma guitarra",
+          "Porque ia abrir outra casa de fados"
+        ],
+        "hint": "«Deve dinheiro a muita gente. Aposta em tudo.»",
+        "explain": "Dever dinheiro = deber dinero; apostar = apostar. El plazo era el viernes, y el robo fue el jueves.",
+        "onFail": "Dina hace el gesto de repartir cartas: «Apostas. Dívidas. Percebe?».",
+        "tags": [
+          "vocabulario"
+        ],
+        "clue": "dividas",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Casa de penhores, Rua da Palma",
+      "kind": "document",
+      "art": "lx-mouraria-beco",
+      "intro": "La caja metálica apareció esta mañana en una casa de empeños, vacía. El dueño, que no quiere líos, te enseña el recibo.",
+      "doc": {
+        "type": "Recibo",
+        "text": "Sexta-feira, 9 h 15\nObjeto: caixa de metal com chave.\nValor: 20 €\nNome: T. Lopes\nObservações: o cliente tinha pressa e não quis fatura."
+      },
+      "highlights": [
+        {
+          "text": "Nome: T. Lopes",
+          "clue": "recibo"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la conclusión.",
+        "sentence": "A caixa foi ___ na sexta-feira de manhã por T. Lopes.",
+        "answer": "vendida",
+        "tr": "La caja fue vendida el viernes por la mañana por T. Lopes.",
+        "hint": "El participio concuerda con «a caixa».",
+        "explain": "Voz pasiva: foi + participio. A caixa es femenino: vendida.",
+        "onFail": "El dueño lo dice más claro: «Foi vendida. Por ele.»",
+        "tags": [
+          "passiva"
+        ],
+        "options": [
+          "vendida",
+          "vendido",
+          "vender",
+          "vendeu"
+        ],
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "A redação",
+      "kind": "task",
+      "art": "lx-redacao",
+      "intro": "Nélson pega una cartulina en la pared y dibuja cuatro casillas.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem apagou a luz?",
+            "options": [
+              "O Nilo",
+              "A Dina",
+              "O Tiago"
+            ],
+            "answer": "O Tiago"
+          },
+          {
+            "label": "Como?",
+            "options": [
+              "Com um martelo",
+              "Com a chave do quadro",
+              "Por acaso, foi uma avaria"
+            ],
+            "answer": "Com a chave do quadro"
+          },
+          {
+            "label": "Porquê?",
+            "options": [
+              "Para culpar a mãe",
+              "Para comprar azulejos",
+              "Para pagar dívidas"
+            ],
+            "answer": "Para pagar dívidas"
+          },
+          {
+            "label": "Onde estava o Nilo?",
+            "options": [
+              "A servir uma mesa",
+              "Na rua",
+              "No corredor"
+            ],
+            "answer": "A servir uma mesa"
+          }
+        ],
+        "hint": "Repasa quién tenía llave y quién llevaba ya una linterna encendida.",
+        "explain": "Solo Severina y Tiago tenían la llave del cuadro, y Tiago llevaba una linterna encendida antes del apagón. Nilo servía la mesa 2.",
+        "onFail": "Nélson corrige las casillas y añade un papel: «A lanterna. Antes!».",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Casa da Severina",
+      "kind": "dialogue",
+      "art": "lx-fado",
+      "intro": "Vuelves con el recibo. Tiago está colocando las sillas. Al verlo, se sienta.",
+      "lines": [
+        {
+          "who": "tiago",
+          "fr": "Está bem. Fui eu. Ia devolver tudo no mês que vem, juro."
+        },
+        {
+          "who": "tiago",
+          "fr": "Aqueles homens não estavam a brincar. Eu tinha medo."
+        },
+        {
+          "who": "severina",
+          "fr": "E deixaste-me acusar o rapaz… Nilo! Nilo, venha cá, se faz favor."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que a Severina vai fazer agora, provavelmente?",
+        "answer": "Pedir desculpa ao Nilo",
+        "options": [
+          "Pedir desculpa ao Nilo",
+          "Despedir o Nilo",
+          "Chamar os dois homens"
+        ],
+        "hint": "Fíjate en cómo cambia el tono al llamarlo.",
+        "explain": "«Deixaste-me acusar o rapaz…»: se da cuenta de que ha acusado a un inocente. Lo llama con «se faz favor».",
+        "onFail": "Severina se levanta despacio y va ella misma a la cocina.",
+        "tags": [
+          "conversa"
+        ],
+        "clue": "confissao",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "A redação, 19 h",
+      "kind": "article",
+      "art": "lx-redacao",
+      "intro": "La noticia sale esta noche. Lo que publiques lo leerá todo el barrio.",
+      "headline": {
+        "answer": "O empregado da cozinha está inocente",
+        "tiles": [
+          "O",
+          "empregado",
+          "da",
+          "cozinha",
+          "está",
+          "inocente"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "O empregado da cozinha estava a servir quando a luz se apagou.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Alguém com chave desligou o quadro da luz.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "O filho da dona tem dívidas de jogo.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "O empregado da cozinha roubou mil oitocentos e cinquenta euros.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "A caixa vazia apareceu numa casa de penhores.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "luz": {
+      "fr": "A luz foi-se às dez e quarenta.",
+      "es": "La luz se fue a las diez y cuarenta."
+    },
+    "quadro": {
+      "fr": "Perguntar pelo quadro da luz.",
+      "es": "Preguntar por el cuadro de la luz."
+    },
+    "naoviu": {
+      "fr": "A Severina não viu o Nilo com a caixa.",
+      "es": "Severina no vio a Nilo con la caja."
+    },
+    "corredor": {
+      "fr": "O quadro fica no corredor, sempre fechado à chave.",
+      "es": "El cuadro está en el pasillo, siempre cerrado con llave."
+    },
+    "chave": {
+      "fr": "Só a Severina e o Tiago têm a chave.",
+      "es": "Solo Severina y Tiago tienen la llave."
+    },
+    "painel": {
+      "fr": "O painel era do avô da Severina, dizem.",
+      "es": "El panel era del abuelo de Severina, dicen."
+    },
+    "nilo-mesa": {
+      "fr": "Às 22 h 41, o Nilo estava a servir a mesa 2.",
+      "es": "A las 22:41, Nilo estaba sirviendo la mesa 2."
+    },
+    "lanterna": {
+      "fr": "O Tiago tinha uma lanterna acesa antes de a luz se apagar.",
+      "es": "Tiago llevaba una linterna encendida antes del apagón."
+    },
+    "sexta": {
+      "fr": "Os homens deram-lhe um prazo: sexta-feira.",
+      "es": "Los hombres le dieron un plazo: el viernes."
+    },
+    "balcao": {
+      "fr": "O Tiago estava ao pé da caixa.",
+      "es": "Tiago estaba junto a la caja."
+    },
+    "dividas": {
+      "fr": "O Tiago tem dívidas de jogo.",
+      "es": "Tiago tiene deudas de juego."
+    },
+    "recibo": {
+      "fr": "T. Lopes vendeu a caixa na sexta de manhã.",
+      "es": "T. Lopes vendió la caja el viernes por la mañana."
+    },
+    "confissao": {
+      "fr": "O Tiago confessou.",
+      "es": "Tiago confesó."
+    }
+  },
+  "ending": {
+    "base": "Severina le pide perdón a Nilo delante de todo el equipo y le sube el sueldo. Él acepta lo segundo; lo primero, dice, ya se verá.",
+    "discreet": "No publicaste lo de las deudas de Tiago. Severina te reserva una mesa para siempre: la del rincón, junto al panel de azulejos.",
+    "indiscreet": "Los dos hombres leen el diario. El lunes, Tiago aparece con un brazo escayolado y dice que se ha caído por la escalera. Nadie le cree.",
+    "rumour": "Publicaste que había sido Nilo. La rectificación sale en la página doce y él deja el trabajo esa misma semana.",
+    "ifClue": {
+      "painel": "Antes de irte, Nélson fotografía el panel del barco: «Olha que brilhante. Parece de ontem.»"
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "a luz",
+        "la luz"
+      ],
+      [
+        "o quadro da luz",
+        "el cuadro eléctrico"
+      ],
+      [
+        "o balcão",
+        "la barra"
+      ],
+      [
+        "a caixa",
+        "la caja"
+      ],
+      [
+        "a dívida",
+        "la deuda"
+      ],
+      [
+        "apostar",
+        "apostar"
+      ],
+      [
+        "a vela",
+        "la vela"
+      ],
+      [
+        "a lanterna",
+        "la linterna"
+      ],
+      [
+        "o corredor",
+        "el pasillo"
+      ],
+      [
+        "as traseiras",
+        "la parte de atrás"
+      ],
+      [
+        "às escuras",
+        "a oscuras"
+      ],
+      [
+        "de repente",
+        "de repente"
+      ],
+      [
+        "confessar",
+        "confesar"
+      ],
+      [
+        "pedir desculpa",
+        "pedir perdón"
+      ],
+      [
+        "a casa de penhores",
+        "la casa de empeños"
+      ]
+    ],
+    "tutoiement": [
+      "nilo",
+      "dina"
+    ],
+    "notebookPage": {
+      "id": "pt2",
+      "lang": "pt",
+      "intro": "Al volver a tu mesa hay otra postal: el mirador de la Graça, con los colores desvaídos. La misma letra, inclinada y apresurada. Esta vez el sello sí se lee a medias: «…DE JANEIRO». Leonor la mira un segundo y la deja boca abajo: «Alguém tem muito sentido de humor. O Baltazar está enterrado nos Prazeres.»",
+      "text": "Na casa da Severina, o painel é falso. Eu fotografei o verdadeiro. — B."
+    },
+    "unlocks": [
+      "pt-c3-cacilheiro"
+    ]
+  },
+  "glossary": [
+    [
+      "foi-se",
+      "se fue",
+      "ir-se"
+    ],
+    [
+      "ficou",
+      "se quedó",
+      "ficar"
+    ],
+    [
+      "durou",
+      "duró",
+      "durar"
+    ],
+    [
+      "apagou",
+      "apagó",
+      "apagar"
+    ],
+    [
+      "levava",
+      "llevaba",
+      "levar"
+    ],
+    [
+      "acendi",
+      "encendí",
+      "acender"
+    ],
+    [
+      "deve",
+      "debe",
+      "dever"
+    ],
+    [
+      "mandei",
+      "mandé",
+      "mandar"
+    ],
+    [
+      "vieram",
+      "vinieron",
+      "vir"
+    ],
+    [
+      "juro",
+      "lo juro",
+      "jurar"
+    ]
+  ]
+}

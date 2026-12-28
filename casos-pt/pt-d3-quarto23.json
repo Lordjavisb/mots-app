@@ -1,0 +1,970 @@
+{
+  "id": "pt-d3-quarto23",
+  "lang": "pt",
+  "level": "B1",
+  "district": "chiado",
+  "role": "detective",
+  "title": "O hóspede do quarto 23",
+  "premise": "Tus reportajes han llamado la atención de Amélia Valadares, que dirige una agencia de detectives encima de una sastrería. Sin dejar la Gazeta, empiezas a trabajar para ella. Primer encargo: en un hotel del Chiado ha muerto Edmund Hale, coleccionista inglés de mapas antiguos. El médico ha firmado «paro cardíaco». La aseguradora no lo ve tan claro, y paga por una segunda opinión.",
+  "grammarTags": [
+    "perguntas",
+    "perfeito",
+    "imperfeito",
+    "mais-que-perfeito",
+    "discurso-indireto"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s10",
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Agência Valadares, relatório para a seguradora",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para la aseguradora?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora de la Agência Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "iris": {
+      "name": "Íris Falcão",
+      "role": "Recepcionista de noche",
+      "register": "vous",
+      "voice": {
+        "rate": 1.08,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "laura": {
+      "name": "Laura Penn",
+      "role": "Secretaria de Edmund Hale",
+      "register": "vous",
+      "voice": {
+        "rate": 0.98,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "gustavo": {
+      "name": "Gustavo Telles",
+      "role": "Librero anticuario",
+      "register": "vous",
+      "voice": {
+        "rate": 0.92,
+        "pitch": 0.88,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Agência Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Lunes, 9:15. Tres despachos con suelo que cruje y una placa de latón en la puerta. Amélia no te ofrece asiento: te ofrece un expediente.",
+      "chapter": {
+        "title": "Dia 1 · Segunda-feira",
+        "text": "Tu primer día en la agencia."
+      },
+      "lines": [
+        {
+          "who": "amelia",
+          "fr": "Aqui não escreves para leitores. Escreves para quem paga, e quem paga quer factos."
+        },
+        {
+          "who": "amelia",
+          "fr": "Edmund Hale, setenta e um anos. A empregada encontrou-o no sábado de manhã, na cama do hotel."
+        },
+        {
+          "who": "amelia",
+          "fr": "Tinha o coração fraco e tomava comprimidos. O médico não fez perguntas."
+        },
+        {
+          "who": "amelia",
+          "fr": "A seguradora fez uma: porque é que um homem que ia vender um mapa por duzentos mil euros morre na véspera?"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que desperta as suspeitas da seguradora?",
+        "answer": "Que tenha morrido na véspera de uma venda importante",
+        "options": [
+          "Que tenha morrido na véspera de uma venda importante",
+          "Que o médico tenha feito demasiadas perguntas",
+          "Que ninguém soubesse que era doente"
+        ],
+        "hint": "Escucha la pregunta final de Amélia.",
+        "explain": "«Na véspera» = la víspera. El momento de la muerte es lo sospechoso: iba a vender un mapa de 200.000 euros.",
+        "onFail": "Amélia golpea el expediente con la uña: «Na véspera. No dia antes. Achas normal?».",
+        "tags": [
+          "compreensao"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Hotel no Chiado, quarto 23",
+      "kind": "dialogue",
+      "art": "lx-hotel-quarto",
+      "intro": "La habitación sigue precintada. Íris abre con su tarjeta y se queda en el umbral, sin entrar.",
+      "lines": [
+        {
+          "who": "iris",
+          "fr": "Na sexta à noite estava eu na receção. O senhor Hale jantou cedo e subiu às oito."
+        },
+        {
+          "who": "iris",
+          "fr": "Pediu que não o incomodassem. Às dez, a secretária ligou para o quarto e ele já não atendeu."
+        },
+        {
+          "who": "iris",
+          "fr": "Ela não disse nada a ninguém. Só soubemos no dia seguinte."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Alguém subiu ao quarto?",
+          "answer": "Um senhor de fato escuro, por volta das sete, antes do jantar. Trazia um tubo de mapas.",
+          "clue": "visita"
+        },
+        {
+          "ask": "Quem tinha cartão do quarto?",
+          "answer": "O senhor Hale e a secretária. E há o cartão de serviço, claro.",
+          "clue": "cartoes"
+        },
+        {
+          "ask": "Onde estavam os comprimidos?",
+          "answer": "Na mesa de cabeceira. Tomava um todas as noites, às nove em ponto.",
+          "clue": "nove"
+        },
+        {
+          "ask": "Desapareceu alguma coisa?",
+          "answer": "O mapa. O cofre estava aberto e vazio.",
+          "clue": "mapa"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "Às dez, a secretária ligou, mas ele já não ___.",
+        "answer": "atendeu",
+        "tr": "A las diez, la secretaria llamó, pero él ya no contestó.",
+        "hint": "Un hecho concreto, a una hora concreta.",
+        "explain": "Acción puntual en el pasado: perfeito. Atender (o telefone) = contestar.",
+        "onFail": "Íris marca un número en el aire: «Ligou. E ele não atendeu.»",
+        "tags": [
+          "perfeito"
+        ],
+        "options": [
+          "atendeu",
+          "atendia",
+          "atenda",
+          "tem atendido"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "caixa",
+            "word": [
+              "a caixa de comprimidos",
+              "la caja de pastillas"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Faltam poucos. Os que restam são brancos; o folheto diz que deviam ser amarelos.",
+                "tr": "Faltan pocas. Las que quedan son blancas; el prospecto dice que deberían ser amarillas.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "cofre",
+            "word": [
+              "o cofre",
+              "la caja fuerte"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Aberto com o código, sem um risco.",
+                "tr": "Abierta con el código, sin un arañazo."
+              }
+            ]
+          },
+          {
+            "id": "copo",
+            "word": [
+              "o copo de água",
+              "el vaso de agua"
+            ],
+            "acts": [
+              {
+                "v": "Cheirar",
+                "es": "Oler",
+                "fr": "Só água. Está meio cheio.",
+                "tr": "Solo agua. Está medio lleno."
+              }
+            ]
+          },
+          {
+            "id": "janela",
+            "word": [
+              "a janela",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Um terceiro andar sobre a rua. Ninguém entra por aqui.",
+                "tr": "Un tercer piso sobre la calle. Por aquí no entra nadie."
+              }
+            ]
+          },
+          {
+            "id": "livro",
+            "word": [
+              "o livro",
+              "el libro"
+            ],
+            "acts": [
+              {
+                "v": "Folhear",
+                "es": "Hojear",
+                "fr": "Uma história da cartografia, com um cartão a marcar a página: «G. Telles, livros antigos».",
+                "tr": "Una historia de la cartografía, con una tarjeta marcando la página: «G. Telles, libros antiguos»."
+              }
+            ]
+          },
+          {
+            "id": "mala",
+            "word": [
+              "a mala",
+              "la maleta"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Roupa dobrada para dois dias.",
+                "tr": "Ropa doblada para dos días."
+              }
+            ]
+          },
+          {
+            "id": "relogio",
+            "word": [
+              "o relógio",
+              "el reloj"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Parou às 21 h 40.",
+                "tr": "Se paró a las 21:40."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Laboratório",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Amélia tiene una amiga en un laboratorio privado. El análisis llega antes que el café.",
+      "doc": {
+        "type": "Relatório de análise",
+        "text": "Amostra: comprimidos da caixa do senhor E. Hale.\nCor: branca (os originais são amarelos).\nComposição: açúcar e amido. Nenhum medicamento.\nConclusão: alguém substituiu os comprimidos.\nNota: o doente terá passado pelo menos três dias sem tratamento."
+      },
+      "highlights": [
+        {
+          "text": "alguém substituiu os comprimidos",
+          "clue": "trocados"
+        },
+        {
+          "text": "pelo menos três dias sem tratamento",
+          "clue": "tres-dias"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que significa este resultado?",
+        "answer": "Que alguém lhe tirou o tratamento durante dias",
+        "options": [
+          "Que alguém lhe tirou o tratamento durante dias",
+          "Que o envenenaram na sexta à noite",
+          "Que ele se enganou na farmácia"
+        ],
+        "hint": "Las pastillas no llevan veneno: no llevan nada.",
+        "explain": "Azúcar y almidón. No lo envenenaron: le quitaron lo que lo mantenía vivo, y la cosa empezó al menos tres días antes.",
+        "onFail": "Amélia lo resume con el café en la mano: «Não lhe deram nada. É esse o crime: nada.»",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "trocados",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Bar do hotel",
+      "kind": "dialogue",
+      "art": "lx-hotel-bar",
+      "intro": "Laura Penn lleva guantes finos y habla un portugués impecable, aprendido con discos. No ha llorado, y lo dice ella misma.",
+      "lines": [
+        {
+          "who": "laura",
+          "fr": "Trabalhei para o senhor Hale durante dezanove anos. Não era um homem fácil."
+        },
+        {
+          "who": "laura",
+          "fr": "Na sexta-feira não saí do meu quarto. Tinha uma enxaqueca terrível."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale por qué no avisó a nadie cuando él no contestó al teléfono.",
+        "tiles": [
+          "Porque",
+          "não",
+          "avisou",
+          "ninguém",
+          "quando",
+          "ele",
+          "não",
+          "atendeu",
+          "?",
+          "Quem",
+          "Onde"
+        ],
+        "answer": "Porque não avisou ninguém quando ele não atendeu?",
+        "reply": {
+          "who": "laura",
+          "fr": "Porque… porque ele detestava que o acordassem. Pensei que estivesse a dormir. Hei de arrepender-me toda a vida."
+        },
+        "wrong": [
+          {
+            "match": "Quem não avisou ninguém quando ele não atendeu?",
+            "fr": "Suponho que se refere a mim. Então pergunte-me a mim."
+          },
+          {
+            "match": "Onde não avisou ninguém quando ele não atendeu?",
+            "fr": "Desculpe, o seu português é pior do que o meu."
+          }
+        ],
+        "hint": "Quieres el motivo: «Porque não» + verbo en pasado.",
+        "explain": "En preguntas, el portugués de Portugal escribe «porque» junto. Con la negación, «ninguém» sigue siendo correcto: não avisou ninguém.",
+        "onFail": "Laura se quita un guante, despacio. Repites la pregunta y contesta sin mirarte.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "laura-diz",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Agência Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "El hotel ha mandado el registro de tarjetas. Amélia lo pone al lado de la declaración de Laura Penn.",
+      "chapter": {
+        "title": "Dia 2 · Terça-feira",
+        "text": "Dos papeles que no dicen lo mismo."
+      },
+      "doc": {
+        "type": "Declaração de Laura Penn (excerto)",
+        "text": "Cheguei a Lisboa na terça-feira com o senhor Hale. Jantámos juntos todos os dias, menos na sexta. Nessa noite não saí do meu quarto entre as sete e a meia-noite. Às dez telefonei para o quarto 23 e ninguém atendeu."
+      },
+      "doc2": {
+        "type": "Registo de cartões, sexta-feira",
+        "text": "18:58 quarto 23 – cartão E. Hale\n20:04 quarto 23 – cartão E. Hale\n21:12 quarto 21 – cartão L. Penn (saída)\n21:15 centro de negócios – cartão L. Penn\n21:50 quarto 21 – cartão L. Penn (entrada)"
+      },
+      "highlights": [
+        {
+          "text": "21:15 centro de negócios – cartão L. Penn",
+          "clue": "negocios"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de Laura desmiente el registro?",
+        "answer": "Nessa noite não saí do meu quarto entre as sete e a meia-noite.",
+        "hint": "Su habitación es la 21.",
+        "explain": "Salió a las 21:12 y estuvo en el centro de negocios hasta las 21:50. Ha mentido, pero no entró en la 23.",
+        "onFail": "Amélia subraya las 21:12: «Saiu. Resta saber para quê.»",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "laura-mente",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Livraria antiquária",
+      "kind": "dialogue",
+      "art": "lx-livraria",
+      "intro": "Una librería estrecha en una calle en cuesta. Gustavo Telles baja de una escalera con un atlas en brazos y un traje oscuro bien cortado.",
+      "lines": [
+        {
+          "who": "gustavo",
+          "fr": "Pobre Edmund. Éramos amigos há trinta anos. Vendi-lhe metade da coleção."
+        },
+        {
+          "who": "gustavo",
+          "fr": "Na sexta fui ao hotel, sim, por volta das sete. Mostrou-me o mapa pela última vez. Uma beleza."
+        },
+        {
+          "who": "gustavo",
+          "fr": "Estive lá dez minutos. Quando saí, ele estava ótimo."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "De quem comprou ele o mapa?",
+          "answer": "De mim, há doze anos. Uma carta náutica de 1561, autêntica, naturalmente.",
+          "clue": "vendedor"
+        },
+        {
+          "ask": "O senhor tem problemas de coração?",
+          "answer": "Todos temos, na nossa idade. Tomo o mesmo que ele, por acaso. Até a farmácia é a mesma.",
+          "clue": "farmacia"
+        },
+        {
+          "ask": "Quando chegou ele a Lisboa?",
+          "answer": "Na terça. Jantou em minha casa nessa mesma noite. Deixou cá o casaco e fui eu levar-lho.",
+          "clue": "terca"
+        },
+        {
+          "ask": "Sabe para quem ia o mapa?",
+          "answer": "Para um museu. Iam analisá-lo no sábado. É o procedimento.",
+          "clue": "museu"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "choice",
+        "prompt": "O que ia acontecer ao mapa no sábado?",
+        "answer": "Um museu ia verificar se era autêntico",
+        "options": [
+          "Um museu ia verificar se era autêntico",
+          "Ia ser vendido ao Gustavo Telles",
+          "Ia ser fotografado para um livro"
+        ],
+        "hint": "«Iam analisá-lo.»",
+        "explain": "El museo iba a analizarlo antes de pagar. Si el mapa no era auténtico, se sabría ese día… y quién lo había vendido.",
+        "onFail": "Gustavo devuelve el atlas al estante: «Uma simples análise. Papel, tinta, essas coisas.»",
+        "tags": [
+          "imperfeito"
+        ],
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "A tua casa, 23 h 05",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "Un mensaje de voz de Laura Penn. Al fondo se oye una máquina de aeropuerto.",
+      "voicemail": {
+        "who": "laura",
+        "time": "Terça-feira, 22 h 58",
+        "fr": "Fala Laura Penn. Menti-lhe. Na sexta à noite estive a digitalizar uns papéis do senhor Hale: um relatório de Londres, de há um mês, que diz que o mapa é falso. Ele sabia. Na terça, ao jantar, disse a quem lho vendeu que ia contar tudo no sábado, à frente de toda a gente. Eu tive medo e fiz cópias. Estão no cofre do hotel, em seu nome.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "O relatório de Londres diz que o mapa é ___.",
+        "answer": "falso",
+        "tr": "El informe de Londres dice que el mapa es falso.",
+        "hint": "Lo contrario de «autêntico».",
+        "explain": "Hale sabía que el mapa era falso e iba a contarlo el sábado. Y se lo dijo el martes, cenando, a quien se lo había vendido.",
+        "onFail": "Vuelves a ponerlo: «diz que o mapa é falso. Ele sabia.»",
+        "tags": [
+          "escuta"
+        ],
+        "clue": "falso",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Amélia limpia la pizarra con la manga. «Quatro perguntas. Se falhares uma, prendem a pessoa errada.»",
+      "chapter": {
+        "title": "Dia 3 · Quarta-feira",
+        "text": "Las piezas, sobre la mesa."
+      },
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem trocou os comprimidos?",
+            "options": [
+              "Laura Penn",
+              "Íris Falcão",
+              "Gustavo Telles"
+            ],
+            "answer": "Gustavo Telles"
+          },
+          {
+            "label": "Quando?",
+            "options": [
+              "Na sexta-feira, às sete",
+              "Na terça-feira, ao jantar",
+              "No sábado de manhã"
+            ],
+            "answer": "Na terça-feira, ao jantar"
+          },
+          {
+            "label": "Como os arranjou?",
+            "options": [
+              "Roubou-os do hotel",
+              "Pediu-os ao médico",
+              "Tomava os mesmos e conhecia a caixa"
+            ],
+            "answer": "Tomava os mesmos e conhecia a caixa"
+          },
+          {
+            "label": "Porquê?",
+            "options": [
+              "Para herdar a coleção",
+              "Para esconder que tinha vendido um mapa falso",
+              "Por ciúmes da secretária"
+            ],
+            "answer": "Para esconder que tinha vendido um mapa falso"
+          }
+        ],
+        "hint": "El laboratorio habla de tres días sin tratamiento. Cuenta hacia atrás desde el viernes.",
+        "explain": "Tres días antes del viernes es el martes: Hale cenó en casa de Gustavo y dejó allí el abrigo, con la caja en el bolsillo. Gustavo toma la misma medicina. El viernes solo fue a llevarse el mapa.",
+        "onFail": "Amélia corrige sin enfadarse. «Conta os dias. É sempre uma questão de contar.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8p"
+      }
+    },
+    {
+      "id": "s8p",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«Bonito», dice Amélia. «Agora prova-mo.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Quem lhe vendeu o mapa teve ocasião de trocar os comprimidos três dias antes da morte.",
+        "answer": [
+          "tres-dias",
+          "terca"
+        ],
+        "options": [
+          "tres-dias",
+          "terca",
+          "laura-mente",
+          "visita",
+          "museu",
+          "mapa"
+        ],
+        "hint": "Una pista fija la fecha; la otra coloca al sospechoso allí.",
+        "explain": "El laboratorio sitúa el cambio al menos tres días antes; ese martes Hale cenó en casa de Gustavo y olvidó el abrigo. La mentira de Laura y la visita del viernes no explican el cambio.",
+        "onFail": "Amélia aparta dos fichas: «Sexta é tarde de mais. O mal já estava feito.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Livraria antiquária",
+      "kind": "dialogue",
+      "art": "lx-livraria",
+      "intro": "Es la hora de cerrar. Gustavo te ve entrar y echa el pestillo él mismo, por dentro. El tubo de mapas está detrás del mostrador.",
+      "lines": [
+        {
+          "who": "gustavo",
+          "fr": "Voltou. Imagino que não seja para comprar um atlas."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale directamente cuándo cambió las pastillas de Edmund Hale.",
+        "tiles": [
+          "Quando",
+          "trocou",
+          "os",
+          "comprimidos",
+          "do",
+          "senhor",
+          "Hale",
+          "?",
+          "Porque",
+          "vendeu"
+        ],
+        "answer": "Quando trocou os comprimidos do senhor Hale?",
+        "reply": {
+          "who": "gustavo",
+          "fr": "… O casaco ficou na cadeira a noite inteira. Eu nem sequer tive de o procurar. Trinta anos a vender-lhe papel velho, e ia arruinar-me por uma questão de honra."
+        },
+        "wrong": [
+          {
+            "match": "Porque trocou os comprimidos do senhor Hale?",
+            "fr": "Porquê? Está a acusar-me sem uma única prova."
+          },
+          {
+            "match": "Quando vendeu os comprimidos do senhor Hale?",
+            "fr": "Eu vendo livros, não vendo comprimidos."
+          }
+        ],
+        "hint": "Con «quando» das por hecho que los cambió. Esta vez es lo que quieres.",
+        "explain": "En la primera ronda se pregunta sin suponer; en la última, se supone a propósito. «Quando trocou…?» no deja sitio para un «no».",
+        "onFail": "Gustavo sonríe. Repites la pregunta, palabra por palabra, y deja de sonreír.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "confissao",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Agência Valadares, 20 h",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe. Empiezas por lo esencial, en orden.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla del informe.",
+        "tiles": [
+          "Na terça-feira, durante um jantar em casa de Gustavo Telles,",
+          "os comprimidos de Edmund Hale foram trocados por outros sem medicamento.",
+          "Três dias depois,",
+          "na véspera de se saber que o mapa era falso,",
+          "o seu coração parou."
+        ],
+        "answer": "Na terça-feira, durante um jantar em casa de Gustavo Telles, os comprimidos de Edmund Hale foram trocados por outros sem medicamento. Três dias depois, na véspera de se saber que o mapa era falso, o seu coração parou.",
+        "hint": "Empieza por la fecha más antigua.",
+        "explain": "Orden cronológico: martes, tres días después, la víspera. «Foram trocados»: pasiva, porque aquí importa lo que pasó y no quién lo hizo.",
+        "onFail": "Amélia dibuja una línea del tiempo: «Terça. Sexta. Sábado. Por esta ordem.»",
+        "tags": [
+          "conectores"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Y la cita, en estilo indirecto.",
+      "doc": {
+        "type": "Os teus apontamentos",
+        "text": "Laura Penn: «O senhor Hale sabia que o mapa era falso e ia contar tudo.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase del informe.",
+        "sentence": "Laura Penn declarou que o senhor Hale ___ contar tudo no sábado.",
+        "answer": "ia",
+        "tr": "Laura Penn declaró que el señor Hale iba a contarlo todo el sábado.",
+        "hint": "El imperfecto de la cita no cambia.",
+        "explain": "«Declarou que» + imperfecto: «ia contar» ya está en imperfecto y se mantiene.",
+        "onFail": "Amélia tacha «vai»: «Ele morreu. Já não vai a lado nenhum.»",
+        "tags": [
+          "discurso-indireto"
+        ],
+        "kicker": "Redacción",
+        "options": [
+          "ia",
+          "vai",
+          "irá",
+          "fosse"
+        ],
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Agência Valadares, 21 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "El informe lo leerán la aseguradora y la policía. Decide qué entra.",
+      "headline": {
+        "answer": "Os comprimidos do hóspede foram trocados três dias antes",
+        "tiles": [
+          "Os",
+          "comprimidos",
+          "do",
+          "hóspede",
+          "foram",
+          "trocados",
+          "três",
+          "dias",
+          "antes"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Os comprimidos da caixa não continham qualquer medicamento.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Gustavo Telles jantou com a vítima na terça-feira e ficou com o casaco dela.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "Laura Penn mentiu sobre a noite de sexta-feira.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "Laura Penn trocou os comprimidos para ficar com o mapa.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "Um relatório de Londres concluiu que o mapa é falso.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "visita": {
+      "fr": "Um homem de fato escuro subiu ao quarto na sexta, por volta das sete.",
+      "es": "Un hombre de traje oscuro subió a la habitación el viernes, hacia las siete."
+    },
+    "cartoes": {
+      "fr": "Só o Hale, a secretária e o serviço tinham cartão.",
+      "es": "Solo Hale, la secretaria y el servicio tenían tarjeta."
+    },
+    "nove": {
+      "fr": "Tomava um comprimido todas as noites, às nove.",
+      "es": "Tomaba una pastilla todas las noches, a las nueve."
+    },
+    "mapa": {
+      "fr": "O cofre estava aberto e o mapa desapareceu.",
+      "es": "La caja fuerte estaba abierta y el mapa desapareció."
+    },
+    "trocados": {
+      "fr": "Os comprimidos foram substituídos por açúcar.",
+      "es": "Las pastillas fueron sustituidas por azúcar."
+    },
+    "tres-dias": {
+      "fr": "Passou pelo menos três dias sem tratamento.",
+      "es": "Pasó al menos tres días sin tratamiento."
+    },
+    "laura-diz": {
+      "fr": "A Laura diz que não saiu do quarto na sexta.",
+      "es": "Laura dice que no salió de la habitación el viernes."
+    },
+    "negocios": {
+      "fr": "Às 21 h 15, a Laura estava no centro de negócios.",
+      "es": "A las 21:15, Laura estaba en el centro de negocios."
+    },
+    "laura-mente": {
+      "fr": "A Laura mentiu: saiu do quarto às 21 h 12.",
+      "es": "Laura mintió: salió de la habitación a las 21:12."
+    },
+    "vendedor": {
+      "fr": "Foi o Gustavo Telles que lhe vendeu o mapa.",
+      "es": "Fue Gustavo Telles quien le vendió el mapa."
+    },
+    "farmacia": {
+      "fr": "O Gustavo toma o mesmo medicamento.",
+      "es": "Gustavo toma el mismo medicamento."
+    },
+    "terca": {
+      "fr": "Na terça, o Hale jantou em casa do Gustavo e deixou lá o casaco.",
+      "es": "El martes, Hale cenó en casa de Gustavo y dejó allí el abrigo."
+    },
+    "museu": {
+      "fr": "Um museu ia analisar o mapa no sábado.",
+      "es": "Un museo iba a analizar el mapa el sábado."
+    },
+    "falso": {
+      "fr": "O mapa é falso, e o Hale ia contá-lo no sábado.",
+      "es": "El mapa es falso, y Hale iba a contarlo el sábado."
+    },
+    "confissao": {
+      "fr": "O Gustavo confessou que trocou os comprimidos.",
+      "es": "Gustavo confesó que cambió las pastillas."
+    }
+  },
+  "ending": {
+    "base": "La policía encuentra el mapa enrollado en el tubo, y las pastillas amarillas en el cajón de los sellos. Amélia archiva el expediente sin comentarios. En su idioma, eso es una felicitación.",
+    "discreet": "En el informe no figura la mentira de Laura Penn: había tenido miedo, nada más. Antes de embarcar te deja un disco de fado y una nota: «Obrigada por não perguntar duas vezes.»",
+    "indiscreet": "La mentira de Laura consta en el informe y la policía la retiene cuatro días. Pierde el funeral.",
+    "rumour": "Acusaste a Laura Penn sin pruebas. Amélia paga la rectificación de su bolsillo y te descuenta el importe durante seis meses.",
+    "ifClue": {
+      "farmacia": "La farmacia confirma dos recetas iguales, dos martes seguidos, a dos nombres distintos."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "a véspera",
+        "la víspera"
+      ],
+      [
+        "a seguradora",
+        "la aseguradora"
+      ],
+      [
+        "o comprimido",
+        "la pastilla"
+      ],
+      [
+        "trocar",
+        "cambiar"
+      ],
+      [
+        "o cofre",
+        "la caja fuerte"
+      ],
+      [
+        "atender",
+        "contestar (al teléfono)"
+      ],
+      [
+        "o fato",
+        "el traje"
+      ],
+      [
+        "a receção",
+        "la recepción"
+      ],
+      [
+        "incomodar",
+        "molestar"
+      ],
+      [
+        "a enxaqueca",
+        "la migraña"
+      ],
+      [
+        "arrepender-se",
+        "arrepentirse"
+      ],
+      [
+        "o casaco",
+        "el abrigo"
+      ],
+      [
+        "a livraria",
+        "la librería"
+      ],
+      [
+        "a amostra",
+        "la muestra"
+      ],
+      [
+        "substituir",
+        "sustituir"
+      ],
+      [
+        "arruinar",
+        "arruinar"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "incomodassem",
+      "molestaran",
+      "incomodar"
+    ],
+    [
+      "acordassem",
+      "despertaran",
+      "acordar"
+    ],
+    [
+      "estivesse",
+      "estuviera",
+      "estar"
+    ],
+    [
+      "hei de",
+      "he de",
+      "haver"
+    ],
+    [
+      "lho",
+      "se lo",
+      "lhe"
+    ],
+    [
+      "atendeu",
+      "contestó",
+      "atender"
+    ],
+    [
+      "trazia",
+      "traía",
+      "trazer"
+    ],
+    [
+      "terá passado",
+      "habría pasado",
+      "passar"
+    ],
+    [
+      "contá-lo",
+      "contarlo",
+      "contar"
+    ],
+    [
+      "prova-mo",
+      "demuéstramelo",
+      "provar"
+    ],
+    [
+      "falhares",
+      "fallas",
+      "falhar"
+    ]
+  ]
+}

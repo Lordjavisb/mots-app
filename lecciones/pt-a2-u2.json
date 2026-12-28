@@ -1,0 +1,801 @@
+{
+  "id": "pt-a2-u2",
+  "lang": "pt",
+  "level": "A2",
+  "title": "Viajes y experiencias",
+  "description": "El hotel, los recuerdos, comparar, la salud, describir y negar.",
+  "region": "Algarve",
+  "theme": "mer",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Reservar um quarto",
+      "focus": "Tratamientos y peticiones corteses",
+      "intro": "A un desconocido no se le dice tu: se usa o senhor / a senhora o simplemente la tercera persona: tem um quarto livre? Las peticiones se suavizan con el imperfecto: queria reservar, podia dizer-me. Um quarto duplo, com casa de banho, com pequeno-almoço incluído, por três noites.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___ reservar um quarto para duas noites.",
+          "options": [
+            "Queria",
+            "Queriam",
+            "Quis",
+            "Quer-se"
+          ],
+          "answer": "Queria",
+          "tr": "Quería reservar una habitación para dos noches.",
+          "explain": "Imperfecto de cortesía: queria."
+        },
+        {
+          "type": "choice",
+          "sentence": "O senhor ___ o cartão de cidadão?",
+          "options": [
+            "tem",
+            "tens",
+            "tende",
+            "tenha-se"
+          ],
+          "answer": "tem",
+          "tr": "¿Tiene usted el documento de identidad?",
+          "explain": "O senhor lleva el verbo en tercera persona."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a receção",
+              "la recepción"
+            ],
+            [
+              "o quarto duplo",
+              "la habitación doble"
+            ],
+            [
+              "a chave",
+              "la llave"
+            ],
+            [
+              "a toalha",
+              "la toalla"
+            ],
+            [
+              "o elevador",
+              "el ascensor"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Tiene una habitación libre?",
+          "answer": "Tem um quarto livre?",
+          "accept": [
+            "{o senhor |a senhora |}{tem|têm} {um quarto|algum quarto} {livre|vago|disponível}"
+          ],
+          "explain": "Basta la tercera persona para tratar de usted."
+        },
+        {
+          "type": "order",
+          "answer": "O pequeno-almoço está incluído no preço?",
+          "tr": "¿El desayuno está incluido en el precio?"
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "___ dizer-me onde fica a praia? (poder, cortesía)",
+          "answer": "Podia",
+          "tr": "¿Podría decirme dónde está la playa?",
+          "explain": "Podia (imperfecto) equivale a nuestro «podría»."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al trato formal con «o senhor».",
+          "source": "Queres ajuda com as malas?",
+          "answer": "O senhor quer ajuda com as malas?",
+          "tr": "¿Quiere ayuda con las maletas?",
+          "explain": "Queres (tu) pasa a quer."
+        },
+        {
+          "type": "choice",
+          "sentence": "Fico ___ três noites.",
+          "options": [
+            "por",
+            "para",
+            "a",
+            "de"
+          ],
+          "answer": "por",
+          "tr": "Me quedo tres noches.",
+          "explain": "Ficar por + duración prevista."
+        },
+        {
+          "type": "choice",
+          "sentence": "O quarto tem vista para o ___.",
+          "options": [
+            "mar",
+            "mare",
+            "mal",
+            "amar"
+          ],
+          "answer": "mar",
+          "tr": "La habitación tiene vistas al mar.",
+          "explain": "Vista para + lugar."
+        },
+        {
+          "type": "listen",
+          "answer": "A que horas é o pequeno-almoço?",
+          "tr": "¿A qué hora es el desayuno?"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Quando eu era pequeno",
+      "focus": "El imperfeito",
+      "tags": [
+        "conj"
+      ],
+      "intro": "El imperfecto describe y cuenta costumbres del pasado. -ar: falava, falavas, falava, falávamos, falavam. -er / -ir: comia, comias, comia, comíamos, comiam. Cuatro irregulares: ser (era), ter (tinha), vir (vinha), pôr (punha). Costumbre: costumava ir (solía ir).",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Quando eu ___ pequeno, morava no campo. (ser)",
+          "answer": "era",
+          "tr": "Cuando era pequeño, vivía en el campo.",
+          "explain": "Ser: eu era."
+        },
+        {
+          "type": "choice",
+          "sentence": "Todos os verões nós ___ ao Algarve.",
+          "options": [
+            "íamos",
+            "fomos",
+            "vamos",
+            "iam"
+          ],
+          "answer": "íamos",
+          "tr": "Todos los veranos íbamos al Algarve.",
+          "explain": "Costumbre en el pasado: imperfecto. Ir: nós íamos."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "A minha avó ___ uma casa branca. (ter)",
+          "answer": "tinha",
+          "tr": "Mi abuela tenía una casa blanca.",
+          "explain": "Ter: tinha."
+        },
+        {
+          "type": "choice",
+          "sentence": "Antes, as pessoas ___ mais cartas.",
+          "options": [
+            "escreviam",
+            "escreveram-se",
+            "escreve",
+            "escrevam"
+          ],
+          "answer": "escreviam",
+          "tr": "Antes la gente escribía más cartas.",
+          "explain": "As pessoas es plural: escreviam."
+        },
+        {
+          "type": "order",
+          "answer": "Costumávamos brincar na rua até tarde.",
+          "tr": "Solíamos jugar en la calle hasta tarde."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a infância",
+              "la infancia"
+            ],
+            [
+              "brincar",
+              "jugar (los niños)"
+            ],
+            [
+              "a aldeia",
+              "el pueblo"
+            ],
+            [
+              "o campo",
+              "el campo"
+            ],
+            [
+              "antigamente",
+              "antiguamente"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Vivíamos cerca de la playa.",
+          "answer": "Morávamos perto da praia.",
+          "accept": [
+            "{nós |}{morávamos|vivíamos} {perto|ao pé} da praia"
+          ],
+          "explain": "-ar con nós: -ávamos, con acento."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a algo habitual en el pasado.",
+          "source": "Ele vem de barco.",
+          "answer": "Ele vinha de barco.",
+          "tr": "Venía en barco.",
+          "explain": "Vir: vinha, vinhas, vinha."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «brincar»?",
+          "options": [
+            "Jugar",
+            "Saltar",
+            "Gritar",
+            "Romper"
+          ],
+          "answer": "Jugar",
+          "explain": "Brincar = jugar (los niños). Saltar se dice saltar o pular."
+        },
+        {
+          "type": "listen",
+          "answer": "Quando era pequena, tinha medo do mar.",
+          "tr": "Cuando era pequeña, tenía miedo del mar."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Comparar",
+      "focus": "Comparativo y superlativo",
+      "intro": "Mais… do que, menos… do que, tão… como (tan… como), tanto… como. Irregulares: bom, melhor; mau, pior; grande, maior; pequeno, mais pequeno (menor en registro formal). Superlativo: o mais alto, a melhor praia de Portugal. Con -íssimo: caríssimo, facílimo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "O Algarve é mais quente ___ o Minho.",
+          "options": [
+            "do que",
+            "como",
+            "de",
+            "que de"
+          ],
+          "answer": "do que",
+          "tr": "El Algarve es más cálido que el Miño.",
+          "explain": "Mais… do que."
+        },
+        {
+          "type": "choice",
+          "sentence": "Esta praia é ___ bonita como aquela.",
+          "options": [
+            "tão",
+            "tanto",
+            "mais",
+            "tanta"
+          ],
+          "answer": "tão",
+          "tr": "Esta playa es tan bonita como aquella.",
+          "explain": "Igualdad con adjetivo: tão… como."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "Este hotel é ___ do que o outro. (bom, comparativo)",
+          "answer": "melhor",
+          "tr": "Este hotel es mejor que el otro.",
+          "explain": "Bom, melhor; nunca «mais bom»."
+        },
+        {
+          "type": "choice",
+          "sentence": "O meu quarto é ___ do que o teu.",
+          "options": [
+            "maior",
+            "mais grande",
+            "grandíssimo",
+            "mais maior"
+          ],
+          "answer": "maior",
+          "tr": "Mi habitación es más grande que la tuya.",
+          "explain": "Grande tiene comparativo irregular: maior."
+        },
+        {
+          "type": "order",
+          "answer": "É a melhor praia da região.",
+          "tr": "Es la mejor playa de la región."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "barato",
+              "barato"
+            ],
+            [
+              "caro",
+              "caro"
+            ],
+            [
+              "perto",
+              "cerca"
+            ],
+            [
+              "longe",
+              "lejos"
+            ],
+            [
+              "mais ou menos",
+              "más o menos"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Es el restaurante más caro de la ciudad.",
+          "answer": "É o restaurante mais caro da cidade.",
+          "explain": "O + nombre + mais + adjetivo + de."
+        },
+        {
+          "type": "choice",
+          "sentence": "Não há ___ turistas como no verão.",
+          "options": [
+            "tantos",
+            "tão",
+            "tanto",
+            "tão muitos"
+          ],
+          "answer": "tantos",
+          "tr": "No hay tantos turistas como en verano.",
+          "explain": "Con un nombre: tanto, tanta, tantos, tantas."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Compara al revés con «mais».",
+          "source": "O autocarro é menos rápido do que o comboio.",
+          "answer": "O comboio é mais rápido do que o autocarro.",
+          "accept": [
+            "o comboio é mais rápido {do |}que o autocarro"
+          ],
+          "tr": "El tren es más rápido que el autobús.",
+          "explain": "Se invierten los términos."
+        },
+        {
+          "type": "listen",
+          "answer": "Este ano está pior do que o ano passado.",
+          "tr": "Este año está peor que el año pasado."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "No médico",
+      "focus": "Doer, dever y el imperativo",
+      "intro": "Dói-me a cabeça, doem-me as costas: doer funciona como nuestro doler. Imperativo con tu: es igual que la tercera persona del presente: fala!, come!, abre! Con usted: fale, coma, abra. Irregulares: diz / diga, faz / faça, vem / venha, sê / seja. En negativo se usan las formas del subjuntivo: não fales, não coma.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "___-me a cabeça.",
+          "options": [
+            "Dói",
+            "Doem",
+            "Doo",
+            "Doer"
+          ],
+          "answer": "Dói",
+          "tr": "Me duele la cabeza.",
+          "explain": "A cabeça es singular: dói."
+        },
+        {
+          "type": "choice",
+          "sentence": "___-me as costas.",
+          "options": [
+            "Doem",
+            "Dói",
+            "Dóis",
+            "Doemos"
+          ],
+          "answer": "Doem",
+          "tr": "Me duele la espalda.",
+          "explain": "As costas es plural en portugués: doem."
+        },
+        {
+          "type": "gap",
+          "prompt": "Imperativo formal.",
+          "sentence": "___ a boca, se faz favor. (abrir)",
+          "answer": "Abra",
+          "tr": "Abra la boca, por favor.",
+          "explain": "Con usted, los verbos en -ir hacen -a: abra."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a febre",
+              "la fiebre"
+            ],
+            [
+              "a tosse",
+              "la tos"
+            ],
+            [
+              "a dor de garganta",
+              "el dolor de garganta"
+            ],
+            [
+              "a receita",
+              "la receta"
+            ],
+            [
+              "o comprimido",
+              "la pastilla"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Tome um comprimido de oito em oito horas.",
+          "tr": "Tome una pastilla cada ocho horas."
+        },
+        {
+          "type": "choice",
+          "prompt": "Imperativo con tu.",
+          "sentence": "___ muita água!",
+          "options": [
+            "Bebe",
+            "Beba-se",
+            "Bebes",
+            "Bebas"
+          ],
+          "answer": "Bebe",
+          "tr": "¡Bebe mucha agua!",
+          "explain": "Afirmativo con tu: bebe."
+        },
+        {
+          "type": "translate",
+          "prompt": "Tengo fiebre desde ayer.",
+          "answer": "Tenho febre desde ontem.",
+          "accept": [
+            "{eu |}{tenho|estou com} febre desde ontem"
+          ],
+          "explain": "También se dice estou com febre."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon la orden en negativo (tu).",
+          "source": "Fala alto.",
+          "answer": "Não fales alto.",
+          "tr": "No hables alto.",
+          "explain": "En negativo: não fales, con -es."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «está constipado»?",
+          "options": [
+            "Está resfriado",
+            "Tiene estreñimiento",
+            "Está enfadado",
+            "Está cansado"
+          ],
+          "answer": "Está resfriado",
+          "explain": "Falso amigo: constipado es resfriado. Estreñido se dice com prisão de ventre."
+        },
+        {
+          "type": "listen",
+          "answer": "Dói-me a garganta desde segunda.",
+          "tr": "Me duele la garganta desde el lunes."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Descrever alguém",
+      "focus": "Ser, estar, ficar y andar",
+      "intro": "Ser: cómo es (é alta, é simpático). Estar: estado de ahora (está cansada). Ficar: cambio de estado, ponerse o quedarse (ficou contente). Andar: estado que dura un tiempo (anda triste). O cabelo liso, encaracolado; os olhos castanhos; usa óculos; é parecido com o pai.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "A minha tia ___ alta e magra.",
+          "options": [
+            "é",
+            "está",
+            "fica",
+            "anda"
+          ],
+          "answer": "é",
+          "tr": "Mi tía es alta y delgada.",
+          "explain": "Característica: ser."
+        },
+        {
+          "type": "choice",
+          "sentence": "Quando ouviu a notícia, ela ___ triste.",
+          "options": [
+            "ficou",
+            "foi",
+            "esteve-se",
+            "era"
+          ],
+          "answer": "ficou",
+          "tr": "Cuando oyó la noticia, se puso triste.",
+          "explain": "Cambio de estado: ficar."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Ele ___ óculos. (usar)",
+          "answer": "usa",
+          "tr": "Lleva gafas.",
+          "explain": "Llevar puesto habitualmente = usar. Llevar algo a un sitio = levar."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o cabelo",
+              "el pelo"
+            ],
+            [
+              "os olhos",
+              "los ojos"
+            ],
+            [
+              "a barba",
+              "la barba"
+            ],
+            [
+              "careca",
+              "calvo"
+            ],
+            [
+              "louro",
+              "rubio"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Ela é muito parecida com a mãe.",
+          "tr": "Se parece mucho a su madre."
+        },
+        {
+          "type": "translate",
+          "prompt": "Tiene los ojos verdes y el pelo corto.",
+          "answer": "Tem olhos verdes e cabelo curto.",
+          "accept": [
+            "{ele |ela |}tem {os |}olhos verdes e {o |}cabelo curto"
+          ],
+          "explain": "También con artículo: tem os olhos verdes."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ultimamente o Rui ___ muito cansado.",
+          "options": [
+            "anda",
+            "é",
+            "fica-se",
+            "vai"
+          ],
+          "answer": "anda",
+          "tr": "Últimamente Rui está muy cansado.",
+          "explain": "Estado que se prolonga: andar."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Exprésalo como un cambio con «ficar» en pasado.",
+          "source": "O cliente está zangado.",
+          "answer": "O cliente ficou zangado.",
+          "tr": "El cliente se enfadó.",
+          "explain": "Ficar + adjetivo = ponerse."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «esquisito»?",
+          "options": [
+            "Raro",
+            "Delicioso",
+            "Elegante",
+            "Exigente"
+          ],
+          "answer": "Raro",
+          "explain": "Esquisito = raro, extraño. Nuestro «exquisito» se dice delicioso o requintado."
+        },
+        {
+          "type": "listen",
+          "answer": "Como é o teu irmão?",
+          "tr": "¿Cómo es tu hermano?"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Ninguém, nada, nunca",
+      "focus": "Las negaciones, já y ainda",
+      "intro": "Como en español, si la palabra negativa va detrás, hace falta não: não vi ninguém; si va delante, no: ninguém veio. Nenhum, nenhuma = ninguno. Já não = ya no. Ainda não = todavía no. Para responder que sí se repite el verbo: Já comeste? — Já. Gostas? — Gosto.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Não conheço ___ aqui.",
+          "options": [
+            "ninguém",
+            "alguém",
+            "nada",
+            "nenhum"
+          ],
+          "answer": "ninguém",
+          "tr": "No conozco a nadie aquí.",
+          "explain": "Personas: ninguém, sin a delante."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ele ___ não mora cá.",
+          "options": [
+            "já",
+            "ainda",
+            "nunca",
+            "nem"
+          ],
+          "answer": "já",
+          "tr": "Ya no vive aquí.",
+          "explain": "Já não = ya no."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa: todavía.",
+          "sentence": "___ não recebi a resposta.",
+          "answer": "Ainda",
+          "tr": "Todavía no he recibido la respuesta.",
+          "explain": "Ainda não = todavía no."
+        },
+        {
+          "type": "choice",
+          "sentence": "Não tenho ___ dúvida.",
+          "options": [
+            "nenhuma",
+            "ninguém",
+            "nada",
+            "alguma de"
+          ],
+          "answer": "nenhuma",
+          "tr": "No tengo ninguna duda.",
+          "explain": "Nenhum concuerda con el nombre: nenhuma dúvida."
+        },
+        {
+          "type": "order",
+          "answer": "Nunca estive nos Açores.",
+          "tr": "Nunca he estado en las Azores."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "alguém",
+              "alguien"
+            ],
+            [
+              "ninguém",
+              "nadie"
+            ],
+            [
+              "algo",
+              "algo"
+            ],
+            [
+              "nada",
+              "nada"
+            ],
+            [
+              "nunca",
+              "nunca"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "No he comprado nada.",
+          "answer": "Não comprei nada.",
+          "accept": [
+            "{eu |}não comprei nada"
+          ],
+          "explain": "Pasado simple, no compuesto."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Empieza la frase por «ninguém».",
+          "source": "Não telefonou ninguém.",
+          "answer": "Ninguém telefonou.",
+          "tr": "No ha llamado nadie.",
+          "explain": "Con ninguém delante, sobra não."
+        },
+        {
+          "type": "choice",
+          "sentence": "Já conheces Faro? — ___, fui lá em maio.",
+          "options": [
+            "Já",
+            "Ainda",
+            "Conheço nada",
+            "Também"
+          ],
+          "answer": "Já",
+          "tr": "¿Ya conoces Faro? — Sí, fui en mayo.",
+          "explain": "A una pregunta con já se responde já."
+        },
+        {
+          "type": "listen",
+          "answer": "Ainda não vi ninguém.",
+          "tr": "Todavía no he visto a nadie."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: Férias em Tavira",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Quando éramos crianças, passávamos sempre o mês de agosto em Tavira, na casa dos meus avós. A casa era pequena e não tinha ar condicionado, mas ninguém se queixava. De manhã íamos de barco para a ilha; à tarde dormíamos a sesta. Um dia, o meu irmão perdeu-se na feira. A minha mãe ficou aflita e o meu avô procurou-o durante uma hora. Encontrou-o sentado ao lado de um vendedor de gelados, muito calmo, a comer o terceiro gelado. No ano passado voltei a Tavira. A cidade está maior e mais cara, mas o vendedor ainda lá está.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Dónde pasaban agosto?",
+          "options": [
+            "En casa de los abuelos, en Tavira",
+            "En un hotel de la isla",
+            "En casa de un vendedor",
+            "En un camping"
+          ],
+          "answer": "En casa de los abuelos, en Tavira"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo iban a la isla?",
+          "options": [
+            "En barco",
+            "A pie",
+            "En autobús",
+            "En bicicleta"
+          ],
+          "answer": "En barco"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo reaccionó la madre cuando se perdió el niño?",
+          "options": [
+            "Se angustió",
+            "Se enfadó con el abuelo",
+            "Se quedó tranquila",
+            "Llamó a la policía"
+          ],
+          "answer": "Se angustió",
+          "explain": "Ficar aflita = angustiarse."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Dónde estaba el niño?",
+          "options": [
+            "Con un vendedor de helados",
+            "En la playa",
+            "Dormido en el barco",
+            "En casa"
+          ],
+          "answer": "Con un vendedor de helados",
+          "explain": "Gelado = helado."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué sigue igual en Tavira?",
+          "options": [
+            "El vendedor de helados",
+            "Los precios",
+            "El tamaño de la ciudad",
+            "La casa de los abuelos"
+          ],
+          "answer": "El vendedor de helados"
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Quando éramos crianças, ___ agosto em Tavira. (passar, nós)",
+          "answer": "passávamos",
+          "tr": "Cuando éramos niños, pasábamos agosto en Tavira.",
+          "explain": "Costumbre en el pasado: imperfecto."
+        }
+      ]
+    }
+  ]
+}

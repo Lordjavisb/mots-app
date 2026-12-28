@@ -1,0 +1,808 @@
+{
+  "id": "pt-b1-u2",
+  "lang": "pt",
+  "level": "B1",
+  "title": "Relatar, aconsejar y precisar",
+  "description": "La duración, los pasados compuestos, el subjuntivo y el infinitivo personal.",
+  "region": "Alentejo",
+  "theme": "lavande",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Há, desde, durante",
+      "focus": "Expresar la duración",
+      "intro": "Há + tiempo tiene dos usos: moro aqui há três anos (vivo aquí desde hace) y cheguei há dois dias (llegué hace). Desde + punto de partida: desde 2020, desde ontem. Durante: duración cerrada. Em: tiempo que se tarda. Daqui a: plazo futuro. En una narración en pasado, há pasa a havia.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Moro em Évora ___ três anos.",
+          "options": [
+            "há",
+            "desde",
+            "faz de",
+            "durante a"
+          ],
+          "answer": "há",
+          "tr": "Vivo en Évora desde hace tres años.",
+          "explain": "Presente + há + cantidad de tiempo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Trabalho aqui ___ janeiro.",
+          "options": [
+            "desde",
+            "há",
+            "durante",
+            "de"
+          ],
+          "answer": "desde",
+          "tr": "Trabajo aquí desde enero.",
+          "explain": "Punto de partida: desde."
+        },
+        {
+          "type": "choice",
+          "sentence": "Esteve fechado ___ dois meses, durante as obras.",
+          "options": [
+            "durante",
+            "desde",
+            "há",
+            "daqui a"
+          ],
+          "answer": "durante",
+          "tr": "Estuvo cerrado durante dos meses, durante las obras.",
+          "explain": "Duración ya terminada: durante."
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "O avô morreu ___ dois anos. (hace)",
+          "answer": "há",
+          "tr": "El abuelo murió hace dos años.",
+          "explain": "Há, del verbo haver, siempre con h y acento."
+        },
+        {
+          "type": "choice",
+          "sentence": "Leu o livro ___ duas horas.",
+          "options": [
+            "em",
+            "há",
+            "desde",
+            "por"
+          ],
+          "answer": "em",
+          "tr": "Leyó el libro en dos horas.",
+          "explain": "Tiempo que se tarda: em."
+        },
+        {
+          "type": "order",
+          "answer": "Não chovia no Alentejo havia seis meses.",
+          "tr": "No llovía en el Alentejo desde hacía seis meses."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "há pouco",
+              "hace poco"
+            ],
+            [
+              "de vez em quando",
+              "de vez en cuando"
+            ],
+            [
+              "a seguir",
+              "a continuación"
+            ],
+            [
+              "até agora",
+              "hasta ahora"
+            ],
+            [
+              "daqui a pouco",
+              "dentro de poco"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Estudio portugués desde hace un año.",
+          "answer": "Estudo português há um ano.",
+          "accept": [
+            "{eu |}estudo português há um ano",
+            "{eu |}{estou a estudar|ando a estudar} português há um ano"
+          ],
+          "explain": "No se dice «desde há» en la lengua corriente cuidada: basta há."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «desde». Estamos en 2026.",
+          "source": "Moro aqui há seis anos.",
+          "answer": "Moro aqui desde 2020.",
+          "tr": "Vivo aquí desde 2020.",
+          "explain": "Há + cantidad; desde + fecha."
+        },
+        {
+          "type": "listen",
+          "answer": "Conheço-o há muito tempo.",
+          "tr": "Lo conozco desde hace mucho tiempo."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Tenho estudado",
+      "focus": "El pretérito perfeito composto",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Ter en presente + participio NO equivale a nuestro «he hecho». Indica algo que se repite o dura desde hace un tiempo hasta ahora: tenho trabalhado muito = llevo un tiempo trabajando mucho. Para un hecho único se usa siempre el perfeito simples: hoje trabalhei. Participios irregulares: feito, dito, visto, escrito, aberto, posto, vindo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "«Tenho dormido mal» quiere decir…",
+          "options": [
+            "Llevo un tiempo durmiendo mal",
+            "Esta noche he dormido mal",
+            "Dormía mal de pequeño",
+            "Voy a dormir mal"
+          ],
+          "answer": "Llevo un tiempo durmiendo mal",
+          "explain": "El compuesto indica repetición o duración hasta ahora."
+        },
+        {
+          "type": "choice",
+          "sentence": "Hoje ___ o teu irmão na rua.",
+          "options": [
+            "vi",
+            "tenho visto",
+            "via-se",
+            "vejo-o"
+          ],
+          "answer": "vi",
+          "tr": "Hoy he visto a tu hermano en la calle.",
+          "explain": "Un hecho único: perfeito simples."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Ultimamente ela ___ trabalhado demais. (ter)",
+          "answer": "tem",
+          "tr": "Últimamente está trabajando demasiado.",
+          "explain": "Ultimamente pide el compuesto: tem trabalhado."
+        },
+        {
+          "type": "choice",
+          "sentence": "Nos últimos meses ___ pouco no Alentejo.",
+          "options": [
+            "tem chovido",
+            "choveu-se",
+            "chovia-se",
+            "chovera"
+          ],
+          "answer": "tem chovido",
+          "tr": "En los últimos meses ha estado lloviendo poco en el Alentejo.",
+          "explain": "Situación que se prolonga hasta ahora."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el participio.",
+          "sentence": "Tenho ___ muitos erros. (fazer)",
+          "answer": "feito",
+          "tr": "Estoy cometiendo muchos errores.",
+          "explain": "Fazer: feito."
+        },
+        {
+          "type": "order",
+          "answer": "Temos falado todos os dias.",
+          "tr": "Llevamos un tiempo hablando todos los días."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "feito",
+              "hecho"
+            ],
+            [
+              "dito",
+              "dicho"
+            ],
+            [
+              "visto",
+              "visto"
+            ],
+            [
+              "aberto",
+              "abierto"
+            ],
+            [
+              "posto",
+              "puesto"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "He perdido la cartera.",
+          "answer": "Perdi a carteira.",
+          "accept": [
+            "{eu |}perdi a {minha |}carteira"
+          ],
+          "explain": "Hecho único: perdi, no «tenho perdido»."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Exprésalo como algo que se repite últimamente.",
+          "source": "Vou ao médico.",
+          "answer": "Tenho ido ao médico.",
+          "accept": [
+            "{ultimamente |}tenho ido ao médico{ ultimamente|}"
+          ],
+          "tr": "Últimamente estoy yendo al médico.",
+          "explain": "Participio de ir: ido."
+        },
+        {
+          "type": "listen",
+          "answer": "Não te tenho visto por aqui.",
+          "tr": "No te veo por aquí últimamente."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Já tinha saído",
+      "focus": "El mais-que-perfeito",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Tinha + participio: lo que ya había pasado antes de otro hecho pasado. Quando cheguei, ela já tinha saído. En registro formal: havia saído. Algunos verbos tienen doble participio: con ter se usa el regular (tinha pagado / pago, tinha entregado) y con ser o estar, el irregular (foi entregue, está aceso).",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Quando chegámos, o museu já ___ fechado. (ter)",
+          "answer": "tinha",
+          "tr": "Cuando llegamos, el museo ya había cerrado.",
+          "explain": "Tinha + participio."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ele nunca ___ o mar antes.",
+          "options": [
+            "tinha visto",
+            "tem visto",
+            "viu-se",
+            "via visto"
+          ],
+          "answer": "tinha visto",
+          "tr": "Nunca había visto el mar antes.",
+          "explain": "Anterior a otro momento del pasado."
+        },
+        {
+          "type": "choice",
+          "sentence": "As cartas foram ___ ontem.",
+          "options": [
+            "entregues",
+            "entregadas",
+            "entregado",
+            "entregar"
+          ],
+          "answer": "entregues",
+          "tr": "Las cartas fueron entregadas ayer.",
+          "explain": "Con ser, el participio irregular: entregue, entregues."
+        },
+        {
+          "type": "order",
+          "answer": "Descobri que alguém tinha mudado a fechadura.",
+          "tr": "Descubrí que alguien había cambiado la cerradura."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el participio.",
+          "sentence": "Já tínhamos ___ a verdade. (dizer)",
+          "answer": "dito",
+          "tr": "Ya habíamos dicho la verdad.",
+          "explain": "Dizer: dito."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a testemunha",
+              "el testigo"
+            ],
+            [
+              "o roubo",
+              "el robo"
+            ],
+            [
+              "fugir",
+              "huir"
+            ],
+            [
+              "a prova",
+              "la prueba"
+            ],
+            [
+              "o suspeito",
+              "el sospechoso"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Cuando llamé, ya habías salido.",
+          "answer": "Quando telefonei, já tinhas saído.",
+          "accept": [
+            "quando {telefonei|liguei|te liguei|te telefonei} {tu |}já tinhas saído"
+          ],
+          "explain": "Sair: saído, con tilde."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une los hechos con «quando» y «já».",
+          "source": "O ladrão fugiu. Depois a polícia chegou.",
+          "answer": "Quando a polícia chegou, o ladrão já tinha fugido.",
+          "accept": [
+            "o ladrão já tinha fugido quando a polícia chegou",
+            "quando a polícia chegou já o ladrão tinha fugido"
+          ],
+          "tr": "Cuando llegó la policía, el ladrón ya había huido.",
+          "explain": "Lo anterior, en mais-que-perfeito."
+        },
+        {
+          "type": "choice",
+          "sentence": "A luz estava ___ quando entrei.",
+          "options": [
+            "acesa",
+            "acendida",
+            "aceso",
+            "acender"
+          ],
+          "answer": "acesa",
+          "tr": "La luz estaba encendida cuando entré.",
+          "explain": "Con estar: aceso, acesa."
+        },
+        {
+          "type": "listen",
+          "answer": "Ninguém tinha reparado na janela partida.",
+          "tr": "Nadie se había fijado en la ventana rota."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Quero que venhas",
+      "focus": "El presente do conjuntivo",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Conjuntivo = subjuntivo. Se parte de eu en presente y se cambia la vocal: falo → fale, como → coma, faço → faça, digo → diga, tenho → tenha, venho → venha. Irregulares: ser (seja), estar (esteja), ir (vá), saber (saiba), dar (dê), haver (haja), querer (queira). Usos: quero que, espero que, é preciso que, talvez, oxalá, para que.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Quero que tu ___ comigo. (vir)",
+          "answer": "venhas",
+          "tr": "Quiero que vengas conmigo.",
+          "explain": "Venho → venha, venhas."
+        },
+        {
+          "type": "choice",
+          "sentence": "É preciso que vocês ___ a verdade.",
+          "options": [
+            "digam",
+            "dizem",
+            "dirão",
+            "digas"
+          ],
+          "answer": "digam",
+          "tr": "Es necesario que digáis la verdad.",
+          "explain": "Digo → diga, digam."
+        },
+        {
+          "type": "choice",
+          "sentence": "Talvez ela ___ em casa.",
+          "options": [
+            "esteja",
+            "está",
+            "estará a",
+            "estive"
+          ],
+          "answer": "esteja",
+          "tr": "Quizás esté en casa.",
+          "explain": "Talvez + conjuntivo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Espero que não ___ nada. (ser)",
+          "answer": "seja",
+          "tr": "Espero que no sea nada.",
+          "explain": "Ser: seja."
+        },
+        {
+          "type": "order",
+          "answer": "Oxalá não chova no domingo.",
+          "tr": "Ojalá no llueva el domingo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "é preciso que",
+              "es necesario que"
+            ],
+            [
+              "espero que",
+              "espero que"
+            ],
+            [
+              "talvez",
+              "quizás"
+            ],
+            [
+              "para que",
+              "para que"
+            ],
+            [
+              "antes que",
+              "antes de que"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Espero que tengas razón.",
+          "answer": "Espero que tenhas razão.",
+          "accept": [
+            "{eu |}espero que {tenhas|tenha} razão"
+          ],
+          "explain": "Tenho → tenha, tenhas."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Exprésalo como un deseo con «Quero que».",
+          "source": "Ele vai ao médico.",
+          "answer": "Quero que ele vá ao médico.",
+          "tr": "Quiero que vaya al médico.",
+          "explain": "Ir: vá, vás, vá, vamos, vão."
+        },
+        {
+          "type": "choice",
+          "sentence": "Fala mais alto para que todos ___.",
+          "options": [
+            "ouçam",
+            "ouvem",
+            "ouvirão",
+            "oiçam-se"
+          ],
+          "answer": "ouçam",
+          "tr": "Habla más alto para que todos oigan.",
+          "explain": "Ouço → ouça, ouçam."
+        },
+        {
+          "type": "listen",
+          "answer": "Duvido que ele saiba o caminho.",
+          "tr": "Dudo que sepa el camino."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Se eu fosse a ti…",
+      "focus": "Consejos e hipótesis",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Se eu fosse a ti (yo que tú) + condicional o imperfecto: se eu fosse a ti, falava com ela. Imperfeito do conjuntivo: se parte de eles en perfeito: falaram → falasse, fizeram → fizesse, foram → fosse, tiveram → tivesse. Una sola forma en -sse; no existe nuestra variante en -ra. Es para lo irreal o poco probable: se tivesse tempo, ia.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Se eu ___ a ti, ia ao médico.",
+          "options": [
+            "fosse",
+            "era",
+            "for",
+            "seria"
+          ],
+          "answer": "fosse",
+          "tr": "Yo que tú, iría al médico.",
+          "explain": "Se eu fosse a ti = si yo fuera tú."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Se eu ___ dinheiro, comprava uma casa no campo. (ter)",
+          "answer": "tivesse",
+          "tr": "Si tuviera dinero, compraría una casa en el campo.",
+          "explain": "Tiveram → tivesse."
+        },
+        {
+          "type": "choice",
+          "sentence": "Se ela ___ a verdade, ficava furiosa.",
+          "options": [
+            "soubesse",
+            "sabia",
+            "saberia",
+            "sabe"
+          ],
+          "answer": "soubesse",
+          "tr": "Si supiera la verdad, se pondría furiosa.",
+          "explain": "Souberam → soubesse."
+        },
+        {
+          "type": "choice",
+          "sentence": "___ falar com um advogado.",
+          "options": [
+            "Devias",
+            "Devesses",
+            "Deves-te",
+            "Dever"
+          ],
+          "answer": "Devias",
+          "tr": "Deberías hablar con un abogado.",
+          "explain": "Consejo: devias + infinitivo."
+        },
+        {
+          "type": "order",
+          "answer": "Se pudéssemos, ficávamos mais um dia.",
+          "tr": "Si pudiéramos, nos quedaríamos un día más."
+        },
+        {
+          "type": "translate",
+          "prompt": "Yo que tú, no diría nada.",
+          "answer": "Se eu fosse a ti, não dizia nada.",
+          "accept": [
+            "se {eu |}fosse a ti {eu |}não {dizia|diria} nada"
+          ],
+          "explain": "Imperfecto o condicional en la principal."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Se nós ___ cedo, evitávamos o trânsito. (sair)",
+          "answer": "saíssemos",
+          "tr": "Si saliéramos pronto, evitaríamos el tráfico.",
+          "explain": "Saíram → saíssemos."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Transforma en una hipótesis irreal.",
+          "source": "Não tenho tempo, por isso não vou.",
+          "answer": "Se tivesse tempo, ia.",
+          "accept": [
+            "se {eu |}tivesse tempo {eu |}{ia|iria}"
+          ],
+          "tr": "Si tuviera tiempo, iría.",
+          "explain": "La negación desaparece en la hipótesis."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o conselho",
+              "el consejo"
+            ],
+            [
+              "no teu lugar",
+              "en tu lugar"
+            ],
+            [
+              "devias",
+              "deberías"
+            ],
+            [
+              "mais vale",
+              "más vale"
+            ],
+            [
+              "por que não…?",
+              "¿por qué no…?"
+            ]
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Se eu fosse a ti, não assinava nada.",
+          "tr": "Yo que tú, no firmaría nada."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "O infinitivo pessoal",
+      "focus": "Para eu ver, para nós vermos",
+      "tags": [
+        "conj"
+      ],
+      "intro": "El portugués puede conjugar el infinitivo: falar, falares, falar, falarmos, falarem. Sirve cuando el infinitivo tiene sujeto propio, sobre todo tras una preposición: para nós falarmos, antes de eles chegarem, sem tu saberes, apesar de estarmos cansados. Donde el español necesita «que» + subjuntivo, el portugués se arregla con el infinitivo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "É melhor nós ___ cedo.",
+          "options": [
+            "sairmos",
+            "sair-nos",
+            "sairemos",
+            "saíssem"
+          ],
+          "answer": "sairmos",
+          "tr": "Es mejor que salgamos pronto.",
+          "explain": "Nós: infinitivo + -mos."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Trouxe o mapa para tu ___ o caminho. (ver)",
+          "answer": "veres",
+          "tr": "He traído el mapa para que veas el camino.",
+          "explain": "Tu: infinitivo + -es."
+        },
+        {
+          "type": "choice",
+          "sentence": "Saíram sem eu ___.",
+          "options": [
+            "saber",
+            "sei",
+            "souber que",
+            "saiba de"
+          ],
+          "answer": "saber",
+          "tr": "Se fueron sin que yo lo supiera.",
+          "explain": "Eu: la forma es igual que el infinitivo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Antes de eles ___, arrumámos a sala. (chegar)",
+          "answer": "chegarem",
+          "tr": "Antes de que llegaran, recogimos el salón.",
+          "explain": "Eles: infinitivo + -em."
+        },
+        {
+          "type": "order",
+          "answer": "É importante falares com os vizinhos.",
+          "tr": "Es importante que hables con los vecinos."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "para",
+              "para"
+            ],
+            [
+              "sem",
+              "sin"
+            ],
+            [
+              "até",
+              "hasta"
+            ],
+            [
+              "apesar de",
+              "a pesar de"
+            ],
+            [
+              "depois de",
+              "después de"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Es fácil que os equivoquéis.",
+          "answer": "É fácil vocês enganarem-se.",
+          "accept": [
+            "é fácil {vocês |}enganarem se"
+          ],
+          "explain": "É + adjetivo + infinitivo conjugado: enganarem-se."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Cambia «para que» + conjuntivo por «para» + infinitivo.",
+          "source": "Abri a janela para que tu ouças.",
+          "answer": "Abri a janela para tu ouvires.",
+          "accept": [
+            "abri a janela para {tu |}ouvires"
+          ],
+          "tr": "He abierto la ventana para que oigas.",
+          "explain": "Para + sujeto + infinitivo personal."
+        },
+        {
+          "type": "choice",
+          "sentence": "Apesar de ___ cansados, fomos trabalhar.",
+          "options": [
+            "estarmos",
+            "estar-nos",
+            "estivermos",
+            "estamos"
+          ],
+          "answer": "estarmos",
+          "tr": "A pesar de estar cansados, fuimos a trabajar.",
+          "explain": "Estar + -mos = estarmos."
+        },
+        {
+          "type": "listen",
+          "answer": "Ele pediu para esperarmos lá fora.",
+          "tr": "Pidió que esperáramos fuera."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: A aldeia da Luz",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Em 2002, os habitantes da aldeia da Luz, no Alentejo, mudaram de casa sem mudarem de vizinhos. A barragem do Alqueva ia submergir a terra onde tinham nascido, e o Estado construiu outra aldeia, a poucos quilómetros, com ruas parecidas e os mesmos nomes. Até o cemitério foi transferido. Alguns moradores dizem que ganharam conforto; outros nunca se habituaram. «As casas são melhores, mas eu tenho sonhado com a antiga», conta uma mulher de oitenta anos. Os mais novos, que mal se lembram da mudança, preferiam que se falasse do futuro: há terra para regar e barcos para turistas. Talvez as duas coisas possam caber no mesmo lugar.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Por qué se trasladó el pueblo?",
+          "options": [
+            "Porque un embalse iba a inundarlo",
+            "Porque hubo un incendio",
+            "Porque las casas eran viejas",
+            "Porque lo compró una empresa"
+          ],
+          "answer": "Porque un embalse iba a inundarlo",
+          "explain": "Barragem = presa, embalse."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo era el pueblo nuevo?",
+          "options": [
+            "Con calles parecidas y los mismos nombres",
+            "Muy moderno y distinto",
+            "Sin cementerio",
+            "Lejos, junto al mar"
+          ],
+          "answer": "Con calles parecidas y los mismos nombres"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Tenho sonhado com a antiga» significa que la mujer…",
+          "options": [
+            "Sueña a menudo con la casa antigua",
+            "Soñó una vez con ella",
+            "Soñará con ella",
+            "No la recuerda"
+          ],
+          "answer": "Sueña a menudo con la casa antigua",
+          "explain": "Perfeito composto: algo que se repite."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué preferirían los jóvenes?",
+          "options": [
+            "Que se hablara del futuro",
+            "Volver al pueblo antiguo",
+            "Vivir en la ciudad",
+            "Que no vinieran turistas"
+          ],
+          "answer": "Que se hablara del futuro"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Con qué tono termina el texto?",
+          "options": [
+            "Prudente: quizá quepan las dos cosas",
+            "Pesimista: todo se ha perdido",
+            "Irónico",
+            "De denuncia"
+          ],
+          "answer": "Prudente: quizá quepan las dos cosas"
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Mudaram de casa sem ___ de vizinhos. (mudar, eles)",
+          "answer": "mudarem",
+          "tr": "Cambiaron de casa sin cambiar de vecinos.",
+          "explain": "Infinitivo personal de eles: -em."
+        }
+      ]
+    }
+  ]
+}

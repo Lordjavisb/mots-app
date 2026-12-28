@@ -1,0 +1,796 @@
+{
+  "id": "pt-a2-u1",
+  "lang": "pt",
+  "level": "A2",
+  "title": "Vida diaria y trabajo",
+  "description": "La rutina, la oficina, los planes, el pasado reciente, los mensajes y la compra.",
+  "region": "Porto",
+  "theme": "vignes",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "A rotina da manhã",
+      "focus": "Verbos reflexivos y posición del pronombre",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Levantar-se: levanto-me, levantas-te, levanta-se, levantamo-nos, levantam-se. Con nós cae la -s: levantamo-nos. El pronombre va detrás del verbo, pero pasa delante después de não, já, também, sempre, que o una palabra interrogativa: não me levanto cedo.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eu ___ às sete. (levantar-se)",
+          "answer": "levanto-me",
+          "tr": "Me levanto a las siete.",
+          "explain": "En afirmativa, el pronombre va detrás con guion."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ao domingo não ___ cedo.",
+          "options": [
+            "me levanto",
+            "levanto-me",
+            "me levantar",
+            "levanto me a"
+          ],
+          "answer": "me levanto",
+          "tr": "Los domingos no me levanto temprano.",
+          "explain": "Não atrae el pronombre delante del verbo."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Nós ___ tarde. (deitar-se)",
+          "answer": "deitamo-nos",
+          "tr": "Nos acostamos tarde.",
+          "explain": "Con nós desaparece la -s: deitamos + nos = deitamo-nos."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "acordar",
+              "despertarse"
+            ],
+            [
+              "vestir-se",
+              "vestirse"
+            ],
+            [
+              "tomar banho",
+              "ducharse"
+            ],
+            [
+              "o pequeno-almoço",
+              "el desayuno"
+            ],
+            [
+              "deitar-se",
+              "acostarse"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Também me levanto cedo durante a semana.",
+          "tr": "También me levanto temprano entre semana."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿A qué hora te acuestas?",
+          "answer": "A que horas te deitas?",
+          "accept": [
+            "a que horas {é que |}{tu |}te deitas"
+          ],
+          "explain": "Tras una interrogativa, el pronombre va delante: te deitas."
+        },
+        {
+          "type": "choice",
+          "sentence": "Ela ___ depressa.",
+          "options": [
+            "veste-se",
+            "se veste",
+            "veste-lhe",
+            "vestir-se"
+          ],
+          "answer": "veste-se",
+          "tr": "Se viste deprisa.",
+          "explain": "Afirmativa sin nada delante: veste-se."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pon la frase en negativo.",
+          "source": "Ele senta-se à janela.",
+          "answer": "Ele não se senta à janela.",
+          "tr": "No se sienta junto a la ventana.",
+          "explain": "Al negar, se pasa delante."
+        },
+        {
+          "type": "choice",
+          "sentence": "Tomo o ___ às oito.",
+          "options": [
+            "pequeno-almoço",
+            "almoço",
+            "lanche",
+            "jantar"
+          ],
+          "answer": "pequeno-almoço",
+          "tr": "Desayuno a las ocho.",
+          "explain": "Desayuno = pequeno-almoço; almoço es la comida; lanche, la merienda; jantar, la cena."
+        },
+        {
+          "type": "listen",
+          "answer": "Levanto-me sempre às sete.",
+          "tr": "Me levanto siempre a las siete."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "No escritório",
+      "focus": "Estar a + infinitivo y verbos irregulares",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Lo que ocurre ahora se dice con estar a + infinitivo: estou a trabalhar. Fazer: faço, fazes, faz, fazemos, fazem. Dizer: digo, dizes, diz. Trazer: trago, trazes, traz. Saber: sei, sabes, sabe. Ver: vejo, vês, vê, vemos, veem. Vir: venho, vens, vem, vimos, vêm.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "O chefe está ___ ao telefone.",
+          "options": [
+            "a falar",
+            "falando em",
+            "de falar",
+            "falar"
+          ],
+          "answer": "a falar",
+          "tr": "El jefe está hablando por teléfono.",
+          "explain": "En Portugal: estar a + infinitivo. En Brasil: está falando."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eu não ___ a resposta. (saber)",
+          "answer": "sei",
+          "tr": "No sé la respuesta.",
+          "explain": "Saber es irregular: eu sei."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eu ___ o relatório hoje. (fazer)",
+          "answer": "faço",
+          "tr": "Hago el informe hoy.",
+          "explain": "Fazer: eu faço."
+        },
+        {
+          "type": "choice",
+          "sentence": "Eles ___ do Porto de comboio.",
+          "options": [
+            "vêm",
+            "vem",
+            "veem",
+            "vêem-se"
+          ],
+          "answer": "vêm",
+          "tr": "Vienen de Oporto en tren.",
+          "explain": "Vir: ele vem, eles vêm. Ver: ele vê, eles veem."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o escritório",
+              "la oficina"
+            ],
+            [
+              "a reunião",
+              "la reunión"
+            ],
+            [
+              "o relatório",
+              "el informe"
+            ],
+            [
+              "o colega",
+              "el compañero"
+            ],
+            [
+              "a chave",
+              "la llave"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "Estoy escribiendo un mensaje.",
+          "answer": "Estou a escrever uma mensagem.",
+          "accept": [
+            "{eu |}estou a escrever uma mensagem"
+          ],
+          "explain": "Estar a + infinitivo."
+        },
+        {
+          "type": "order",
+          "answer": "Amanhã trago o contrato assinado.",
+          "tr": "Mañana traigo el contrato firmado."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Exprésalo como algo que ocurre ahora.",
+          "source": "A Ana prepara a reunião.",
+          "answer": "A Ana está a preparar a reunião.",
+          "tr": "Ana está preparando la reunión.",
+          "explain": "Está a + infinitivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "O que é que tu ___?",
+          "options": [
+            "dizes",
+            "diz",
+            "digo",
+            "dizeis"
+          ],
+          "answer": "dizes",
+          "tr": "¿Qué dices?",
+          "explain": "Dizer con tu: dizes."
+        },
+        {
+          "type": "listen",
+          "answer": "Não sei onde está a chave.",
+          "tr": "No sé dónde está la llave."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Planos e encontros",
+      "focus": "El futuro con ir + infinitivo",
+      "tags": [
+        "conj"
+      ],
+      "intro": "El futuro cotidiano se forma con ir + infinitivo, sin a: vou telefonar, vamos viajar. Quedar con alguien = combinar ou encontrar-se com; encontramo-nos às oito. Falso amigo: ficar es quedarse o estar situado. Daqui a dois dias = dentro de dos días. Na próxima semana, na segunda que vem.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Amanhã ___ telefonar ao cliente.",
+          "options": [
+            "vou",
+            "vou a",
+            "vou-me",
+            "fui"
+          ],
+          "answer": "vou",
+          "tr": "Mañana voy a llamar al cliente.",
+          "explain": "Ir + infinitivo, sin preposición."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Nós ___ jantar fora no sábado. (ir)",
+          "answer": "vamos",
+          "tr": "Vamos a cenar fuera el sábado.",
+          "explain": "Vamos jantar, sin a."
+        },
+        {
+          "type": "translate",
+          "prompt": "Voy a comprar los billetes mañana.",
+          "answer": "Vou comprar os bilhetes amanhã.",
+          "accept": [
+            "{amanhã vou comprar os bilhetes|{eu |}vou comprar os bilhetes amanhã}"
+          ],
+          "explain": "Sin a entre ir y el infinitivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Encontramo-nos ___ duas horas.",
+          "options": [
+            "daqui a",
+            "dentro a",
+            "há",
+            "faz"
+          ],
+          "answer": "daqui a",
+          "tr": "Nos vemos dentro de dos horas.",
+          "explain": "Daqui a + tiempo = dentro de. Há duas horas = hace dos horas."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "combinar",
+              "quedar, acordar"
+            ],
+            [
+              "o encontro",
+              "la cita"
+            ],
+            [
+              "adiar",
+              "aplazar"
+            ],
+            [
+              "desmarcar",
+              "cancelar"
+            ],
+            [
+              "na próxima semana",
+              "la semana que viene"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Vamos encontrar-nos à porta do cinema.",
+          "tr": "Vamos a encontrarnos en la puerta del cine."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al futuro con «ir».",
+          "source": "Eles compram uma casa.",
+          "answer": "Eles vão comprar uma casa.",
+          "tr": "Van a comprar una casa.",
+          "explain": "Vão + infinitivo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Podes na ___ que vem?",
+          "options": [
+            "segunda",
+            "segunda feira",
+            "lunes",
+            "segundo"
+          ],
+          "answer": "segunda",
+          "tr": "¿Puedes el lunes que viene?",
+          "explain": "Hablando se omite -feira: na segunda."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "A que horas é que tu ___ sair? (ir)",
+          "answer": "vais",
+          "tr": "¿A qué hora vas a salir?",
+          "explain": "Tu vais."
+        },
+        {
+          "type": "listen",
+          "answer": "Vou adiar a reunião para sexta.",
+          "tr": "Voy a aplazar la reunión al viernes."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Contar o dia",
+      "focus": "El pretérito perfeito simples",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Un solo pasado para las acciones terminadas, también las de hoy: hoje falei com ela (hoy he hablado con ella). -ar: falei, falaste, falou, falámos, falaram. -er: comi, comeste, comeu, comemos, comeram. -ir: abri, abriste, abriu, abrimos, abriram. Ser e ir comparten formas: fui, foste, foi, fomos, foram. Ter: tive, teve. Fazer: fiz, fez. Estar: estive, esteve.",
+      "exercises": [
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Ontem eu ___ com o chefe. (falar)",
+          "answer": "falei",
+          "tr": "Ayer hablé con el jefe.",
+          "explain": "-ar con eu: -ei."
+        },
+        {
+          "type": "choice",
+          "sentence": "Hoje de manhã ___ um café.",
+          "options": [
+            "bebi",
+            "tenho bebido",
+            "bebia",
+            "bebei"
+          ],
+          "answer": "bebi",
+          "tr": "Esta mañana he bebido un café.",
+          "explain": "«He bebido» se traduce por el pasado simple. Tenho bebido significa «llevo un tiempo bebiendo»."
+        },
+        {
+          "type": "gap",
+          "prompt": "Conjuga el verbo entre paréntesis.",
+          "sentence": "Eles ___ às dez. (sair)",
+          "answer": "saíram",
+          "tr": "Salieron a las diez.",
+          "explain": "-ir con eles: -iram; aquí lleva tilde: saíram."
+        },
+        {
+          "type": "choice",
+          "sentence": "No sábado nós ___ ao Porto.",
+          "options": [
+            "fomos",
+            "éramos",
+            "foram",
+            "vamos"
+          ],
+          "answer": "fomos",
+          "tr": "El sábado fuimos a Oporto.",
+          "explain": "Ir: nós fomos."
+        },
+        {
+          "type": "order",
+          "answer": "Ontem não tive tempo para almoçar.",
+          "tr": "Ayer no tuve tiempo para comer."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ontem",
+              "ayer"
+            ],
+            [
+              "anteontem",
+              "anteayer"
+            ],
+            [
+              "na semana passada",
+              "la semana pasada"
+            ],
+            [
+              "há dois dias",
+              "hace dos días"
+            ],
+            [
+              "já",
+              "ya"
+            ]
+          ]
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Qué has hecho hoy?",
+          "answer": "O que fizeste hoje?",
+          "accept": [
+            "{o que|que} {é que |}{tu |}fizeste hoje"
+          ],
+          "explain": "Fazer: fiz, fizeste, fez, fizemos, fizeram."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al pasado.",
+          "source": "Ela faz o jantar.",
+          "answer": "Ela fez o jantar.",
+          "tr": "Hizo la cena.",
+          "explain": "Fazer: ela fez."
+        },
+        {
+          "type": "choice",
+          "sentence": "Quem ___ o relatório?",
+          "options": [
+            "escreveu",
+            "escrevi",
+            "escrevou",
+            "escreve-se"
+          ],
+          "answer": "escreveu",
+          "tr": "¿Quién escribió el informe?",
+          "explain": "-er con quem (tercera persona): -eu."
+        },
+        {
+          "type": "listen",
+          "answer": "Hoje falei com a tua irmã.",
+          "tr": "Hoy he hablado con tu hermana."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Telefonemas e mensagens",
+      "focus": "O, a, os, as y lhe",
+      "intro": "Complemento directo: o, a, os, as. Tras -r, -s, -z cae la consonante y se usa lo, la: vou comprá-lo, fi-lo. Tras sonido nasal (-m, -ão): no, na: compram-no. Complemento indirecto: me, te, lhe, nos, lhes. Trato formal en un mensaje: Exmo. Senhor, Caro Rui, Com os melhores cumprimentos.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "O livro? Comprei-___ ontem.",
+          "options": [
+            "o",
+            "lhe",
+            "lo",
+            "no"
+          ],
+          "answer": "o",
+          "tr": "¿El libro? Lo compré ayer.",
+          "explain": "Complemento directo masculino tras vocal: -o."
+        },
+        {
+          "type": "choice",
+          "sentence": "Vou telefonar à Ana. Vou telefonar-___.",
+          "options": [
+            "lhe",
+            "a",
+            "la",
+            "na"
+          ],
+          "answer": "lhe",
+          "tr": "Voy a llamar a Ana. Voy a llamarla.",
+          "explain": "Telefonar a alguém es indirecto: lhe, sea hombre o mujer."
+        },
+        {
+          "type": "gap",
+          "prompt": "Une el infinitivo y el pronombre.",
+          "sentence": "A carta? Vou ___ agora. (escrever + a)",
+          "answer": "escrevê-la",
+          "tr": "¿La carta? Voy a escribirla ahora.",
+          "explain": "Cae la -r, la vocal lleva acento y el pronombre pasa a la."
+        },
+        {
+          "type": "choice",
+          "sentence": "Os documentos? Eles enviam-___ hoje.",
+          "options": [
+            "nos",
+            "os",
+            "los",
+            "lhes"
+          ],
+          "answer": "nos",
+          "tr": "¿Los documentos? Los envían hoy.",
+          "explain": "Tras -m: -nos (no confundir con el nos de «nosotros»)."
+        },
+        {
+          "type": "order",
+          "answer": "Não lhe disse a verdade.",
+          "tr": "No le dije la verdad."
+        },
+        {
+          "type": "translate",
+          "prompt": "Te llamo mañana.",
+          "answer": "Ligo-te amanhã.",
+          "accept": [
+            "{ligo te amanhã|telefono te amanhã|amanhã ligo te|amanhã telefono te}"
+          ],
+          "explain": "Ligar o telefonar a alguém: ligo-te."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "estou?",
+              "¿diga?"
+            ],
+            [
+              "o recado",
+              "el recado"
+            ],
+            [
+              "desligar",
+              "colgar"
+            ],
+            [
+              "o número",
+              "el número"
+            ],
+            [
+              "a chamada",
+              "la llamada"
+            ]
+          ]
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye el complemento por un pronombre.",
+          "source": "Vi a Marta no café.",
+          "answer": "Vi-a no café.",
+          "tr": "La vi en el café.",
+          "explain": "A Marta, complemento directo femenino: -a."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo cierras un correo formal?",
+          "options": [
+            "Com os melhores cumprimentos",
+            "Beijinhos",
+            "Até logo",
+            "Um abraço"
+          ],
+          "answer": "Com os melhores cumprimentos",
+          "explain": "Beijinhos y um abraço son para amigos o familia."
+        },
+        {
+          "type": "listen",
+          "answer": "Podes deixar-lhe um recado?",
+          "tr": "¿Puedes dejarle un recado?"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "As compras",
+      "focus": "Plurales, cantidades y todo / tudo",
+      "intro": "Los nombres en -ão tienen tres plurales: -ões (limão, limões), -ães (pão, pães), -ãos (mão, mãos). En -l: hotel, hotéis; em -m: homem, homens. Tudo = todo, sin nombre detrás; todo, toda, todos, todas acompañan a un nombre: todo o dia. Um quilo de, uma garrafa de, um pacote de, meia dúzia de ovos.",
+      "exercises": [
+        {
+          "type": "choice",
+          "sentence": "Queria dois ___, se faz favor.",
+          "options": [
+            "pães",
+            "pãos",
+            "pões",
+            "pãoes"
+          ],
+          "answer": "pães",
+          "tr": "Quería dos panes, por favor.",
+          "explain": "Pão, pães es uno de los pocos plurales en -ães."
+        },
+        {
+          "type": "gap",
+          "prompt": "Escribe el plural.",
+          "sentence": "Um limão, dois ___.",
+          "answer": "limões",
+          "tr": "Un limón, dos limones.",
+          "explain": "El plural más frecuente de -ão es -ões."
+        },
+        {
+          "type": "choice",
+          "sentence": "É ___? — Sim, é só isto.",
+          "options": [
+            "tudo",
+            "todo",
+            "toda",
+            "todos"
+          ],
+          "answer": "tudo",
+          "tr": "¿Es todo? — Sí, solo esto.",
+          "explain": "Sin nombre: tudo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a garrafa",
+              "la botella"
+            ],
+            [
+              "o quilo",
+              "el kilo"
+            ],
+            [
+              "a fatia",
+              "la loncha"
+            ],
+            [
+              "o saco",
+              "la bolsa"
+            ],
+            [
+              "o talho",
+              "la carnicería"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Trabalho todos os dias menos ao domingo.",
+          "tr": "Trabajo todos los días menos los domingos."
+        },
+        {
+          "type": "translate",
+          "prompt": "Quería medio kilo de tomates.",
+          "answer": "Queria meio quilo de tomates.",
+          "accept": [
+            "{queria|quero} meio quilo de {tomates|tomate}"
+          ],
+          "explain": "Meio quilo, sin artículo."
+        },
+        {
+          "type": "choice",
+          "sentence": "Os ___ estão fechados na segunda.",
+          "options": [
+            "museus",
+            "museos",
+            "museuns",
+            "museis"
+          ],
+          "answer": "museus",
+          "tr": "Los museos cierran el lunes.",
+          "explain": "Los acabados en vocal añaden -s: museu, museus."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al plural.",
+          "source": "O jornal está na mesa.",
+          "answer": "Os jornais estão na mesa.",
+          "tr": "Los periódicos están en la mesa.",
+          "explain": "-al pasa a -ais: jornal, jornais."
+        },
+        {
+          "type": "choice",
+          "sentence": "Bebi a água ___.",
+          "options": [
+            "toda",
+            "tudo",
+            "todo",
+            "todas"
+          ],
+          "answer": "toda",
+          "tr": "Me bebí toda el agua.",
+          "explain": "Acompaña a a água, femenino: toda."
+        },
+        {
+          "type": "listen",
+          "answer": "Queria uma dúzia de ovos.",
+          "tr": "Quería una docena de huevos."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: Um emprego novo",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+      "passage": "Na segunda-feira passada, a Joana começou a trabalhar numa editora do Porto. Levantou-se às seis e meia, porque não queria chegar atrasada. No escritório, uma colega mostrou-lhe a mesa e explicou-lhe o programa de computador. Ao almoço, comeram juntas numa tasca perto da Ribeira. À tarde, a Joana teve a primeira reunião e não percebeu tudo, mas ninguém se zangou. Saiu às sete, cansada e contente. Na próxima semana vai fazer o primeiro relatório sozinha.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cuándo empezó a trabajar Joana?",
+          "options": [
+            "El lunes pasado",
+            "El martes pasado",
+            "Hoy",
+            "La semana que viene"
+          ],
+          "answer": "El lunes pasado"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué se levantó temprano?",
+          "options": [
+            "No quería llegar tarde",
+            "Vive lejos del Porto",
+            "Tenía una reunión a las siete",
+            "No podía dormir"
+          ],
+          "answer": "No quería llegar tarde",
+          "explain": "Atrasada = con retraso."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Quién le explicó el programa?",
+          "options": [
+            "Una compañera",
+            "Su jefe",
+            "Nadie",
+            "Un cliente"
+          ],
+          "answer": "Una compañera"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo fue la reunión?",
+          "options": [
+            "No lo entendió todo, pero nadie se enfadó",
+            "Fue muy corta",
+            "La cancelaron",
+            "Alguien se enfadó con ella"
+          ],
+          "answer": "No lo entendió todo, pero nadie se enfadó",
+          "explain": "Falso amigo: perceber = entender. Zangar-se = enfadarse."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué va a hacer la semana que viene?",
+          "options": [
+            "Su primer informe, sola",
+            "Buscar otro trabajo",
+            "Un viaje",
+            "Una entrevista"
+          ],
+          "answer": "Su primer informe, sola"
+        },
+        {
+          "type": "gap",
+          "prompt": "Completa el hueco.",
+          "sentence": "Uma colega explicou-___ o programa.",
+          "answer": "lhe",
+          "tr": "Una compañera le explicó el programa.",
+          "explain": "Explicar algo a alguém: complemento indirecto, lhe."
+        }
+      ]
+    }
+  ]
+}

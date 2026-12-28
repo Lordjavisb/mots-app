@@ -1,0 +1,963 @@
+{
+  "id": "pt-c5-postal",
+  "lang": "pt",
+  "level": "C1",
+  "district": "baixa",
+  "role": "detective",
+  "title": "O último postal",
+  "premise": "La Fundação Avelar amenaza con demandar a la Gazeta si vuelve a mencionar el nombre de Baltazar Pinho, el reportero enterrado en 1989 en el cementerio de los Prazeres. Demasiado celo para un muerto. Tienes cuatro postales, una mesa que fue suya y una sospecha que nadie en la redacción quiere decir en voz alta. Amélia acepta el encargo sin cobrar. Nunca lo había hecho.",
+  "grammarTags": [
+    "mesoclise",
+    "rumor",
+    "conjuntivo",
+    "discurso-indireto"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s10",
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Agência Valadares e Gazeta das Colinas",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué frases se publican?",
+    "factsHelp": "Toca para incluir o quitar. Hay un hombre vivo que ha pagado por seguir muerto.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "henrique": {
+      "name": "Henrique Sarmento",
+      "role": "Director de la Gazeta",
+      "register": "vous",
+      "voice": {
+        "rate": 0.88,
+        "pitch": 0.88,
+        "voice": 1
+      }
+    },
+    "conceicao": {
+      "name": "Conceição Lemos",
+      "role": "Hermana de Vítor Lemos",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "matilde": {
+      "name": "Matilde Rosa",
+      "role": "Archivera",
+      "register": "vous",
+      "voice": {
+        "rate": 1.02,
+        "pitch": 1.06,
+        "voice": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Agência Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Una carta con membrete, papel grueso y tres firmas. Amélia la ha leído dos veces y la sostiene por una esquina.",
+      "chapter": {
+        "title": "Dia 1 · Terça-feira",
+        "text": "Un muerto con abogados."
+      },
+      "doc": {
+        "type": "Carta registada da Fundação Avelar",
+        "text": "Exmos. Senhores,\nTendo chegado ao nosso conhecimento que essa redação prepara um artigo sobre a morte do senhor Baltazar Pinho, vimos por este meio adverti-los de que qualquer alusão à empresa Âncora Dourada, extinta em 1990, será objeto de procedimento judicial.\nO falecido, cuja memória nos cumpre preservar, foi vítima de um infeliz acidente.\nCaso persistam, ver-nos-emos obrigados a agir em conformidade.\nCom os melhores cumprimentos"
+      },
+      "highlights": [
+        {
+          "text": "qualquer alusão à empresa Âncora Dourada, extinta em 1990",
+          "clue": "ancora"
+        },
+        {
+          "text": "ver-nos-emos obrigados a agir em conformidade",
+          "clue": "ameaca"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que a carta revela sem querer?",
+        "answer": "Que há uma ligação entre o Baltazar e a Âncora Dourada",
+        "options": [
+          "Que há uma ligação entre o Baltazar e a Âncora Dourada",
+          "Que a Fundação pagou o funeral do Baltazar",
+          "Que a Gazeta já publicou o artigo"
+        ],
+        "hint": "¿Quién había hablado de la Âncora Dourada antes que ellos?",
+        "explain": "El artículo iba a tratar de Baltazar. Es la carta la que nombra la empresa: si no hubiera relación, no haría falta prohibirla.",
+        "onFail": "Amélia deja la carta sobre la mesa: «Ninguém lhes perguntou pela Âncora. Agora pergunto eu.»",
+        "tags": [
+          "registo-formal"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Gabinete do diretor da Gazeta",
+      "kind": "dialogue",
+      "art": "lx-gabinete",
+      "intro": "Henrique Sarmento dirige el diario desde hace treinta y ocho años. Cierra la puerta, baja la persiana y no se sienta.",
+      "lines": [
+        {
+          "who": "henrique",
+          "fr": "O Baltazar era o melhor de todos nós. Escrevia à noite e dormia de dia, como os morcegos."
+        },
+        {
+          "who": "henrique",
+          "fr": "Andava a investigar uma empresa de camiões. Dir-se-ia que não era grande assunto. Pois bem: apareceu no rio a 19 de novembro de 1989."
+        },
+        {
+          "who": "henrique",
+          "fr": "Fui eu que reconheci o corpo. Trazia o casaco dele. Não me peça que volte a esse dia."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa con el pronombre en su sitio.",
+        "sentence": "___ que não era grande assunto.",
+        "answer": "Dir-se-ia",
+        "tr": "Se diría que no era gran cosa.",
+        "hint": "Condicional sin nada delante que atraiga el pronombre.",
+        "explain": "Mesóclisis: el pronombre se mete entre la raíz y la terminación, «dir-se-ia». Henrique habla así desde siempre.",
+        "onFail": "Henrique carraspea y lo repite, por costumbre de corregir: «Dir-se-ia.»",
+        "tags": [
+          "mesoclise"
+        ],
+        "options": [
+          "Dir-se-ia",
+          "Diria-se",
+          "Se diria",
+          "Dir-ia-se"
+        ],
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Arquivo Municipal",
+      "kind": "dialogue",
+      "art": "lx-arquivo",
+      "intro": "Un sótano de estanterías móviles. Matilde Rosa empuja un volante y se abre un pasillo de cajas grises.",
+      "lines": [
+        {
+          "who": "matilde",
+          "fr": "Novembro de 1989. O mundo inteiro olhava para Berlim. Ninguém olhava para o Tejo."
+        },
+        {
+          "who": "matilde",
+          "fr": "O processo está incompleto. Alguém terá retirado duas folhas: veja a numeração."
+        },
+        {
+          "who": "matilde",
+          "fr": "Seja como for, sobrou o que ninguém se lembra de roubar: os anexos."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Quem consultou esta caixa antes de nós?",
+          "answer": "Um advogado, em 1990, e uma senhora chamada Conceição Lemos, todos os anos.",
+          "clue": "conceicao"
+        },
+        {
+          "ask": "O que há sobre a Âncora Dourada?",
+          "answer": "A escritura. Sócios: Rodrigo Avelar, pai do atual, e um tal Ernesto Moura.",
+          "clue": "socios"
+        },
+        {
+          "ask": "Houve mais desaparecidos nessa semana?",
+          "answer": "Um motorista, Vítor Lemos. A participação foi arquivada em nove dias.",
+          "clue": "motorista"
+        },
+        {
+          "ask": "Há fotografias do corpo?",
+          "answer": "Havia. São as duas folhas que faltam.",
+          "clue": "folhas"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "choice",
+        "prompt": "O que significa «Alguém terá retirado duas folhas»?",
+        "answer": "Que ela supõe que as retiraram, sem o poder provar",
+        "options": [
+          "Que ela supõe que as retiraram, sem o poder provar",
+          "Que alguém vai retirá-las em breve, e ela sabe quem",
+          "Que ela própria as retirou há muitos anos"
+        ],
+        "hint": "No es un futuro.",
+        "explain": "Futuro composto de suposición: «terá retirado» = habrá retirado, seguramente. Matilde deduce por la numeración.",
+        "onFail": "Matilde pasa las hojas: 41, 42, 45. «Terá sido alguém com tempo.»",
+        "tags": [
+          "rumor"
+        ],
+        "next": "s4"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "caixa",
+            "word": [
+              "a caixa de 1989",
+              "la caja de 1989"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Cheira a pó e a humidade. As folhas saltam do 42 para o 45.",
+                "tr": "Huele a polvo y a humedad. Las hojas saltan de la 42 a la 45.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "volante",
+            "word": [
+              "o volante da estante",
+              "el volante de la estantería"
+            ],
+            "acts": [
+              {
+                "v": "Rodar",
+                "es": "Girar",
+                "fr": "A estante desliza sem ruído, como um elevador deitado.",
+                "tr": "La estantería se desliza sin ruido, como un ascensor tumbado."
+              }
+            ]
+          },
+          {
+            "id": "lampada",
+            "word": [
+              "o candeeiro",
+              "la lámpara"
+            ],
+            "acts": [
+              {
+                "v": "Acender",
+                "es": "Encender",
+                "fr": "Uma luz amarela, só para esta mesa.",
+                "tr": "Una luz amarilla, solo para esta mesa."
+              }
+            ]
+          },
+          {
+            "id": "luvas",
+            "word": [
+              "as luvas brancas",
+              "los guantes blancos"
+            ],
+            "acts": [
+              {
+                "v": "Calçar",
+                "es": "Ponerse",
+                "fr": "Ficam-te grandes.",
+                "tr": "Te quedan grandes."
+              }
+            ]
+          },
+          {
+            "id": "jornal",
+            "word": [
+              "o jornal encadernado",
+              "el periódico encuadernado"
+            ],
+            "acts": [
+              {
+                "v": "Folhear",
+                "es": "Hojear",
+                "fr": "«Jornalista da Gazeta afogado no Tejo.» Assina H. Sarmento.",
+                "tr": "«Periodista de la Gazeta ahogado en el Tajo.» Firma H. Sarmento."
+              }
+            ]
+          },
+          {
+            "id": "registo",
+            "word": [
+              "o livro de consultas",
+              "el libro de consultas"
+            ],
+            "acts": [
+              {
+                "v": "Ler",
+                "es": "Leer",
+                "fr": "Conceição Lemos, todos os novembros. A última vez, há um mês.",
+                "tr": "Conceição Lemos, todos los noviembres. La última vez, hace un mes."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Arquivo Municipal",
+      "kind": "document",
+      "art": "lx-arquivo",
+      "intro": "Dos papeles que nadie había puesto uno al lado del otro.",
+      "doc": {
+        "type": "Auto de reconhecimento, 19 de novembro de 1989",
+        "text": "O cadáver é do sexo masculino e aparenta quarenta anos. Tem um metro e setenta de altura. Apresenta uma tatuagem de um camião no antebraço direito. Vestia um casaco em cujo bolso se encontrava a carteira profissional de Baltazar Pinho. Foi reconhecido por Henrique Sarmento, colega de trabalho."
+      },
+      "doc2": {
+        "type": "Ficha militar de Baltazar Pinho, 1969",
+        "text": "Nascido em Tavira, a 4 de março de 1949.\nAltura: um metro e oitenta e seis.\nSinais particulares: nenhum.\nAptidões: fotografia, línguas."
+      },
+      "highlights": [
+        {
+          "text": "uma tatuagem de um camião no antebraço direito",
+          "clue": "tatuagem"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase del acta hace imposible que el muerto sea Baltazar?",
+        "answer": "Tem um metro e setenta de altura.",
+        "hint": "Busca un dato que no pueda cambiar entre los veinte y los cuarenta años.",
+        "explain": "Baltazar medía 1,86. Un tatuaje se puede hacer después de 1969; perder dieciséis centímetros, no. El abrigo solo prueba de quién era el abrigo.",
+        "onFail": "Matilde saca una regla del bolsillo y no dice nada.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "altura",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Cemitério dos Prazeres",
+      "kind": "dialogue",
+      "art": "lx-cemiterio",
+      "intro": "Cipreses, calles de panteones con visillos y, al fondo, el puente. Ante la tumba de Baltazar Pinho hay una mujer cambiando el agua de las flores.",
+      "chapter": {
+        "title": "Dia 2 · Quarta-feira",
+        "text": "Flores para otro."
+      },
+      "lines": [
+        {
+          "who": "conceicao",
+          "fr": "Venho cá todos os meses. Sei muito bem quem aqui está, e não é quem diz a pedra."
+        },
+        {
+          "who": "conceicao",
+          "fr": "O meu irmão conduzia camiões para a Âncora. Uma noite telefonou-me: «São, o que levamos não é material de construção.»"
+        },
+        {
+          "who": "conceicao",
+          "fr": "Disse-me que ia contar tudo a um jornalista. Emprestaram-lhe um casaco, porque chovia."
+        },
+        {
+          "who": "conceicao",
+          "fr": "Em novembro de 1990 recebi um postal do Rio de Janeiro. Não vinha assinado. Dizia só: «Perdoe-me. Um dia direi o nome dele.»"
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale por qué nunca lo denunció.",
+        "tiles": [
+          "Porque",
+          "é",
+          "que",
+          "nunca",
+          "contou",
+          "isto",
+          "à",
+          "polícia",
+          "?",
+          "quem",
+          "sempre"
+        ],
+        "answer": "Porque é que nunca contou isto à polícia?",
+        "reply": {
+          "who": "conceicao",
+          "fr": "Contei. Três vezes. Da terceira, um senhor muito educado, da Fundação, ofereceu-me uma casa. Não aceitei. Dias depois arderam-me as cortinas. Tinha dois filhos pequenos. Calei-me."
+        },
+        "wrong": [
+          {
+            "match": "Porque é que sempre contou isto à polícia?",
+            "fr": "Sempre? Contei três vezes, e chegou."
+          },
+          {
+            "match": "Porque é quem nunca contou isto à polícia?",
+            "fr": "Não o percebo. Fale mais devagar, que eu já não ouço bem."
+          }
+        ],
+        "hint": "«Porque é que nunca…» + pasado.",
+        "explain": "«Porque é que» refuerza la pregunta. Con «nunca» delante del verbo no hace falta «não».",
+        "onFail": "Conceição termina de colocar las flores. Vuelves a preguntar, más bajo.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "silencio",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "A tua mesa, na Gazeta",
+      "kind": "task",
+      "art": "lx-redacao",
+      "intro": "Es de noche. Pones las cuatro postales en fila sobre la mesa que fue de Baltazar y las lees seguidas, por fin, como un solo texto.",
+      "gate": {
+        "type": "game",
+        "prompt": "Ordena las letras y completa lo que dicen las cuatro postales juntas.",
+        "game": {
+          "kind": "cifra",
+          "title": "Os postais de Baltazar",
+          "text": "Conta os {0}. O painel é {1}. Perguntem pelo {2}. Eu não {3}: outro morreu com o meu {4}.",
+          "words": [
+            [
+              "azulejos",
+              "azulejos"
+            ],
+            [
+              "falso",
+              "falso"
+            ],
+            [
+              "motorista",
+              "chófer"
+            ],
+            [
+              "morri",
+              "morí"
+            ],
+            [
+              "casaco",
+              "abrigo"
+            ]
+          ]
+        },
+        "explain": "Leídas de una en una eran acertijos. Juntas, una confesión: el muerto llevaba el abrigo de Baltazar, y Baltazar no murió.",
+        "tags": [
+          "vocabulario"
+        ],
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Amélia no toca la pizarra. Te da la tiza a ti.",
+      "chapter": {
+        "title": "Dia 3 · Quinta-feira",
+        "text": "El tablero más viejo."
+      },
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem está enterrado nos Prazeres?",
+            "options": [
+              "Baltazar Pinho",
+              "Vítor Lemos",
+              "Ernesto Moura"
+            ],
+            "answer": "Vítor Lemos"
+          },
+          {
+            "label": "Quem mentiu ao reconhecer o corpo?",
+            "options": [
+              "Conceição Lemos",
+              "Rodrigo Avelar, pai",
+              "Henrique Sarmento"
+            ],
+            "answer": "Henrique Sarmento"
+          },
+          {
+            "label": "Porque mentiu?",
+            "options": [
+              "Por dinheiro da Fundação",
+              "Para que não continuassem a procurar o Baltazar",
+              "Porque se enganou, de noite"
+            ],
+            "answer": "Para que não continuassem a procurar o Baltazar"
+          },
+          {
+            "label": "Onde está o Baltazar?",
+            "options": [
+              "No Rio de Janeiro",
+              "No fundo do Tejo",
+              "Em Tavira"
+            ],
+            "answer": "No Rio de Janeiro"
+          }
+        ],
+        "hint": "Un director no confunde dieciséis centímetros. Piensa a quién protegía.",
+        "explain": "Mataron a Vítor creyendo que era Baltazar: llevaba su abrigo. Henrique lo reconoció «mal» a propósito: mientras creyeran muerto a Baltazar, no lo buscarían.",
+        "onFail": "Amélia borra una casilla con el dorso de la mano y te devuelve la tiza: «Pensa em quem ganhava com a mentira.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s7p"
+      }
+    },
+    {
+      "id": "s7p",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«Acusas o diretor de um jornal de ter enterrado o homem errado», dice Amélia. «Com quê?»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "O homem enterrado como Baltazar Pinho é, na verdade, o motorista da Âncora Dourada.",
+        "answer": [
+          "altura",
+          "tatuagem"
+        ],
+        "options": [
+          "altura",
+          "tatuagem",
+          "socios",
+          "ancora",
+          "ameaca",
+          "folhas"
+        ],
+        "hint": "Una pista dice quién no es; la otra, quién podría ser.",
+        "explain": "La altura descarta a Baltazar; el camión tatuado apunta al chófer desaparecido esa misma semana. Los socios y la amenaza explican el motivo, no la identidad.",
+        "onFail": "Amélia rompe en dos la ficha de la carta: «Uma ameaça não identifica ninguém.»",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Gabinete do diretor da Gazeta",
+      "kind": "dialogue",
+      "art": "lx-gabinete",
+      "intro": "Henrique ha dejado la persiana subida. Sobre la mesa hay una botella de aguardiente y tres vasos, uno de ellos boca abajo.",
+      "lines": [
+        {
+          "who": "henrique",
+          "fr": "Demorou menos do que eu pensava. Ele disse sempre que havia de chegar alguém que soubesse contar azulejos."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale desde cuándo sabía que Baltazar estaba vivo.",
+        "tiles": [
+          "Desde",
+          "quando",
+          "sabia",
+          "que",
+          "o",
+          "Baltazar",
+          "estava",
+          "vivo",
+          "?",
+          "Porque",
+          "quem"
+        ],
+        "answer": "Desde quando sabia que o Baltazar estava vivo?",
+        "reply": {
+          "who": "henrique",
+          "fr": "Desde essa noite. Escondi-o três dias na tipografia e meti-o num cargueiro para o Rio. O Vítor já estava morto; não lhe devolvi a vida, tirei-lhe o nome. É disso que me hei de lembrar até ao fim."
+        },
+        "wrong": [
+          {
+            "match": "Porque sabia que o Baltazar estava vivo?",
+            "fr": "Porque o escondi eu. Mas isso já você sabia, ou não estaria aqui."
+          }
+        ],
+        "hint": "«Desde quando» + imperfecto.",
+        "explain": "«Desde quando sabia…?» da por hecho que lo sabía: la única duda es el momento. Es una acusación en forma de pregunta de fechas.",
+        "onFail": "Henrique sirve dos vasos. No contesta hasta que lo preguntas con todas las palabras.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "henrique",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "A redação, meia-noite",
+      "kind": "document",
+      "art": "lx-redacao",
+      "intro": "La quinta postal no estaba escondida. Henrique la guardaba en su cartera desde hacía un mes. Un cerro redondo, una bahía, un tranvía amarillo sobre un acueducto blanco.",
+      "doc": {
+        "type": "Postal do Rio de Janeiro",
+        "text": "Caro Henrique:\nQuando leres isto, já terei feito setenta e sete anos. Os Avelar envelheceram; eu também, mas com melhor vista.\nEm Santa Teresa chamam-me Vítor. Foi o único modo que encontrei de o manter vivo.\nTenho os negativos todos: os painéis verdadeiros, as matrículas dos camiões, a assinatura do velho. Se alguém tiver coragem de os vir buscar, que venha. Eu faço o café.\nQue ponham o nome dele na pedra. O meu, deixem-no cair.\nB."
+      },
+      "highlights": [
+        {
+          "text": "Tenho os negativos todos",
+          "clue": "negativos"
+        },
+        {
+          "text": "Que ponham o nome dele na pedra.",
+          "clue": "pedra"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que o Baltazar pede em primeiro lugar para o Vítor Lemos?",
+        "answer": "Que a campa tenha o nome verdadeiro",
+        "options": [
+          "Que a campa tenha o nome verdadeiro",
+          "Que o corpo seja levado para o Rio",
+          "Que a família receba uma indemnização"
+        ],
+        "hint": "«Que ponham…»: que + conjuntivo.",
+        "explain": "«Que ponham o nome dele na pedra»: petición con que + conjuntivo. Vivió con el nombre de Vítor para que alguien lo dijera cada día.",
+        "onFail": "Henrique lo lee en voz alta y se detiene en la penúltima línea.",
+        "tags": [
+          "conjuntivo"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Hay que escribirlo. Leonor espera en la redacción con la portada en blanco; Amélia, aquí, con el teléfono de la fiscalía.",
+      "chapter": {
+        "title": "Dia 4 · Sexta-feira",
+        "text": "Lo que se puede decir."
+      },
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla.",
+        "tiles": [
+          "O homem sepultado há décadas com o nome de Baltazar Pinho",
+          "não é Baltazar Pinho.",
+          "Tudo indica tratar-se de Vítor Lemos,",
+          "motorista da Âncora Dourada,",
+          "cujo desaparecimento foi participado nessa mesma semana",
+          "e arquivado em nove dias."
+        ],
+        "answer": "O homem sepultado há décadas com o nome de Baltazar Pinho não é Baltazar Pinho. Tudo indica tratar-se de Vítor Lemos, motorista da Âncora Dourada, cujo desaparecimento foi participado nessa mesma semana e arquivado em nove dias.",
+        "hint": "«Cujo desaparecimento» necesita a Vítor justo antes.",
+        "explain": "La afirmación rotunda primero; luego la identificación con cautela («tudo indica tratar-se de») y la relativa con «cujo», pegada al nombre al que se refiere.",
+        "onFail": "Amélia acerca «cujo» a «motorista»: «Cujo quê? De quem? Tem de estar colado.»",
+        "tags": [
+          "conectores"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Agência Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Una frase no está probada todavía y no puede sonar como si lo estuviera.",
+      "gate": {
+        "type": "gap",
+        "prompt": "Marca que la información no está confirmada.",
+        "sentence": "Segundo os negativos, a empresa ___ vendido no estrangeiro mais de cem painéis.",
+        "answer": "terá",
+        "tr": "Según los negativos, la empresa habría vendido en el extranjero más de cien paneles.",
+        "hint": "La prensa portuguesa usa un futuro donde el español usa un condicional.",
+        "explain": "«Terá vendido»: futuro composto de rumor. Atribuye el dato a la fuente sin darlo por cierto.",
+        "onFail": "Amélia rodea el verbo: «Ainda não os vimos. Terá. Ter-á. Terá vendido.»",
+        "tags": [
+          "rumor"
+        ],
+        "kicker": "Redacción",
+        "options": [
+          "terá",
+          "tinha",
+          "tenha",
+          "teve"
+        ],
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "A redação da Gazeta, 2 h",
+      "kind": "article",
+      "art": "lx-redacao",
+      "intro": "Por primera vez, el informe de la agencia y la portada del diario son el mismo texto. Decide qué entra.",
+      "headline": {
+        "answer": "O homem enterrado nos Prazeres não é Baltazar Pinho",
+        "tiles": [
+          "O",
+          "homem",
+          "enterrado",
+          "nos",
+          "Prazeres",
+          "não",
+          "é",
+          "Baltazar",
+          "Pinho"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "O corpo reconhecido em 1989 media menos dezasseis centímetros do que Baltazar Pinho.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "O motorista Vítor Lemos desapareceu na mesma semana e o caso foi arquivado em nove dias.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "A Fundação Avelar ameaçou processar o jornal antes de o artigo existir.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Baltazar Pinho vive em Santa Teresa, no Rio, com o nome de Vítor.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Henrique Sarmento matou Vítor Lemos para salvar o amigo.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "Existem negativos que podem provar a venda dos painéis roubados.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "ancora": {
+      "fr": "A Fundação teme que se fale da Âncora Dourada.",
+      "es": "La Fundación teme que se hable de la Âncora Dourada."
+    },
+    "ameaca": {
+      "fr": "A Fundação Avelar ameaça ir a tribunal.",
+      "es": "La Fundação Avelar amenaza con ir a los tribunales."
+    },
+    "conceicao": {
+      "fr": "Conceição Lemos consulta a caixa todos os anos.",
+      "es": "Conceição Lemos consulta la caja todos los años."
+    },
+    "socios": {
+      "fr": "Os sócios da Âncora: Rodrigo Avelar, pai, e Ernesto Moura.",
+      "es": "Los socios de la Âncora: Rodrigo Avelar, padre, y Ernesto Moura."
+    },
+    "motorista": {
+      "fr": "O motorista Vítor Lemos desapareceu na mesma semana.",
+      "es": "El chófer Vítor Lemos desapareció la misma semana."
+    },
+    "folhas": {
+      "fr": "Faltam as folhas com as fotografias do corpo.",
+      "es": "Faltan las hojas con las fotografías del cuerpo."
+    },
+    "tatuagem": {
+      "fr": "O morto tinha um camião tatuado no antebraço.",
+      "es": "El muerto tenía un camión tatuado en el antebrazo."
+    },
+    "altura": {
+      "fr": "O corpo media 1,70 m; o Baltazar, 1,86 m.",
+      "es": "El cuerpo medía 1,70 m; Baltazar, 1,86 m."
+    },
+    "silencio": {
+      "fr": "Ofereceram uma casa à Conceição para que se calasse.",
+      "es": "Le ofrecieron una casa a Conceição para que callara."
+    },
+    "henrique": {
+      "fr": "O Henrique escondeu o Baltazar e meteu-o num cargueiro para o Rio.",
+      "es": "Henrique escondió a Baltazar y lo metió en un carguero hacia Río."
+    },
+    "negativos": {
+      "fr": "O Baltazar guarda os negativos no Rio.",
+      "es": "Baltazar guarda los negativos en Río."
+    },
+    "pedra": {
+      "fr": "Quer que ponham o nome do Vítor na pedra.",
+      "es": "Quiere que pongan el nombre de Vítor en la lápida."
+    }
+  },
+  "ending": {
+    "base": "El sábado, en los Prazeres, un cantero borra un nombre y graba otro. Conceição lleva flores blancas. Henrique se queda junto a la verja, sin entrar. Amélia espera a que se vayan todos: «Alguém tem de ir buscar esses negativos. Tens o passaporte em dia?»",
+    "discreet": "No publicaste dónde vive ni cómo se llama ahora. Una semana después llega un sobre de Río con un solo negativo: el panel del barco, el verdadero, en la pared de la casa de Severina.",
+    "indiscreet": "Publicaste el barrio y el nombre. Cuando llamas al número de la postal, contesta una vecina: el señor Vítor se marchó de madrugada con una maleta. No dejó dirección.",
+    "rumour": "Acusaste a Henrique de un asesinato que no cometió. Él no pide rectificación: recoge su mesa y deja las llaves sobre la tuya.",
+    "ifClue": {
+      "negativos": "Los negativos bastan para reabrir el caso de los Avelar. Solo falta tenerlos."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o postal",
+        "la postal"
+      ],
+      [
+        "o motorista",
+        "el chófer"
+      ],
+      [
+        "o cargueiro",
+        "el carguero"
+      ],
+      [
+        "a campa",
+        "la tumba"
+      ],
+      [
+        "sepultado",
+        "sepultado"
+      ],
+      [
+        "o falecido",
+        "el difunto"
+      ],
+      [
+        "a ameaça",
+        "la amenaza"
+      ],
+      [
+        "o processo",
+        "el expediente"
+      ],
+      [
+        "a escritura",
+        "la escritura"
+      ],
+      [
+        "o sócio",
+        "el socio"
+      ],
+      [
+        "arquivar",
+        "archivar"
+      ],
+      [
+        "a tatuagem",
+        "el tatuaje"
+      ],
+      [
+        "o antebraço",
+        "el antebrazo"
+      ],
+      [
+        "os negativos",
+        "los negativos"
+      ],
+      [
+        "a tipografia",
+        "la imprenta"
+      ],
+      [
+        "calar-se",
+        "callarse"
+      ],
+      [
+        "envelhecer",
+        "envejecer"
+      ],
+      [
+        "advertir",
+        "advertir"
+      ]
+    ],
+    "tutoiement": [
+      "henrique"
+    ],
+    "notebookPage": {
+      "id": "pt5",
+      "lang": "pt",
+      "intro": "Pones las cinco postales en la pared, sobre la mesa que fue suya y ahora es tuya. En el dorso de la última, junto al sello, hay una línea escrita en vertical que nadie había visto:",
+      "text": "Falta um azulejo. Está comigo. Venham contá-lo. — B."
+    }
+  },
+  "glossary": [
+    [
+      "tendo chegado",
+      "habiendo llegado",
+      "ter chegado"
+    ],
+    [
+      "cumpre",
+      "corresponde",
+      "cumprir"
+    ],
+    [
+      "ver-nos-emos",
+      "nos veremos",
+      "ver"
+    ],
+    [
+      "terá retirado",
+      "habrá retirado",
+      "retirar"
+    ],
+    [
+      "arderam-me",
+      "se me quemaron",
+      "arder"
+    ],
+    [
+      "calei-me",
+      "me callé",
+      "calar-se"
+    ],
+    [
+      "hei de",
+      "he de",
+      "haver"
+    ],
+    [
+      "soubesse",
+      "supiera",
+      "saber"
+    ],
+    [
+      "leres",
+      "leas",
+      "ler"
+    ],
+    [
+      "terei feito",
+      "habré cumplido",
+      "fazer"
+    ],
+    [
+      "tiver",
+      "tiene",
+      "ter"
+    ],
+    [
+      "ponham",
+      "pongan",
+      "pôr"
+    ],
+    [
+      "deixem-no",
+      "dejadlo",
+      "deixar"
+    ],
+    [
+      "meti-o",
+      "lo metí",
+      "meter"
+    ]
+  ]
+}

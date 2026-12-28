@@ -1,0 +1,686 @@
+{
+  "id": "pt-d1-mala",
+  "lang": "pt",
+  "level": "A1",
+  "district": "belem",
+  "role": "periodista",
+  "title": "A mala do elétrico 15",
+  "premise": "Alguien se dejó una maleta en el último tranvía 15, el que une el centro con Belém. No hay documentos dentro, solo un vestido, una foto de boda y un billete de ida. La Carris la guardará tres días. Leonor quiere saber de quién es antes de que acabe en un almacén.",
+  "grammarTags": [
+    "passado",
+    "horas",
+    "ser"
+  ],
+  "start": "s1",
+  "helper": "Nélson",
+  "labels": {
+    "kicker": "Gazeta das Colinas",
+    "headline": "Titular",
+    "facts": "¿Qué frases entran en la noticia?",
+    "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+    "button": "Publicar",
+    "done": "Publicado",
+    "published": "Tu noticia"
+  },
+  "characters": {
+    "leonor": {
+      "name": "Leonor Bastos",
+      "role": "Jefa de la sección local",
+      "register": "tu",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "joaquim": {
+      "name": "Joaquim",
+      "role": "Conductor del tranvía 15",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    },
+    "fatima": {
+      "name": "Fátima",
+      "role": "Dependienta de la pastelería",
+      "register": "vous",
+      "voice": {
+        "rate": 1.12,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "celeste": {
+      "name": "Celeste Moura",
+      "role": "Pasajera",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "A redação",
+      "kind": "dialogue",
+      "art": "lx-redacao",
+      "intro": "Miércoles, 9:30. Sobre la mesa de Leonor hay una foto borrosa de una maleta marrón.",
+      "lines": [
+        {
+          "who": "leonor",
+          "fr": "Ontem à noite, alguém deixou esta mala no elétrico 15."
+        },
+        {
+          "who": "leonor",
+          "fr": "Não tem nome nem morada. É estranho, não é?"
+        },
+        {
+          "who": "leonor",
+          "fr": "A Carris guarda a mala três dias. Depois, vai para o armazém."
+        },
+        {
+          "who": "leonor",
+          "fr": "Quero saber de quem é. Fala com o condutor."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "A Carris guarda a mala durante ___ dias.",
+        "answer": "três",
+        "tr": "La Carris guarda la maleta durante tres días.",
+        "hint": "Busca el número en la tercera frase de Leonor.",
+        "explain": "«A Carris guarda a mala três dias». Tres = três; treze es trece y trinta, treinta.",
+        "onFail": "Leonor levanta tres dedos: «Três. Hoje, amanhã e sexta.»",
+        "tags": [
+          "numeros"
+        ],
+        "options": [
+          "três",
+          "dois",
+          "treze",
+          "trinta"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Dentro do elétrico 15",
+      "kind": "document",
+      "art": "lx-eletrico",
+      "intro": "El tranvía está parado en la cochera. Un empleado abre la maleta delante de ti y apunta lo que hay.",
+      "doc": {
+        "type": "Lista de objetos",
+        "text": "1 vestido azul, de mulher\n1 fotografia antiga: um casamento em frente à Torre de Belém, 1968\n1 caixa de comprimidos\n1 bilhete de autocarro, só de ida: Setúbal – Lisboa"
+      },
+      "highlights": [
+        {
+          "text": "um casamento em frente à Torre de Belém, 1968",
+          "clue": "foto"
+        },
+        {
+          "text": "só de ida: Setúbal – Lisboa",
+          "clue": "ida"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "De quem é a mala, provavelmente?",
+        "answer": "De uma mulher mais velha, de fora de Lisboa",
+        "options": [
+          "De uma mulher mais velha, de fora de Lisboa",
+          "De um homem que vai casar em Lisboa",
+          "De uma turista estrangeira"
+        ],
+        "hint": "Mira el año de la foto y de dónde viene el autobús.",
+        "explain": "Un vestido de mujer, una boda de 1968 y un billete desde Setúbal: una mujer mayor que no vive en Lisboa.",
+        "onFail": "El empleado señala la fecha: «1968! Ela hoje tem mais de setenta anos.»",
+        "tags": [
+          "descricao"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "mala",
+            "word": [
+              "a mala",
+              "la maleta"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Uma mala castanha, pequena. O homem abre-a e escreve uma lista.",
+                "tr": "Una maleta marrón, pequeña. El hombre la abre y escribe una lista.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "banco",
+            "word": [
+              "o banco",
+              "el asiento"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Um banco de madeira. Está vazio.",
+                "tr": "Un asiento de madera. Está vacío."
+              }
+            ]
+          },
+          {
+            "id": "janela",
+            "word": [
+              "a janela",
+              "la ventanilla"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "A janela está fechada e tem pó.",
+                "tr": "La ventanilla está cerrada y tiene polvo."
+              }
+            ]
+          },
+          {
+            "id": "bilhete",
+            "word": [
+              "o bilhete",
+              "el billete"
+            ],
+            "acts": [
+              {
+                "v": "Ler",
+                "es": "Leer",
+                "fr": "Um bilhete velho no chão. Não é importante.",
+                "tr": "Un billete viejo en el suelo. No es importante."
+              }
+            ]
+          },
+          {
+            "id": "guarda",
+            "word": [
+              "o guarda-chuva",
+              "el paraguas"
+            ],
+            "acts": [
+              {
+                "v": "Tocar",
+                "es": "Tocar",
+                "fr": "Um guarda-chuva preto. Outra pessoa que se esqueceu!",
+                "tr": "Un paraguas negro. ¡Otra persona despistada!"
+              }
+            ]
+          },
+          {
+            "id": "sino",
+            "word": [
+              "a campainha",
+              "el timbre"
+            ],
+            "acts": [
+              {
+                "v": "Tocar",
+                "es": "Tocar",
+                "fr": "Trrim! O homem não acha graça.",
+                "tr": "¡Rin! Al hombre no le hace gracia."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "A paragem do 15",
+      "kind": "dialogue",
+      "art": "lx-eletrico-rua",
+      "intro": "Joaquim, el conductor de anoche, espera su turno apoyado en el tranvía.",
+      "lines": [
+        {
+          "who": "joaquim",
+          "fr": "Lembro-me dela, sim. Uma senhora de casaco verde, muito elegante."
+        },
+        {
+          "who": "joaquim",
+          "fr": "Era a última viagem. Só havia três pessoas."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale dónde se bajó la señora.",
+        "tiles": [
+          "Onde",
+          "saiu",
+          "a",
+          "senhora",
+          "?",
+          "Quando",
+          "Quem"
+        ],
+        "answer": "Onde saiu a senhora?",
+        "reply": {
+          "who": "joaquim",
+          "fr": "Saiu em Belém, às dez da noite. Estava a chorar, mas disse «boa noite» e sorriu."
+        },
+        "wrong": [
+          {
+            "match": "Quando saiu a senhora?",
+            "fr": "Eram dez da noite. Mas quer saber a hora ou o sítio?"
+          },
+          {
+            "match": "Quem saiu a senhora?",
+            "fr": "Quem? Não percebo. A senhora, já lhe disse."
+          }
+        ],
+        "hint": "El lugar se pregunta con «onde».",
+        "explain": "Onde + verbo + sujeto: «Onde saiu a senhora?». Sair es bajarse; subirse es entrar.",
+        "onFail": "Joaquim no acaba de entenderte. Señalas las paradas del plano y él pone el dedo en Belém.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "belem",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Uma pastelaria em Belém",
+      "kind": "dialogue",
+      "art": "lx-pastelaria",
+      "intro": "Azulejos azules, olor a canela y una cola de turistas. Fátima envuelve cajas sin parar de hablar.",
+      "lines": [
+        {
+          "who": "fatima",
+          "fr": "Uma senhora de casaco verde? Esteve aqui hoje de manhã!"
+        },
+        {
+          "who": "fatima",
+          "fr": "Comeu um pastel de nata e bebeu um chá. Pagou com muitas moedas."
+        },
+        {
+          "who": "fatima",
+          "fr": "Perguntou-me a que horas fecha o jardim ao pé da torre."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Ela disse o nome?",
+          "answer": "Disse que se chama Celeste.",
+          "clue": "celeste"
+        },
+        {
+          "ask": "Estava sozinha?",
+          "answer": "Estava. Mas pediu dois pastéis e só comeu um.",
+          "clue": "dois"
+        },
+        {
+          "ask": "Para onde foi?",
+          "answer": "Para o jardim, em direção ao rio.",
+          "clue": "jardim"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que a senhora fez hoje de manhã?",
+        "answer": "Tomou o pequeno-almoço na pastelaria",
+        "options": [
+          "Tomou o pequeno-almoço na pastelaria",
+          "Apanhou o elétrico para o centro",
+          "Comprou uma caixa de pastéis para a família"
+        ],
+        "hint": "Fíjate en los verbos en pasado: comeu, bebeu, pagou.",
+        "explain": "«Comeu um pastel de nata e bebeu um chá»: desayunó allí. Pequeno-almoço = desayuno.",
+        "onFail": "Fátima señala una mesa vacía junto a la ventana: «Comeu ali, sozinha.»",
+        "tags": [
+          "passado"
+        ],
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Belém, na rua",
+      "kind": "document",
+      "art": "lx-pastelaria",
+      "intro": "Al salir, Nélson se para delante de una farola. Alguien ha pegado un cartel esta misma mañana.",
+      "doc": {
+        "type": "Cartaz",
+        "text": "PROCURA-SE\nCeleste Moura, 79 anos, cabelo branco, casaco verde.\nSaiu da Residência Flor do Sado, em Setúbal, na terça-feira.\nToma medicamentos para o coração.\nTelefone: 265 000 000"
+      },
+      "highlights": [
+        {
+          "text": "Saiu da Residência Flor do Sado, em Setúbal",
+          "clue": "residencia"
+        },
+        {
+          "text": "Toma medicamentos para o coração.",
+          "clue": "remedio"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que o cartaz é importante?",
+        "answer": "Porque a Celeste precisa dos comprimidos da mala",
+        "options": [
+          "Porque a Celeste precisa dos comprimidos da mala",
+          "Porque a Celeste roubou a mala do elétrico",
+          "Porque a residência vai fechar em breve"
+        ],
+        "hint": "Relaciona el cartel con la lista de objetos.",
+        "explain": "Toma medicinas para el corazón, y la caja está en la maleta. Encontrarla ya no es solo una curiosidad.",
+        "onFail": "Nélson se pone serio: «Os comprimidos estão na mala. Ela não os tem.»",
+        "tags": [
+          "vocabulario"
+        ],
+        "next": "s5g"
+      }
+    },
+    {
+      "id": "s5g",
+      "place": "A caminho do jardim",
+      "kind": "task",
+      "art": "lx-belem-jardim",
+      "intro": "Mientras camináis deprisa hacia el río, repasas lo que buscas.",
+      "gate": {
+        "type": "game",
+        "prompt": "Encuentra las cinco palabras de la descripción.",
+        "game": {
+          "kind": "sopa",
+          "size": 8,
+          "words": [
+            [
+              "casaco",
+              "abrigo"
+            ],
+            [
+              "verde",
+              "verde"
+            ],
+            [
+              "branco",
+              "blanco (el pelo)"
+            ],
+            [
+              "torre",
+              "torre"
+            ],
+            [
+              "jardim",
+              "jardín"
+            ]
+          ],
+          "reveal": "Uma senhora de casaco verde e cabelo branco, no jardim da torre.",
+          "revealTitle": "A descrição"
+        },
+        "explain": "Casaco, verde, branco, torre y jardim. Casaco es cualquier chaqueta o abrigo; camisola es el jersey.",
+        "tags": [
+          "vocabulario"
+        ],
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "O jardim da Torre de Belém",
+      "kind": "dialogue",
+      "art": "lx-belem-jardim",
+      "intro": "Una mujer de abrigo verde está sentada en un banco, frente al río. A su lado hay un pastel de nata sobre una servilleta, sin tocar.",
+      "lines": [
+        {
+          "who": "celeste",
+          "fr": "Encontraram a minha mala! Que vergonha, esqueci-me dela."
+        },
+        {
+          "who": "celeste",
+          "fr": "Casei aqui há muitos anos, com o António. Hoje é o dia do nosso casamento."
+        },
+        {
+          "who": "celeste",
+          "fr": "Ele morreu em março. Na residência dizem sempre: «Dona Celeste, não pode sair.»"
+        },
+        {
+          "who": "celeste",
+          "fr": "Eu só queria comer um pastel com ele, como todos os anos."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que a Celeste veio a Belém?",
+        "answer": "Para lembrar o dia do casamento",
+        "options": [
+          "Para lembrar o dia do casamento",
+          "Para visitar o marido, que mora em Belém",
+          "Para comprar um vestido novo"
+        ],
+        "hint": "«Hoje é o dia do nosso casamento.»",
+        "explain": "Es el aniversario de su boda, y António murió en marzo. El segundo pastel era para él.",
+        "onFail": "Celeste te enseña la foto de la maleta: dos jóvenes delante de la torre.",
+        "tags": [
+          "passado"
+        ],
+        "clue": "casamento",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "A redação, 18 h",
+      "kind": "article",
+      "art": "lx-redacao",
+      "intro": "Celeste ha tomado su medicina y la residencia ya sabe que está bien. Ahora, la noticia. Piensa a quién puede perjudicar cada frase.",
+      "headline": {
+        "answer": "A mala do elétrico 15 já tem dona",
+        "tiles": [
+          "A",
+          "mala",
+          "do",
+          "elétrico",
+          "15",
+          "já",
+          "tem",
+          "dona"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "A mala é de uma senhora de setenta e nove anos.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Dentro havia uma fotografia de casamento de 1968.",
+          "verified": true
+        },
+        {
+          "id": "f3",
+          "fr": "A senhora fugiu de uma residência em Setúbal.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f4",
+          "fr": "A mala era de um ladrão.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "O condutor e uma empregada de pastelaria ajudaram a encontrá-la.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "foto": {
+      "fr": "Uma fotografia de casamento em Belém, de 1968.",
+      "es": "Una foto de boda en Belém, de 1968."
+    },
+    "ida": {
+      "fr": "Um bilhete só de ida, de Setúbal a Lisboa.",
+      "es": "Un billete solo de ida, de Setúbal a Lisboa."
+    },
+    "belem": {
+      "fr": "A senhora saiu do elétrico em Belém, às dez da noite.",
+      "es": "La señora se bajó del tranvía en Belém, a las diez de la noche."
+    },
+    "celeste": {
+      "fr": "Chama-se Celeste.",
+      "es": "Se llama Celeste."
+    },
+    "dois": {
+      "fr": "Pediu dois pastéis e só comeu um.",
+      "es": "Pidió dos pasteles y solo comió uno."
+    },
+    "jardim": {
+      "fr": "Foi para o jardim, ao pé do rio.",
+      "es": "Se fue al jardín, junto al río."
+    },
+    "residencia": {
+      "fr": "Saiu de uma residência em Setúbal.",
+      "es": "Salió de una residencia de Setúbal."
+    },
+    "remedio": {
+      "fr": "Precisa de medicamentos para o coração.",
+      "es": "Necesita medicinas para el corazón."
+    },
+    "casamento": {
+      "fr": "Hoje é o aniversário do casamento dela.",
+      "es": "Hoy es el aniversario de su boda."
+    }
+  },
+  "ending": {
+    "base": "Celeste vuelve a Setúbal en taxi, con la maleta en las rodillas. Joaquim ha pagado la carrera y no quiere que nadie lo sepa.",
+    "discreet": "No contaste que se había escapado. Dos días después llega a la redacción una caja de pasteles con una nota: «Obrigada. C.»",
+    "indiscreet": "La residencia lee tu noticia y pone un código en la puerta. Celeste te escribe una carta muy corta: «Agora já não posso sair nem ao jardim.»",
+    "rumour": "No había ningún ladrón. La Carris pide una rectificación y Leonor la redacta contigo al lado.",
+    "ifClue": {
+      "dois": "Nélson publica una foto sin nombres: un banco, el río y un pastel de nata intacto. Es la más vista de la semana."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "a mala",
+        "la maleta"
+      ],
+      [
+        "o elétrico",
+        "el tranvía"
+      ],
+      [
+        "o condutor",
+        "el conductor"
+      ],
+      [
+        "o vestido",
+        "el vestido"
+      ],
+      [
+        "o casamento",
+        "la boda"
+      ],
+      [
+        "o casaco",
+        "el abrigo"
+      ],
+      [
+        "o cabelo",
+        "el pelo"
+      ],
+      [
+        "o comprimido",
+        "la pastilla"
+      ],
+      [
+        "chorar",
+        "llorar"
+      ],
+      [
+        "sozinho",
+        "solo"
+      ],
+      [
+        "esquecer-se",
+        "olvidarse"
+      ],
+      [
+        "o rio",
+        "el río"
+      ],
+      [
+        "a torre",
+        "la torre"
+      ],
+      [
+        "a morada",
+        "la dirección"
+      ],
+      [
+        "o armazém",
+        "el almacén"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "saiu",
+      "salió, se bajó",
+      "sair"
+    ],
+    [
+      "deixou",
+      "dejó",
+      "deixar"
+    ],
+    [
+      "lembro-me",
+      "me acuerdo",
+      "lembrar-se"
+    ],
+    [
+      "esteve",
+      "estuvo",
+      "estar"
+    ],
+    [
+      "pediu",
+      "pidió",
+      "pedir"
+    ],
+    [
+      "encontraram",
+      "habéis encontrado",
+      "encontrar"
+    ],
+    [
+      "casei",
+      "me casé",
+      "casar"
+    ],
+    [
+      "sorriu",
+      "sonrió",
+      "sorrir"
+    ]
+  ]
+}
