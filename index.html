@@ -114,9 +114,6 @@
 #caseBox .clues li>span[lang="ar"],#caseBox .line>p[lang="ar"],#caseBox .qa p[lang="ar"]{display:block;text-align:right}
 .wpop-term[lang="ar"]{font-size:28px;text-align:right}
 /* Fondo pintado de la pantalla de idiomas: árabe de fondo y el francés fundido encima */
-body[data-view=langs]{background:transparent}
-html:has(body[data-view=langs]){min-height:100lvh;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),url(fondo-ar.webp) center top/cover no-repeat,#D9D0C1}
-body[data-view=langs]::before{content:'';position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(244,239,229,.5),rgba(244,239,229,.68)),url(fondo-fr.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(165deg,#000 38%,transparent 72%);mask-image:linear-gradient(165deg,#000 38%,transparent 72%)}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .app{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 120px;min-height:100dvh}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px}
@@ -591,38 +588,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .words-head .btn-link{font-size:15px}
 
 /* ---------- Idiomas ---------- */
-#view-langs{padding-top:22px}
-#langsBox .words-door{margin-top:22px}
-.langs-q{margin:10px 0 0;font:400 20px 'Newsreader',Georgia,serif;color:var(--muted)}
-.lang-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
-.lang-list li{position:relative;overflow:hidden;background:var(--tint);border-radius:20px;padding:0 18px;box-shadow:var(--lift);border:1px solid rgba(27,35,51,.06)}
-.lang-list li::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.55),transparent 60%)}
-.lang-list .lang-name{color:var(--lc)}
 
-.lang-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;column-gap:12px;row-gap:2px;width:100%;height:96px;padding:14px 2px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
-.lang-row::before{content:'';position:absolute;left:-18px;top:18px;bottom:18px;width:4px;border-radius:0 3px 3px 0;background:transparent}
-.lang-last::before{background:var(--mark)}
-.lang-head{grid-column:1;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
-.lang-list .lang-soon{background:rgba(250,251,248,.55);box-shadow:none;border-style:dashed;border-color:rgba(27,35,51,.18)}
-.lang-soon .lang-row{height:64px;cursor:default}
-.lang-soon .lang-name{font-size:24px;color:var(--muted)}
-.lang-soon .lang-glyph{font-size:64px;color:var(--ink);opacity:.06}
-.lang-tag{grid-column:2;font:600 12px 'Archivo',sans-serif;color:var(--muted);background:rgba(27,35,51,.06);border-radius:999px;padding:4px 10px}
 .lang-name{font:600 36px/1.15 'Newsreader',Georgia,serif;letter-spacing:-.01em}
 .lang-name[lang="ar"]{font:700 36px/1.15 'Amiri',serif}
 .lang-rom{font:italic 400 15px 'Archivo',sans-serif;color:var(--muted)}
-.lang-meta{grid-column:1;margin-top:2px;font:400 14px 'Archivo',sans-serif;color:var(--muted)}
-.lang-chips{grid-column:1;display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px;min-height:24px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .lchip{white-space:nowrap;flex:none}
 .lchip{font:600 12px 'Archivo',sans-serif;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--lc);border:1px solid rgba(27,35,51,.08)}
-.lang-go{grid-column:2;grid-row:1/4;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--lc);color:#fff;box-shadow:0 3px 10px rgba(27,35,51,.18)}
-.lang-glyph{position:absolute;right:52px;top:50%;transform:translateY(-52%);font:600 96px/1 'Newsreader',Georgia,serif;color:var(--lc);opacity:.1;pointer-events:none}
-.lang-glyph[lang=ar]{font:700 100px/1 'Amiri',serif;transform:translateY(-62%)}
-.lang-row:focus-visible,.words-door:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
-.words-door{position:relative;display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;margin-top:28px;padding:12px 14px 12px 30px;background:var(--surface);border:0;border-radius:16px;box-shadow:var(--lift);color:var(--ink);text-align:left;cursor:pointer;font:inherit;overflow:hidden}
-.words-door::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;background:#D9534F;opacity:.55}
-.wd-title{font:600 22px 'Newsreader',Georgia,serif}
-.words-door .lang-go{margin-left:auto;width:34px;height:34px;background:var(--ink)}.words-door>svg{color:#9B4A44;flex:none}.wd-title{font-size:20px}
 .wd-sub{font:400 14px 'Archivo',sans-serif;color:var(--muted)}
 .wd-lines{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 23px,#DCE4EC 23px 24px);opacity:.6;z-index:-1}
 .list-seg{margin:12px 0 8px}
@@ -654,9 +625,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .lib-none{padding:18px 16px 10px 44px;color:var(--muted)}
 .lib-dict{padding:8px 16px 4px 44px}
 
-#view-langs{position:relative}
-.about-open{position:absolute;right:0;top:0;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--surface);box-shadow:var(--lift);color:var(--ink);font:600 15px 'Archivo',sans-serif;cursor:pointer}
-#view-langs .home-brand{padding-top:44px}
 .about{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:24px;border:0;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 18px 50px rgba(27,35,51,.25);font:400 16px/1.5 'Archivo',sans-serif}
 .about::backdrop{background:rgba(27,35,51,.35)}
 .about h2{margin:0;font-size:28px;outline:none}
@@ -665,7 +633,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .about dt{font:600 19px 'Newsreader',Georgia,serif}
 .about dd{margin:2px 0 14px}
 .about .btn-primary{margin-top:20px}
-.about-open:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 /* ---------- Escritorio del idioma ---------- */
 .desk-title{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;margin:10px 0 8px;font:600 34px/1.05 'Newsreader',Georgia,serif;letter-spacing:-.02em;font-variation-settings:'opsz' 60}
 .desk-title[lang="ar"],.desk-title [lang="ar"]{font-family:'Amiri',serif;font-size:34px;line-height:1.2!important}
@@ -802,9 +769,7 @@ button:not(:disabled):active,[data-pick]:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){.rip{animation-duration:.01s}button:not(:disabled):active{transform:none}}
 .desk-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .desk-head .desk-title{margin:0}
-.av-langs{position:absolute;left:0;top:0;z-index:2}
 .av-langs .av-btn{width:48px;height:48px}
-#view-langs{position:relative}
 .av-card{display:flex;align-items:center;gap:16px}
 .av-hello{margin:0;font:600 24px 'Newsreader',Georgia,serif}
 .av-stage.small{margin:0}
@@ -1135,6 +1100,7 @@ html{touch-action:pan-x pan-y}
 .hm2:has(.hm2-sheet.open) .hm2-note{opacity:0;pointer-events:none}
 </style>
 <link rel="stylesheet" href="plano.css">
+<link rel="stylesheet" href="mesa.css">
 </head>
 <body data-view="langs" data-mode="langs">
 <style>
@@ -1160,9 +1126,6 @@ html{touch-action:pan-x pan-y}
   </div>
 
   <section id="view-langs" aria-label="Idiomas">
-    <button type="button" class="about-open" id="aboutOpen" aria-haspopup="dialog">¿Qué es Mots?</button>
-    <h1 class="home-brand"><img src="marca.svg" alt="Mots" width="236" height="72"></h1>
-    <p class="langs-q">¿Qué idioma practicas hoy?</p>
     <div id="langsBox"></div>
   </section>
 
@@ -1996,18 +1959,19 @@ function setView(v) {
   closeTheory();
   if (v === 'cases' && !ui().cases) v = 'home';
   closeDict();
+  if (v === 'langs' && typeof MESA !== 'undefined') MESA.back = S.view === 'home' ? S.lang : S.view === 'list' ? 'words' : null;
   S.view = v;
   const mode = modeOf(v);
   document.body.dataset.view = v;
   const tc = document.querySelector('meta[name=theme-color]');
-  if (tc) tc.content = v === 'home' ? '#ECE5D8' : v === 'langs' ? '#D9D0C1' : '#DDE1D9';
+  if (tc) tc.content = v === 'home' ? '#ECE5D8' : v === 'langs' ? '#5C3F29' : '#DDE1D9';
   document.body.dataset.mode = mode;
   if (v !== 'list') S.listRoot = false;
   S.reviewFrom = null;
   ['langs', 'home', 'search', 'list', 'review', 'lessons', 'theory', 'cases', 'games', 'logros', 'avatar'].forEach(n => $('#view-' + n).classList.toggle('hidden', n !== v));
   if (mode === 'inv' || mode === 'study') saveLast(mode);
   renderNav();
-  if (v === 'langs') renderLangs();
+  if (v === 'langs' && typeof renderLangs === 'function') renderLangs();
   if (v === 'home') { renderHome(); requestAnimationFrame(hm2Pulse); }
   if (v === 'list') renderList();
   if (v === 'review') startReview();
@@ -2185,25 +2149,6 @@ function agoText(t) {
 /* Orden: primero el idioma en el que hiciste algo por última vez (entrar a estudiar o investigar, o ganar XP) */
 const langAct = l => l ? Math.max(l.at || 0, l.did || 0) : 0;
 const LANGS_SOON = [{ code: 'en', name: 'English', glyph: 'W' }];
-function renderLangs() {
-  const last = loadLast();
-  const codes = Object.keys(LANG_UI).sort((a, b) => langAct(last[b]) - langAct(last[a]));
-  const go = '<span class="lang-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></span>';
-  const rows = codes.map((code, i) => {
-    const u = LANG_UI[code], r = (u.rom || {})[arKey(u.name)];
-    return `<li style="--tint:${u.tint || 'var(--surface)'};--lc:${LANGS[code] ? LANGS[code].accent : 'var(--pen)'}"><button type="button" class="lang-row${i === 0 && langAct(last[code]) ? ' lang-last' : ''}" data-pick="${code}">
-        <span class="lang-glyph" aria-hidden="true" lang="${code}">${esc(u.glyph || u.name.charAt(0))}</span>
-        <span class="lang-head"><span class="lang-name" lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span>${r && pref('rom') ? `<span class="lang-rom" lang="${code}-Latn">${esc(r)}</span>` : ''}</span>
-        ${go}</button></li>`;
-  }).join('') + LANGS_SOON.map(x => `<li class="lang-soon"><div class="lang-row" aria-disabled="true">
-        <span class="lang-glyph" aria-hidden="true">${x.glyph}</span>
-        <span class="lang-head"><span class="lang-name" lang="${x.code}">${x.name}</span></span>
-        <span class="lang-tag">Próximamente</span></div></li>`).join('');
-  $('#langsBox').innerHTML = `<button type="button" class="words-door" data-pick="words">
-      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M10 8h6M10 12h4"/></svg>
-      <span class="wd-title">Mi libreta de palabras</span>${go}</button>
-    <ul class="lang-list">${rows}</ul>`;
-}
 /* Ventana breve de información, con el mismo estilo que «¿Qué es Mots?» */
 function infoDialog(title, html) {
   const d = $('#info'); $('#infoTitle').textContent = title; $('#infoBody').innerHTML = html;
@@ -2211,7 +2156,6 @@ function infoDialog(title, html) {
 }
 $('#infoClose').addEventListener('click', () => $('#info').close());
 $('#info').addEventListener('click', e => { if (e.target !== e.currentTarget) return; const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); });
-$('#aboutOpen').addEventListener('click', () => $('#about').showModal());
 $('#celOk').addEventListener('click', () => $('#celebrate').close());
 $('#celAll').addEventListener('click', () => { $('#celebrate').close(); setView('logros'); });
 $('#aboutClose').addEventListener('click', () => $('#about').close());
@@ -2219,13 +2163,6 @@ $('#about').addEventListener('click', e => {
   if (e.target !== e.currentTarget) return;
   const r = e.currentTarget.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
-});
-$('#langsBox').addEventListener('click', e => {
-  const b = e.target.closest('[data-pick]');
-  if (!b) return;
-  if (b.dataset.pick === 'words') { S.listRoot = true; setView('list'); return; }
-  setLang(b.dataset.pick);
-  setView('home');
 });
 
 /* ---------- Menú del idioma: el escritorio con los dos expedientes ---------- */
@@ -5728,6 +5665,7 @@ async function restoreHere(h) {
 })();
 </script>
 <script src="plano.js"></script>
+<script src="mesa.js"></script>
 <script src="juegos.js"></script>
 <script src="basicos.js"></script>
 <script src="gramfr.js"></script>

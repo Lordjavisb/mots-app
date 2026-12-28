@@ -1,0 +1,95 @@
+/* Pantalla de idiomas: mesa con postales y libreta. Para añadir un idioma: su estampa en POSTAL y un hueco más en SITIO */
+const POSTAL = {
+  fr: { img: 'art/fourviere.webp', city: 'Lyon' },
+  ar: { img: 'art/qalaa.webp', city: 'Ammán' },
+  pt: { img: 'art/postal-lisboa.webp', city: 'Lisboa' }
+};
+/* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830 */
+const SITIO = [[20, 88, -2.6, .16], [106, 268, 2.2, .38], [18, 449, -1.6, .6]];
+const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
+const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
+function renderLangs() {
+  const last = loadLast();
+  const codes = Object.keys(LANG_UI).sort((a, b) => langAct(last[b]) - langAct(last[a]));
+  const soon = LANGS_SOON[0];
+  $('#langsBox').innerHTML = `<div class="mesa" id="mesa"><div class="mesa-in">
+      ${soon ? `<div class="reverso" style="${mesaU(12, 656, .84)};--r:5deg"><b lang="${soon.code}">${esc(soon.name)}</b><span>Próximamente</span><i></i></div>` : ''}
+      <span class="boli" style="${mesaU(204, 668, .88)};--r:14deg" aria-hidden="true"></span>
+      ${codes.map((code, i) => {
+        const u = LANG_UI[code], p = POSTAL[code] || POSTAL.fr, s = SITIO[i % SITIO.length];
+        return `<button type="button" class="postal" data-pick="${code}" style="${mesaU(s[0], s[1], s[3])};--r:${s[2]}deg;z-index:${i + 1}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}">
+        ${i === 0 && langAct(last[code]) ? '<span class="p-pin" aria-hidden="true"></span>' : ''}<span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"></span>
+        <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span></button>`;
+      }).join('')}
+      <button type="button" class="libreta" data-pick="words" style="${mesaU(240, 618, .86)};--r:5deg;z-index:9" aria-label="Mi libreta de palabras"><span class="l-hojas"></span><span class="l-tapa"><span>Mi libreta</span></span></button>
+      <h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
+      <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button>
+    </div></div>`;
+  if (MESA.back && !mesaCalm()) { /* al volver, la cámara se aleja de la postal */
+    const el = $(`#mesa [data-pick="${MESA.back}"]`);
+    if (el) { const o = mesaCentro(el); $('#mesa').animate([{ transform: 'scale(1.7)', transformOrigin: `${o.x}px ${o.y}px`, opacity: .2 }, { transform: 'none', transformOrigin: `${o.x}px ${o.y}px`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
+  }
+  MESA.back = null; MESA.busy = false;
+}
+const MESA = { busy: false, back: null };
+const mesaCentro = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+const mesaFin = (a, ms) => Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, ms + 250))]);
+/* La mesa entera se acerca al objeto tocado; devuelve el centro para que la estampa viaje con ella */
+function mesaZoom(o, k, r, ms, ease, delay) {
+  const W = innerWidth, H = innerHeight;
+  const av = $('#avLangs'); if (av) av.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 0 }], { duration: ms + delay + 400 });
+  return $('#mesa').animate([{ transform: 'none', transformOrigin: `${o.x}px ${o.y}px` }, { transform: `translate(${W / 2 - o.x}px,${H / 2 - o.y}px) rotate(${-r}deg) scale(${k})`, transformOrigin: `${o.x}px ${o.y}px` }], { duration: ms, delay, easing: ease, fill: 'forwards' });
+}
+const MESA_EASE = 'cubic-bezier(.55,.05,.25,1)';
+async function entrarPostal(b, code) {
+  const im = b.querySelector('.p-img'), r = parseFloat(b.style.getPropertyValue('--r')) || 0;
+  const W = innerWidth, H = innerHeight, w0 = im.offsetWidth, h0 = im.offsetHeight, o = mesaCentro(im);
+  /* La estampa tiene ya el tamaño final (cubre la pantalla con su proporción) y arranca encogida sobre la postal */
+  const k = Math.max(W / w0, H / h0) * 1.02, w = w0 * k, h = h0 * k;
+  const v = document.createElement('div'); v.className = 'viaje'; v.setAttribute('aria-hidden', 'true');
+  v.innerHTML = `<div class="v-foto" style="width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;background-image:url(${(POSTAL[code] || POSTAL.fr).img})"></div>`;
+  document.body.append(v);
+  const f = v.firstChild, ms = 780;
+  const foto = f.animate([{ transform: `translate(${o.x - W / 2}px,${o.y - H / 2}px) rotate(${r}deg) scale(${1 / k})`, opacity: 0 }, { opacity: 1, offset: .09 }, { transform: 'none', opacity: 1 }], { duration: ms, easing: MESA_EASE, fill: 'forwards' });
+  mesaZoom(o, Math.min(k, 2.6), r, ms, MESA_EASE, 0);
+  const plano = typeof PLANOS !== 'undefined' && LANG_UI[code].cases ? Object.values(PLANOS).find(p => p.name === { fr: 'Lyon', pt: 'Lisboa' }[code]) || PLANOS[{ ar: 'amman' }[code]] : null;
+  if (plano) { const i = new Image(); i.src = plano.img; MESA.pre = i; }
+  await mesaFin(foto, ms);
+  setLang(code); setView('home');
+  /* El plano aparece bajo la estampa mientras la cámara sigue avanzando */
+  await Promise.race([Promise.all([MESA.pre && MESA.pre.decode ? MESA.pre.decode().catch(() => {}) : null, new Promise(q => setTimeout(q, 140))]), new Promise(q => setTimeout(q, 900))]);
+  const out = v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
+  f.animate([{ transform: 'none' }, { transform: 'scale(1.22)' }], { duration: 440, easing: 'ease-out', fill: 'forwards' });
+  await mesaFin(out, 420);
+  v.remove();
+}
+async function abrirLibreta(b) {
+  const tapa = b.querySelector('.l-tapa'), hojas = b.querySelector('.l-hojas'), r = parseFloat(b.style.getPropertyValue('--r')) || 0;
+  const W = innerWidth, H = innerHeight, o = mesaCentro(hojas), k = Math.max(W / hojas.offsetWidth, H / hojas.offsetHeight) * 1.04;
+  const v = document.createElement('div'); v.className = 'viaje'; v.setAttribute('aria-hidden', 'true');
+  const w = hojas.offsetWidth * k, h = hojas.offsetHeight * k;
+  v.innerHTML = `<div class="v-hoja" style="width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px"></div>`;
+  tapa.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-158deg)' }], { duration: 520, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' });
+  const boli = $('.boli'); if (boli) boli.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' });
+  document.body.append(v);
+  const ms = 620, wait = 330;
+  mesaZoom(o, Math.min(k, 2.6), r, ms, MESA_EASE, wait);
+  const a = v.firstChild.animate([{ transform: `translate(${o.x - W / 2}px,${o.y - H / 2}px) rotate(${r}deg) scale(${1 / k})`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: ms, delay: wait, easing: MESA_EASE, fill: 'both' });
+  await mesaFin(a, ms + wait);
+  S.listRoot = true; setView('list'); S.listRoot = true;
+  const out = v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 60, easing: 'ease-out', fill: 'both' });
+  await mesaFin(out, 360);
+  v.remove();
+}
+$('#langsBox').addEventListener('click', async e => {
+  if (e.target.closest('#aboutOpen')) { $('#about').showModal(); return; }
+  const b = e.target.closest('[data-pick]');
+  if (!b || MESA.busy) return;
+  const p = b.dataset.pick;
+  if (mesaCalm()) { if (p === 'words') { S.listRoot = true; setView('list'); S.listRoot = true; } else { setLang(p); setView('home'); } return; }
+  MESA.busy = true; $('#mesa').classList.add('quieta');
+  try { await (p === 'words' ? abrirLibreta(b) : entrarPostal(b, p)); }
+  catch (err) { document.querySelectorAll('.viaje').forEach(x => x.remove()); if (S.view === 'langs') { if (p === 'words') setView('list'); else { setLang(p); setView('home'); } } }
+  finally { MESA.busy = false; const m = $('#mesa'); if (m) m.classList.remove('quieta'); }
+});
+if (S.view === 'langs') renderLangs();
