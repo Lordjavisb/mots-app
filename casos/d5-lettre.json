@@ -4,7 +4,7 @@
   "district": "gerland",
   "role": "detective",
   "title": "La dernière lettre de Lucien Achard",
-  "premise": "Lucien Achard, el último tipógrafo de Gerland, murió a finales de septiembre de 2025. Su taller, una nave de ladrillo llena de cajas de tipos de plomo, vale ahora una fortuna: un promotor quiere construir viviendas en el solar. Su sobrino Grégoire presenta una carta, escrita a máquina y firmada, en la que Lucien habría aceptado vender. Su sobrina Inès no se la cree, y Marthe, la vieja ayudante del taller, guarda desde hace meses el recuerdo de una última llamada. El notario, Maître Perrin, encarga a la Agence Morel una verificación discreta antes de liquidar la herencia.",
+  "premise": "Trabajas como detective en la Agence Morel. Lucien Achard, el último tipógrafo de Gerland, murió a finales de septiembre de 2025. Su taller, una nave de ladrillo llena de cajas de tipos de plomo, vale ahora una fortuna: un promotor quiere construir viviendas en el solar. Su sobrino Grégoire presenta una carta, escrita a máquina y firmada, en la que Lucien habría aceptado vender. Su sobrina Inès no se la cree, y Marthe, la vieja ayudante del taller, guarda desde hace meses el recuerdo de una última llamada. El notario, Maître Perrin, encarga a la Agence Morel una verificación discreta antes de liquidar la herencia.",
   "grammarTags": [
     "subjonctif",
     "conditionnel-passe",
@@ -128,6 +128,10 @@
     "appel": {
       "fr": "Selon Marthe, la veille de sa mort, Lucien a refusé de signer un papier apporté par Grégoire.",
       "es": "Según Marthe, la víspera de su muerte Lucien se negó a firmar un papel que le llevó Grégoire."
+    },
+    "expert": {
+      "fr": "Un « expert » présenté par Valmont a fourni à Grégoire un modèle de la signature, copié aux archives.",
+      "es": "Un «experto» presentado por Valmont le dio a Grégoire un modelo de la firma, copiado en los archivos."
     }
   },
   "scenes": [
@@ -744,7 +748,7 @@
         "answer": "Comment votre oncle aurait-il pu écrire en mars ce qui s'est passé en septembre ?",
         "reply": {
           "who": "gregoire",
-          "fr": "… Il voulait vendre, il me l'avait dit cent fois. Il n'a jamais voulu l'écrire. Valmont m'avait avancé cinquante mille euros en février, et je les avais déjà dépensés. Après sa mort, j'ai pris la machine, j'ai écrit ce qu'il aurait dû écrire, et j'ai imité sa signature. Ce papier, la veille… il ne l'a pas signé. Je suis reparti. Il était vivant quand je suis parti, je vous le jure."
+          "fr": "… Il voulait vendre, il me l'avait dit cent fois. Il n'a jamais voulu l'écrire. Valmont m'avait avancé cinquante mille euros en février, et je les avais déjà dépensés. Après sa mort, j'ai pris la machine et j'ai écrit ce qu'il aurait dû écrire. La signature, je ne savais pas la faire. Mme Valmont m'a présenté un « expert », un homme qui fait des miracles avec les vieux papiers. Il m'a donné un modèle de la signature de mon oncle, copiée sur un acte des archives, et il m'a fait m'entraîner tout un après-midi. Ce papier, la veille… il ne l'a pas signé. Je suis reparti. Il était vivant quand je suis parti, je vous le jure."
         },
         "wrong": [
           {
@@ -898,7 +902,8 @@
     "indiscreet": "La nota mencionaba las lagunas de memoria de Lucien. El abogado de Grégoire se agarra a ese detalle para insinuar que la verdadera voluntad de Lucien era confusa, y la sucesión se alarga meses. Inès no te lo reprocha. Simone sí: «Ce n'était pas la question posée».",
     "rumour": "Además, la nota afirmaba algo que nada probaba. El abogado de Grégoire la usa para acusar a la agencia de parcialidad, y el notario tiene que apartarla del expediente: tu trabajo deja de contar.",
     "ifClue": {
-      "coeur": "Maître Perrin subraya «coeur» en su copia: «Le détail qui aurait dû suffire à me mettre en doute»."
+      "coeur": "Maître Perrin subraya «coeur» en su copia: «Le détail qui aurait dû suffire à me mettre en doute».",
+      "aveu": "Antes de que se lo lleven, Grégoire te dice una última cosa, en voz baja: «L'expert… il avait une petite boutique dans le Vieux Lyon. Il m'a dit que les morts signent toujours ce qu'on leur demande»."
     }
   },
   "rewards": {

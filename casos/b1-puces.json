@@ -1,0 +1,826 @@
+{
+  "id": "b1-puces",
+  "level": "B1",
+  "district": "croix-rousse",
+  "role": "detective",
+  "title": "Les puces du Canal",
+  "premise": "Hace tres semanas entraron a robar en casa de Germaine Faure, 82 años, en la Croix-Rousse, mientras visitaba a su hermana. Se llevaron un cuadro pequeño y el reloj de bolsillo de su difunto marido. La policía tomó nota y nada más. El domingo, un vecino vio el cuadro en un puesto de los Puces du Canal, el gran mercadillo de Villeurbanne. Germaine se presenta en la Agence Morel con sus ahorros en un sobre.",
+  "grammarTags": [
+    "passe-compose",
+    "imparfait",
+    "questions",
+    "pronoms",
+    "plus-que-parfait"
+  ],
+  "start": "s1",
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Mme Germaine Faure",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para Mme Faure?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "germaine": {
+      "name": "Germaine Faure",
+      "role": "Clienta, vecina de la Croix-Rousse",
+      "register": "vous",
+      "voice": {
+        "rate": 0.82,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "coste": {
+      "name": "Bernard Coste",
+      "role": "Vendedor en los Puces du Canal",
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "mercier": {
+      "name": "Yann Mercier",
+      "role": "«Tasador» de Lumière Expertises",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    },
+    "nadia": {
+      "name": "Nadia Roche",
+      "role": "Capitana de policía",
+      "register": "vous",
+      "voice": {
+        "rate": 0.92,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "lucas": {
+      "name": "Lucas Ravel",
+      "role": "Nieto de otra víctima",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    }
+  },
+  "clues": {
+    "estimation": {
+      "fr": "Deux semaines avant le vol, un jeune « expert » est venu faire une estimation gratuite chez Germaine.",
+      "es": "Dos semanas antes del robo, un joven «experto» fue a casa de Germaine a hacer una tasación gratuita."
+    },
+    "photos": {
+      "fr": "L'expert a photographié le tableau, la montre… et la porte d'entrée.",
+      "es": "El experto fotografió el cuadro, el reloj… y la puerta de entrada."
+    },
+    "prospectus": {
+      "fr": "Le prospectus vient de « Lumière Expertises » : estimations gratuites, « discrétion assurée ».",
+      "es": "El folleto es de «Lumière Expertises»: tasaciones gratuitas, «discreción garantizada»."
+    },
+    "camionnette": {
+      "fr": "Le vendeur des puces a acheté le tableau à un jeune homme poli, avec une camionnette blanche.",
+      "es": "El vendedor del mercadillo compró el cuadro a un joven educado que tenía una furgoneta blanca."
+    },
+    "logo": {
+      "fr": "Sur la veste du jeune homme, il y avait un logo en forme d'ampoule.",
+      "es": "En la chaqueta del joven había un logotipo con forma de bombilla."
+    },
+    "quatre": {
+      "fr": "Les quatre personnes cambriolées avaient toutes reçu une estimation gratuite.",
+      "es": "Las cuatro personas robadas habían recibido una tasación gratuita."
+    },
+    "ravel": {
+      "fr": "Mme Ravel, 86 ans, est morte deux jours après le cambriolage. Elle était chez elle.",
+      "es": "Mme Ravel, 86 años, murió dos días después del robo. Estaba en casa."
+    },
+    "carnet": {
+      "fr": "Le carnet de l'expert classe les gens : « veuve, seule, sourde, pas de chien ».",
+      "es": "La libreta del experto clasifica a la gente: «viuda, sola, sorda, sin perro»."
+    },
+    "siege": {
+      "fr": "Lumière Expertises a son siège au 8 rue Tronchet, à l'adresse de la galerie Delorme.",
+      "es": "Lumière Expertises tiene su sede en el número 8 de la rue Tronchet, la dirección de la galería Delorme."
+    },
+    "catalogue": {
+      "fr": "Dans la camionnette, un catalogue de vente : lot 47, une montre gravée « R. F. 1961 », expert L. Delorme.",
+      "es": "En la furgoneta, un catálogo de subasta: lote 47, un reloj grabado «R. F. 1961», experto L. Delorme."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "chapter": {
+        "title": "Jour 1 · Lundi",
+        "text": "Una clienta con un sobre."
+      },
+      "place": "Agence Morel, quai de Serbie",
+      "kind": "dialogue",
+      "intro": "Lunes, 10:00. Germaine Faure se sienta muy recta, con el bolso sobre las rodillas. Deja un sobre en la mesa: «Pour vos honoraires».",
+      "lines": [
+        {
+          "who": "germaine",
+          "fr": "On m'a volé un petit tableau des quais de Saône et la montre de mon mari, René. Il est mort il y a six ans."
+        },
+        {
+          "who": "germaine",
+          "fr": "La police a été gentille, mais elle m'a dit que ces objets ne reviennent jamais."
+        },
+        {
+          "who": "germaine",
+          "fr": "Et dimanche, mon voisin a vu mon tableau aux puces du Canal. Mon tableau ! À vendre, comme un vieux meuble."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Qui savait que vous partiez chez votre sœur ?",
+          "answer": "Presque personne. Ma sœur, ma voisine… et ce jeune homme si poli, l'expert. Je lui en avais parlé.",
+          "clue": "estimation"
+        },
+        {
+          "ask": "Quel expert ?",
+          "answer": "Deux semaines avant, un jeune homme est venu pour une estimation gratuite. Il a pris des photos du tableau, de la montre… et même de la porte d'entrée. Pour l'assurance, il a dit.",
+          "clue": "photos"
+        },
+        {
+          "ask": "Les voleurs ont forcé la porte ?",
+          "answer": "Non. La police dit qu'ils ont ouvert avec un outil, sans rien casser. Des professionnels."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Pourquoi est-ce que la visite de l'expert est importante ?",
+        "answer": "Il savait ce qu'il y avait chez elle et quand elle partait",
+        "options": [
+          "Il savait ce qu'il y avait chez elle et quand elle partait",
+          "Il a réparé la serrure de la porte",
+          "Il a acheté le tableau à Germaine"
+        ],
+        "hint": "¿Qué fotografió y qué le contó Germaine?",
+        "explain": "El «experto» fotografió los objetos de valor y la puerta, y Germaine le contó que se iba a casa de su hermana. Sabía qué había y cuándo la casa estaría vacía.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Simone repite despacio: «Il a vu le tableau, la montre, la porte. Et elle lui a dit qu'elle partait».",
+        "next": "s2"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s2",
+      "place": "Agence Morel",
+      "kind": "document",
+      "intro": "Germaine ha guardado el folleto que el joven le dejó en el buzón. Papel brillante, una bombilla dibujada.",
+      "doc": {
+        "type": "Prospectus",
+        "text": "LUMIÈRE EXPERTISES\nVous avez des objets anciens ? Connaissez leur valeur !\nEstimation gratuite à domicile, sans engagement.\nTableaux, bijoux, montres, argenterie.\nDiscrétion assurée.\nAppelez-nous : 04 78 52 19 30"
+      },
+      "highlights": [
+        {
+          "text": "Estimation gratuite à domicile, sans engagement.",
+          "clue": "prospectus"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la nota para Simone.",
+        "sentence": "Un expert est venu chez Mme Faure deux semaines ___ le vol.",
+        "answer": "avant",
+        "options": [
+          "avant",
+          "après",
+          "pendant",
+          "depuis"
+        ],
+        "tr": "Un experto fue a casa de Mme Faure dos semanas antes del robo.",
+        "hint": "La visita fue primero; el robo, después.",
+        "explain": "«Deux semaines avant le vol»: la tasación ocurrió antes. Fíjate en el orden de los hechos: primero miran, luego roban.",
+        "tags": [
+          "passe-compose"
+        ],
+        "onFail": "Simone dibuja una flecha en la pizarra: visita → robo. «Avant, donc».",
+        "next": "s3"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s3",
+      "place": "Puces du Canal, Villeurbanne",
+      "kind": "dialogue",
+      "intro": "Domingo de mercadillo bajo la llovizna: mesas plegables, muebles viejos, discos. En el puesto 112, entre dos espejos, el cuadro de Germaine. Su dueño fuma un cigarrillo liado.",
+      "lines": [
+        {
+          "who": "coste",
+          "fr": "Il vous plaît, le petit tableau ? Les quais de Saône, peint vers 1910. Je vous le fais à huit cents euros."
+        },
+        {
+          "who": "coste",
+          "fr": "Volé ? Eh, doucement. Moi, je l'ai acheté samedi dernier, à un jeune homme très poli. Trois cents euros, en liquide."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Construye la pregunta: quieres saber cómo era ese joven.",
+        "tiles": [
+          "Comment",
+          "était",
+          "ce",
+          "jeune",
+          "homme",
+          "?",
+          "Combien",
+          "Pourquoi",
+          "a-t-il"
+        ],
+        "answer": "Comment était ce jeune homme ?",
+        "reply": {
+          "who": "coste",
+          "fr": "Grand, bien habillé, une veste bleue avec un petit logo… une ampoule, je crois. Il avait une camionnette blanche. Il revient samedi : il m'a promis d'autres choses."
+        },
+        "wrong": [
+          {
+            "match": "Combien était ce jeune homme ?",
+            "fr": "Combien ? Il n'était pas à vendre, lui ! Posez une vraie question."
+          },
+          {
+            "match": "Pourquoi était ce jeune homme ?",
+            "fr": "Pourquoi ? Je ne comprends pas votre question."
+          }
+        ],
+        "hint": "Para pedir una descripción: «Comment» + «être» en imperfecto.",
+        "explain": "«Comment était…?» pide una descripción en el pasado: el imperfecto «était» describe cómo era. Y la respuesta trae dos pistas: el logotipo de la bombilla y la furgoneta blanca.",
+        "tags": [
+          "questions",
+          "imparfait"
+        ],
+        "onFail": "Bernard Coste se encoge de hombros. Reformulas: «Comment était-il ?». Y por fin habla.",
+        "clue": "logo",
+        "next": "s4"
+      },
+      "art": "puces"
+    },
+    {
+      "id": "s4",
+      "chapter": {
+        "title": "Jour 2 · Mardi",
+        "text": "Simone ha hecho unas llamadas."
+      },
+      "place": "Agence Morel, 9 h",
+      "kind": "document",
+      "intro": "La capitana Roche le ha pasado a Simone, sin papeles oficiales, la lista de robos parecidos de los dos últimos meses. Simone ha llamado a todas las víctimas.",
+      "doc": {
+        "type": "Notes de Simone : cambriolages, septembre et octobre",
+        "text": "M. Gauthier, 79 ans, Brotteaux : argenterie. Estimation gratuite reçue : oui.\nMme Lemoine, 84 ans, Croix-Rousse : bijoux. Estimation gratuite reçue : oui.\nMme Ravel, 86 ans, Croix-Rousse : tableaux, bague. Estimation gratuite reçue : oui. Décédée deux jours après le vol.\nMme Faure, 82 ans, Croix-Rousse : tableau, montre. Estimation gratuite reçue : oui."
+      },
+      "highlights": [
+        {
+          "text": "Décédée deux jours après le vol.",
+          "clue": "ravel"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que les quatre victimes ont en commun ?",
+        "answer": "Elles avaient toutes reçu une estimation gratuite",
+        "options": [
+          "Elles avaient toutes reçu une estimation gratuite",
+          "Elles habitaient toutes dans le même immeuble",
+          "Elles avaient toutes des tableaux"
+        ],
+        "hint": "Mira la última parte de cada línea.",
+        "explain": "Todas las líneas terminan igual: «Estimation gratuite reçue : oui». Los robos no son casualidad: alguien elegía a las víctimas después de visitarlas. «Avaient reçu»: pluscuamperfecto, algo anterior a otro hecho pasado.",
+        "tags": [
+          "comprehension-ecrite",
+          "plus-que-parfait"
+        ],
+        "onFail": "Simone pasa el dedo por la columna de la derecha: «Oui, oui, oui, oui».",
+        "clue": "quatre",
+        "next": "s5"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s5",
+      "place": "Au téléphone",
+      "kind": "dialogue",
+      "intro": "Llamas al nieto de Mme Ravel, la víctima que murió. Lucas Ravel habla en voz baja, como si alguien pudiera oírle.",
+      "lines": [
+        {
+          "who": "lucas",
+          "fr": "Ma grand-mère était chez elle cette nuit-là. Elle dormait. Ils ne pensaient pas qu'elle serait là, je crois."
+        },
+        {
+          "who": "lucas",
+          "fr": "Le matin, la voisine l'a trouvée par terre, dans le couloir. Elle ne pouvait plus parler. Elle est morte deux jours après, à l'hôpital."
+        },
+        {
+          "who": "lucas",
+          "fr": "La police dit qu'elle est tombée. Toute seule. Moi, je ne sais plus quoi croire."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Elle avait reçu un expert, elle aussi ?",
+          "answer": "Oui, un jeune homme. Elle m'en avait parlé au téléphone : « Il est si gentil, il m'a dit que ma bague valait une fortune »."
+        },
+        {
+          "ask": "On a volé sa bague ?",
+          "answer": "Oui. La bague de mariage de mon grand-père. Elle ne l'enlevait jamais… sauf pour dormir."
+        }
+      ],
+      "minQuestions": 1,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tu nota con el pronombre adecuado.",
+        "sentence": "La bague ? Elle ne ___ enlevait jamais, sauf pour dormir.",
+        "answer": "l'",
+        "options": [
+          "l'",
+          "lui",
+          "en",
+          "y"
+        ],
+        "accept": [
+          "la"
+        ],
+        "tr": "¿El anillo? No se lo quitaba nunca, salvo para dormir.",
+        "hint": "«Enlever la bague»: complemento directo.",
+        "explain": "«La bague» es complemento directo de «enlever»: se sustituye por «la», que delante de vocal se apostrofa: «elle ne l'enlevait jamais».",
+        "tags": [
+          "pronoms"
+        ],
+        "onFail": "Lucas repite la frase sin darse cuenta: «Elle ne l'enlevait jamais».",
+        "next": "s6"
+      },
+      "art": "telephone"
+    },
+    {
+      "id": "s6",
+      "place": "Chez toi, mardi, 23 h 05",
+      "kind": "task",
+      "intro": "Ya en casa, el móvil vibra: un mensaje de voz de Bernard Coste, el vendedor del mercadillo. No hay transcripción.",
+      "voicemail": {
+        "who": "coste",
+        "time": "Mardi, 23 h 05",
+        "fr": "Allô, c'est Coste, des puces. Écoutez, je ne veux pas d'histoires. Votre jeune homme m'a appelé ce soir. Il passe samedi à sept heures, avant l'ouverture, avec la camionnette. Il m'a dit : « J'ai du beau, cette fois. Des bagues. » Moi, je ne veux rien savoir. Faites ce que vous voulez."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha el mensaje y escribe la palabra que falta.",
+        "sentence": "Le jeune homme passe samedi à ___ heures, avant l'ouverture.",
+        "answer": "sept",
+        "accept": [
+          "7"
+        ],
+        "tr": "El joven pasa el sábado a las siete, antes de que abra el mercadillo.",
+        "hint": "Escucha la hora justo después de «samedi».",
+        "explain": "«Il passe samedi à sept heures, avant l'ouverture»: el sábado a las siete, con la furgoneta. Y trae anillos. Quizá el de Mme Ravel.",
+        "tags": [
+          "ecoute",
+          "heure"
+        ],
+        "onFail": "Vuelves a poner el mensaje: «samedi à sept heures». Lo apuntas en rojo.",
+        "next": "s7"
+      },
+      "art": "nuit"
+    },
+    {
+      "id": "s7",
+      "chapter": {
+        "title": "Jour 3 · Samedi",
+        "text": "Seis y media de la mañana, todavía de noche."
+      },
+      "place": "Puces du Canal, 7 h",
+      "kind": "dialogue",
+      "intro": "La capitana Roche espera en un coche sin distintivos. Tú, en el puesto 112, finges ordenar discos. A las 7:04 llega una furgoneta blanca. Baja un joven con chaqueta azul y una bombilla bordada en el pecho.",
+      "lines": [
+        {
+          "who": "mercier",
+          "fr": "Salut Bernard. Regarde-moi ça : des bagues anciennes, de l'or. La vieille n'en avait plus besoin."
+        },
+        {
+          "who": "coste",
+          "fr": "… Je t'ai dit que je ne voulais pas d'ennuis."
+        },
+        {
+          "who": "mercier",
+          "fr": "Quels ennuis ? Moi, je fais des estimations. Ce que les gens font après, ce n'est pas mon problème."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Te acercas. Pregúntale de quién eran esos anillos.",
+        "tiles": [
+          "À",
+          "qui",
+          "étaient",
+          "ces",
+          "bagues",
+          "?",
+          "Où",
+          "Combien",
+          "sont"
+        ],
+        "answer": "À qui étaient ces bagues ?",
+        "reply": {
+          "who": "mercier",
+          "fr": "… Qui êtes-vous ? Ce sont des bagues de famille. De ma famille."
+        },
+        "wrong": [
+          {
+            "match": "Combien étaient ces bagues ?",
+            "fr": "Elles ne sont pas à vendre pour vous. Circulez."
+          },
+          {
+            "match": "Où étaient ces bagues ?",
+            "fr": "Dans ma poche. Et elles y restent."
+          }
+        ],
+        "hint": "Para preguntar por el dueño: «À qui» + «être» en imperfecto.",
+        "explain": "«À qui étaient ces bagues ?»: «être à quelqu'un» es pertenecer. Su mentira dura poco: la capitana Roche ya ha salido del coche.",
+        "tags": [
+          "questions",
+          "imparfait"
+        ],
+        "onFail": "Mercier te da la espalda. La capitana Roche llega por detrás y hace la pregunta por ti.",
+        "next": "s8"
+      },
+      "art": "puces"
+    },
+    {
+      "id": "s8",
+      "place": "Commissariat de la Guillotière, 11 h",
+      "kind": "document",
+      "intro": "La capitana Roche ha registrado la furgoneta. Te deja ver, sin tocar, dos cosas que han encontrado en la guantera.",
+      "doc": {
+        "type": "Carnet de Yann Mercier (extraits)",
+        "text": "Mme R., rue d'Austerlitz : veuve, seule, sourde, pas de chien. Bague or, deux tableaux. Dort tôt.\nMme F., Croix-Rousse : veuve, seule. Tableau quais, montre or gravée. Part chez sa sœur le 5.\nM. L., quai Pierre-Scize : marié. Femme méfiante. Laisser tomber."
+      },
+      "doc2": {
+        "type": "Catalogue : Hôtel des ventes des Brotteaux, vente du jeudi",
+        "text": "Lot 47 — Montre de gousset en or, gravée « R. F. 1961 ». Provenance : collection particulière lyonnaise. Estimation : 2 500 – 3 000 €.\nExpert de la vente : M. Laurent Delorme, 8 rue Tronchet."
+      },
+      "highlights": [
+        {
+          "text": "veuve, seule, sourde, pas de chien.",
+          "clue": "carnet"
+        },
+        {
+          "text": "Lot 47 — Montre de gousset en or, gravée « R. F. 1961 ».",
+          "clue": "catalogue"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "in": "doc",
+        "prompt": "¿Qué frase de la libreta muestra que Mercier sabía que Mme Faure no estaría en casa?",
+        "answer": "Part chez sa sœur le 5.",
+        "hint": "Busca la línea de «Mme F.».",
+        "explain": "«Part chez sa sœur le 5»: Germaine se lo contó durante la tasación, y él lo apuntó. Fíjate también en la ficha de Mme R.: «sourde, dort tôt». Creían que no se enteraría de nada.",
+        "tags": [
+          "comprehension-ecrite"
+        ],
+        "onFail": "La capitana pone el dedo en la segunda ficha: «Part chez sa sœur le 5. Il notait tout».",
+        "clue": "carnet",
+        "next": "s9"
+      },
+      "art": "commissariat"
+    },
+    {
+      "id": "s9",
+      "place": "Commissariat de la Guillotière",
+      "kind": "dialogue",
+      "intro": "Mercier no dice una palabra en el interrogatorio. La capitana Roche sale a fumar contigo al patio.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "Lumière Expertises n'existe que sur le papier. Son siège, c'est le 8 rue Tronchet. Vous savez ce qu'il y a au 8 rue Tronchet ?"
+        },
+        {
+          "who": "nadia",
+          "fr": "La galerie de Laurent Delorme. Et l'expert de la vente de jeudi, c'est lui aussi. La montre du mari de votre cliente est le lot quarante-sept."
+        },
+        {
+          "who": "nadia",
+          "fr": "Mais une adresse et un catalogue, ce n'est pas une preuve. Delorme dira qu'il loue un bureau à n'importe qui, et qu'il ne savait rien."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Pourquoi est-ce que la capitaine ne peut pas arrêter Delorme ?",
+        "answer": "Parce qu'une adresse et un catalogue ne prouvent pas qu'il savait",
+        "options": [
+          "Parce qu'une adresse et un catalogue ne prouvent pas qu'il savait",
+          "Parce que Delorme a quitté Lyon",
+          "Parce que Mercier a dit qu'il était innocent"
+        ],
+        "hint": "«Ce n'est pas une preuve»: ¿qué podría alegar Delorme?",
+        "explain": "La sede de la empresa y el catálogo señalan a Delorme, pero él puede decir que alquila un despacho a cualquiera y que no sabía de dónde venía el reloj. Falta probar que lo sabía.",
+        "tags": [
+          "comprehension-orale"
+        ],
+        "onFail": "La capitana aplasta el cigarrillo: «Il dira qu'il ne savait rien. Et pour l'instant, je ne peux pas prouver le contraire».",
+        "clue": "siege",
+        "next": "s10"
+      },
+      "art": "commissariat"
+    },
+    {
+      "id": "s10",
+      "place": "Agence Morel, samedi soir",
+      "kind": "task",
+      "intro": "Simone borra la pizarra y dibuja cuatro casillas. Arriba, sin borrar, sigue la pregunta de siempre: «Expert ?».",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Comment les victimes étaient choisies ?",
+            "options": [
+              "Par une fausse estimation gratuite",
+              "Au hasard, dans la rue",
+              "Par une agence immobilière"
+            ],
+            "answer": "Par une fausse estimation gratuite"
+          },
+          {
+            "label": "Qui faisait les estimations ?",
+            "options": [
+              "Yann Mercier",
+              "Bernard Coste",
+              "Laurent Delorme"
+            ],
+            "answer": "Yann Mercier"
+          },
+          {
+            "label": "Où allaient les objets sans grande valeur ?",
+            "options": [
+              "Aux puces du Canal",
+              "À la vente du jeudi",
+              "En Suisse"
+            ],
+            "answer": "Aux puces du Canal"
+          },
+          {
+            "label": "Et les objets de valeur ?",
+            "options": [
+              "À la vente aux enchères des Brotteaux",
+              "Chez Mme Faure",
+              "Au commissariat"
+            ],
+            "answer": "À la vente aux enchères des Brotteaux"
+          }
+        ],
+        "hint": "Repasa el folleto, las notas de Simone, la libreta de Mercier y el catálogo.",
+        "explain": "Mercier elegía a las víctimas con tasaciones falsas y apuntaba quién vivía sola y cuándo salía. Lo barato acababa en el mercadillo; lo valioso, como el reloj de René Faure, en la subasta de los Brotteaux.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige la pizarra en silencio y luego te explica cada casilla.",
+        "next": "s10p"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s10p",
+      "place": "Agence Morel, samedi soir",
+      "kind": "task",
+      "intro": "Simone señala la primera casilla. «Pour Mme Faure, c'est ça l'essentiel. Mais il faut le prouver».",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Les victimes étaient choisies grâce aux fausses estimations gratuites.",
+        "answer": [
+          "quatre",
+          "carnet"
+        ],
+        "options": [
+          "quatre",
+          "carnet",
+          "logo",
+          "siege",
+          "camionnette",
+          "ravel"
+        ],
+        "hint": "Una pista muestra lo que tienen en común las víctimas; otra, cómo las elegía Mercier.",
+        "explain": "Las cuatro víctimas habían recibido una tasación gratuita, y la libreta de Mercier muestra que en cada visita apuntaba lo que había que robar y cuándo. La bombilla, la furgoneta o la sede señalan a Mercier y a Delorme, pero no explican cómo se elegía a las víctimas.",
+        "onFail": "Simone deja dos fichas sobre la mesa: «Quatre victimes, quatre estimations. Et un carnet qui dit tout».",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s11"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s11",
+      "place": "Agence Morel, dimanche",
+      "kind": "article",
+      "intro": "El informe es para Germaine, pero lo leerá también la capitana Roche. Y quizá, algún día, un juez.",
+      "headline": {
+        "answer": "Les fausses estimations choisissaient les victimes",
+        "tiles": [
+          "Les",
+          "fausses",
+          "estimations",
+          "choisissaient",
+          "les",
+          "victimes"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Le tableau de Mme Faure a été retrouvé aux puces du Canal.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Yann Mercier choisissait les victimes pendant de fausses estimations gratuites.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "La montre de M. Faure est le lot 47 de la vente du jeudi, aux Brotteaux.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Mme Ravel, 86 ans, a été poussée par les cambrioleurs.",
+          "verified": false
+        },
+        {
+          "id": "f5",
+          "fr": "Bernard Coste a acheté des objets volés en sachant qu'ils étaient volés.",
+          "verified": false,
+          "sensitive": true
+        },
+        {
+          "id": "f6",
+          "fr": "Lumière Expertises a son siège à l'adresse de la galerie Delorme.",
+          "verified": true
+        }
+      ],
+      "next": "end",
+      "art": "agence"
+    }
+  ],
+  "ending": {
+    "base": "Bernard Coste devuelve el cuadro sin discutir. Germaine lo cuelga en el mismo clavo y se queda un rato mirándolo. Yann Mercier queda en prisión preventiva; no dice una palabra sobre quién le pagaba. El lunes, la capitana Roche llama a Simone: el lote 47 sigue en el catálogo de la subasta del jueves. Delorme no lo ha retirado.",
+    "discreet": "El informe no acusa a Bernard Coste. Cuando vuelves al mercadillo, te guarda un disco viejo de Brel: «Cadeau. Et pas de questions».",
+    "indiscreet": "El informe insinuaba que Bernard Coste sabía que compraba objetos robados. Él se entera y, cuando la policía le pide que declare contra Mercier, de repente no recuerda nada.",
+    "rumour": "Además, el informe afirmaba que habían empujado a Mme Ravel. Nada lo prueba. Lucas Ravel lo lee, se lo cree y lo cuenta en las redes; la familia de la víctima vive otra vez la pesadilla y la agencia tiene que rectificar.",
+    "ifClue": {
+      "ravel": "Antes de irte de la comisaría, la capitana Roche te enseña la última línea del expediente de Mme Ravel: «Chute accidentelle». Y debajo, a lápiz, de su puño y letra: «Vraiment ?»."
+    }
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "le cambriolage",
+        "el robo en vivienda"
+      ],
+      [
+        "cambrioler",
+        "robar (en una casa)"
+      ],
+      [
+        "les puces",
+        "el mercadillo, el rastro"
+      ],
+      [
+        "le stand",
+        "el puesto"
+      ],
+      [
+        "une estimation",
+        "una tasación"
+      ],
+      [
+        "gratuit",
+        "gratuito"
+      ],
+      [
+        "la camionnette",
+        "la furgoneta"
+      ],
+      [
+        "l'ampoule",
+        "la bombilla"
+      ],
+      [
+        "la montre de gousset",
+        "el reloj de bolsillo"
+      ],
+      [
+        "la bague",
+        "el anillo"
+      ],
+      [
+        "le lot",
+        "el lote"
+      ],
+      [
+        "la vente aux enchères",
+        "la subasta"
+      ],
+      [
+        "le siège",
+        "la sede"
+      ],
+      [
+        "la veuve",
+        "la viuda"
+      ],
+      [
+        "sourd",
+        "sordo"
+      ],
+      [
+        "enlever",
+        "quitarse (una prenda, una joya)"
+      ],
+      [
+        "en liquide",
+        "en efectivo"
+      ],
+      [
+        "le recel",
+        "la receptación"
+      ],
+      [
+        "méfiant",
+        "desconfiado"
+      ],
+      [
+        "la garde à vue",
+        "la detención policial"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "valait",
+      "valía",
+      "valoir"
+    ],
+    [
+      "enlevait",
+      "se quitaba",
+      "enlever"
+    ],
+    [
+      "décédée",
+      "fallecida",
+      "décéder"
+    ],
+    [
+      "reçue",
+      "recibida",
+      "recevoir"
+    ],
+    [
+      "étaient",
+      "eran, estaban",
+      "être"
+    ],
+    [
+      "méfiante",
+      "desconfiada",
+      "méfiant"
+    ],
+    [
+      "laisser tomber",
+      "dejarlo, olvidarlo"
+    ],
+    [
+      "gravée",
+      "grabada",
+      "graver"
+    ]
+  ]
+}

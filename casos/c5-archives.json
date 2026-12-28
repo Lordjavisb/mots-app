@@ -3,28 +3,29 @@
   "level": "C1",
   "district": "presquile",
   "title": "L'original",
-  "premise": "Dos días después del artículo llega al diario un requerimiento de los abogados de Saône Horizon. El pleno vota el permiso de demolición en diez días. Para sostener lo publicado hace falta el original firmado del informe, que Henri depositó en las Archives municipales en 2019. Y alguien más lo buscó antes que tú: Mireille Vasseur.",
+  "premise": "Trabajas como detective en la Agence Morel. Odile Dubreuil, viuda de un experto en patrimonio, sostiene en público que el informe de su marido sobre los talleres de canuts de la Croix-Rousse fue falsificado en 2019. Los abogados de la promotora Saône Horizon la amenazan con una demanda por difamación: según ellos, no existe ningún documento auténtico que le dé la razón. Henri Dubreuil depositó el original firmado en los Archives municipales. Su abogada, Anne-Sophie Garnier, encarga a la agencia encontrarlo antes de que venza el plazo. Pero alguien llegó a esa caja antes que tú.",
   "grammarTags": [
     "conditionnel",
     "subjonctif",
     "passe-simple",
-    "registre-juridique"
+    "registre-juridique",
+    "plus-que-parfait"
   ],
   "start": "s1",
   "characters": {
-    "helene": {
-      "name": "Hélène Dumas",
-      "role": "Jefa de la sección local",
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
       "register": "tu",
       "voice": {
-        "rate": 1.05,
-        "pitch": 1.05,
+        "rate": 1.0,
+        "pitch": 0.95,
         "voice": 0
       }
     },
     "anne": {
       "name": "Anne-Sophie Garnier",
-      "role": "Abogada del diario",
+      "role": "Abogada de Mme Dubreuil",
       "register": "vous",
       "voice": {
         "rate": 1.0,
@@ -42,19 +43,19 @@
         "voice": 1
       }
     },
-    "mireille": {
-      "name": "Mireille Vasseur",
-      "role": "Antigua periodista del Courrier",
+    "martine": {
+      "name": "Martine Rivière",
+      "role": "Madre de Camille Rivière",
       "register": "vous",
       "voice": {
-        "rate": 0.9,
-        "pitch": 1.0,
+        "rate": 0.88,
+        "pitch": 1.05,
         "voice": 0
       }
     },
     "gilet": {
       "name": "Pascal Gilet",
-      "role": "Jefe del servicio de Patrimonio",
+      "role": "Antiguo jefe del servicio de Patrimonio",
       "register": "vous",
       "voice": {
         "rate": 0.95,
@@ -66,12 +67,12 @@
   "scenes": [
     {
       "id": "s1",
-      "place": "La rédaction",
+      "place": "Agence Morel, quai de Serbie",
       "kind": "document",
-      "intro": "Jueves, 9:00. Hélène deja la carta sobre tu mesa sin decir nada. Membrete de un bufete de la Presqu'île.",
+      "intro": "Jueves, 9:00. Anne-Sophie Garnier deja una carta sobre la mesa de Simone. Membrete de un bufete de la Presqu'île.",
       "doc": {
-        "type": "Mise en demeure",
-        "text": "Madame la Directrice de la publication,\nL'article paru dans votre édition de mardi laisse entendre que notre cliente, la société Saône Horizon, aurait obtenu la modification d'un rapport d'expertise. De telles allégations, qui ne reposent sur aucun document authentique, portent gravement atteinte à sa réputation.\nNous vous mettons en demeure de retirer cet article sous huit jours, faute de quoi notre cliente se réserve le droit d'engager toute action utile, notamment pour diffamation.\nVeuillez agréer, Madame, l'expression de nos salutations distinguées."
+        "type": "Mise en demeure adressée à Mme Odile Dubreuil",
+        "text": "Madame,\nVous affirmez publiquement que notre cliente, la société Saône Horizon, aurait obtenu la modification d'un rapport d'expertise. De telles allégations, qui ne reposent sur aucun document authentique, portent gravement atteinte à sa réputation.\nNous vous mettons en demeure de cesser ces déclarations sous huit jours, faute de quoi notre cliente se réserve le droit d'engager toute action utile, notamment pour diffamation.\nVeuillez agréer, Madame, l'expression de nos salutations distinguées."
       },
       "highlights": [
         {
@@ -85,33 +86,37 @@
       ],
       "gate": {
         "type": "choice",
-        "prompt": "Que reprochent les avocats à l'article, et que demandent-ils ?",
-        "answer": "Qu'il ne s'appuie sur aucun document authentique ; ils exigent son retrait sous huit jours",
+        "prompt": "Que reprochent les avocats à Mme Dubreuil, et que demandent-ils ?",
+        "answer": "Ses accusations ne s'appuient sur aucun document authentique ; ils exigent qu'elle se taise sous huit jours",
         "options": [
-          "Qu'il ne s'appuie sur aucun document authentique ; ils exigent son retrait sous huit jours",
-          "Qu'il contient des erreurs de dates ; ils demandent un droit de réponse",
-          "Qu'il cite Odile Dubreuil ; ils exigent qu'elle soit entendue par la police"
+          "Ses accusations ne s'appuient sur aucun document authentique ; ils exigent qu'elle se taise sous huit jours",
+          "Elle a fait des erreurs de dates ; ils demandent un droit de réponse",
+          "Elle a volé des documents ; ils exigent qu'elle les rende"
         ],
         "hint": "Busca el reproche en la relativa «qui ne reposent sur…» y la exigencia en «nous vous mettons en demeure de…».",
-        "explain": "El punto débil que atacan es la autenticidad: un borrador sin firmar y una copia de carta. De ahí la exigencia de retirada en ocho días bajo amenaza de demanda por difamación.",
+        "explain": "El punto débil que atacan es la autenticidad: un borrador sin firmar y una copia de carta no bastan. De ahí la exigencia de callar en ocho días, bajo amenaza de demanda por difamación. «Aurait obtenu»: condicional de la información no confirmada.",
         "tags": [
           "registre-juridique",
           "conditionnel"
         ],
-        "onFail": "Hélène subraya dos frases con rotulador: «Aucun document authentique. Sous huit jours. Le reste, c'est de la politesse d'avocat».",
+        "onFail": "Anne-Sophie subraya dos frases con rotulador: «Aucun document authentique. Sous huit jours. Le reste, c'est de la politesse d'avocat».",
         "next": "s2",
         "fiche": "registre-soutenu"
       },
-      "art": "redaction"
+      "art": "agence",
+      "chapter": {
+        "title": "Jour 1 · Jeudi",
+        "text": "Una carta certificada."
+      }
     },
     {
       "id": "s2",
-      "place": "Bureau d'Anne-Sophie Garnier",
+      "place": "Agence Morel",
       "kind": "dialogue",
       "lines": [
         {
           "who": "anne",
-          "fr": "Ils ont visé juste : sans l'original, nous serions en difficulté devant un tribunal."
+          "fr": "Ils ont visé juste : sans l'original, Mme Dubreuil serait en difficulté devant un tribunal."
         },
         {
           "who": "anne",
@@ -125,7 +130,7 @@
       "gate": {
         "type": "gap",
         "prompt": "Completa la estrategia de defensa tal como la formula la abogada.",
-        "sentence": "Il faudrait que le journal ___ produire l'original signé du rapport.",
+        "sentence": "Il faudrait que Mme Dubreuil ___ produire l'original signé du rapport.",
         "answer": "puisse",
         "options": [
           "puisse",
@@ -133,7 +138,7 @@
           "pourrait",
           "pouvait"
         ],
-        "tr": "Haría falta que el periódico pudiera presentar el original firmado del informe.",
+        "tr": "Haría falta que la Sra. Dubreuil pudiera presentar el original firmado del informe.",
         "hint": "«Il faudrait que» rige subjuntivo, aunque vaya en condicional.",
         "explain": "«Il faudrait que» exige subjuntivo: «qu'il puisse». (En lengua literaria se encuentra también el imperfecto de subjuntivo, «qu'il pût».)",
         "tags": [
@@ -142,13 +147,14 @@
         "onFail": "Anne-Sophie corrige al margen, sin levantar la vista: «Il faudrait qu'il puisse. Subjonctif, toujours».",
         "next": "s3"
       },
-      "art": "bureau"
+      "art": "agence",
+      "intro": "Anne-Sophie se quita las gafas y te explica lo que necesita."
     },
     {
       "id": "s3",
       "place": "Archives municipales",
       "kind": "dialogue",
-      "intro": "Un edificio de piedra junto al Saona. Gilles Morand, archivero, te recibe entre estanterías metálicas. Habla como escribe: con frases largas y un punto de ironía. Le das el número de depósito que citaba la carta de Henri.",
+      "intro": "Un edificio de piedra junto al Saona. Gilles Morand, archivero, te recibe entre estanterías metálicas. Habla como escribe: con frases largas y un punto de ironía. Le das el número de depósito de Henri.",
       "lines": [
         {
           "who": "morand",
@@ -156,18 +162,23 @@
         },
         {
           "who": "morand",
-          "fr": "Votre dossier, je m'en souviens. Il y a deux ans, une dame aux cheveux gris l'a demandé. Elle en a lu chaque page, deux fois, puis elle est repartie sans rien dire."
+          "fr": "Votre dossier, je m'en souviens. En 2021, un chercheur l'a demandé : M. Vidal. Il avait été notre restaurateur, autrefois. Le meilleur que j'aie connu. Il est parti peu après… après l'accident."
         },
         {
           "who": "morand",
-          "fr": "Avant de vous le confier, permettez-moi une petite épreuve : ces ateliers ont une histoire, et elle est écrite au passé simple."
+          "fr": "Avant de vous confier la boîte, permettez-moi une petite épreuve : ces ateliers ont une histoire, et elle est écrite au passé simple."
         }
       ],
       "questions": [
         {
-          "ask": "Cette dame vous a-t-elle laissé un message ?",
-          "answer": "Elle m'a demandé de glisser une enveloppe dans le dossier, « pour la personne qui viendrait après elle ». Je l'ai fait.",
-          "clue": "enveloppe"
+          "ask": "Quel accident ?",
+          "answer": "Camille Rivière, notre jeune restauratrice. Elle est tombée d'une échelle, dans les magasins du sous-sol, un soir de mars 2021. Elle était seule. On l'a trouvée le lendemain matin. Elle avait vingt-six ans.",
+          "clue": "camille"
+        },
+        {
+          "ask": "Qui est exactement M. Vidal ?",
+          "answer": "Étienne Vidal. Un homme d'une grande culture : papiers anciens, encres, écritures. Il a ouvert un atelier dans le Vieux Lyon. Il « expertise », dit-il.",
+          "clue": "vidal"
         },
         {
           "ask": "Quelqu'un d'autre a-t-il demandé ce dossier ?",
@@ -175,7 +186,7 @@
           "clue": "non-communicable"
         }
       ],
-      "minQuestions": 1,
+      "minQuestions": 2,
       "next": "s4",
       "art": "archives"
     },
@@ -211,39 +222,40 @@
       "id": "s5",
       "place": "Archives municipales, salle de lecture",
       "kind": "document",
-      "intro": "Morand vuelve con una caja gris. Dentro, el informe firmado, con el sello de entrada en el Archivo. Y una ficha de consulta.",
+      "intro": "Morand vuelve con una caja gris y unos guantes de algodón. La abres. Dentro no hay un original firmado. Hay dos.",
       "doc": {
         "type": "Registre des dépôts — n° 2019-114",
-        "text": "Objet : rapport d'expertise « Ateliers d'Austerlitz », version signée, 31 pages.\nDéposé par : H. Dubreuil, le 2 avril 2019. Tampon des Archives municipales.\nPage 12, conclusion : « Avis favorable à l'inscription des ateliers au titre des monuments historiques. »\nDemande de classement « non communicable » (service Patrimoine, 20 juin 2019) : refusée.\nConsultations : Mireille Vasseur, Le Courrier de Lyon, 16 septembre 2024."
+        "text": "Objet : rapport d'expertise « Ateliers d'Austerlitz », version signée, 31 pages.\nDéposé par : H. Dubreuil, le 2 avril 2019. Tampon des Archives municipales.\nDemande de classement « non communicable » (service Patrimoine, 20 juin 2019) : refusée.\nConsultation : É. Vidal, chercheur, 9 mars 2021.\nReconditionnement du dossier : C. Rivière, 10 mars 2021."
       },
       "highlights": [
         {
-          "text": "Déposé par : H. Dubreuil, le 2 avril 2019. Tampon des Archives municipales.",
-          "clue": "original-tamponne"
+          "text": "Consultation : É. Vidal, chercheur, 9 mars 2021.",
+          "clue": "vidal"
         },
         {
-          "text": "Demande de classement « non communicable » (service Patrimoine, 20 juin 2019) : refusée.",
-          "clue": "non-communicable"
+          "text": "Le tampon d'entrée, à l'encre violette, déborde sur la signature.",
+          "clue": "tampon"
         }
       ],
       "gate": {
         "type": "choice",
-        "prompt": "En quoi ce document répond-il à la mise en demeure ?",
-        "answer": "C'est une version signée et tamponnée, déposée avant la publication, qui conclut à la protection",
+        "prompt": "Quel exemplaire est l'original déposé par Henri Dubreuil ?",
+        "answer": "L'exemplaire A : le tampon d'entrée a été posé à l'encre, sur un document déjà signé",
         "options": [
-          "C'est une version signée et tamponnée, déposée avant la publication, qui conclut à la protection",
-          "Il prouve que Saône Horizon a payé le service du Patrimoine pour modifier le rapport en 2019",
-          "Il montre que Mireille Vasseur a modifié elle-même le rapport lors de sa consultation en 2024"
+          "L'exemplaire A : le tampon d'entrée a été posé à l'encre, sur un document déjà signé",
+          "L'exemplaire B : son tampon est plus net et plus officiel",
+          "Les deux : Henri a déposé deux versions"
         ],
-        "hint": "Los abogados hablaban de «document authentique». ¿Qué tiene este que no tenían el borrador y la copia?",
-        "explain": "Firma, sello de entrada y fecha anterior a la publicación: es exactamente el documento auténtico que reclamaban los abogados. No prueba un pago; prueba que la versión publicada no es la del autor.",
+        "hint": "Piensa en el orden: primero se firma, luego el archivo sella la entrada.",
+        "explain": "Un sello de entrada se pone cuando el documento llega, ya firmado: por eso, en el auténtico, la tinta pisa la firma. En el B, el sello está impreso al lado, y el papel es demasiado blanco para tener años. Alguien preparó un «original» con la conclusión contraria y lo metió en la caja.",
         "tags": [
           "comprehension-ecrite",
-          "registre-juridique"
+          "deduction"
         ],
-        "onFail": "Anne-Sophie, al teléfono: «Signé, tamponné, daté du 2 avril ? Alors c'est notre document authentique. Ne dites rien de plus que ce qu'il dit».",
+        "onFail": "Morand te tiende la lupa: «Regardez l'encre. Un tampon d'entrée se pose sur un document signé, pas à côté».",
         "next": "s6",
-        "fiche": "registre-soutenu"
+        "fiche": "registre-soutenu",
+        "clue": "deux-exemplaires"
       },
       "art": "archives-v",
       "search": {
@@ -263,8 +275,8 @@
               {
                 "v": "Ouvrir",
                 "es": "Abrir",
-                "fr": "Dans la boîte grise, il y a le rapport signé, avec le tampon des Archives.",
-                "tr": "En la caja gris está el informe firmado, con el sello del Archivo.",
+                "fr": "Dans la boîte grise, deux rapports reliés, l'un sur l'autre. Même titre, même signature. Pas le même papier.",
+                "tr": "En la caja gris, dos informes encuadernados, uno sobre otro. Mismo título, misma firma. No el mismo papel.",
                 "key": true
               }
             ]
@@ -283,8 +295,9 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Une enveloppe jaunie, encore fermée.",
-                "tr": "Un sobre amarillento, todavía cerrado."
+                "fr": "Une enveloppe, collée au fond de la boîte avec du ruban adhésif. Sur le dessus, à la main : « Pour qui ouvrira ce dossier après moi ». Une écriture ronde, jeune.",
+                "tr": "Un sobre pegado al fondo de la caja con cinta adhesiva. Encima, a mano: «Para quien abra este expediente después de mí». Una letra redonda, joven.",
+                "key": true
               }
             ]
           },
@@ -302,8 +315,9 @@
               {
                 "v": "Prendre",
                 "es": "Coger",
-                "fr": "Une grosse loupe pour lire les petits caractères.",
-                "tr": "Una lupa grande para leer la letra pequeña."
+                "fr": "Sous la loupe, le tampon de l'exemplaire A : l'encre violette passe par-dessus les lettres de la signature.",
+                "tr": "Bajo la lupa, el sello del ejemplar A: la tinta violeta pasa por encima de las letras de la firma.",
+                "key": true
               }
             ]
           },
@@ -322,7 +336,7 @@
                 "v": "Regarder",
                 "es": "Mirar",
                 "fr": "Des gants en coton blanc. Ici, on ne touche pas les documents à mains nues.",
-                "tr": "Guantes de algodón blanco. Aquí los documentos no se tocan con las manos desnudas."
+                "tr": "Unos guantes de algodón blanco. Aquí no se tocan los documentos con las manos desnudas."
               }
             ]
           },
@@ -340,8 +354,8 @@
               {
                 "v": "Allumer",
                 "es": "Encender",
-                "fr": "La lampe verte éclaire la table.",
-                "tr": "La lámpara verde ilumina la mesa."
+                "fr": "La lampe verte éclaire la table. Sous sa lumière, l'exemplaire B paraît presque bleu tant il est blanc.",
+                "tr": "La lámpara verde ilumina la mesa. Con su luz, el ejemplar B parece casi azul de tan blanco."
               }
             ]
           },
@@ -359,8 +373,8 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Un chariot avec d'autres boîtes, prêtes à retourner sur les étagères.",
-                "tr": "Un carrito con otras cajas, listas para volver a las estanterías."
+                "fr": "Un chariot avec d'autres boîtes. Sur l'étiquette de l'une d'elles, une signature : « C. Rivière ».",
+                "tr": "Un carrito con otras cajas. En la etiqueta de una, una firma: «C. Rivière»."
               }
             ]
           },
@@ -378,48 +392,57 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Des centaines de boîtes, toutes numérotées.",
-                "tr": "Cientos de cajas, todas numeradas."
+                "fr": "Des centaines de boîtes, toutes numérotées. Au fond, une échelle roulante, très haute.",
+                "tr": "Cientos de cajas, todas numeradas. Al fondo, una escalera con ruedas, muy alta."
               }
             ]
           }
         ]
+      },
+      "chapter": {
+        "title": "Jour 2 · Viernes",
+        "text": "La caja gris."
+      },
+      "doc2": {
+        "type": "Tes notes : deux exemplaires dans la boîte",
+        "text": "Exemplaire A : page 12, avis favorable à la protection. Papier jauni. Le tampon d'entrée, à l'encre violette, déborde sur la signature.\nExemplaire B : page 12, avis défavorable. Papier très blanc. Le tampon est imprimé, parfaitement net, posé à côté de la signature."
       }
     },
     {
       "id": "s6",
       "place": "Archives municipales",
       "kind": "document",
-      "intro": "Al fondo de la caja está el sobre del que hablaba Morand. Dentro, una carta escrita a mano.",
-      "introNoClue": "Al cerrar la caja cae un sobre sin remitente. Dentro, una carta escrita a mano.",
-      "needsClue": "enveloppe",
+      "intro": "Despegas el sobre del fondo de la caja. Dentro, una carta escrita a mano, fechada el 10 de marzo de 2021.",
+      "introNoClue": "Al levantar los dos informes, ves un sobre pegado al fondo de la caja. Dentro, una carta escrita a mano, fechada el 10 de marzo de 2021.",
+      "needsClue": "vidal",
       "doc": {
-        "type": "Lettre de Mireille Vasseur",
-        "text": "À qui trouvera ce dossier après moi,\nJ'ai eu l'original entre les mains, mais je n'ai pas pu publier. Pour autant que je sache, personne, en dehors du service du Patrimoine, ne savait que ce dépôt existait : le révéler, c'était désigner la personne qui m'en avait parlé. Elle aurait perdu son poste, et je n'avais pas le droit de l'exposer. Si vous lisez ceci, c'est que vous avez trouvé le chemin sans elle.\nJe marche tous les dimanches matin sur l'esplanade de Fourvière. Venez, si vous voulez la fin de l'histoire.\nM. V."
+        "type": "Lettre de Camille Rivière, 10 mars 2021",
+        "text": "Pour qui ouvrira ce dossier après moi,\nHier, M. Vidal a consulté ce dossier. Ce matin, en le reconditionnant, j'ai trouvé un deuxième exemplaire glissé dedans. Ce n'est pas le nôtre : le papier est neuf, le tampon est faux. Je les ai laissés tous les deux, pour qu'on puisse comparer un jour.\nJe n'ose en parler à personne. M. Vidal a des amis à la mairie, et il m'a dit ce matin, en souriant, que les échelles des magasins étaient « bien dangereuses pour une jeune femme seule ».\nC. R."
       },
       "highlights": [
         {
-          "text": "le révéler, c'était désigner la personne qui m'en avait parlé",
-          "clue": "source-mireille"
+          "text": "j'ai trouvé un deuxième exemplaire glissé dedans",
+          "clue": "lettre-camille"
         }
       ],
       "gate": {
         "type": "choice",
-        "prompt": "Pourquoi Mireille n'a-t-elle pas publié en 2024 ?",
-        "answer": "Pour ne pas exposer une source qui aurait perdu son emploi",
+        "prompt": "Pourquoi Camille a-t-elle laissé le faux dans la boîte ?",
+        "answer": "Pour que quelqu'un puisse un jour comparer les deux exemplaires",
         "options": [
-          "Pour ne pas exposer une source qui aurait perdu son emploi",
-          "Parce que l'original avait disparu des archives",
-          "Parce que Saône Horizon l'avait payée"
+          "Pour que quelqu'un puisse un jour comparer les deux exemplaires",
+          "Parce qu'elle ne savait pas lequel était le vrai",
+          "Parce que M. Vidal lui avait demandé de le garder"
         ],
-        "hint": "El condicional pasado («aurait perdu») expresa lo que habría pasado si publicaba.",
-        "explain": "Solo alguien de dentro sabía que existía el depósito: publicarlo en 2024 habría señalado a su fuente, que «aurait perdu son poste». Tú has llegado por otro camino, la carta de Henri, y no expones a nadie.",
+        "hint": "«Pour qu'on puisse comparer un jour».",
+        "explain": "Camille sabía cuál era el auténtico, pero sacar el falso habría borrado la prueba. Dejó los dos «pour qu'on puisse comparer»: «pour que» exige subjuntivo. Dos días después estaba muerta al pie de una escalera.",
         "tags": [
-          "conditionnel"
+          "subjonctif",
+          "comprehension-ecrite"
         ],
-        "onFail": "Relees despacio la segunda frase. «Aurait perdu son poste»: no era falta de pruebas, era una persona.",
+        "onFail": "Relees despacio la tercera frase. «Pour qu'on puisse comparer un jour.» Lo que dejó Camille no es un descuido: es una prueba.",
         "next": "s7",
-        "fiche": "hypotheses-passe"
+        "clue": "lettre-camille"
       },
       "art": "archives"
     },
@@ -427,61 +450,66 @@
       "id": "s7",
       "place": "Esplanade de Fourvière, dimanche",
       "kind": "dialogue",
-      "intro": "Domingo, 10:00. Toda Lyon a vuestros pies, los tejados de la Presqu'île y, al fondo, la colina de la Croix-Rousse. Una mujer de pelo gris te reconoce antes de que la saludes.",
+      "intro": "Domingo, 10:00. Toda Lyon a vuestros pies. Martine Rivière ha elegido el sitio: aquí venía con su hija de pequeña. No ha traído flores. Lleva en el bolso la carta de Camille, que le has enseñado por teléfono.",
       "lines": [
         {
-          "who": "mireille",
-          "fr": "Vous avez donc trouvé l'enveloppe. Morand a tenu parole, comme toujours."
+          "who": "martine",
+          "fr": "On m'a dit : un accident. Une échelle, une chute, une jeune femme fatiguée qui travaillait trop tard."
         },
         {
-          "who": "mireille",
-          "fr": "J'aurais voulu publier cette histoire il y a deux ans. Je ne l'ai pas fait, et je ne le regrette pas : on ne sacrifie pas une source pour un article, aussi bon soit-il."
+          "who": "martine",
+          "fr": "Camille ne restait jamais le soir aux Archives. Jamais. Elle avait peur des magasins vides ; elle disait que les boîtes « respiraient ». Ce soir-là, quelqu'un lui avait demandé de rester."
         },
         {
-          "who": "mireille",
-          "fr": "Vous, vous n'avez besoin de personne. Le registre des archives suffit. Publiez ce que le document dit, rien de plus — le reste ne vous appartient pas — et laissez M. Gilet répondre."
+          "who": "martine",
+          "fr": "Trois jours avant, elle m'avait dit au téléphone : « Maman, si je disais ce que j'ai vu, personne ne me croirait. » Je ne lui ai pas posé de questions. Je n'en pose plus depuis."
         }
       ],
       "questions": [
         {
-          "ask": "Qui était votre source ?",
-          "answer": "Ne me demandez pas ça. Vous savez déjà que je ne vous répondrai pas, et vous n'en avez pas besoin."
+          "ask": "Qui lui avait demandé de rester ?",
+          "answer": "Elle a laissé un message à son copain : « Je reste un peu, quelqu'un veut voir un dossier. » C'est tout. La police n'a jamais cherché qui.",
+          "clue": "jamais-le-soir"
         },
         {
-          "ask": "Pourquoi avez-vous quitté le journal ?",
-          "answer": "Parce que je ne pouvais ni écrire ce que je savais ni faire semblant de ne pas le savoir. Hélène a compris. Elle m'a gardé mon tiroir… et la clé.",
-          "clue": "tiroir"
+          "ask": "Elle vous avait parlé de M. Vidal ?",
+          "answer": "Elle l'admirait, au début. Il lui avait tout appris. Ensuite, elle n'a plus voulu prononcer son nom."
         },
         {
-          "ask": "Reviendriez-vous au Courrier ?",
-          "answer": "Peut-être, si le journal publie cet article. On verra bien."
+          "ask": "Vous accepteriez que la police rouvre l'enquête ?",
+          "answer": "Il faudrait d'abord qu'on me prouve que ça servirait à quelque chose. Mais oui. Pour elle, oui."
         }
       ],
       "minQuestions": 2,
       "gate": {
         "type": "choice",
-        "prompt": "Quel conseil Mireille vous donne-t-elle pour l'article ?",
-        "answer": "S'en tenir à ce que dit le document et donner à M. Gilet la possibilité de répondre",
+        "prompt": "Qu'est-ce qui rend « l'accident » de Camille suspect, selon sa mère ?",
+        "answer": "Camille ne restait jamais le soir, et ce soir-là quelqu'un le lui avait demandé",
         "options": [
-          "S'en tenir à ce que dit le document et donner à M. Gilet la possibilité de répondre",
-          "Révéler le nom de sa source pour que l'article soit plus fort et plus difficile à attaquer",
-          "Attendre le vote du conseil municipal avant de publier quoi que ce soit sur le rapport"
+          "Camille ne restait jamais le soir, et ce soir-là quelqu'un le lui avait demandé",
+          "Camille avait l'habitude de travailler la nuit",
+          "Camille avait déjà eu des accidents d'échelle"
         ],
-        "hint": "Es su última frase: dos imperativos y una restricción («rien de plus»).",
-        "explain": "«Publiez ce que le document dit, rien de plus, et laissez M. Gilet répondre»: rigor sobre lo probado y derecho de respuesta.",
+        "hint": "Fíjate en «jamais» y en «quelqu'un lui avait demandé».",
+        "explain": "Camille nunca se quedaba de noche, y esa noche alguien le pidió que se quedara para ver un expediente, dos días después de escribir la carta. El pluscuamperfecto («lui avait demandé») sitúa esa petición antes de la caída.",
         "tags": [
-          "comprehension-orale"
+          "comprehension-orale",
+          "plus-que-parfait"
         ],
-        "onFail": "Mireille sonríe: «Le document, rien que le document. Et le droit de réponse. Le reste ne vous appartient pas».",
+        "onFail": "Martine repite, sin mirarte: «Jamais le soir. Ce soir-là, on le lui avait demandé».",
         "next": "s8"
       },
-      "art": "fourviere"
+      "art": "fourviere",
+      "chapter": {
+        "title": "Jour 3 · Domingo",
+        "text": "La madre de Camille."
+      }
     },
     {
       "id": "s8",
       "place": "Hôtel de Ville, couloir du service Patrimoine",
       "kind": "dialogue",
-      "intro": "Lunes. Pides cita a Pascal Gilet para darle la ocasión de responder. Te recibe de pie, en el pasillo.",
+      "intro": "Lunes. Pascal Gilet, que pidió en 2019 que el expediente no se pudiera consultar, te recibe de pie, en el pasillo del ayuntamiento. Le enseñas una foto de los dos ejemplares.",
       "lines": [
         {
           "who": "gilet",
@@ -489,87 +517,84 @@
         },
         {
           "who": "gilet",
-          "fr": "Je vous ferai simplement observer que j'ai toujours agi dans le respect des procédures."
+          "fr": "Je vous ferai simplement observer que j'ai toujours agi dans le respect des procédures. M. Vidal ? Je ne connais pas de M. Vidal."
         }
       ],
       "gate": {
         "type": "choice",
-        "prompt": "Comment rendre compte de sa réponse dans l'article ?",
-        "answer": "Contacté, M. Gilet a déclaré avoir « toujours agi dans le respect des procédures » et n'a pas souhaité commenter davantage.",
+        "prompt": "Comment rendre compte de sa réponse dans le rapport ?",
+        "answer": "Interrogé, M. Gilet a déclaré avoir « toujours agi dans le respect des procédures » et a dit ne pas connaître M. Vidal.",
         "options": [
-          "Contacté, M. Gilet a déclaré avoir « toujours agi dans le respect des procédures » et n'a pas souhaité commenter davantage.",
-          "M. Gilet a reconnu avoir modifié le rapport, tout en affirmant avoir respecté les procédures.",
-          "Contacté, M. Gilet a refusé de nous recevoir et n'a fait aucune déclaration sur ce dossier."
+          "Interrogé, M. Gilet a déclaré avoir « toujours agi dans le respect des procédures » et a dit ne pas connaître M. Vidal.",
+          "M. Gilet a reconnu avoir fait placer le faux dans le dossier, tout en affirmant avoir respecté les procédures.",
+          "Interrogé, M. Gilet a refusé de nous recevoir et n'a fait aucune déclaration."
         ],
         "hint": "Cita exacta, entre comillas, y nada que no haya dicho.",
-        "explain": "Se recoge su respuesta textual y su negativa a ampliarla. No ha reconocido nada, y sí te recibió.",
+        "explain": "Se recoge su respuesta textual y lo que niega. No ha reconocido nada, y sí te recibió. Que diga no conocer a Vidal puede comprobarse más adelante: por ahora, es su versión.",
         "tags": [
           "discours-rapporte"
         ],
-        "onFail": "Hélène relee tu frase y la tacha: «Il n'a rien reconnu. Et il t'a reçu. Cite-le, exactement».",
+        "onFail": "Simone relee tu frase y la tacha: «Il n'a rien reconnu. Et il t'a reçu. Cite-le, exactement».",
         "next": "s9"
       },
       "art": "couloir"
     },
     {
       "id": "s9",
-      "place": "La rédaction, nuit de bouclage",
+      "place": "Agence Morel, lundi soir",
       "kind": "article",
-      "intro": "Noche de cierre. El pleno se acerca y el plazo del requerimiento también. Hélène, Anne-Sophie y Karim leen por encima de tu hombro. Esta vez tienes el original.",
+      "intro": "El plazo del requerimiento vence el jueves. Anne-Sophie lee por encima de tu hombro. Esta vez tienes el original. Y algo más.",
       "headline": {
-        "answer": "Ateliers de la Soie : l'original du rapport Dubreuil retrouvé aux archives",
+        "answer": "L'original du rapport Dubreuil retrouvé, à côté d'un faux",
         "tiles": [
-          "Ateliers",
-          "de",
-          "la",
-          "Soie",
-          ":",
-          "l'original",
+          "L'original",
           "du",
           "rapport",
           "Dubreuil",
-          "retrouvé",
-          "aux",
-          "archives"
+          "retrouvé,",
+          "à",
+          "côté",
+          "d'un",
+          "faux"
         ]
       },
       "facts": [
         {
           "id": "f1",
-          "fr": "La version signée du rapport, déposée aux archives le 2 avril 2019, conclut à la protection des ateliers.",
+          "fr": "L'exemplaire signé et tamponné le 2 avril 2019 conclut à la protection des ateliers.",
           "verified": true,
           "required": true
         },
         {
           "id": "f2",
-          "fr": "La version publiée le 17 juin 2019 conclut au contraire à l'impossibilité de les conserver.",
+          "fr": "Un second exemplaire, au tampon imprimé et au papier récent, a été glissé dans le dossier.",
           "verified": true,
           "required": true
         },
         {
           "id": "f3",
-          "fr": "Le service du Patrimoine a demandé que le dossier soit rendu non communicable ; la demande a été refusée.",
+          "fr": "Selon la lettre de Camille Rivière, le faux est apparu juste après la consultation de M. Vidal, le 9 mars 2021.",
           "verified": true
         },
         {
           "id": "f4",
-          "fr": "Contacté, M. Gilet affirme avoir toujours agi dans le respect des procédures.",
+          "fr": "Interrogé, M. Gilet affirme avoir toujours agi dans le respect des procédures.",
           "verified": true
         },
         {
           "id": "f5",
-          "fr": "La source de Mireille Vasseur travaillait au service du Patrimoine.",
+          "fr": "Selon sa mère, Camille Rivière avait peur et ne parlait plus de son travail les derniers jours.",
           "verified": true,
           "sensitive": true
         },
         {
           "id": "f6",
-          "fr": "Le maire était informé de la modification du rapport.",
+          "fr": "Étienne Vidal a poussé Camille Rivière de l'échelle.",
           "verified": false
         }
       ],
       "next": "end",
-      "art": "redaction"
+      "art": "agence"
     }
   ],
   "clues": {
@@ -581,82 +606,61 @@
       "fr": "Délai : huit jours.",
       "es": "Plazo: ocho días."
     },
-    "enveloppe": {
-      "fr": "Mireille a laissé une enveloppe dans le dossier.",
-      "es": "Mireille dejó un sobre en el expediente."
+    "vidal": {
+      "fr": "En 2021, Étienne Vidal, ancien restaurateur des Archives, a consulté le dossier.",
+      "es": "En 2021, Étienne Vidal, antiguo restaurador de los Archivos, consultó el expediente."
+    },
+    "camille": {
+      "fr": "Camille Rivière, jeune restauratrice, est morte en tombant d'une échelle, seule, un soir de mars 2021.",
+      "es": "Camille Rivière, joven restauradora, murió al caer de una escalera, sola, una noche de marzo de 2021."
     },
     "non-communicable": {
       "fr": "Le service Patrimoine a voulu rendre le dossier non communicable.",
       "es": "Patrimonio intentó que el expediente no se pudiera consultar."
     },
-    "original-tamponne": {
-      "fr": "L'original signé et tamponné date du 2 avril 2019.",
-      "es": "El original firmado y sellado es del 2 de abril de 2019."
+    "deux-exemplaires": {
+      "fr": "Dans la boîte, deux exemplaires « originaux » qui concluent en sens opposés.",
+      "es": "En la caja, dos ejemplares «originales» con conclusiones opuestas."
     },
-    "source-mireille": {
-      "fr": "Mireille a protégé une source du service Patrimoine.",
-      "es": "Mireille protegió a una fuente de Patrimonio."
+    "tampon": {
+      "fr": "Sur l'exemplaire A, le tampon à l'encre déborde sur la signature ; sur le B, il est imprimé, à côté.",
+      "es": "En el ejemplar A, el sello de tinta pisa la firma; en el B está impreso, al lado."
     },
-    "tiroir": {
-      "fr": "Hélène a gardé le tiroir de Mireille.",
-      "es": "Hélène guardó el cajón de Mireille."
+    "lettre-camille": {
+      "fr": "Camille a écrit que Vidal avait glissé un faux exemplaire dans le dossier, deux jours avant sa mort.",
+      "es": "Camille escribió que Vidal había metido un ejemplar falso en el expediente, dos días antes de morir."
+    },
+    "jamais-le-soir": {
+      "fr": "Selon sa mère, Camille ne restait jamais le soir aux Archives ; elle avait peur des magasins vides.",
+      "es": "Según su madre, Camille nunca se quedaba de noche en los Archivos; le daban miedo los depósitos vacíos."
     }
   },
   "ending": {
-    "base": "El martes, con el artículo en todos los quioscos, el ayuntamiento retira el permiso de demolición del orden del día y abre una investigación interna. Saône Horizon no presenta la demanda anunciada. Los talleres de la rue d'Austerlitz siguen en pie.",
-    "discreet": "La fuente de Mireille sigue siendo anónima. Una semana después, Mireille entra en la redacción, deja una caja de cruasanes de Paulin sobre tu mesa y le pregunta a Hélène si su silla sigue libre. Hélène señala la de al lado de la tuya.",
-    "indiscreet": "Al publicar dónde trabajaba la fuente de Mireille, el ayuntamiento tarda dos días en identificarla. Mireille te escribe una sola línea: «Je vous avais dit que le reste ne vous appartenait pas». No vuelve al diario.",
-    "rumour": "La frase sobre el alcalde no tenía soporte. El diario rectifica en portada y Saône Horizon aprovecha para cuestionar todo el artículo. Los talleres se salvan, pero el Courrier sale tocado.",
-    "ifFact": {
-      "f3": "El intento de declarar el expediente «no consultable» es lo que más pesa en la investigación interna: Anne-Sophie lo había marcado en rojo.",
-      "f4": "Haber recogido la respuesta exacta de Gilet desactiva cualquier reproche de parcialidad."
-    },
+    "base": "Con el original y la carta de Camille, Anne-Sophie contesta al requerimiento en dos líneas. Saône Horizon retira la amenaza de demanda al día siguiente, sin explicación. La fiscalía abre una investigación por falsedad documental. Morand ha mandado retirar la escalera rodante del sótano; dice que no soporta verla.",
+    "discreet": "El informe no habla del miedo de Camille ni de lo que le contaba a su madre: bastaba con su carta. Martine Rivière te escribe una semana después: «Merci d'avoir parlé d'elle comme d'une professionnelle. C'est ce qu'elle était».",
+    "indiscreet": "El informe contaba los últimos días de Camille, su miedo, sus confidencias. El abogado de Vidal lo usa para presentarla como una joven frágil e imaginativa. Martine Rivière no vuelve a contestar al teléfono.",
+    "rumour": "Además, el informe acusaba a Vidal de haber empujado a Camille. Nada lo prueba todavía, y su abogado consigue que el juez aparte el informe. La muerte de Camille sigue siendo, oficialmente, un accidente.",
     "ifClue": {
-      "tiroir": "Al recoger tus cosas esa noche miras el cajón de la mesa: lo abriste con la llave de Mireille el primer día. Ahora es tuyo de verdad."
+      "jamais-le-soir": "Esa noche, Simone escribe en la pizarra una pregunta que no borra: «Qui a demandé à Camille de rester ?»."
     }
   },
   "rewards": {
     "tutoiement": [
-      "mireille"
+      "morand"
     ],
-    "notebookPage": {
-      "id": "p5",
-      "intro": "Al final del cuaderno de Mireille, que ella te devuelve completo, hay una página nueva escrita con otra tinta:",
-      "text": "Pour toi.\nLa vérité ne suffit pas : il faut pouvoir la prouver, et savoir ce qu'on n'écrira pas.\nLa suite t'appartient.\nM."
-    },
     "unlocks": [],
     "vocab": [
       [
         "la mise en demeure",
-        "el requerimiento formal"
+        "el requerimiento"
       ],
       [
-        "l'allégation",
-        "la alegación, la acusación"
-      ],
-      [
-        "porter atteinte à",
-        "atentar contra, dañar"
-      ],
-      [
-        "faute de quoi",
-        "en caso contrario"
-      ],
-      [
-        "se réserver le droit de",
-        "reservarse el derecho de"
-      ],
-      [
-        "engager une action",
-        "emprender acciones legales"
+        "la diffamation",
+        "la difamación"
       ],
       [
         "authentique",
         "auténtico"
-      ],
-      [
-        "produire (un document)",
-        "presentar (un documento)"
       ],
       [
         "le dépôt",
@@ -667,45 +671,75 @@
         "el sello"
       ],
       [
-        "non communicable",
-        "no consultable"
+        "l'exemplaire",
+        "el ejemplar"
       ],
       [
-        "la salle de lecture",
-        "la sala de consulta"
+        "le faux",
+        "la falsificación"
       ],
       [
-        "le métier Jacquard",
-        "el telar Jacquard"
+        "le restaurateur",
+        "el restaurador"
       ],
       [
-        "cesser de",
-        "dejar de"
+        "les magasins (d'archives)",
+        "los depósitos (de un archivo)"
+      ],
+      [
+        "l'échelle",
+        "la escalera de mano"
+      ],
+      [
+        "reconditionner",
+        "reacondicionar"
+      ],
+      [
+        "glisser",
+        "deslizar, meter a escondidas"
+      ],
+      [
+        "déborder",
+        "desbordar, rebasar"
+      ],
+      [
+        "oser",
+        "atreverse"
+      ],
+      [
+        "la chute",
+        "la caída"
+      ],
+      [
+        "rouvrir une enquête",
+        "reabrir una investigación"
+      ],
+      [
+        "le faux en écriture",
+        "la falsedad documental"
       ],
       [
         "relever de",
         "ser competencia de"
       ],
       [
-        "faire observer",
-        "hacer notar"
+        "faute de quoi",
+        "en caso contrario"
       ],
       [
-        "le droit de réponse",
-        "el derecho de réplica"
-      ],
-      [
-        "sacrifier",
-        "sacrificar"
-      ],
-      [
-        "le bouclage",
-        "el cierre de edición"
-      ],
-      [
-        "l'ordre du jour",
-        "el orden del día"
+        "sous huitaine",
+        "en el plazo de ocho días"
       ]
     ]
+  },
+  "role": "detective",
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Maître Garnier",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para la abogada?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
   }
 }

@@ -1,0 +1,792 @@
+{
+  "id": "b2-conseil",
+  "level": "B2",
+  "district": "confluence",
+  "role": "detective",
+  "title": "Le dernier conseil",
+  "premise": "Trabajas como detective en la Agence Morel. El viernes, el pleno del ayuntamiento vota el permiso para demoler los talleres de canuts de la rue d'Austerlitz. Todo apunta a Bertrand Lacombe, director de comunicación de Saône Horizon: un informe alterado, un sobre robado en la estación, un intermediario asesinado y quemado en un coche. Pero «todo apunta» no basta. Anne-Sophie Garnier, la abogada de Odile Dubreuil, necesita pruebas antes del viernes por la noche. Quedan tres días.",
+  "grammarTags": [
+    "subjonctif",
+    "conditionnel",
+    "passif",
+    "discours-indirect",
+    "connecteurs",
+    "euphemismes"
+  ],
+  "start": "s1",
+  "compose": [
+    "s10"
+  ],
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Maître Garnier et la police judiciaire",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "anne": {
+      "name": "Anne-Sophie Garnier",
+      "role": "Abogada de Mme Dubreuil",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.08,
+        "voice": 0
+      }
+    },
+    "lacombe": {
+      "name": "Bertrand Lacombe",
+      "role": "Director de comunicación de Saône Horizon",
+      "register": "vous",
+      "voice": {
+        "rate": 1.15,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    },
+    "aubry": {
+      "name": "Teniente Marc Aubry",
+      "role": "Policía judicial de Lyon",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "bruno": {
+      "name": "Bruno Lefaure",
+      "role": "Testigo bajo protección",
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 0.8,
+        "voice": 1
+      }
+    },
+    "odile": {
+      "name": "Odile Dubreuil",
+      "role": "Viuda de Henri Dubreuil",
+      "register": "vous",
+      "voice": {
+        "rate": 0.82,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    }
+  },
+  "clues": {
+    "vote": {
+      "fr": "Le conseil municipal vote le permis de démolir vendredi soir.",
+      "es": "El pleno municipal vota el permiso de demolición el viernes por la noche."
+    },
+    "factures": {
+      "fr": "Saône Horizon payait la société de transport de Marchetti ; les factures sont validées par B. Lacombe.",
+      "es": "Saône Horizon pagaba a la empresa de transporte de Marchetti; las facturas las aprueba B. Lacombe."
+    },
+    "mission": {
+      "fr": "Le 16 avril, le lendemain du vol du casier 118 : « mission spéciale », 2 000 €.",
+      "es": "El 16 de abril, el día después del robo de la taquilla 118: «misión especial», 2.000 €."
+    },
+    "cave": {
+      "fr": "Lacombe a parlé de la cave d'Odile : personne ne lui en avait parlé.",
+      "es": "Lacombe habló del sótano de Odile: nadie le había hablado de él."
+    },
+    "assurance": {
+      "fr": "Fred gardait un téléphone caché, « son assurance-vie », dans un box du parking de la Part-Dieu.",
+      "es": "Fred guardaba un teléfono escondido, «su seguro de vida», en un trastero del aparcamiento de la Part-Dieu."
+    },
+    "sms": {
+      "fr": "Dans le téléphone de Fred, un contact « B. » : « Après, plus de vigile. »",
+      "es": "En el teléfono de Fred, un contacto «B.»: «Después, se acabó el vigilante»."
+    },
+    "nuits": {
+      "fr": "Le numéro « B. » a appelé Odile neuf fois, entre 3 h et 3 h 10 du matin.",
+      "es": "El número «B.» llamó a Odile nueve veces, entre las 3:00 y las 3:10 de la madrugada."
+    },
+    "bornage": {
+      "fr": "Le téléphone « B. » s'allume en semaine au siège de Saône Horizon, et la nuit près du domicile de Lacombe.",
+      "es": "El teléfono «B.» se conecta entre semana en la sede de Saône Horizon y de noche cerca de casa de Lacombe."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "chapter": {
+        "title": "Jour 1 · Mercredi",
+        "text": "Dos días antes de la votación."
+      },
+      "place": "Agence Morel, quai de Serbie",
+      "kind": "dialogue",
+      "intro": "Anne-Sophie Garnier deja el abrigo en una silla y no se sienta. Simone ha preparado café para tres; nadie lo toca.",
+      "lines": [
+        {
+          "who": "anne",
+          "fr": "Vendredi soir, le conseil vote. Si le permis passe, les bulldozers arrivent lundi. Après, il n'y aura plus rien à protéger."
+        },
+        {
+          "who": "anne",
+          "fr": "J'ai un rapport modifié, une enveloppe volée, un mort à Vénissieux. Tout le monde pense à Lacombe. Moi aussi. Mais devant un juge, « tout le monde pense », ça ne vaut rien."
+        },
+        {
+          "who": "simone",
+          "fr": "Il faut qu'on trouve un lien écrit entre Lacombe et Marchetti. Un papier, un téléphone, une signature. Quelque chose qu'il ne puisse pas expliquer."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que l'agence doit trouver ?",
+        "answer": "Une preuve matérielle qui relie Lacombe à Marchetti",
+        "options": [
+          "Une preuve matérielle qui relie Lacombe à Marchetti",
+          "Un témoin qui a vu le meurtre de Marchetti",
+          "Une nouvelle expertise des ateliers"
+        ],
+        "hint": "«Un papier, un téléphone, une signature».",
+        "explain": "Simone pide algo material: un documento, un teléfono o una firma que Lacombe no pueda explicar. «Quelque chose qu'il ne puisse pas expliquer»: subjuntivo en una relativa que expresa una condición buscada.",
+        "tags": [
+          "comprehension",
+          "subjonctif"
+        ],
+        "onFail": "Simone escribe en la pizarra: «PAPIER. TÉLÉPHONE. SIGNATURE». «Pas des impressions : des objets».",
+        "clue": "vote",
+        "next": "s2"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s2",
+      "place": "Agence Morel, 14 h",
+      "kind": "document",
+      "intro": "La pequeña empresa de transporte de Marchetti ha quebrado. El administrador concursal, un viejo amigo de Simone, le deja copiar tres facturas.",
+      "doc": {
+        "type": "Factures de Rhône Prestige Transport (gérant : F. Marchetti)",
+        "text": "12 février — Client : Saône Horizon, direction de la communication. Transport de personnes. 380 €. Bon pour accord : B. Lacombe.\n3 mars — Client : Saône Horizon, direction de la communication. Transport de personnes. 420 €. Bon pour accord : B. Lacombe.\n16 avril — Client : Saône Horizon, direction de la communication. Mission spéciale. 2 000 €. Bon pour accord : B. Lacombe."
+      },
+      "highlights": [
+        {
+          "text": "16 avril — Client : Saône Horizon, direction de la communication. Mission spéciale. 2 000 €.",
+          "clue": "mission"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase no se parece a las demás?",
+        "answer": "Mission spéciale.",
+        "hint": "Compara lo que se factura en cada línea.",
+        "explain": "Las dos primeras facturas son trayectos normales, de unos 400 euros. La tercera es una «misión especial» de 2.000 euros, el 16 de abril: el día después del robo de la taquilla 118. Y la firma la misma persona.",
+        "tags": [
+          "comprehension-ecrite",
+          "euphemismes"
+        ],
+        "onFail": "Simone subraya la tercera línea: «Transport de personnes, transport de personnes… et puis mission spéciale. Le lendemain du casier 118».",
+        "clue": "factures",
+        "next": "s3"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s3",
+      "place": "Siège de Saône Horizon, Confluence",
+      "kind": "dialogue",
+      "intro": "Lacombe ha aceptado recibirte «por cortesía hacia Mme Dubreuil». Despacho acristalado, vistas a los dos ríos, una orquídea blanca sobre la mesa.",
+      "lines": [
+        {
+          "who": "lacombe",
+          "fr": "Je comprends la douleur de Mme Dubreuil. Perdre un mari, c'est terrible. Et à son âge, on se sent vulnérable."
+        },
+        {
+          "who": "lacombe",
+          "fr": "D'ailleurs, vous devriez lui conseiller de mieux fermer sa cave. On entend tellement d'histoires."
+        },
+        {
+          "who": "lacombe",
+          "fr": "M. Marchetti ? Un prestataire parmi d'autres. Nous travaillons avec des dizaines de chauffeurs."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Enséñale la factura del 16 de abril. Pregúntale qué era esa «misión especial».",
+        "tiles": [
+          "En",
+          "quoi",
+          "consistait",
+          "la",
+          "mission",
+          "spéciale",
+          "du",
+          "16",
+          "avril",
+          "?",
+          "Qui",
+          "a",
+          "payé"
+        ],
+        "answer": "En quoi consistait la mission spéciale du 16 avril ?",
+        "reply": {
+          "who": "lacombe",
+          "fr": "Un déplacement confidentiel, pour un partenaire étranger. Je ne peux pas en dire davantage, vous comprendrez. Le secret des affaires. Je n'en dirai pas plus."
+        },
+        "wrong": [
+          {
+            "match": "Qui a payé la mission spéciale du 16 avril ?",
+            "fr": "La société, évidemment. C'est écrit sur la facture. Autre chose ?"
+          }
+        ],
+        "hint": "«En quoi consistait…?» pregunta en qué consistía algo.",
+        "explain": "«En quoi consistait…?»: pide el contenido de la misión. Lacombe responde con un eufemismo («déplacement confidentiel») y con su frase de siempre. Pero lo grave lo ha dicho antes: ¿cómo sabe él lo del sótano de Odile?",
+        "tags": [
+          "questions",
+          "imparfait",
+          "euphemismes"
+        ],
+        "onFail": "Lacombe mira el reloj. Reformulas la pregunta con la factura delante, y él recita la misma respuesta hecha.",
+        "next": "s3b"
+      },
+      "art": "siege"
+    },
+    {
+      "id": "s3b",
+      "place": "Siège de Saône Horizon, l'ascenseur",
+      "kind": "task",
+      "intro": "En el ascensor, repasas la conversación. Una frase te ha dejado frío.",
+      "gate": {
+        "type": "choice",
+        "prompt": "¿Qué frase de Lacombe le delata?",
+        "answer": "« Vous devriez lui conseiller de mieux fermer sa cave. »",
+        "options": [
+          "« Vous devriez lui conseiller de mieux fermer sa cave. »",
+          "« Perdre un mari, c'est terrible. »",
+          "« Nous travaillons avec des dizaines de chauffeurs. »"
+        ],
+        "hint": "¿Quién sabía que alguien había entrado en el sótano de Odile?",
+        "explain": "Nadie ha contado en público que alguien entró en el sótano de Odile: solo lo sabían ella, su abogada y la agencia. Lacombe lo dice como un consejo; es una amenaza. Y una información que solo podía tener quien estuvo allí o lo mandó.",
+        "tags": [
+          "deduction",
+          "conditionnel"
+        ],
+        "onFail": "Simone, al teléfono, te hace repetir la frase: «La cave ? Personne ne lui a parlé de la cave».",
+        "clue": "cave",
+        "next": "s4"
+      },
+      "art": "siege"
+    },
+    {
+      "id": "s4",
+      "place": "Chez toi, mercredi, 23 h 30",
+      "kind": "task",
+      "intro": "Un mensaje de voz desde un número de la policía. Es Bruno, desde el piso donde lo protegen. Habla bajo, con la tele de fondo.",
+      "voicemail": {
+        "who": "bruno",
+        "time": "Mercredi, 23 h 30",
+        "fr": "C'est Bruno. Le lieutenant m'a laissé vous appeler. Je me suis souvenu d'un truc. Fred disait toujours qu'il avait une « assurance-vie ». Un vieux téléphone, avec tous les messages du patron. Il le cachait dans son box, au parking de la Part-Dieu, niveau moins trois. Il disait : « S'il m'arrive quelque chose, ils iront en prison avec moi. » Il lui est arrivé quelque chose."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha el mensaje y escribe la palabra que falta.",
+        "sentence": "Fred cachait le téléphone dans son box, au ___ de la Part-Dieu.",
+        "answer": "parking",
+        "tr": "Fred escondía el teléfono en su trastero, en el aparcamiento de la Part-Dieu.",
+        "hint": "Un lugar donde se dejan los coches.",
+        "explain": "«Dans son box, au parking de la Part-Dieu, niveau moins trois»: el seguro de vida de Fred. Lo guardó por si le pasaba algo. Le pasó.",
+        "tags": [
+          "ecoute"
+        ],
+        "onFail": "Vuelves a poner el mensaje: «…au parking de la Part-Dieu, niveau moins trois». Llamas a Aubry sin esperar a la mañana.",
+        "clue": "assurance",
+        "next": "s5"
+      },
+      "art": "nuit"
+    },
+    {
+      "id": "s5",
+      "chapter": {
+        "title": "Jour 2 · Jeudi",
+        "text": "Nivel -3 del aparcamiento, siete de la mañana."
+      },
+      "place": "Hôtel de police, 11 h",
+      "kind": "document",
+      "intro": "En el trastero de Fred, detrás de unos neumáticos, la policía ha encontrado un móvil viejo envuelto en una bolsa de congelados. Aubry te enseña la conversación con un contacto llamado solo «B.».",
+      "doc": {
+        "type": "Messages du téléphone de F. Marchetti (contact « B. »)",
+        "text": "14/04 B. : Casier 118. Une enveloppe kraft. Le vigile la récupère cette nuit.\n14/04 F. : Et après ?\n14/04 B. : Après, plus de vigile.\n2/05 F. : J'ai fait ce que tu voulais. Je veux le double, sinon je parle.\n2/05 B. : Ce soir, Vénissieux. Je n'en dirai pas plus."
+      },
+      "highlights": [
+        {
+          "text": "14/04 B. : Après, plus de vigile.",
+          "clue": "sms"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué mensaje muestra que «B.» citó a Fred el día en que murió?",
+        "answer": "Je n'en dirai pas plus.",
+        "hint": "Fred desapareció el 2 de mayo. Busca el último mensaje.",
+        "explain": "«Ce soir, Vénissieux. Je n'en dirai pas plus.»: el 2 de mayo, el día de su desaparición, Fred pide más dinero y «B.» lo cita esa noche en Vénissieux. Firma con su frase de siempre. Y el 14 de abril ya había escrito lo que pensaba hacer con Bruno: «Après, plus de vigile».",
+        "tags": [
+          "comprehension-ecrite"
+        ],
+        "onFail": "Aubry lee el último mensaje en voz alta, despacio. Luego repite la última frase: «Je n'en dirai pas plus».",
+        "next": "s6"
+      },
+      "art": "commissariat"
+    },
+    {
+      "id": "s6",
+      "place": "Hôtel de police, 16 h",
+      "kind": "document",
+      "intro": "Con el número de «B.», el juez ha autorizado pedir sus registros a la compañía telefónica. Aubry pone dos hojas sobre la mesa. Anne-Sophie ha traído una tercera: la factura del teléfono fijo de Odile.",
+      "doc": {
+        "type": "Relevé de la ligne fixe de Mme Dubreuil (extrait)",
+        "text": "Appels entrants, nuit du 18 au 19 avril : 3 h 02, 3 h 04, 3 h 05, 3 h 07, 3 h 10. Numéro : 06 41 27 88 03.\nNuit du 25 au 26 avril : 3 h 01, 3 h 03, 3 h 06, 3 h 09. Même numéro."
+      },
+      "doc2": {
+        "type": "Localisation du numéro 06 41 27 88 03 (« B. »)",
+        "text": "Du lundi au vendredi, de 9 h à 19 h : antenne de Confluence, à côté du siège de Saône Horizon.\nLes nuits du 18 et du 25 avril : antenne de Caluire, à 300 mètres du domicile de B. Lacombe.\n2 mai, 22 h 40 : antenne de Vénissieux."
+      },
+      "highlights": [
+        {
+          "text": "Numéro : 06 41 27 88 03.",
+          "clue": "nuits"
+        },
+        {
+          "text": "Les nuits du 18 et du 25 avril : antenne de Caluire, à 300 mètres du domicile de B. Lacombe.",
+          "clue": "bornage"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que ces deux documents montrent ensemble ?",
+        "answer": "Le téléphone qui appelait Odile la nuit est celui de « B. », et il se trouvait près de chez Lacombe",
+        "options": [
+          "Le téléphone qui appelait Odile la nuit est celui de « B. », et il se trouvait près de chez Lacombe",
+          "Lacombe a appelé Odile depuis son bureau, pendant la journée",
+          "Marchetti appelait Odile pour la prévenir"
+        ],
+        "hint": "Compara el número de la primera hoja con el de la segunda, y las fechas.",
+        "explain": "El número que llamaba a Odile a las tres de la madrugada es el de «B.». Esas mismas noches, el teléfono estaba a 300 metros de casa de Lacombe; de día, junto a la sede de Saône Horizon; y el 2 de mayo por la noche, en Vénissieux.",
+        "tags": [
+          "comprehension-ecrite"
+        ],
+        "onFail": "Anne-Sophie pone las dos hojas una encima de otra: «Même numéro. Mêmes nuits. Caluire»",
+        "next": "s7"
+      },
+      "art": "commissariat"
+    },
+    {
+      "id": "s7",
+      "chapter": {
+        "title": "Jour 3 · Vendredi",
+        "text": "20:00. Hôtel de Ville. La sesión ha empezado."
+      },
+      "place": "Hôtel de Ville, salle du conseil",
+      "kind": "dialogue",
+      "intro": "Bajo las lámparas de araña, el pleno discute el punto 14: el permiso de demolición. Lacombe está en primera fila del público, con una carpeta azul. En la tribuna, Odile, con su abrigo de los domingos. El teniente Aubry entra por la puerta lateral con dos agentes.",
+      "lines": [
+        {
+          "who": "aubry",
+          "fr": "Monsieur Bertrand Lacombe ? Vous êtes placé en garde à vue pour complicité de vol, menaces et complicité de meurtre. Vous pouvez garder le silence."
+        },
+        {
+          "who": "lacombe",
+          "fr": "C'est ridicule. Je veux mon avocat. Je n'ai rien à dire."
+        },
+        {
+          "who": "odile",
+          "fr": "Monsieur Lacombe. Mon mari aussi avait des choses à dire. Vous l'en avez empêché."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Mientras se lo llevan, Lacombe pasa a tu lado. Pregúntale quién golpeó a Marchetti.",
+        "tags": [
+          "questions",
+          "passe-compose"
+        ],
+        "tiles": [
+          "Qui",
+          "a",
+          "frappé",
+          "Frédéric",
+          "Marchetti",
+          "?",
+          "Pourquoi",
+          "avez-vous",
+          "tué"
+        ],
+        "answer": "Qui a frappé Frédéric Marchetti ?",
+        "reply": {
+          "who": "lacombe",
+          "fr": "… Moi, je ne me salis jamais les mains. Demandez à ceux qui portent des gants. Je n'en dirai pas plus."
+        },
+        "wrong": [
+          {
+            "match": "Pourquoi avez-vous tué Frédéric Marchetti ?",
+            "fr": "Je n'ai tué personne. Vous voyez ? Vous n'avez rien compris."
+          }
+        ],
+        "hint": "Pregunta por la persona, sin dar por hecho que fue él.",
+        "explain": "«Qui a frappé…?» no le acusa directamente, y por eso contesta. Su respuesta es casi una confesión: no lo hizo él, mandó hacerlo. Y «ceux qui portent des gants» recuerda al hombre que vigilaba la casa de Karine Lefaure.",
+        "onFail": "Lacombe pasa sin mirarte. En la puerta se vuelve, como si hubieras preguntado: «Je ne me salis jamais les mains»",
+        "next": "s8"
+      },
+      "art": "conference"
+    },
+    {
+      "id": "s8",
+      "place": "Agence Morel, vendredi, 23 h",
+      "kind": "task",
+      "intro": "El pleno ha aplazado la votación «hasta nueva orden». Simone borra la pizarra, que llevaba semanas llena, y dibuja cuatro casillas.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Qui donnait les ordres à Bruno ?",
+            "options": [
+              "Bertrand Lacombe, par l'intermédiaire de Marchetti",
+              "Pascal Gilet",
+              "Marchetti, seul"
+            ],
+            "answer": "Bertrand Lacombe, par l'intermédiaire de Marchetti"
+          },
+          {
+            "label": "Pourquoi l'enveloppe du casier 118 ?",
+            "options": [
+              "Pour faire disparaître les brouillons d'Henri Dubreuil",
+              "Pour voler de l'argent",
+              "Pour faire peur à Pli Express"
+            ],
+            "answer": "Pour faire disparaître les brouillons d'Henri Dubreuil"
+          },
+          {
+            "label": "Qui appelait Odile la nuit ?",
+            "options": [
+              "Le téléphone « B. »",
+              "Bruno",
+              "Un voisin"
+            ],
+            "answer": "Le téléphone « B. »"
+          },
+          {
+            "label": "Qu'est-ce qui relie « B. » à Lacombe ?",
+            "options": [
+              "Les factures et la localisation du téléphone",
+              "Une photo du café",
+              "Le témoignage d'Odile"
+            ],
+            "answer": "Les factures et la localisation du téléphone"
+          }
+        ],
+        "hint": "Repasa las facturas, los mensajes de Fred, la factura de Odile y la localización.",
+        "explain": "Lacombe pagaba a Marchetti con facturas que él mismo aprobaba, le daba órdenes desde el teléfono «B.» y con ese mismo teléfono llamaba a Odile de madrugada. Lo que buscaba era hacer desaparecer los borradores de Henri antes de la votación.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige la pizarra en silencio y luego te explica cada casilla.",
+        "next": "s8p"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s8p",
+      "place": "Agence Morel, vendredi, 23 h 20",
+      "kind": "task",
+      "intro": "Simone subraya la última casilla. «C'était la question de Maître Garnier. Prouve-le».",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Le téléphone « B. », qui donnait les ordres, est celui de Bertrand Lacombe.",
+        "answer": [
+          "bornage",
+          "factures"
+        ],
+        "options": [
+          "bornage",
+          "factures",
+          "cave",
+          "sms",
+          "assurance",
+          "vote"
+        ],
+        "hint": "Una pista sitúa el teléfono; otra une a Lacombe con Marchetti por escrito.",
+        "explain": "El teléfono «B.» se conecta junto a la sede de día y cerca de casa de Lacombe de noche, y Lacombe firmaba personalmente los pagos a Marchetti, incluida la «misión especial». Lo del sótano es inquietante, pero es una frase, no una prueba.",
+        "onFail": "Simone deja dos hojas sobre la mesa: «Où était le téléphone. Qui payait Fred. Le reste, c'est de la peur».",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s9"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s9",
+      "place": "Agence Morel, vendredi, 23 h 40",
+      "kind": "task",
+      "intro": "En el informe hay que contar lo que dijo Lacombe al ser detenido. En estilo indirecto.",
+      "doc": {
+        "type": "Tes notes",
+        "text": "Bertrand Lacombe : « Je ne me salis jamais les mains. »"
+      },
+      "gate": {
+        "type": "gap",
+        "kicker": "Redacción",
+        "prompt": "Pasa la frase de Lacombe a estilo indirecto.",
+        "sentence": "Bertrand Lacombe a déclaré qu'il ne se ___ jamais les mains.",
+        "answer": "salissait",
+        "options": [
+          "salissait",
+          "salit",
+          "salirait",
+          "salisse"
+        ],
+        "tr": "Bertrand Lacombe declaró que nunca se manchaba las manos.",
+        "hint": "Con un verbo introductor en pasado, el presente pasa a imperfecto.",
+        "explain": "«Je ne me salis jamais» → «il a déclaré qu'il ne se salissait jamais». Imperfecto de «salir», segundo grupo: «salissait».",
+        "tags": [
+          "discours-indirect",
+          "imparfait"
+        ],
+        "onFail": "Simone subraya «a déclaré»: «Passé devant, imparfait derrière. Salir, salissait».",
+        "next": "s10"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s10",
+      "place": "Agence Morel, minuit",
+      "kind": "task",
+      "intro": "Empiezas el informe por la entradilla.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla de tu informe.",
+        "tiles": [
+          "Bien qu'il ne se soit jamais montré,",
+          "Bertrand Lacombe dirigeait toute l'opération :",
+          "il payait Frédéric Marchetti, donnait les ordres depuis un téléphone anonyme",
+          "et appelait Mme Dubreuil la nuit pour lui faire peur."
+        ],
+        "answer": "Bien qu'il ne se soit jamais montré, Bertrand Lacombe dirigeait toute l'opération : il payait Frédéric Marchetti, donnait les ordres depuis un téléphone anonyme et appelait Mme Dubreuil la nuit pour lui faire peur.",
+        "hint": "«Bien que» (+ subjuntivo) abre la frase con la concesión.",
+        "explain": "«Bien que» introduce una concesión y exige subjuntivo: «bien qu'il ne se soit jamais montré». Después, los dos puntos despliegan lo que hacía.",
+        "tags": [
+          "connecteurs",
+          "subjonctif"
+        ],
+        "onFail": "Simone reordena las tiras: «D'abord la concession. Ensuite, ce qu'il faisait».",
+        "next": "s11"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s11",
+      "place": "Agence Morel, minuit et demi",
+      "kind": "article",
+      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la abogada, la policía y un juez.",
+      "headline": {
+        "answer": "Le téléphone « B. » mène à Bertrand Lacombe",
+        "tiles": [
+          "Le",
+          "téléphone",
+          "«",
+          "B.",
+          "»",
+          "mène",
+          "à",
+          "Bertrand",
+          "Lacombe"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Bertrand Lacombe a validé personnellement les paiements à Frédéric Marchetti, dont une « mission spéciale » le lendemain du vol du casier 118.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Le téléphone « B. » donnait les ordres à Marchetti et se trouvait la nuit près du domicile de Lacombe.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "Le même téléphone a appelé Mme Dubreuil neuf fois entre 3 h et 3 h 10 du matin.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Bruno Lefaure vit sous protection policière à une adresse tenue secrète.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Bertrand Lacombe a tué Frédéric Marchetti de ses propres mains.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "Le 2 mai, « B. » a donné rendez-vous à Marchetti à Vénissieux, le soir de sa mort.",
+          "verified": true
+        }
+      ],
+      "next": "end",
+      "art": "agence"
+    }
+  ],
+  "ending": {
+    "base": "Bertrand Lacombe pasa cuarenta y ocho horas en comisaría y sale imputado por complicidad de asesinato. Saône Horizon lo despide «con efecto inmediato» y retira el proyecto de los talleres. El lunes no llegan las excavadoras. Odile te invita a la rue d'Austerlitz: en un taller polvoriento, un telar de seda centenario sigue en pie. «Henri disait qu'ils pouvaient encore marcher. Il avait raison.» El hombre de los guantes, en cambio, sigue sin nombre.",
+    "discreet": "El informe no dice dónde vive Bruno. Un mes después recibes una postal sin remite, de un pueblo de los Alpes: «Merci. Je respire. B.».",
+    "indiscreet": "El informe mencionaba que Bruno vive bajo protección. El dato circula por el expediente y la policía tiene que trasladarlo de urgencia. Bruno ya no confía en nadie, tampoco en la agencia.",
+    "rumour": "Además, el informe afirmaba que Lacombe mató a Marchetti con sus propias manos. Nada lo prueba, y su abogado lo usa para pedir que se anule todo el informe. El juez lo aparta: el caso tendrá que sostenerse sin tu trabajo.",
+    "ifClue": {
+      "cave": "Unos días después, la policía enseña a Odile varias fotos. Ella señala una sin dudar: un hombre de unos cuarenta años, cara corriente. «C'est lui. Il est venu pour le compteur d'eau, la semaine de la cave. Il portait des gants.»"
+    }
+  },
+  "rewards": {
+    "tutoiement": [
+      "anne"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "le conseil municipal",
+        "el pleno municipal"
+      ],
+      [
+        "le permis de démolir",
+        "el permiso de demolición"
+      ],
+      [
+        "la facture",
+        "la factura"
+      ],
+      [
+        "bon pour accord",
+        "conforme, visto bueno"
+      ],
+      [
+        "le prestataire",
+        "el proveedor (de servicios)"
+      ],
+      [
+        "la mission",
+        "el encargo, la misión"
+      ],
+      [
+        "le box",
+        "el trastero (de aparcamiento)"
+      ],
+      [
+        "l'assurance-vie",
+        "el seguro de vida"
+      ],
+      [
+        "le relevé",
+        "el extracto, el registro"
+      ],
+      [
+        "l'antenne",
+        "la antena (de telefonía)"
+      ],
+      [
+        "la localisation",
+        "la localización"
+      ],
+      [
+        "la garde à vue",
+        "la detención policial"
+      ],
+      [
+        "la complicité",
+        "la complicidad"
+      ],
+      [
+        "les menaces",
+        "las amenazas"
+      ],
+      [
+        "mis en examen",
+        "imputado"
+      ],
+      [
+        "se salir les mains",
+        "mancharse las manos"
+      ],
+      [
+        "bien que",
+        "aunque"
+      ],
+      [
+        "en quoi consiste",
+        "en qué consiste"
+      ],
+      [
+        "le secret des affaires",
+        "el secreto comercial"
+      ],
+      [
+        "vulnérable",
+        "vulnerable"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "consistait",
+      "consistía",
+      "consister"
+    ],
+    [
+      "devriez",
+      "debería (usted)",
+      "devoir"
+    ],
+    [
+      "cachait",
+      "escondía",
+      "cacher"
+    ],
+    [
+      "salissait",
+      "manchaba",
+      "salir"
+    ],
+    [
+      "soit",
+      "sea, haya",
+      "être"
+    ],
+    [
+      "montré",
+      "mostrado, dejado ver",
+      "montrer"
+    ],
+    [
+      "empêché",
+      "impedido",
+      "empêcher"
+    ],
+    [
+      "validé",
+      "aprobado",
+      "valider"
+    ]
+  ]
+}

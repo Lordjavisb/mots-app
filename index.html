@@ -633,6 +633,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .about dt{font:600 19px 'Newsreader',Georgia,serif}
 .about dd{margin:2px 0 14px}
 .about .btn-primary{margin-top:20px}
+.season{margin:22px 0 6px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--hair2)}
+.sz-kick{margin:0;font-size:12.5px;color:var(--muted)}
+.sz-title{margin:4px 0 0;font:600 21px/1.2 'Newsreader',Georgia,serif}.sz-tr{font:400 15px 'Archivo',sans-serif;color:var(--muted)}
+.sz-q{margin:6px 0 0;font-size:15px}
+.sz-arc{margin-top:10px}.sz-arc summary{cursor:pointer;font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+.sz-arc ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sz-arc li{display:flex;gap:10px;font-size:15px;line-height:1.4}.sz-arc .sz-off{color:var(--muted)}
+.sz-n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--hair2)}
+.sz-es{display:block;font-size:13px;color:var(--muted)}
+.season-end .btn-primary{margin-top:12px}
 .acc-btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}.acc-btns .btn-primary{margin-top:0}
 .acc-wait{color:var(--muted)}
 .acc-link{display:block;margin:10px auto 0;min-height:40px}
@@ -1248,7 +1258,7 @@ html{touch-action:pan-x pan-y}
   <ol class="ab-steps">
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Elige un idioma</b><p>Cada uno tiene su ciudad y su despacho. Puedes llevar varios a la vez.</p></div></li>
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span><div><b>Fórmate</b><p>Lecciones de pocos minutos, desde cero hasta C1. En árabe se empieza por el alfabeto. Además tienes práctica de gramática, juegos de vocabulario y teoría.</p></div></li>
-    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><div><b>Investiga</b><p>Cada barrio del plano guarda un caso. Hasta A2 trabajas como periodista; desde B1 también como detective. Registra lugares, habla con testigos y anota pistas. Los casos de B1 en adelante se abren con 3 estrellas en las lecciones de su nivel.</p></div></li>
+    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><div><b>Investiga</b><p>Cada barrio del plano guarda casos. Hasta A2 trabajas como periodista; desde B1, como detective. Registra lugares, habla con testigos y anota pistas. En francés, cada nivel desde B1 es una temporada: cuatro casos con una trama de fondo que se juegan en orden. Se abren con 3 estrellas en las lecciones del nivel o con la prueba de acceso.</p></div></li>
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><div><b>Guarda palabras</b><p>Las que quieras recordar van a tu vocabulario, que te dice cada día cuáles toca repasar.</p></div></li>
   </ol>
   <h3 class="ab-h">Trucos</h3>
@@ -2280,7 +2290,10 @@ const HM2 = { st: 0 };
 function deskFront() {
   const s = loadCases(), all = C.index.districts.flatMap(d => d.cases.map(k => ({ k, d, st: caseState(k, s) }))).filter(x => x.k.status === 'ready');
   const ORD = ['Alif', 'A1', 'A2', 'B1', 'B2', 'C1'], lv = x => ORD.indexOf(x.k.level || x.d.level);
-  const byLevel = [...all].sort((a, b) => lv(a) - lv(b) || ((a.k.role === 'detective') - (b.k.role === 'detective')));
+  const ep = x => { const q = seasonOf(x.k.id); return q ? q.i : 9; };
+  let myLv = ''; try { myLv = localStorage.getItem(S.lang === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + S.lang) || ''; } catch (e) { /* sin almacenamiento */ }
+  const mine = x => (x.k.level || x.d.level) === myLv ? 0 : 1;
+  const byLevel = [...all].sort((a, b) => mine(a) - mine(b) || lv(a) - lv(b) || ep(a) - ep(b) || ((a.k.role === 'detective') - (b.k.role === 'detective')));
   const going = all.filter(x => x.st === 'going').sort((a, b) => ((s.progress[b.k.id] || {}).at || 0) - ((s.progress[a.k.id] || {}).at || 0));
   const lead = going[0] || byLevel.find(x => x.st === 'open') || byLevel.find(x => x.st === 'locked') || byLevel[0];
   const others = [...going, ...byLevel.filter(x => x.st === 'open')].filter((x, i, a) => a.indexOf(x) === i);
@@ -2299,9 +2312,9 @@ function drawHome2() {
   const isGoing = front && front.st === 'going', locked = front && front.st === 'locked', allDone = done === n;
   const peek = front ? `<div class="hm2-case">
       <button type="button" class="hm2-ic hm2-${role}" data-hm2="zone" data-z="${esc(front.d.id)}" aria-label="Ver en el plano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${HM2_ICON[role]}</svg></button>
-      <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? lockText(caseLevel(front.k)) : 'Caso disponible'} · ${esc(orgOf(role))} (${esc(front.k.level || front.d.level)})</p>
+      <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? (levelLocked(front.k) ? lockText(caseLevel(front.k)) : 'Caso bloqueado') : 'Caso disponible'} · ${esc(orgOf(role))} (${esc(front.k.level || front.d.level)})</p>
         ${arCase(front.k) ? `<p class="hm2-title" lang="es">${esc(front.k.es)}</p>${caseTitleSub(front.k)}` : `<p class="hm2-title" ${cla()}>${esc(front.k.title)}</p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}`}</div></div>
-    ${locked ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button><button type="button" class="btn-link acc-link" data-acc="${esc(caseLevel(front.k))}">Ya tengo el nivel: prueba de acceso</button>`
+    ${locked ? lockBtns(front.k, id => `data-home="inv" data-case-id="${esc(id)}"`, lv => `data-home="study" data-level="${esc(lv)}"`)
       : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${allDone ? ' data-replay="1"' : ''}>${isGoing ? bt('caseCont') : allDone ? bt('replay') : bt('caseStart')}</button>`}` : '';
   const sheet = `<div class="hm2-grab" data-hm2="grab" aria-hidden="true"><i></i></div>
     <div class="hm2-peek">${peek}</div>
@@ -4469,10 +4482,32 @@ const caseEntry = id => C.index && C.index.districts.flatMap(d => d.cases).find(
 const CASE_STARS = 3, FREE_LEVELS = ['Alif', 'A1', 'A2'];
 const levelStars = (lv, P = loadProgress()) => Object.entries(P.lessons || {}).reduce((n, [k, v]) => n + (k.startsWith(`${S.lang}-${lv.toLowerCase()}-`) && v ? v.stars || 0 : 0), 0);
 const caseLevel = k => k.level || (C.index.districts.find(d => d.cases.some(c => c.id === k.id)) || {}).level || 'A1';
-const caseLocked = k => {
+const levelLocked = k => {
   const lv = caseLevel(k), p = loadCases().progress[k.id] || {};
   return !FREE_LEVELS.includes(lv) && !p.best && !p.done && !p.scene && levelStars(lv) < CASE_STARS && !accPassed(lv);
 };
+/* Temporadas: en cada nivel, los casos forman una trama de fondo y se juegan en orden.
+   index.json → seasons: [{ level, title, es, question, cases: [ids en orden], steps: { id: { fr, es } } }] */
+const seasons = () => (C.index && C.index.seasons) || [];
+const seasonOf = id => { for (const s of seasons()) { const i = s.cases.indexOf(id); if (i >= 0) return { s, i }; } return null; };
+const seasonPrev = k => { const x = seasonOf(k.id); return x && x.i > 0 ? x.s.cases[x.i - 1] : null; };
+const seasonLocked = k => {
+  const prev = seasonPrev(k); if (!prev) return false;
+  const s = loadCases(), p = s.progress[k.id] || {}, q = s.progress[prev] || {};
+  return !q.done && !p.done && !p.scene;
+};
+const caseLocked = k => levelLocked(k) || seasonLocked(k);
+const caseTitleOf = id => { const k = caseEntry(id); return k ? (arCase(k) ? k.es : k.title) : id; };
+/* Mensaje y botón de un caso bloqueado. go(id) devuelve los atributos del botón que abre un caso en cada pantalla */
+function lockMsg(k) {
+  if (levelLocked(k)) { const lv = caseLevel(k); return `${lockText(lv)}. ${lockCount(lv)}`; }
+  return `Se abre al resolver «${caseTitleOf(seasonPrev(k))}», el caso anterior de la temporada.`;
+}
+function lockBtns(k, go, trainAttr) {
+  if (levelLocked(k)) { const lv = caseLevel(k); return `<button type="button" class="btn-primary" ${trainAttr(lv)}>${bt('map')} ${esc(lv)}</button><button type="button" class="btn-link acc-link" data-acc="${esc(lv)}">Ya tengo el nivel: prueba de acceso</button>`; }
+  const prev = seasonPrev(k);
+  return `<button type="button" class="btn-primary" ${go(prev)}>Ir al caso anterior</button>`;
+}
 /* Prueba de acceso: quien ya tiene el nivel abre sus casos sin pasar por la formación.
    10 preguntas de opción de las lecciones del nivel, sin pistas; 8 aciertos abren los casos. No da XP ni fichas.
    Tras un suspenso hay que esperar un día para repetirla. */
@@ -4571,7 +4606,8 @@ async function showCases() {
 function exitCase() { C.phase = 'list'; C.cur = null; C.gate = null; C.tab = 'plan'; renderNav(); renderCases(); window.scrollTo(0, 0); }
 async function openCase(id) {
   const lk = C.index && caseEntry(id);
-  if (lk && caseLocked(lk)) { const lv = caseLevel(lk); showToast(`${lockText(lv)}. ${lockCount(lv)}`, 'Ir a la formación', () => goTraining(lv), 6000); return; }
+  if (lk && levelLocked(lk)) { accOpen(caseLevel(lk)); return; }
+  if (lk && seasonLocked(lk)) { const prev = seasonPrev(lk); showToast(lockMsg(lk), 'Abrir ese caso', () => openCase(prev), 6000); return; }
   C.tab = 'case';
   if (S.view === 'cases') renderNav();
   if (!C.data[id]) {
@@ -5314,7 +5350,7 @@ function uneHtml(s, lead) {
         ${arCase(lead.k) ? `<h3 class="une-title" lang="es">${esc(lead.k.es)}</h3>${caseTitleSub(lead.k)}` : `<h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}`}
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
-        ${lead.st === 'locked' ? `<p class="folder-meta">${lockText(caseLevel(lead.k))}. ${lockCount(caseLevel(lead.k))}</p><button type="button" class="btn-primary" data-train="${esc(caseLevel(lead.k))}">${bt('map')} ${esc(caseLevel(lead.k))}</button><button type="button" class="btn-link acc-link" data-acc="${esc(caseLevel(lead.k))}">Ya tengo el nivel: prueba de acceso</button>`
+        ${lead.st === 'locked' ? `<p class="folder-meta">${esc(lockMsg(lead.k))}</p>${lockBtns(lead.k, id => `data-case="${esc(id)}"`, lv => `data-train="${esc(lv)}"`)}`
           : `<button type="button" class="btn-primary" data-case="${esc(lead.k.id)}">${btn}</button>`}
       </article>`;
 }
@@ -5389,23 +5425,56 @@ function caseListHtml() {
   const lead = leadCase(s);
   const date = new Date().toLocaleDateString({ ar: 'ar', pt: 'pt-PT' }[cl()] || 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   /* Todos los casos de cada barrio (un barrio puede tener más de uno) */
-  const rows = C.index.districts.flatMap(d => d.cases.length ? d.cases.map(k => [d, k]) : [[d, null]]).map(([d, k]) => {
+  const distOf = id => C.index.districts.find(d => d.cases.some(c => c.id === id));
+  const inSeason = new Set(seasons().flatMap(x => x.cases));
+  const ORDL = ['Alif', 'A1', 'A2', 'B1', 'B2', 'C1'];
+  const loose = C.index.districts.flatMap(d => d.cases.length ? d.cases.filter(k => !inSeason.has(k.id)).map(k => [d, k]) : [[d, null]]);
+  const groups = [];
+  for (const lv of ORDL) {
+    const sz = seasons().find(x => x.level === lv);
+    const ls = loose.filter(([d, k]) => (k ? caseLevel(k) : d.level) === lv);
+    if (sz) groups.push({ sz, items: [...sz.cases.map(id => [distOf(id), caseEntry(id)]).filter(x => x[0] && x[1]), ...ls] });
+    else if (ls.length) groups.push({ items: ls });
+  }
+  const rowHtml = ([d, k]) => {
     if (!k) return `<li class="som-row som-soon"><span class="som-lvl">${esc(d.level)}</span><span class="som-main"><span class="som-title">${esc(d.name)}</span><span class="som-sub">Caso en preparación</span></span></li>`;
     const st = caseState(k, s), p = s.progress[k.id] || {};
-    const state = { soon: 'Pronto', locked: `<span aria-label="${levelStars(caseLevel(k))} de ${CASE_STARS} estrellas">${levelStars(caseLevel(k))}/${CASE_STARS} ★</span>`, done: `<span class="stars-s" aria-label="${p.best || p.stars} de 3 estrellas">${'★'.repeat(p.best || p.stars)}${'☆'.repeat(3 - (p.best || p.stars))}</span>`, going: 'En curso', open: 'Nuevo' }[st];
+    const state = { soon: 'Pronto', locked: levelLocked(k) ? `<span aria-label="${levelStars(caseLevel(k))} de ${CASE_STARS} estrellas">${levelStars(caseLevel(k))}/${CASE_STARS} ★</span>` : 'En espera', done: `<span class="stars-s" aria-label="${p.best || p.stars} de 3 estrellas">${'★'.repeat(p.best || p.stars)}${'☆'.repeat(3 - (p.best || p.stars))}</span>`, going: 'En curso', open: 'Nuevo' }[st];
     const act = st === 'open' || st === 'going' || st === 'done';
-    return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : st === 'locked' ? `data-train="${esc(caseLevel(k))}" data-ask="1"` : 'disabled'}>
+    return `<li class="som-row som-${st}"><button type="button" ${act ? `data-case="${esc(k.id)}"` : st === 'locked' ? (levelLocked(k) ? `data-train="${esc(caseLevel(k))}" data-ask="1"` : `data-case="${esc(k.id)}"`) : 'disabled'}>
         <span class="som-lvl">${esc(k.level || d.level)}</span>
         <span class="som-main">${arCase(k) ? `<span class="som-title" lang="es">${esc(k.es)}</span>${caseTitleSub(k)}` : `<span class="som-title" ${cla()}>${esc(k.title)}</span>${rom(k.title)}`}<span class="som-sub" dir="ltr"><span ${cla()}>${esc(d.name)}</span>${rom(d.name)} · ${esc(orgOf(k.role))}</span></span>
         <span class="som-state">${state}</span></button></li>`;
-  }).join('');
+  };
+  const rows = groups.map(g => g.sz ? `</ol>${seasonHead(g.sz, s)}<ol class="sommaire">${g.items.map(rowHtml).join('')}` : g.items.map(rowHtml).join('')).join('');
   return `<div class="front">
       <div class="nameplate"><p class="np-title" ${cla()}>${esc(ui().paper || '')}</p>${romRaw(ui().paper || '') ? `<p class="np-rom" lang="ar-Latn">${esc(romRaw(ui().paper))}</p>` : ''}<p class="np-date" ${cla()}>${esc(date)}</p></div>
       ${typeof Plano === 'undefined' ? '' : Plano.stripHtml()}
       <h3 class="front-h">Los casos</h3>
-      ${allCaseEntries().some(x => caseLocked(x.k)) ? `<p class="som-rule">A partir de B1, los casos de cada nivel se abren con ${CASE_STARS} estrellas en su formación.</p>` : ''}
+      ${allCaseEntries().some(x => caseLocked(x.k)) ? `<p class="som-rule">A partir de B1, los casos de cada nivel se abren con ${CASE_STARS} estrellas en su formación o con la prueba de acceso. Dentro de una temporada, cada caso se abre al resolver el anterior.</p>` : ''}
       <ol class="sommaire">${rows}</ol>
     </div>`;
+}
+/* Cabecera de temporada en la lista: título, pregunta de fondo y las piezas de la trama que ya tienes */
+function seasonHead(sz, s) {
+  const got = sz.cases.filter(id => (s.progress[id] || {}).done);
+  const pieces = sz.cases.map((id, i) => {
+    const st = sz.steps && sz.steps[id];
+    return (s.progress[id] || {}).done && st ? `<li><span class="sz-n">${i + 1}</span><span><span ${cla()}>${tapWords(st.fr)}</span><span class="sz-es">${esc(st.es)}</span></span></li>` : `<li class="sz-off"><span class="sz-n">${i + 1}</span><span>Pieza por descubrir</span></li>`;
+  }).join('');
+  return `<section class="season"><p class="sz-kick">Temporada ${esc(sz.level)} · ${got.length} de ${sz.cases.length} casos</p>
+    <h4 class="sz-title">${arCase(sz) ? `<span lang="es">${esc(sz.es)}</span>` : `<span ${cla()}>${esc(sz.title)}</span> <span class="sz-tr">${esc(sz.es)}</span>`}</h4>
+    <p class="sz-q">${esc(sz.question)}</p>
+    <details class="sz-arc"${got.length ? ' open' : ''}><summary>La trama</summary><ol>${pieces}</ol></details></section>`;
+}
+/* Al cerrar un caso de temporada: la pieza nueva de la trama y el paso siguiente */
+function seasonEndHtml(id) {
+  const x = seasonOf(id); if (!x) return '';
+  const st = x.s.steps && x.s.steps[id], next = x.s.cases[x.i + 1];
+  return `<article class="card season-end"><p class="kicker" style="margin-top:0">La trama · ${esc(arCase(x.s) ? x.s.es : x.s.title)}</p>
+    ${st ? `<p class="nb-page" ${cla()}>${tapWords(st.fr)}</p><p class="sub">${esc(st.es)}</p>` : ''}
+    ${next ? `<p class="lesson-intro">Siguiente caso: <b>${esc(caseTitleOf(next))}</b></p><button type="button" class="btn-primary" data-case="${esc(next)}">Abrir el siguiente caso</button>`
+      : `<p class="lesson-intro">Has cerrado la temporada ${esc(x.s.level)}.</p>`}</article>`;
 }
 function renderCases() {
   const box = $('#caseBox');
@@ -5443,7 +5512,8 @@ function renderCases() {
         ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span ${cla()}>${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
       </article>
       ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">${esc((ui().notebook || {}).title || 'El cuaderno de Mireille')}</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" ${cla()}>${tapWords(page.text)}</p></article>` : ''}
-      <div class="actions"><button type="button" class="btn-ghost" data-case="${esc(C.cur)}">Jugar otra vez</button><button type="button" class="btn-primary" data-cact="exit">Ver los casos</button></div>`;
+      ${seasonEndHtml(C.cur)}
+      <div class="actions"><button type="button" class="btn-ghost" data-case="${esc(C.cur)}">Jugar otra vez</button><button type="button" class="${seasonOf(C.cur) && seasonOf(C.cur).s.cases[seasonOf(C.cur).i + 1] ? 'btn-ghost' : 'btn-primary'}" data-cact="exit">Ver los casos</button></div>`;
     updateLessonReturn();
     return;
   }

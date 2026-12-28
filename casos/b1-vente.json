@@ -1,0 +1,1067 @@
+{
+  "id": "b1-vente",
+  "level": "B1",
+  "district": "brotteaux",
+  "role": "detective",
+  "title": "La vente du jeudi",
+  "premise": "El jueves a las 14:00, el Hôtel des ventes de los Brotteaux subasta joyas, relojes y cuadros. El experto de la venta es Laurent Delorme, anticuario respetado de la rue Tronchet. En el catálogo, el lote 47 es el reloj robado a René Faure, y el 52 podría ser el anillo de Mme Ravel, que murió dos días después del robo en su casa. La policía necesita pruebas de que Delorme sabía lo que vendía. Germaine Faure y Lucas Ravel, el nieto, contratan juntos a la Agence Morel. Quedan tres días.",
+  "grammarTags": [
+    "passe-compose",
+    "imparfait",
+    "plus-que-parfait",
+    "questions",
+    "subjonctif",
+    "discours-indirect"
+  ],
+  "start": "s1",
+  "compose": [
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Mme Faure et M. Ravel",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "nadia": {
+      "name": "Nadia Roche",
+      "role": "Capitana de policía",
+      "register": "vous",
+      "voice": {
+        "rate": 0.92,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "delorme": {
+      "name": "Laurent Delorme",
+      "role": "Anticuario y experto de subastas",
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.82,
+        "voice": 1
+      }
+    },
+    "lucas": {
+      "name": "Lucas Ravel",
+      "role": "Nieto de Mme Ravel",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    },
+    "sandrine": {
+      "name": "Sandrine Bayle",
+      "role": "Auxiliar de enfermería en la residencia Les Glycines",
+      "register": "vous",
+      "voice": {
+        "rate": 1.08,
+        "pitch": 1.12,
+        "voice": 0
+      }
+    },
+    "germaine": {
+      "name": "Germaine Faure",
+      "role": "Clienta",
+      "register": "vous",
+      "voice": {
+        "rate": 0.82,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    }
+  },
+  "clues": {
+    "lot47": {
+      "fr": "Lot 47 : la montre de René Faure, « provenance : collection particulière ».",
+      "es": "Lote 47: el reloj de René Faure, «procedencia: colección particular»."
+    },
+    "lot52": {
+      "fr": "Lot 52 : une bague en or gravée « J & M 1958 ».",
+      "es": "Lote 52: un anillo de oro grabado «J & M 1958»."
+    },
+    "jm": {
+      "fr": "J & M : Jeanne et Marcel Ravel, mariés en 1958. C'est la bague de Mme Ravel.",
+      "es": "J & M: Jeanne y Marcel Ravel, casados en 1958. Es el anillo de Mme Ravel."
+    },
+    "discretion": {
+      "fr": "Delorme refuse de dire qui lui a confié les lots : « la discrétion, c'est mon métier ».",
+      "es": "Delorme se niega a decir quién le confió los lotes: «la discreción es mi oficio»."
+    },
+    "glycines": {
+      "fr": "Une aide-soignante des Glycines prend les bagues des résidents morts et les vend à Delorme.",
+      "es": "Una auxiliar de Les Glycines quita los anillos a los residentes muertos y se los vende a Delorme."
+    },
+    "cartons": {
+      "fr": "Dans l'arrière-boutique, des cartons « Glycines » avec des bijoux, des noms et des dates.",
+      "es": "En la trastienda, cajas «Glycines» con joyas, nombres y fechas."
+    },
+    "registre": {
+      "fr": "Le registre de Delorme note chaque objet, son origine et ce qu'il a payé.",
+      "es": "El registro de Delorme anota cada objeto, su origen y lo que pagó."
+    },
+    "ravel-regle": {
+      "fr": "Registre : « Ravel — bague J & M — Y. M. — 400 €. La vieille était là. Réglé. »",
+      "es": "Registro: «Ravel — anillo J & M — Y. M. — 400 €. La vieja estaba en casa. Arreglado»."
+    },
+    "violon": {
+      "fr": "Registre : « Genève — violon Ferrand — commission 10 % — annulé (H. L. arrêté). »",
+      "es": "Registro: «Ginebra — violín Ferrand — comisión 10 % — anulado (H. L. detenido)»."
+    },
+    "postit": {
+      "fr": "Post-it : « Jeudi : retirer le 52 si la famille se manifeste. »",
+      "es": "Pósit: «Jueves: retirar el 52 si la familia da señales»."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "chapter": {
+        "title": "Jour 1 · Lundi",
+        "text": "Tres días antes de la subasta."
+      },
+      "place": "Agence Morel, quai de Serbie",
+      "kind": "dialogue",
+      "intro": "La capitana Roche ha venido a la agencia, cosa rara. No se quita el abrigo.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "Pour perquisitionner chez Delorme, il me faut une preuve qu'il savait. Pas un soupçon : une preuve."
+        },
+        {
+          "who": "nadia",
+          "fr": "Jeudi, à deux heures, la vente commence. Si la montre et la bague sont vendues, elles disparaissent. Pour toujours."
+        },
+        {
+          "who": "simone",
+          "fr": "Nous, on n'a pas besoin de mandat pour regarder un catalogue ou poser des questions. Mais il faut que tu fasses attention : Delorme a des amis partout."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce que la police doit prouver ?",
+        "answer": "Que Delorme savait que les objets étaient volés",
+        "options": [
+          "Que Delorme savait que les objets étaient volés",
+          "Que la montre appartient à Mme Faure",
+          "Que la vente commence jeudi"
+        ],
+        "hint": "«Une preuve qu'il savait».",
+        "explain": "Que el reloj es de Germaine es fácil de demostrar. Lo difícil es probar que Delorme sabía que era robado: sin eso, dirá que le engañaron, como a todo el mundo.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "La capitana golpea la mesa con un dedo: «Qu'il savait. Tout le reste, il peut l'expliquer».",
+        "next": "s2"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s2",
+      "place": "Agence Morel",
+      "kind": "document",
+      "intro": "Simone ha conseguido el catálogo completo de la subasta. Lo hojeas con Lucas Ravel al teléfono.",
+      "doc": {
+        "type": "Catalogue de la vente du jeudi (extraits)",
+        "text": "Lot 47 — Montre de gousset en or, gravée « R. F. 1961 ». Provenance : collection particulière lyonnaise.\nLot 52 — Bague en or, monture ancienne, gravée à l'intérieur « J & M 1958 ». Provenance : succession.\nLots 60 à 64 — Alliances et bagues en or, à l'unité. Provenance : successions diverses.\nExpert de la vente : M. Laurent Delorme."
+      },
+      "highlights": [
+        {
+          "text": "Lot 47 — Montre de gousset en or, gravée « R. F. 1961 ».",
+          "clue": "lot47"
+        },
+        {
+          "text": "Lot 52 — Bague en or, monture ancienne, gravée à l'intérieur « J & M 1958 ».",
+          "clue": "lot52"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Lucas te dice lo que significan las iniciales. Completa tu nota.",
+        "sentence": "Jeanne et Marcel Ravel s'étaient ___ en 1958.",
+        "answer": "mariés",
+        "options": [
+          "mariés",
+          "marié",
+          "mariées",
+          "marier"
+        ],
+        "tr": "Jeanne y Marcel Ravel se habían casado en 1958.",
+        "hint": "Verbo pronominal con «être»: el participio concuerda con el sujeto (un hombre y una mujer).",
+        "explain": "«Se marier» forma los tiempos compuestos con «être», y el participio concuerda con el sujeto: Jeanne y Marcel, masculino plural, «mariés». J & M 1958: es el anillo de boda de Mme Ravel.",
+        "tags": [
+          "plus-que-parfait",
+          "accord"
+        ],
+        "onFail": "Lucas, con la voz rota: «Mariés. En 1958. C'est sa bague. C'est la bague de ma grand-mère».",
+        "clue": "jm",
+        "next": "s3"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s3",
+      "place": "Galerie Delorme, 8 rue Tronchet",
+      "kind": "dialogue",
+      "intro": "Moqueta gruesa, vitrinas iluminadas, olor a cera. Laurent Delorme, traje de tres piezas, te recibe como a un cliente. Le has dicho que buscas un regalo.",
+      "lines": [
+        {
+          "who": "delorme",
+          "fr": "Une montre ancienne pour un cadeau ? Excellente idée. Jeudi, nous avons un lot exceptionnel : une montre de gousset en or, 1961."
+        },
+        {
+          "who": "delorme",
+          "fr": "Tout ce que je vends a une histoire. Mon travail, c'est de la raconter… avec discrétion."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale de dónde viene el reloj del lote 47.",
+        "tiles": [
+          "D'où",
+          "vient",
+          "la",
+          "montre",
+          "du",
+          "lot",
+          "47",
+          "?",
+          "Combien",
+          "Quand",
+          "coûte"
+        ],
+        "answer": "D'où vient la montre du lot 47 ?",
+        "reply": {
+          "who": "delorme",
+          "fr": "D'une collection particulière. Je ne donne jamais le nom de mes clients : la discrétion, c'est mon métier. Vous comprenez, n'est-ce pas ?"
+        },
+        "wrong": [
+          {
+            "match": "Combien coûte la montre du lot 47 ?",
+            "fr": "Estimée entre deux mille cinq cents et trois mille euros. Mais pour vous, nous pourrions en parler."
+          },
+          {
+            "match": "Quand vient la montre du lot 47 ?",
+            "fr": "Pardon ? Elle est déjà là, au coffre. Que voulez-vous dire ?"
+          }
+        ],
+        "hint": "«D'où» + «venir» para preguntar por el origen.",
+        "explain": "«D'où vient…?» pregunta por el origen. Delorme no miente: simplemente no contesta. En su oficio, la discreción es normal… y es también el escondite perfecto.",
+        "tags": [
+          "questions"
+        ],
+        "onFail": "Delorme sonríe y cambia de tema. Vuelves a la carga: «D'où vient-elle ?». Y obtienes la misma respuesta, educada y vacía.",
+        "clue": "discretion",
+        "next": "s4"
+      },
+      "art": "galerie"
+    },
+    {
+      "id": "s4",
+      "place": "Chez toi, lundi, 23 h 50",
+      "kind": "task",
+      "intro": "Casi medianoche. Un número oculto te deja un mensaje de voz. Una mujer, en voz muy baja. Se oye una televisión de fondo.",
+      "voicemail": {
+        "who": "sandrine",
+        "time": "Lundi, 23 h 50",
+        "fr": "Bonsoir… Je sais que vous posez des questions sur la galerie Delorme. Je travaille aux Glycines, la maison de retraite. Quand un résident meurt, la nuit, je prends ses bagues avant l'arrivée de la famille. Monsieur Delorme me donne cent euros par bague. Je ne veux plus. Je ne dors plus. Demain, à six heures, devant les Glycines. Venez sans personne."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha el mensaje y escribe la palabra que falta.",
+        "sentence": "Elle prend les bagues avant l'arrivée de la ___.",
+        "answer": "famille",
+        "tr": "Coge los anillos antes de que llegue la familia.",
+        "hint": "¿Quién llega después de una muerte?",
+        "explain": "«Je prends ses bagues avant l'arrivée de la famille»: les quita los anillos a los muertos antes de que llegue nadie. Delorme le paga cien euros por anillo. Eso explica los lotes 60 a 64: «successions diverses».",
+        "tags": [
+          "ecoute"
+        ],
+        "onFail": "Vuelves a poner el mensaje. «…avant l'arrivée de la famille». Te quedas un rato sin moverte.",
+        "clue": "glycines",
+        "next": "s5"
+      },
+      "art": "nuit"
+    },
+    {
+      "id": "s5",
+      "chapter": {
+        "title": "Jour 2 · Mardi",
+        "text": "Seis de la mañana."
+      },
+      "place": "Devant la résidence Les Glycines",
+      "kind": "dialogue",
+      "intro": "Todavía es de noche. Sandrine Bayle fuma delante de la puerta, con la bata blanca bajo el abrigo. Tiene treinta años y aspecto de no haber dormido en meses.",
+      "lines": [
+        {
+          "who": "sandrine",
+          "fr": "J'ai un fils. Mon salaire ne suffit pas. La première fois, c'était une vieille dame sans famille. Je me suis dit : à qui ça fait du mal ?"
+        },
+        {
+          "who": "sandrine",
+          "fr": "Après, je n'ai plus pu arrêter. Il me disait toujours : « Personne ne regarde les mains des morts »."
+        },
+        {
+          "who": "sandrine",
+          "fr": "Il garde tout dans son arrière-boutique. Et il écrit tout dans un registre. Il est maniaque, il note même ce qu'il paie."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Vous accepteriez de témoigner ?",
+          "answer": "Si je témoigne, je perds mon travail. Et peut-être mon fils. Je ne sais pas. Je ne sais pas."
+        },
+        {
+          "ask": "Où est le registre ?",
+          "answer": "Sur l'établi, au fond de l'arrière-boutique. Il ne le range jamais. Il dit que personne n'entre là."
+        },
+        {
+          "ask": "Il achète aussi à d'autres personnes ?",
+          "answer": "À un jeune, avec une camionnette blanche. Il l'appelle « l'estimateur ». Il rit quand il dit ça."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Sandrine tiembla. ¿Qué le dices?",
+        "answer": "Je comprends que ce soit difficile. Personne ne vous obligera à témoigner aujourd'hui.",
+        "options": [
+          "Je comprends que ce soit difficile. Personne ne vous obligera à témoigner aujourd'hui.",
+          "Vous avez volé des morts. Vous devez aller à la police, maintenant.",
+          "Si vous ne témoignez pas, je donne votre nom à la police."
+        ],
+        "hint": "Necesitas que siga hablando, no que huya.",
+        "explain": "Lo que ha hecho es grave, pero amenazarla o juzgarla solo la haría callar. «Je comprends que ce soit difficile»: tras «comprendre que» con un sentimiento, el subjuntivo es lo habitual.",
+        "tags": [
+          "politesse",
+          "subjonctif"
+        ],
+        "onFail": "Sandrine tira el cigarrillo y entra sin decir nada. Diez minutos después sale otra vez: «Le registre. Sur l'établi. C'est tout ce que je peux faire».",
+        "next": "s6"
+      },
+      "art": "residence"
+    },
+    {
+      "id": "s6",
+      "chapter": {
+        "title": "Jour 3 · Mercredi",
+        "text": "Exposición pública antes de la subasta."
+      },
+      "place": "Galerie Delorme, l'arrière-boutique",
+      "kind": "document",
+      "intro": "La víspera de una subasta, los lotes se exponen al público. La galería está llena de compradores. Delorme atiende a una pareja de suizos y la puerta de la trastienda se ha quedado entreabierta. Tienes cinco minutos.",
+      "doc": {
+        "type": "Registre de L. Delorme (photographié)",
+        "text": "12/09 Gauthier, Brotteaux — argenterie — Y. M. — 600 €.\n03/10 Ravel — bague J & M — Y. M. — 400 €. La vieille était là. Réglé.\n21/10 Glycines (S. B.) — 3 alliances — 300 €.\n29/10 Faure — montre R. F. — Y. M. — 350 €.\nGenève — violon Ferrand — commission 10 % — annulé (H. L. arrêté)."
+      },
+      "highlights": [
+        {
+          "text": "03/10 Ravel — bague J & M — Y. M. — 400 €.",
+          "clue": "ravel-regle"
+        },
+        {
+          "text": "Genève — violon Ferrand — commission 10 % — annulé (H. L. arrêté).",
+          "clue": "violon"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase del registro muestra que Delorme sabía lo que había pasado en casa de Mme Ravel?",
+        "answer": "La vieille était là.",
+        "hint": "Busca la línea de Ravel. Lee lo que hay después del precio.",
+        "explain": "«La vieille était là. Réglé.»: Delorme sabía que Mme Ravel estaba en casa durante el robo, y anotó que el «problema» estaba «arreglado». Murió dos días después. Ya no es receptación: es algo mucho peor.",
+        "tags": [
+          "comprehension-ecrite",
+          "imparfait"
+        ],
+        "onFail": "Vuelves a leer la segunda línea. Las dos frases cortas del final te hielan la sangre.",
+        "clue": "registre",
+        "next": "s6b"
+      },
+      "art": "arriere-boutique-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "miroir",
+            "x": 9.6,
+            "y": 15.8,
+            "w": 38,
+            "h": 71.4,
+            "word": [
+              "le miroir",
+              "el espejo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un grand miroir doré, avec une étiquette : « Lot 31 — provenance : succession ». La même phrase sur tout ce qui est ici.",
+                "tr": "Un gran espejo dorado con una etiqueta: «Lote 31, procedencia: herencia». La misma frase en todo lo que hay aquí."
+              }
+            ]
+          },
+          {
+            "id": "cartons",
+            "x": 58.9,
+            "y": 27.8,
+            "w": 14.2,
+            "h": 20.4,
+            "word": [
+              "les cartons",
+              "las cajas de cartón"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "Trois cartons. Sur chacun, au feutre : « Glycines ». Dedans, des petites boîtes à bijoux, et sur chaque boîte, un nom et une date.",
+                "tr": "Tres cajas. En cada una, con rotulador: «Glycines». Dentro, cajitas de joyería, y en cada cajita un nombre y una fecha.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "fauteuil",
+            "x": 46.4,
+            "y": 43.8,
+            "w": 26.4,
+            "h": 36,
+            "word": [
+              "le fauteuil",
+              "el sillón"
+            ],
+            "acts": [
+              {
+                "v": "Soulever le drap",
+                "es": "Levantar la sábana",
+                "fr": "Sous le drap, un fauteuil Louis XV. Sur le siège, un étui à violon vide, très ancien.",
+                "tr": "Bajo la sábana, un sillón Luis XV. En el asiento, un estuche de violín vacío, muy antiguo."
+              }
+            ]
+          },
+          {
+            "id": "etabli",
+            "x": 72.5,
+            "y": 58.9,
+            "w": 27.5,
+            "h": 29,
+            "word": [
+              "l'établi",
+              "el banco de trabajo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Sur l'établi, un gros registre relié en cuir, ouvert. L'écriture est fine et régulière.",
+                "tr": "Sobre el banco de trabajo, un registro grueso encuadernado en piel, abierto. La letra es fina y regular.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "tableaux",
+            "x": 0,
+            "y": 55.7,
+            "w": 14,
+            "h": 35,
+            "word": [
+              "les tableaux",
+              "los cuadros"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Des tableaux contre le mur. Au dos de l'un d'eux, une vieille étiquette : « Gauthier, Brotteaux ».",
+                "tr": "Cuadros apoyados en la pared. Detrás de uno, una etiqueta antigua: «Gauthier, Brotteaux»."
+              }
+            ]
+          },
+          {
+            "id": "fenetre",
+            "x": 74.9,
+            "y": 13.2,
+            "w": 18,
+            "h": 15.5,
+            "word": [
+              "la fenêtre",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "Une fenêtre sale. On voit la cour, et la camionnette blanche de Lumière Expertises, sous une bâche.",
+                "tr": "Una ventana sucia. Se ve el patio y la furgoneta blanca de Lumière Expertises, bajo una lona."
+              }
+            ]
+          },
+          {
+            "id": "ampoule",
+            "x": 67.5,
+            "y": 11,
+            "w": 5,
+            "h": 7,
+            "word": [
+              "l'ampoule",
+              "la bombilla"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une ampoule nue. Elle grésille.",
+                "tr": "Una bombilla desnuda. Chisporrotea."
+              }
+            ]
+          },
+          {
+            "id": "pulverisateur",
+            "x": 48.8,
+            "y": 69.1,
+            "w": 5.4,
+            "h": 13.5,
+            "word": [
+              "le pulvérisateur",
+              "el pulverizador"
+            ],
+            "acts": [
+              {
+                "v": "Prendre",
+                "es": "Coger",
+                "fr": "Du produit pour nettoyer l'or. La bouteille est presque vide.",
+                "tr": "Producto para limpiar oro. El bote está casi vacío."
+              }
+            ]
+          },
+          {
+            "id": "chiffon",
+            "x": 37,
+            "y": 81,
+            "w": 16,
+            "h": 10,
+            "word": [
+              "le chiffon",
+              "el trapo"
+            ],
+            "acts": [
+              {
+                "v": "Toucher",
+                "es": "Tocar",
+                "fr": "Un chiffon noir de poussière dorée. Quelqu'un a frotté des bijoux, il n'y a pas longtemps.",
+                "tr": "Un trapo negro de polvo dorado. Alguien ha frotado joyas hace poco."
+              }
+            ]
+          },
+          {
+            "id": "postit",
+            "x": 31.5,
+            "y": 25.3,
+            "w": 6,
+            "h": 5.8,
+            "word": [
+              "le post-it",
+              "el pósit"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Un post-it sur le miroir : « Jeudi : retirer le 52 si la famille se manifeste. »",
+                "tr": "Un pósit en el espejo: «Jueves: retirar el 52 si la familia da señales»."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6b",
+      "place": "Galerie Delorme, l'arrière-boutique",
+      "kind": "task",
+      "intro": "Oyes pasos. Antes de salir, miras una vez más el pósit del espejo y lo apuntas de memoria.",
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa el pósit tal como lo recuerdas.",
+        "sentence": "Jeudi : retirer le 52 si la ___ se manifeste.",
+        "answer": "famille",
+        "options": [
+          "famille",
+          "police",
+          "presse",
+          "cliente"
+        ],
+        "tr": "Jueves: retirar el 52 si la familia da señales.",
+        "hint": "¿Quién podría reconocer el anillo de Mme Ravel?",
+        "explain": "Delorme sabe que la familia Ravel podría reconocer el anillo grabado. Por eso prevé retirarlo. Alguien que no sabe nada no se prepara para esconder un lote.",
+        "tags": [
+          "comprehension-ecrite"
+        ],
+        "onFail": "Cierras los ojos y vuelves a ver el pósit: «…si la famille se manifeste».",
+        "clue": "postit",
+        "next": "s7"
+      },
+      "art": "arriere-boutique-v"
+    },
+    {
+      "id": "s7",
+      "place": "Commissariat de la Guillotière, 19 h",
+      "kind": "dialogue",
+      "intro": "Le enseñas las fotos a la capitana Roche. Las mira mucho tiempo, sobre todo la segunda línea.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "« La vieille était là. Réglé. » Le dossier de Mme Ravel disait : chute accidentelle."
+        },
+        {
+          "who": "nadia",
+          "fr": "Vos photos, je ne peux pas les utiliser comme preuves : vous êtes entré dans une pièce privée. Mais elles me donnent une raison sérieuse. Et une raison sérieuse, ça suffit au juge pour une perquisition."
+        },
+        {
+          "who": "nadia",
+          "fr": "Demain, je serai à la vente. Ne faites rien sans moi."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "¿Para qué sirven tus fotos, según la capitana?",
+        "answer": "Pour obtenir du juge l'autorisation de fouiller la galerie",
+        "options": [
+          "Pour obtenir du juge l'autorisation de fouiller la galerie",
+          "Comme preuves devant le tribunal",
+          "Pour rien : elles sont illégales"
+        ],
+        "hint": "«Ça suffit au juge pour une perquisition».",
+        "explain": "Las fotos no valen como prueba en un juicio, porque entraste en una estancia privada, pero dan a la capitana un motivo serio para pedir al juez un registro. Lo que encuentre la policía en ese registro sí será prueba.",
+        "tags": [
+          "comprehension-orale"
+        ],
+        "onFail": "La capitana lo repite despacio: «Pas des preuves. Une raison. Pour le juge».",
+        "next": "s8"
+      },
+      "art": "commissariat"
+    },
+    {
+      "id": "s8",
+      "chapter": {
+        "title": "Jour 4 · Jeudi",
+        "text": "14:00. Hôtel des ventes des Brotteaux."
+      },
+      "place": "Hôtel des ventes des Brotteaux",
+      "kind": "dialogue",
+      "intro": "Sala llena, sillas de terciopelo, paletas numeradas. Germaine está en la tercera fila, muy recta. Delorme, de pie junto al subastador, anuncia los lotes con voz suave.",
+      "lines": [
+        {
+          "who": "delorme",
+          "fr": "Lot quarante-sept : une montre de gousset en or, gravée, 1961. Une pièce pleine d'émotion. Nous commençons à mille cinq cents euros."
+        },
+        {
+          "who": "germaine",
+          "fr": "Cette montre est à moi ! Elle était à mon mari, René Faure. On me l'a volée !"
+        },
+        {
+          "who": "delorme",
+          "fr": "Madame, je vous en prie… Il doit y avoir une erreur. Le lot cinquante-deux est retiré de la vente."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Te levantas. Pregúntale, delante de todos, por qué retira el lote 52.",
+        "tiles": [
+          "Pourquoi",
+          "retirez-vous",
+          "le",
+          "lot",
+          "52",
+          "?",
+          "Quand",
+          "Qui",
+          "vendez-vous"
+        ],
+        "answer": "Pourquoi retirez-vous le lot 52 ?",
+        "reply": {
+          "who": "delorme",
+          "fr": "… Pour des raisons techniques. Rien de plus. Messieurs, mesdames, continuons."
+        },
+        "wrong": [
+          {
+            "match": "Quand retirez-vous le lot 52 ?",
+            "fr": "Maintenant. Il est retiré. Continuons, s'il vous plaît."
+          },
+          {
+            "match": "Qui vendez-vous ?",
+            "fr": "Pardon ? Je vends des objets, pas des personnes."
+          }
+        ],
+        "hint": "«Pourquoi» + inversión del verbo y el sujeto: «retirez-vous».",
+        "explain": "Delorme retira el anillo de Mme Ravel en cuanto la familia «da señales», justo como decía su pósit. La sala murmura. Al fondo, la capitana Roche ya está de pie, con una hoja firmada por el juez en la mano.",
+        "tags": [
+          "questions"
+        ],
+        "onFail": "Delorme finge no haberte oído. Germaine se levanta y hace la pregunta por ti, más alto.",
+        "next": "s9"
+      },
+      "art": "salle-ventes"
+    },
+    {
+      "id": "s9",
+      "place": "Agence Morel, jeudi soir",
+      "kind": "task",
+      "intro": "La policía ha registrado la galería durante tres horas. Simone borra por fin la palabra que llevaba semanas en la pizarra, «Expert ?», y dibuja cuatro casillas.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Qui achetait les objets volés ?",
+            "options": [
+              "Laurent Delorme",
+              "Bernard Coste",
+              "Sandrine Bayle"
+            ],
+            "answer": "Laurent Delorme"
+          },
+          {
+            "label": "Qui lui fournissait les bijoux des Glycines ?",
+            "options": [
+              "Une aide-soignante",
+              "Le directeur de la résidence",
+              "Yann Mercier"
+            ],
+            "answer": "Une aide-soignante"
+          },
+          {
+            "label": "Comment les revendait-il ?",
+            "options": [
+              "Dans ses ventes, avec une fausse provenance",
+              "Aux puces du Canal",
+              "En Suisse, sans facture"
+            ],
+            "answer": "Dans ses ventes, avec une fausse provenance"
+          },
+          {
+            "label": "Comment sait-on qu'il savait ?",
+            "options": [
+              "Il notait tout dans son registre",
+              "Mercier l'a dénoncé",
+              "Il a avoué pendant la vente"
+            ],
+            "answer": "Il notait tout dans son registre"
+          }
+        ],
+        "hint": "Repasa el mensaje de Sandrine, el catálogo, el registro y el pósit.",
+        "explain": "Delorme compraba a Mercier lo robado en las casas y a Sandrine lo que quitaba a los muertos, y lo vendía en sus subastas con procedencias inventadas. Su registro de maniático, con nombres, precios y comentarios, es lo que prueba que lo sabía todo.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige la pizarra en silencio y luego te explica cada casilla.",
+        "next": "s9p"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s9p",
+      "place": "Agence Morel, jeudi soir",
+      "kind": "task",
+      "intro": "Simone subraya la última casilla. «C'est la question de la capitaine depuis lundi. Prouve-le».",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Delorme savait que les objets qu'il vendait étaient volés.",
+        "answer": [
+          "registre",
+          "postit"
+        ],
+        "options": [
+          "registre",
+          "postit",
+          "discretion",
+          "lot47",
+          "jm",
+          "glycines"
+        ],
+        "hint": "Una pista muestra que lo apuntaba todo; otra, que se preparaba para esconder un lote si la familia aparecía.",
+        "explain": "El registro anota de quién viene cada objeto y cuánto pagó, con comentarios que no dejan dudas. El pósit muestra que preveía retirar el anillo si la familia lo reconocía. La discreción o el catálogo, solos, no prueban que supiera nada.",
+        "onFail": "Simone deja dos fotos sobre la mesa: «Le registre, et le post-it. Un innocent ne prépare pas sa fuite».",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s10"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s10",
+      "place": "Agence Morel, jeudi soir",
+      "kind": "task",
+      "intro": "En el informe hay que contar lo que dijo Delorme en la subasta. En estilo indirecto.",
+      "doc": {
+        "type": "Tes notes",
+        "text": "Laurent Delorme : « Il doit y avoir une erreur. »"
+      },
+      "gate": {
+        "type": "gap",
+        "kicker": "Redacción",
+        "prompt": "Pasa la frase de Delorme a estilo indirecto.",
+        "sentence": "Laurent Delorme a affirmé qu'il ___ y avoir une erreur.",
+        "answer": "devait",
+        "options": [
+          "devait",
+          "doit",
+          "devra",
+          "a dû"
+        ],
+        "tr": "Laurent Delorme afirmó que tenía que haber un error.",
+        "hint": "El verbo introductor está en pasado («a affirmé»).",
+        "explain": "Con un verbo introductor en pasado, el presente de la cita pasa a imperfecto: «il doit» → «il devait».",
+        "tags": [
+          "discours-indirect",
+          "imparfait"
+        ],
+        "onFail": "Simone subraya «a affirmé»: «Passé devant, imparfait derrière».",
+        "next": "s11"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s11",
+      "place": "Agence Morel, 22 h",
+      "kind": "task",
+      "intro": "Empiezas el informe por la entradilla: lo esencial, en orden.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla de tu informe.",
+        "tiles": [
+          "Pendant des mois, Laurent Delorme a vendu des objets volés",
+          "chez des personnes âgées",
+          "et des bijoux pris sur des morts.",
+          "Il notait tout dans un registre :",
+          "c'est ce registre qui l'accuse aujourd'hui."
+        ],
+        "answer": "Pendant des mois, Laurent Delorme a vendu des objets volés chez des personnes âgées et des bijoux pris sur des morts. Il notait tout dans un registre : c'est ce registre qui l'accuse aujourd'hui.",
+        "hint": "Primero el hecho; luego, con los dos puntos, la prueba.",
+        "explain": "Primero qué hizo y durante cuánto tiempo; después, el detalle que lo cambia todo, con «c'est… qui» para poner de relieve el registro.",
+        "tags": [
+          "connecteurs",
+          "relatifs"
+        ],
+        "onFail": "Simone reordena las tiras: «D'abord ce qu'il a fait. Ensuite, ce qui le prouve».",
+        "next": "s12"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s12",
+      "place": "Agence Morel, 22 h 30",
+      "kind": "article",
+      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerán Germaine, Lucas Ravel y, seguramente, el juez.",
+      "headline": {
+        "answer": "Le registre de Laurent Delorme prouve qu'il savait",
+        "tiles": [
+          "Le",
+          "registre",
+          "de",
+          "Laurent",
+          "Delorme",
+          "prouve",
+          "qu'il",
+          "savait"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "La montre de M. Faure et la bague de Mme Ravel étaient en vente chez Laurent Delorme.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Le registre de Laurent Delorme note l'origine des objets volés et ce qu'il a payé.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "Une aide-soignante des Glycines prenait les bagues des résidents morts pour les lui vendre.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Sandrine Bayle, mère seule, a avoué en pleurant et a peur de perdre son fils.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Yann Mercier a tué Mme Ravel.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "Le registre mentionne aussi une commission sur la vente du violon de Clara Ferrand.",
+          "verified": true
+        }
+      ],
+      "next": "end",
+      "art": "agence"
+    }
+  ],
+  "ending": {
+    "base": "Laurent Delorme pasa la noche en comisaría. En su caja fuerte, la policía encuentra cuarenta y dos joyas con su etiqueta, su nombre y su fecha. Germaine recupera el reloj de René y le da cuerda delante de ti: todavía funciona. Un mes después, el juez reabre el expediente de Mme Ravel; la caída ya no parece un accidente. En la pizarra de la agencia, Simone tacha «Expert ?» y escribe al lado, con letra grande: «Delorme. Fin».",
+    "discreet": "El informe no habla de la vida privada de Sandrine. Declara ante el juez por voluntad propia. Pierde su trabajo, pero no a su hijo.",
+    "indiscreet": "El informe contaba la situación familiar de Sandrine. El abogado de Delorme lo usa para presentarla como una mujer desesperada capaz de inventar cualquier cosa. Su testimonio pierde fuerza.",
+    "rumour": "Además, el informe acusaba a Mercier de matar a Mme Ravel. Nada lo prueba todavía, y su abogado consigue que el juez aparte el informe: la familia Ravel tendrá que esperar.",
+    "ifClue": {
+      "violon": "La capitana Roche llama a Clara Ferrand: el «experto de Lyon» que organizó la venta de su violín por fin tiene nombre. Esa noche, Clara te manda dos entradas para su próximo concierto."
+    }
+  },
+  "rewards": {
+    "tutoiement": [
+      "nadia"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "la vente aux enchères",
+        "la subasta"
+      ],
+      [
+        "le commissaire-priseur",
+        "el subastador"
+      ],
+      [
+        "le lot",
+        "el lote"
+      ],
+      [
+        "la provenance",
+        "la procedencia"
+      ],
+      [
+        "la succession",
+        "la herencia"
+      ],
+      [
+        "la maison de retraite",
+        "la residencia de ancianos"
+      ],
+      [
+        "l'aide-soignante",
+        "la auxiliar de enfermería"
+      ],
+      [
+        "l'alliance",
+        "la alianza"
+      ],
+      [
+        "la bague",
+        "el anillo"
+      ],
+      [
+        "le registre",
+        "el registro"
+      ],
+      [
+        "l'arrière-boutique",
+        "la trastienda"
+      ],
+      [
+        "la perquisition",
+        "el registro policial"
+      ],
+      [
+        "perquisitionner",
+        "registrar (la policía)"
+      ],
+      [
+        "le mandat",
+        "la orden judicial"
+      ],
+      [
+        "retirer",
+        "retirar"
+      ],
+      [
+        "se manifester",
+        "dar señales, presentarse"
+      ],
+      [
+        "la commission",
+        "la comisión"
+      ],
+      [
+        "témoigner",
+        "testificar"
+      ],
+      [
+        "avouer",
+        "confesar"
+      ],
+      [
+        "régler",
+        "arreglar, zanjar"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "perquisitionner",
+      "registrar (la policía)"
+    ],
+    [
+      "mariés",
+      "casados",
+      "marier"
+    ],
+    [
+      "retirez",
+      "retiráis, retira usted",
+      "retirer"
+    ],
+    [
+      "manifeste",
+      "da señales",
+      "manifester"
+    ],
+    [
+      "réglé",
+      "arreglado, zanjado",
+      "régler"
+    ],
+    [
+      "suffit",
+      "basta",
+      "suffire"
+    ],
+    [
+      "fouiller",
+      "registrar"
+    ],
+    [
+      "notait",
+      "anotaba",
+      "noter"
+    ]
+  ]
+}

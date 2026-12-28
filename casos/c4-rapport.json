@@ -3,33 +3,34 @@
   "level": "B2",
   "district": "confluence",
   "title": "Le rapport Dubreuil",
-  "premise": "Saône Horizon presenta en su sede de Confluence «Les Ateliers de la Soie»: lofts de lujo donde hoy están los últimos talleres de canuts de la Croix-Rousse. El proyecto se apoya en un informe de patrimonio de 2019 que declaró los talleres irrecuperables. Tú tienes los borradores de su autor, Henri Dubreuil, y una nota de Mireille: «la version publiée n'est pas l'originale».",
+  "premise": "Trabajas como detective en la Agence Morel. Odile Dubreuil, 78 años, es la viuda de Henri Dubreuil, el experto en patrimonio que en 2019 firmó el informe que condenó los últimos talleres de canuts de la Croix-Rousse. Saône Horizon quiere demolerlos para construir pisos de lujo, y el ayuntamiento vota el permiso el mes que viene. Odile asegura que el informe publicado no es el que escribió su marido. Hace un mes envió una copia de sus borradores a su abogada: el sobre no llegó nunca. Desde entonces, alguien llama a su casa de noche y cuelga.",
   "grammarTags": [
     "passif",
     "connecteurs",
     "euphemismes",
-    "conditionnel"
+    "conditionnel",
+    "subjonctif"
   ],
-  "start": "s1",
+  "start": "s0",
   "characters": {
-    "helene": {
-      "name": "Hélène Dumas",
-      "role": "Jefa de la sección local",
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
       "register": "tu",
       "voice": {
-        "rate": 1.05,
-        "pitch": 1.05,
+        "rate": 1.0,
+        "pitch": 0.95,
         "voice": 0
       }
     },
-    "karim": {
-      "name": "Karim Benali",
-      "role": "Fotógrafo del diario",
-      "register": "tu",
+    "odile": {
+      "name": "Odile Dubreuil",
+      "role": "Clienta, viuda de Henri Dubreuil",
+      "register": "vous",
       "voice": {
-        "rate": 1.1,
-        "pitch": 0.95,
-        "voice": 1
+        "rate": 0.82,
+        "pitch": 1.1,
+        "voice": 0
       }
     },
     "lacombe": {
@@ -44,7 +45,7 @@
     },
     "anne": {
       "name": "Anne-Sophie Garnier",
-      "role": "Abogada del diario",
+      "role": "Abogada de Mme Dubreuil",
       "register": "vous",
       "voice": {
         "rate": 1.0,
@@ -55,10 +56,70 @@
   },
   "scenes": [
     {
+      "id": "s0",
+      "chapter": {
+        "title": "Jour 1 · Lundi",
+        "text": "La clienta no quiere salir de casa."
+      },
+      "place": "Chez Odile Dubreuil, Croix-Rousse",
+      "kind": "dialogue",
+      "intro": "Un piso lleno de libros, con una manta en cada sillón. Odile ha cerrado con dos vueltas de llave detrás de ti. En la mesa baja, una caja de cartón atada con cuerda.",
+      "lines": [
+        {
+          "who": "odile",
+          "fr": "Mon mari a écrit ce rapport en 2019. Quand il a vu la version publiée, il a dit : « Ce n'est pas moi qui ai écrit ça »."
+        },
+        {
+          "who": "odile",
+          "fr": "Il a protesté. Ensuite, le téléphone sonnait la nuit. Une voix d'homme : « On sait où vous habitez, monsieur Dubreuil ». Il a arrêté de dormir. Il est mort l'année suivante."
+        },
+        {
+          "who": "odile",
+          "fr": "Le mois dernier, j'ai envoyé une copie de ses brouillons à mon avocate. L'enveloppe n'est jamais arrivée. Et depuis, le téléphone sonne de nouveau la nuit."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Il s'est passé autre chose ?",
+          "answer": "La semaine dernière, la porte de ma cave était ouverte. On n'a rien volé. Mais la boîte d'Henri avait été ouverte, et refermée. Heureusement, les originaux étaient ici, sous mon lit.",
+          "clue": "cave"
+        },
+        {
+          "ask": "Qui savait que vous envoyiez ces papiers ?",
+          "answer": "Mon avocate… Et un monsieur très poli de Saône Horizon, qui m'a téléphoné deux jours avant. Il voulait racheter les archives d'Henri « pour une fondation ». J'ai dit non, et que tout partait chez mon avocate.",
+          "clue": "appel-lacombe"
+        },
+        {
+          "ask": "Que disait la voix, au téléphone ?",
+          "answer": "Rien, maintenant. On respire, et on raccroche. Toujours vers trois heures du matin.",
+          "clue": "appels"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "Qu'est-ce qu'Odile demande à l'agence ?",
+        "answer": "De prouver que le rapport publié n'est pas celui d'Henri",
+        "options": [
+          "De prouver que le rapport publié n'est pas celui d'Henri",
+          "De retrouver l'enveloppe perdue",
+          "De découvrir qui l'appelle la nuit"
+        ],
+        "hint": "¿Qué quiere demostrar antes de la votación?",
+        "explain": "Las llamadas y el sobre perdido la asustan, pero el encargo es otro: demostrar, antes de que se vote la demolición, que el informe publicado no es el que escribió su marido.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Odile pone la mano sobre la caja: «Je veux qu'on sache ce qu'Henri a vraiment écrit. Le reste, je m'en arrangerai».",
+        "next": "s1"
+      },
+      "art": "salon"
+    },
+    {
       "id": "s1",
       "place": "Siège de Saône Horizon, Confluence",
       "kind": "document",
-      "intro": "Lunes, 10:00. Una sala acristalada frente a la confluencia del Ródano y el Saona. En cada silla, una carpeta con el comunicado de prensa.",
+      "intro": "Martes, 10:00. Saône Horizon presenta el proyecto en su sede. Entras con el público, como vecino interesado. En cada silla, una carpeta con el comunicado de prensa.",
       "doc": {
         "type": "Communiqué de presse",
         "text": "Saône Horizon dévoile « Les Ateliers de la Soie », un projet de valorisation du patrimoine de la Croix-Rousse.\nLes anciens ateliers de canuts de la rue d'Austerlitz, dont l'état a été jugé irrécupérable par une expertise indépendante en 2019, laisseront place à 48 logements haut de gamme. La mémoire du lieu sera préservée grâce à une fresque retraçant l'histoire de la soie.\nLe permis de démolir sera soumis au conseil municipal le mois prochain."
@@ -88,16 +149,20 @@
           "passif",
           "relatifs"
         ],
-        "onFail": "Karim señala la frase con el bolígrafo: «Tout repose là-dessus : une expertise de 2019. Celle de Dubreuil».",
+        "onFail": "Simone, por mensaje: «Tout repose sur une phrase : une expertise de 2019. Celle d'Henri».",
         "next": "s2"
       },
-      "art": "siege"
+      "art": "siege",
+      "chapter": {
+        "title": "Jour 2 · Mardi",
+        "text": "La presentación del proyecto."
+      }
     },
     {
       "id": "s2",
       "place": "Conférence de presse",
       "kind": "dialogue",
-      "intro": "Bertrand Lacombe toma la palabra. Habla sin pausas y no pronuncia nunca la palabra «demoler».",
+      "intro": "Bertrand Lacombe toma la palabra. Habla sin pausas, sonríe mucho y no pronuncia nunca la palabra «demoler». Su voz te suena de algo.",
       "lines": [
         {
           "who": "lacombe",
@@ -143,7 +208,7 @@
         "tags": [
           "euphemismes"
         ],
-        "onFail": "Karim te susurra: «Restructuration… Permis de démolir. Traduis».",
+        "onFail": "Relees el comunicado: «permis de démolir». «Restructuration» no es más que otra forma de decirlo.",
         "next": "s3"
       },
       "art": "conference"
@@ -152,8 +217,8 @@
       "id": "s3",
       "place": "Maison du projet, Confluence",
       "kind": "document",
-      "intro": "En la Maison du projet, el informe publicado está en un atril para consulta pública. Fotografías la página 12, la que señalaba Mireille.",
-      "introNoClue": "Karim recuerda que los informes de los grandes proyectos se exponen en la Maison du projet del barrio. Allí está, en un atril. Fotografías la página 12.",
+      "intro": "En la Maison du projet, el informe publicado está en un atril para consulta pública. Fotografías la página 12: Odile te ha dicho que ahí está todo.",
+      "introNoClue": "Los informes de los grandes proyectos se exponen en la Maison du projet del barrio. Allí está, en un atril. Fotografías la página 12.",
       "needsClue": "maison-projet",
       "doc": {
         "type": "Rapport publié — juin 2019, p. 12",
@@ -290,9 +355,9 @@
     },
     {
       "id": "s4",
-      "place": "La rédaction",
+      "place": "Chez Odile Dubreuil",
       "kind": "document",
-      "intro": "De vuelta en la redacción abres la caja de Odile. El borrador de Henri tiene la misma estructura, página a página. Buscas la 12.",
+      "intro": "Vuelves a casa de Odile. Saca de debajo de la cama el borrador original de Henri. Tiene la misma estructura, página a página. Buscas la 12.",
       "doc": {
         "type": "Brouillon d'Henri Dubreuil — mars 2019, p. 12",
         "text": "Les charpentes présentent des désordres localisés, concentrés sur deux travées. Bien que des travaux soient nécessaires, une restauration est envisageable à un coût raisonnable, à condition d'intervenir avant l'hiver 2020.\nAvis : favorable à l'inscription des ateliers au titre des monuments historiques.\nH. D."
@@ -318,16 +383,16 @@
           "comprehension-ecrite",
           "connecteurs"
         ],
-        "onFail": "Hélène pone las dos páginas una junto a otra sobre la mesa: «Lis seulement les deux dernières lignes».",
+        "onFail": "Odile pone las dos páginas una junto a otra: «Lisez seulement les deux dernières lignes».",
         "next": "s5"
       },
-      "art": "redaction"
+      "art": "salon"
     },
     {
       "id": "s5",
-      "place": "La rédaction",
+      "place": "Chez Odile Dubreuil",
       "kind": "document",
-      "intro": "Al fondo de la caja, grapada al borrador, hay una copia de una carta de Henri.",
+      "intro": "Al fondo de la caja, grapada al borrador, hay una copia de una carta de Henri. Odile no la había vuelto a leer desde 2019.",
       "doc": {
         "type": "Lettre d'Henri Dubreuil — 3 juillet 2019",
         "text": "Monsieur Gilet,\nJe constate que les conclusions de mon rapport sur les ateliers de la rue d'Austerlitz ont été modifiées avant sa publication, sans que j'en aie été informé. La version diffusée le 17 juin ne correspond pas au document que je vous ai remis le 2 avril. Je vous demande de rétablir le texte original et de m'indiquer qui a procédé à ces modifications.\nH. Dubreuil\nCopie : Archives municipales (dépôt du 2 avril)"
@@ -359,16 +424,16 @@
         "tags": [
           "passif"
         ],
-        "onFail": "Karim: «Ce ne sont pas les conclusions qui ont modifié quelque chose. Elles ont été modifiées».",
+        "onFail": "Odile corrige con voz de profesora: «Ce ne sont pas les conclusions qui ont modifié quelque chose. Elles ont été modifiées».",
         "next": "s6"
       },
-      "art": "redaction"
+      "art": "salon"
     },
     {
       "id": "s6",
-      "place": "La rédaction",
+      "place": "Agence Morel, quai de Serbie",
       "kind": "document",
-      "intro": "¿Quién es Gilet? Karim lo encuentra en el organigrama municipal de 2019 y, de paso, en la agenda pública de la Dirección de Urbanismo, que el ayuntamiento publica en datos abiertos.",
+      "intro": "Simone encuentra a Gilet en el organigrama municipal de 2019 y, de paso, en la agenda pública de la Dirección de Urbanismo, que el ayuntamiento publica en datos abiertos.",
       "doc": {
         "type": "Agenda de la Direction de l'urbanisme — extrait (données ouvertes)",
         "text": "Pascal Gilet, chef du service Patrimoine bâti.\n12 juin 2019 — Comité technique, quartier de la Part-Dieu.\n14 juin 2019 — Réunion P. Gilet / Saône Horizon (projet Croix-Rousse).\n17 juin 2019 — Publication du rapport d'expertise « Ateliers d'Austerlitz »."
@@ -394,46 +459,50 @@
         "tags": [
           "chronologie"
         ],
-        "onFail": "Hélène dibuja una línea en la pizarra y coloca las fechas una a una. «Trois jours entre la réunion et la publication. Ça, c'est le cœur de l'article».",
+        "onFail": "Simone dibuja una línea en la pizarra y coloca las fechas una a una: «Trois jours entre la réunion et la publication».",
         "clue": "reunion-14-juin",
         "next": "s7"
       },
-      "art": "redaction"
+      "art": "agence",
+      "chapter": {
+        "title": "Jour 3 · Mercredi",
+        "text": "¿Quién es Gilet?"
+      }
     },
     {
       "id": "s7",
-      "place": "Bureau d'Anne-Sophie Garnier",
+      "place": "Cabinet de Maître Garnier, Presqu'île",
       "kind": "dialogue",
-      "intro": "Antes de escribir, Hélène te manda a la abogada del diario. Anne-Sophie lee tus documentos sin prisa.",
+      "intro": "Anne-Sophie Garnier, la abogada de Odile, lee tus documentos sin prisa. Antes de empezar, te dice algo que no esperabas.",
       "lines": [
+        {
+          "who": "anne",
+          "fr": "Le pli de Mme Dubreuil n'est jamais arrivé à mon cabinet. Quelqu'un savait qu'elle l'envoyait, et par quel service. Ça, ça me fait peur."
+        },
         {
           "who": "anne",
           "fr": "Ce que vous avez est solide, mais ce n'est pas une preuve définitive. Le brouillon ne porte que des initiales et la lettre est une copie."
         },
         {
           "who": "anne",
-          "fr": "Vous pouvez écrire que les documents divergent. Vous ne pouvez pas écrire que quelqu'un a falsifié le rapport, tant que vous n'avez pas l'original déposé aux archives."
-        },
-        {
-          "who": "anne",
-          "fr": "Et il faut que M. Gilet et Saône Horizon puissent répondre avant la publication."
+          "fr": "Vous pouvez écrire que les documents divergent. Vous ne pouvez pas écrire que quelqu'un a falsifié le rapport, tant que nous n'avons pas l'original déposé aux archives."
         }
       ],
       "gate": {
         "type": "choice",
-        "prompt": "Quelle phrase peut-on publier aujourd'hui ?",
-        "answer": "Selon des documents consultés par le Courrier, les conclusions du rapport auraient été modifiées avant sa publication.",
+        "prompt": "Quelle phrase peut-on écrire dans le rapport aujourd'hui ?",
+        "answer": "Selon les documents de M. Dubreuil, les conclusions du rapport auraient été modifiées avant sa publication.",
         "options": [
-          "Selon des documents consultés par le Courrier, les conclusions du rapport auraient été modifiées avant sa publication.",
-          "D'après nos informations, Pascal Gilet a falsifié le rapport à la demande de Saône Horizon.",
-          "Le Courrier peut affirmer que Saône Horizon a payé la mairie pour obtenir un rapport favorable."
+          "Selon les documents de M. Dubreuil, les conclusions du rapport auraient été modifiées avant sa publication.",
+          "Pascal Gilet a falsifié le rapport à la demande de Saône Horizon.",
+          "Saône Horizon a payé la mairie pour obtenir un rapport favorable."
         ],
         "hint": "Lo no probado del todo se atribuye a una fuente y va en condicional.",
-        "explain": "El condicional de la información («auraient été modifiées») y la atribución («selon des documents») permiten publicar un hecho grave sin afirmarlo como probado. Las otras dos frases acusan sin pruebas.",
+        "explain": "El condicional («auraient été modifiées») y la atribución («selon les documents») permiten contar un hecho grave sin afirmarlo como probado. Las otras dos frases acusan sin pruebas, y un informe así no le serviría a Odile ante un juez.",
         "tags": [
           "conditionnel"
         ],
-        "onFail": "Anne-Sophie tacha tu frase con un trazo limpio: «Ça, c'est une condamnation. Pas un article. Conditionnel, et source».",
+        "onFail": "Anne-Sophie tacha tu frase con un trazo limpio: «Ça, c'est une accusation. Pas un rapport. Conditionnel, et source».",
         "next": "s8",
         "fiche": "conditionnel-info"
       },
@@ -441,9 +510,9 @@
     },
     {
       "id": "s8",
-      "place": "La rédaction, 19 h",
+      "place": "Agence Morel, mercredi, 19 h",
       "kind": "article",
-      "intro": "Gilet no contesta; Saône Horizon remite a su comunicado. Montas el artículo con lo que puedes sostener.",
+      "intro": "Gilet no contesta; Saône Horizon remite a su comunicado. Redactas el informe con lo que puedes sostener ante un juez.",
       "headline": {
         "answer": "Ateliers de la Soie : deux versions d'un même rapport",
         "tiles": [
@@ -478,12 +547,12 @@
         },
         {
           "id": "f4",
-          "fr": "Sollicité, P. Gilet n'a pas donné suite ; Saône Horizon renvoie à son communiqué.",
+          "fr": "Saône Horizon a appelé Mme Dubreuil deux jours avant la disparition de son enveloppe.",
           "verified": true
         },
         {
           "id": "f5",
-          "fr": "Les brouillons ont été confiés au Courrier par Odile Dubreuil, la veuve de l'expert.",
+          "fr": "Mme Dubreuil, 78 ans, vit seule et garde les originaux sous son lit.",
           "verified": true,
           "sensitive": true
         },
@@ -494,7 +563,7 @@
         }
       ],
       "next": "end",
-      "art": "redaction"
+      "art": "agence"
     }
   ],
   "clues": {
@@ -533,30 +602,37 @@
     "reunion-14-juin": {
       "fr": "Réunion Gilet / Saône Horizon le 14 juin 2019.",
       "es": "Reunión Gilet / Saône Horizon el 14 de junio de 2019."
+    },
+    "appels": {
+      "fr": "Depuis l'envoi de l'enveloppe, quelqu'un appelle Odile la nuit et raccroche.",
+      "es": "Desde el envío del sobre, alguien llama a Odile de noche y cuelga."
+    },
+    "cave": {
+      "fr": "La semaine dernière, quelqu'un est entré dans la cave d'Odile : rien n'a été volé, mais la boîte d'Henri a été ouverte.",
+      "es": "La semana pasada alguien entró en el sótano de Odile: no se llevaron nada, pero abrieron la caja de Henri."
+    },
+    "appel-lacombe": {
+      "fr": "Deux jours avant l'envoi de l'enveloppe, Lacombe a appelé Odile pour « racheter les archives d'Henri ».",
+      "es": "Dos días antes del envío del sobre, Lacombe llamó a Odile para «comprar los archivos de Henri»."
+    },
+    "henri-menaces": {
+      "fr": "En 2019, après sa lettre de protestation, Henri recevait des appels : « On sait où vous habitez ».",
+      "es": "En 2019, tras su carta de protesta, Henri recibía llamadas: «Sabemos dónde vive»."
     }
   },
   "ending": {
-    "base": "El artículo sale en portada. Esa misma tarde Saône Horizon publica un desmentido de una línea y el ayuntamiento anuncia que «examinará el expediente».",
-    "discreet": "No has nombrado a Odile. Cuando la llamas para contárselo, solo dice: «Henri aurait été content».",
-    "indiscreet": "Al día siguiente un abogado de Saône Horizon llama a la puerta de Odile para «aclarar el origen de los documentos». Ella no te lo reprocha, pero ya no coge el teléfono.",
-    "rumour": "Saône Horizon anuncia una querella por difamación por la frase sobre el pago a Gilet. Anne-Sophie tiene que negociar una rectificación urgente.",
-    "ifFact": {
-      "f4": "Haber pedido la versión de Gilet y de la empresa antes de publicar protege al diario: Anne-Sophie lo subraya en su informe interno."
-    },
+    "base": "Con tu informe, Anne-Sophie Garnier pide al tribunal administrativo que suspenda la votación del permiso hasta que se aclare el origen del informe. El ayuntamiento aparta a Pascal Gilet «de forma preventiva». Saône Horizon publica un desmentido de una línea. Esa noche, a las tres, el teléfono de Odile vuelve a sonar. Esta vez, antes de colgar, la voz dice una sola frase: «Je n'en dirai pas plus».",
+    "discreet": "El informe no dice dónde guarda Odile los originales. Ella lo nota: te da una copia de la llave de su casa, «au cas où».",
+    "indiscreet": "El informe decía dónde guarda Odile los originales. Dos días después, alguien fuerza la puerta de su piso mientras está en el médico. Los papeles estaban ya en la caja fuerte de la abogada, pero Odile no vuelve a dormir sola.",
+    "rumour": "Además, el informe afirmaba que Gilet había cobrado de Saône Horizon. Nada lo prueba, y Saône Horizon anuncia una querella por difamación contra la agencia.",
     "ifClue": {
+      "appel-lacombe": "En la pizarra de la agencia, Simone une con una flecha dos notas: «Lacombe appelle Odile» y «Casier 118 : 500 € pour une enveloppe». Dos días de diferencia.",
       "depot-archives": "Una línea de la carta de Henri no se te va de la cabeza: «Copie : Archives municipales». Si el original sigue allí, es la prueba que falta."
     }
   },
   "rewards": {
     "tutoiement": [],
-    "notebookPage": {
-      "id": "p4",
-      "intro": "Esa noche, cuando ya no queda nadie en la redacción, Hélène deja un sobre sobre tu mesa: «Mireille me l'a laissé en partant. Elle m'a dit de le donner à la personne qui arriverait jusque-là». Dentro, otra página del cuaderno:",
-      "text": "14 juin 2019 : Gilet + S.H.\nL'original est aux Archives (dépôt 2 avril).\nDemander à Morand. Ne rien publier sans l'original."
-    },
-    "unlocks": [
-      "c5-archives"
-    ],
+    "unlocks": [],
     "vocab": [
       [
         "le communiqué de presse",
@@ -639,5 +715,15 @@
         "la difamación"
       ]
     ]
+  },
+  "role": "detective",
+  "labels": {
+    "kicker": "Agence Morel, rapport pour Mme Dubreuil",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para Mme Dubreuil y su abogada?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
   }
 }

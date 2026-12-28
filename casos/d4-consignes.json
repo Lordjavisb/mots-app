@@ -4,7 +4,7 @@
   "district": "part-dieu",
   "role": "detective",
   "title": "Les consignes de la Part-Dieu",
-  "premise": "Pli Express, una pequeña empresa lionesa de mensajería, deja paquetes en las taquillas automáticas de la estación de la Part-Dieu para que los clientes los recojan. En tres semanas han desaparecido once, siempre los de más valor; en el último iba la insulina de una niña. Las taquillas no están forzadas y la SNCF culpa a los repartidores. Nadia Chérif, la fundadora, contrata a la Agence Morel antes de perder a su mayor cliente. Tienes tres días.",
+  "premise": "Trabajas como detective en la Agence Morel, en el quai de Serbie. Pli Express, una pequeña empresa lionesa de mensajería, deja paquetes en las taquillas automáticas de la estación de la Part-Dieu para que los clientes los recojan. En tres semanas han desaparecido once, casi siempre los de más valor; en el último iba la insulina de una niña. Las taquillas no están forzadas y la SNCF culpa a los repartidores. Nadia Chérif, la fundadora, contrata a la agencia antes de perder a su mayor cliente. Tienes tres días.",
   "grammarTags": [
     "questions",
     "subjonctif",
@@ -124,8 +124,8 @@
       "es": "Bruno confiesa: tiene deudas de juego y revendía los paquetes."
     },
     "sms": {
-      "fr": "Bruno affirme qu'un homme lui envoyait par SMS les numéros des casiers à vider.",
-      "es": "Bruno asegura que un hombre le mandaba por SMS los números de las taquillas que debía vaciar."
+      "fr": "Bruno affirme qu'un homme lui envoyait par SMS les numéros des casiers. Une fois, il voulait seulement une enveloppe, au casier 118.",
+      "es": "Bruno asegura que un hombre le mandaba por SMS los números de las taquillas. Una vez solo quería un sobre, de la taquilla 118."
     }
   },
   "scenes": [
@@ -770,7 +770,7 @@
         "answer": "Qui vous a donné le code TECH-07 ?",
         "reply": {
           "who": "bruno",
-          "fr": "… Personne. Il était sur un post-it, dans l'armoire. J'ai des dettes de jeu, et pas auprès d'une banque. Je vidais les casiers et je revendais tout en ligne. Un homme m'envoyait les numéros des casiers par SMS, la veille. Je ne choisissais rien. L'insuline… je ne savais pas. Je vous le jure. Si je parle de lui, je suis mort."
+          "fr": "… Personne. Il était sur un post-it, dans l'armoire. J'ai des dettes de jeu, et pas auprès d'une banque. Je vidais les casiers et je revendais tout en ligne. Un homme m'envoyait les numéros des casiers par SMS, la veille. Je ne choisissais rien. Une fois, il voulait seulement une enveloppe, au casier 118 : « Ne l'ouvre pas, apporte-la. » Cinq cents euros pour une enveloppe. L'insuline… je ne savais pas. Je vous le jure. Si je parle de lui, je suis mort."
         },
         "wrong": [
           {
@@ -779,7 +779,7 @@
           }
         ],
         "hint": "Si le preguntas si lo conoce, le permites negar. Pregunta directamente quién se lo dio.",
-        "explain": "«Qui vous a donné…?» presupone que tiene el código: es una pregunta de confrontación. Con «Est-ce que vous connaissez…?» le dejas repetir su versión.",
+        "explain": "«Qui vous a donné…?» presupone que tiene el código: es una pregunta de confrontación. Con «Est-ce que vous connaissez…?» le dejas repetir su versión. Y fíjate en el detalle del sobre de la taquilla 118: alguien pagó quinientos euros por un sobre sin valor aparente.",
         "tags": [
           "questions",
           "passe-compose"
@@ -804,6 +804,10 @@
         {
           "who": "nadia",
           "fr": "Samir m'a tout raconté, à propos de son deuxième travail. Je vais revoir ses horaires. Je préfère qu'il me l'ait dit lui-même plutôt que de l'apprendre par un rapport."
+        },
+        {
+          "who": "nadia",
+          "fr": "Le casier 118, j'ai vérifié : c'était un pli pour un cabinet d'avocats, envoyé par une vieille dame, Mme Dubreuil. Sans valeur déclarée. Qui paie cinq cents euros pour ça ?"
         },
         {
           "who": "nadia",
@@ -932,6 +936,11 @@
           "verified": true
         },
         {
+          "id": "f7",
+          "fr": "Le casier 118 contenait seulement une enveloppe de Mme Dubreuil pour un cabinet d'avocats.",
+          "verified": true
+        },
+        {
           "id": "f3",
           "fr": "La caméra du niveau -1 est en panne depuis un mois et le code doit être changé.",
           "verified": true
@@ -953,7 +962,7 @@
     }
   ],
   "ending": {
-    "base": "Al día siguiente, la SNCF cambia todos los códigos de mantenimiento de la estación y repara la cámara del nivel -1. Nadia renueva con su cliente. Dos semanas después, Simone te deja el periódico abierto en la página de sucesos: Bruno Lefaure no se presentó a declarar y su coche apareció quemado en un descampado de Vénissieux. El número de los SMS ya no existe.",
+    "base": "Al día siguiente, la SNCF cambia todos los códigos de mantenimiento de la estación y repara la cámara del nivel -1. Nadia renueva con su cliente. Bruno Lefaure no se presenta a declarar. Dos semanas después, Simone te deja el periódico abierto en la página de sucesos: un coche quemado en un descampado de Vénissieux, el de Bruno. Dentro, los bomberos han encontrado un cuerpo, irreconocible. La policía cree que es él. El número de los SMS ya no existe.",
     "discreet": "El informe no menciona el segundo empleo de Samir: no explicaba nada. Samir se entera por Nadia de que no salía en el papel y te manda un mensaje: «Merci. Vraiment».",
     "indiscreet": "El informe contaba lo del segundo empleo de Samir. El cliente de Pli Express exige que no vuelva a repartir sus pedidos y Nadia tiene que cambiarlo de ruta. Simone: «C'était vrai. Mais ça ne répondait à aucune question du client».",
     "rumour": "Además, el informe acusaba a Éric Vernet sin pruebas. Su empresa lo suspende una semana mientras se aclara todo. Él había avisado dos veces de que había que cambiar el código.",

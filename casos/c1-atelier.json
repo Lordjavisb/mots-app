@@ -1,0 +1,773 @@
+{
+  "id": "c1-atelier",
+  "level": "C1",
+  "district": "vieux-lyon",
+  "role": "detective",
+  "title": "L'atelier de la rue Juiverie",
+  "premise": "Trabajas como detective en la Agence Morel. Étienne Vidal, antiguo restaurador de los Archives municipales, tiene un taller de «expertise de documents anciens» en la rue Juiverie, en el Vieux Lyon. Todo indica que fabrica documentos falsos para la Fondation Valmont y para quien pague, y que estaba en los Archivos la noche en que murió la joven restauradora Camille Rivière. Pero sin pruebas, el fiscal no autoriza un registro. La comisaria Bastide, de delitos económicos, acepta un plan arriesgado: que la agencia se presente en el taller como cliente.",
+  "grammarTags": [
+    "subjonctif",
+    "conditionnel",
+    "registre-juridique",
+    "euphemismes",
+    "discours-indirect",
+    "connecteurs"
+  ],
+  "start": "s1",
+  "compose": [
+    "s10"
+  ],
+  "labels": {
+    "kicker": "Agence Morel, rapport pour la commissaire Bastide",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para la policía?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "bastide": {
+      "name": "Comisaria Hélène Bastide",
+      "role": "Policía, delitos económicos",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "vidal": {
+      "name": "Étienne Vidal",
+      "role": "«Experto» en documentos antiguos",
+      "register": "vous",
+      "voice": {
+        "rate": 0.82,
+        "pitch": 0.8,
+        "voice": 1
+      }
+    },
+    "valmont": {
+      "name": "Claire Valmont",
+      "role": "Presidenta de la Fondation Valmont",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "martine": {
+      "name": "Martine Rivière",
+      "role": "Madre de Camille Rivière",
+      "register": "vous",
+      "voice": {
+        "rate": 0.88,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    }
+  },
+  "clues": {
+    "cadre": {
+      "fr": "La police ne peut pas provoquer un délit ; un client privé peut demander un devis.",
+      "es": "La policía no puede provocar un delito; un cliente particular sí puede pedir un presupuesto."
+    },
+    "testament": {
+      "fr": "Vidal accepte de « restaurer » le testament d'une grand-mère morte, avec son écriture.",
+      "es": "Vidal acepta «restaurar» el testamento de una abuela muerta, con su letra."
+    },
+    "devis": {
+      "fr": "Devis de Vidal : « restauration de mémoire familiale », 15 000 €, en espèces.",
+      "es": "Presupuesto de Vidal: «restauración de memoria familiar», 15.000 €, en efectivo."
+    },
+    "morts": {
+      "fr": "Vidal : « Les morts signent toujours ce qu'on leur demande. »",
+      "es": "Vidal: «Los muertos siempre firman lo que se les pide»."
+    },
+    "tiroir": {
+      "fr": "Dans un tiroir, des feuilles d'entraînement : la signature de Lucien Achard, répétée cent fois, et celle d'Henri Dubreuil.",
+      "es": "En un cajón, hojas de práctica: la firma de Lucien Achard, repetida cien veces, y la de Henri Dubreuil."
+    },
+    "echelles": {
+      "fr": "Vidal, sans qu'on lui demande : « Les échelles des Archives sont si dangereuses pour une jeune femme seule. »",
+      "es": "Vidal, sin que nadie se lo pregunte: «Las escaleras de los Archivos son tan peligrosas para una joven sola»."
+    },
+    "ecoute": {
+      "fr": "Écoute chez Valmont : « Elle n'en posera plus. »",
+      "es": "Escucha en casa de Valmont: «Ya no hará más preguntas»."
+    },
+    "servitude": {
+      "fr": "Vidal apporte à Valmont un faux acte de 1921 pour un terrain de Gerland.",
+      "es": "Vidal le lleva a Valmont un acta falsa de 1921 para un terreno de Gerland."
+    },
+    "flagrant": {
+      "fr": "Vidal est arrêté à la sortie de la fondation, le faux acte dans sa serviette.",
+      "es": "Detienen a Vidal a la salida de la fundación, con el acta falsa en la cartera."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "chapter": {
+        "title": "Jour 1 · Lundi",
+        "text": "Un plan que nadie firmaría."
+      },
+      "place": "Agence Morel, quai de Serbie",
+      "kind": "dialogue",
+      "intro": "La comisaria Bastide ha venido sola, sin uniforme. Deja el abrigo puesto, como quien no quiere quedarse.",
+      "lines": [
+        {
+          "who": "bastide",
+          "fr": "Que les choses soient claires : la police n'a pas le droit de provoquer un délit. Si un de mes agents demande un faux à Vidal, tout le dossier tombe."
+        },
+        {
+          "who": "bastide",
+          "fr": "En revanche, rien n'interdit à un particulier de demander un devis à un expert. Ce que cet expert propose, ensuite, ne regarde que lui."
+        },
+        {
+          "who": "simone",
+          "fr": "Tu ne lui demandes rien d'illégal. Tu racontes ton histoire, et tu le laisses parler. S'il propose, il propose. Il faut que ce soit lui qui franchisse la ligne."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Pourquoi est-ce l'agence, et non la police, qui va voir Vidal ?",
+        "answer": "Parce qu'un policier n'a pas le droit de provoquer un délit, alors qu'un client privé peut demander un devis",
+        "options": [
+          "Parce qu'un policier n'a pas le droit de provoquer un délit, alors qu'un client privé peut demander un devis",
+          "Parce que la police ne s'intéresse pas à l'affaire",
+          "Parce que Vidal connaît tous les policiers de Lyon"
+        ],
+        "hint": "La comisaria lo explica en su primera frase.",
+        "explain": "Si la policía incita a cometer un delito, la prueba no vale. Un cliente particular que pide un presupuesto no incita a nada: es Vidal quien decide si propone una falsificación. «Il faut que ce soit lui qui franchisse la ligne»: subjuntivo tras «il faut que».",
+        "tags": [
+          "registre-juridique",
+          "subjonctif"
+        ],
+        "onFail": "La comisaria lo repite, seca: «Nous, nous ne provoquons pas. Vous, vous demandez un devis. La nuance, c'est tout le dossier».",
+        "clue": "cadre",
+        "next": "s2"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s2",
+      "place": "Atelier Vidal, rue Juiverie",
+      "kind": "dialogue",
+      "intro": "Un taller renacentista con vigas a la vista. Prensas antiguas, frascos de tinta etiquetados a mano, olor a cola de conejo. Étienne Vidal, chaleco de lana y gafas de concha, te recibe como a un estudiante prometedor. Le has contado tu historia: una abuela fallecida, un testamento «incompleto», unos primos codiciosos.",
+      "lines": [
+        {
+          "who": "vidal",
+          "fr": "Un testament incomplet… Que de drames familiaires naissent d'une phrase que l'on n'a pas eu le temps d'écrire."
+        },
+        {
+          "who": "vidal",
+          "fr": "Voyez-vous, mon métier consiste à restaurer. Les papiers, l'encre… et parfois la mémoire. Ce qu'une personne aurait voulu dire, il arrive qu'on puisse le lui faire dire."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale, con la máxima prudencia, si sería capaz de reproducir la letra de tu abuela.",
+        "tiles": [
+          "Seriez-vous",
+          "en",
+          "mesure",
+          "de",
+          "reproduire",
+          "l'écriture",
+          "de",
+          "ma",
+          "grand-mère",
+          "?",
+          "Pouvez-vous",
+          "falsifier",
+          "un",
+          "testament"
+        ],
+        "answer": "Seriez-vous en mesure de reproduire l'écriture de ma grand-mère ?",
+        "reply": {
+          "who": "vidal",
+          "fr": "Reproduire, quel vilain mot. Disons… retrouver. Apportez-moi trois lettres de sa main et une feuille de son papier, si vous en avez gardé. Les morts signent toujours ce qu'on leur demande. Il suffit de savoir leur demander."
+        },
+        "wrong": [
+          {
+            "match": "Pouvez-vous falsifier un testament ?",
+            "fr": "Falsifier ? Je crois que vous vous trompez d'adresse. Je restaure, je n'invente rien. Bonne journée."
+          }
+        ],
+        "hint": "Condicional de cortesía y un verbo neutro: nada de «falsifier».",
+        "explain": "«Seriez-vous en mesure de reproduire…?» es una pregunta prudente: no le pides un delito, le preguntas por su capacidad. Él da el paso solo. Con «falsifier» te habría echado, y la comisaria no habría podido usar nada.",
+        "tags": [
+          "conditionnel",
+          "questions",
+          "euphemismes"
+        ],
+        "onFail": "Vidal frunce el ceño. Rectificas: «Je voulais dire… retrouver son écriture». Él sonríe: «Ah. Voilà qui est mieux dit».",
+        "clue": "morts",
+        "next": "s3"
+      },
+      "art": "atelier"
+    },
+    {
+      "id": "s3",
+      "place": "Atelier Vidal",
+      "kind": "document",
+      "intro": "Antes de irte, Vidal escribe un presupuesto a pluma, en papel con membrete.",
+      "doc": {
+        "type": "Devis — É. Vidal, expertise et restauration de documents anciens",
+        "text": "Objet : restauration de mémoire familiale.\nReconstitution d'un document manuscrit d'après des exemples fournis par le client.\nVieillissement du support et de l'encre, conforme à l'époque.\nDélai : dix jours.\nMontant : 15 000 €, en espèces, moitié à la commande.\nAucune facture ne sera émise."
+      },
+      "highlights": [
+        {
+          "text": "Reconstitution d'un document manuscrit d'après des exemples fournis par le client.",
+          "clue": "devis"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase del presupuesto muestra que Vidal sabe que lo que propone es ilegal?",
+        "answer": "Aucune facture ne sera émise.",
+        "hint": "Un trabajo legal se factura.",
+        "explain": "«Aucune facture ne sera émise»: ni factura, ni rastro. Y «vieillissement… conforme à l'époque» significa envejecer un documento nuevo para que parezca antiguo. «Restauration de mémoire familiale» es el eufemismo; el resto, la descripción de una falsificación.",
+        "tags": [
+          "comprehension-ecrite",
+          "euphemismes",
+          "passif"
+        ],
+        "onFail": "Simone lee el presupuesto y señala la última línea: «Un restaurateur honnête fait des factures».",
+        "next": "s4"
+      },
+      "art": "atelier"
+    },
+    {
+      "id": "s4",
+      "place": "Chez toi, lundi, minuit",
+      "kind": "task",
+      "intro": "Medianoche. Un mensaje de voz de un número que no tienes guardado. Reconoces la voz a la segunda palabra.",
+      "voicemail": {
+        "who": "vidal",
+        "time": "Lundi, 0 h 02",
+        "fr": "Bonsoir, c'est Étienne Vidal. Pardonnez l'heure : je travaille mieux la nuit, comme tous les gens de mon métier. J'ai oublié de vous dire : n'en parlez à personne, pas même à votre famille. Les familles parlent trop. Et apportez-moi les lettres jeudi, après dix-neuf heures. Les morts sont très patients, mais moi, un peu moins."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha el mensaje y escribe la palabra que falta.",
+        "sentence": "« N'en parlez à personne, pas même à votre ___. »",
+        "answer": "famille",
+        "tr": "«No hable de esto con nadie, ni siquiera con su familia.»",
+        "hint": "«Les familles parlent trop».",
+        "explain": "«Pas même à votre famille»: Vidal exige silencio total. «N'en parlez»: «en» sustituye a «de cela». Y la cita del jueves, «après dix-neuf heures», cuando ya no queda nadie en la calle.",
+        "tags": [
+          "ecoute",
+          "pronoms"
+        ],
+        "onFail": "Vuelves a poner el mensaje: «…pas même à votre famille. Les familles parlent trop».",
+        "next": "s5"
+      },
+      "art": "nuit"
+    },
+    {
+      "id": "s5",
+      "chapter": {
+        "title": "Jour 4 · Jeudi",
+        "text": "Después de las siete de la tarde."
+      },
+      "place": "Atelier Vidal, rue Juiverie, 19 h 20",
+      "kind": "dialogue",
+      "intro": "Le llevas tres cartas que Simone ha preparado con la letra de su propia madre, con su permiso. Vidal las examina con lupa. Mientras busca papel en un cajón, ves dentro hojas y más hojas cubiertas de la misma firma, repetida cien veces: «L. Achard». Debajo, otra: «H. Dubreuil».",
+      "lines": [
+        {
+          "who": "vidal",
+          "fr": "Une belle écriture. Un peu sèche dans les majuscules, mais généreuse. Je vois très bien qui était votre grand-mère."
+        },
+        {
+          "who": "vidal",
+          "fr": "Vous travaillez dans quoi, déjà ? Les archives ? Ah… J'y ai travaillé, autrefois. Un endroit magnifique. Et si dangereux. Toutes ces échelles. Si dangereuses pour une jeune femme seule."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Ces signatures, dans le tiroir, ce sont des exercices ?",
+          "answer": "Des gammes, comme un pianiste. Un nom que l'on répète cent fois finit par vous appartenir un peu.",
+          "clue": "tiroir"
+        },
+        {
+          "ask": "Vous avez connu quelqu'un qui est tombé ?",
+          "answer": "Une petite restauratrice. Très douée. Trop curieuse. On l'a retrouvée un matin. C'est triste, n'est-ce pas ? Les gens curieux tombent plus souvent que les autres."
+        },
+        {
+          "ask": "Vous travaillez pour d'autres clients en ce moment ?",
+          "answer": "Ce soir, justement, je dois livrer un travail à une fondation. Un vieil acte, pour un terrain. Vous voyez : on a toujours besoin du passé."
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "¿Qué frase de Vidal es la más inquietante para el caso de Camille?",
+        "answer": "« Si dangereuses pour une jeune femme seule. »",
+        "options": [
+          "« Si dangereuses pour une jeune femme seule. »",
+          "« Un endroit magnifique. »",
+          "« Je vois très bien qui était votre grand-mère. »"
+        ],
+        "hint": "Recuerda la carta que Camille escondió en la caja del informe Dubreuil.",
+        "explain": "Es exactamente la frase que Camille recogió en su carta, dos días antes de morir: Vidal le había dicho, «en souriant», que las escaleras eran «bien dangereuses pour une jeune femme seule». La repite tres años después, sin que nadie le haya preguntado.",
+        "tags": [
+          "comprehension-orale",
+          "deduction"
+        ],
+        "onFail": "Esa noche relees la carta de Camille. La frase está ahí, casi palabra por palabra.",
+        "clue": "echelles",
+        "next": "s6"
+      },
+      "art": "atelier"
+    },
+    {
+      "id": "s6",
+      "place": "Fondation Valmont, Confluence, 21 h",
+      "kind": "document",
+      "intro": "Con lo que le has contado y el presupuesto, la comisaria Bastide ha conseguido de un juez una escucha de urgencia para esta noche. Vidal entra en la fundación a las 21:05. Desde una furgoneta aparcada, lees la transcripción en directo.",
+      "doc": {
+        "type": "Transcription d'écoute, Fondation Valmont, 21 h 12",
+        "text": "VALMONT : Vous avez l'acte ?\nVIDAL : Acte de servitude, 1921, terrain de Gerland. Papier d'époque, encre vieillie. Les notaires n'y verront que du feu.\nVALMONT : Et cette personne de l'agence, qui pose des questions partout ?\nVIDAL : Elle m'a commandé un testament. Les curieux finissent toujours par devenir des clients.\nVALMONT : Et la petite des Archives ? Vous m'aviez juré que personne ne poserait de questions.\nVIDAL : Elle n'en posera plus. Je n'aime pas que l'on revienne sur ce sujet, Claire."
+      },
+      "highlights": [
+        {
+          "text": "Acte de servitude, 1921, terrain de Gerland.",
+          "clue": "servitude"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de la escucha se refiere a la muerte de Camille?",
+        "answer": "VIDAL : Elle n'en posera plus.",
+        "hint": "Valmont pregunta por «la petite des Archives». Lee la respuesta.",
+        "explain": "«Elle n'en posera plus»: ya no hará más preguntas. Valmont sabía que Camille hacía preguntas y Vidal le había «jurado» que no las haría. No es una confesión de asesinato ante un juez, pero muestra que los dos sabían lo que Camille había visto.",
+        "tags": [
+          "comprehension-ecrite",
+          "pronoms"
+        ],
+        "onFail": "La comisaria Bastide pone el dedo sobre la última línea de Vidal y se quita los auriculares.",
+        "clue": "ecoute",
+        "next": "s7"
+      },
+      "art": "siege"
+    },
+    {
+      "id": "s7",
+      "place": "Devant la Fondation Valmont, 21 h 40",
+      "kind": "dialogue",
+      "intro": "Vidal sale con la cartera bajo el brazo. Dos agentes le cortan el paso. Dentro de la cartera, el acta de 1921, todavía con olor a tinta. Te ve detrás de la comisaria y sonríe, sin sorpresa.",
+      "lines": [
+        {
+          "who": "bastide",
+          "fr": "Monsieur Vidal, vous êtes placé en garde à vue pour faux et usage de faux, recel de biens publics, et pour les besoins d'une enquête sur la mort de Camille Rivière."
+        },
+        {
+          "who": "vidal",
+          "fr": "Faux… Quel vilain mot, encore. Je n'ai jamais fait que restaurer ce que les autres n'avaient pas eu le courage d'écrire."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale qué hacía en los Archivos la noche del 12 de marzo de 2021.",
+        "tiles": [
+          "Que",
+          "faisiez-vous",
+          "aux",
+          "Archives",
+          "le",
+          "soir",
+          "du",
+          "12",
+          "mars",
+          "2021",
+          "?",
+          "Pourquoi",
+          "avez-vous",
+          "poussé",
+          "Camille"
+        ],
+        "answer": "Que faisiez-vous aux Archives le soir du 12 mars 2021 ?",
+        "reply": {
+          "who": "vidal",
+          "fr": "… Je montrais à une élève comment on range un fonds fragile. En haut d'une échelle. Elle était si pressée de tout comprendre. Je suis parti à onze heures moins cinq. Elle était vivante. Vous ne pourrez jamais prouver le contraire."
+        },
+        "wrong": [
+          {
+            "match": "Pourquoi avez-vous poussé Camille ?",
+            "fr": "Pousser ? Vous m'accusez sans rien savoir. Je ne répondrai qu'en présence de mon avocat."
+          }
+        ],
+        "hint": "Pregunta por lo que hacía, sin dar por hecho lo que no está probado.",
+        "explain": "«Que faisiez-vous…?» (imperfecto) pide una descripción de lo que hacía: no acusa. Y Vidal, orgulloso, confirma lo que el registro decía: estaba allí, con Camille, en lo alto de una escalera, y se fue a las 22:55. Hasta ahora no lo había admitido nunca.",
+        "tags": [
+          "questions",
+          "imparfait"
+        ],
+        "onFail": "Vidal te mira por encima de las gafas. Reformulas sin acusarle y, por vanidad, habla.",
+        "clue": "flagrant",
+        "next": "s8"
+      },
+      "art": "siege"
+    },
+    {
+      "id": "s8",
+      "chapter": {
+        "title": "Jour 5 · Viernes",
+        "text": "La pizarra."
+      },
+      "place": "Agence Morel, 10 h",
+      "kind": "task",
+      "intro": "Simone despeja la pizarra, que llevaba semanas llena de flechas, y dibuja cuatro casillas.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Qui fabriquait les faux documents ?",
+            "options": [
+              "Étienne Vidal",
+              "Grégoire Achard",
+              "Pascal Gilet"
+            ],
+            "answer": "Étienne Vidal"
+          },
+          {
+            "label": "Pour qui, entre autres ?",
+            "options": [
+              "La Fondation Valmont",
+              "La mairie",
+              "Les Archives"
+            ],
+            "answer": "La Fondation Valmont"
+          },
+          {
+            "label": "Comment l'a-t-on pris ?",
+            "options": [
+              "En flagrant délit, avec un faux acte dans sa serviette",
+              "Grâce à une dénonciation anonyme",
+              "Grâce aux aveux de Claire Valmont"
+            ],
+            "answer": "En flagrant délit, avec un faux acte dans sa serviette"
+          },
+          {
+            "label": "Et pour Camille ?",
+            "options": [
+              "Il était avec elle en haut de l'échelle et il savait ce qu'elle avait vu",
+              "Il a avoué l'avoir poussée",
+              "Il n'a rien à voir avec sa mort"
+            ],
+            "answer": "Il était avec elle en haut de l'échelle et il savait ce qu'elle avait vu"
+          }
+        ],
+        "hint": "Repasa el presupuesto, la escucha, la detención y lo que admitió Vidal.",
+        "explain": "Vidal fabricaba documentos falsos para la Fondation Valmont, entre otros, y lo detuvieron con un acta falsa en la cartera. Sobre Camille, ha admitido que estaba con ella en lo alto de la escalera, y la escucha muestra que sabía lo que ella había visto. No ha confesado haberla empujado.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige la pizarra en silencio y luego te explica cada casilla.",
+        "next": "s8p"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s8p",
+      "place": "Agence Morel, 10 h 30",
+      "kind": "task",
+      "intro": "Simone subraya la segunda casilla. «Vidal tombera. Mais Valmont dira qu'elle ne savait rien. Prouve le contraire».",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Claire Valmont savait que Vidal fabriquait des faux pour elle.",
+        "answer": [
+          "ecoute",
+          "servitude"
+        ],
+        "options": [
+          "ecoute",
+          "servitude",
+          "devis",
+          "tiroir",
+          "morts",
+          "echelles"
+        ],
+        "hint": "Una pista recoge lo que dijeron los dos; otra, lo que él le entregó esa noche.",
+        "explain": "En la escucha, Valmont pregunta por el acta y por Camille, y Vidal le entrega un acta de 1921 fabricada para un terreno de Gerland. El presupuesto, el cajón o las frases sobre las escaleras acusan a Vidal, no a Valmont.",
+        "onFail": "Simone deja dos hojas sobre la mesa: «Elle a demandé l'acte. Elle a parlé de Camille. Le reste, c'est lui».",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s9"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s9",
+      "place": "Agence Morel, 11 h",
+      "kind": "task",
+      "intro": "En el informe hay que recoger lo que dijo Vidal al ser detenido. En estilo indirecto.",
+      "doc": {
+        "type": "Tes notes",
+        "text": "Étienne Vidal : « Je suis parti à onze heures moins cinq. Elle était vivante. »"
+      },
+      "gate": {
+        "type": "gap",
+        "kicker": "Redacción",
+        "prompt": "Pasa la frase de Vidal a estilo indirecto.",
+        "sentence": "Étienne Vidal a affirmé qu'il ___ parti à onze heures moins cinq et que Camille était vivante.",
+        "answer": "était",
+        "options": [
+          "était",
+          "est",
+          "serait",
+          "soit"
+        ],
+        "tr": "Étienne Vidal afirmó que se había ido a las once menos cinco y que Camille estaba viva.",
+        "hint": "El passé composé de la cita retrocede a pluscuamperfecto.",
+        "explain": "«Je suis parti» → «il a affirmé qu'il était parti»: el auxiliar «être» pasa a imperfecto para formar el pluscuamperfecto. «Était vivante» se mantiene.",
+        "tags": [
+          "discours-indirect",
+          "plus-que-parfait"
+        ],
+        "onFail": "Simone subraya «a affirmé»: «Il est parti devient il était parti. Le passé recule d'un cran».",
+        "next": "s10"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s10",
+      "place": "Agence Morel, 11 h 30",
+      "kind": "task",
+      "intro": "Empiezas el informe por la entradilla.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla de tu informe.",
+        "tiles": [
+          "Arrêté jeudi soir avec un faux acte dans sa serviette,",
+          "Étienne Vidal fabriquait des documents pour la Fondation Valmont ;",
+          "il reconnaît par ailleurs avoir été aux Archives avec Camille Rivière le soir de sa mort,",
+          "sans pour autant admettre l'avoir poussée."
+        ],
+        "answer": "Arrêté jeudi soir avec un faux acte dans sa serviette, Étienne Vidal fabriquait des documents pour la Fondation Valmont ; il reconnaît par ailleurs avoir été aux Archives avec Camille Rivière le soir de sa mort, sans pour autant admettre l'avoir poussée.",
+        "hint": "La participial abre la frase; «par ailleurs» añade un hecho; «sans pour autant» marca el límite de lo admitido.",
+        "explain": "La participial inicial («Arrêté jeudi soir…») sitúa la detención; «par ailleurs» introduce un segundo hecho; «sans pour autant» deja claro hasta dónde llega lo que ha admitido. Un informe preciso dice también lo que no está probado.",
+        "tags": [
+          "connecteurs"
+        ],
+        "onFail": "Simone reordena las tiras: «L'arrestation, les faux, la nuit du 12 mars… et la limite de ce qu'il a dit».",
+        "next": "s11"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s11",
+      "place": "Agence Morel, midi",
+      "kind": "article",
+      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la comisaria, el juez y, probablemente, los abogados de Vidal y de Valmont.",
+      "headline": {
+        "answer": "Le faussaire de la rue Juiverie pris en flagrant délit",
+        "tiles": [
+          "Le",
+          "faussaire",
+          "de",
+          "la",
+          "rue",
+          "Juiverie",
+          "pris",
+          "en",
+          "flagrant",
+          "délit"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Étienne Vidal a proposé de reconstituer un testament manuscrit, en espèces et sans facture.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Il a été arrêté à la sortie de la Fondation Valmont avec un faux acte de 1921.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "Lors d'une écoute autorisée, Claire Valmont l'a interrogé sur Camille Rivière ; il a répondu : « Elle n'en posera plus. »",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Il reconnaît avoir été avec Camille Rivière en haut d'une échelle le soir de sa mort.",
+          "verified": true
+        },
+        {
+          "id": "f5",
+          "fr": "Les lettres utilisées comme modèle sont celles de la mère de Simone Morel.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f6",
+          "fr": "Étienne Vidal a poussé Camille Rivière.",
+          "verified": false
+        }
+      ],
+      "next": "end",
+      "art": "agence"
+    }
+  ],
+  "ending": {
+    "base": "En el taller de la rue Juiverie, la policía encuentra cuarenta y tres documentos en curso, cajones llenos de firmas de muertos y los tres originales de los Archives, envueltos en papel de seda. Claire Valmont es imputada por encubrimiento y uso de documentos falsos. El juez reabre el expediente de Camille Rivière como homicidio. Un mes después, Martine Rivière lleva al taller vacío un ramo de flores blancas y lo deja en el banco de trabajo, sin decir nada. Gilles Morand vuelve a colocar los originales en sus cajas, uno por uno, con los guantes de Camille.",
+    "discreet": "El informe no dice de quién eran las cartas que sirvieron de cebo. Simone no lo comenta, pero esa tarde invita a cenar a su madre.",
+    "indiscreet": "El informe decía que las cartas eran de la madre de Simone. El abogado de Vidal hace citarla como testigo. A sus ochenta y siete años, tiene que explicar ante un juez por qué prestó sus cartas. Simone no te dice nada durante una semana.",
+    "rumour": "Además, el informe afirmaba que Vidal empujó a Camille. Nada lo prueba todavía, y su abogado consigue que el juez aparte el informe. La investigación sigue, sin tu trabajo.",
+    "ifClue": {
+      "echelles": "Antes de cerrar el expediente, Simone pega en la pizarra, una junto a otra, dos frases: la de la carta de Camille y la que Vidal te dijo en el taller. Son casi idénticas. Debajo escribe: «Il ne savait pas qu'elle avait écrit»."
+    }
+  },
+  "rewards": {
+    "tutoiement": [
+      "bastide"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "le faussaire",
+        "el falsificador"
+      ],
+      [
+        "faux et usage de faux",
+        "falsedad documental y uso de documento falso"
+      ],
+      [
+        "le flagrant délit",
+        "el delito flagrante"
+      ],
+      [
+        "provoquer un délit",
+        "incitar a cometer un delito"
+      ],
+      [
+        "le devis",
+        "el presupuesto"
+      ],
+      [
+        "en espèces",
+        "en efectivo"
+      ],
+      [
+        "la facture",
+        "la factura"
+      ],
+      [
+        "le vieillissement",
+        "el envejecimiento"
+      ],
+      [
+        "la servitude",
+        "la servidumbre (de paso)"
+      ],
+      [
+        "l'écoute (téléphonique)",
+        "la escucha (telefónica)"
+      ],
+      [
+        "la garde à vue",
+        "la detención policial"
+      ],
+      [
+        "le recel",
+        "la receptación"
+      ],
+      [
+        "la serviette",
+        "la cartera (de documentos)"
+      ],
+      [
+        "franchir la ligne",
+        "cruzar la línea"
+      ],
+      [
+        "n'y voir que du feu",
+        "no darse cuenta de nada"
+      ],
+      [
+        "être en mesure de",
+        "estar en condiciones de"
+      ],
+      [
+        "sans pour autant",
+        "sin por ello"
+      ],
+      [
+        "par ailleurs",
+        "por otra parte"
+      ],
+      [
+        "les gammes",
+        "las escalas (música)"
+      ],
+      [
+        "reconstituer",
+        "reconstruir"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "franchisse",
+      "cruce",
+      "franchir"
+    ],
+    [
+      "seriez",
+      "estaría (usted)",
+      "être"
+    ],
+    [
+      "posera",
+      "hará (una pregunta)",
+      "poser"
+    ],
+    [
+      "juré",
+      "jurado",
+      "jurer"
+    ],
+    [
+      "émise",
+      "emitida",
+      "émettre"
+    ],
+    [
+      "faisiez",
+      "hacía (usted)",
+      "faire"
+    ],
+    [
+      "poussée",
+      "empujada",
+      "pousser"
+    ],
+    [
+      "vieillie",
+      "envejecida",
+      "vieillir"
+    ]
+  ]
+}

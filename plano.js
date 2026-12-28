@@ -38,6 +38,7 @@ const PLANOS = {
 };
 /* Ilustración de la tarjeta: el sitio más propio de cada caso, no la redacción donde empiezan casi todos */
 const PLANO_ART = { 'c1-boulangerie': 'rue-boulangerie', 'c2-traboule': 'traboule', 'c3-pasteur': 'hall', 'c4-rapport': 'maquette', 'c5-archives': 'archives',
+  'b1-puces': 'cafe', 'b1-vente': 'arriere-boutique', 'b2-venissieux': 'hotel', 'b2-conseil': 'conference', 'c1-signature': 'archives', 'c1-atelier': 'notaire',
   'd1-horloge': 'antiquaire', 'd2-violon': 'theatre', 'd3-chien': 'parc-lac', 'd4-consignes': 'consignes', 'd5-lettre': 'typo',
   'ar-c1-mataam': 'amman-rue', 'ar-d2-haqiba': 'funduq', 'ar-d1-daftar': 'makhbaz', 'ar-c2-rasm': 'zuhur', 'ar-c3-umla': 'qalaa',
   'ar-c4-sinama': 'sinama', 'ar-d3-daraj': 'daraj',
@@ -279,7 +280,7 @@ const Plano = (() => {
         <div class="pl-case-in"><p class="pl-kick"><span ${cla()}>${esc(z.d.name)}</span>${typeof romRaw === 'function' && romRaw(z.d.name) ? ` <span class="pl-krom" lang="ar-Latn">${esc(romRaw(z.d.name))}</span>` : ''} · ${esc(orgOf(k.role))} (${esc(k.level || z.d.level)})${st === 'done' ? ` <span class="stars-s" aria-label="${best} de 3 estrellas">${'★'.repeat(best)}${'☆'.repeat(3 - best)}</span>` : ''}</p>
         ${arCase(k) ? `<h3 lang="es">${esc(k.es)}</h3>${caseTitleSub(k)}` : `<h3 ${cla()}>${esc(k.title)}</h3>${rom(k.title) ? `<p class="fiche-rom"${ra()}>${rom(k.title)}</p>` : ''}`}
         ${act ? `<button type="button" class="btn-primary" data-plcase="${esc(k.id)}">${st === 'going' ? bt('caseCont') : st === 'done' ? bt('replay') : bt('caseStart')}</button>`
-          : st === 'locked' ? `<p class="pl-lock">${lockText(lv)}. ${lockCount(lv)}</p><button type="button" class="btn-primary" data-pltrain="${esc(lv)}">${bt('map')} ${esc(lv)}</button><button type="button" class="btn-link acc-link" data-acc="${esc(lv)}">Ya tengo el nivel: prueba de acceso</button>`
+          : st === 'locked' ? `<p class="pl-lock">${esc(lockMsg(k))}</p>${lockBtns(k, id => `data-plcase="${esc(id)}"`, l => `data-pltrain="${esc(l)}"`)}`
           : '<p class="pl-lock">En preparación</p>'}</div></article>`;
     }).join('');
   }

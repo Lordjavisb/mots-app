@@ -1,0 +1,945 @@
+{
+  "id": "c1-signature",
+  "level": "C1",
+  "district": "presquile",
+  "role": "detective",
+  "title": "La signature",
+  "premise": "Trabajas como detective en la Agence Morel. Después de que apareciera un informe falso en sus depósitos, Gilles Morand, el archivero municipal, ha revisado todas las cajas que consultó Étienne Vidal, antiguo restaurador de la casa, entre 2019 y 2021. En tres de ellas, los documentos originales han sido sustituidos por copias perfectas. Uno de los originales, una carta de la revuelta de los canuts de 1831, se vendió el año pasado en Ginebra. Y una joven restauradora, Camille Rivière, murió en esos mismos depósitos en marzo de 2021. El ayuntamiento no quiere escándalo. Morand, sí quiere la verdad.",
+  "grammarTags": [
+    "subjonctif",
+    "conditionnel",
+    "passe-simple",
+    "plus-que-parfait",
+    "registre-juridique",
+    "passif",
+    "discours-indirect"
+  ],
+  "start": "s1",
+  "compose": [
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Agence Morel, rapport pour M. Gilles Morand, archiviste municipal",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe para los Archivos?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "simone": {
+      "name": "Simone Morel",
+      "role": "Directora de la Agence Morel",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "morand": {
+      "name": "Gilles Morand",
+      "role": "Archivero municipal",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 0.82,
+        "voice": 1
+      }
+    },
+    "keller": {
+      "name": "Mme Keller",
+      "role": "Experta de una casa de subastas de Ginebra",
+      "register": "vous",
+      "voice": {
+        "rate": 0.95,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "martine": {
+      "name": "Martine Rivière",
+      "role": "Madre de Camille Rivière",
+      "register": "vous",
+      "voice": {
+        "rate": 0.88,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "perrin": {
+      "name": "Maître Perrin",
+      "role": "Notario",
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "valmont": {
+      "name": "Claire Valmont",
+      "role": "Presidenta de la Fondation Valmont",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    }
+  },
+  "clues": {
+    "trois-faux": {
+      "fr": "Dans trois des six dossiers consultés par Vidal, l'original a été remplacé par une copie.",
+      "es": "En tres de los seis expedientes que consultó Vidal, el original fue sustituido por una copia."
+    },
+    "acte-achard": {
+      "fr": "Parmi les originaux disparus : un acte de 1998 signé de la main de Lucien Achard.",
+      "es": "Entre los originales desaparecidos: un acta de 1998 firmada de puño y letra por Lucien Achard."
+    },
+    "uv": {
+      "fr": "Sous ultraviolets, le papier de la lettre de 1831 devient bleu : il contient des azurants, inventés après 1950.",
+      "es": "Bajo luz ultravioleta, el papel de la carta de 1831 se vuelve azul: contiene blanqueantes ópticos, inventados después de 1950."
+    },
+    "encre": {
+      "fr": "L'encre de la copie imite une encre ferro-gallique, mais c'est une encre moderne.",
+      "es": "La tinta de la copia imita una tinta ferrogálica, pero es moderna."
+    },
+    "geneve": {
+      "fr": "La lettre de 1831 a été vendue 84 000 francs suisses à Genève, l'an dernier.",
+      "es": "La carta de 1831 se vendió por 84.000 francos suizos en Ginebra el año pasado."
+    },
+    "fondation": {
+      "fr": "Le vendeur était la Fondation Valmont, « pour le compte d'un collectionneur lyonnais ».",
+      "es": "La vendedora fue la Fondation Valmont, «por cuenta de un coleccionista lionés»."
+    },
+    "journal": {
+      "fr": "Journal de Camille : « Vidal m'a demandé de rester vendredi soir, pour le fonds 1831. »",
+      "es": "Diario de Camille: «Vidal me ha pedido que me quede el viernes por la noche, para el fondo de 1831»."
+    },
+    "badge": {
+      "fr": "Le 12 mars 2021, le badge non restitué de Vidal est entré aux Archives à 21 h 40 et ressorti à 22 h 55.",
+      "es": "El 12 de marzo de 2021, la tarjeta no devuelta de Vidal entró en los Archivos a las 21:40 y salió a las 22:55."
+    },
+    "modele": {
+      "fr": "La signature de la fausse lettre de Lucien Achard copie celle de l'acte de 1998.",
+      "es": "La firma de la carta falsa de Lucien Achard copia la del acta de 1998."
+    },
+    "valmont-vidal": {
+      "fr": "Claire Valmont dit « Étienne » en parlant de Vidal : elle le connaît bien.",
+      "es": "Claire Valmont llama «Étienne» a Vidal: lo conoce bien."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "chapter": {
+        "title": "Jour 1 · Lundi",
+        "text": "Los Archives municipales, sala de lectura."
+      },
+      "place": "Archives municipales",
+      "kind": "dialogue",
+      "intro": "Gilles Morand no ha dormido. Sobre la mesa de lectura, seis cajas grises en fila, como ataúdes pequeños.",
+      "lines": [
+        {
+          "who": "morand",
+          "fr": "Six dossiers consultés par Étienne entre 2019 et 2021. J'ai tout rouvert, page par page. Dans trois d'entre eux, l'original n'est plus là. À sa place, une copie. Une copie admirable, je dois le reconnaître."
+        },
+        {
+          "who": "morand",
+          "fr": "La mairie voudrait que l'on règle cela « en interne ». Autrement dit, que l'on n'en parle pas. Je ne puis m'y résoudre."
+        },
+        {
+          "who": "morand",
+          "fr": "Il y a autre chose. Camille travaillait sur ces mêmes fonds quand elle est morte. Je ne vous demande pas de faire le travail de la police. Je vous demande de faire en sorte que la police ne puisse plus détourner les yeux."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Que demande exactement M. Morand à l'agence ?",
+        "answer": "Réunir des éléments assez solides pour que la police ne puisse plus ignorer l'affaire",
+        "options": [
+          "Réunir des éléments assez solides pour que la police ne puisse plus ignorer l'affaire",
+          "Régler discrètement l'affaire en interne, comme le souhaite la mairie",
+          "Retrouver Étienne Vidal et l'obliger à rendre les originaux"
+        ],
+        "hint": "«Faire en sorte que la police ne puisse plus détourner les yeux.»",
+        "explain": "Morand no quiere un arreglo interno ni sustituir a la policía: quiere un expediente tan sólido que nadie pueda mirar hacia otro lado. «Faire en sorte que» rige subjuntivo: «ne puisse plus». «Je ne puis»: forma literaria de «je ne peux».",
+        "tags": [
+          "comprehension",
+          "subjonctif"
+        ],
+        "onFail": "Morand insiste, sin alzar la voz: «Je ne vous demande pas d'arrêter qui que ce soit. Je vous demande des faits que l'on ne puisse plus ignorer».",
+        "next": "s2"
+      },
+      "art": "archives"
+    },
+    {
+      "id": "s2",
+      "place": "Archives municipales, salle de lecture",
+      "kind": "document",
+      "intro": "Morand te tiende su inventario, escrito a pluma, sin una tachadura.",
+      "doc": {
+        "type": "Inventaire de G. Morand : dossiers consultés par É. Vidal",
+        "text": "Fonds « Révolte des canuts, 1831 », chemise 7 : lettre signée d'un chef d'atelier. Original remplacé par une copie.\nRapport Dubreuil, dépôt 2019-114 : un faux exemplaire ajouté.\nActes de vente, Gerland, 1998 : acte signé de la main de Lucien Achard. Original remplacé par une copie.\nPlans cadastraux de la Croix-Rousse, 1902 : intacts.\nCorrespondance de la Fabrique, 1834 : intacte.\nRegistre des soyeux, 1880 : original remplacé par une copie."
+      },
+      "highlights": [
+        {
+          "text": "Actes de vente, Gerland, 1998 : acte signé de la main de Lucien Achard.",
+          "clue": "acte-achard"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué documento desaparecido podría haber servido para imitar una firma reciente?",
+        "answer": "Actes de vente, Gerland, 1998 : acte signé de la main de Lucien Achard.",
+        "hint": "Todos los demás documentos tienen más de un siglo.",
+        "explain": "Un acta de 1998 firmada de puño y letra por Lucien Achard, el tipógrafo de Gerland cuyo sobrino presentó una carta falsa tras su muerte. Los demás documentos sirven para vender; este sirve para fabricar firmas.",
+        "tags": [
+          "comprehension-ecrite"
+        ],
+        "onFail": "Morand subraya una línea con la uña: «1998. Tout le reste a plus d'un siècle. Celui-ci a une autre utilité».",
+        "clue": "trois-faux",
+        "next": "s3"
+      },
+      "art": "archives"
+    },
+    {
+      "id": "s3",
+      "place": "Archives municipales, salle de lecture",
+      "kind": "document",
+      "intro": "Morand trae la caja del fondo de 1831 y pide que le traigan del laboratorio el análisis que encargó. Antes de leerlo, examinas tú la carta.",
+      "doc": {
+        "type": "Rapport du laboratoire de conservation (extrait)",
+        "text": "Document : lettre datée du 22 novembre 1831, chemise 7.\nSupport : papier de chiffon imitant un papier ancien. Présence d'azurants optiques, utilisés dans la fabrication du papier depuis les années 1950.\nEncre : imitation d'encre ferro-gallique ; composition moderne.\nConclusion : le document ne peut être antérieur à la seconde moitié du XXe siècle. Il s'agit, selon toute vraisemblance, d'une copie réalisée récemment par un spécialiste."
+      },
+      "highlights": [
+        {
+          "text": "Présence d'azurants optiques, utilisés dans la fabrication du papier depuis les années 1950.",
+          "clue": "uv"
+        },
+        {
+          "text": "Encre : imitation d'encre ferro-gallique ; composition moderne.",
+          "clue": "encre"
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Pourquoi le laboratoire affirme-t-il que la lettre ne peut pas dater de 1831 ?",
+        "answer": "Parce que le papier contient des produits qui n'existent que depuis les années 1950",
+        "options": [
+          "Parce que le papier contient des produits qui n'existent que depuis les années 1950",
+          "Parce que la signature ne ressemble pas à celle des autres lettres",
+          "Parce que la date est écrite à l'encre moderne"
+        ],
+        "hint": "Busca el detalle químico del papel.",
+        "explain": "Los blanqueantes ópticos se usan desde los años 50: un papel que los contiene no puede ser de 1831. Por eso brilla en azul bajo la lámpara ultravioleta. «Ne peut être antérieur»: negación literaria sin «pas» con «pouvoir».",
+        "tags": [
+          "comprehension-ecrite",
+          "registre-juridique"
+        ],
+        "onFail": "Morand vuelve a encender la lámpara ultravioleta: el papel se ilumina de azul. «Les papiers de 1831 ne font pas cela».",
+        "next": "s4"
+      },
+      "art": "archives-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "boite",
+            "x": 8,
+            "y": 47,
+            "w": 45,
+            "h": 22,
+            "word": [
+              "la boîte",
+              "la caja"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "La boîte du fonds « Révolte des canuts, 1831 ». La chemise n° 7 contient une lettre signée. Trop belle. Trop propre.",
+                "tr": "La caja del fondo «Revuelta de los canuts, 1831». La carpetilla n.º 7 contiene una carta firmada. Demasiado bonita. Demasiado limpia.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "enveloppe",
+            "x": 14,
+            "y": 66,
+            "w": 20,
+            "h": 9,
+            "word": [
+              "l'enveloppe",
+              "el sobre"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une enveloppe de laboratoire, avec le rapport d'analyse de la lettre n° 7.",
+                "tr": "Un sobre de laboratorio con el informe de análisis de la carta n.º 7.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "loupe",
+            "x": 50,
+            "y": 58,
+            "w": 14,
+            "h": 6,
+            "word": [
+              "la loupe",
+              "la lupa"
+            ],
+            "acts": [
+              {
+                "v": "Prendre",
+                "es": "Coger",
+                "fr": "Sous la loupe, l'encre est parfaitement régulière, sans aucune craquelure. Une encre de deux siècles se fendille.",
+                "tr": "Con la lupa, la tinta es perfectamente regular, sin una sola grieta. Una tinta de dos siglos se cuartea."
+              }
+            ]
+          },
+          {
+            "id": "gants",
+            "x": 59,
+            "y": 56,
+            "w": 14,
+            "h": 7,
+            "word": [
+              "les gants",
+              "los guantes"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Les gants de coton de Camille, encore dans leur sachet, avec son nom au feutre.",
+                "tr": "Los guantes de algodón de Camille, todavía en su bolsita, con su nombre a rotulador."
+              }
+            ]
+          },
+          {
+            "id": "lampe",
+            "x": 44,
+            "y": 40,
+            "w": 14,
+            "h": 18,
+            "word": [
+              "la lampe",
+              "la lámpara"
+            ],
+            "acts": [
+              {
+                "v": "Allumer",
+                "es": "Encender",
+                "fr": "Morand allume une lampe à ultraviolets. Le papier de la lettre n° 7 devient bleu, presque fluorescent.",
+                "tr": "Morand enciende una lámpara ultravioleta. El papel de la carta n.º 7 se vuelve azul, casi fluorescente.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "chariot",
+            "x": 60,
+            "y": 42,
+            "w": 35,
+            "h": 48,
+            "word": [
+              "le chariot",
+              "el carrito"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Sur le chariot, les six boîtes consultées par Vidal entre 2019 et 2021. Toutes rouvertes, toutes vérifiées.",
+                "tr": "En el carrito, las seis cajas que consultó Vidal entre 2019 y 2021. Todas reabiertas, todas revisadas."
+              }
+            ]
+          },
+          {
+            "id": "etageres",
+            "x": 0,
+            "y": 4,
+            "w": 60,
+            "h": 33,
+            "word": [
+              "les étagères",
+              "las estanterías"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Au fond, l'endroit où était l'échelle roulante. Il ne reste qu'une marque claire sur le sol.",
+                "tr": "Al fondo, el sitio donde estaba la escalera rodante. Solo queda una marca clara en el suelo."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Au téléphone avec Genève",
+      "kind": "dialogue",
+      "intro": "Simone ha localizado la venta: una subasta de manuscritos en Ginebra, el año pasado. La experta que redactó la ficha acepta hablar contigo. Tiene la voz de alguien que mide cada palabra.",
+      "lines": [
+        {
+          "who": "keller",
+          "fr": "La lettre de 1831 ? Une très belle pièce. Adjugée quatre-vingt-quatre mille francs suisses à un collectionneur américain."
+        },
+        {
+          "who": "keller",
+          "fr": "Si j'avais su qu'elle provenait d'un fonds public, je ne l'aurais évidemment jamais mise en vente. Le dossier de provenance semblait irréprochable."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale quién puso la carta a la venta.",
+        "tiles": [
+          "Qui",
+          "vous",
+          "avait",
+          "confié",
+          "cette",
+          "lettre",
+          "?",
+          "Combien",
+          "l'a",
+          "achetée",
+          "Pourquoi"
+        ],
+        "answer": "Qui vous avait confié cette lettre ?",
+        "reply": {
+          "who": "keller",
+          "fr": "Une fondation lyonnaise, la Fondation Valmont, « pour le compte d'un collectionneur qui souhaitait rester anonyme ». La présidente est venue en personne. Une femme très élégante. Elle connaissait parfaitement l'histoire des canuts."
+        },
+        "wrong": [
+          {
+            "match": "Qui l'a achetée ?",
+            "fr": "L'acheteur ? Je ne peux pas vous donner son nom. En revanche, le vendeur… Posez-moi plutôt la question du vendeur."
+          }
+        ],
+        "hint": "Pregunta por quién se la había confiado a la casa de subastas, en pluscuamperfecto.",
+        "explain": "«Qui vous avait confié…?»: el pluscuamperfecto sitúa el encargo antes de la venta. El vendedor es la Fondation Valmont, la fundación de la familia de promotores que quería el taller de Lucien Achard.",
+        "tags": [
+          "questions",
+          "plus-que-parfait"
+        ],
+        "onFail": "Mme Keller suspira: «Vous voulez savoir qui me l'avait confiée, n'est-ce pas ? Dites-le». Lo dices.",
+        "clue": "fondation",
+        "next": "s5"
+      },
+      "art": "telephone"
+    },
+    {
+      "id": "s5",
+      "place": "Chez toi, lundi, 23 h 20",
+      "kind": "task",
+      "intro": "Un mensaje de voz de Martine Rivière, la madre de Camille. Ha pasado la tarde ordenando cajas que no había abierto en tres años.",
+      "voicemail": {
+        "who": "martine",
+        "time": "Lundi, 23 h 20",
+        "fr": "C'est Martine Rivière. J'ai retrouvé le petit carnet de Camille, celui qu'elle avait toujours dans son sac. La dernière page est datée du mercredi 10 mars. Elle a écrit : « Vidal m'a demandé de rester vendredi soir, pour le fonds 1831. Je n'ai pas osé dire non. » Le vendredi, c'était le 12. Le jour où elle est morte."
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha el mensaje y escribe la palabra que falta.",
+        "sentence": "« Vidal m'a demandé de rester vendredi soir, pour le fonds 1831. Je n'ai pas osé dire ___. »",
+        "answer": "non",
+        "tr": "«Vidal me ha pedido que me quede el viernes por la noche, para el fondo de 1831. No me he atrevido a decir que no.»",
+        "hint": "Lo contrario de «oui».",
+        "explain": "«Je n'ai pas osé dire non»: Camille no se atrevió a negarse. Vidal le pidió que se quedara la misma noche en que murió. Y su carta de dos días antes decía que él le había hablado de lo «peligrosas» que eran las escaleras.",
+        "tags": [
+          "ecoute",
+          "passe-compose"
+        ],
+        "onFail": "Vuelves a poner el mensaje: «…Je n'ai pas osé dire non». La voz de Martine se rompe en la última palabra.",
+        "clue": "journal",
+        "next": "s6"
+      },
+      "art": "nuit"
+    },
+    {
+      "id": "s6",
+      "chapter": {
+        "title": "Jour 2 · Martes",
+        "text": "El registro del vigilante."
+      },
+      "place": "Archives municipales, loge du gardien",
+      "kind": "document",
+      "intro": "Morand ha encontrado, en un armario de la portería, los registros de acceso de 2021. Nadie los había pedido nunca.",
+      "doc": {
+        "type": "Registre des accès par badge, vendredi 12 mars 2021",
+        "text": "18 h 05 — Sortie générale du personnel.\n18 h 40 — Sortie badge 0112 (G. Morand).\n21 h 40 — Entrée badge 0047 (É. Vidal — badge non restitué depuis son départ).\n22 h 55 — Sortie badge 0047.\nCamille Rivière (badge 0131) : aucune sortie enregistrée."
+      },
+      "highlights": [
+        {
+          "text": "21 h 40 — Entrée badge 0047 (É. Vidal — badge non restitué depuis son départ).",
+          "clue": "badge"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué línea del registro es la más grave?",
+        "answer": "Camille Rivière (badge 0131) : aucune sortie enregistrée.",
+        "hint": "Hay una persona que entra y sale. Y otra que no sale.",
+        "explain": "Vidal, que ya no trabajaba allí, entró a las 21:40 con una tarjeta que nunca devolvió y salió a las 22:55. Camille no salió: la encontraron por la mañana, al pie de la escalera. Nadie comparó nunca estas horas con la de su muerte.",
+        "tags": [
+          "comprehension-ecrite"
+        ],
+        "onFail": "Morand pone el dedo en la última línea y no dice nada durante un rato.",
+        "next": "s7"
+      },
+      "art": "couloir"
+    },
+    {
+      "id": "s7",
+      "place": "Étude de Maître Perrin, rue de la République",
+      "kind": "dialogue",
+      "intro": "Maître Perrin, el notario que liquidó la herencia de Lucien Achard, compara con una lupa dos firmas: la de la carta falsa que presentó el sobrino y la copia del acta de 1998.",
+      "lines": [
+        {
+          "who": "perrin",
+          "fr": "Regardez la boucle du « L », et cette petite hésitation avant le « d ». Ce n'est pas une ressemblance : c'est une reproduction. On a pris l'acte de 1998 pour modèle."
+        },
+        {
+          "who": "perrin",
+          "fr": "Le neveu a reconnu qu'un « expert » lui avait appris la signature. Il n'a jamais voulu donner son nom. Il a peur, et je commence à comprendre pourquoi."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tu nota con la forma correcta.",
+        "sentence": "Il est peu probable que le neveu ___ inventé seul une signature aussi parfaite.",
+        "answer": "ait",
+        "options": [
+          "ait",
+          "a",
+          "avait",
+          "aurait"
+        ],
+        "tr": "Es poco probable que el sobrino inventara solo una firma tan perfecta.",
+        "hint": "«Il est peu probable que» expresa duda: subjuntivo.",
+        "explain": "«Il est peu probable que» + subjuntivo pasado: «qu'il ait inventé». La duda exige subjuntivo; la certeza, indicativo.",
+        "tags": [
+          "subjonctif"
+        ],
+        "onFail": "Maître Perrin corrige al margen: «Peu probable que… Subjonctif. Qu'il ait inventé»",
+        "clue": "modele",
+        "next": "s8"
+      },
+      "art": "notaire"
+    },
+    {
+      "id": "s8",
+      "chapter": {
+        "title": "Jour 3 · Miércoles",
+        "text": "La Fondation Valmont."
+      },
+      "place": "Siège de la Fondation Valmont, Confluence",
+      "kind": "dialogue",
+      "intro": "Claire Valmont te recibe en el último piso, junto a una vitrina con un telar en miniatura. Sonrisa de quince segundos.",
+      "lines": [
+        {
+          "who": "valmont",
+          "fr": "La fondation achète et revend des documents anciens pour financer des bourses d'étude. En toute légalité."
+        },
+        {
+          "who": "valmont",
+          "fr": "La lettre de 1831 ? Elle nous avait été confiée par un collectionneur. Nous avons fait vérifier sa provenance par un expert reconnu."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale quién era ese experto reconocido.",
+        "tiles": [
+          "Qui",
+          "était",
+          "cet",
+          "expert",
+          "reconnu",
+          "?",
+          "Où",
+          "habite",
+          "Combien"
+        ],
+        "answer": "Qui était cet expert reconnu ?",
+        "reply": {
+          "who": "valmont",
+          "fr": "Étienne. Enfin… M. Vidal. Un spécialiste des écritures anciennes, l'un des meilleurs de France. Je ne vois pas où est le problème."
+        },
+        "wrong": [
+          {
+            "match": "Où habite cet expert reconnu ?",
+            "fr": "Je ne donne pas l'adresse de nos collaborateurs. Autre chose ?"
+          }
+        ],
+        "hint": "Una pregunta directa por la identidad.",
+        "explain": "Se le escapa el nombre de pila, «Étienne», antes de corregirse. No es la forma de hablar de un experto al que se encarga un informe: es la de alguien de confianza.",
+        "tags": [
+          "questions"
+        ],
+        "onFail": "Claire Valmont mira la vitrina. Repites la pregunta y se le escapa: «Étienne… M. Vidal»",
+        "clue": "valmont-vidal",
+        "next": "s9"
+      },
+      "art": "siege"
+    },
+    {
+      "id": "s9",
+      "place": "Agence Morel, mercredi soir",
+      "kind": "task",
+      "intro": "Simone despeja la pizarra y dibuja cuatro casillas.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Qui a remplacé les originaux par des copies ?",
+            "options": [
+              "Étienne Vidal",
+              "Camille Rivière",
+              "Gilles Morand"
+            ],
+            "answer": "Étienne Vidal"
+          },
+          {
+            "label": "Par qui passaient les originaux vendus ?",
+            "options": [
+              "La Fondation Valmont",
+              "La mairie",
+              "Maître Perrin"
+            ],
+            "answer": "La Fondation Valmont"
+          },
+          {
+            "label": "À quoi a servi l'acte de 1998 ?",
+            "options": [
+              "À fabriquer la fausse signature de Lucien Achard",
+              "À vendre l'atelier de Gerland",
+              "À rien : il a été perdu"
+            ],
+            "answer": "À fabriquer la fausse signature de Lucien Achard"
+          },
+          {
+            "label": "Où était Vidal le soir de la mort de Camille ?",
+            "options": [
+              "Aux Archives, de 21 h 40 à 22 h 55",
+              "Dans son atelier du Vieux Lyon",
+              "À Genève"
+            ],
+            "answer": "Aux Archives, de 21 h 40 à 22 h 55"
+          }
+        ],
+        "hint": "Repasa el inventario, la subasta de Ginebra, las firmas de Perrin y el registro de accesos.",
+        "explain": "Vidal sustituía los originales por copias; la Fondation Valmont los vendía; el acta de 1998 sirvió para fabricar la firma de Lucien Achard; y la noche en que murió Camille, Vidal estaba en los Archivos con una tarjeta que no debía tener.",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Simone corrige la pizarra en silencio y luego te explica cada casilla.",
+        "next": "s9p"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s9p",
+      "place": "Agence Morel, mercredi soir",
+      "kind": "task",
+      "intro": "Simone subraya la última casilla. «C'est la seule chose que Morand ne pourra pas garder pour lui. Prouve-le».",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Étienne Vidal était aux Archives avec Camille le soir de sa mort.",
+        "answer": [
+          "badge",
+          "journal"
+        ],
+        "options": [
+          "badge",
+          "journal",
+          "uv",
+          "fondation",
+          "modele",
+          "valmont-vidal"
+        ],
+        "hint": "Una pista sitúa a Vidal en el edificio; otra explica por qué Camille seguía allí.",
+        "explain": "La tarjeta de Vidal entró a las 21:40 y salió a las 22:55 la noche del 12 de marzo, y el diario de Camille dice que él le pidió que se quedara esa noche. No prueba que la empujara; prueba que estaba allí y que mintió con su silencio durante tres años.",
+        "onFail": "Simone deja dos hojas sobre la mesa: «Il est entré. Elle est restée parce qu'il le lui avait demandé. Le reste, c'est à la police».",
+        "tags": [
+          "deduction"
+        ],
+        "next": "s10"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s10",
+      "place": "Agence Morel, 22 h",
+      "kind": "task",
+      "intro": "En el informe hay que recoger lo que dijo el notario. En estilo indirecto.",
+      "doc": {
+        "type": "Tes notes",
+        "text": "Maître Perrin : « On a pris l'acte de 1998 pour modèle. »"
+      },
+      "gate": {
+        "type": "gap",
+        "kicker": "Redacción",
+        "prompt": "Pasa la frase del notario a estilo indirecto.",
+        "sentence": "Maître Perrin a estimé qu'on ___ pris l'acte de 1998 pour modèle.",
+        "answer": "avait",
+        "options": [
+          "avait",
+          "a",
+          "aurait",
+          "ait"
+        ],
+        "tr": "Maître Perrin consideró que se había tomado el acta de 1998 como modelo.",
+        "hint": "Con un verbo introductor en pasado, el passé composé pasa a pluscuamperfecto.",
+        "explain": "«On a pris» → «il a estimé qu'on avait pris»: retroceso del passé composé al pluscuamperfecto.",
+        "tags": [
+          "discours-indirect",
+          "plus-que-parfait"
+        ],
+        "onFail": "Simone subraya «a estimé»: «Passé composé dans la citation, plus-que-parfait dans le rapport».",
+        "next": "s11"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s11",
+      "place": "Agence Morel, 22 h 30",
+      "kind": "task",
+      "intro": "Empiezas el informe por la entradilla.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla de tu informe.",
+        "tiles": [
+          "Entre 2019 et 2021,",
+          "trois documents originaux des Archives municipales ont été remplacés par des copies,",
+          "après le passage d'Étienne Vidal,",
+          "ancien restaurateur de la maison,",
+          "qui se trouvait également dans le bâtiment le soir de la mort de Camille Rivière."
+        ],
+        "answer": "Entre 2019 et 2021, trois documents originaux des Archives municipales ont été remplacés par des copies, après le passage d'Étienne Vidal, ancien restaurateur de la maison, qui se trouvait également dans le bâtiment le soir de la mort de Camille Rivière.",
+        "hint": "Primero el hecho, en pasiva; luego, quién y, al final, el detalle más grave.",
+        "explain": "La pasiva («ont été remplacés») pone el foco en los documentos; la aposición presenta a Vidal y la relativa final deja para el cierre lo más grave, sin acusarle de nada que no esté probado.",
+        "tags": [
+          "passif",
+          "relatifs",
+          "connecteurs"
+        ],
+        "onFail": "Simone reordena las tiras: «Les faits, puis l'homme, puis la nuit du 12 mars».",
+        "next": "s12"
+      },
+      "art": "agence"
+    },
+    {
+      "id": "s12",
+      "place": "Agence Morel, 23 h",
+      "kind": "article",
+      "intro": "Falta la conclusión y decidir qué entra. Morand se lo entregará al fiscal, con o sin el permiso del ayuntamiento.",
+      "headline": {
+        "answer": "Trois originaux remplacés, et une nuit jamais expliquée",
+        "tiles": [
+          "Trois",
+          "originaux",
+          "remplacés,",
+          "et",
+          "une",
+          "nuit",
+          "jamais",
+          "expliquée"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Trois documents originaux ont été remplacés par des copies dans des dossiers consultés par Étienne Vidal.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Le 12 mars 2021, le badge de M. Vidal est entré aux Archives à 21 h 40 et en est ressorti à 22 h 55.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "La lettre de 1831 a été vendue à Genève par la Fondation Valmont.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "La signature de la fausse lettre de Lucien Achard reproduit celle d'un acte disparu des Archives.",
+          "verified": true
+        },
+        {
+          "id": "f5",
+          "fr": "Camille Rivière avait peur de M. Vidal et n'osait pas lui dire non.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f6",
+          "fr": "Étienne Vidal a tué Camille Rivière.",
+          "verified": false
+        },
+        {
+          "id": "f7",
+          "fr": "La mairie a voulu étouffer l'affaire en connaissance de cause.",
+          "verified": false
+        }
+      ],
+      "next": "end",
+      "art": "agence"
+    }
+  ],
+  "ending": {
+    "base": "Morand entrega el informe al fiscal con una nota de su puño y letra: «Je n'ai pas demandé l'autorisation». La fiscalía reabre el expediente de Camille Rivière y abre otro por falsedad documental. Pero para registrar el taller de Vidal hacen falta más que horas y firmas: «Un registre de badges, ce n'est pas un aveu», dice el fiscal. Esa noche Simone apaga la luz de la agencia y se queda un rato a oscuras. «Il faudra qu'il nous ouvre sa porte lui-même.»",
+    "discreet": "El informe se limita a los hechos sobre Camille. Martine Rivière lo lee entero, dos veces, y le pide a Morand que le devuelvan los guantes de su hija.",
+    "indiscreet": "El informe contaba que Camille tenía miedo y no se atrevía a decir que no. La frase circula por el ayuntamiento; alguien la repite en una cena, riéndose. Martine Rivière se entera.",
+    "rumour": "Además, el informe acusaba a Vidal de asesinato y a la alcaldía de encubrimiento, sin pruebas. El fiscal lo aparta del expediente y el ayuntamiento cesa a Morand «por deslealtad».",
+    "ifClue": {
+      "valmont-vidal": "En la pizarra, Simone une con una flecha dos nombres que nadie había puesto juntos todavía: «Claire» y «Étienne»."
+    }
+  },
+  "rewards": {
+    "tutoiement": [
+      "morand"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "le fonds (d'archives)",
+        "el fondo (de archivo)"
+      ],
+      [
+        "la chemise",
+        "la carpetilla"
+      ],
+      [
+        "l'original",
+        "el original"
+      ],
+      [
+        "la copie",
+        "la copia"
+      ],
+      [
+        "les azurants optiques",
+        "los blanqueantes ópticos"
+      ],
+      [
+        "l'encre ferro-gallique",
+        "la tinta ferrogálica"
+      ],
+      [
+        "la provenance",
+        "la procedencia"
+      ],
+      [
+        "adjugé",
+        "adjudicado"
+      ],
+      [
+        "la vente aux enchères",
+        "la subasta"
+      ],
+      [
+        "le badge",
+        "la tarjeta de acceso"
+      ],
+      [
+        "restituer",
+        "devolver"
+      ],
+      [
+        "la boucle",
+        "el bucle, la lazada"
+      ],
+      [
+        "l'acte (notarié)",
+        "el acta (notarial)"
+      ],
+      [
+        "le parquet",
+        "la fiscalía"
+      ],
+      [
+        "la falsification",
+        "la falsificación"
+      ],
+      [
+        "étouffer une affaire",
+        "tapar un asunto"
+      ],
+      [
+        "détourner les yeux",
+        "mirar hacia otro lado"
+      ],
+      [
+        "selon toute vraisemblance",
+        "con toda probabilidad"
+      ],
+      [
+        "faire en sorte que",
+        "procurar que"
+      ],
+      [
+        "je ne puis",
+        "no puedo (literario)"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "puis",
+      "puedo (literario)",
+      "pouvoir"
+    ],
+    [
+      "confiée",
+      "confiada",
+      "confier"
+    ],
+    [
+      "adjugée",
+      "adjudicada",
+      "adjuger"
+    ],
+    [
+      "restitué",
+      "devuelto",
+      "restituer"
+    ],
+    [
+      "osé",
+      "atrevido",
+      "oser"
+    ],
+    [
+      "ait",
+      "haya",
+      "avoir"
+    ],
+    [
+      "avait",
+      "había",
+      "avoir"
+    ],
+    [
+      "étouffer",
+      "tapar, sofocar"
+    ]
+  ]
+}

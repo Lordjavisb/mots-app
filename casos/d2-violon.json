@@ -4,7 +4,7 @@
   "district": "fourviere",
   "role": "detective",
   "title": "Le violon de Fourvière",
-  "premise": "Tus reportajes en Le Courrier han llamado la atención de Simone Morel, que dirige una pequeña agencia de detectives en el quai de Serbie. Sin dejar el periódico, empiezas a trabajar para ella. Primer encargo: Les Nuits de Fourvière, el festival de verano de Lyon, celebra sus conciertos en el teatro romano de la colina. El domingo por la noche, durante el concierto, alguien se llevó de su camerino el violín italiano de la solista Clara Ferrand, valorado en dos millones de euros. La cerradura está intacta. El miércoles Clara debe volver a tocar, y el festival encarga a la agencia un informe discreto. Tienes tres días, y alrededor de Clara todo el mundo parece tener algo que esconder.",
+  "premise": "Acabas de entrar a trabajar en la Agence Morel, una pequeña agencia de detectives del quai de Serbie que dirige Simone Morel. Primer encargo: Les Nuits de Fourvière, el festival de verano de Lyon, celebra sus conciertos en el teatro romano de la colina. El domingo por la noche, durante el concierto, alguien se llevó de su camerino el violín italiano de la solista Clara Ferrand, valorado en dos millones de euros. La cerradura está intacta. El miércoles Clara debe volver a tocar, y el festival encarga a la agencia un informe discreto. Tienes tres días, y alrededor de Clara todo el mundo parece tener algo que esconder.",
   "grammarTags": [
     "questions",
     "passe-compose",
@@ -146,8 +146,8 @@
       "es": "El hombre volverá el miércoles a las 10:00 para saber el precio."
     },
     "aveu": {
-      "fr": "Hugo avoue : dettes de jeu, un acheteur à Genève, et une copie pour Clara.",
-      "es": "Hugo confiesa: deudas de juego, un comprador en Ginebra y una copia para Clara."
+      "fr": "Hugo avoue : dettes de jeu, un acheteur à Genève, et une copie pour Clara. Un expert lyonnais a tout organisé.",
+      "es": "Hugo confiesa: deudas de juego, un comprador en Ginebra y una copia para Clara. Un experto lionés lo organizó todo."
     },
     "copie": {
       "fr": "L'homme a demandé au luthier une copie parfaite du violon, pour un acheteur de Genève.",
@@ -888,7 +888,7 @@
         "answer": "Pourquoi avez-vous apporté le violon de Clara ici ?",
         "reply": {
           "who": "hugo",
-          "fr": "… Vous savez déjà tout, n'est-ce pas ? Le poker, les dettes… Un homme de Genève voulait ce violon. Dans quelques semaines, j'aurais « retrouvé » le violon : une copie parfaite. Clara n'aurait jamais entendu la différence, croyez-moi."
+          "fr": "… Vous savez déjà tout, n'est-ce pas ? Le poker, les dettes… Un homme de Genève voulait ce violon. Je ne l'ai jamais vu : un expert de Lyon a tout organisé, et il m'a interdit de dire son nom. Dans quelques semaines, j'aurais « retrouvé » le violon : une copie parfaite. Clara n'aurait jamais entendu la différence, croyez-moi."
         },
         "wrong": [
           {
@@ -901,7 +901,7 @@
           }
         ],
         "hint": "Nombra el violín de Clara: si le preguntas por «su hermana», le das la excusa.",
-        "explain": "Al decir «le violon de Clara» le muestras que sabes de quién es el violín. Y su respuesta es peor que un robo: pensaba venderlo en Ginebra y devolverle a Clara una copia. «Aurait reçu»: condicional pasado, lo que habría pasado.",
+        "explain": "Al decir «le violon de Clara» le muestras que sabes de quién es el violín. Y su respuesta es peor que un robo: pensaba venderlo en Ginebra y devolverle a Clara una copia. «N'aurait jamais entendu»: condicional pasado, lo que habría pasado. Fíjate también en el «expert de Lyon» que lo organizó todo.",
         "tags": [
           "questions",
           "passe-compose"
@@ -1080,7 +1080,7 @@
     }
   ],
   "ending": {
-    "base": "El miércoles a las 21:00 el teatro romano está lleno. Clara Ferrand sale a escena con su violín de 1742. Esa misma tarde, la policía ha detenido a Hugo Lenoir en la estación de Perrache, con un billete para Ginebra en el bolsillo.",
+    "base": "El miércoles a las 21:00 el teatro romano está lleno. Clara Ferrand sale a escena con su violín de 1742. Esa misma tarde, la policía ha detenido a Hugo Lenoir en la estación de Perrache, con un billete para Ginebra en el bolsillo. En comisaría, Hugo lo cuenta todo menos una cosa: el nombre del experto que le encontró el comprador. Simone apunta en la pizarra de la agencia: «Expert ?». Y no lo borra.",
     "discreet": "Tu informe explica cómo entró Hugo sin contar por qué la entrada se quedó vacía; el registro de acreditaciones bastaba. Paul Riva conserva su puesto. Esa noche, cuando pasas por la entrada de artistas, no te pide la acreditación: «Pour vous, c'est bon».",
     "indiscreet": "Tu informe contaba lo del partido. Al día siguiente el festival despide a Paul Riva: no era el ladrón, pero su mentira ha quedado por escrito con el membrete de la agencia. Simone lo lee dos veces: «Tout est vrai. Mais tout n'avait pas besoin d'être là».",
     "rumour": "Además, el informe afirmaba algo que no estaba demostrado. Al día siguiente, una web de cotilleos publica la frase; Clara cancela su gira de otoño y no vuelve a hablar con la agencia.",

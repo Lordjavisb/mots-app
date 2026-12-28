@@ -13,6 +13,14 @@
           "summary": "La panadería de toda la vida amanece cerrada y el barrio cree que ha cerrado para siempre.",
           "status": "ready",
           "es": "La panadería cerrada"
+        },
+        {
+          "id": "b1-puces",
+          "title": "Les puces du Canal",
+          "status": "ready",
+          "role": "detective",
+          "level": "B1",
+          "es": "El mercadillo del Canal"
         }
       ]
     },
@@ -28,6 +36,14 @@
           "summary": "Un paso centenario aparece cerrado con candado y una turista pierde su cámara.",
           "status": "ready",
           "es": "El pasaje cerrado"
+        },
+        {
+          "id": "c1-atelier",
+          "title": "L'atelier de la rue Juiverie",
+          "status": "ready",
+          "role": "detective",
+          "level": "C1",
+          "es": "El taller de la rue Juiverie"
         }
       ]
     },
@@ -60,6 +76,14 @@
           "status": "ready",
           "role": "periodista",
           "es": "El reloj de la calle Vendôme"
+        },
+        {
+          "id": "b1-vente",
+          "title": "La vente du jeudi",
+          "status": "ready",
+          "role": "detective",
+          "level": "B1",
+          "es": "La subasta del jueves"
         }
       ]
     },
@@ -74,7 +98,8 @@
           "title": "Les locataires de la rue Pasteur",
           "summary": "Tres semanas sin calefacción: ¿avería o maniobra para vaciar el edificio?",
           "status": "ready",
-          "es": "Los inquilinos de la calle Pasteur"
+          "es": "Los inquilinos de la calle Pasteur",
+          "role": "detective"
         }
       ]
     },
@@ -107,6 +132,14 @@
           "status": "ready",
           "role": "detective",
           "es": "Las taquillas de la Part-Dieu"
+        },
+        {
+          "id": "b2-venissieux",
+          "title": "La voiture de Vénissieux",
+          "status": "ready",
+          "role": "detective",
+          "level": "B2",
+          "es": "El coche de Vénissieux"
         }
       ]
     },
@@ -121,7 +154,16 @@
           "title": "Le rapport Dubreuil",
           "summary": "Una promotora quiere demoler los últimos talleres de canuts. El informe que lo justifica tiene dos versiones.",
           "status": "ready",
-          "es": "El informe Dubreuil"
+          "es": "El informe Dubreuil",
+          "role": "detective"
+        },
+        {
+          "id": "b2-conseil",
+          "title": "Le dernier conseil",
+          "status": "ready",
+          "role": "detective",
+          "level": "B2",
+          "es": "El último pleno"
         }
       ]
     },
@@ -136,7 +178,16 @@
           "title": "L'original",
           "summary": "Una amenaza de demanda, un archivo de piedra junto al Saona y la periodista que dejó tu mesa vacía.",
           "status": "ready",
-          "es": "El original"
+          "es": "El original",
+          "role": "detective"
+        },
+        {
+          "id": "c1-signature",
+          "title": "La signature",
+          "status": "ready",
+          "role": "detective",
+          "level": "C1",
+          "es": "La firma"
         }
       ]
     },
@@ -155,6 +206,98 @@
           "es": "La última carta de Lucien Achard"
         }
       ]
+    }
+  ],
+  "seasons": [
+    {
+      "level": "B1",
+      "title": "Le receleur",
+      "es": "El receptador",
+      "question": "¿Quién compra lo que se roba en Lyon?",
+      "cases": [
+        "d2-violon",
+        "c3-pasteur",
+        "b1-puces",
+        "b1-vente"
+      ],
+      "steps": {
+        "d2-violon": {
+          "fr": "Hugo n'a jamais vu l'acheteur de Genève : un expert lyonnais a tout organisé. Il refuse de dire son nom.",
+          "es": "Hugo nunca vio al comprador de Ginebra: un experto lionés lo organizó todo. Se niega a decir su nombre."
+        },
+        "c3-pasteur": {
+          "fr": "Le gérant de la rue Pasteur voulait vider l'immeuble pour un certain Laurent. Le nom de Laurent Delorme apparaît dans des dossiers de recel.",
+          "es": "El administrador de la rue Pasteur quería vaciar el edificio para un tal Laurent. El nombre de Laurent Delorme aparece en expedientes de receptación."
+        },
+        "b1-puces": {
+          "fr": "De fausses estimations choisissaient les victimes. La société des estimateurs a son siège chez Laurent Delorme.",
+          "es": "Unas tasaciones falsas elegían a las víctimas. La empresa de los tasadores tiene su sede en casa de Laurent Delorme."
+        },
+        "b1-vente": {
+          "fr": "Le registre de Delorme dit tout : les vols chez les personnes âgées, les bagues des morts… et le violon de Clara Ferrand.",
+          "es": "El registro de Delorme lo dice todo: los robos a personas mayores, los anillos de los muertos… y el violín de Clara Ferrand."
+        }
+      }
+    },
+    {
+      "level": "B2",
+      "title": "Les enveloppes",
+      "es": "Los sobres",
+      "question": "¿Quién pagaba a Bruno Lefaure, y para qué?",
+      "cases": [
+        "d4-consignes",
+        "c4-rapport",
+        "b2-venissieux",
+        "b2-conseil"
+      ],
+      "steps": {
+        "d4-consignes": {
+          "fr": "Bruno vidait les casiers sur ordre d'un inconnu. Une fois, on l'a payé cinq cents euros pour une simple enveloppe : celle de Mme Dubreuil.",
+          "es": "Bruno vaciaba las taquillas por orden de un desconocido. Una vez le pagaron quinientos euros por un simple sobre: el de Mme Dubreuil."
+        },
+        "c4-rapport": {
+          "fr": "Le rapport d'Henri Dubreuil a été modifié avant sa publication. Deux jours avant le vol de l'enveloppe, Bertrand Lacombe avait appelé sa veuve.",
+          "es": "El informe de Henri Dubreuil se modificó antes de publicarse. Dos días antes del robo del sobre, Bertrand Lacombe había llamado a su viuda."
+        },
+        "b2-venissieux": {
+          "fr": "Le mort de Vénissieux n'est pas Bruno, mais Fred Marchetti, chauffeur pour Saône Horizon. La voix des ordres ressemble à celle de Lacombe.",
+          "es": "El muerto de Vénissieux no es Bruno, sino Fred Marchetti, chófer de Saône Horizon. La voz de las órdenes se parece a la de Lacombe."
+        },
+        "b2-conseil": {
+          "fr": "Le téléphone « B. » est celui de Lacombe : il payait Marchetti, donnait les ordres et appelait Odile la nuit. L'homme aux gants, lui, court toujours.",
+          "es": "El teléfono «B.» es el de Lacombe: pagaba a Marchetti, daba las órdenes y llamaba a Odile de madrugada. El hombre de los guantes sigue suelto."
+        }
+      }
+    },
+    {
+      "level": "C1",
+      "title": "Le faussaire",
+      "es": "El falsificador",
+      "question": "¿Quién fabrica los documentos falsos de Lyon, y qué le pasó a Camille Rivière?",
+      "cases": [
+        "d5-lettre",
+        "c5-archives",
+        "c1-signature",
+        "c1-atelier"
+      ],
+      "steps": {
+        "d5-lettre": {
+          "fr": "Grégoire a tapé la fausse lettre, mais la signature, un « expert » présenté par Valmont la lui a apprise, sur un modèle copié aux archives.",
+          "es": "Grégoire escribió la carta falsa, pero la firma se la enseñó un «experto» presentado por Valmont, con un modelo copiado en los archivos."
+        },
+        "c5-archives": {
+          "fr": "Dans la boîte du rapport Dubreuil, un faux a été glissé après la visite d'Étienne Vidal. Deux jours plus tard, Camille Rivière était morte.",
+          "es": "En la caja del informe Dubreuil alguien metió un ejemplar falso tras la visita de Étienne Vidal. Dos días después, Camille Rivière estaba muerta."
+        },
+        "c1-signature": {
+          "fr": "Vidal remplaçait les originaux par des copies que la Fondation Valmont revendait. Le soir de la mort de Camille, son badge est entré aux Archives.",
+          "es": "Vidal sustituía los originales por copias que la Fondation Valmont revendía. La noche en que murió Camille, su tarjeta entró en los Archivos."
+        },
+        "c1-atelier": {
+          "fr": "Pris en flagrant délit, Vidal reconnaît qu'il était avec Camille en haut de l'échelle. « Elle n'en posera plus », avait-il dit à Claire Valmont.",
+          "es": "Detenido en flagrante delito, Vidal admite que estaba con Camille en lo alto de la escalera. «Ya no hará más preguntas», le había dicho a Claire Valmont."
+        }
+      }
     }
   ]
 }
