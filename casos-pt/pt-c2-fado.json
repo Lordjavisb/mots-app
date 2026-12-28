@@ -108,7 +108,7 @@
       "place": "Casa da Severina",
       "kind": "dialogue",
       "art": "lx-fado",
-      "intro": "De día, sin público, la sala parece más pequeña: doce mesas, dos guitarras colgadas y un gran panel de azulejos con un barco.",
+      "intro": "De día, sin público, la sala parece más pequeña: unas pocas mesas, una guitarra colgada y un gran panel de azulejos con un barco.",
       "lines": [
         {
           "who": "severina",
@@ -175,6 +175,10 @@
         "spots": [
           {
             "id": "balcao",
+            "x": 28.5,
+            "y": 56.0,
+            "w": 27.1,
+            "h": 20.0,
             "word": [
               "o balcão",
               "la barra"
@@ -183,14 +187,18 @@
               {
                 "v": "Olhar",
                 "es": "Mirar",
-                "fr": "No balcão há uma marca de pó, quadrada: ali estava a caixa.",
-                "tr": "En la barra hay una marca cuadrada de polvo: ahí estaba la caja.",
+                "fr": "No balcão há um quadrado sem pó: ali estava a caixa.",
+                "tr": "En la barra hay un cuadrado sin polvo: ahí estaba la caja.",
                 "key": true
               }
             ]
           },
           {
             "id": "guitarra",
+            "x": 6.8,
+            "y": 6.8,
+            "w": 19.9,
+            "h": 38.7,
             "word": [
               "a guitarra portuguesa",
               "la guitarra portuguesa"
@@ -206,6 +214,10 @@
           },
           {
             "id": "painel",
+            "x": 30.6,
+            "y": 27.5,
+            "w": 31.2,
+            "h": 27.6,
             "word": [
               "o painel de azulejos",
               "el panel de azulejos"
@@ -221,6 +233,10 @@
           },
           {
             "id": "xaile",
+            "x": 10.1,
+            "y": 59.4,
+            "w": 30.3,
+            "h": 33.3,
             "word": [
               "o xaile",
               "el mantón"
@@ -236,6 +252,10 @@
           },
           {
             "id": "vela",
+            "x": 80.2,
+            "y": 69.6,
+            "w": 12.5,
+            "h": 10.5,
             "word": [
               "a vela",
               "la vela"
@@ -251,6 +271,10 @@
           },
           {
             "id": "porta",
+            "x": 72.8,
+            "y": 27.8,
+            "w": 20.5,
+            "h": 40.4,
             "word": [
               "a porta das traseiras",
               "la puerta trasera"
