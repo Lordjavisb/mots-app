@@ -633,6 +633,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .about dt{font:600 19px 'Newsreader',Georgia,serif}
 .about dd{margin:2px 0 14px}
 .about .btn-primary{margin-top:20px}
+.acc-btns{display:flex;flex-direction:column;gap:10px;margin-top:20px}.acc-btns .btn-primary{margin-top:0}
+.acc-wait{color:var(--muted)}
+.acc-link{display:block;margin:10px auto 0;min-height:40px}
+.acc-n{margin:0;font-size:13px;color:var(--muted)}
+.acc-bar{height:4px;margin:8px 0 18px;border-radius:2px;background:var(--hair2)}.acc-bar i{display:block;height:100%;border-radius:2px;background:var(--accent);transition:width .25s}
+.acc-q{margin:0;font-size:14.5px;color:var(--muted)}
+.acc-s{margin:8px 0 16px;font:500 21px/1.4 'Newsreader',Georgia,serif}
+.acc-gap{color:var(--accent);letter-spacing:-2px}
+.acc-s[lang="ar"],.acc-opts .opt[lang="ar"]{font-family:'Amiri',serif;font-size:22px}
+.acc-opts{display:flex;flex-direction:column;gap:8px}.acc-opts .opt{width:100%;text-align:start}
 /* ---------- Escritorio del idioma ---------- */
 .desk-title{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;margin:10px 0 8px;font:600 34px/1.05 'Newsreader',Georgia,serif;letter-spacing:-.02em;font-variation-settings:'opsz' 60}
 .desk-title[lang="ar"],.desk-title [lang="ar"]{font-family:'Amiri',serif;font-size:34px;line-height:1.2!important}
@@ -1248,6 +1258,7 @@ html{touch-action:pan-x pan-y}
   <button type="button" class="btn-primary" id="aboutClose">Empezar</button>
 </dialog>
 
+<dialog id="acceso" class="about acc-dlg" aria-labelledby="accTitle"><div id="accBox"></div></dialog>
 <dialog id="info" class="about info-dlg" aria-labelledby="infoTitle"><h2 id="infoTitle" tabindex="-1"></h2><div id="infoBody"></div><button type="button" class="btn-primary" id="infoClose">Entendido</button></dialog>
 
 <dialog id="celebrate" class="celebrate" aria-labelledby="celTitle">
@@ -2285,7 +2296,7 @@ function drawHome2() {
       <button type="button" class="hm2-ic hm2-${role}" data-hm2="zone" data-z="${esc(front.d.id)}" aria-label="Ver en el plano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${HM2_ICON[role]}</svg></button>
       <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? lockText(caseLevel(front.k)) : 'Caso disponible'} · ${esc(orgOf(role))} (${esc(front.k.level || front.d.level)})</p>
         ${arCase(front.k) ? `<p class="hm2-title" lang="es">${esc(front.k.es)}</p>${caseTitleSub(front.k)}` : `<p class="hm2-title" ${cla()}>${esc(front.k.title)}</p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}`}</div></div>
-    ${locked ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button>`
+    ${locked ? `<button type="button" class="btn-primary" data-home="study" data-level="${esc(caseLevel(front.k))}">${bt('map')} ${esc(caseLevel(front.k))}</button><button type="button" class="btn-link acc-link" data-acc="${esc(caseLevel(front.k))}">Ya tengo el nivel: prueba de acceso</button>`
       : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${allDone ? ' data-replay="1"' : ''}>${isGoing ? bt('caseCont') : allDone ? bt('replay') : bt('caseStart')}</button>`}` : '';
   const sheet = `<div class="hm2-grab" data-hm2="grab" aria-hidden="true"><i></i></div>
     <div class="hm2-peek">${peek}</div>
@@ -4455,8 +4466,79 @@ const levelStars = (lv, P = loadProgress()) => Object.entries(P.lessons || {}).r
 const caseLevel = k => k.level || (C.index.districts.find(d => d.cases.some(c => c.id === k.id)) || {}).level || 'A1';
 const caseLocked = k => {
   const lv = caseLevel(k), p = loadCases().progress[k.id] || {};
-  return !FREE_LEVELS.includes(lv) && !p.best && !p.done && !p.scene && levelStars(lv) < CASE_STARS;
+  return !FREE_LEVELS.includes(lv) && !p.best && !p.done && !p.scene && levelStars(lv) < CASE_STARS && !accPassed(lv);
 };
+/* Prueba de acceso: quien ya tiene el nivel abre sus casos sin pasar por la formación.
+   10 preguntas de opción de las lecciones del nivel, sin pistas; 8 aciertos abren los casos. No da XP ni fichas.
+   Tras un suspenso hay que esperar un día para repetirla. */
+const ACC_KEY = 'mots.acceso', ACC_N = 10, ACC_OK = 8, ACC_WAIT = 864e5;
+const accAll = () => { try { return JSON.parse(localStorage.getItem(ACC_KEY) || '{}') || {}; } catch (e) { return {}; } };
+const accRec = lv => accAll()[`${S.lang}-${lv}`] || {};
+const accPassed = lv => !!accRec(lv).ok;
+function accSave(lv, v) { const a = accAll(); a[`${S.lang}-${lv}`] = v; try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch (e) { /* sin almacenamiento */ } }
+const ACC = { lv: null, items: [], i: 0, hits: 0 };
+const accWait = lv => { const r = accRec(lv); return r.fail && Date.now() - r.fail < ACC_WAIT ? r.fail + ACC_WAIT : 0; };
+function accOpen(lv) {
+  ACC.lv = lv;
+  const w = accWait(lv), when = w ? new Date(w) : null;
+  const whenTxt = when ? `${when.toDateString() === new Date().toDateString() ? 'hoy' : 'mañana'} a las ${when.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}` : '';
+  $('#accBox').innerHTML = `<h2 id="accTitle" tabindex="-1">Casos de ${esc(lv)}</h2>
+    <p class="ab-lead">${lockText(lv)}. ${lockCount(lv)}</p>
+    <p>Si ya tienes este nivel, puedes hacer la prueba de acceso: ${ACC_N} preguntas de la formación ${esc(lv)}, sin pistas. Con ${ACC_OK} aciertos se abren los casos de ${esc(lv)}.</p>
+    ${w ? `<p class="acc-wait">Podrás repetir la prueba ${whenTxt}.</p>` : ''}
+    <div class="acc-btns">${w ? '' : `<button type="button" class="btn-primary" data-accgo="1">Hacer la prueba</button>`}
+    <button type="button" class="${w ? 'btn-primary' : 'btn-ghost'}" data-acctrain="${esc(lv)}">Ir a la formación ${esc(lv)}</button>
+    <button type="button" class="btn-link" data-accclose="1">Ahora no</button></div>`;
+  const d = $('#acceso'); if (!d.open) d.showModal(); $('#accTitle').focus({ preventScroll: true });
+}
+async function accStart() {
+  const box = $('#accBox'); box.innerHTML = '<p class="msg">Preparando la prueba…</p>';
+  try {
+    const idx = await (await fetch('lecciones/index.json')).json();
+    const course = idx.courses.find(c => c.id === S.lang) || {}, level = (course.levels || []).find(l => l.id === ACC.lv);
+    const units = await Promise.all((level ? level.units : []).map(u => fetch('lecciones/' + u).then(r => r.json())));
+    const pool = units.flatMap(u => (u.lessons || u).flatMap(l => l.exercises || [])).filter(e => (e.type === 'choice' || e.type === 'gap') && Array.isArray(e.options) && e.options.includes(e.answer) && e.sentence);
+    if (pool.length < ACC_N) throw new Error('pocas preguntas');
+    ACC.items = shuffle(pool).slice(0, ACC_N).map(e => ({ e, opts: shuffle(e.options.slice()) }));
+    ACC.i = 0; ACC.hits = 0; accItem();
+  } catch (err) { box.innerHTML = '<p class="msg">No se ha podido preparar la prueba. Comprueba la conexión y vuelve a intentarlo.</p><div class="acc-btns"><button type="button" class="btn-ghost" data-accclose="1">Cerrar</button></div>'; }
+}
+function accItem() {
+  const { e, opts } = ACC.items[ACC.i], la = `lang="${S.lang}" dir="auto"`;
+  const parts = String(e.sentence).split('___');
+  const sent = parts.map(esc).join('<span class="acc-gap">＿＿＿</span>');
+  $('#accBox').innerHTML = `<p class="acc-n">Pregunta ${ACC.i + 1} de ${ACC_N}</p><div class="acc-bar"><i style="width:${ACC.i / ACC_N * 100}%"></i></div>
+    <p class="acc-q">${esc(e.prompt || 'Elige la opción que completa la frase.')}</p>
+    <p class="acc-s" ${la}>${sent}</p>
+    <div class="acc-opts">${opts.map((o, j) => `<button type="button" class="opt" data-accopt="${j}" ${la}>${esc(o)}</button>`).join('')}</div>`;
+}
+function accAnswer(j) {
+  const it = ACC.items[ACC.i]; if (!it) return;
+  if (it.opts[j] === it.e.answer) ACC.hits++;
+  ACC.i++;
+  if (ACC.i < ACC_N) { accItem(); return; }
+  const ok = ACC.hits >= ACC_OK, lv = ACC.lv;
+  accSave(lv, ok ? { ok: Date.now() } : { fail: Date.now() });
+  $('#accBox').innerHTML = ok
+    ? `<h2 id="accTitle" tabindex="-1">Casos de ${esc(lv)} abiertos</h2><p class="ab-lead">${ACC.hits} de ${ACC_N} aciertos.</p><p>Ya puedes empezar cualquier caso de ${esc(lv)}.</p><div class="acc-btns"><button type="button" class="btn-primary" data-accclose="1">Ver los casos</button></div>`
+    : `<h2 id="accTitle" tabindex="-1">Te faltan ${ACC_OK - ACC.hits} ${ACC_OK - ACC.hits === 1 ? 'acierto' : 'aciertos'}</h2><p class="ab-lead">${ACC.hits} de ${ACC_N}. Hacían falta ${ACC_OK}.</p><p>Podrás repetir la prueba mañana. Mientras tanto, la formación ${esc(lv)} también abre los casos con ${CASE_STARS} estrellas.</p><div class="acc-btns"><button type="button" class="btn-primary" data-acctrain="${esc(lv)}">Ir a la formación ${esc(lv)}</button><button type="button" class="btn-link" data-accclose="1">Cerrar</button></div>`;
+  $('#accTitle').focus({ preventScroll: true });
+  if (ok) accRefresh();
+}
+function accRefresh() {
+  if (S.view === 'cases' && typeof renderCases === 'function') renderCases();
+  if (S.view === 'home' && typeof renderHome === 'function') renderHome();
+  if (typeof Plano !== 'undefined' && Plano.redraw) setTimeout(Plano.redraw, 50);
+}
+$('#acceso').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); } return; }
+  if (b.dataset.accgo) accStart();
+  else if (b.dataset.accopt !== undefined) accAnswer(+b.dataset.accopt);
+  else if (b.dataset.acctrain) { $('#acceso').close(); if (typeof Plano !== 'undefined' && Plano.close) { Plano.close(); Plano.unmountHome(); } goTraining(b.dataset.acctrain); }
+  else if (b.dataset.accclose) $('#acceso').close();
+});
+document.addEventListener('click', e => { const a = e.target.closest('[data-acc]'); if (a) { e.stopPropagation(); accOpen(a.dataset.acc); } }, true);
 const lockText = lv => `Se abre con ${CASE_STARS} estrellas en la formación ${lv}`;
 const lockCount = lv => { const n = levelStars(lv); return `Llevas ${n} de ${CASE_STARS}.`; };
 function goTraining(lv) {
@@ -5227,7 +5309,7 @@ function uneHtml(s, lead) {
         ${arCase(lead.k) ? `<h3 class="une-title" lang="es">${esc(lead.k.es)}</h3>${caseTitleSub(lead.k)}` : `<h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}`}
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
-        ${lead.st === 'locked' ? `<p class="folder-meta">${lockText(caseLevel(lead.k))}. ${lockCount(caseLevel(lead.k))}</p><button type="button" class="btn-primary" data-train="${esc(caseLevel(lead.k))}">${bt('map')} ${esc(caseLevel(lead.k))}</button>`
+        ${lead.st === 'locked' ? `<p class="folder-meta">${lockText(caseLevel(lead.k))}. ${lockCount(caseLevel(lead.k))}</p><button type="button" class="btn-primary" data-train="${esc(caseLevel(lead.k))}">${bt('map')} ${esc(caseLevel(lead.k))}</button><button type="button" class="btn-link acc-link" data-acc="${esc(caseLevel(lead.k))}">Ya tengo el nivel: prueba de acceso</button>`
           : `<button type="button" class="btn-primary" data-case="${esc(lead.k.id)}">${btn}</button>`}
       </article>`;
 }
@@ -5382,7 +5464,7 @@ $('#caseBox').addEventListener('click', e => {
   if (t.dataset.case) { openCase(t.dataset.case); return; }
   if (t.dataset.train) {
     const lv = t.dataset.train;
-    if (t.dataset.ask) showToast(`${lockText(lv)}. ${lockCount(lv)}`, 'Ir a la formación', () => goTraining(lv), 6000); else goTraining(lv);
+    if (t.dataset.ask) accOpen(lv); else goTraining(lv);
     return;
   }
   const sc = C.phase === 'scene' ? curScene() : null;
