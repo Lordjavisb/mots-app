@@ -4826,29 +4826,6 @@ function finishCase() {
   renderCases();
   window.scrollTo(0, 0);
 }
-/* Palabras del caso: se ofrecen al terminar y solo se guardan las que elija el jugador */
-function caseVocabHtml() {
-  const v = ((curCase() || {}).rewards || {}).vocab || [], rtl = LANGS[cl()].rtl;
-  if (!v.length) return '';
-  const on = v.map(([a, b]) => S.saved[cl()].has(keyOf(a, b))), n = on.filter(Boolean).length;
-  return `<p class="kicker">Palabras del caso</p><p class="sub">${n === v.length ? 'Las tienes todas en tu vocabulario.' : 'Toca las que quieras guardar en tu vocabulario.'}</p>
-    <ul class="cv-list">${v.map(([a, b], k) => `<li><button type="button" class="cv" data-cv="${k}" aria-pressed="${on[k]}"><span class="cv-t" ${cla()}>${esc(a)}</span><span class="cv-g">${esc(b)}</span><i aria-hidden="true">${on[k] ? '✓' : '+'}</i></button></li>`).join('')}</ul>
-    ${n < v.length ? `<button type="button" class="btn-link" data-cv="all">Guardar ${n ? 'las demás' : 'todas'}</button>` : ''}`;
-}
-async function caseVocabTap(k) {
-  const v = curCase().rewards.vocab, lg = cl(), store = LANGS[lg].store;
-  try {
-    for (const [term, gloss] of k === 'all' ? v : [v[+k]]) {
-      const id = keyOf(term, gloss);
-      if (S.saved[lg].has(id)) { if (k !== 'all') { await dbDel(store, id); S.saved[lg].delete(id); } continue; }
-      await dbPut(store, { id, term, gloss, savedAt: Date.now(), reviews: 0, known: 0, source: 'fin' }); S.saved[lg].add(id);
-    }
-  } catch (e) { showToast('No se pudo guardar la palabra.', null, null, 2500); }
-  updateCount();
-  const el = $('#caseVocab'); if (!el) return;
-  el.innerHTML = caseVocabHtml();
-  const f = el.querySelector(`[data-cv="${k === 'all' ? 0 : k}"]`); if (f) f.focus({ preventScroll: true });
-}
 /* Hasta la v164 las palabras del caso se guardaban solas (source 'caso'): las que nunca se han repasado se pueden quitar de una vez */
 const autoWords = all => all.filter(r => r.source === 'caso' && !r.reviews && !r.box);
 
@@ -5376,7 +5353,6 @@ function renderCases() {
         ${parts.map(t => `<p class="lesson-intro">${esc(t)}</p>`).join('')}
         ${(c.rewards.tutoiement || []).map(w => o.rumour ? `<p class="sub">${esc((c.characters[w] || {}).name || w)} sigue tratándote de usted: un rumor publicado pesa.</p>` : `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
         ${c.compose ? `<div class="published"><p class="kicker" style="margin-top:0">${esc((c.labels || {}).published || 'La nota publicada')}</p><p class="pub-head" ${cla()}>${esc(o.headline || '')}</p>${c.compose.map(k => { const g = (c.scenes.find(x => x.id === k) || {}).gate; if (!g) return ''; const t = g.type === 'order' && g.tiles ? g.tiles.join(' ') : g.sentence ? g.sentence.replace(/_{3,}/, g.answer) : g.answer; return `<p class="pub-body" ${cla()}>${tapWords(t)}</p>`; }).join('')}</div>` : ''}
-        <div id="caseVocab">${caseVocabHtml()}</div>
         ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span ${cla()}>${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
       </article>
       ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">${esc((ui().notebook || {}).title || 'El cuaderno de Mireille')}</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" ${cla()}>${tapWords(page.text)}</p></article>` : ''}
@@ -5404,7 +5380,6 @@ $('#caseBox').addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.case) { openCase(t.dataset.case); return; }
-  if (t.dataset.cv !== undefined) { caseVocabTap(t.dataset.cv); return; }
   if (t.dataset.train) {
     const lv = t.dataset.train;
     if (t.dataset.ask) showToast(`${lockText(lv)}. ${lockCount(lv)}`, 'Ir a la formación', () => goTraining(lv), 6000); else goTraining(lv);
