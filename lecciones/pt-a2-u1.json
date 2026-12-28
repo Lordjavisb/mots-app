@@ -102,6 +102,9 @@
           "prompt": "Pon la frase en negativo.",
           "source": "Ele senta-se à janela.",
           "answer": "Ele não se senta à janela.",
+          "accept": [
+            "não se senta à janela"
+          ],
           "tr": "No se sienta junto a la ventana.",
           "explain": "Al negar, se pasa delante."
         },
@@ -764,8 +767,8 @@
           "prompt": "¿Cómo fue la reunión?",
           "options": [
             "No lo entendió todo, pero nadie se enfadó",
-            "Fue muy corta",
-            "La cancelaron",
+            "Lo entendió todo y la felicitaron por ello",
+            "La cancelaron a última hora por falta de tiempo",
             "Alguien se enfadó con ella"
           ],
           "answer": "No lo entendió todo, pero nadie se enfadó",

@@ -358,7 +358,7 @@
             "é",
             "que",
             "sou",
-            "lá"
+            "foi"
           ],
           "answer": "é",
           "tr": "Lo que quiero es dormir.",
@@ -517,16 +517,16 @@
         },
         {
           "type": "choice",
-          "sentence": "Empresto-te o carro ___ o devolvas hoje.",
+          "sentence": "Empresto-te o carro, ___ o devolvas hoje.",
           "options": [
             "desde que",
-            "a não ser que",
-            "sem que",
-            "caso"
+            "logo que",
+            "se",
+            "quando"
           ],
           "answer": "desde que",
           "tr": "Te presto el coche siempre que lo devuelvas hoy.",
-          "explain": "Condición exigida: desde que + conjuntivo."
+          "explain": "Condición exigida: desde que + presente do conjuntivo. Se, quando y logo que pedirían el futuro: devolveres."
         },
         {
           "type": "gap",
@@ -541,8 +541,8 @@
           "sentence": "Despacha-te, ___ perdemos o barco.",
           "options": [
             "senão",
-            "se não",
-            "se",
+            "contudo",
+            "embora",
             "caso"
           ],
           "answer": "senão",
@@ -687,7 +687,8 @@
           "prompt": "Lo hice sin que ellos lo supieran.",
           "answer": "Fi-lo sem eles saberem.",
           "accept": [
-            "{fi lo|fiz isso|fiz o} sem {eles |}{saberem|que eles soubessem|o saberem}"
+            "{fi lo|fiz isso} sem {eles |}{saberem|o saberem}",
+            "{fi lo|fiz isso} sem que {eles |}{soubessem|o soubessem}"
           ],
           "explain": "Sem + infinitivo personal; fiz + o = fi-lo."
         },
@@ -739,7 +740,7 @@
       "title": "Leitura: As levadas e os turistas",
       "focus": "Lectura y comprensión",
       "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
-      "passage": "As levadas da Madeira, canais abertos na rocha a partir do século XV para levar a água do norte ao sul da ilha, tornaram-se um dos percursos pedestres mais procurados do país. É pena que o êxito tenha um preço: há dias em que se formam filas à beira de precipícios. O governo regional passou a cobrar uma taxa em alguns trilhos, desde que se garanta que o dinheiro serve para os manter. Os guias aplaudem; alguns habitantes, não. «Por mais que me expliquem, não percebo por que hei de pagar para andar onde o meu avô trabalhou», diz um agricultor. Quem gere os trilhos responde que, sem controlo, acabará por não haver levada nenhuma para visitar.",
+      "passage": "As levadas da Madeira, canais abertos na rocha a partir do século XV para levar a água do norte ao sul da ilha, tornaram-se um dos percursos pedestres mais procurados do país. É pena que o êxito tenha um preço: há dias em que se formam filas à beira de precipícios. O governo regional passou a cobrar uma taxa em alguns trilhos, desde que se garanta que o dinheiro serve para os manter. Os guias aplaudem; alguns habitantes, não. «Por mais que me expliquem, não percebo porque hei de pagar para andar onde o meu avô trabalhou», diz um agricultor. Quem gere os trilhos responde que, sem controlo, acabará por não haver levada nenhuma para visitar.",
       "exercises": [
         {
           "type": "choice",
@@ -777,7 +778,7 @@
         },
         {
           "type": "choice",
-          "prompt": "«Por que hei de pagar» equivale a…",
+          "prompt": "«Porque hei de pagar» equivale a…",
           "options": [
             "Por qué tengo que pagar",
             "Cuándo pagaré",

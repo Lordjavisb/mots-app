@@ -2006,7 +2006,7 @@ const LANG_UI = {
   },
   pt: {
     name: 'Português', glyph: 'ã', rtl: false,
-    btn: { cont: 'Continuar', next: 'Continuar', finish: 'Terminar', check: 'Verificar', start: 'Começar', resume: 'Retomar', caseCont: 'Retomar a investigação', caseStart: 'Começar a investigação', replay: 'Jogar de novo', plan: 'Ver o mapa', repeat: 'Repetir', map: 'Abrir o percurso', result: 'Ver a pontuação' }, roles: { periodista: 'Jornalista', detective: 'Detetive' }, cases: 'casos-pt/index.json', city: 'Lisboa', desk: 'A tua secretária', tint: '#F8EEDC', agency: 'Agência Valadares', paper: 'Gazeta das Colinas', orgs: { periodista: 'Gazeta das Colinas', detective: 'Agência Valadares' },
+    btn: { cont: 'Continuar', next: 'Continuar', finish: 'Terminar', check: 'Verificar', start: 'Começar', resume: 'Retomar', caseCont: 'Retomar a investigação', caseStart: 'Começar a investigação', replay: 'Jogar de novo', plan: 'Ver o mapa', repeat: 'Repetir', map: 'Abrir o percurso', result: 'Ver a pontuação' }, roles: { periodista: 'Jornalista', detective: 'Detetive' }, cases: 'casos-pt/index.json', city: 'Lisboa', desk: 'A tua secretária', tint: '#F8EEDC', agency: 'Escritório Valadares', paper: 'Gazeta das Colinas', orgs: { periodista: 'Gazeta das Colinas', detective: 'Escritório Valadares' },
     doors: { inv: 'A investigação', study: 'A formação', games: 'O vocabulário' },
     inv: { case: 'Caso', carnet: 'Caderno', registre: 'Arquivo', plan: 'Mapa' },
     study: { lessons: 'Percurso', theory: 'Teoria', review: 'Revisões', search: 'Palavras', practice: 'Prática', games: 'Vocabulário', teoria: 'Teoria' },
@@ -2327,7 +2327,7 @@ function drawHome2() {
 const MOVES = {
   fr: { to: 'París', kick: 'Agence Morel · Ascenso', title: 'Una oficina propia en París', txt: 'Simone Morel abre una oficina de la agencia en París y quiere que la dirijas tú. Si cumples los requisitos, puedes aceptar el puesto.' },
   ar: { to: 'Beirut', kick: 'Una propuesta de Rami · Ascenso', title: 'Un despacho propio en Beirut', txt: 'Un antiguo colega de Rami dirige una agencia de investigación en Beirut y busca a alguien para abrir un despacho. Rami te ha recomendado. Si cumples los requisitos, el puesto es tuyo.' },
-  pt: { to: 'Río de Janeiro', kick: 'Agência Valadares · Ascenso', title: 'Una oficina propia en Río de Janeiro', txt: 'Amélia Valadares necesita a alguien al otro lado del Atlántico: hay unos negativos que recoger en Santa Teresa y una agencia por abrir. Si cumples los requisitos, puedes aceptar el puesto.' } };
+  pt: { to: 'Río de Janeiro', kick: 'Escritório Valadares · Ascenso', title: 'Un despacho propio en Río de Janeiro', txt: 'Amélia Valadares necesita a alguien al otro lado del Atlántico: hay unos negativos que recoger en Santa Teresa y un despacho por abrir. Si cumples los requisitos, puedes aceptar el puesto.' } };
 function moveHtml(done, n) {
   const m = MOVES[S.lang]; if (!m || !n) return '';
   /* XP: 5.000, un umbral de constancia (las lecciones dan unos 100 XP cada una; los casos, 50 como mucho) */

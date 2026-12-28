@@ -102,6 +102,9 @@
           "prompt": "Pon la frase en negativo.",
           "source": "Eu sou português.",
           "answer": "Eu não sou português.",
+          "accept": [
+            "não sou português"
+          ],
           "tr": "No soy portugués.",
           "explain": "La negación es una sola palabra, não, delante del verbo."
         },
@@ -457,7 +460,8 @@
           "source": "Eu trabalho ao sábado.",
           "answer": "Nós trabalhamos ao sábado.",
           "accept": [
-            "{nós |}trabalhamos {ao sábado|aos sábados}"
+            "{nós |}trabalhamos {ao sábado|aos sábados}",
+            "trabalhamos ao sábado"
           ],
           "tr": "Trabajamos los sábados.",
           "explain": "Ao sábado (en singular) indica costumbre: los sábados."
@@ -602,7 +606,7 @@
     {
       "id": "l6",
       "title": "Na cidade",
-      "focus": "Ir, a contraída e indicaciones",
+      "focus": "Ir, la «à» y las indicaciones",
       "tags": [
         "conj"
       ],

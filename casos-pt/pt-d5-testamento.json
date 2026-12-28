@@ -5,7 +5,7 @@
   "district": "lapa",
   "role": "detective",
   "title": "O testamento da viscondessa",
-  "premise": "Doña Leopoldina de Sá, vizcondesa de Alvor sin fortuna aparente, muere al caer por la escalera de su palacete de la Lapa. Tres semanas después aparece un codicilo de 1987 que lo deja todo a su ahijado, un anticuario encantador. La criada, que llevaba cuarenta años con ella, se queda en la calle. Es la criada quien llama a la agencia, desde una cabina.",
+  "premise": "Doña Leopoldina de Sá, vizcondesa de Alvor sin fortuna aparente, muere al caer por la escalera de su palacete de la Lapa. Tres semanas después aparece un codicilo de 1987 que lo deja todo a su ahijado, un anticuario encantador. La criada, que llevaba cuarenta años con ella, se queda en la calle. Es la criada quien llama al despacho, desde una cabina.",
   "grammarTags": [
     "registo-formal",
     "ortografia",
@@ -19,7 +19,7 @@
     "s11"
   ],
   "labels": {
-    "kicker": "Agência Valadares, relatório para o tribunal",
+    "kicker": "Escritório Valadares, relatório para o tribunal",
     "headline": "Conclusión del informe",
     "facts": "¿Qué incluyes en el informe?",
     "factsHelp": "Toca para incluir o quitar. Solo lo comprobado y lo que responda a la pregunta del tribunal.",
@@ -72,7 +72,7 @@
   "scenes": [
     {
       "id": "s1",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "dialogue",
       "art": "lx-agencia",
       "intro": "Lunes, lluvia. Elvira Fontes no quiere quitarse el abrigo. Trae una lata de galletas atada con una cinta.",
@@ -154,7 +154,7 @@
         },
         {
           "ask": "Como sabe que ela escreveu o codicilo em 1987?",
-          "answer": "Pela data, ora essa. E pela letra. Conheço-lhe a letra melhor do que a minha.",
+          "answer": "Pela data, ora essa. E pela máquina: aquele «e» torto é inconfundível.",
           "clue": "data"
         }
       ],
@@ -278,7 +278,7 @@
     },
     {
       "id": "s3",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "document",
       "art": "lx-agencia",
       "intro": "Amélia pone bajo la lámpara una copia del codicilo y una carta auténtica, sacada de la lata de galletas. Las dos llevan fecha de marzo de 1987 y las dos están escritas a máquina.",
@@ -341,7 +341,7 @@
         "answer": "O que é que a viscondessa queria alterar no testamento?",
         "reply": {
           "who": "abrantes",
-          "fr": "Desejava legar o palacete à criada, com a obrigação de cuidar do gato. O testamento em vigor, de 2003, deixa-o ao sobrinho Lourenço. O afilhado não figura em lado nenhum. Nunca figurou."
+          "fr": "Desejava legar o palacete à criada, com a obrigação de cuidar do gato. O testamento em vigor, de 1979, deixa-o ao sobrinho Lourenço. O afilhado não figura em lado nenhum. Nunca figurou."
         },
         "wrong": [
           {
@@ -350,13 +350,13 @@
           }
         ],
         "hint": "«O que é que» + sujeto + verbo.",
-        "explain": "Preguntar por el qué obtiene un hecho; preguntar por el porqué, el secreto profesional. El testamento vigente es de 2003, y Bernardo no aparece.",
+        "explain": "Preguntar por el qué obtiene un hecho; preguntar por el porqué, el secreto profesional. El testamento vigente es de 1979, y Bernardo no aparece. Un codicilo posterior, de 1987, sí podría cambiarlo.",
         "onFail": "El notario abre un ojo. Reformulas para pedirle un hecho, no una razón.",
         "confused": "Desculpe? Não percebi a pergunta.",
         "tags": [
           "perguntas"
         ],
-        "clue": "testamento-2003",
+        "clue": "testamento-1979",
         "next": "s5"
       }
     },
@@ -390,7 +390,7 @@
     },
     {
       "id": "s6",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "document",
       "art": "lx-agencia",
       "intro": "Bernardo ha entregado, muy amable, su coartada: el programa de la feria y una factura de hotel. Amélia ha pedido algo menos amable: el registro de peajes.",
@@ -461,6 +461,10 @@
           "ask": "Tem aqui a máquina de escrever dela?",
           "answer": "Está no sótão, com a fita seca há vinte anos. O menino Bernardo pediu-ma emprestada em setembro.",
           "clue": "maquina"
+        },
+        {
+          "ask": "Ouviu alguma coisa na terça à noite?",
+          "answer": "Não estava cá. À terça durmo em casa da minha irmã. E a senhora tirava o aparelho dos ouvidos para dormir."
         }
       ],
       "minQuestions": 2,
@@ -488,7 +492,7 @@
     },
     {
       "id": "s8",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "Cuatro casillas. El gato, que Elvira ha dejado «só por hoje», se ha dormido encima de la tiza.",
@@ -509,7 +513,7 @@
             "label": "Quando foi escrito?",
             "options": [
               "Em 1987",
-              "Em 2003",
+              "Em 1979",
               "Depois do acordo ortográfico"
             ],
             "answer": "Depois do acordo ortográfico"
@@ -534,7 +538,7 @@
           }
         ],
         "hint": "Cuenta los días desde la llamada al notario. Y cuenta las letras.",
-        "explain": "Bernardo necesitaba que muriera antes del jueves: el nuevo testamento habría dejado sin sentido cualquier codicilo antiguo. Preparó la escalera el martes por la noche y esperó en Oporto a que ella bajara a dar de comer al gato.",
+        "explain": "Bernardo necesitaba que muriera antes del jueves: un testamento nuevo habría dejado sin valor cualquier codicilo antiguo. Preparó la escalera el martes por la noche y esperó en Oporto a que ella bajara a dar de comer al gato.",
         "onFail": "El gato abre un ojo. Amélia corrige sin despertarlo del todo.",
         "tags": [
           "deducao"
@@ -544,7 +548,7 @@
     },
     {
       "id": "s8p",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "«A falsificação está provada», dice Amélia. «A escada, ainda não.»",
@@ -562,7 +566,7 @@
           "ortografia",
           "data",
           "rotina",
-          "testamento-2003"
+          "testamento-1979"
         ],
         "hint": "Una pista viene de una máquina; la otra, de un sobrino con mala conciencia.",
         "explain": "Los peajes lo sitúan en Lisboa; Lourenço vio el coche y oyó el martillo. La ortografía prueba que el codicilo es falso, pero no quién aflojó la varilla.",
@@ -586,7 +590,7 @@
       "lines": [
         {
           "who": "bernardo",
-          "fr": "Isto é um formalismo, suponho. A letra é dela, a assinatura é dela, a máquina é dela."
+          "fr": "Isto é um formalismo, suponho. A máquina é dela, a assinatura é dela, o estilo é dela."
         },
         {
           "who": "abrantes",
@@ -639,7 +643,7 @@
     },
     {
       "id": "s10",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "El informe irá al tribunal. Amélia ha sacado el diccionario bueno.",
@@ -667,7 +671,7 @@
     },
     {
       "id": "s11",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "La última frase del informe, en estilo indirecto.",
@@ -699,7 +703,7 @@
     },
     {
       "id": "s12",
-      "place": "Agência Valadares, 22 h",
+      "place": "Escritório Valadares, 22 h",
       "kind": "article",
       "art": "lx-agencia",
       "intro": "Queda decidir qué entra. El gato sigue aquí.",
@@ -776,9 +780,9 @@
       "fr": "O codicilo usa uma ortografia posterior a 1987.",
       "es": "El codicilo usa una ortografía posterior a 1987."
     },
-    "testamento-2003": {
-      "fr": "O testamento em vigor é de 2003 e não menciona o Bernardo.",
-      "es": "El testamento vigente es de 2003 y no menciona a Bernardo."
+    "testamento-1979": {
+      "fr": "O testamento em vigor é de 1979 e não menciona o Bernardo.",
+      "es": "El testamento vigente es de 1979 y no menciona a Bernardo."
     },
     "martelo": {
       "fr": "Na véspera da queda, o Lourenço viu o carro do Bernardo e ouviu-o martelar.",
@@ -814,7 +818,7 @@
     }
   },
   "ending": {
-    "base": "El tribunal anula el codicilo. Lourenço hereda la casa, las goteras y a Elvira, que le presenta una lista de condiciones escrita a mano. Él firma sin leerla. El gato se queda en la agencia.",
+    "base": "El tribunal anula el codicilo. Lourenço hereda la casa, las goteras y a Elvira, que le presenta una lista de condiciones escrita a mano. Él firma sin leerla. El gato se queda en el despacho.",
     "discreet": "No mencionaste que Lourenço había ido a pedir dinero: declaró él mismo ante el juez, sobrio y con la corbata torcida.",
     "indiscreet": "El abogado de Bernardo usa tu frase sobre Lourenço para sembrar dudas durante dos meses. Elvira tiene que contar en público, tres veces, lo que gastaba el sobrino.",
     "rumour": "Acusaste al notario sin pruebas. El Dr. Abrantes te manda una carta de once páginas, en ortografía de 1945, sin una sola falta.",

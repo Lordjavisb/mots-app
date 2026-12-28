@@ -5,7 +5,7 @@
   "district": "chiado",
   "role": "detective",
   "title": "O hóspede do quarto 23",
-  "premise": "Tus reportajes han llamado la atención de Amélia Valadares, que dirige una agencia de detectives encima de una sastrería. Sin dejar la Gazeta, empiezas a trabajar para ella. Primer encargo: en un hotel del Chiado ha muerto Edmund Hale, coleccionista inglés de mapas antiguos. El médico ha firmado «paro cardíaco». La aseguradora no lo ve tan claro, y paga por una segunda opinión.",
+  "premise": "Tus reportajes han llamado la atención de Amélia Valadares, que dirige un despacho de detectives encima de una sastrería. Sin dejar la Gazeta, empiezas a trabajar para ella. Primer encargo: en un hotel del Chiado ha muerto Edmund Hale, coleccionista inglés de mapas antiguos. El médico ha firmado «paro cardíaco». La aseguradora no lo ve tan claro, y paga por una segunda opinión.",
   "grammarTags": [
     "perguntas",
     "perfeito",
@@ -20,7 +20,7 @@
     "s11"
   ],
   "labels": {
-    "kicker": "Agência Valadares, relatório para a seguradora",
+    "kicker": "Escritório Valadares, relatório para a seguradora",
     "headline": "Conclusión del informe",
     "facts": "¿Qué incluyes en el informe para la aseguradora?",
     "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
@@ -31,7 +31,7 @@
   "characters": {
     "amelia": {
       "name": "Amélia Valadares",
-      "role": "Directora de la Agência Valadares",
+      "role": "Directora del Escritório Valadares",
       "register": "tu",
       "voice": {
         "rate": 1.0,
@@ -73,13 +73,13 @@
   "scenes": [
     {
       "id": "s1",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "dialogue",
       "art": "lx-agencia",
       "intro": "Lunes, 9:15. Tres despachos con suelo que cruje y una placa de latón en la puerta. Amélia no te ofrece asiento: te ofrece un expediente.",
       "chapter": {
         "title": "Dia 1 · Segunda-feira",
-        "text": "Tu primer día en la agencia."
+        "text": "Tu primer día en el despacho."
       },
       "lines": [
         {
@@ -391,7 +391,7 @@
     },
     {
       "id": "s5",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "document",
       "art": "lx-agencia",
       "intro": "El hotel ha mandado el registro de tarjetas. Amélia lo pone al lado de la declaración de Laura Penn.",
@@ -493,7 +493,7 @@
       "place": "A tua casa, 23 h 05",
       "kind": "task",
       "art": "lx-noite",
-      "intro": "Un mensaje de voz de Laura Penn. Al fondo se oye una máquina de aeropuerto.",
+      "intro": "Un mensaje de voz de Laura Penn. Al fondo se oye el ascensor del hotel.",
       "voicemail": {
         "who": "laura",
         "time": "Terça-feira, 22 h 58",
@@ -518,7 +518,7 @@
     },
     {
       "id": "s8",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "Amélia limpia la pizarra con la manga. «Quatro perguntas. Se falhares uma, prendem a pessoa errada.»",
@@ -568,7 +568,7 @@
           }
         ],
         "hint": "El laboratorio habla de tres días sin tratamiento. Cuenta hacia atrás desde el viernes.",
-        "explain": "Tres días antes del viernes es el martes: Hale cenó en casa de Gustavo y dejó allí el abrigo, con la caja en el bolsillo. Gustavo toma la misma medicina. El viernes solo fue a llevarse el mapa.",
+        "explain": "Tres días antes del viernes es el martes: Hale cenó en casa de Gustavo y dejó allí el abrigo, con la caja en el bolsillo. Gustavo toma la misma medicina. El viernes solo volvió a por el mapa.",
         "onFail": "Amélia corrige sin enfadarse. «Conta os dias. É sempre uma questão de contar.»",
         "tags": [
           "deducao"
@@ -578,7 +578,7 @@
     },
     {
       "id": "s8p",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "«Bonito», dice Amélia. «Agora prova-mo.»",
@@ -637,7 +637,7 @@
         "answer": "Quando trocou os comprimidos do senhor Hale?",
         "reply": {
           "who": "gustavo",
-          "fr": "… O casaco ficou na cadeira a noite inteira. Eu nem sequer tive de o procurar. Trinta anos a vender-lhe papel velho, e ia arruinar-me por uma questão de honra."
+          "fr": "… O casaco ficou na cadeira a noite inteira. Eu nem sequer tive de o procurar. Trinta anos a vender-lhe papel velho, e ia arruinar-me por uma questão de honra. O mapa? Deu-mo ele na sexta, tirou-o do cofre à minha frente: queria que fosse eu a contar a verdade ao museu."
         },
         "wrong": [
           {
@@ -662,7 +662,7 @@
     },
     {
       "id": "s10",
-      "place": "Agência Valadares, 20 h",
+      "place": "Escritório Valadares, 20 h",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "El informe. Empiezas por lo esencial, en orden.",
@@ -689,7 +689,7 @@
     },
     {
       "id": "s11",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "Y la cita, en estilo indirecto.",
@@ -721,7 +721,7 @@
     },
     {
       "id": "s12",
-      "place": "Agência Valadares, 21 h",
+      "place": "Escritório Valadares, 21 h",
       "kind": "article",
       "art": "lx-agencia",
       "intro": "El informe lo leerán la aseguradora y la policía. Decide qué entra.",

@@ -41,7 +41,7 @@
         },
         {
           "type": "choice",
-          "sentence": "Esteve fechado ___ dois meses, durante as obras.",
+          "sentence": "O museu esteve fechado ___ dois meses inteiros.",
           "options": [
             "durante",
             "desde",
@@ -49,7 +49,7 @@
             "daqui a"
           ],
           "answer": "durante",
-          "tr": "Estuvo cerrado durante dos meses, durante las obras.",
+          "tr": "El museo estuvo cerrado durante dos meses enteros.",
           "explain": "Duración ya terminada: durante."
         },
         {
@@ -108,10 +108,10 @@
           "prompt": "Estudio portugués desde hace un año.",
           "answer": "Estudo português há um ano.",
           "accept": [
-            "{eu |}estudo português há um ano",
-            "{eu |}{estou a estudar|ando a estudar} português há um ano"
+            "{eu |}{estudo|estou a estudar|ando a estudar} português {desde |}há um ano",
+            "há um ano que {estudo|estou a estudar} português"
           ],
-          "explain": "No se dice «desde há» en la lengua corriente cuidada: basta há."
+          "explain": "También existe «desde há», pero basta con há."
         },
         {
           "type": "reformulate",
@@ -597,7 +597,7 @@
               "más vale"
             ],
             [
-              "por que não…?",
+              "porque não…?",
               "¿por qué no…?"
             ]
           ]

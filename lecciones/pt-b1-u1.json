@@ -18,15 +18,15 @@
       "exercises": [
         {
           "type": "choice",
-          "sentence": "___ quando saímos de casa.",
+          "sentence": "___ muito quando ontem saímos de casa.",
           "options": [
             "Chovia",
-            "Choveu",
             "Chove",
-            "Choverá"
+            "Choverá",
+            "Chova"
           ],
           "answer": "Chovia",
-          "tr": "Llovía cuando salimos de casa.",
+          "tr": "Llovía mucho cuando ayer salimos de casa.",
           "explain": "Situación de fondo: imperfecto."
         },
         {
@@ -42,15 +42,15 @@
         },
         {
           "type": "choice",
-          "sentence": "___ da notícia pelo jornal.",
+          "sentence": "Só ontem é que eu ___ da notícia.",
           "options": [
-            "Soube",
-            "Sabia",
-            "Sei",
-            "Saberei"
+            "soube",
+            "sabia",
+            "sei",
+            "saberei"
           ],
-          "answer": "Soube",
-          "tr": "Me enteré de la noticia por el periódico.",
+          "answer": "soube",
+          "tr": "No me enteré de la noticia hasta ayer.",
           "explain": "Saber en perfeito = enterarse."
         },
         {
@@ -58,7 +58,7 @@
           "sentence": "Quando era estudante, ___ num quarto alugado.",
           "options": [
             "vivia",
-            "vivi",
+            "viverei",
             "viveria",
             "vivo"
           ],
@@ -702,6 +702,9 @@
           "prompt": "Pon la frase en negativo.",
           "source": "Ele entregou-lhe a carta.",
           "answer": "Ele não lhe entregou a carta.",
+          "accept": [
+            "não lhe entregou a carta"
+          ],
           "tr": "No le entregó la carta.",
           "explain": "Não atrae el pronombre."
         },

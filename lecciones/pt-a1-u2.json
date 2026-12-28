@@ -127,7 +127,7 @@
       "id": "l2",
       "title": "Gostar de",
       "focus": "Gustos y aficiones",
-      "intro": "Gostar siempre lleva de y concuerda con la persona: eu gosto de música, tu gostas de música. De se une al artículo: de + o = do, de + a = da, de + os = dos, de + as = das. Tocar un instrumento: tocar guitarra. Jugar a algo: jogar futebol, sin preposición.",
+      "intro": "Gostar siempre lleva de y concuerda con la persona: eu gosto de música, tu gostas de música. De se une al artículo: de + o = do, de + a = da, de + os = dos, de + as = das. Tocar un instrumento: tocar guitarra. Jugar a un deporte: jogar futebol o jogar à bola.",
       "exercises": [
         {
           "type": "choice",
@@ -208,7 +208,8 @@
           "source": "Você gosta de ler?",
           "answer": "Tu gostas de ler?",
           "accept": [
-            "{tu |}gostas de ler"
+            "{tu |}gostas de ler",
+            "gostas de ler"
           ],
           "tr": "¿Te gusta leer?",
           "explain": "En Portugal tu es la forma entre amigos; você puede sonar distante."
@@ -457,6 +458,9 @@
           "prompt": "Pon la frase en negativo.",
           "source": "Eu bebo vinho.",
           "answer": "Eu não bebo vinho.",
+          "accept": [
+            "não bebo vinho"
+          ],
           "tr": "No bebo vino.",
           "explain": "Não + verbo."
         },

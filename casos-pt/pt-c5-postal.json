@@ -19,7 +19,7 @@
     "s11"
   ],
   "labels": {
-    "kicker": "Agência Valadares e Gazeta das Colinas",
+    "kicker": "Escritório Valadares e Gazeta das Colinas",
     "headline": "Conclusión del informe",
     "facts": "¿Qué frases se publican?",
     "factsHelp": "Toca para incluir o quitar. Hay un hombre vivo que ha pagado por seguir muerto.",
@@ -62,7 +62,7 @@
   "scenes": [
     {
       "id": "s1",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "document",
       "art": "lx-agencia",
       "intro": "Una carta con membrete, papel grueso y tres firmas. Amélia la ha leído dos veces y la sostiene por una esquina.",
@@ -107,7 +107,7 @@
       "place": "Gabinete do diretor da Gazeta",
       "kind": "dialogue",
       "art": "lx-gabinete",
-      "intro": "Henrique Sarmento dirige el diario desde hace treinta y ocho años. Cierra la puerta, baja la persiana y no se sienta.",
+      "intro": "Henrique Sarmento dirige el diario desde hace treinta y seis años. Cierra la puerta, baja la persiana y no se sienta.",
       "lines": [
         {
           "who": "henrique",
@@ -449,7 +449,7 @@
     },
     {
       "id": "s7",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "Amélia no toca la pizarra. Te da la tiza a ti.",
@@ -498,7 +498,7 @@
             "answer": "No Rio de Janeiro"
           }
         ],
-        "hint": "Un director no confunde dieciséis centímetros. Piensa a quién protegía.",
+        "hint": "Un amigo no confunde dieciséis centímetros. Piensa a quién protegía.",
         "explain": "Mataron a Vítor creyendo que era Baltazar: llevaba su abrigo. Henrique lo reconoció «mal» a propósito: mientras creyeran muerto a Baltazar, no lo buscarían.",
         "onFail": "Amélia borra una casilla con el dorso de la mano y te devuelve la tiza: «Pensa em quem ganhava com a mentira.»",
         "tags": [
@@ -509,7 +509,7 @@
     },
     {
       "id": "s7p",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "«Acusas o diretor de um jornal de ter enterrado o homem errado», dice Amélia. «Com quê?»",
@@ -596,7 +596,7 @@
       "intro": "La quinta postal no estaba escondida. Henrique la guardaba en su cartera desde hacía un mes. Un cerro redondo, una bahía, un tranvía amarillo sobre un acueducto blanco.",
       "doc": {
         "type": "Postal do Rio de Janeiro",
-        "text": "Caro Henrique:\nQuando leres isto, já terei feito setenta e sete anos. Os Avelar envelheceram; eu também, mas com melhor vista.\nEm Santa Teresa chamam-me Vítor. Foi o único modo que encontrei de o manter vivo.\nTenho os negativos todos: os painéis verdadeiros, as matrículas dos camiões, a assinatura do velho. Se alguém tiver coragem de os vir buscar, que venha. Eu faço o café.\nQue ponham o nome dele na pedra. O meu, deixem-no cair.\nB."
+        "text": "Caro Henrique:\nQuando leres isto, já terei feito setenta e sete anos. Os Avelar envelheceram; eu também, mas com melhor vista.\nEm Santa Teresa chamam-me Vítor. Foi o único modo que encontrei de o manter vivo.\nTenho os negativos todos: mais de cem painéis verdadeiros, as matrículas dos camiões, a assinatura do velho. Se alguém tiver coragem de os vir buscar, que venha. Eu faço o café.\nQue ponham o nome dele na pedra. O meu, deixem-no cair.\nB."
       },
       "highlights": [
         {
@@ -628,7 +628,7 @@
     },
     {
       "id": "s10",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "Hay que escribirlo. Leonor espera en la redacción con la portada en blanco; Amélia, aquí, con el teléfono de la fiscalía.",
@@ -660,19 +660,19 @@
     },
     {
       "id": "s11",
-      "place": "Agência Valadares",
+      "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
       "intro": "Una frase no está probada todavía y no puede sonar como si lo estuviera.",
       "gate": {
         "type": "gap",
         "prompt": "Marca que la información no está confirmada.",
-        "sentence": "Segundo os negativos, a empresa ___ vendido no estrangeiro mais de cem painéis.",
+        "sentence": "Segundo a carta, a empresa ___ vendido no estrangeiro mais de cem painéis.",
         "answer": "terá",
-        "tr": "Según los negativos, la empresa habría vendido en el extranjero más de cien paneles.",
+        "tr": "Según la carta, la empresa habría vendido en el extranjero más de cien paneles.",
         "hint": "La prensa portuguesa usa un futuro donde el español usa un condicional.",
         "explain": "«Terá vendido»: futuro composto de rumor. Atribuye el dato a la fuente sin darlo por cierto.",
-        "onFail": "Amélia rodea el verbo: «Ainda não os vimos. Terá. Ter-á. Terá vendido.»",
+        "onFail": "Amélia rodea el verbo: «Ainda não vimos os negativos. Terá. Ter-á. Terá vendido.»",
         "tags": [
           "rumor"
         ],
@@ -691,7 +691,7 @@
       "place": "A redação da Gazeta, 2 h",
       "kind": "article",
       "art": "lx-redacao",
-      "intro": "Por primera vez, el informe de la agencia y la portada del diario son el mismo texto. Decide qué entra.",
+      "intro": "Por primera vez, el informe del despacho y la portada del diario son el mismo texto. Decide qué entra.",
       "headline": {
         "answer": "O homem enterrado nos Prazeres não é Baltazar Pinho",
         "tiles": [
