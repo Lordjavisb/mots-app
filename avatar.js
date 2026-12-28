@@ -223,7 +223,7 @@ function avMenu() {
       <li><button type="button" class="set-item" data-avact="logros"><b>Logros</b><small>${ach}</small></button></li>
       <li class="set-item set-row"><label for="setGoal"><b>Meta diaria</b><small>XP que quieres sumar cada día</small></label>
         <select id="setGoal">${GOALS.map(g => `<option value="${g}"${g === goalOf(P) ? ' selected' : ''}>${g} XP</option>`).join('')}</select></li>
-      <li><button type="button" class="set-item" data-avact="words"><b>Mi libreta de palabras</b><small>Tus palabras guardadas de todos los idiomas</small></button></li>
+      <li><button type="button" class="set-item" data-avact="words"><b>Vocabulario</b><small>Tus palabras guardadas de todos los idiomas</small></button></li>
     </ul>
     <h3 class="kicker set-h">Ajustes</h3>
     <ul class="set-list">

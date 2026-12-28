@@ -45,7 +45,7 @@ function renderLangs() {
         <span class="p-pin" aria-hidden="true"></span><span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"></span>
         <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span><span class="apunte${i % 2 ? ' izq' : ''}${apunteNuevo(code) ? ' nuevo' : ''}" id="ap-${code}" data-apunte="${code}">${apunteHtml(code)}</span></button>`;
       }).join('')}
-      <button type="button" class="libreta" data-pick="words" style="${mesaU(246, 668, 1)};--r:-4deg;z-index:9" aria-label="Mi libreta de palabras"><span class="l-hojas"></span><span class="l-tapa"><span>Mi<br>libreta</span></span></button>
+      <button type="button" class="libreta" data-pick="words" style="${mesaU(246, 668, 1)};--r:-4deg;z-index:9" aria-label="Vocabulario: tus palabras guardadas"><span class="l-hojas"></span><span class="l-tapa"><span>Vocabulario</span></span></button>
       <h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button>
     </div></div>`;

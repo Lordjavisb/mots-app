@@ -44,7 +44,7 @@ body[data-view=langs] .app{padding:0;max-width:none;min-height:0}
 .l-tapa{transform-origin:0 50%;transform-style:preserve-3d;background:linear-gradient(90deg,rgba(255,255,255,.10) 0,transparent 5%,rgba(0,0,0,.28) 7%,transparent 9.5%),linear-gradient(150deg,#2B3A56,#1B2539)}
 .l-tapa::after{content:'';position:absolute;right:13%;top:0;bottom:0;width:4.5%;background:linear-gradient(90deg,#D9B51E,#F4DB3A 40%,#E3C127);box-shadow:0 0 3px rgba(0,0,0,.35)}
 .mesa .rip{display:none}
-.l-tapa span{backface-visibility:hidden;position:absolute;left:15%;right:24%;top:11%;text-align:left;color:#fff;font:600 calc(21 * var(--u))/1.12 'Archivo',sans-serif;letter-spacing:-.01em}
+.l-tapa span{backface-visibility:hidden;position:absolute;left:14%;top:11%;text-align:left;color:#fff;font:600 calc(17 * var(--u))/1.12 'Archivo',sans-serif;letter-spacing:-.01em}
 /* Viaje: la cámara entra en la postal o en la libreta */
 .viaje{position:fixed;inset:0;z-index:300;overflow:hidden;touch-action:none}
 .viaje .v-foto{position:absolute;left:50%;top:50%;will-change:transform,opacity}
@@ -99,3 +99,15 @@ body[data-view=list] .modebar .home-link{margin-left:26px}
 @keyframes escribir{from{clip-path:inset(-10% 100% -10% -5%)}to{clip-path:inset(-10% -20% -10% -5%)}}
 @media (prefers-reduced-motion:reduce){.apunte.nuevo{animation:none}}
 html.no-anim .apunte.nuevo{animation:none}
+#view-list .lib-auto{padding-top:32px}
+#view-list .lib-auto p{margin:0;font:500 17px/32px 'Newsreader',Georgia,serif}
+#view-list .lib-auto div{display:flex;gap:22px;height:32px;align-items:center}
+#view-list .lib-auto .btn-link{min-height:44px;padding:0}
+/* Palabras del caso, al terminarlo */
+.cv-list{list-style:none;margin:8px 0 0;padding:0}
+.cv{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 2px;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--ink);text-align:left;font:15px/1.3 'Archivo',sans-serif;cursor:pointer}
+.cv-t{flex:1 1 45%;font:600 18px/1.25 'Newsreader',Georgia,serif}
+.cv-t[lang=ar]{font:700 20px/1.4 'Amiri',serif;text-align:left}
+.cv-g{flex:1 1 45%;color:var(--muted)}
+.cv i{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font:600 16px/1 'Archivo',sans-serif}
+.cv[aria-pressed=true] i{background:var(--accent);color:#fff}

@@ -1150,8 +1150,8 @@ html{touch-action:pan-x pan-y}
   </section>
 
   <section id="view-list" class="hidden" aria-label="Mi vocabulario">
-    <h2 style="margin-top:16px">Mi libreta</h2>
-    <div class="seg list-seg" role="group" aria-label="Idioma de la libreta">
+    <h2 style="margin-top:16px">Vocabulario</h2>
+    <div class="seg list-seg" role="group" aria-label="Idioma del vocabulario">
       <button type="button" data-lang="fr" aria-pressed="true" lang="fr">Français <small class="seg-n" id="libNfr"></small></button>
       <button type="button" data-lang="ar" class="ar" aria-pressed="false" dir="ltr"><span lang="ar" dir="rtl">العربية</span><small class="seg-n" id="libNar"></small></button>
       <button type="button" data-lang="pt" aria-pressed="false" lang="pt">Português <small class="seg-n" id="libNpt"></small></button>
@@ -1233,7 +1233,7 @@ html{touch-action:pan-x pan-y}
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Elige un idioma</b><p>Cada uno tiene su ciudad y su despacho. Puedes llevar varios a la vez.</p></div></li>
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span><div><b>Fórmate</b><p>Lecciones de pocos minutos, desde cero hasta C1. En árabe se empieza por el alfabeto. Además tienes práctica de gramática, juegos de vocabulario y teoría.</p></div></li>
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><div><b>Investiga</b><p>Cada barrio del plano guarda un caso. Hasta A2 trabajas como periodista; desde B1 también como detective. Registra lugares, habla con testigos y anota pistas. Los casos de B1 en adelante se abren con 3 estrellas en las lecciones de su nivel.</p></div></li>
-    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><div><b>Guarda palabras</b><p>Las que quieras recordar van a tu libreta, que te dice cada día cuáles toca repasar.</p></div></li>
+    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><div><b>Guarda palabras</b><p>Las que quieras recordar van a tu vocabulario, que te dice cada día cuáles toca repasar.</p></div></li>
   </ol>
   <h3 class="ab-h">Trucos</h3>
   <ul class="ab-tips">
@@ -1705,7 +1705,7 @@ function saveWordHtml(term, gloss) {
   const has = x => S.saved[dl()].has(keyOf(x, gloss));
   const key = hasAr(term) && !has(term) && has(arPlain(term)) ? arPlain(term) : term;
   const on = has(key);
-  return `<button type="button" class="save-word" data-term="${esc(key)}" data-gloss="${esc(gloss)}" aria-pressed="${on}" aria-label="${on ? 'Quitar de mi lista' : 'Guardar en mi lista'}: ${esc(key)}, ${esc(gloss)}">${on ? '✓ Guardada' : '+ Guardar'}</button>`;
+  return `<button type="button" class="save-word" data-term="${esc(key)}" data-gloss="${esc(gloss)}" aria-pressed="${on}" aria-label="${on ? 'Quitar de mi vocabulario' : 'Guardar en mi vocabulario'}: ${esc(key)}, ${esc(gloss)}">${on ? '✓ Guardada' : '+ Guardar'}</button>`;
 }
 /* Cabecera de un resultado: sentido, palabra con su pronunciación y botón de guardar */
 function headHtml({ kicker, term, lang, sub, gloss, go }) {
@@ -1845,7 +1845,9 @@ async function renderList() {
       <div class="lib-bar" aria-hidden="true"><i class="s2" style="width:${pct(st[2])}%"></i><i class="s1" style="width:${pct(st[1])}%"></i><i class="s0" style="width:${pct(st[0])}%"></i></div>
       <p class="lib-legend"><span><i class="s2"></i>${st[2]} aprendidas</span><span><i class="s1"></i>${st[1]} en camino</span><span><i class="s0"></i>${st[0]} nuevas</span></p>
       <div class="lib-acts"><button type="button" class="btn-primary" data-libact="review">${due ? `Repasar ${due}` : 'Repasar igualmente'}</button><button type="button" class="btn-ghost" data-libact="play">Jugar con ellas</button></div>
-    </div>` : `<div class="lib-card lib-empty"><p><b>Tu libreta está vacía.</b></p><p class="sub">Toca cualquier palabra en una lección, una lectura o un caso y pulsa «Guardar». También puedes buscarla aquí abajo, en el diccionario.</p></div>`;
+    </div>` : `<div class="lib-card lib-empty"><p><b>Aún no has guardado palabras.</b></p><p class="sub">Toca cualquier palabra en una lección, una lectura o un caso y pulsa «Guardar». También puedes buscarla aquí abajo, en el diccionario.</p></div>`;
+  const auto = autoWords(all).length;
+  if (auto) $('#libSum').insertAdjacentHTML('beforeend', `<div class="lib-auto"><p>${auto === 1 ? 'Hay 1 palabra que guardó' : `Hay ${auto} palabras que guardó`} la app al resolver casos y que nunca has repasado.</p><div><button type="button" class="btn-link" data-libact="autodel">${auto === 1 ? 'Quitarla' : 'Quitarlas'}</button><button type="button" class="btn-link" data-libact="autokeep">${auto === 1 ? 'Conservarla' : 'Conservarlas'}</button></div></div>`);
   const when = r => { const d = Math.floor((Date.now() - r.savedAt) / 864e5); return d < 1 ? 'Hoy' : d < 7 ? 'Esta semana' : d < 31 ? 'Este mes' : 'Antes'; };
   let html = '', grp = '';
   for (const r of rows) {
@@ -1864,7 +1866,7 @@ async function renderList() {
         </button>
       </li>`;
   }
-  if (all.length && !rows.length) html = `<li class="lib-none">No la tienes en tu libreta.</li>`;
+  if (all.length && !rows.length) html = `<li class="lib-none">No la tienes guardada.</li>`;
   const q = $('#filterList').value.trim();
   if (q) html += `<li class="lib-dict"><button type="button" class="btn-ghost" data-libdict>Buscar «<span dir="auto">${esc(q)}</span>» en el diccionario</button></li>`;
   $('#wordList').innerHTML = html;
@@ -2124,7 +2126,7 @@ function renderNav() {
     box.innerHTML = ['lessons', 'practice', 'games', 'teoria'].map(v => navBtn(v, ui().study[v], `data-nav="${v}"`, cur === v)).join('');
   } else box.innerHTML = '';
   const mav = $('#modeAv'); if (mav && typeof avBtnHtml === 'function' && !mav.firstChild) mav.innerHTML = avBtnHtml(46);
-  $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mi libreta' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
+  $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Vocabulario' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
   document.querySelectorAll('[data-title]').forEach(h => {
     const k = h.dataset.title;
     const t = k === 'cases' ? ui().inv[C.tab] : ui().study[k];
@@ -2241,7 +2243,7 @@ function gamesFolderHtml() {
       </div>
       <div class="folder-body${firstActive ? ' first-active' : ''}" role="tabpanel">
         <div class="gm-grid">${rest.map(k => `<button type="button" class="btn-ghost" data-home="game" data-gm="${k}">${esc(GAME_DEFS[k].name)}</button>`).join('')}</div>
-        <button type="button" class="btn-ghost gm-mine" data-home="gamemine">${ICON.games}<span>Con las palabras de tu libreta</span></button>
+        <button type="button" class="btn-ghost gm-mine" data-home="gamemine">${ICON.games}<span>Con tus palabras guardadas</span></button>
         <p class="folder-meta">Hoy: ${n} de ${typeof GAME_XP_DAY !== 'undefined' ? GAME_XP_DAY : 60} XP de juegos.</p>
       </div>
     </div>`;
@@ -2769,13 +2771,22 @@ $('#wordList').addEventListener('click', async e => {
   S.saved[lang].delete(id);
   updateCount();
   renderList();
-  if (rec) showToast(`«${rec.term}» quitada de tu libreta.`, 'Deshacer', async () => { await dbPut(store, rec); S.saved[lang].add(rec.term); updateCount(); if (S.view === 'list') renderList(); }, 4000);
+  if (rec) showToast(`«${rec.term}» quitada de tu vocabulario.`, 'Deshacer', async () => { await dbPut(store, rec); S.saved[lang].add(rec.id); updateCount(); if (S.view === 'list') renderList(); }, 4000);
 });
 $('#libSum').addEventListener('click', e => {
   const b = e.target.closest('[data-libact]'); if (!b) return;
   if (b.dataset.libact === 'play') { openGames('mine'); return; }
+  if (b.dataset.libact === 'autodel' || b.dataset.libact === 'autokeep') { autoWordsDo(b.dataset.libact === 'autodel'); return; }
   const from = S.listRoot ? 'words' : 'list'; setView('review'); S.reviewFrom = from;
 });
+async function autoWordsDo(del) {
+  const lang = S.lang, store = LANGS[lang].store, rows = autoWords(await dbAll(store));
+  const back = async (src) => { for (const r of rows) { await dbPut(store, { ...r, source: src }); S.saved[lang].add(r.id); } };
+  if (del) for (const r of rows) { await dbDel(store, r.id); S.saved[lang].delete(r.id); }
+  else await back('fin');
+  updateCount(); renderList();
+  if (del) showToast(rows.length === 1 ? '1 palabra quitada.' : `${rows.length} palabras quitadas.`, 'Deshacer', async () => { await back('caso'); updateCount(); if (S.view === 'list') renderList(); }, 7000);
+}
 $('#openList').addEventListener('click', () => setView('list'));
 $('#reviewBox').addEventListener('click', e => {
   const b = e.target.closest('[data-action]');
@@ -4811,28 +4822,35 @@ function finishCase() {
   if (!rumour) for (const who of rw.tutoiement || []) s.tu[who] = true;
   if (rw.notebookPage) s.notebook[rw.notebookPage.id] = { case: C.cur, intro: rw.notebookPage.intro, text: rw.notebookPage.text };
   saveCases(s);
-  C.vocabAdded = null;
   C.phase = 'end';
-  addCaseVocab(rw.vocab || []);
   renderCases();
   window.scrollTo(0, 0);
 }
-async function addCaseVocab(pairs) {
-  let n = 0;
-  try {
-    for (const [term, gloss] of pairs) {
-      const id = keyOf(term, gloss);
-      if (S.saved[cl()].has(id)) continue;
-      await dbPut(LANGS[cl()].store, { id, term, gloss, savedAt: Date.now(), reviews: 0, known: 0, source: 'caso' });
-      S.saved[cl()].add(id);
-      n++;
-    }
-  } catch (e) { /* sin IndexedDB: el caso cuenta igualmente */ }
-  C.vocabAdded = n;
-  updateCount();
-  if (C.phase === 'end') { const el = $('#caseVocab'); if (el) el.textContent = vocabLine(); }
+/* Palabras del caso: se ofrecen al terminar y solo se guardan las que elija el jugador */
+function caseVocabHtml() {
+  const v = ((curCase() || {}).rewards || {}).vocab || [], rtl = LANGS[cl()].rtl;
+  if (!v.length) return '';
+  const on = v.map(([a, b]) => S.saved[cl()].has(keyOf(a, b))), n = on.filter(Boolean).length;
+  return `<p class="kicker">Palabras del caso</p><p class="sub">${n === v.length ? 'Las tienes todas en tu vocabulario.' : 'Toca las que quieras guardar en tu vocabulario.'}</p>
+    <ul class="cv-list">${v.map(([a, b], k) => `<li><button type="button" class="cv" data-cv="${k}" aria-pressed="${on[k]}"><span class="cv-t" ${cla()}>${esc(a)}</span><span class="cv-g">${esc(b)}</span><i aria-hidden="true">${on[k] ? '✓' : '+'}</i></button></li>`).join('')}</ul>
+    ${n < v.length ? `<button type="button" class="btn-link" data-cv="all">Guardar ${n ? 'las demás' : 'todas'}</button>` : ''}`;
 }
-const vocabLine = () => C.vocabAdded == null ? 'Añadiendo las palabras del caso a tu vocabulario…' : C.vocabAdded ? `${C.vocabAdded} palabras del caso añadidas a tu vocabulario de ${NAMES[cl()].toLowerCase()}.` : 'Las palabras del caso ya estaban en tu vocabulario.';
+async function caseVocabTap(k) {
+  const v = curCase().rewards.vocab, lg = cl(), store = LANGS[lg].store;
+  try {
+    for (const [term, gloss] of k === 'all' ? v : [v[+k]]) {
+      const id = keyOf(term, gloss);
+      if (S.saved[lg].has(id)) { if (k !== 'all') { await dbDel(store, id); S.saved[lg].delete(id); } continue; }
+      await dbPut(store, { id, term, gloss, savedAt: Date.now(), reviews: 0, known: 0, source: 'fin' }); S.saved[lg].add(id);
+    }
+  } catch (e) { showToast('No se pudo guardar la palabra.', null, null, 2500); }
+  updateCount();
+  const el = $('#caseVocab'); if (!el) return;
+  el.innerHTML = caseVocabHtml();
+  const f = el.querySelector(`[data-cv="${k === 'all' ? 0 : k}"]`); if (f) f.focus({ preventScroll: true });
+}
+/* Hasta la v164 las palabras del caso se guardaban solas (source 'caso'): las que nunca se han repasado se pueden quitar de una vez */
+const autoWords = all => all.filter(r => r.source === 'caso' && !r.reviews && !r.box);
 
 function notebookHtml() {
   const c = curCase(), p = curProg();
@@ -5126,7 +5144,7 @@ function searchPanelHtml(sc, sr) {
         return done ? `<div class="srch-res"><p class="srch-v" ${cla()}>${esc(a.v)}</p><p ${cla()}>${tapText(a.fr)}</p><p class="sub">${esc(a.tr)}</p></div>`
           : `<button type="button" class="srch-act" data-srch-act="${esc(sp.id)}:${i}"><span ${cla()}>${esc(a.v)}</span><small>${esc(a.es)}</small></button>`;
       }).join('')}</div>
-      <button type="button" class="srch-save${saved ? ' on' : ''}" data-srch-save="${esc(sp.id)}">${saved ? '✓ En tu libreta' : '+ Guardar en la libreta'}</button>
+      <button type="button" class="srch-save${saved ? ' on' : ''}" data-srch-save="${esc(sp.id)}">${saved ? '✓ En tu vocabulario' : '+ Guardar en vocabulario'}</button>
     </article>`;
   }
   return html;
@@ -5358,7 +5376,7 @@ function renderCases() {
         ${parts.map(t => `<p class="lesson-intro">${esc(t)}</p>`).join('')}
         ${(c.rewards.tutoiement || []).map(w => o.rumour ? `<p class="sub">${esc((c.characters[w] || {}).name || w)} sigue tratándote de usted: un rumor publicado pesa.</p>` : `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
         ${c.compose ? `<div class="published"><p class="kicker" style="margin-top:0">${esc((c.labels || {}).published || 'La nota publicada')}</p><p class="pub-head" ${cla()}>${esc(o.headline || '')}</p>${c.compose.map(k => { const g = (c.scenes.find(x => x.id === k) || {}).gate; if (!g) return ''; const t = g.type === 'order' && g.tiles ? g.tiles.join(' ') : g.sentence ? g.sentence.replace(/_{3,}/, g.answer) : g.answer; return `<p class="pub-body" ${cla()}>${tapWords(t)}</p>`; }).join('')}</div>` : ''}
-        <p class="sub" id="caseVocab">${vocabLine()}</p>
+        <div id="caseVocab">${caseVocabHtml()}</div>
         ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span ${cla()}>${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
       </article>
       ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">${esc((ui().notebook || {}).title || 'El cuaderno de Mireille')}</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" ${cla()}>${tapWords(page.text)}</p></article>` : ''}
@@ -5386,6 +5404,7 @@ $('#caseBox').addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
   if (t.dataset.case) { openCase(t.dataset.case); return; }
+  if (t.dataset.cv !== undefined) { caseVocabTap(t.dataset.cv); return; }
   if (t.dataset.train) {
     const lv = t.dataset.train;
     if (t.dataset.ask) showToast(`${lockText(lv)}. ${lockCount(lv)}`, 'Ir a la formación', () => goTraining(lv), 6000); else goTraining(lv);

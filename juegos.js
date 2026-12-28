@@ -78,7 +78,7 @@ async function gmWords(lang, level, src) {
   return d.themes[lv].map(t => {
     const base = t.words.map(([w, clue, g]) => ({ d: w, clue, g }));
     const extra = sample(mine.filter(m => !base.some(b => fold(b.d) === fold(m.d))), Math.min(mine.length, Math.ceil(base.length / 3)));
-    return { name: extra.length ? t.name + ' + tu libreta' : t.name, words: [...base.slice(0, base.length - Math.floor(extra.length / 2)), ...extra] };
+    return { name: extra.length ? t.name + ' + tus palabras' : t.name, words: [...base.slice(0, base.length - Math.floor(extra.length / 2)), ...extra] };
   });
 }
 
@@ -575,7 +575,7 @@ async function showGames() {
   if (GM.src === 'mine') {
     const mine = (await gmWords(lang, null, 'mine'))[0].words;
     const fit = mine.filter(w => w.g && [...w.g].length >= 3 && [...w.g].length <= 10).length;
-    note = `<p class="sub">Con las palabras de tu libreta de ${NAMES[lang].toLowerCase()}: ${mine.length} guardadas${mine.length !== fit ? `, ${fit} sirven para las letras (las expresiones de varias palabras no)` : ''}.</p>`;
+    note = `<p class="sub">Con tus palabras guardadas de ${NAMES[lang].toLowerCase()}: ${mine.length} guardadas${mine.length !== fit ? `, ${fit} sirven para las letras (las expresiones de varias palabras no)` : ''}.</p>`;
     GM.mine = { all: mine.length, fit };
   }
   const ks = gamesFor(lang, level, GM.src), hasDaily = ks.includes('oculta');
@@ -598,7 +598,7 @@ async function showGames() {
   const levels = L.index && L.course === lang ? L.index.levels : [];
   const pick = `<div class="gm-src" role="tablist" aria-label="Qué palabras usar">
       ${levels.map(l => `<button type="button" role="tab" class="tense" aria-selected="${GM.src !== 'mine' && l.id === level}" aria-pressed="${GM.src !== 'mine' && l.id === level}" data-gm-level="${esc(l.id)}">${esc(l.id)}</button>`).join('')}
-      <span class="gm-src-sep" aria-hidden="true"></span><button type="button" role="tab" class="tense" aria-pressed="${GM.src === 'mine'}" aria-selected="${GM.src === 'mine'}" data-gm-level="mine">Mi libreta</button></div>`;
+      <span class="gm-src-sep" aria-hidden="true"></span><button type="button" role="tab" class="tense" aria-pressed="${GM.src === 'mine'}" aria-selected="${GM.src === 'mine'}" data-gm-level="mine">Guardadas</button></div>`;
   let themeRow = '', quick = '';
   if (GM.src !== 'mine') {
     const tl = await gmThemeList(lang, level);
@@ -628,7 +628,7 @@ function gmBasicThemes(lang) {
   });
 }
 async function gmThemeList(lang, level) {
-  const lv = (await gmWords(lang, level, 'level')).map((t, i) => ({ id: 'lv:' + i, name: t.name.replace(' + tu libreta', ''), words: t.words }));
+  const lv = (await gmWords(lang, level, 'level')).map((t, i) => ({ id: 'lv:' + i, name: t.name.replace(' + tus palabras', ''), words: t.words }));
   /* Sin duplicados: si un tema básico ya está entre los del nivel (La famille, Les couleurs…), se queda solo el del nivel */
   const norm = n => n.toLowerCase().replace(/^(les|le|la|l'|l’|el|los|las|os|as|o(?= )|a(?= ))\s*/, '').trim();
   const have = new Set(lv.map(t => norm(t.name)));
@@ -838,7 +838,7 @@ function achList() {
     { id: 'caso1', name: 'Primer caso', desc: 'Resuelve tu primer caso.', ok: done.length >= 1, big: true },
     { id: 'caso5', name: 'Cinco casos', desc: 'Resuelve cinco casos.', ok: done.length >= 5 },
     { id: 'estrellas', name: 'Sin un fallo', desc: 'Resuelve un caso con tres estrellas.', ok: done.some(p => (p.best || p.stars) >= 3) },
-    { id: 'libreta10', name: 'Libreta en marcha', desc: 'Guarda 10 palabras.', ok: words >= 10 },
+    { id: 'libreta10', name: 'Vocabulario en marcha', desc: 'Guarda 10 palabras.', ok: words >= 10 },
     { id: 'libreta50', name: 'Coleccionista', desc: 'Guarda 50 palabras.', ok: words >= 50 },
     { id: 'cruci', name: 'Crucigramista', desc: 'Termina un crucigrama sin ver la solución.', ok: !!g.cruci },
     { id: 'oculta', name: 'Palabra secreta', desc: 'Acierta la palabra secreta del día.', ok: !!g.oculta },
