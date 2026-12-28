@@ -196,7 +196,10 @@ input[dir=rtl]{font-family:'Amiri',serif;font-weight:700;font-size:20px}
 .card{margin-top:14px;background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:16px 18px}
 .res-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
 .res-head>div{min-width:0}
-.res-head .h-term[dir=rtl]{text-align:left}
+.res-head .h-term[dir=rtl]{text-align:left;line-height:1.55}
+.res-head+.chips{margin-top:12px}
+.ab-cred{margin-top:10px;font-size:13px;color:var(--muted)}
+.ab-cred summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .h-term.go-word{display:block;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
 .save-word{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid var(--hair2);border-radius:999px;background:var(--surface);color:var(--ink);font:600 15px 'Archivo',sans-serif;cursor:pointer;white-space:nowrap}
 .save-word[aria-pressed="true"]{background:var(--mark)}
@@ -1278,6 +1281,7 @@ html{touch-action:pan-x pan-y}
     <li>Las fichas se ganan superando lecciones y resolviendo casos. Sirven para pedir pistas, que son caras: úsalas con cabeza.</li>
   </ul>
   <p class="ab-note">No necesitas cuenta: tu progreso se guarda en este móvil. Si borras los datos del navegador, se pierde.</p>
+  <details class="ab-cred"><summary>Créditos</summary><p>El diccionario usa contenido de Wiktionary (fr, es y en.wiktionary.org), con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> y adaptado para Mots, y equivalencias de MyMemory.</p></details>
   <button type="button" class="btn-primary" id="aboutClose">Empezar</button>
 </dialog>
 
@@ -1784,7 +1788,7 @@ function wiktCard(g) {
   return `
     <article class="card">
       ${headHtml({ kicker: 'Francés → castellano', term: q, lang: 'fr', sub: g.ipa ? `[${g.ipa}]` : '', gloss: none ? (g.senses[0] && g.senses[0].defs[0] ? g.senses[0].defs[0].slice(0, 80) : '') : glossOf(senses.flatMap(x => x.es.length ? x.es : x.ar.map(a => a.shown))) })}
-      ${none ? '<p class="sub" style="margin-top:8px">Wiktionary no da traducción al castellano para esta entrada.</p>' : ''}
+      ${none ? '<p class="sub" style="margin-top:8px">Esta entrada no tiene traducción al castellano.</p>' : ''}
       ${shown.map(x => senseHtml(q, x)).join('')}
       ${more.length ? `<details class="more-senses"><summary>${more.length} ${more.length === 1 ? 'acepción más' : 'acepciones más'}</summary>${more.map(x => senseHtml(q, x)).join('')}</details>` : ''}
       ${exs ? `<div class="kicker">Ejemplos (francés)</div>${exs}` : ''}
@@ -1818,7 +1822,7 @@ function toLangCard(q, lang, list, rest) {
   return `
     <article class="card">
       ${a ? headHtml({ kicker: `«${q}» en ${name}`, term, lang, sub: isAr ? arTl(a.term, a.tl) : '', gloss: q, go: true })
-        : `<div class="kicker" style="margin-top:0">«${esc(q)}» en ${name}</div><p class="sub" style="margin-top:8px">Sin traducción en Wiktionary.</p>`}
+        : `<div class="kicker" style="margin-top:0">«${esc(q)}» en ${name}</div><p class="sub" style="margin-top:8px">Sin traducción.</p>`}
       ${more.length ? `<div class="kicker">También</div><div class="chips">${more.map(t => chipHtml({ label: t.term, ar: isAr, lang, tr: isAr ? arTl(t.term, t.tl) : t.a ? 'acep. ' + t.a : '' })).join('')}</div>` : ''}
       ${rest}
     </article>`;
@@ -1842,13 +1846,7 @@ function renderResults() {
   const last = (S.trail || [])[(S.trail || []).length - 1];
   const back = last ? `<button type="button" class="btn-link res-back" data-resback>← ${esc(last.q)}</button>` : '';
   if (!S.groups || !S.groups.length) { box.innerHTML = back + nearHtml(); return; }
-  const kinds = new Set(S.groups.map(g => g.kind));
-  const src = [];
-  if (kinds.has('wikt')) src.push('fr.wiktionary.org');
-  if (kinds.has('wiktes') || kinds.has('wiktpt') || kinds.has('ar')) src.push('es.wiktionary.org');
-  if (kinds.has('ar') || (S.groups.some(g => g.target === 'ar'))) src.push('en.wiktionary.org');
-  box.innerHTML = back + S.groups.map(g => g.kind === 'ar' ? arCard(g) : g.kind === 'wikt' ? wiktCard(g) : g.kind === 'wiktpt' ? wiktPtCard(g) : g.kind === 'wiktes' ? wiktEsCard(g) : mmCard(g)).join('') + nearHtml()
-    + `<p class="msg">${[src.length ? `Fuente: Wiktionary (${src.join(' y ')}), licencia CC BY-SA 4.0.` : '', kinds.has('mm') || kinds.has('ar') ? 'Equivalencias de MyMemory (memorias de traducción).' : ''].filter(Boolean).join(' ')}</p>`;
+  box.innerHTML = back + S.groups.map(g => g.kind === 'ar' ? arCard(g) : g.kind === 'wikt' ? wiktCard(g) : g.kind === 'wiktpt' ? wiktPtCard(g) : g.kind === 'wiktes' ? wiktEsCard(g) : mmCard(g)).join('') + nearHtml(); /* Los créditos de las fuentes están en «Aprende un idioma…» (#about) */
 }
 
 /* ---------- Guardar / quitar ---------- */

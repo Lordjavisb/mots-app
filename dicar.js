@@ -147,5 +147,5 @@ async function romExternal(q, signal) {
   await vocalize(hits, signal);
   const k = romKey(q), st = romKey(q, true);
   const score = h => { const tl = arTl(h), a = romKey(tl); return (tl ? (romKey(tl, true) === st ? 0 : a === k ? 1 : near1(a, k) ? 2 : 4) : 3) + ok.get(h) * .5; };
-  return hits.map(h => [h, score(h)]).sort((a, b) => a[1] - b[1]).filter(x => x[1] < 4).map(x => ({ v: arShown(x[0]), tl: arTl(x[0]), good: x[1] < 2 }));
+  return hits.map(h => [h, score(h)]).sort((a, b) => a[1] - b[1]).filter(x => x[1] < 4 && arTl(x[0])).slice(0, 5).map(x => ({ v: arShown(x[0]), tl: arTl(x[0]), good: x[1] < 2 }));
 }
