@@ -162,6 +162,10 @@
           "clue": "photos"
         },
         {
+          "ask": "La montre avait quelque chose de spécial ?",
+          "answer": "Ses initiales, gravées à l'intérieur : R. F. Et l'année de notre mariage, 1961."
+        },
+        {
           "ask": "Les voleurs ont forcé la porte ?",
           "answer": "Non. La police dit qu'ils ont ouvert avec un outil, sans rien casser. Des professionnels."
         }
@@ -193,7 +197,7 @@
       "intro": "Germaine ha guardado el folleto que el joven le dejó en el buzón. Papel brillante, una bombilla dibujada.",
       "doc": {
         "type": "Prospectus",
-        "text": "LUMIÈRE EXPERTISES\nVous avez des objets anciens ? Connaissez leur valeur !\nEstimation gratuite à domicile, sans engagement.\nTableaux, bijoux, montres, argenterie.\nDiscrétion assurée.\nAppelez-nous : 04 78 52 19 30"
+        "text": "LUMIÈRE EXPERTISES\nVous avez des objets anciens ? Connaissez leur valeur !\nEstimation gratuite à domicile, sans engagement.\nTableaux, bijoux, montres, argenterie.\nDiscrétion assurée.\nAppelez-nous : 04 65 71 19 30"
       },
       "highlights": [
         {
@@ -227,7 +231,14 @@
       "id": "s3",
       "place": "Puces du Canal, Villeurbanne",
       "kind": "dialogue",
-      "intro": "Domingo de mercadillo bajo la llovizna: mesas plegables, muebles viejos, discos. En el puesto 112, entre dos espejos, el cuadro de Germaine. Su dueño fuma un cigarrillo liado.",
+      "intro": "Lunes por la tarde. El mercadillo está cerrado, pero algunos vendedores ordenan sus puestos bajo la llovizna: mesas plegables, muebles viejos, discos. En el puesto 112, entre dos espejos, el cuadro de Germaine. Su dueño fuma un cigarrillo liado.",
+      "questions": [
+        {
+          "ask": "Il était venu comment ?",
+          "answer": "En camionnette blanche, une vieille. Il l'a garée juste là, sur le trottoir.",
+          "clue": "camionnette"
+        }
+      ],
       "lines": [
         {
           "who": "coste",
@@ -289,7 +300,7 @@
       "kind": "document",
       "intro": "La capitana Roche le ha pasado a Simone, sin papeles oficiales, la lista de robos parecidos de los dos últimos meses. Simone ha llamado a todas las víctimas.",
       "doc": {
-        "type": "Notes de Simone : cambriolages, septembre et octobre",
+        "type": "Notes de Simone : cambriolages, octobre et novembre",
         "text": "M. Gauthier, 79 ans, Brotteaux : argenterie. Estimation gratuite reçue : oui.\nMme Lemoine, 84 ans, Croix-Rousse : bijoux. Estimation gratuite reçue : oui.\nMme Ravel, 86 ans, Croix-Rousse : tableaux, bague. Estimation gratuite reçue : oui. Décédée deux jours après le vol.\nMme Faure, 82 ans, Croix-Rousse : tableau, montre. Estimation gratuite reçue : oui."
       },
       "highlights": [
@@ -345,7 +356,7 @@
         },
         {
           "ask": "On a volé sa bague ?",
-          "answer": "Oui. La bague de mariage de mon grand-père. Elle ne l'enlevait jamais… sauf pour dormir."
+          "answer": "Oui. La bague que mon grand-père lui avait offerte pour leur mariage. Elle ne l'enlevait jamais… sauf pour dormir."
         }
       ],
       "minQuestions": 1,
@@ -359,9 +370,6 @@
           "lui",
           "en",
           "y"
-        ],
-        "accept": [
-          "la"
         ],
         "tr": "¿El anillo? No se lo quitaba nunca, salvo para dormir.",
         "hint": "«Enlever la bague»: complemento directo.",
@@ -442,6 +450,9 @@
           "sont"
         ],
         "answer": "À qui étaient ces bagues ?",
+        "accept": [
+          "À qui sont ces bagues ?"
+        ],
         "reply": {
           "who": "mercier",
           "fr": "… Qui êtes-vous ? Ce sont des bagues de famille. De ma famille."
@@ -474,7 +485,7 @@
       "intro": "La capitana Roche ha registrado la furgoneta. Te deja ver, sin tocar, dos cosas que han encontrado en la guantera.",
       "doc": {
         "type": "Carnet de Yann Mercier (extraits)",
-        "text": "Mme R., rue d'Austerlitz : veuve, seule, sourde, pas de chien. Bague or, deux tableaux. Dort tôt.\nMme F., Croix-Rousse : veuve, seule. Tableau quais, montre or gravée. Part chez sa sœur le 5.\nM. L., quai Pierre-Scize : marié. Femme méfiante. Laisser tomber."
+        "text": "Mme R., rue d'Austerlitz : veuve, seule, sourde, pas de chien. Bague or, deux tableaux. Dort tôt.\nMme F., Croix-Rousse : veuve, seule. Tableau quais, montre or gravée. Part chez sa sœur le 9.\nLes B., quai Pierre-Scize : couple. Femme méfiante. Laisser tomber."
       },
       "doc2": {
         "type": "Catalogue : Hôtel des ventes des Brotteaux, vente du jeudi",
@@ -494,13 +505,13 @@
         "type": "spot",
         "in": "doc",
         "prompt": "¿Qué frase de la libreta muestra que Mercier sabía que Mme Faure no estaría en casa?",
-        "answer": "Part chez sa sœur le 5.",
+        "answer": "Part chez sa sœur le 9.",
         "hint": "Busca la línea de «Mme F.».",
-        "explain": "«Part chez sa sœur le 5»: Germaine se lo contó durante la tasación, y él lo apuntó. Fíjate también en la ficha de Mme R.: «sourde, dort tôt». Creían que no se enteraría de nada.",
+        "explain": "«Part chez sa sœur le 9»: Germaine se lo contó durante la tasación, y él lo apuntó. Fíjate también en la ficha de Mme R.: «sourde, dort tôt». Creían que no se enteraría de nada.",
         "tags": [
           "comprehension-ecrite"
         ],
-        "onFail": "La capitana pone el dedo en la segunda ficha: «Part chez sa sœur le 5. Il notait tout».",
+        "onFail": "La capitana pone el dedo en la segunda ficha: «Part chez sa sœur le 9. Il notait tout».",
         "clue": "carnet",
         "next": "s9"
       },
@@ -522,7 +533,7 @@
         },
         {
           "who": "nadia",
-          "fr": "Mais une adresse et un catalogue, ce n'est pas une preuve. Delorme dira qu'il loue un bureau à n'importe qui, et qu'il ne savait rien."
+          "fr": "Les bagues de ce matin, on cherche encore à qui elles étaient. Mais une adresse et un catalogue, ce n'est pas une preuve. Delorme dira qu'il loue un bureau à n'importe qui, et qu'il ne savait rien."
         }
       ],
       "gate": {
@@ -555,7 +566,7 @@
         "prompt": "Completa el tablero de deducción.",
         "slots": [
           {
-            "label": "Comment les victimes étaient choisies ?",
+            "label": "Comment étaient choisies les victimes ?",
             "options": [
               "Par une fausse estimation gratuite",
               "Au hasard, dans la rue",
@@ -673,8 +684,8 @@
         },
         {
           "id": "f5",
-          "fr": "Bernard Coste a acheté des objets volés en sachant qu'ils étaient volés.",
-          "verified": false,
+          "fr": "Bernard Coste a acheté le tableau trois cents euros en liquide, sans poser de questions.",
+          "verified": true,
           "sensitive": true
         },
         {
@@ -690,7 +701,7 @@
   "ending": {
     "base": "Bernard Coste devuelve el cuadro sin discutir. Germaine lo cuelga en el mismo clavo y se queda un rato mirándolo. Yann Mercier queda en prisión preventiva; no dice una palabra sobre quién le pagaba. El lunes, la capitana Roche llama a Simone: el lote 47 sigue en el catálogo de la subasta del jueves. Delorme no lo ha retirado.",
     "discreet": "El informe no acusa a Bernard Coste. Cuando vuelves al mercadillo, te guarda un disco viejo de Brel: «Cadeau. Et pas de questions».",
-    "indiscreet": "El informe insinuaba que Bernard Coste sabía que compraba objetos robados. Él se entera y, cuando la policía le pide que declare contra Mercier, de repente no recuerda nada.",
+    "indiscreet": "El informe contaba que Bernard Coste compró el cuadro en efectivo y sin preguntar. Él se entera y, cuando la policía le pide que declare contra Mercier, de repente no recuerda nada.",
     "rumour": "Además, el informe afirmaba que habían empujado a Mme Ravel. Nada lo prueba. Lucas Ravel lo lee, se lo cree y lo cuenta en las redes; la familia de la víctima vive otra vez la pesadilla y la agencia tiene que rectificar.",
     "ifClue": {
       "ravel": "Antes de irte de la comisaría, la capitana Roche te enseña la última línea del expediente de Mme Ravel: «Chute accidentelle». Y debajo, a lápiz, de su puño y letra: «Vraiment ?»."
@@ -777,8 +788,8 @@
         "desconfiado"
       ],
       [
-        "la garde à vue",
-        "la detención policial"
+        "la détention provisoire",
+        "la prisión preventiva"
       ]
     ]
   },

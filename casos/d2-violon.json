@@ -146,8 +146,8 @@
       "es": "El hombre volverá el miércoles a las 10:00 para saber el precio."
     },
     "aveu": {
-      "fr": "Hugo avoue : dettes de jeu, un acheteur à Genève, et une copie pour Clara. Un expert lyonnais a tout organisé.",
-      "es": "Hugo confiesa: deudas de juego, un comprador en Ginebra y una copia para Clara. Un experto lionés lo organizó todo."
+      "fr": "Hugo avoue : dettes de jeu, un double de la clé, un acheteur à Genève et une copie pour Clara. Un expert lyonnais a tout organisé.",
+      "es": "Hugo confiesa: deudas de juego, una copia de la llave, un comprador en Ginebra y una copia del violín para Clara. Un experto lionés lo organizó todo."
     },
     "copie": {
       "fr": "L'homme a demandé au luthier une copie parfaite du violon, pour un acheteur de Genève.",
@@ -221,7 +221,7 @@
         },
         {
           "who": "clara",
-          "fr": "Pendant la deuxième partie, j'étais dans la salle pour écouter l'orchestre. À onze heures, la porte était toujours fermée… mais l'étui était vide."
+          "fr": "Pendant la deuxième partie, j'étais sur les gradins pour écouter l'orchestre. À onze heures, la porte était toujours fermée… mais l'étui était vide."
         }
       ],
       "questions": [
@@ -259,7 +259,7 @@
         ],
         "tr": "Clara cerró el camerino con llave durante el entreacto.",
         "hint": "Es la pausa entre las dos partes del concierto.",
-        "explain": "«À l'entracte, j'ai rangé le violon… et j'ai fermé la loge à clé»: el violín estaba guardado y el camerino cerrado desde las 21:30.",
+        "explain": "«À l'entracte, j'ai rangé le violon… et j'ai fermé la loge à clé»: el violín estaba guardado y el camerino cerrado antes de que empezara la segunda parte.",
         "tags": [
           "passe-compose"
         ],
@@ -506,7 +506,8 @@
         "next": "s5",
         "accept": [
           "Est-ce que vous avez quitté l'entrée ?",
-          "Est-ce que pendant le concert vous avez quitté l'entrée ?"
+          "Est-ce que pendant le concert vous avez quitté l'entrée ?",
+          "Vous avez quitté l'entrée pendant le concert ?"
         ]
       },
       "art": "entree-artistes"
@@ -766,7 +767,7 @@
       "id": "s10",
       "place": "Agence Morel, mardi soir",
       "kind": "task",
-      "intro": "Simone borra la pizarra y dibuja cuatro casillas. «Avant d'appeler la police, on met tout dans l'ordre. Une erreur, et on accuse un innocent».",
+      "intro": "Simone borra la pizarra y dibuja cuatro casillas. «Avant d'appeler la police, on met tout à plat. Une erreur, et on accuse un innocent».",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
@@ -888,7 +889,7 @@
         "answer": "Pourquoi avez-vous apporté le violon de Clara ici ?",
         "reply": {
           "who": "hugo",
-          "fr": "… Vous savez déjà tout, n'est-ce pas ? Le poker, les dettes… Un homme de Genève voulait ce violon. Je ne l'ai jamais vu : un expert de Lyon a tout organisé, et il m'a interdit de dire son nom. Dans quelques semaines, j'aurais « retrouvé » le violon : une copie parfaite. Clara n'aurait jamais entendu la différence, croyez-moi."
+          "fr": "… Vous savez déjà tout, n'est-ce pas ? Le poker, les dettes… Samedi, j'ai fait faire un double de la clé de Clara. Un homme de Genève voulait ce violon. Je ne l'ai jamais vu : un expert de Lyon a tout organisé, et il m'a interdit de dire son nom. Dans quelques semaines, j'aurais « retrouvé » le violon : une copie parfaite. Clara n'aurait jamais entendu la différence, croyez-moi."
         },
         "wrong": [
           {
@@ -1044,7 +1045,7 @@
         },
         {
           "id": "f2",
-          "fr": "Hugo Lenoir, l'agent de Mme Ferrand, l'a pris pendant la deuxième partie avec une copie de sa clé.",
+          "fr": "Hugo Lenoir, l'agent de Mme Ferrand, l'a pris pendant la deuxième partie, avec un double de la clé de Mme Ferrand.",
           "verified": true,
           "required": true
         },
@@ -1080,10 +1081,10 @@
     }
   ],
   "ending": {
-    "base": "El miércoles a las 21:00 el teatro romano está lleno. Clara Ferrand sale a escena con su violín de 1742. Esa misma tarde, la policía ha detenido a Hugo Lenoir en la estación de Perrache, con un billete para Ginebra en el bolsillo. En comisaría, Hugo lo cuenta todo menos una cosa: el nombre del experto que le encontró el comprador. Simone apunta en la pizarra de la agencia: «Expert ?». Y no lo borra.",
+    "base": "Hugo sale corriendo del taller antes de que llegue la policía. El miércoles a las 21:00 el teatro romano está lleno. Clara Ferrand sale a escena con su violín de 1742. Esa misma tarde, la policía ha detenido a Hugo Lenoir en la estación de Perrache, con un billete para Ginebra en el bolsillo. En comisaría, Hugo lo cuenta todo menos una cosa: el nombre del experto que le encontró el comprador. Simone apunta en la pizarra de la agencia: «Expert ?». Y no lo borra.",
     "discreet": "Tu informe explica cómo entró Hugo sin contar por qué la entrada se quedó vacía; el registro de acreditaciones bastaba. Paul Riva conserva su puesto. Esa noche, cuando pasas por la entrada de artistas, no te pide la acreditación: «Pour vous, c'est bon».",
     "indiscreet": "Tu informe contaba lo del partido. Al día siguiente el festival despide a Paul Riva: no era el ladrón, pero su mentira ha quedado por escrito con el membrete de la agencia. Simone lo lee dos veces: «Tout est vrai. Mais tout n'avait pas besoin d'être là».",
-    "rumour": "Además, el informe afirmaba algo que no estaba demostrado. Al día siguiente, una web de cotilleos publica la frase; Clara cancela su gira de otoño y no vuelve a hablar con la agencia.",
+    "rumour": "Además, el informe afirmaba algo que no estaba demostrado. Al día siguiente, una web de cotilleos publica la frase; el festival pide explicaciones a la agencia y Clara deja de contestar a Simone.",
     "ifClue": {
       "roses": "La tarjeta de las rosas era de Hugo: «comme avant». Antes del concierto, Clara la rompe en cuatro trozos y la tira con las flores."
     }
@@ -1211,11 +1212,6 @@
     [
       "abîmé",
       "estropeado, dañado"
-    ],
-    [
-      "valait",
-      "valía",
-      "valoir"
     ],
     [
       "vaut",

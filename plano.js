@@ -55,7 +55,8 @@ const Plano = (() => {
     const s = loadCases(), z = def().z, lead = leadCase(s);
     return C.index.districts.filter(d => z[d.id] && d.cases.length).map(d => {
       const cs = d.cases.map(k => ({ k, st: caseState(k, s), p: s.progress[k.id] || {} }));
-      const st = cs.every(c => c.st === 'done') ? 'done' : cs.some(c => c.st !== 'locked' && c.st !== 'soon') ? 'open' : 'locked';
+      const pend = cs.filter(c => c.st !== 'done' && c.st !== 'soon');
+      const st = !pend.length ? (cs.some(c => c.st === 'done') ? 'done' : 'locked') : pend.some(c => c.st === 'open' || c.st === 'going') ? 'open' : 'locked';
       return { d, cs, st, ...z[d.id], label: z[d.id].l || (d.pin && d.pin.label) || d.name, cur: !!lead && lead.d.id === d.id && st !== 'done' };
     });
   };
@@ -97,13 +98,14 @@ const Plano = (() => {
   function listHtml() {
     const ORD = ['Alif', 'A1', 'A2', 'B1', 'B2', 'C1'];
     const rows = zonesNow.flatMap(z => z.cs.map(c => ({ z, ...c }))).filter(r => r.st !== 'soon')
-      .sort((a, b) => ORD.indexOf(a.k.level || a.z.d.level) - ORD.indexOf(b.k.level || b.z.d.level) || ((a.k.role === 'detective') - (b.k.role === 'detective')));
+      .sort((a, b) => ORD.indexOf(a.k.level || a.z.d.level) - ORD.indexOf(b.k.level || b.z.d.level) || ((seasonOf(a.k.id) || { i: 9 }).i - (seasonOf(b.k.id) || { i: 9 }).i) || ((a.k.role === 'detective') - (b.k.role === 'detective')));
     const stTxt = { going: 'En curso', done: 'Resuelto', locked: 'Bloqueado', open: '' };
+    const stOf = r => r.st === 'locked' && !levelLocked(r.k) ? 'En espera' : stTxt[r.st];
     return `<button type="button" class="pl-x" data-pl="nolist" aria-label="Cerrar la lista">✕</button><p class="pl-list-h">Casos</p><ul class="pl-list">${rows.map(r => {
       const role = r.k.role === 'detective' ? 'detective' : 'periodista';
       return `<li><button type="button" class="pl-li pl-li-${r.st}" data-plz="${esc(r.z.d.id)}"><span class="pl-li-ic pl-r-${role}"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">${ROLE_ICON[role]}</svg></span>
         <span class="pl-li-main">${arCase(r.k) ? `<b lang="es">${esc(r.k.es)}</b>${caseTitleSub(r.k)}` : `<b ${cla()}>${esc(r.k.title)}</b>${rom(r.k.title) ? `<small class="pl-li-rom" lang="ar-Latn">${rom(r.k.title).replace(/<[^>]+>/g, '')}</small>` : ''}`}<small>${esc(orgOf(role))} · <span ${cla()}>${esc(r.z.d.name)}</span> (${esc(r.k.level || r.z.d.level)})</small></span>
-        ${stTxt[r.st] ? `<span class="pl-li-st">${stTxt[r.st]}</span>` : ''}</button></li>`; }).join('')}</ul>`;
+        ${stOf(r) ? `<span class="pl-li-st">${stOf(r)}</span>` : ''}</button></li>`; }).join('')}</ul>`;
   }
 
   /* Franja plegada */

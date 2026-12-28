@@ -98,8 +98,8 @@
       "es": "Saône Horizon pagaba a la empresa de transporte de Marchetti; las facturas las aprueba B. Lacombe."
     },
     "mission": {
-      "fr": "Le 16 avril, le lendemain du vol du casier 118 : « mission spéciale », 2 000 €.",
-      "es": "El 16 de abril, el día después del robo de la taquilla 118: «misión especial», 2.000 €."
+      "fr": "Le 8 avril, le lendemain du vol du casier 118 : « mission spéciale », 2 000 €.",
+      "es": "El 8 de abril, el día después del robo de la taquilla 118: «misión especial», 2.000 €."
     },
     "cave": {
       "fr": "Lacombe a parlé de la cave d'Odile : personne ne lui en avait parlé.",
@@ -107,7 +107,7 @@
     },
     "assurance": {
       "fr": "Fred gardait un téléphone caché, « son assurance-vie », dans un box du parking de la Part-Dieu.",
-      "es": "Fred guardaba un teléfono escondido, «su seguro de vida», en un trastero del aparcamiento de la Part-Dieu."
+      "es": "Fred guardaba un teléfono escondido, «su seguro de vida», en su box del aparcamiento de la Part-Dieu."
     },
     "sms": {
       "fr": "Dans le téléphone de Fred, un contact « B. » : « Après, plus de vigile. »",
@@ -139,11 +139,11 @@
         },
         {
           "who": "anne",
-          "fr": "J'ai un rapport modifié, une enveloppe volée, un mort à Vénissieux. Tout le monde pense à Lacombe. Moi aussi. Mais devant un juge, « tout le monde pense », ça ne vaut rien."
+          "fr": "J'ai un rapport modifié, une enveloppe volée, un mort à Vénissieux. Et quelqu'un a fouillé la cave de Mme Dubreuil le mois dernier ; on ne l'a dit à personne. Tout le monde pense à Lacombe. Moi aussi. Mais devant un juge, « tout le monde pense », ça ne vaut rien."
         },
         {
           "who": "simone",
-          "fr": "Il faut qu'on trouve un lien écrit entre Lacombe et Marchetti. Un papier, un téléphone, une signature. Quelque chose qu'il ne puisse pas expliquer."
+          "fr": "Il faut qu'on trouve un lien matériel entre Lacombe et Marchetti. Un papier, un téléphone, une signature. Quelque chose qu'il ne puisse pas expliquer."
         }
       ],
       "gate": {
@@ -174,20 +174,20 @@
       "intro": "La pequeña empresa de transporte de Marchetti ha quebrado. El administrador concursal, un viejo amigo de Simone, le deja copiar tres facturas.",
       "doc": {
         "type": "Factures de Rhône Prestige Transport (gérant : F. Marchetti)",
-        "text": "12 février — Client : Saône Horizon, direction de la communication. Transport de personnes. 380 €. Bon pour accord : B. Lacombe.\n3 mars — Client : Saône Horizon, direction de la communication. Transport de personnes. 420 €. Bon pour accord : B. Lacombe.\n16 avril — Client : Saône Horizon, direction de la communication. Mission spéciale. 2 000 €. Bon pour accord : B. Lacombe."
+        "text": "12 février — Client : Saône Horizon, direction de la communication. Transport de personnes. 380 €. Bon pour accord : Bertrand Lacombe.\n3 mars — Client : Saône Horizon, direction de la communication. Transport de personnes. 420 €. Bon pour accord : Bertrand Lacombe.\n8 avril — Client : Saône Horizon, direction de la communication. Mission spéciale. 2 000 €. Bon pour accord : Bertrand Lacombe."
       },
       "highlights": [
         {
-          "text": "16 avril — Client : Saône Horizon, direction de la communication. Mission spéciale. 2 000 €.",
+          "text": "8 avril — Client : Saône Horizon, direction de la communication. Mission spéciale. 2 000 €.",
           "clue": "mission"
         }
       ],
       "gate": {
         "type": "spot",
-        "prompt": "¿Qué frase no se parece a las demás?",
+        "prompt": "¿Qué servicio facturado no se parece a los demás?",
         "answer": "Mission spéciale.",
         "hint": "Compara lo que se factura en cada línea.",
-        "explain": "Las dos primeras facturas son trayectos normales, de unos 400 euros. La tercera es una «misión especial» de 2.000 euros, el 16 de abril: el día después del robo de la taquilla 118. Y la firma la misma persona.",
+        "explain": "Las dos primeras facturas son trayectos normales, de unos 400 euros. La tercera es una «misión especial» de 2.000 euros, el 8 de abril: el día después del robo de la taquilla 118. Y las tres las firma la misma persona.",
         "tags": [
           "comprehension-ecrite",
           "euphemismes"
@@ -219,7 +219,7 @@
       ],
       "gate": {
         "type": "ask",
-        "prompt": "Enséñale la factura del 16 de abril. Pregúntale qué era esa «misión especial».",
+        "prompt": "Enséñale la factura del 8 de abril. Pregúntale qué era esa «misión especial».",
         "tiles": [
           "En",
           "quoi",
@@ -228,21 +228,21 @@
           "mission",
           "spéciale",
           "du",
-          "16",
+          "8",
           "avril",
           "?",
           "Qui",
           "a",
           "payé"
         ],
-        "answer": "En quoi consistait la mission spéciale du 16 avril ?",
+        "answer": "En quoi consistait la mission spéciale du 8 avril ?",
         "reply": {
           "who": "lacombe",
           "fr": "Un déplacement confidentiel, pour un partenaire étranger. Je ne peux pas en dire davantage, vous comprendrez. Le secret des affaires. Je n'en dirai pas plus."
         },
         "wrong": [
           {
-            "match": "Qui a payé la mission spéciale du 16 avril ?",
+            "match": "Qui a payé la mission spéciale du 8 avril ?",
             "fr": "La société, évidemment. C'est écrit sur la facture. Autre chose ?"
           }
         ],
@@ -262,7 +262,7 @@
       "id": "s3b",
       "place": "Siège de Saône Horizon, l'ascenseur",
       "kind": "task",
-      "intro": "En el ascensor, repasas la conversación. Una frase te ha dejado frío.",
+      "intro": "En el ascensor, repasas la conversación. Una frase te ha helado la sangre.",
       "gate": {
         "type": "choice",
         "prompt": "¿Qué frase de Lacombe le delata?",
@@ -292,14 +292,14 @@
       "voicemail": {
         "who": "bruno",
         "time": "Mercredi, 23 h 30",
-        "fr": "C'est Bruno. Le lieutenant m'a laissé vous appeler. Je me suis souvenu d'un truc. Fred disait toujours qu'il avait une « assurance-vie ». Un vieux téléphone, avec tous les messages du patron. Il le cachait dans son box, au parking de la Part-Dieu, niveau moins trois. Il disait : « S'il m'arrive quelque chose, ils iront en prison avec moi. » Il lui est arrivé quelque chose."
+        "fr": "C'est Bruno. Le lieutenant m'a laissé vous appeler. Je me suis souvenu d'un truc. Les colis, c'était le business de Fred : quelqu'un du loueur des consignes lui vendait les bons numéros. Le patron, lui, ne voulait qu'une chose : l'enveloppe. Et Fred disait toujours qu'il avait une « assurance-vie ». Un vieux téléphone, avec tous les messages du patron. Il le cachait dans son box, au parking de la Part-Dieu, niveau moins trois. Il disait : « S'il m'arrive quelque chose, ils iront en prison avec moi. » Il lui est arrivé quelque chose."
       },
       "gate": {
         "type": "gap",
         "prompt": "Escucha el mensaje y escribe la palabra que falta.",
         "sentence": "Fred cachait le téléphone dans son box, au ___ de la Part-Dieu.",
         "answer": "parking",
-        "tr": "Fred escondía el teléfono en su trastero, en el aparcamiento de la Part-Dieu.",
+        "tr": "Fred escondía el teléfono en su box, en el aparcamiento de la Part-Dieu.",
         "hint": "Un lugar donde se dejan los coches.",
         "explain": "«Dans son box, au parking de la Part-Dieu, niveau moins trois»: el seguro de vida de Fred. Lo guardó por si le pasaba algo. Le pasó.",
         "tags": [
@@ -319,27 +319,27 @@
       },
       "place": "Hôtel de police, 11 h",
       "kind": "document",
-      "intro": "En el trastero de Fred, detrás de unos neumáticos, la policía ha encontrado un móvil viejo envuelto en una bolsa de congelados. Aubry te enseña la conversación con un contacto llamado solo «B.».",
+      "intro": "En el box de Fred, detrás de unos neumáticos, la policía ha encontrado un móvil viejo envuelto en una bolsa de congelados. Aubry te enseña la conversación con un contacto llamado solo «B.».",
       "doc": {
-        "type": "Messages du téléphone de F. Marchetti (contact « B. »)",
-        "text": "14/04 B. : Casier 118. Une enveloppe kraft. Le vigile la récupère cette nuit.\n14/04 F. : Et après ?\n14/04 B. : Après, plus de vigile.\n2/05 F. : J'ai fait ce que tu voulais. Je veux le double, sinon je parle.\n2/05 B. : Ce soir, Vénissieux. Je n'en dirai pas plus."
+        "type": "Messages du téléphone de F. Marchetti (contact enregistré sous « B »)",
+        "text": "06/04 B : Casier 118. Une enveloppe kraft. Le vigile la récupère cette nuit.\n06/04 Fred : Et après ?\n06/04 B : Après, plus de vigile.\n02/05 Fred : Le vigile a disparu. Il sait tout. Je veux le double, sinon je parle.\n02/05 B : Ce soir, Vénissieux. Je n'en dirai pas plus."
       },
       "highlights": [
         {
-          "text": "14/04 B. : Après, plus de vigile.",
+          "text": "06/04 B : Après, plus de vigile.",
           "clue": "sms"
         }
       ],
       "gate": {
         "type": "spot",
         "prompt": "¿Qué mensaje muestra que «B.» citó a Fred el día en que murió?",
-        "answer": "Je n'en dirai pas plus.",
+        "answer": "02/05 B : Ce soir, Vénissieux.",
         "hint": "Fred desapareció el 2 de mayo. Busca el último mensaje.",
-        "explain": "«Ce soir, Vénissieux. Je n'en dirai pas plus.»: el 2 de mayo, el día de su desaparición, Fred pide más dinero y «B.» lo cita esa noche en Vénissieux. Firma con su frase de siempre. Y el 14 de abril ya había escrito lo que pensaba hacer con Bruno: «Après, plus de vigile».",
+        "explain": "«Ce soir, Vénissieux»: el 2 de mayo, el día de su desaparición, Fred pide más dinero y «B.» lo cita esa noche en Vénissieux. Y firma con su frase de siempre: «Je n'en dirai pas plus». El 6 de abril ya había escrito lo que pensaba hacer con Bruno: «Après, plus de vigile».",
         "tags": [
           "comprehension-ecrite"
         ],
-        "onFail": "Aubry lee el último mensaje en voz alta, despacio. Luego repite la última frase: «Je n'en dirai pas plus».",
+        "onFail": "Aubry lee el último mensaje en voz alta, despacio: «Ce soir, Vénissieux». Era la noche en que murió.",
         "next": "s6"
       },
       "art": "commissariat"
@@ -348,9 +348,9 @@
       "id": "s6",
       "place": "Hôtel de police, 16 h",
       "kind": "document",
-      "intro": "Con el número de «B.», el juez ha autorizado pedir sus registros a la compañía telefónica. Aubry pone dos hojas sobre la mesa. Anne-Sophie ha traído una tercera: la factura del teléfono fijo de Odile.",
+      "intro": "Con el número de «B.», el juez ha autorizado pedir sus registros a la compañía telefónica. Aubry pone dos hojas sobre la mesa. Anne-Sophie ha traído una tercera: el registro de llamadas entrantes de la línea de Odile, que el operador ha entregado a petición del juez.",
       "doc": {
-        "type": "Relevé de la ligne fixe de Mme Dubreuil (extrait)",
+        "type": "Relevé des appels entrants, ligne fixe de Mme Dubreuil (extrait)",
         "text": "Appels entrants, nuit du 18 au 19 avril : 3 h 02, 3 h 04, 3 h 05, 3 h 07, 3 h 10. Numéro : 06 41 27 88 03.\nNuit du 25 au 26 avril : 3 h 01, 3 h 03, 3 h 06, 3 h 09. Même numéro."
       },
       "doc2": {
@@ -377,11 +377,12 @@
           "Marchetti appelait Odile pour la prévenir"
         ],
         "hint": "Compara el número de la primera hoja con el de la segunda, y las fechas.",
-        "explain": "El número que llamaba a Odile a las tres de la madrugada es el de «B.». Esas mismas noches, el teléfono estaba a 300 metros de casa de Lacombe; de día, junto a la sede de Saône Horizon; y el 2 de mayo por la noche, en Vénissieux.",
+        "explain": "El número que llamaba a Odile a las tres de la madrugada es el de «B.». Esas mismas noches, el teléfono estaba a 300 metros de casa de Lacombe; de día, junto a la sede de Saône Horizon; y el 2 de mayo por la noche, en Vénissieux. O Lacombe estaba allí esa noche, o le había prestado el teléfono a alguien. Alguien con guantes, quizá.",
         "tags": [
           "comprehension-ecrite"
         ],
         "onFail": "Anne-Sophie pone las dos hojas una encima de otra: «Même numéro. Mêmes nuits. Caluire»",
+        "clue": "bornage",
         "next": "s7"
       },
       "art": "commissariat"
@@ -398,7 +399,7 @@
       "lines": [
         {
           "who": "aubry",
-          "fr": "Monsieur Bertrand Lacombe ? Vous êtes placé en garde à vue pour complicité de vol, menaces et complicité de meurtre. Vous pouvez garder le silence."
+          "fr": "Monsieur Bertrand Lacombe ? Vous êtes placé en garde à vue pour complicité de vol, appels malveillants et complicité d'assassinat. Vous avez le droit de vous taire."
         },
         {
           "who": "lacombe",
@@ -492,7 +493,7 @@
           }
         ],
         "hint": "Repasa las facturas, los mensajes de Fred, la factura de Odile y la localización.",
-        "explain": "Lacombe pagaba a Marchetti con facturas que él mismo aprobaba, le daba órdenes desde el teléfono «B.» y con ese mismo teléfono llamaba a Odile de madrugada. Lo que buscaba era hacer desaparecer los borradores de Henri antes de la votación.",
+        "explain": "Lacombe pagaba a Marchetti con facturas que él mismo aprobaba, le daba órdenes desde el teléfono «B.» y con ese mismo teléfono llamaba a Odile de madrugada. Los paquetes de las taquillas eran el negocio de Marchetti; Lacombe usó esa red una sola vez, para hacer desaparecer los borradores de Henri antes de la votación.",
         "tags": [
           "deduction"
         ],
@@ -631,7 +632,7 @@
         },
         {
           "id": "f4",
-          "fr": "Bruno Lefaure vit sous protection policière à une adresse tenue secrète.",
+          "fr": "Bruno Lefaure est protégé par la police dans un appartement de Villeurbanne.",
           "verified": true,
           "sensitive": true
         },
@@ -651,9 +652,9 @@
     }
   ],
   "ending": {
-    "base": "Bertrand Lacombe pasa cuarenta y ocho horas en comisaría y sale imputado por complicidad de asesinato. Saône Horizon lo despide «con efecto inmediato» y retira el proyecto de los talleres. El lunes no llegan las excavadoras. Odile te invita a la rue d'Austerlitz: en un taller polvoriento, un telar de seda centenario sigue en pie. «Henri disait qu'ils pouvaient encore marcher. Il avait raison.» El hombre de los guantes, en cambio, sigue sin nombre.",
+    "base": "Tras cuarenta y ocho horas de detención, Bertrand Lacombe pasa a disposición de un juez de instrucción, que lo imputa por complicidad de asesinato y lo envía a prisión provisional. Saône Horizon lo despide «con efecto inmediato» y retira el proyecto de los talleres. El lunes no llegan las excavadoras. Odile te invita a la rue d'Austerlitz: en un taller polvoriento, un telar de seda centenario sigue en pie. «Henri disait qu'ils pouvaient encore marcher. Il avait raison.» El hombre de los guantes, en cambio, sigue sin nombre.",
     "discreet": "El informe no dice dónde vive Bruno. Un mes después recibes una postal sin remite, de un pueblo de los Alpes: «Merci. Je respire. B.».",
-    "indiscreet": "El informe mencionaba que Bruno vive bajo protección. El dato circula por el expediente y la policía tiene que trasladarlo de urgencia. Bruno ya no confía en nadie, tampoco en la agencia.",
+    "indiscreet": "El informe decía en qué ciudad lo protegen. El dato circula por el expediente y la policía tiene que trasladarlo de urgencia. Bruno ya no confía en nadie, tampoco en la agencia.",
     "rumour": "Además, el informe afirmaba que Lacombe mató a Marchetti con sus propias manos. Nada lo prueba, y su abogado lo usa para pedir que se anule todo el informe. El juez lo aparta: el caso tendrá que sostenerse sin tu trabajo.",
     "ifClue": {
       "cave": "Unos días después, la policía enseña a Odile varias fotos. Ella señala una sin dudar: un hombre de unos cuarenta años, cara corriente. «C'est lui. Il est venu pour le compteur d'eau, la semaine de la cave. Il portait des gants.»"
@@ -691,7 +692,7 @@
       ],
       [
         "le box",
-        "el trastero (de aparcamiento)"
+        "el box, la plaza de garaje cerrada"
       ],
       [
         "l'assurance-vie",

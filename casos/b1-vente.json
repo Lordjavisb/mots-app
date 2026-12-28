@@ -118,12 +118,12 @@
       "es": "El registro de Delorme anota cada objeto, su origen y lo que pagó."
     },
     "ravel-regle": {
-      "fr": "Registre : « Ravel — bague J & M — Y. M. — 400 €. La vieille était là. Réglé. »",
-      "es": "Registro: «Ravel — anillo J & M — Y. M. — 400 €. La vieja estaba en casa. Arreglado»."
+      "fr": "Registre : « Ravel — bague J & M — Mercier — 400 €. La vieille était là. Problème réglé. »",
+      "es": "Registro: «Ravel — anillo J & M — Mercier — 400 €. La vieja estaba en casa. Problema arreglado»."
     },
     "violon": {
-      "fr": "Registre : « Genève — violon Ferrand — commission 10 % — annulé (H. L. arrêté). »",
-      "es": "Registro: «Ginebra — violín Ferrand — comisión 10 % — anulado (H. L. detenido)»."
+      "fr": "Registre : « Genève — violon Ferrand — commission 10 % — annulé (Lenoir arrêté). »",
+      "es": "Registro: «Ginebra — violín Ferrand — comisión 10 % — anulado (Lenoir detenido)»."
     },
     "postit": {
       "fr": "Post-it : « Jeudi : retirer le 52 si la famille se manifeste. »",
@@ -147,7 +147,7 @@
         },
         {
           "who": "nadia",
-          "fr": "Jeudi, à deux heures, la vente commence. Si la montre et la bague sont vendues, elles disparaissent. Pour toujours."
+          "fr": "Je peux faire retirer la montre demain. Mais alors Delorme dira qu'on l'a trompé, et tout le reste disparaîtra. Il faut qu'il ne se doute de rien jusqu'à jeudi, deux heures."
         },
         {
           "who": "simone",
@@ -281,7 +281,7 @@
       "voicemail": {
         "who": "sandrine",
         "time": "Lundi, 23 h 50",
-        "fr": "Bonsoir… Je sais que vous posez des questions sur la galerie Delorme. Je travaille aux Glycines, la maison de retraite. Quand un résident meurt, la nuit, je prends ses bagues avant l'arrivée de la famille. Monsieur Delorme me donne cent euros par bague. Je ne veux plus. Je ne dors plus. Demain, à six heures, devant les Glycines. Venez sans personne."
+        "fr": "Bonsoir… Je sais que vous posez des questions sur la galerie Delorme. Il a parlé de vous au téléphone, il était nerveux. Je travaille aux Glycines, la maison de retraite. Quand un résident meurt, la nuit, je prends ses bagues avant l'arrivée de la famille. Monsieur Delorme me donne cent euros par bague. Je ne veux plus. Je ne dors plus. Demain, à six heures, devant les Glycines. Venez sans personne."
       },
       "gate": {
         "type": "gap",
@@ -290,7 +290,7 @@
         "answer": "famille",
         "tr": "Coge los anillos antes de que llegue la familia.",
         "hint": "¿Quién llega después de una muerte?",
-        "explain": "«Je prends ses bagues avant l'arrivée de la famille»: les quita los anillos a los muertos antes de que llegue nadie. Delorme le paga cien euros por anillo. Eso explica los lotes 60 a 64: «successions diverses».",
+        "explain": "«Je prends ses bagues avant l'arrivée de la famille»: les quita los anillos a los muertos antes de que llegue la familia. Delorme le paga cien euros por anillo. Eso explica los lotes 60 a 64: «successions diverses».",
         "tags": [
           "ecoute"
         ],
@@ -369,15 +369,15 @@
       "intro": "La víspera de una subasta, los lotes se exponen al público. La galería está llena de compradores. Delorme atiende a una pareja de suizos y la puerta de la trastienda se ha quedado entreabierta. Tienes cinco minutos.",
       "doc": {
         "type": "Registre de L. Delorme (photographié)",
-        "text": "12/09 Gauthier, Brotteaux — argenterie — Y. M. — 600 €.\n03/10 Ravel — bague J & M — Y. M. — 400 €. La vieille était là. Réglé.\n21/10 Glycines (S. B.) — 3 alliances — 300 €.\n29/10 Faure — montre R. F. — Y. M. — 350 €.\nGenève — violon Ferrand — commission 10 % — annulé (H. L. arrêté)."
+        "text": "14/10 Gauthier, Brotteaux — argenterie — Mercier — 600 €.\n05/11 Ravel — bague J & M — Mercier — 400 €. La vieille était là. Problème réglé.\n18/11 Glycines (Sandrine) — 3 alliances — 300 €.\n27/11 Faure — montre gravée 1961 — Mercier — 350 €.\n31/03 — 14 rue Pasteur, caves — stockage.\nGenève — violon Ferrand — commission 10 % — annulé (Lenoir arrêté)."
       },
       "highlights": [
         {
-          "text": "03/10 Ravel — bague J & M — Y. M. — 400 €.",
+          "text": "05/11 Ravel — bague J & M — Mercier — 400 €.",
           "clue": "ravel-regle"
         },
         {
-          "text": "Genève — violon Ferrand — commission 10 % — annulé (H. L. arrêté).",
+          "text": "Genève — violon Ferrand — commission 10 % — annulé (Lenoir arrêté).",
           "clue": "violon"
         }
       ],
@@ -386,7 +386,7 @@
         "prompt": "¿Qué frase del registro muestra que Delorme sabía lo que había pasado en casa de Mme Ravel?",
         "answer": "La vieille était là.",
         "hint": "Busca la línea de Ravel. Lee lo que hay después del precio.",
-        "explain": "«La vieille était là. Réglé.»: Delorme sabía que Mme Ravel estaba en casa durante el robo, y anotó que el «problema» estaba «arreglado». Murió dos días después. Ya no es receptación: es algo mucho peor.",
+        "explain": "«La vieille était là. Problème réglé.»: Delorme sabía que Mme Ravel estaba en casa durante el robo, y anotó que el «problema» estaba «arreglado». Murió dos días después. No prueba quién la tiró, pero sí que Delorme lo sabía.",
         "tags": [
           "comprehension-ecrite",
           "imparfait"
@@ -491,8 +491,8 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Des tableaux contre le mur. Au dos de l'un d'eux, une vieille étiquette : « Gauthier, Brotteaux ».",
-                "tr": "Cuadros apoyados en la pared. Detrás de uno, una etiqueta antigua: «Gauthier, Brotteaux»."
+                "fr": "Des tableaux contre le mur. Derrière, une boîte d'argenterie avec une vieille étiquette : « Gauthier, Brotteaux ».",
+                "tr": "Cuadros apoyados en la pared. Detrás, una caja de cubertería de plata con una etiqueta antigua: «Gauthier, Brotteaux»."
               }
             ]
           },
@@ -510,8 +510,8 @@
               {
                 "v": "Ouvrir",
                 "es": "Abrir",
-                "fr": "Une fenêtre sale. On voit la cour, et la camionnette blanche de Lumière Expertises, sous une bâche.",
-                "tr": "Una ventana sucia. Se ve el patio y la furgoneta blanca de Lumière Expertises, bajo una lona."
+                "fr": "Une fenêtre sale. On voit la cour, et des cartons de prospectus « Lumière Expertises », sous une bâche.",
+                "tr": "Una ventana sucia. Se ve el patio y cajas de folletos de «Lumière Expertises», bajo una lona."
               }
             ]
           },
@@ -567,7 +567,7 @@
               {
                 "v": "Toucher",
                 "es": "Tocar",
-                "fr": "Un chiffon noir de poussière dorée. Quelqu'un a frotté des bijoux, il n'y a pas longtemps.",
+                "fr": "Un chiffon taché de noir et de poussière dorée. Quelqu'un a frotté des bijoux il n'y a pas longtemps.",
                 "tr": "Un trapo negro de polvo dorado. Alguien ha frotado joyas hace poco."
               }
             ]
@@ -587,7 +587,8 @@
                 "v": "Lire",
                 "es": "Leer",
                 "fr": "Un post-it sur le miroir : « Jeudi : retirer le 52 si la famille se manifeste. »",
-                "tr": "Un pósit en el espejo: «Jueves: retirar el 52 si la familia da señales»."
+                "tr": "Un pósit en el espejo: «Jueves: retirar el 52 si la familia da señales».",
+                "key": true
               }
             ]
           }
@@ -630,11 +631,11 @@
       "lines": [
         {
           "who": "nadia",
-          "fr": "« La vieille était là. Réglé. » Le dossier de Mme Ravel disait : chute accidentelle."
+          "fr": "« La vieille était là. Problème réglé. » Le dossier de Mme Ravel disait : chute accidentelle."
         },
         {
           "who": "nadia",
-          "fr": "Vos photos, je ne peux pas les utiliser comme preuves : vous êtes entré dans une pièce privée. Mais elles me donnent une raison sérieuse. Et une raison sérieuse, ça suffit au juge pour une perquisition."
+          "fr": "Vos photos, je ne peux pas les utiliser comme preuves : elles ont été prises dans une pièce privée, sans autorisation. Mais elles me donnent une raison sérieuse. Et une raison sérieuse, ça suffit au juge pour une perquisition."
         },
         {
           "who": "nadia",
@@ -651,7 +652,7 @@
           "Pour rien : elles sont illégales"
         ],
         "hint": "«Ça suffit au juge pour une perquisition».",
-        "explain": "Las fotos no valen como prueba en un juicio, porque entraste en una estancia privada, pero dan a la capitana un motivo serio para pedir al juez un registro. Lo que encuentre la policía en ese registro sí será prueba.",
+        "explain": "Las fotos no valen como prueba en un juicio, porque se hicieron en una estancia privada sin permiso, pero dan a la capitana un motivo serio para pedir al juez un registro. Lo que encuentre la policía en ese registro sí será prueba.",
         "tags": [
           "comprehension-orale"
         ],
@@ -668,7 +669,7 @@
       },
       "place": "Hôtel des ventes des Brotteaux",
       "kind": "dialogue",
-      "intro": "Sala llena, sillas de terciopelo, paletas numeradas. Germaine está en la tercera fila, muy recta. Delorme, de pie junto al subastador, anuncia los lotes con voz suave.",
+      "intro": "Sala llena, sillas de terciopelo, paletas numeradas. Germaine y Lucas Ravel están en la tercera fila, muy rectos. Delorme, de pie junto al commissaire-priseur, presenta cada lote antes de la puja con voz suave. Cuando ve a Lucas, deja de sonreír.",
       "lines": [
         {
           "who": "delorme",
@@ -726,16 +727,16 @@
       "id": "s9",
       "place": "Agence Morel, jeudi soir",
       "kind": "task",
-      "intro": "La policía ha registrado la galería durante tres horas. Simone borra por fin la palabra que llevaba semanas en la pizarra, «Expert ?», y dibuja cuatro casillas.",
+      "intro": "La policía ha registrado la galería durante tres horas. Simone mira la palabra que lleva meses en la pizarra, «Expert ?», y dibuja debajo cuatro casillas.",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
         "slots": [
           {
-            "label": "Qui achetait les objets volés ?",
+            "label": "Qui achetait les objets volés pour les revendre aux enchères ?",
             "options": [
               "Laurent Delorme",
-              "Bernard Coste",
+              "Hugo Lenoir",
               "Sandrine Bayle"
             ],
             "answer": "Laurent Delorme"
@@ -797,11 +798,11 @@
           "discretion",
           "lot47",
           "jm",
-          "glycines"
+          "lot52"
         ],
         "hint": "Una pista muestra que lo apuntaba todo; otra, que se preparaba para esconder un lote si la familia aparecía.",
         "explain": "El registro anota de quién viene cada objeto y cuánto pagó, con comentarios que no dejan dudas. El pósit muestra que preveía retirar el anillo si la familia lo reconocía. La discreción o el catálogo, solos, no prueban que supiera nada.",
-        "onFail": "Simone deja dos fotos sobre la mesa: «Le registre, et le post-it. Un innocent ne prépare pas sa fuite».",
+        "onFail": "Simone deja dos fotos sobre la mesa: «Le registre, et le post-it. Un innocent ne prévoit pas de cacher un lot».",
         "tags": [
           "deduction"
         ],
@@ -891,7 +892,7 @@
       "facts": [
         {
           "id": "f1",
-          "fr": "La montre de M. Faure et la bague de Mme Ravel étaient en vente chez Laurent Delorme.",
+          "fr": "La montre de M. Faure et la bague de Mme Ravel étaient en vente aux Brotteaux, avec Laurent Delorme comme expert.",
           "verified": true,
           "required": true
         },
@@ -903,12 +904,12 @@
         },
         {
           "id": "f3",
-          "fr": "Une aide-soignante des Glycines prenait les bagues des résidents morts pour les lui vendre.",
+          "fr": "Une aide-soignante des Glycines prenait les bagues des résidents morts pour les vendre à Laurent Delorme.",
           "verified": true
         },
         {
           "id": "f4",
-          "fr": "Sandrine Bayle, mère seule, a avoué en pleurant et a peur de perdre son fils.",
+          "fr": "Sandrine Bayle a un fils et a peur de le perdre si elle témoigne.",
           "verified": true,
           "sensitive": true
         },
@@ -928,7 +929,7 @@
     }
   ],
   "ending": {
-    "base": "Laurent Delorme pasa la noche en comisaría. En su caja fuerte, la policía encuentra cuarenta y dos joyas con su etiqueta, su nombre y su fecha. Germaine recupera el reloj de René y le da cuerda delante de ti: todavía funciona. Un mes después, el juez reabre el expediente de Mme Ravel; la caída ya no parece un accidente. En la pizarra de la agencia, Simone tacha «Expert ?» y escribe al lado, con letra grande: «Delorme. Fin».",
+    "base": "Laurent Delorme pasa la noche en comisaría. En su caja fuerte, la policía encuentra cuarenta y dos joyas con su etiqueta, su nombre y su fecha. Entre sus papeles hay también una promesa de compra del 14 de la rue Pasteur, firmada por Thierry Vautrin: Delorme quería los sótanos como almacén. Germaine recupera el reloj de René y le da cuerda delante de ti: todavía funciona. Un mes después, el juez reabre el expediente de Mme Ravel; la caída ya no parece un accidente. En la pizarra de la agencia, Simone tacha «Expert ?» y escribe al lado, con letra grande: «Delorme. Fin».",
     "discreet": "El informe no habla de la vida privada de Sandrine. Declara ante el juez por voluntad propia. Pierde su trabajo, pero no a su hijo.",
     "indiscreet": "El informe contaba la situación familiar de Sandrine. El abogado de Delorme lo usa para presentarla como una mujer desesperada capaz de inventar cualquier cosa. Su testimonio pierde fuerza.",
     "rumour": "Además, el informe acusaba a Mercier de matar a Mme Ravel. Nada lo prueba todavía, y su abogado consigue que el juez aparte el informe: la familia Ravel tendrá que esperar.",

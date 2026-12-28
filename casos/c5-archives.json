@@ -3,7 +3,7 @@
   "level": "C1",
   "district": "presquile",
   "title": "L'original",
-  "premise": "Trabajas como detective en la Agence Morel. Odile Dubreuil, viuda de un experto en patrimonio, sostiene en público que el informe de su marido sobre los talleres de canuts de la Croix-Rousse fue falsificado en 2019. Los abogados de la promotora Saône Horizon la amenazan con una demanda por difamación: según ellos, no existe ningún documento auténtico que le dé la razón. Henri Dubreuil depositó el original firmado en los Archives municipales. Su abogada, Anne-Sophie Garnier, encarga a la agencia encontrarlo antes de que venza el plazo. Pero alguien llegó a esa caja antes que tú.",
+  "premise": "Trabajas como detective en la Agence Morel. Odile Dubreuil, viuda de un experto en patrimonio, sostiene en público que el informe de su marido sobre los talleres de canuts de la Croix-Rousse fue falsificado en 2019. Los abogados de la promotora Saône Horizon la amenazan con una demanda por difamación: según ellos, no existe ningún documento auténtico que le dé la razón: Odile solo tiene los borradores sin firmar de Henri y la copia de una carta suya. Henri Dubreuil depositó el original firmado en los Archives municipales. Su abogada, Anne-Sophie Garnier, encarga a la agencia encontrarlo antes de que venza el plazo. Pero alguien llegó a esa caja antes que tú.",
   "grammarTags": [
     "conditionnel",
     "subjonctif",
@@ -140,11 +140,11 @@
         ],
         "tr": "Haría falta que la Sra. Dubreuil pudiera presentar el original firmado del informe.",
         "hint": "«Il faudrait que» rige subjuntivo, aunque vaya en condicional.",
-        "explain": "«Il faudrait que» exige subjuntivo: «qu'il puisse». (En lengua literaria se encuentra también el imperfecto de subjuntivo, «qu'il pût».)",
+        "explain": "«Il faudrait que» exige subjuntivo: «qu'elle puisse». (En lengua literaria se encuentra también el imperfecto de subjuntivo, «qu'elle pût».)",
         "tags": [
           "subjonctif"
         ],
-        "onFail": "Anne-Sophie corrige al margen, sin levantar la vista: «Il faudrait qu'il puisse. Subjonctif, toujours».",
+        "onFail": "Anne-Sophie corrige al margen, sin levantar la vista: «Il faudrait qu'elle puisse. Subjonctif, toujours».",
         "next": "s3"
       },
       "art": "agence",
@@ -162,7 +162,7 @@
         },
         {
           "who": "morand",
-          "fr": "Votre dossier, je m'en souviens. En 2021, un chercheur l'a demandé : M. Vidal. Il avait été notre restaurateur, autrefois. Le meilleur que j'aie connu. Il est parti peu après… après l'accident."
+          "fr": "Votre dossier, je m'en souviens. En 2021, un chercheur l'a demandé : M. Vidal. Il avait été notre restaurateur jusqu'en 2018. Le meilleur que j'aie connu. On ne l'a plus revu ici après… après l'accident."
         },
         {
           "who": "morand",
@@ -172,7 +172,7 @@
       "questions": [
         {
           "ask": "Quel accident ?",
-          "answer": "Camille Rivière, notre jeune restauratrice. Elle est tombée d'une échelle, dans les magasins du sous-sol, un soir de mars 2021. Elle était seule. On l'a trouvée le lendemain matin. Elle avait vingt-six ans.",
+          "answer": "Camille Rivière, notre jeune restauratrice. Elle est tombée d'une échelle, dans les magasins du sous-sol, un soir de mars 2021. Elle était seule. On l'a trouvée le lendemain matin. Elle avait vingt-six ans. Après l'accident, on a fermé les magasins du sous-sol pendant six mois.",
           "clue": "camille"
         },
         {
@@ -197,7 +197,7 @@
       "intro": "Antes de traer la caja, Morand te tiende la ficha histórica de los talleres.",
       "doc": {
         "type": "Notice historique — Ateliers de la rue d'Austerlitz",
-        "text": "Les ateliers furent construits en 1824, lorsque les fabricants de soie s'installèrent sur les pentes de la Croix-Rousse. Leurs plafonds, d'une hauteur inhabituelle, accueillirent les métiers Jacquard. Les canuts y travaillèrent jusqu'en 1930, date à laquelle le dernier métier cessa de battre. Le bâtiment, longtemps oublié, ne fit l'objet d'aucune protection."
+        "text": "Les ateliers furent construits en 1824, lorsque les canuts, chassés de la ville basse, s'installèrent sur les pentes de la Croix-Rousse. Leurs plafonds, d'une hauteur inhabituelle, accueillirent les métiers Jacquard. Les canuts y travaillèrent jusqu'en 1930, date à laquelle le dernier métier cessa de battre. Le bâtiment, longtemps oublié, ne fit l'objet d'aucune protection."
       },
       "gate": {
         "type": "choice",
@@ -400,7 +400,7 @@
         ]
       },
       "chapter": {
-        "title": "Jour 2 · Viernes",
+        "title": "Jour 2 · Vendredi",
         "text": "La caja gris."
       },
       "doc2": {
@@ -417,7 +417,7 @@
       "needsClue": "vidal",
       "doc": {
         "type": "Lettre de Camille Rivière, 10 mars 2021",
-        "text": "Pour qui ouvrira ce dossier après moi,\nHier, M. Vidal a consulté ce dossier. Ce matin, en le reconditionnant, j'ai trouvé un deuxième exemplaire glissé dedans. Ce n'est pas le nôtre : le papier est neuf, le tampon est faux. Je les ai laissés tous les deux, pour qu'on puisse comparer un jour.\nJe n'ose en parler à personne. M. Vidal a des amis à la mairie, et il m'a dit ce matin, en souriant, que les échelles des magasins étaient « bien dangereuses pour une jeune femme seule ».\nC. R."
+        "text": "Pour qui ouvrira ce dossier après moi,\nHier, M. Vidal a consulté ce dossier. Ce matin, en le reconditionnant, j'ai trouvé un deuxième exemplaire glissé dedans. Ce n'est pas le nôtre : le papier est neuf, le tampon est faux. L'original n'était plus dans la chemise : je l'ai retrouvé sur le chariot de M. Vidal, prêt à sortir, et je l'ai remis à sa place. Je les ai laissés tous les deux, pour qu'on puisse comparer un jour.\nJe n'ose en parler à personne. M. Vidal a des amis à la mairie, et il m'a dit ce matin, en souriant, que les échelles des magasins étaient « bien dangereuses pour une jeune femme seule ».\nC. R."
       },
       "highlights": [
         {
@@ -450,7 +450,7 @@
       "id": "s7",
       "place": "Esplanade de Fourvière, dimanche",
       "kind": "dialogue",
-      "intro": "Domingo, 10:00. Toda Lyon a vuestros pies. Martine Rivière ha elegido el sitio: aquí venía con su hija de pequeña. No ha traído flores. Lleva en el bolso la carta de Camille, que le has enseñado por teléfono.",
+      "intro": "Domingo, 10:00. Toda Lyon a vuestros pies. Martine Rivière ha elegido el sitio: aquí venía con su hija de pequeña. No ha traído flores. Lleva en el bolso, impresa, la foto de la carta de Camille que le enviaste anoche.",
       "lines": [
         {
           "who": "martine",
@@ -462,7 +462,7 @@
         },
         {
           "who": "martine",
-          "fr": "Trois jours avant, elle m'avait dit au téléphone : « Maman, si je disais ce que j'ai vu, personne ne me croirait. » Je ne lui ai pas posé de questions. Je n'en pose plus depuis."
+          "fr": "Deux jours avant, elle m'avait dit au téléphone : « Maman, si je disais ce que j'ai vu, personne ne me croirait. » Je ne lui ai pas posé de questions. Je n'en pose plus depuis."
         }
       ],
       "questions": [
@@ -501,7 +501,7 @@
       },
       "art": "fourviere",
       "chapter": {
-        "title": "Jour 3 · Domingo",
+        "title": "Jour 4 · Dimanche",
         "text": "La madre de Camille."
       }
     },
@@ -638,16 +638,14 @@
   "ending": {
     "base": "Con el original y la carta de Camille, Anne-Sophie contesta al requerimiento en dos líneas. Saône Horizon retira la amenaza de demanda al día siguiente, sin explicación. La fiscalía abre una investigación por falsedad documental. Morand ha mandado retirar la escalera rodante del sótano; dice que no soporta verla.",
     "discreet": "El informe no habla del miedo de Camille ni de lo que le contaba a su madre: bastaba con su carta. Martine Rivière te escribe una semana después: «Merci d'avoir parlé d'elle comme d'une professionnelle. C'est ce qu'elle était».",
-    "indiscreet": "El informe contaba los últimos días de Camille, su miedo, sus confidencias. El abogado de Vidal lo usa para presentarla como una joven frágil e imaginativa. Martine Rivière no vuelve a contestar al teléfono.",
-    "rumour": "Además, el informe acusaba a Vidal de haber empujado a Camille. Nada lo prueba todavía, y su abogado consigue que el juez aparte el informe. La muerte de Camille sigue siendo, oficialmente, un accidente.",
+    "indiscreet": "El informe contaba los últimos días de Camille, su miedo, sus confidencias. Alguien en el ayuntamiento lo usa para presentarla como una joven frágil e imaginativa. Martine Rivière no vuelve a contestar al teléfono.",
+    "rumour": "Además, el informe acusaba a Vidal de haber empujado a Camille. Nada lo prueba todavía. Vidal amenaza a la agencia con una querella por difamación y Anne-Sophie tiene que retirar el informe del expediente. La muerte de Camille sigue siendo, oficialmente, un accidente.",
     "ifClue": {
       "jamais-le-soir": "Esa noche, Simone escribe en la pizarra una pregunta que no borra: «Qui a demandé à Camille de rester ?»."
     }
   },
   "rewards": {
-    "tutoiement": [
-      "morand"
-    ],
+    "tutoiement": [],
     "unlocks": [],
     "vocab": [
       [

@@ -4,7 +4,7 @@
   "district": "part-dieu",
   "role": "detective",
   "title": "La voiture de Vénissieux",
-  "premise": "Trabajas como detective en la Agence Morel. Hace dos semanas, en un descampado de Vénissieux, apareció quemado el coche de Bruno Lefaure, un vigilante nocturno de la estación de la Part-Dieu que había confesado vaciar taquillas por encargo de un desconocido. Dentro había un cuerpo irreconocible. La policía da el caso por cerrado: Bruno está muerto. Pero su hermana, Karine, ha recibido una llamada que lo cambia todo.",
+  "premise": "Trabajas como detective en la Agence Morel. Hace dos semanas, en un descampado de Vénissieux, apareció quemado el coche de Bruno Lefaure, un vigilante nocturno de la estación de la Part-Dieu que había confesado vaciar taquillas por encargo de un desconocido. Dentro había un cuerpo irreconocible. Para la policía, el muerto es Bruno, y buscan a su asesino. Pero su hermana, Karine, ha recibido una llamada que lo cambia todo.",
   "grammarTags": [
     "subjonctif",
     "plus-que-parfait",
@@ -104,7 +104,7 @@
       "es": "Anoche, un número desconocido llamó a Karine: «No soy yo. No digas nada»."
     },
     "hotel": {
-      "fr": "Quand il se disputait avec sa femme, Bruno dormait à l'Hôtel du Lion, près de Perrache.",
+      "fr": "Quand il se disputait avec son ex-femme, Bruno dormait à l'Hôtel du Lion, près de Perrache.",
       "es": "Cuando discutía con su mujer, Bruno dormía en el Hôtel du Lion, cerca de Perrache."
     },
     "autopsie": {
@@ -140,8 +140,8 @@
       "es": "Bruno reconoce la voz de la rueda de prensa de Saône Horizon: «Je n'en dirai pas plus»."
     },
     "marchetti": {
-      "fr": "Frédéric Marchetti, ancien agent de sécurité, était chauffeur occasionnel pour Saône Horizon.",
-      "es": "Frédéric Marchetti, antiguo vigilante, trabajaba de chófer ocasional para Saône Horizon."
+      "fr": "L'identification dentaire désigne Frédéric Marchetti, 51 ans, chauffeur occasionnel pour Saône Horizon.",
+      "es": "La identificación dental señala a Frédéric Marchetti, 51 años, chófer ocasional de Saône Horizon."
     }
   },
   "scenes": [
@@ -157,7 +157,7 @@
       "lines": [
         {
           "who": "karine",
-          "fr": "La police dit que c'est Bruno, dans la voiture. Sa voiture, sa montre fondue au poignet. Ils m'ont demandé de choisir un cercueil."
+          "fr": "La police dit que c'est Bruno, dans la voiture. Sa voiture, ses papiers dans la boîte à gants. Ils m'ont demandé de choisir un cercueil."
         },
         {
           "who": "karine",
@@ -171,7 +171,7 @@
       "questions": [
         {
           "ask": "Où est-ce qu'il pourrait se cacher ?",
-          "answer": "Quand il se disputait avec sa femme, il dormait dans un petit hôtel près de Perrache. L'Hôtel du Lion. Il disait que personne ne pensait à le chercher là.",
+          "answer": "Quand il se disputait avec son ex-femme, avant le divorce, il dormait dans un petit hôtel près de Perrache. L'Hôtel du Lion. Il disait que personne ne pensait à le chercher là.",
           "clue": "hotel"
         },
         {
@@ -206,12 +206,12 @@
     },
     {
       "id": "s2",
-      "place": "Hôtel de police, Lyon 7e",
+      "place": "Hôtel de police, Lyon 8e",
       "kind": "document",
       "intro": "El teniente Aubry le debe un favor a Simone. Te deja leer, sin fotografiar, el resumen de la autopsia. Hay un detalle que nadie ha querido mirar.",
       "doc": {
         "type": "Rapport d'autopsie (résumé)",
-        "text": "Homme de 40 à 50 ans, corps entièrement carbonisé.\nFracture du crâne à l'arrière de la tête, provoquée par un objet lourd.\nAbsence de suie dans les voies respiratoires.\nLe décès est antérieur à l'incendie.\nSoins dentaires récents (couronne posée il y a moins d'un an)."
+        "text": "Homme de 45 à 55 ans, corps entièrement carbonisé.\nFracture du crâne à l'arrière de la tête, provoquée par un objet lourd.\nAbsence de suie dans les voies respiratoires.\nLe décès est antérieur à l'incendie.\nSoins dentaires récents (couronne posée il y a moins d'un an)."
       },
       "highlights": [
         {
@@ -246,7 +246,7 @@
         },
         {
           "who": "aubry",
-          "fr": "Sa sœur dit qu'il n'allait jamais chez le dentiste ? Il faudrait qu'elle le prouve. On n'a aucun dossier dentaire de lui."
+          "fr": "Sa sœur dit qu'il n'allait jamais chez le dentiste ? On lui a fait un prélèvement ADN, mais le labo a six semaines de retard. En attendant, on n'a aucun dossier dentaire de lui."
         },
         {
           "who": "aubry",
@@ -346,11 +346,15 @@
         },
         {
           "who": "bruno",
-          "fr": "Le mort, c'est Fred. Celui qui m'apportait l'argent. On s'était donné rendez-vous à Vénissieux, avec ma voiture, pour qu'il me paie la dernière enveloppe."
+          "fr": "Le mort, c'est Fred. Celui qui m'apportait l'argent. Depuis l'histoire des consignes, je ne pouvais plus me montrer : je lui avais prêté ma voiture. On devait se retrouver à Vénissieux, pour qu'il me paie la dernière enveloppe."
         },
         {
           "who": "bruno",
-          "fr": "J'étais en retard. Quand je suis arrivé, la voiture brûlait déjà. Ils ont cru que Fred, c'était moi. Ou alors ils voulaient tuer Fred, parce qu'il parlait trop. Je ne sais pas."
+          "fr": "J'étais en retard, j'étais venu en bus. Quand je suis arrivé, la voiture brûlait déjà. Ils ont cru que Fred, c'était moi. Ou alors ils voulaient tuer Fred, parce qu'il parlait trop. Je ne sais pas."
+        },
+        {
+          "who": "bruno",
+          "fr": "Le patron, je ne l'ai jamais vu. Une seule fois, il m'a appelé lui-même, pour l'enveloppe du casier 118. Une voix douce, de quelqu'un qui parle à la radio. À la fin, il a dit : « Je n'en dirai pas plus »."
         }
       ],
       "questions": [
@@ -366,16 +370,16 @@
         },
         {
           "ask": "Vous avez déjà vu celui qui donnait les ordres ?",
-          "answer": "Jamais. Une seule fois, il m'a appelé lui-même, pour l'enveloppe du casier 118. Une voix douce, de quelqu'un qui parle à la radio. À la fin, il a dit : « Je n'en dirai pas plus »."
+          "answer": "Jamais. Je vous l'ai dit : juste sa voix, une fois."
         }
       ],
       "minQuestions": 2,
       "gate": {
         "type": "choice",
         "prompt": "Bruno tiembla. Quiere cerrar la puerta. ¿Qué le dices?",
-        "answer": "Personne ne sait que vous êtes ici, à part Karine et moi. Je ne dirai rien à la police sans votre accord.",
+        "answer": "Personne d'autre ne saura que vous êtes ici. Je ne dirai rien à la police sans votre accord.",
         "options": [
-          "Personne ne sait que vous êtes ici, à part Karine et moi. Je ne dirai rien à la police sans votre accord.",
+          "Personne d'autre ne saura que vous êtes ici. Je ne dirai rien à la police sans votre accord.",
           "Vous devez venir avec moi au commissariat, tout de suite.",
           "Si vous ne parlez pas, ils vous trouveront de toute façon."
         ],
@@ -398,7 +402,7 @@
       "voicemail": {
         "who": "karine",
         "time": "Mardi, 2 h 15",
-        "fr": "C'est Karine. Il y a un homme devant chez moi. Il était déjà là hier soir. Il a sonné une fois, il a demandé si j'avais « des nouvelles de mon frère », très poliment. Il portait des gants. En plein mois de mai. Rappelez-moi. Non… ne me rappelez pas. Envoyez un message."
+        "fr": "C'est Karine. Il y a un homme devant chez moi. Il était déjà là dimanche soir. Il a sonné une fois, il a demandé si j'avais « des nouvelles de mon frère », très poliment. Il portait des gants. En plein mois de mai. Rappelez-moi. Non… ne me rappelez pas. Envoyez un message."
       },
       "gate": {
         "type": "gap",
@@ -424,11 +428,11 @@
       },
       "place": "Café des Sports, rue de la Villette",
       "kind": "dialogue",
-      "intro": "Un bar de barrio con la tele encendida y una cafetera que hace un ruido terrible. Jeannot, el dueño, seca vasos sin quitarte ojo. Antes de hablar con él, echa un vistazo.",
+      "intro": "Un bar de barrio con la tele encendida y una cafetera que hace un ruido terrible. Jeannot, el dueño, seca vasos sin quitarte ojo. Antes de hablar con él, echas un vistazo al local.",
       "lines": [
         {
           "who": "jeannot",
-          "fr": "Bruno ? Paix à son âme. Il venait le jeudi, oui. Avec un type en costume, toujours le même."
+          "fr": "Bruno ? Paix à son âme. Il venait le jeudi, oui. Enfin… il venait. Avec un type en costume, toujours le même."
         },
         {
           "who": "jeannot",
@@ -437,29 +441,30 @@
       ],
       "gate": {
         "type": "ask",
-        "prompt": "Pregúntale, con educación, si podría enseñarte las imágenes del último jueves.",
+        "prompt": "Pregúntale, con educación, si podría enseñarte las imágenes del jueves 29 de abril.",
         "tiles": [
           "Pourriez-vous",
           "me",
           "montrer",
           "les",
           "images",
-          "de",
+          "du",
           "jeudi",
-          "dernier",
+          "29",
+          "avril",
           "?",
           "Pourquoi",
           "gardez-vous",
           "Donnez-moi"
         ],
-        "answer": "Pourriez-vous me montrer les images de jeudi dernier ?",
+        "answer": "Pourriez-vous me montrer les images du jeudi 29 avril ?",
         "reply": {
           "who": "jeannot",
-          "fr": "Au moins, vous savez demander. Bon… Venez derrière. Deux minutes, pas plus. Tenez : jeudi, 18 h 40. Bruno, et le type en costume. Le type a laissé son journal sur la table. Il l'a laissé exprès, si vous voulez mon avis."
+          "fr": "Au moins, vous savez demander. Bon… Venez derrière. Deux minutes, pas plus. Tenez : jeudi 29, 18 h 40. Bruno, et le type en costume. Le type a laissé son journal sur la table. Il l'a laissé exprès, si vous voulez mon avis."
         },
         "wrong": [
           {
-            "match": "Donnez-moi les images de jeudi dernier ?",
+            "match": "Donnez-moi les images du jeudi 29 avril ?",
             "fr": "« Donnez-moi » ? Vous êtes de la police ? Non ? Alors la porte est là."
           }
         ],
@@ -548,8 +553,8 @@
               {
                 "v": "Lire",
                 "es": "Leer",
-                "fr": "Un vieux journal, plié sur la table du fond. Un article sur « Les Ateliers de la Soie ». Sur la photo, un homme souriant a été entouré au stylo, plusieurs fois.",
-                "tr": "Un periódico viejo, doblado en la mesa del fondo. Un artículo sobre «Les Ateliers de la Soie». En la foto, alguien ha rodeado con bolígrafo, varias veces, a un hombre sonriente.",
+                "fr": "Un vieux journal, plié sur la table du fond. Un article sur le projet immobilier de la rue d'Austerlitz. Sur la photo, un homme souriant a été entouré au stylo, plusieurs fois.",
+                "tr": "Un periódico viejo, doblado en la mesa del fondo. Un artículo sobre el proyecto inmobiliario de la rue d'Austerlitz. En la foto, alguien ha rodeado con bolígrafo, varias veces, a un hombre sonriente.",
                 "key": true
               }
             ]
@@ -568,8 +573,8 @@
               {
                 "v": "Toucher",
                 "es": "Tocar",
-                "fr": "Deux tasses sur la table du fond. Sur l'une, du rouge à lèvres. Bruno n'était pas toujours seul.",
-                "tr": "Dos tazas en la mesa del fondo. En una, carmín. Bruno no siempre estaba solo."
+                "fr": "Deux tasses sales sur la table du fond. Sur l'une, du rouge à lèvres. Jeannot ne fait pas souvent la vaisselle.",
+                "tr": "Dos tazas sucias en la mesa del fondo. En una, carmín. Jeannot no friega a menudo."
               }
             ]
           },
@@ -618,7 +623,7 @@
       "id": "s6b",
       "place": "Café des Sports, l'arrière-salle",
       "kind": "task",
-      "intro": "En la imagen congelada de la cámara, el hombre del traje tiene unos cincuenta años; Bruno lo reconoce como Fred. El periódico que dejó en la mesa sigue en la misma pila, con la foto rodeada con bolígrafo.",
+      "intro": "En la imagen congelada, el hombre del traje tiene unos cincuenta años y lleva las llaves de un coche negro: es Fred, tal como lo describió Bruno. Jeannot ha sacado de la pila de periódicos viejos el que dejó en la mesa, con la foto rodeada con bolígrafo.",
       "gate": {
         "type": "choice",
         "prompt": "¿Qué significa el periódico que Fred dejó «exprés»?",
@@ -675,27 +680,28 @@
       },
       "place": "Agence Morel, 10 h",
       "kind": "document",
-      "intro": "Con la pista del dentista, la policía ha comparado la corona del muerto con los registros de los dentistas de Lyon. Aubry le manda a Simone una hoja, sin comentario.",
+      "intro": "Con la pista del dentista, la policía ha seguido el número de serie de la corona hasta el laboratorio que la fabricó, y de ahí a una clínica de Villeurbanne. Aubry le manda a Simone una hoja, sin comentario.",
       "doc": {
         "type": "Note du lieutenant Aubry",
-        "text": "Identification dentaire : Frédéric Marchetti, 51 ans.\nAncien agent de sécurité. Sans emploi déclaré depuis 2022.\nDepuis deux ans, chauffeur occasionnel pour la société Saône Horizon (facturation via une petite société de transport).\nDisparu depuis le 2 mai. Personne n'avait signalé sa disparition."
+        "text": "Identification dentaire : Frédéric Marchetti, 51 ans.\nAncien agent de sécurité. Gérant d'une petite société de transport, Rhône Prestige Transport.\nDepuis deux ans, chauffeur occasionnel pour la société Saône Horizon.\nDisparu depuis le 2 mai. Personne n'avait signalé sa disparition."
       },
       "highlights": [
         {
-          "text": "Depuis deux ans, chauffeur occasionnel pour la société Saône Horizon (facturation via une petite société de transport).",
+          "text": "Depuis deux ans, chauffeur occasionnel pour la société Saône Horizon.",
           "clue": "marchetti"
         }
       ],
       "gate": {
         "type": "spot",
         "prompt": "¿Qué frase conecta al muerto con Saône Horizon?",
-        "answer": "Depuis deux ans, chauffeur occasionnel pour la société Saône Horizon (facturation via une petite société de transport).",
+        "answer": "Depuis deux ans, chauffeur occasionnel pour la société Saône Horizon.",
         "hint": "Busca el nombre de la empresa.",
-        "explain": "Frédéric Marchetti, «Fred», trabajaba de chófer para Saône Horizon, facturando a través de otra sociedad para no aparecer. Y nadie denunció su desaparición: un hombre al que nadie echa de menos es el intermediario perfecto.",
+        "explain": "Frédéric Marchetti, «Fred», trabajaba de chófer para Saône Horizon, facturando a través de su propia sociedad para no aparecer. Y nadie denunció su desaparición: un hombre al que nadie echa de menos es el intermediario perfecto.",
         "tags": [
           "comprehension-ecrite"
         ],
         "onFail": "Simone subraya una línea con rotulador rojo: «Saône Horizon. Encore»",
+        "clue": "marchetti",
         "next": "s9"
       },
       "art": "agence"
@@ -767,19 +773,19 @@
         "claim": "Le mort de Vénissieux n'est pas Bruno Lefaure.",
         "answer": [
           "bruno-vivant",
-          "autopsie"
+          "marchetti"
         ],
         "options": [
           "bruno-vivant",
-          "autopsie",
+          "marchetti",
           "appel",
           "voix",
           "journal",
-          "hotel"
+          "autopsie"
         ],
-        "hint": "Una pista muestra que Bruno está vivo; otra, que lo que pasó en el coche no es lo que se cree.",
-        "explain": "Has visto a Bruno vivo en la habitación 12, y la autopsia muestra que el muerto ya lo estaba antes del incendio: el escenario se preparó para engañar a la policía. La llamada a Karine o la voz son indicios, no pruebas.",
-        "onFail": "Simone deja dos notas sobre la mesa: «Tu l'as vu vivant. Et le mort était mort avant le feu. Le reste, ce sont des soupçons».",
+        "hint": "Una pista muestra que Bruno está vivo; otra, quién es en realidad el muerto.",
+        "explain": "Has visto a Bruno vivo en la habitación 12, y la corona del muerto identifica a Frédéric Marchetti. La autopsia prueba un asesinato, no una identidad; la llamada a Karine y la voz son indicios.",
+        "onFail": "Simone deja dos notas sobre la mesa: «Tu l'as vu vivant. Et la couronne dit qui est le mort. Le reste, ce sont des soupçons».",
         "tags": [
           "deduction"
         ],
@@ -850,7 +856,7 @@
       "id": "s12",
       "place": "Agence Morel, 21 h 30",
       "kind": "article",
-      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerá Karine y, con su permiso, el teniente Aubry.",
+      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerá Karine y, con su permiso, el teniente Aubry; después irá al expediente, que verán los abogados de todas las partes.",
       "headline": {
         "answer": "Le mort de Vénissieux n'est pas Bruno Lefaure",
         "tiles": [
@@ -904,12 +910,12 @@
     }
   ],
   "ending": {
-    "base": "Con el informe y el permiso de Bruno, el teniente Aubry reabre el caso como asesinato. Bruno sale del Hôtel du Lion en un coche sin distintivos y queda bajo protección policial a cambio de declarar. Karine anula el entierro. En la pizarra de la agencia, Simone escribe un nombre bajo la foto rodeada del periódico: «Lacombe». Y debajo: «Ressemble n'est pas prouve».",
-    "discreet": "El informe no dice dónde estaba escondido Bruno. Cuando llega la policía, la habitación 12 sigue siendo un secreto. Karine te abraza en la puerta de la agencia sin decir nada.",
+    "base": "Con el informe y el permiso de Bruno, el teniente Aubry pide a la fiscalía que corrija la identificación: la investigación por asesinato ya no es la de Bruno Lefaure, sino la de Frédéric Marchetti. Bruno sale del Hôtel du Lion en un coche sin distintivos y queda bajo protección policial a cambio de declarar. Karine anula el entierro. En la pizarra de la agencia, Simone escribe un nombre bajo la foto rodeada del periódico: «Lacombe». Y debajo: «Ressembler, ce n'est pas prouver».",
+    "discreet": "El informe no dice dónde estaba escondido Bruno. Nadie más que la policía ha sabido dónde estaba. Karine te abraza en la puerta de la agencia sin decir nada.",
     "indiscreet": "El informe decía dónde se escondía Bruno. Antes de que llegue la policía, alguien llama tres veces a la puerta de la habitación 12. Bruno no abre, salta por la ventana del patio y se rompe un tobillo. Está vivo de milagro.",
     "rumour": "Además, el informe acusaba a Lacombe de haber mandado matar a Marchetti. Nada lo prueba, y el abogado de Saône Horizon convierte el informe en un arma: según él, la agencia persigue a la empresa por cuenta de Mme Dubreuil.",
     "ifClue": {
-      "journal": "Antes de irte del café, Jeannot te da el periódico de la foto rodeada: «Prenez-le. Moi, je n'ai rien vu». En la contraportada, a bolígrafo, un número de teléfono y una hora: «Jeudi, 19 h».",
+      "journal": "Antes de irte del café, Jeannot te da el periódico de la foto rodeada: «Prenez-le. Moi, je n'ai rien vu». En la contraportada, a bolígrafo, un número que empieza por 06 41 y una sola letra: «B.».",
       "dents": "Karine te enseña su móvil: una foto de Bruno riéndose, de hace un año. Le faltan dos dientes delante. «Il n'allait jamais chez le dentiste. Jamais.»"
     }
   },

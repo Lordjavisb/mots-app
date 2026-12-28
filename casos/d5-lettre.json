@@ -147,7 +147,7 @@
         },
         {
           "who": "perrin",
-          "fr": "Si elle est authentique, sa volonté s'impose, quoi qu'en pense sa nièce. Si elle ne l'est pas, les conséquences seront d'un tout autre ordre."
+          "fr": "Si elle est authentique, elle pèsera lourd dans le règlement de la succession, quoi qu'en pense sa nièce. Si elle ne l'est pas, les conséquences seront d'un tout autre ordre."
         },
         {
           "who": "perrin",
@@ -465,12 +465,12 @@
         "answer": "Quand avez-vous pris votre retraite exactement ?",
         "reply": {
           "who": "marthe",
-          "fr": "Début septembre 2025. Deux semaines avant qu'il nous quitte. Il disait que c'était moi qui partais la première, pour une fois."
+          "fr": "Début septembre 2025. Trois semaines avant qu'il nous quitte. Il disait que c'était moi qui partais la première, pour une fois."
         },
         "wrong": [
           {
             "match": "Pourquoi avez-vous pris votre retraite ?",
-            "fr": "Parce que j'avais soixante-sept ans et des mains qui tremblent, jeune homme… ou jeune femme. Mais ce n'est pas ce que vous voulez savoir, n'est-ce pas ?"
+            "fr": "Parce que j'avais soixante-sept ans et des mains qui tremblent, mon enfant. Mais ce n'est pas ce que vous voulez savoir, n'est-ce pas ?"
           },
           {
             "match": "Pourquoi avez-vous pris votre retraite exactement ?",
@@ -488,7 +488,8 @@
         "next": "s5",
         "accept": [
           "Quand avez-vous pris votre retraite ?",
-          "Quand exactement avez-vous pris votre retraite ?"
+          "Quand exactement avez-vous pris votre retraite ?",
+          "Quand avez-vous exactement pris votre retraite ?"
         ]
       },
       "art": "salon",

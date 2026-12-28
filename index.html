@@ -637,7 +637,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .sz-kick{margin:0;font-size:12.5px;color:var(--muted)}
 .sz-title{margin:4px 0 0;font:600 21px/1.2 'Newsreader',Georgia,serif}.sz-tr{font:400 15px 'Archivo',sans-serif;color:var(--muted)}
 .sz-q{margin:6px 0 0;font-size:15px}
-.sz-arc{margin-top:10px}.sz-arc summary{cursor:pointer;font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+.sz-arc{margin-top:10px}.sz-arc summary{cursor:pointer;font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}.sz-arc summary::-webkit-details-marker{display:none}
+.sz-arc summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s;margin-left:2px}.sz-arc[open] summary::after{transform:rotate(45deg)}
 .sz-arc ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .sz-arc li{display:flex;gap:10px;font-size:15px;line-height:1.4}.sz-arc .sz-off{color:var(--muted)}
 .sz-n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--hair2)}
@@ -2287,18 +2288,25 @@ function drawHome() {
 /* ---------- Despacho: el plano a pantalla completa con una hoja deslizante ---------- */
 try { localStorage.removeItem('mots.home2'); } catch (e) { /* sin almacenamiento */ }
 const HM2 = { st: 0 };
+/* Nivel del jugador: el de la formación guardado o, si no hay, el más alto abierto con la prueba de acceso */
+function playerLevel() {
+  let l = ''; try { l = localStorage.getItem(S.lang === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + S.lang) || ''; } catch (e) { /* sin almacenamiento */ }
+  if (l) return l;
+  return ['C1', 'B2', 'B1'].find(x => accPassed(x)) || '';
+}
 function deskFront() {
   const s = loadCases(), all = C.index.districts.flatMap(d => d.cases.map(k => ({ k, d, st: caseState(k, s) }))).filter(x => x.k.status === 'ready');
   const ORD = ['Alif', 'A1', 'A2', 'B1', 'B2', 'C1'], lv = x => ORD.indexOf(x.k.level || x.d.level);
   const ep = x => { const q = seasonOf(x.k.id); return q ? q.i : 9; };
-  let myLv = ''; try { myLv = localStorage.getItem(S.lang === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + S.lang) || ''; } catch (e) { /* sin almacenamiento */ }
+  const myLv = playerLevel();
   const mine = x => (x.k.level || x.d.level) === myLv ? 0 : 1;
   const byLevel = [...all].sort((a, b) => mine(a) - mine(b) || lv(a) - lv(b) || ep(a) - ep(b) || ((a.k.role === 'detective') - (b.k.role === 'detective')));
   const going = all.filter(x => x.st === 'going').sort((a, b) => ((s.progress[b.k.id] || {}).at || 0) - ((s.progress[a.k.id] || {}).at || 0));
   const lead = going[0] || byLevel.find(x => x.st === 'open') || byLevel.find(x => x.st === 'locked') || byLevel[0];
   const others = [...going, ...byLevel.filter(x => x.st === 'open')].filter((x, i, a) => a.indexOf(x) === i);
   const front = (S.deskCase && others.find(x => x.k.id === S.deskCase)) || lead;
-  return { front, alt: front && others.find(x => x.k.id !== front.k.id), done: all.filter(x => x.st === 'done').length, n: all.length };
+  const fl = front && caseLevel(front.k);
+  return { front, alt: front && others.find(x => x.k.id !== front.k.id && caseLevel(x.k) === fl), done: all.filter(x => x.st === 'done').length, n: all.length };
 }
 const HM2_ICON = { periodista: '<path d="M5 6h11v12H6a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 9h3v8a1 1 0 0 1-2 0V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h5M8 12.5h5M8 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   detective: '<circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m15 15 4.5 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>' };
@@ -2343,6 +2351,7 @@ const MOVES = {
   fr: { to: 'París', kick: 'Agence Morel · Ascenso', title: 'Una oficina propia en París', txt: 'Simone Morel abre una oficina de la agencia en París y quiere que la dirijas tú. Si cumples los requisitos, puedes aceptar el puesto.' },
   ar: { to: 'Beirut', kick: 'Una propuesta de Rami · Ascenso', title: 'Un despacho propio en Beirut', txt: 'Un antiguo colega de Rami dirige una agencia de investigación en Beirut y busca a alguien para abrir un despacho. Rami te ha recomendado. Si cumples los requisitos, el puesto es tuyo.' },
   pt: { to: 'Río de Janeiro', kick: 'Escritório Valadares · Ascenso', title: 'Un despacho propio en Río de Janeiro', txt: 'Amélia Valadares necesita a alguien al otro lado del Atlántico: hay unos negativos que recoger en Santa Teresa y un despacho por abrir. Si cumples los requisitos, puedes aceptar el puesto.' } };
+const fmtN = v => String(v).replace(/\B(?=(\d{3})+$)/g, '.');
 function moveHtml(done, n) {
   const m = MOVES[S.lang]; if (!m || !n) return '';
   /* XP: 5.000, un umbral de constancia (las lecciones dan unos 100 XP cada una; los casos, 50 como mucho) */
@@ -2351,7 +2360,7 @@ function moveHtml(done, n) {
   const ok = reqs.every(r => r[1] >= r[2]);
   return `<article class="hm2-move"><p class="mv-paper">${esc(m.kick)}</p><h3>${esc(m.title)}</h3>
     <p class="mv-txt">${esc(m.txt)}</p>
-    <ul class="mv-reqs">${reqs.map(r => `<li class="${r[1] >= r[2] ? 'ok' : ''}"><span>${r[0]}</span><b>${Math.min(r[1], r[2]).toLocaleString('es-ES')}/${r[2].toLocaleString('es-ES')}</b></li>`).join('')}</ul>
+    <ul class="mv-reqs">${reqs.map(r => `<li class="${r[1] >= r[2] ? 'ok' : ''}"><span>${r[0]}</span><b>${fmtN(Math.min(r[1], r[2]))}/${fmtN(r[2])}</b></li>`).join('')}</ul>
     <button type="button" class="btn-ghost" data-hm2="move"${ok ? '' : ' disabled'}>Aceptar el puesto en ${esc(m.to)}</button></article>`;
 }
 /* Tres posiciones: el caso (plegada), más progreso y formación (media), todo (desplegada) */
@@ -4491,6 +4500,8 @@ const levelLocked = k => {
 const seasons = () => (C.index && C.index.seasons) || [];
 const seasonOf = id => { for (const s of seasons()) { const i = s.cases.indexOf(id); if (i >= 0) return { s, i }; } return null; };
 const seasonPrev = k => { const x = seasonOf(k.id); return x && x.i > 0 ? x.s.cases[x.i - 1] : null; };
+/* El primer caso sin resolver de la temporada: a donde hay que ir cuando uno está en espera */
+const seasonFirstPending = (sz, from = 0) => { const pr = loadCases().progress; return sz.cases.slice(from).find(id => !(pr[id] || {}).done && caseEntry(id)) || null; };
 const seasonLocked = k => {
   const prev = seasonPrev(k); if (!prev) return false;
   const s = loadCases(), p = s.progress[k.id] || {}, q = s.progress[prev] || {};
@@ -4501,12 +4512,13 @@ const caseTitleOf = id => { const k = caseEntry(id); return k ? (arCase(k) ? k.e
 /* Mensaje y botón de un caso bloqueado. go(id) devuelve los atributos del botón que abre un caso en cada pantalla */
 function lockMsg(k) {
   if (levelLocked(k)) { const lv = caseLevel(k); return `${lockText(lv)}. ${lockCount(lv)}`; }
-  return `Se abre al resolver «${caseTitleOf(seasonPrev(k))}», el caso anterior de la temporada.`;
+  const x = seasonOf(k.id), first = seasonFirstPending(x.s);
+  return `Es el caso ${x.i + 1} de 4 de la temporada ${x.s.level}. Los casos se juegan en orden: ${first && first !== k.id ? `ahora toca «${caseTitleOf(first)}».` : 'resuelve antes el anterior.'}`;
 }
 function lockBtns(k, go, trainAttr) {
   if (levelLocked(k)) { const lv = caseLevel(k); return `<button type="button" class="btn-primary" ${trainAttr(lv)}>${bt('map')} ${esc(lv)}</button><button type="button" class="btn-link acc-link" data-acc="${esc(lv)}">Ya tengo el nivel: prueba de acceso</button>`; }
-  const prev = seasonPrev(k);
-  return `<button type="button" class="btn-primary" ${go(prev)}>Ir al caso anterior</button>`;
+  const first = seasonFirstPending(seasonOf(k.id).s) || seasonPrev(k);
+  return `<button type="button" class="btn-primary" ${go(first)}>Ir a «${esc(caseTitleOf(first))}»</button>`;
 }
 /* Prueba de acceso: quien ya tiene el nivel abre sus casos sin pasar por la formación.
    10 preguntas de opción de las lecciones del nivel, sin pistas; 8 aciertos abren los casos. No da XP ni fichas.
@@ -4518,6 +4530,15 @@ const accPassed = lv => !!accRec(lv).ok;
 function accSave(lv, v) { const a = accAll(); a[`${S.lang}-${lv}`] = v; try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch (e) { /* sin almacenamiento */ } }
 const ACC = { lv: null, items: [], i: 0, hits: 0 };
 const accWait = lv => { const r = accRec(lv); return r.fail && Date.now() - r.fail < ACC_WAIT ? r.fail + ACC_WAIT : 0; };
+/* Caso en espera dentro de una temporada: diálogo con el motivo y el caso que toca (con foco, sin prisas) */
+function seasonWait(k) {
+  const first = seasonFirstPending(seasonOf(k.id).s) || seasonPrev(k);
+  $('#accBox').innerHTML = `<h2 id="accTitle" tabindex="-1">${arCase(k) ? esc(k.es) : `<span ${cla()}>${esc(k.title)}</span>`}</h2>
+    <p class="ab-lead">${esc(lockMsg(k))}</p>
+    <div class="acc-btns"><button type="button" class="btn-primary" data-acccase="${esc(first)}">Ir a «${esc(caseTitleOf(first))}»</button>
+    <button type="button" class="btn-link" data-accclose="1">Ahora no</button></div>`;
+  const d = $('#acceso'); if (!d.open) d.showModal(); $('#accTitle').focus({ preventScroll: true });
+}
 function accOpen(lv) {
   ACC.lv = lv;
   const w = accWait(lv), when = w ? new Date(w) : null;
@@ -4560,10 +4581,20 @@ function accAnswer(j) {
   const ok = ACC.hits >= ACC_OK, lv = ACC.lv;
   accSave(lv, ok ? { ok: Date.now() } : { fail: Date.now() });
   $('#accBox').innerHTML = ok
-    ? `<h2 id="accTitle" tabindex="-1">Casos de ${esc(lv)} abiertos</h2><p class="ab-lead">${ACC.hits} de ${ACC_N} aciertos.</p><p>Ya puedes empezar cualquier caso de ${esc(lv)}.</p><div class="acc-btns"><button type="button" class="btn-primary" data-accclose="1">Ver los casos</button></div>`
+    ? accOkHtml(lv)
     : `<h2 id="accTitle" tabindex="-1">Te faltan ${ACC_OK - ACC.hits} ${ACC_OK - ACC.hits === 1 ? 'acierto' : 'aciertos'}</h2><p class="ab-lead">${ACC.hits} de ${ACC_N}. Hacían falta ${ACC_OK}.</p><p>Podrás repetir la prueba mañana. Mientras tanto, la formación ${esc(lv)} también abre los casos con ${CASE_STARS} estrellas.</p><div class="acc-btns"><button type="button" class="btn-primary" data-acctrain="${esc(lv)}">Ir a la formación ${esc(lv)}</button><button type="button" class="btn-link" data-accclose="1">Cerrar</button></div>`;
   $('#accTitle').focus({ preventScroll: true });
-  if (ok) accRefresh();
+  if (ok) {
+    const ORDL = ['A1', 'A2', 'B1', 'B2', 'C1'], key = S.lang === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + S.lang;
+    try { const cur = localStorage.getItem(key) || ''; if (ORDL.indexOf(cur) < ORDL.indexOf(lv)) localStorage.setItem(key, lv); } catch (e) { /* sin almacenamiento */ }
+    accRefresh();
+  }
+}
+function accOkHtml(lv) {
+  const sz = seasons().find(x => x.level === lv), first = sz && seasonFirstPending(sz);
+  const head = `<h2 id="accTitle" tabindex="-1">Casos de ${esc(lv)} abiertos</h2><p class="ab-lead">${ACC.hits} de ${ACC_N} aciertos.</p>`;
+  return sz && first ? `${head}<p>Se abre la temporada ${esc(lv)}, «${esc(arCase(sz) ? sz.es : sz.title)}». Sus casos se juegan en orden: empieza por «${esc(caseTitleOf(first))}».</p><div class="acc-btns"><button type="button" class="btn-primary" data-acccase="${esc(first)}">Empezar «${esc(caseTitleOf(first))}»</button><button type="button" class="btn-link" data-accclose="1">Ahora no</button></div>`
+    : `${head}<p>Ya puedes empezar los casos de ${esc(lv)}.</p><div class="acc-btns"><button type="button" class="btn-primary" data-accclose="1">Ver los casos</button></div>`;
 }
 function accRefresh() {
   if (S.view === 'cases' && typeof renderCases === 'function') renderCases();
@@ -4576,6 +4607,7 @@ $('#acceso').addEventListener('click', e => {
   if (b.dataset.accgo) accStart();
   else if (b.dataset.accopt !== undefined) accAnswer(+b.dataset.accopt);
   else if (b.dataset.acctrain) { $('#acceso').close(); if (typeof Plano !== 'undefined' && Plano.close) { Plano.close(); Plano.unmountHome(); } goTraining(b.dataset.acctrain); }
+  else if (b.dataset.acccase) { $('#acceso').close(); if (typeof Plano !== 'undefined' && Plano.close) { Plano.close(); Plano.unmountHome(); } if (S.view !== 'cases') setView('cases'); openCase(b.dataset.acccase); }
   else if (b.dataset.accclose) $('#acceso').close();
 });
 document.addEventListener('click', e => { const a = e.target.closest('[data-acc]'); if (a) { e.stopPropagation(); accOpen(a.dataset.acc); } }, true);
@@ -4607,7 +4639,7 @@ function exitCase() { C.phase = 'list'; C.cur = null; C.gate = null; C.tab = 'pl
 async function openCase(id) {
   const lk = C.index && caseEntry(id);
   if (lk && levelLocked(lk)) { accOpen(caseLevel(lk)); return; }
-  if (lk && seasonLocked(lk)) { const prev = seasonPrev(lk); showToast(lockMsg(lk), 'Abrir ese caso', () => openCase(prev), 6000); return; }
+  if (lk && seasonLocked(lk)) { seasonWait(lk); return; }
   C.tab = 'case';
   if (S.view === 'cases') renderNav();
   if (!C.data[id]) {
@@ -5150,7 +5182,9 @@ const ART_EXT = Object.fromEntries('agence antiquaire arriere-boutique arriere-b
 /* Portugués (lx-*): mientras no llega la ilustración, la escena va sin imagen. Al subir art/lx-x.webp, se añade su nombre a LX_ART y a sw.js */
 const LX_ART = ['lx-redacao', 'lx-redacao-noite', 'lx-alfama-largo', 'lx-cafe', 'lx-oficina-azulejos', 'lx-eletrico-rua', 'lx-pastelaria', 'lx-fado-corredor', 'lx-belem-jardim', 'lx-fado-cozinha', 'lx-mouraria-beco', 'lx-noiva-carta', 'lx-casa-madalena', 'lx-sala-helena', 'lx-agencia', 'lx-pensao', 'lx-leiloeira', 'lx-cais', 'lx-livraria', 'lx-noite', 'lx-hotel-bar', 'lx-sala-gloria', 'lx-banco', 'lx-palacete-escada', 'lx-notario', 'lx-gabinete', 'lx-oriente', 'lx-cemiterio', 'lx-alfama-painel', 'lx-fado', 'lx-cacilheiro', 'lx-armazem', 'lx-arquivo', 'lx-eletrico', 'lx-feira', 'lx-hotel-quarto', 'lx-apartamento', 'lx-palacete'];
 LX_ART.forEach(a => { ART_EXT[a] = 'webp'; });
-const artReady = a => !!a && (!/^lx-/.test(a) || !!ART_EXT[a]);
+/* Ilustraciones encargadas que aún no existen: la escena se pinta sin imagen y sin pedir el archivo */
+const ART_PENDING = new Set(['puces', 'galerie', 'residence', 'salle-ventes', 'atelier']);
+const artReady = a => !!a && !(ART_PENDING.has(a) && !ART_EXT[a]) && (!/^lx-/.test(a) || !!ART_EXT[a]);
 const artSrc = a => /[/.]/.test(a) ? (/^(https?:|\/)/.test(a) ? a : casesDir() + a) : 'art/' + a + '.' + (ART_EXT[a] || 'svg');
 /* Diálogo por pasos, como en un videojuego: una intervención cada vez */
 function revealCount(sc) {
@@ -5336,6 +5370,7 @@ function caseState(k, s) {
   return 'open';
 }
 function leadCase(s) {
+  const df = C.index && deskFront().front; if (df) return df;
   const all = C.index.districts.flatMap(d => d.cases.map(k => ({ k, d, st: caseState(k, s) })));
   return all.find(x => x.st === 'going') || all.find(x => x.st === 'open') || all.find(x => x.st === 'locked') || [...all].reverse().find(x => x.st === 'done') || all[0];
 }
@@ -5346,7 +5381,7 @@ function uneHtml(s, lead) {
     const step = lead.st === 'going' && p.step ? `<div class="une-progress"><div class="bar" style="--p:${Math.round(100 * p.step / p.total)}%"></div><span>Escena ${p.step} de ${p.total}</span></div>` : '';
     const done = C.index.districts.flatMap(d => d.cases).every(k => caseState(k, s) === 'done');
     return `<article class="une">
-        <p class="une-kicker">${done ? 'Todos los casos resueltos' : lead.st === 'going' ? 'Tu caso abierto' : 'Siguiente caso'} <span>${esc(lead.d.name)}, nivel ${esc(lead.d.level)}</span></p>
+        <p class="une-kicker">${done ? 'Todos los casos resueltos' : lead.st === 'going' ? 'Tu caso abierto' : 'Siguiente caso'} <span>${esc(lead.d.name)}, nivel ${esc(caseLevel(lead.k))}</span></p>
         ${arCase(lead.k) ? `<h3 class="une-title" lang="es">${esc(lead.k.es)}</h3>${caseTitleSub(lead.k)}` : `<h3 class="une-title" ${cla()}>${esc(lead.k.title)}</h3>${rom(lead.k.title) ? `<p class="fiche-rom"${ra()}>${rom(lead.k.title)}</p>` : ''}`}
         <p class="une-text">${esc(lead.k.summary)}</p>
         ${step}
@@ -5404,7 +5439,7 @@ async function renderRegistre(box) {
     const notes = caseNotes(o);
     const when = p.finishedAt ? new Date(p.finishedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     return `<article class="clip">
-        <p class="clip-meta"><span>${esc(x.d.name)}, nivel ${esc(x.d.level)}</span><span class="stars-s" aria-label="${p.stars} de 3 estrellas">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</span></p>
+        <p class="clip-meta"><span>${esc(x.d.name)}, nivel ${esc(caseLevel(x.k))}</span><span class="stars-s" aria-label="${p.stars} de 3 estrellas">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</span></p>
         <h3 class="clip-head" ${cla()}>${esc(head)}</h3>
         ${facts.length ? `<p class="clip-body" ${cla()}>${facts.map(f => esc(f.fr)).join(' ')}</p>` : ''}
         <p class="sub">${when ? `${c && c.labels && c.labels.done ? esc(c.labels.done) : 'Publicado'} el ${esc(when)}. ` : ''}${notes.length ? 'A tener en cuenta: ' + esc(notes.join('; ')) + '.' : 'Nota impecable.'}</p>
@@ -5451,7 +5486,7 @@ function caseListHtml() {
       <div class="nameplate"><p class="np-title" ${cla()}>${esc(ui().paper || '')}</p>${romRaw(ui().paper || '') ? `<p class="np-rom" lang="ar-Latn">${esc(romRaw(ui().paper))}</p>` : ''}<p class="np-date" ${cla()}>${esc(date)}</p></div>
       ${typeof Plano === 'undefined' ? '' : Plano.stripHtml()}
       <h3 class="front-h">Los casos</h3>
-      ${allCaseEntries().some(x => caseLocked(x.k)) ? `<p class="som-rule">A partir de B1, los casos de cada nivel se abren con ${CASE_STARS} estrellas en su formación o con la prueba de acceso. Dentro de una temporada, cada caso se abre al resolver el anterior.</p>` : ''}
+      ${allCaseEntries().some(x => caseLocked(x.k)) ? `<p class="som-rule">A partir de B1, los casos de cada nivel se abren con ${CASE_STARS} estrellas en su formación o con la prueba de acceso.${seasons().length ? ' Dentro de una temporada, cada caso se abre al resolver el anterior.' : ''}</p>` : ''}
       <ol class="sommaire">${rows}</ol>
     </div>`;
 }
@@ -5468,13 +5503,20 @@ function seasonHead(sz, s) {
     <details class="sz-arc"${got.length ? ' open' : ''}><summary>La trama</summary><ol>${pieces}</ol></details></section>`;
 }
 /* Al cerrar un caso de temporada: la pieza nueva de la trama y el paso siguiente */
+function nextSeasonBtn(sz) {
+  const e = caseEntry(sz.cases[0]), first = seasonFirstPending(sz);
+  if (e && levelLocked(e)) return `<button type="button" class="btn-ghost" data-acc="${esc(sz.level)}">Abrir la temporada ${esc(sz.level)}</button>`;
+  return first ? `<button type="button" class="btn-primary" data-case="${esc(first)}">Empezar la temporada ${esc(sz.level)}</button>` : '';
+}
 function seasonEndHtml(id) {
   const x = seasonOf(id); if (!x) return '';
-  const st = x.s.steps && x.s.steps[id], next = x.s.cases[x.i + 1];
+  const st = x.s.steps && x.s.steps[id], next = seasonFirstPending(x.s, x.i + 1) || seasonFirstPending(x.s);
+  const ORDL = ['B1', 'B2', 'C1'], nxtSz = seasons().find(z => z.level === ORDL[ORDL.indexOf(x.s.level) + 1]);
   return `<article class="card season-end"><p class="kicker" style="margin-top:0">La trama · ${esc(arCase(x.s) ? x.s.es : x.s.title)}</p>
     ${st ? `<p class="nb-page" ${cla()}>${tapWords(st.fr)}</p><p class="sub">${esc(st.es)}</p>` : ''}
     ${next ? `<p class="lesson-intro">Siguiente caso: <b>${esc(caseTitleOf(next))}</b></p><button type="button" class="btn-primary" data-case="${esc(next)}">Abrir el siguiente caso</button>`
-      : `<p class="lesson-intro">Has cerrado la temporada ${esc(x.s.level)}.</p>`}</article>`;
+      : `<p class="lesson-intro">Has cerrado la temporada ${esc(x.s.level)}.${nxtSz ? ` La historia de Lyon sigue en la temporada ${esc(nxtSz.level)}, «${esc(nxtSz.title)}».` : ' Ya conoces todos los secretos de la ciudad.'}</p>
+         ${nxtSz ? nextSeasonBtn(nxtSz) : ''}`}</article>`;
 }
 function renderCases() {
   const box = $('#caseBox');

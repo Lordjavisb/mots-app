@@ -119,10 +119,6 @@
       "fr": "Des produits identiques aux colis volés sont vendus en ligne par un compte « BL69 ».",
       "es": "Productos idénticos a los paquetes robados se venden en internet desde una cuenta «BL69»."
     },
-    "aveu": {
-      "fr": "Bruno avoue : il a des dettes de jeu et revendait les colis.",
-      "es": "Bruno confiesa: tiene deudas de juego y revendía los paquetes."
-    },
     "sms": {
       "fr": "Bruno affirme qu'un homme lui envoyait par SMS les numéros des casiers. Une fois, il voulait seulement une enveloppe, au casier 118.",
       "es": "Bruno asegura que un hombre le mandaba por SMS los números de las taquillas. Una vez solo quería un sobre, de la taquilla 118."
@@ -167,7 +163,8 @@
           "comprehension"
         ],
         "onFail": "Nadia te mira fijamente: «Je ne veux pas de rapport complaisant. Je veux la vérité».",
-        "next": "s2"
+        "next": "s2",
+        "clue": "onze"
       },
       "art": "agence"
     },
@@ -742,9 +739,9 @@
     },
     {
       "id": "s10",
-      "place": "Gare Part-Dieu, bureau de la sûreté SNCF, 14 h",
+      "place": "Gare Part-Dieu, PC sécurité, 14 h",
       "kind": "dialogue",
-      "intro": "La SNCF ha convocado a Bruno antes de su turno. Con Simone y un responsable de seguridad, le pones delante las capturas de los anuncios.",
+      "intro": "La SNCF ha convocado a Bruno en el puesto de seguridad, antes de su turno. Con Simone y un responsable de seguridad, le pones delante las capturas de los anuncios.",
       "lines": [
         {
           "who": "bruno",
@@ -807,7 +804,7 @@
         },
         {
           "who": "nadia",
-          "fr": "Le casier 118, j'ai vérifié : c'était un pli pour un cabinet d'avocats, envoyé par une vieille dame, Mme Dubreuil. Sans valeur déclarée. Qui paie cinq cents euros pour ça ?"
+          "fr": "Le casier 118, j'ai vérifié : c'était un pli qu'une vieille dame, Mme Dubreuil, avait déposé pour un cabinet d'avocats. Mon coursier devait le récupérer le matin. Sans valeur déclarée. Qui paie cinq cents euros pour ça ?"
         },
         {
           "who": "nadia",
@@ -962,7 +959,7 @@
     }
   ],
   "ending": {
-    "base": "Al día siguiente, la SNCF cambia todos los códigos de mantenimiento de la estación y repara la cámara del nivel -1. Nadia renueva con su cliente. Bruno Lefaure no se presenta a declarar. Dos semanas después, Simone te deja el periódico abierto en la página de sucesos: un coche quemado en un descampado de Vénissieux, el de Bruno. Dentro, los bomberos han encontrado un cuerpo, irreconocible. La policía cree que es él. El número de los SMS ya no existe.",
+    "base": "Al día siguiente, la SNCF cambia todos los códigos de mantenimiento de la estación y repara la cámara del nivel -1. Nadia renueva con su cliente. La SNCF presenta denuncia, pero cuando la policía va a buscarlo a su casa al día siguiente, Bruno Lefaure ya no está. A principios de mayo, Simone te deja el periódico abierto en la página de sucesos: un coche quemado en un descampado de Vénissieux, el de Bruno. Dentro, los bomberos han encontrado un cuerpo, irreconocible. La policía cree que es él. El número de los SMS ya no existe.",
     "discreet": "El informe no menciona el segundo empleo de Samir: no explicaba nada. Samir se entera por Nadia de que no salía en el papel y te manda un mensaje: «Merci. Vraiment».",
     "indiscreet": "El informe contaba lo del segundo empleo de Samir. El cliente de Pli Express exige que no vuelva a repartir sus pedidos y Nadia tiene que cambiarlo de ruta. Simone: «C'était vrai. Mais ça ne répondait à aucune question du client».",
     "rumour": "Además, el informe acusaba a Éric Vernet sin pruebas. Su empresa lo suspende una semana mientras se aclara todo. Él había avisado dos veces de que había que cambiar el código.",

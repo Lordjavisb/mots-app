@@ -137,8 +137,8 @@
       "es": "El nombre de Laurent Delorme aparece en dos expedientes de receptación, sin pruebas."
     },
     "vanne": {
-      "fr": "Le technicien a démonté la vanne de sécurité à la demande du gérant ; la pièce est restée à la cave.",
-      "es": "El técnico desmontó la válvula de seguridad a petición del administrador; la pieza se quedó en el sótano."
+      "fr": "Le technicien a démonté la vanne de sécurité à la demande du gérant et lui a donné la pièce dans un carton.",
+      "es": "El técnico desmontó la válvula de seguridad a petición del administrador y le dio la pieza en una caja."
     },
     "carton": {
       "fr": "Le soir du 2 novembre, Mme Brun a vu le gérant descendre un carton à la cave.",
@@ -166,7 +166,7 @@
         },
         {
           "who": "diallo",
-          "fr": "Le chauffage ne marche plus depuis le 2 novembre. Le gérant m'a dit que la pièce arriverait la semaine prochaine. Ça fait trois semaines."
+          "fr": "Le chauffage ne marche plus depuis le 2 novembre. Le gérant m'a dit : « La pièce arrive la semaine prochaine. » Ça fait trois semaines."
         },
         {
           "who": "diallo",
@@ -193,14 +193,14 @@
         },
         {
           "ask": "Combien de familles habitent encore ici ?",
-          "answer": "Onze. Deux sont déjà parties avec l'argent du gérant."
+          "answer": "Neuf. Deux sont déjà parties avec l'argent du gérant."
         }
       ],
       "minQuestions": 1,
       "gate": {
         "type": "gap",
         "prompt": "Pasa la cita de M. Diallo a tus notas en estilo indirecto. Escribe la palabra que falta.",
-        "source": "« Le gérant m'a dit que la pièce arriverait la semaine prochaine. »",
+        "source": "Le gérant : « La pièce arrive la semaine prochaine. »",
         "sentence": "M. Diallo a raconté que le gérant lui avait dit que la pièce arriverait la semaine ___.",
         "answer": "suivante",
         "accept": [
@@ -320,8 +320,8 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Quatre boîtes aux lettres en métal. Sur celle du troisième, une étiquette écrite à la main : « C. Brun ».",
-                "tr": "Cuatro buzones de metal. En el del tercero, una etiqueta escrita a mano: «C. Brun»."
+                "fr": "Une rangée de boîtes aux lettres en métal. Sur celle du troisième, une étiquette écrite à la main : « C. Brun ». Deux boîtes n'ont plus de nom.",
+                "tr": "Una hilera de buzones de metal. En el del tercero, una etiqueta escrita a mano: «C. Brun». Dos buzones ya no tienen nombre."
               }
             ]
           },
@@ -510,7 +510,7 @@
       "lines": [
         {
           "who": "nadia",
-          "fr": "Un Laurent qui achète des immeubles vides… Ça me fait penser à Laurent Delorme, l'expert en antiquités des Brotteaux."
+          "fr": "Un Laurent qui veut un immeuble vide, avec les caves… Ça me fait penser à Laurent Delorme, l'expert en antiquités des Brotteaux. Il achète des caves et des entrepôts un peu partout à Lyon. « Pour stocker », dit-il."
         },
         {
           "who": "nadia",
@@ -519,6 +519,10 @@
         {
           "who": "nadia",
           "fr": "Je ne vous ai rien dit, bien sûr. Et si vous trouvez quelque chose, c'est moi que vous appelez."
+        },
+        {
+          "who": "simone",
+          "fr": "Un expert… Comme celui de Hugo Lenoir, l'été dernier. Je n'aime pas les coïncidences."
         }
       ],
       "gate": {
@@ -543,30 +547,30 @@
     },
     {
       "id": "s6",
-      "place": "Chez toi, vendredi, 22 h 40",
+      "place": "Chez toi, vendredi, 19 h 10",
       "kind": "task",
-      "intro": "Por la noche, el técnico de Chauffage Rhône Services responde a la llamada de Simone con un mensaje de voz. Escúchalo con atención.",
+      "intro": "Al final de la tarde, el técnico de Chauffage Rhône Services responde a la llamada de Simone con un mensaje de voz. Escúchalo con atención.",
       "voicemail": {
         "who": "petit",
-        "time": "Vendredi, 22 h 40",
-        "fr": "Bonsoir, Marc Petit, de Chauffage Rhône Services. Je vous rappelle pour la rue Pasteur. Le 2 novembre, la chaudière marchait encore. Le gérant m'a demandé de démonter la vanne de sécurité. Il a dit qu'il voulait la changer plus tard. J'ai laissé la pièce à la cave, dans un carton. Elle n'est pas cassée, hein. On peut la remonter en une heure."
+        "time": "Vendredi, 19 h 10",
+        "fr": "Bonsoir, Marc Petit, de Chauffage Rhône Services. Je vous rappelle pour la rue Pasteur. Le 2 novembre, la chaudière marchait encore. Le gérant m'a demandé de démonter la vanne de sécurité. Il a dit qu'il voulait la changer plus tard. J'ai mis la pièce dans un carton et je le lui ai donné. Elle n'est pas cassée, hein. On peut la remonter en une heure."
       },
       "gate": {
         "type": "gap",
         "prompt": "Escucha el mensaje y escribe la palabra que falta.",
-        "sentence": "Le technicien a laissé la pièce à la cave, dans un ___.",
+        "sentence": "Le technicien a mis la pièce dans un ___.",
         "answer": "carton",
         "accept": [
           "carton."
         ],
-        "tr": "El técnico dejó la pieza en el sótano, dentro de una caja de cartón.",
-        "hint": "Es donde se guardan cosas para una mudanza.",
-        "explain": "«J'ai laissé la pièce à la cave, dans un carton»: la pieza existe, no está rota y se puede volver a montar en una hora. La avería no es una avería.",
+        "tr": "El técnico metió la pieza en una caja de cartón.",
+        "hint": "Es una caja.",
+        "explain": "«J'ai mis la pièce dans un carton et je le lui ai donné»: la pieza existe, no está rota y se puede volver a montar en una hora. El técnico se la dio al administrador en una caja. La avería no es una avería.",
         "tags": [
           "ecoute",
           "passe-compose"
         ],
-        "onFail": "Vuelves a poner el mensaje: «…à la cave, dans un carton». Lo apuntas dos veces.",
+        "onFail": "Vuelves a poner el mensaje: «…dans un carton, et je le lui ai donné». Lo apuntas dos veces.",
         "clue": "vanne",
         "next": "s7"
       },
@@ -595,7 +599,7 @@
         "tags": [
           "politesse"
         ],
-        "onFail": "Colette cierra la puerta sin decir nada. Al día siguiente vuelves con Aïcha, que la conoce, y esta vez la cadena se descorre.",
+        "onFail": "Colette cierra la puerta sin decir nada. Una hora después vuelves con Aïcha, que la conoce, y esta vez la cadena se descorre.",
         "next": "s7b"
       },
       "art": "pasteur-palier"
@@ -612,7 +616,7 @@
         },
         {
           "who": "colette",
-          "fr": "Il y avait un autre homme avec lui. Élégant, un long manteau beige. Il a regardé la cave comme on regarde un appartement à acheter."
+          "fr": "Il y avait un autre homme avec lui. Élégant, un long manteau beige. Il a regardé la cave comme on regarde un appartement à acheter. Plus tard, de la cuisine, j'ai vu sa voiture dans la rue : « Delorme — Expertises » sur la portière."
         },
         {
           "who": "colette",
@@ -621,8 +625,8 @@
       ],
       "questions": [
         {
-          "ask": "Vous avez vu sa voiture ?",
-          "answer": "Une voiture grise, dans la rue. Sur la portière, c'était écrit : « Delorme — Expertises ». J'ai encore de bons yeux, vous savez.",
+          "ask": "Vous êtes sûre de ce qui était écrit ?",
+          "answer": "J'ai encore de bons yeux, vous savez. J'ai corrigé des copies pendant quarante ans.",
           "clue": "voiture"
         },
         {
@@ -662,7 +666,7 @@
       "id": "s8",
       "place": "Agence Morel, samedi soir",
       "kind": "task",
-      "intro": "Simone borra la pizarra. «On met tout dans l'ordre avant d'écrire une seule ligne».",
+      "intro": "Simone borra la pizarra. «On met tout à plat avant d'écrire une seule ligne».",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
@@ -773,13 +777,13 @@
         },
         {
           "id": "f2",
-          "fr": "La pièce n'est pas cassée : elle a été laissée à la cave, dans un carton.",
+          "fr": "La pièce n'est pas cassée : le gérant l'a descendue à la cave, dans un carton.",
           "verified": true,
           "required": true
         },
         {
           "id": "f3",
-          "fr": "Le gérant a promis à un acheteur un immeuble vide au 31 mars.",
+          "fr": "Le gérant a promis à un certain Laurent un immeuble vide au 31 mars.",
           "verified": true
         },
         {
@@ -804,7 +808,7 @@
     }
   ],
   "ending": {
-    "base": "Con el informe, la abogada de la asociación envía un requerimiento al administrador. El lunes por la mañana un técnico vuelve a montar la válvula: tarda cuarenta minutos. Esa noche, por primera vez en un mes, los radiadores de la rue Pasteur se calientan. M. Ferrer no vuelve a verlo: muere en el hospital el jueves siguiente. La abogada añade su nombre a la denuncia. Aïcha te escribe: «Merci. Tu peux m'appeler Aïcha, hein».",
+    "base": "Con el informe, la abogada de la asociación envía un requerimiento al administrador. El lunes por la mañana un técnico vuelve a montar la válvula: tarda cuarenta minutos. Esa noche, por primera vez en casi un mes, los radiadores de la rue Pasteur se calientan. M. Ferrer no vuelve a verlo: muere en el hospital el jueves siguiente. La abogada añade su nombre a la denuncia. Aïcha te escribe: «Merci. Et maintenant, on se dit tu, d'accord ?».",
     "discreet": "El informe no menciona el miedo ni la edad de Colette: bastaba con lo que vio. Cuando vuelves a la rue Pasteur, te espera en el portal con un tarro de mermelada.",
     "indiscreet": "El informe contaba que Colette vive sola y tiene miedo. El administrador lo lee en el expediente y al día siguiente le pasa una nota por debajo de la puerta, muy educada. Colette retira su testimonio.",
     "rumour": "Además, el informe acusaba a Laurent Delorme sin pruebas. Su abogado lo usa para desacreditar a la agencia, y la capitana Roche llama a Simone, muy seria: «Vous venez de le prévenir».",

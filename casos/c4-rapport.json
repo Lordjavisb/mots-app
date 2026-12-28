@@ -86,7 +86,7 @@
         },
         {
           "ask": "Qui savait que vous envoyiez ces papiers ?",
-          "answer": "Mon avocate… Et un monsieur très poli de Saône Horizon, qui m'a téléphoné deux jours avant. Il voulait racheter les archives d'Henri « pour une fondation ». J'ai dit non, et que tout partait chez mon avocate.",
+          "answer": "Mon avocate… Et un monsieur très poli de Saône Horizon, un certain M. Lacombe, qui m'a téléphoné deux jours avant. Il voulait racheter les archives d'Henri « pour une fondation ». J'ai dit non, et que tout partait chez mon avocate.",
           "clue": "appel-lacombe"
         },
         {
@@ -119,7 +119,7 @@
       "id": "s1",
       "place": "Siège de Saône Horizon, Confluence",
       "kind": "document",
-      "intro": "Martes, 10:00. Saône Horizon presenta el proyecto en su sede. Entras con el público, como vecino interesado. En cada silla, una carpeta con el comunicado de prensa.",
+      "intro": "Martes, 10:00. Saône Horizon presenta el proyecto en su sede. Entras con el público, como si fueras del barrio. En cada silla, una carpeta con el comunicado de prensa.",
       "doc": {
         "type": "Communiqué de presse",
         "text": "Saône Horizon dévoile « Les Ateliers de la Soie », un projet de valorisation du patrimoine de la Croix-Rousse.\nLes anciens ateliers de canuts de la rue d'Austerlitz, dont l'état a été jugé irrécupérable par une expertise indépendante en 2019, laisseront place à 48 logements haut de gamme. La mémoire du lieu sera préservée grâce à une fresque retraçant l'histoire de la soie.\nLe permis de démolir sera soumis au conseil municipal le mois prochain."
@@ -162,7 +162,7 @@
       "id": "s2",
       "place": "Conférence de presse",
       "kind": "dialogue",
-      "intro": "Bertrand Lacombe toma la palabra. Habla sin pausas, sonríe mucho y no pronuncia nunca la palabra «demoler». Su voz te suena de algo.",
+      "intro": "Bertrand Lacombe toma la palabra. Habla sin pausas, sonríe mucho, no pronuncia nunca la palabra «démolir» y cierra cada respuesta con la misma frase.",
       "lines": [
         {
           "who": "lacombe",
@@ -175,6 +175,10 @@
         {
           "who": "lacombe",
           "fr": "Nous nous appuyons sur une expertise indépendante, réalisée à la demande de la Ville. Nous n'avons fait que suivre ses conclusions."
+        },
+        {
+          "who": "lacombe",
+          "fr": "Nous avons tout mis sur la table. Je n'en dirai pas plus."
         }
       ],
       "questions": [
@@ -217,7 +221,7 @@
       "id": "s3",
       "place": "Maison du projet, Confluence",
       "kind": "document",
-      "intro": "En la Maison du projet, el informe publicado está en un atril para consulta pública. Fotografías la página 12: Odile te ha dicho que ahí está todo.",
+      "intro": "En la Maison du projet, el informe publicado está en un atril para consulta pública. Fotografías la página 12, la de las conclusiones.",
       "introNoClue": "Los informes de los grandes proyectos se exponen en la Maison du projet del barrio. Allí está, en un atril. Fotografías la página 12.",
       "needsClue": "maison-projet",
       "doc": {
@@ -357,7 +361,7 @@
       "id": "s4",
       "place": "Chez Odile Dubreuil",
       "kind": "document",
-      "intro": "Vuelves a casa de Odile. Saca de debajo de la cama el borrador original de Henri. Tiene la misma estructura, página a página. Buscas la 12.",
+      "intro": "Vuelves a casa de Odile. Desata la caja de la mesa baja y saca el borrador original de Henri. Tiene la misma estructura, página a página. Buscas la 12.",
       "doc": {
         "type": "Brouillon d'Henri Dubreuil — mars 2019, p. 12",
         "text": "Les charpentes présentent des désordres localisés, concentrés sur deux travées. Bien que des travaux soient nécessaires, une restauration est envisageable à un coût raisonnable, à condition d'intervenir avant l'hiver 2020.\nAvis : favorable à l'inscription des ateliers au titre des monuments historiques.\nH. D."
@@ -485,7 +489,7 @@
         },
         {
           "who": "anne",
-          "fr": "Vous pouvez écrire que les documents divergent. Vous ne pouvez pas écrire que quelqu'un a falsifié le rapport, tant que nous n'avons pas l'original déposé aux archives."
+          "fr": "Vous pouvez écrire que les documents divergent. Vous ne pouvez pas écrire que quelqu'un a falsifié le rapport, tant que nous n'aurons pas l'original déposé aux archives."
         }
       ],
       "gate": {
@@ -547,7 +551,7 @@
         },
         {
           "id": "f4",
-          "fr": "Saône Horizon a appelé Mme Dubreuil deux jours avant la disparition de son enveloppe.",
+          "fr": "Selon Mme Dubreuil, un responsable de Saône Horizon l'a appelée deux jours avant l'envoi de son enveloppe.",
           "verified": true
         },
         {
@@ -614,19 +618,15 @@
     "appel-lacombe": {
       "fr": "Deux jours avant l'envoi de l'enveloppe, Lacombe a appelé Odile pour « racheter les archives d'Henri ».",
       "es": "Dos días antes del envío del sobre, Lacombe llamó a Odile para «comprar los archivos de Henri»."
-    },
-    "henri-menaces": {
-      "fr": "En 2019, après sa lettre de protestation, Henri recevait des appels : « On sait où vous habitez ».",
-      "es": "En 2019, tras su carta de protesta, Henri recibía llamadas: «Sabemos dónde vive»."
     }
   },
   "ending": {
-    "base": "Con tu informe, Anne-Sophie Garnier pide al tribunal administrativo que suspenda la votación del permiso hasta que se aclare el origen del informe. El ayuntamiento aparta a Pascal Gilet «de forma preventiva». Saône Horizon publica un desmentido de una línea. Esa noche, a las tres, el teléfono de Odile vuelve a sonar. Esta vez, antes de colgar, la voz dice una sola frase: «Je n'en dirai pas plus».",
+    "base": "Con tu informe, Anne-Sophie Garnier pide por escrito al ayuntamiento que aplace la votación y anuncia que, si el permiso sale adelante, lo recurrirá ante el tribunal administrativo. El ayuntamiento aparta a Pascal Gilet «de forma preventiva». Saône Horizon publica un desmentido de una línea. Esa noche, a las tres, el teléfono de Odile vuelve a sonar. Esta vez, antes de colgar, la voz dice una sola frase: «Je n'en dirai pas plus».",
     "discreet": "El informe no dice dónde guarda Odile los originales. Ella lo nota: te da una copia de la llave de su casa, «au cas où».",
     "indiscreet": "El informe decía dónde guarda Odile los originales. Dos días después, alguien fuerza la puerta de su piso mientras está en el médico. Los papeles estaban ya en la caja fuerte de la abogada, pero Odile no vuelve a dormir sola.",
     "rumour": "Además, el informe afirmaba que Gilet había cobrado de Saône Horizon. Nada lo prueba, y Saône Horizon anuncia una querella por difamación contra la agencia.",
     "ifClue": {
-      "appel-lacombe": "En la pizarra de la agencia, Simone une con una flecha dos notas: «Lacombe appelle Odile» y «Casier 118 : 500 € pour une enveloppe». Dos días de diferencia.",
+      "appel-lacombe": "En la pizarra de la agencia, Simone une con una flecha dos notas: «Lacombe appelle Odile» y «Casier 118 : 500 € pour une enveloppe». Dos días entre la llamada y el envío.",
       "depot-archives": "Una línea de la carta de Henri no se te va de la cabeza: «Copie : Archives municipales». Si el original sigue allí, es la prueba que falta."
     }
   },
