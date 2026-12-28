@@ -35,7 +35,7 @@ body[data-view=langs] .app{padding:0;max-width:none;min-height:0}
 .libreta{position:absolute;width:calc(150 * var(--u));height:calc(200 * var(--u));padding:0;border:0;background:none;transform:rotate(var(--r));perspective:calc(900 * var(--u))}
 .mesa button.libreta:active{transform:rotate(var(--r)) scale(.98)}
 .l-hojas,.l-tapa{position:absolute;inset:0;border-radius:calc(4 * var(--u)) calc(11 * var(--u)) calc(11 * var(--u)) calc(4 * var(--u))}
-.l-hojas{inset:calc(3 * var(--u)) calc(1 * var(--u)) calc(1 * var(--u)) calc(3 * var(--u));background:linear-gradient(90deg,transparent 14%,rgba(217,83,79,.55) 14% 14.7%,transparent 14.7%),repeating-linear-gradient(#FDFBF4 0 calc(13 * var(--u)),#D5DDE4 calc(13 * var(--u)) calc(14 * var(--u)));box-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px rgba(20,8,0,.42)}
+.l-hojas{inset:calc(3 * var(--u)) calc(1 * var(--u)) calc(1 * var(--u)) calc(3 * var(--u));background:linear-gradient(#E2A3A0,#E2A3A0) 8.25% 0/1px 100% no-repeat,repeating-linear-gradient(transparent 0 calc(9.3 * var(--u)),#D5DDE4 calc(9.3 * var(--u)) calc(9.8 * var(--u)),transparent calc(9.8 * var(--u)) calc(11.34 * var(--u))) 0 calc(24 * var(--u))/100% 100% no-repeat,#FDFBF4;box-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 20px rgba(20,8,0,.42)}
 .l-tapa{transform-origin:0 50%;transform-style:preserve-3d;background:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.05) 7%,rgba(0,0,0,.24) 9.5%,rgba(255,255,255,.08) 11%,transparent 20%),radial-gradient(circle at 70% 15%,#A8534A,#863A34 75%)}
 .l-tapa::after{content:'';position:absolute;right:11%;top:0;bottom:0;width:4%;background:rgba(40,12,10,.55)}
 .mesa .rip{display:none}
@@ -45,8 +45,50 @@ body[data-view=langs] .app{padding:0;max-width:none;min-height:0}
 .boli::after{content:'';position:absolute;right:-22%;top:3%;width:26%;height:25%;border-radius:2px;background:#D9B25A}
 /* Viaje: la cámara entra en la postal o en la libreta */
 .viaje{position:fixed;inset:0;z-index:300;overflow:hidden;touch-action:none}
-.viaje .v-foto,.viaje .v-hoja{position:absolute;left:50%;top:50%;will-change:transform,opacity}
+.viaje .v-foto{position:absolute;left:50%;top:50%;will-change:transform,opacity}
+.viaje .v-hoja{position:absolute;inset:0;will-change:transform,opacity,clip-path}
 .viaje .v-foto{background-size:cover;background-position:center}
-.viaje .v-hoja{background:linear-gradient(90deg,transparent 14%,rgba(217,83,79,.5) 14% 14.4%,transparent 14.4%),repeating-linear-gradient(#FDFBF4 0 7%,#D5DDE4 7% 7.25%)}
 .mesa.quieta *{pointer-events:none!important}
 @media (max-height:480px){.av-langs .av-btn{width:calc(48 * var(--u));height:calc(48 * var(--u))}}
+
+/* La hoja: el mismo papel en la animación y en «Mi libreta». Renglón de 32 px; todo lo escrito ocupa renglones enteros */
+.v-hoja,body[data-view=list]{--ht:calc(max(20px,env(safe-area-inset-top)) + 48px);--mx:calc(max(0px,(100vw - 520px) / 2) + 34px);background:linear-gradient(#E2A3A0,#E2A3A0) var(--mx) 0/1px 100% no-repeat,repeating-linear-gradient(transparent 0 26px,#D5DDE4 26px 27px,transparent 27px 32px) 0 var(--ht)/100% 100% no-repeat,#FDFBF4}
+html:has(body[data-view=list]){background:#FDFBF4}
+#view-list{padding-left:26px;--muted:#5E574D}
+#view-list h2{margin:0!important;padding-top:32px;font-size:32px;line-height:32px}
+#view-list .list-seg{margin:0;padding:0;background:none;border-radius:0;gap:4px;justify-content:space-between;height:64px}
+#view-list .seg button{flex:0 1 auto;height:64px;padding:26px 2px 0;border-radius:0;font:600 19px/32px 'Newsreader',Georgia,serif;color:var(--muted);white-space:nowrap}
+#view-list .seg button.ar{font:700 21px/32px 'Amiri',serif}
+#view-list .seg button[aria-pressed=true]{color:var(--ink);background:linear-gradient(transparent 34px,var(--mark) 34px 56px,transparent 56px)}
+#view-list .seg-n{font-size:12px;margin:0 0 0 4px;opacity:1}
+#view-list .lib-card{margin:0;padding:32px 0 0;background:none;border:0;border-radius:0;box-shadow:none}
+#view-list .lib-head{margin:0;gap:0 8px;font:500 18px/32px 'Newsreader',Georgia,serif}
+#view-list .lib-head b{font-size:28px;line-height:32px}
+#view-list .lib-head span{font:600 14px/32px 'Archivo',sans-serif}
+#view-list .lib-bar{margin:10px 0 14px;border-radius:2px}
+#view-list .lib-legend{margin:0;gap:0 14px;font-size:13px;line-height:32px}
+#view-list .lib-acts{height:64px;align-items:center}
+#view-list .lib-acts>button{min-height:48px;height:48px;border-radius:6px}
+#view-list .btn-ghost{background:#FDFBF4}
+#view-list .lib-empty p{margin:0;font:600 19px/32px 'Newsreader',Georgia,serif}
+#view-list .lib-empty p.sub{font-weight:500;font-size:17px;color:var(--muted)}
+#view-list .lib-field{margin:0;height:64px;padding:26px 0 0;background:none;border:0;border-radius:0;box-shadow:none;align-items:center;position:relative}
+#view-list .lib-field::after{content:'';position:absolute;left:0;right:0;top:57px;height:2px;background:var(--ink)}
+#view-list .lib-field:focus-within::after{background:var(--accent);height:3px}
+#view-list .lib-field input{height:32px;min-height:0;padding:0;border:0;background:none;box-shadow:none;outline:0;font:500 19px/32px 'Newsreader',Georgia,serif}
+#view-list .lib-list{margin:0;padding:0 0 32px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+#view-list .lib-list::before{display:none}
+#view-list .lib-grp{padding:32px 0 0;font:italic 600 17px/32px 'Newsreader',Georgia,serif;color:var(--red)}
+#view-list .lib-item{min-height:64px;padding:0;border:0;gap:8px;align-items:flex-start}
+#view-list .item-main{display:flex;flex-wrap:wrap;column-gap:10px}
+#view-list .it-term,#view-list .it-term[lang=ar]{line-height:32px;margin:0;max-width:100%}
+#view-list .lib-rom{font-size:14px;line-height:32px}
+#view-list .lib-item .sub{flex:0 0 100%;margin:0;font:500 16px/32px 'Newsreader',Georgia,serif;color:var(--muted)}
+#view-list .lib-dots{height:32px;align-items:center}
+#view-list .lib-del{width:44px;height:44px;margin:-6px -12px 0 -4px;color:#8A8172;background:none;border:0}
+#view-list .lib-none,#view-list .lib-dict{padding:32px 0 0}
+#view-list .lib-none{font:500 17px/32px 'Newsreader',Georgia,serif}
+#view-list .lib-dict .btn-ghost{margin:8px 0;height:48px;min-height:48px;border-radius:6px}
+#view-list .lib-field svg{left:0;top:32px}
+#view-list .lib-field input{padding-left:30px}
+body[data-view=list] .modebar .home-link{margin-left:26px}

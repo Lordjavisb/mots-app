@@ -35,10 +35,9 @@ const MESA = { busy: false, back: null };
 const mesaCentro = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 const mesaFin = (a, ms) => Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, ms + 250))]);
 /* La mesa entera se acerca al objeto tocado; devuelve el centro para que la estampa viaje con ella */
-function mesaZoom(o, k, r, ms, ease, delay) {
-  const W = innerWidth, H = innerHeight;
+function mesaZoom(o, k, r, ms, ease, delay, c = { x: innerWidth / 2, y: innerHeight / 2 }) {
   const av = $('#avLangs'); if (av) av.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 0 }], { duration: ms + delay + 400 });
-  return $('#mesa').animate([{ transform: 'none', transformOrigin: `${o.x}px ${o.y}px` }, { transform: `translate(${W / 2 - o.x}px,${H / 2 - o.y}px) rotate(${-r}deg) scale(${k})`, transformOrigin: `${o.x}px ${o.y}px` }], { duration: ms, delay, easing: ease, fill: 'forwards' });
+  return $('#mesa').animate([{ transform: 'none', transformOrigin: `${o.x}px ${o.y}px` }, { transform: `translate(${c.x - o.x}px,${c.y - o.y}px) rotate(${-r}deg) scale(${k})`, transformOrigin: `${o.x}px ${o.y}px` }], { duration: ms, delay, easing: ease, fill: 'forwards' });
 }
 const MESA_EASE = 'cubic-bezier(.55,.05,.25,1)';
 async function entrarPostal(b, code) {
@@ -65,16 +64,17 @@ async function entrarPostal(b, code) {
 }
 async function abrirLibreta(b) {
   const tapa = b.querySelector('.l-tapa'), hojas = b.querySelector('.l-hojas'), r = parseFloat(b.style.getPropertyValue('--r')) || 0;
-  const W = innerWidth, H = innerHeight, o = mesaCentro(hojas), k = Math.max(W / hojas.offsetWidth, H / hojas.offsetHeight) * 1.04;
+  const W = innerWidth, w0 = hojas.offsetWidth, h0 = hojas.offsetHeight, o = mesaCentro(hojas), k = W / w0;
+  /* La hoja es ya la pantalla de la libreta: encogida coincide con la del cuaderno y, al llegar, con el fondo de la vista */
+  const c = { x: W / 2, y: h0 * k / 2 }, H = innerHeight, corte = Math.max(0, H - h0 * k);
   const v = document.createElement('div'); v.className = 'viaje'; v.setAttribute('aria-hidden', 'true');
-  const w = hojas.offsetWidth * k, h = hojas.offsetHeight * k;
-  v.innerHTML = `<div class="v-hoja" style="width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px"></div>`;
+  v.innerHTML = `<div class="v-hoja" style="transform-origin:${c.x}px ${c.y}px"></div>`;
   tapa.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-158deg)' }], { duration: 520, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' });
   const boli = $('.boli'); if (boli) boli.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' });
   document.body.append(v);
   const ms = 620, wait = 330;
-  mesaZoom(o, Math.min(k, 2.6), r, ms, MESA_EASE, wait);
-  const a = v.firstChild.animate([{ transform: `translate(${o.x - W / 2}px,${o.y - H / 2}px) rotate(${r}deg) scale(${1 / k})`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: ms, delay: wait, easing: MESA_EASE, fill: 'both' });
+  mesaZoom(o, k, r, ms, MESA_EASE, wait, c);
+  const a = v.firstChild.animate([{ transform: `translate(${o.x - c.x}px,${o.y - c.y}px) rotate(${r}deg) scale(${1 / k})`, clipPath: `inset(0 0 ${corte}px 0 round 10px)`, opacity: 0 }, { opacity: 1, offset: .12 }, { transform: 'none', clipPath: 'inset(0 0 0 0 round 0px)', opacity: 1 }], { duration: ms, delay: wait, easing: MESA_EASE, fill: 'both' });
   await mesaFin(a, ms + wait);
   S.listRoot = true; setView('list'); S.listRoot = true;
   const out = v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 60, easing: 'ease-out', fill: 'both' });

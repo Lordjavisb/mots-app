@@ -1845,7 +1845,7 @@ async function renderList() {
       <div class="lib-bar" aria-hidden="true"><i class="s2" style="width:${pct(st[2])}%"></i><i class="s1" style="width:${pct(st[1])}%"></i><i class="s0" style="width:${pct(st[0])}%"></i></div>
       <p class="lib-legend"><span><i class="s2"></i>${st[2]} aprendidas</span><span><i class="s1"></i>${st[1]} en camino</span><span><i class="s0"></i>${st[0]} nuevas</span></p>
       <div class="lib-acts"><button type="button" class="btn-primary" data-libact="review">${due ? `Repasar ${due}` : 'Repasar igualmente'}</button><button type="button" class="btn-ghost" data-libact="play">Jugar con ellas</button></div>
-    </div>` : `<div class="lib-card lib-empty"><p><b>Tu libreta está vacía.</b></p><p class="sub">Toca cualquier palabra en una lección, una lectura o un caso y pulsa «Guardar». También puedes buscarla aquí arriba en el diccionario.</p></div>`;
+    </div>` : `<div class="lib-card lib-empty"><p><b>Tu libreta está vacía.</b></p><p class="sub">Toca cualquier palabra en una lección, una lectura o un caso y pulsa «Guardar». También puedes buscarla aquí abajo, en el diccionario.</p></div>`;
   const when = r => { const d = Math.floor((Date.now() - r.savedAt) / 864e5); return d < 1 ? 'Hoy' : d < 7 ? 'Esta semana' : d < 31 ? 'Este mes' : 'Antes'; };
   let html = '', grp = '';
   for (const r of rows) {
@@ -1964,7 +1964,7 @@ function setView(v) {
   const mode = modeOf(v);
   document.body.dataset.view = v;
   const tc = document.querySelector('meta[name=theme-color]');
-  if (tc) tc.content = v === 'home' ? '#ECE5D8' : v === 'langs' ? '#5C3F29' : '#DDE1D9';
+  if (tc) tc.content = v === 'home' ? '#ECE5D8' : v === 'langs' ? '#5C3F29' : v === 'list' ? '#FDFBF4' : '#DDE1D9';
   document.body.dataset.mode = mode;
   if (v !== 'list') S.listRoot = false;
   S.reviewFrom = null;
