@@ -49,4 +49,4 @@ body[data-view=langs] .app{padding:0;max-width:none;min-height:0}
 .viaje .v-foto{background-size:cover;background-position:center}
 .viaje .v-hoja{background:linear-gradient(90deg,transparent 14%,rgba(217,83,79,.5) 14% 14.4%,transparent 14.4%),repeating-linear-gradient(#FDFBF4 0 7%,#D5DDE4 7% 7.25%)}
 .mesa.quieta *{pointer-events:none!important}
-@media (max-width:0){.mesa{display:none}}
+@media (max-height:480px){.av-langs .av-btn{width:calc(48 * var(--u));height:calc(48 * var(--u))}}

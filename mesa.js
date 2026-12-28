@@ -2,7 +2,7 @@
 const POSTAL = {
   fr: { img: 'art/fourviere.webp', city: 'Lyon' },
   ar: { img: 'art/qalaa.webp', city: 'Ammán' },
-  pt: { img: 'art/postal-lisboa.webp', city: 'Lisboa' }
+  pt: { img: 'art/postal-graca.webp', city: 'Lisboa' }
 };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830 */
 const SITIO = [[20, 88, -2.6, .16], [106, 268, 2.2, .38], [18, 449, -1.6, .6]];
