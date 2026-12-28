@@ -72,19 +72,26 @@ async function entrarPostal(b, code) {
   const v = document.createElement('div'); v.className = 'viaje'; v.setAttribute('aria-hidden', 'true');
   v.innerHTML = `<div class="v-foto" style="width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;background-image:url(${(POSTAL[code] || POSTAL.fr).img})"></div>`;
   document.body.append(v);
-  const f = v.firstChild, ms = 780;
-  const foto = f.animate([{ transform: `translate(${o.x - W / 2}px,${o.y - H / 2}px) rotate(${r}deg) scale(${1 / k})`, opacity: 0 }, { opacity: 1, offset: .09 }, { transform: 'none', opacity: 1 }], { duration: ms, easing: MESA_EASE, fill: 'forwards' });
+  /* Un solo movimiento sin paradas: la estampa vuela hasta cubrir la pantalla y sigue acercándose despacio mientras debajo
+     se monta el plano, que recoge el mismo avance al aparecer. Todo es transform/opacity: no se frena aunque el hilo esté ocupado */
+  const f = v.firstChild, ms = 760, drift = 1100;
+  const foto = f.animate([
+    { transform: `translate(${o.x - W / 2}px,${o.y - H / 2}px) rotate(${r}deg) scale(${1 / k})`, opacity: 0, easing: 'cubic-bezier(.5,.05,.45,.9)' },
+    { opacity: 1, offset: .06 },
+    { transform: 'none', opacity: 1, offset: ms / (ms + drift), easing: 'cubic-bezier(.25,.45,.45,1)' },
+    { transform: 'scale(1.16)', opacity: 1 }
+  ], { duration: ms + drift, easing: 'linear', fill: 'forwards' });
   mesaZoom(o, Math.min(k, 2.6), r, ms, MESA_EASE, 0);
   const plano = typeof PLANOS !== 'undefined' && LANG_UI[code].cases ? Object.values(PLANOS).find(p => p.name === { fr: 'Lyon', pt: 'Lisboa' }[code]) || PLANOS[{ ar: 'amman' }[code]] : null;
   if (plano) { const i = new Image(); i.src = plano.img; MESA.pre = i; }
-  await mesaFin(foto, ms);
+  await new Promise(q => setTimeout(q, ms));
   setLang(code); setView('home');
-  /* El plano aparece bajo la estampa mientras la cámara sigue avanzando */
-  await Promise.race([Promise.all([MESA.pre && MESA.pre.decode ? MESA.pre.decode().catch(() => {}) : null, new Promise(q => setTimeout(q, 140))]), new Promise(q => setTimeout(q, 900))]);
-  const out = v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
-  f.animate([{ transform: 'none' }, { transform: 'scale(1.22)' }], { duration: 440, easing: 'ease-out', fill: 'forwards' });
-  await mesaFin(out, 420);
-  v.remove();
+  await Promise.race([Promise.all([MESA.pre && MESA.pre.decode ? MESA.pre.decode().catch(() => {}) : null, new Promise(q => setTimeout(q, 60))]), new Promise(q => setTimeout(q, 700))]);
+  const mapa = $('#hm2Map');
+  if (mapa) mapa.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.6,.3,1)' }).finished.then(() => { if (typeof Plano !== 'undefined') Plano.redraw(); }).catch(() => {});
+  const out = v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+  await mesaFin(out, 520);
+  foto.cancel(); v.remove();
 }
 async function abrirLibreta(b) {
   const tapa = b.querySelector('.l-tapa'), hojas = b.querySelector('.l-hojas'), r = parseFloat(b.style.getPropertyValue('--r')) || 0;
