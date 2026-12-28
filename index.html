@@ -1964,7 +1964,7 @@ function setView(v) {
   const mode = modeOf(v);
   document.body.dataset.view = v;
   const tc = document.querySelector('meta[name=theme-color]');
-  if (tc) tc.content = v === 'home' ? '#ECE5D8' : v === 'langs' ? '#5C3F29' : v === 'list' ? '#FDFBF4' : '#DDE1D9';
+  if (tc) tc.content = v === 'home' ? '#ECE5D8' : v === 'langs' ? '#ECEFF0' : v === 'list' ? '#FDFBF4' : '#DDE1D9';
   document.body.dataset.mode = mode;
   if (v !== 'list') S.listRoot = false;
   S.reviewFrom = null;

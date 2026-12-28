@@ -1,27 +1,51 @@
-/* Pantalla de idiomas: mesa con postales y libreta. Para añadir un idioma: su estampa en POSTAL y un hueco más en SITIO */
+/* Pantalla de idiomas: pizarra con postales, apuntes y libreta. Para añadir un idioma: su estampa en POSTAL y un hueco más en SITIO */
 const POSTAL = {
-  fr: { img: 'art/fourviere.webp', city: 'Lyon' },
-  ar: { img: 'art/qalaa.webp', city: 'Ammán' },
-  pt: { img: 'art/postal-graca.webp', city: 'Lisboa' }
+  fr: { img: 'art/fourviere.webp', city: 'Lyon', tinta: '#1F3F94', casos: 'casos/' },
+  ar: { img: 'art/qalaa.webp', city: 'Ammán', tinta: '#24694A', casos: 'casos-ar/' },
+  pt: { img: 'art/postal-graca.webp', city: 'Lisboa', tinta: '#B8322A', casos: 'casos-pt/' }
 };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830 */
-const SITIO = [[20, 88, -2.6, .16], [106, 268, 2.2, .38], [18, 449, -1.6, .6]];
+const SITIO = [[18, 86, -2.4, .12], [118, 270, 2, .3], [18, 455, -1.6, .48]];
 const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
+const MESA = { busy: false, back: null, tot: {} };
 const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
+/* Lo que hay apuntado junto a cada postal: casos, XP y fichas de ese idioma */
+const nfMesa = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+function apuntes(code) {
+  const hechos = Object.entries(loadCases().progress || {}).filter(([id, v]) => v && v.done && langOfId(id) === code).length;
+  const xp = xpOf(loadProgress(), code), f = fichas(code), t = MESA.tot[code];
+  return { nada: !hechos && !xp && !f, l: [`${hechos}${t ? '/' + t : ''} ${(t || hechos) === 1 ? 'caso' : 'casos'}`, `${nfMesa(xp)} XP`, `${nfMesa(f)} ${f === 1 ? 'ficha' : 'fichas'}`] };
+}
+const apunteHtml = code => { const a = apuntes(code); return (a.nada ? ['por', 'empezar'] : a.l).map(x => `<span>${x}</span>`).join('') + '<svg viewBox="0 0 78 9" aria-hidden="true"><path d="M2 5C20 2 34 6 48 3.5S70 4 76 2.5"/></svg>'; };
+/* ¿Ha cambiado desde la última vez que se vio la pizarra? */
+function apunteNuevo(code) {
+  const k = 'mots.pizarra', v = apuntes(code).l.join('|').replace(/\/\d+/, ''); let o = {};
+  try { o = JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { /* sin almacenamiento */ }
+  if (o[code] === v) return false;
+  o[code] = v;
+  try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { return false; }
+  return true;
+}
+/* Cuántos casos tiene cada idioma sale de su índice */
+async function contarCasos() {
+  await Promise.all(Object.entries(POSTAL).map(async ([code, p]) => {
+    try { const x = await (await fetch(p.casos + 'index.json')).json(); MESA.tot[code] = x.districts.flatMap(d => d.cases).filter(k => k.status === 'ready').length; } catch (e) { /* sin índice: solo los resueltos */ }
+  }));
+  document.querySelectorAll('#mesa [data-apunte]').forEach(e => { e.innerHTML = apunteHtml(e.dataset.apunte); });
+}
 function renderLangs() {
   const last = loadLast();
   const codes = Object.keys(LANG_UI).sort((a, b) => langAct(last[b]) - langAct(last[a]));
   const soon = LANGS_SOON[0];
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa"><div class="mesa-in">
-      ${soon ? `<div class="reverso" style="${mesaU(12, 656, .84)};--r:5deg"><b lang="${soon.code}">${esc(soon.name)}</b><span>Próximamente</span><i></i></div>` : ''}
-      <span class="boli" style="${mesaU(204, 668, .88)};--r:14deg" aria-hidden="true"></span>
+      ${soon ? `<div class="hueco" style="${mesaU(22, 676, .8)};--r:-1.5deg"><svg viewBox="0 0 190 112" aria-hidden="true" preserveAspectRatio="none"><path d="M4 6C60 1 130 4 186 2 190 32 188 74 187 109 130 112 62 108 3 111 0 78 2 38 4 6Z"/></svg><b lang="${soon.code}">${esc(soon.name)}</b><span>próximamente</span></div>` : ''}
       ${codes.map((code, i) => {
         const u = LANG_UI[code], p = POSTAL[code] || POSTAL.fr, s = SITIO[i % SITIO.length];
-        return `<button type="button" class="postal" data-pick="${code}" style="${mesaU(s[0], s[1], s[3])};--r:${s[2]}deg;z-index:${i + 1}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}">
-        ${i === 0 && langAct(last[code]) ? '<span class="p-pin" aria-hidden="true"></span>' : ''}<span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"></span>
-        <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span></button>`;
+        return `<button type="button" class="postal" data-pick="${code}" style="${mesaU(s[0], s[1], s[3])};--r:${s[2]}deg;--tinta:${p.tinta};z-index:${i + 1}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}" aria-describedby="ap-${code}">
+        <span class="p-pin" aria-hidden="true"></span><span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"></span>
+        <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span><span class="apunte${i % 2 ? ' izq' : ''}${apunteNuevo(code) ? ' nuevo' : ''}" id="ap-${code}" data-apunte="${code}">${apunteHtml(code)}</span></button>`;
       }).join('')}
-      <button type="button" class="libreta" data-pick="words" style="${mesaU(240, 618, .86)};--r:5deg;z-index:9" aria-label="Mi libreta de palabras"><span class="l-hojas"></span><span class="l-tapa"><span>Mi libreta</span></span></button>
+      <button type="button" class="libreta" data-pick="words" style="${mesaU(246, 668, 1)};--r:-4deg;z-index:9" aria-label="Mi libreta de palabras"><span class="l-hojas"></span><span class="l-tapa"><span>Mi<br>libreta</span></span></button>
       <h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button>
     </div></div>`;
@@ -31,7 +55,7 @@ function renderLangs() {
   }
   MESA.back = null; MESA.busy = false;
 }
-const MESA = { busy: false, back: null };
+
 const mesaCentro = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 const mesaFin = (a, ms) => Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, ms + 250))]);
 /* La mesa entera se acerca al objeto tocado; devuelve el centro para que la estampa viaje con ella */
@@ -70,7 +94,6 @@ async function abrirLibreta(b) {
   const v = document.createElement('div'); v.className = 'viaje'; v.setAttribute('aria-hidden', 'true');
   v.innerHTML = `<div class="v-hoja" style="transform-origin:${c.x}px ${c.y}px"></div>`;
   tapa.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-158deg)' }], { duration: 520, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' });
-  const boli = $('.boli'); if (boli) boli.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' });
   document.body.append(v);
   const ms = 620, wait = 330;
   mesaZoom(o, k, r, ms, MESA_EASE, wait, c);
@@ -93,3 +116,4 @@ $('#langsBox').addEventListener('click', async e => {
   finally { MESA.busy = false; const m = $('#mesa'); if (m) m.classList.remove('quieta'); }
 });
 if (S.view === 'langs') renderLangs();
+contarCasos();
