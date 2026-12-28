@@ -5025,7 +5025,7 @@ const ART_EXT = Object.fromEntries('agence antiquaire arriere-boutique arriere-b
 /* Imagen sustituida: nombre nuevo (.2.webp) para que el móvil no siga mostrando la anterior. */
 ['antiquaire', 'commissariat', 'telephone', 'makhbaz-hadith', 'aghwar', 'nakhil', 'tuhaf'].forEach(a => { ART_EXT[a] = '2.webp'; });
 /* Portugués (lx-*): mientras no llega la ilustración, la escena va sin imagen. Al subir art/lx-x.webp, se añade su nombre a LX_ART y a sw.js */
-const LX_ART = [];
+const LX_ART = ['lx-redacao', 'lx-alfama-largo', 'lx-cafe', 'lx-oficina-azulejos', 'lx-eletrico-rua', 'lx-pastelaria', 'lx-fado-corredor', 'lx-belem-jardim', 'lx-fado-cozinha', 'lx-mouraria-beco', 'lx-noiva-carta', 'lx-casa-madalena', 'lx-sala-helena', 'lx-agencia', 'lx-pensao', 'lx-leiloeira', 'lx-cais', 'lx-livraria', 'lx-noite', 'lx-hotel-bar'];
 LX_ART.forEach(a => { ART_EXT[a] = 'webp'; });
 const artReady = a => !!a && (!/^lx-/.test(a) || !!ART_EXT[a]);
 const artSrc = a => /[/.]/.test(a) ? (/^(https?:|\/)/.test(a) ? a : casesDir() + a) : 'art/' + a + '.' + (ART_EXT[a] || 'svg');
