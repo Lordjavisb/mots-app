@@ -104,7 +104,7 @@
       "lines": [
         {
           "who": "marta",
-          "fr": "O meu pai conduziu durante trinta anos. Nunca adormeceu ao volante. Nem uma multa tinha."
+          "fr": "O meu pai conduziu durante trinta anos. Nunca adormeceu ao volante nem conduzia sem óculos. Nem uma multa tinha."
         },
         {
           "who": "marta",
@@ -133,7 +133,7 @@
           "Porque adormecia muitas vezes ao volante"
         ],
         "hint": "Amélia ya conoce ese almacén.",
-        "explain": "En el almacén 14 ardieron imitaciones; lo auténtico había salido antes en dos camiones. Jorge conducía uno de ellos. Era testigo, aunque quizá no lo supiera.",
+        "explain": "En el almacén 14 ardieron imitaciones; lo auténtico había salido antes en dos camiones. Jorge conducía uno de ellos. Era testigo, y empezaba a saberlo.",
         "onFail": "Amélia saca una carpeta con los bordes chamuscados y la deja caer sobre la mesa.",
         "tags": [
           "compreensao"
@@ -147,7 +147,7 @@
       "place": "Doca 9, Marvila",
       "kind": "dialogue",
       "art": "lx-cabina",
-      "intro": "Han sacado el camión con una grúa. Todavía gotea. Renato Luz, el buzo que bajó a buscarlo, se frota las manos aunque no hace frío.",
+      "intro": "El camión lleva seis días en el muelle, bajo una lona. Cuando la grúa lo levanta, todavía gotea. Renato Luz, el buzo que bajó a buscarlo, se frota las manos aunque no hace frío.",
       "lines": [
         {
           "who": "renato",
@@ -175,7 +175,7 @@
         },
         {
           "ask": "Havia documentos na cabina?",
-          "answer": "Uma pasta fechada. Fechada e vazia, o que é curioso.",
+          "answer": "Uma pasta fechada, sem um único documento lá dentro. O que é curioso.",
           "clue": "pasta"
         }
       ],
@@ -238,8 +238,8 @@
               {
                 "v": "Experimentar",
                 "es": "Probar",
-                "fr": "Funciona perfeitamente. Está em baixo.",
-                "tr": "Funciona perfectamente. Está bajado.",
+                "fr": "Funciona perfeitamente. Está solto.",
+                "tr": "Funciona perfectamente. Está suelto.",
                 "key": true
               }
             ]
@@ -258,8 +258,8 @@
               {
                 "v": "Olhar",
                 "es": "Mirar",
-                "fr": "Na ranhura do cartão de condutor não há nada.",
-                "tr": "En la ranura de la tarjeta del conductor no hay nada."
+                "fr": "Roda sem dificuldade. A direção não estava avariada.",
+                "tr": "Gira sin dificultad. La dirección no estaba averiada."
               }
             ]
           },
@@ -277,8 +277,8 @@
               {
                 "v": "Abrir",
                 "es": "Abrir",
-                "fr": "Os mergulhadores já a abriram. Está vazia: nem um papel molhado.",
-                "tr": "Los buzos ya la han abierto. Está vacía: ni un papel mojado."
+                "fr": "Os mergulhadores já a abriram. Só tem separadores de cartão: nem um documento.",
+                "tr": "Los buzos ya la han abierto. Solo tiene separadores de cartón: ni un documento."
               }
             ]
           },
@@ -361,11 +361,11 @@
       "lines": [
         {
           "who": "lurdes",
-          "fr": "Na segunda ficou cá até tarde. Fechei a caixa e ele ainda ali estava, a olhar para a porta."
+          "fr": "Na segunda-feira passada ficou cá até tarde. Já passava das duas, eu tinha fechado a caixa e ele ainda ali estava, a olhar para a porta."
         },
         {
           "who": "lurdes",
-          "fr": "Mostrou-me os óculos novos. Tinha-os comprado para a viagem."
+          "fr": "Mostrou-me os óculos novos. Tinham chegado nesse dia."
         }
       ],
       "gate": {
@@ -386,7 +386,7 @@
         "answer": "Quem veio buscar o Jorge nessa noite?",
         "reply": {
           "who": "lurdes",
-          "fr": "O Hélder, o encarregado do cais. Disse-lhe: «Anda, que ele quer falar contigo.» O Jorge saiu tão depressa que deixou aqui o casaco, com os óculos no bolso. E ele sem óculos não via um palmo."
+          "fr": "O Hélder, o encarregado do cais. Disse-lhe: «Anda, que ele quer falar contigo.» O Jorge saiu tão depressa que deixou aqui o casaco, com os óculos no bolso. E ele, sem óculos, não conduzia nem até à esquina."
         },
         "wrong": [
           {
@@ -406,7 +406,11 @@
           "perguntas"
         ],
         "clue": "oculos",
-        "next": "s5"
+        "next": "s5",
+        "accept": [
+          "Quem veio nessa noite buscar o Jorge?",
+          "Nessa noite quem veio buscar o Jorge?"
+        ]
       }
     },
     {
@@ -416,8 +420,8 @@
       "art": "lx-cafe",
       "intro": "En el bolsillo interior de la chaqueta, con las gafas, hay una hoja doblada en ocho.",
       "doc": {
-        "type": "Guia internacional de transporte (cópia)",
-        "text": "Remetente: Leiloeira Avelar, Lisboa\nTelefone: extensão 0147\nDestinatário: Tejo Atlântico, Lda., porto franco de Antuérpia\nTelefone: extensão 0147\nCarga: 212 caixotes\nÀ mão: «Liguei para o comprador e atendeu a Leiloeira. Vendem a si próprios. Porquê?»"
+        "type": "Declaração de expedição internacional (CMR), cópia",
+        "text": "Remetente: Leiloeira Avelar, Lisboa\nTelefone: 21 555 01 47\nDestinatário: Tejo Atlântico, Lda., porto franco de Antuérpia\nTelefone: 21 555 01 47\nCarga: 212 caixotes (dois camiões)\nÀ mão: «Liguei para o comprador e atendeu a Leiloeira. Vendem a si próprios. Porquê?»"
       },
       "gate": {
         "type": "choice",
@@ -637,7 +641,7 @@
           },
           {
             "match": "Porque o mandou ir buscar o Jorge ao café?",
-            "fr": "Porque é que quem me mandou? Não disse nenhum nome."
+            "fr": "Porque é que me mandou quem? Não disse nenhum nome."
           }
         ],
         "hint": "No preguntes si alguien lo mandó: pregunta quién.",
@@ -648,7 +652,12 @@
           "perguntas"
         ],
         "clue": "pagamento",
-        "next": "s10"
+        "next": "s10",
+        "accept": [
+          "Quem o mandou ir ao café buscar o Jorge?",
+          "Quem mandou ir buscar o Jorge ao café?",
+          "Quem o mandou buscar o Jorge ao café?"
+        ]
       }
     },
     {
@@ -660,7 +669,7 @@
       "gate": {
         "type": "order",
         "kicker": "Redacción",
-        "prompt": "Ordena la entradilla del informe.",
+        "prompt": "Ordena la entradilla: empieza por lo que dice el resumen oficial.",
         "tiles": [
           "Embora o resumo oficial fale de um acidente,",
           "Jorge Falé ia no lugar do passageiro, com o cinto posto,",
@@ -724,6 +733,9 @@
           "volante",
           "do",
           "camião"
+        ],
+        "accept": [
+          "Ao volante do camião não ia Jorge Falé"
         ]
       },
       "facts": [
@@ -778,8 +790,8 @@
       "es": "Soltaron el freno de mano; no estaba averiado."
     },
     "pasta": {
-      "fr": "A pasta dos documentos estava fechada e vazia.",
-      "es": "La carpeta de los documentos estaba cerrada y vacía."
+      "fr": "A pasta estava fechada e sem documentos.",
+      "es": "La carpeta estaba cerrada y sin documentos."
     },
     "tacografo": {
       "fr": "O camião andou quatro minutos, a 11 km/h, sem cartão de condutor.",
@@ -810,7 +822,7 @@
     "base": "Hélder Pinto firma una segunda declaración, esta vez sin abogado. A Paulo Vidal le retiran el teléfono y el permiso de visitas. Rodrigo Avelar, director de la Leiloeira, manda una corona de flores al funeral de Jorge; Marta la devuelve con portes debidos. En la pizarra solo queda una pregunta: ¿quién está detrás de Tejo Atlântico?",
     "discreet": "No escribiste cuánto cobró Jorge por el viaje. Marta ingresa ese dinero, entero, en la cuenta de la viuda del vigilante del almacén.",
     "indiscreet": "La prensa titula con el dinero que cobró Jorge. En el café del muelle, alguien descuelga su chaqueta del perchero y la deja en la calle.",
-    "rumour": "Situaste a Rodrigo Avelar en el muelle sin pruebas. Presenta setenta invitados que cenaron con él esa noche, y tu informe pierde crédito.",
+    "rumour": "Situaste a Rodrigo Avelar en el muelle sin pruebas. Presenta setenta invitados que estuvieron con él hasta el amanecer, y tu informe pierde crédito.",
     "ifClue": {
       "pasta": "Los documentos de la carpeta aparecen en casa de Hélder, dentro del horno. No llegó a encenderlo."
     }
@@ -888,6 +900,10 @@
       [
         "o resumo",
         "el resumen"
+      ],
+      [
+        "o branqueamento de capitais",
+        "el blanqueo de capitales"
       ]
     ],
     "tutoiement": [
@@ -939,11 +955,6 @@
       "perguntarem",
       "preguntan",
       "perguntar"
-    ],
-    [
-      "um palmo",
-      "un palmo",
-      "palmo"
     ]
   ]
 }

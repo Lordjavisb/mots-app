@@ -71,7 +71,7 @@
     },
     "baltazar": {
       "name": "Baltazar Pinho",
-      "role": "Reportero, oficialmente muerto",
+      "role": "Reportero, dado por muerto en 1989",
       "register": "vous",
       "voice": {
         "rate": 0.84,
@@ -148,11 +148,11 @@
         },
         {
           "who": "catarina",
-          "fr": "O de Raul Cordeiro, não. Mas uma visita e uma campainha desligada não me chegam."
+          "fr": "O de Raul Cordeiro, não. A autópsia diz que, socorrido a tempo, estaria vivo. Mas uma visita e uma campainha desligada não me chegam."
         },
         {
           "who": "catarina",
-          "fr": "Dir-me-ão que o doutor Monteiro nem conhecia o doente. Se me provarem que ele é Ernesto Moura, tenho um motivo."
+          "fr": "Dir-me-ão que o doutor Monteiro nem conhecia o doente. Se me provarem que ele é Ernesto Moura, tenho um móbil."
         }
       ],
       "gate": {
@@ -200,7 +200,7 @@
         },
         {
           "ask": "Onde estava ele nesse sábado à noite?",
-          "answer": "Pediu-me que dissesse que estivera aqui, a trabalhar. Não esteve. Eu é que estive.",
+          "answer": "Pediu-me que dissesse que tinha estado aqui, a trabalhar. Não esteve. Eu é que estive.",
           "clue": "alibi"
         },
         {
@@ -329,8 +329,8 @@
               {
                 "v": "Ler",
                 "es": "Leer",
-                "fr": "«Prémio Baltazar Pinho.» O gravador pôs no apelido um til que ele nunca teve.",
-                "tr": "«Prémio Baltazar Pinho.» El grabador ha añadido una tilde que el apellido nunca llevó."
+                "fr": "«Prémio Baltasar Pinho.» O gravador escreveu «Baltasar» com s.",
+                "tr": "«Prémio Baltasar Pinho.» El grabador ha escrito «Baltasar» con s."
               }
             ]
           },
@@ -364,11 +364,11 @@
       "intro": "Monteiro ha concedido una entrevista para anunciar el premio. Amélia la recorta y la coloca al lado del folio 44, que Raul Cordeiro guardó hasta su muerte.",
       "chapter": {
         "title": "Dia 2 · Terça-feira",
-        "text": "Un hombre descalzo de un pie."
+        "text": "Una entrevista a doble página."
       },
       "doc": {
         "type": "Entrevista a Eduardo Monteiro",
-        "text": "Não tive o prazer de conhecer Baltazar Pinho. Admiro-lhe a coragem, mesmo que mal empregada. Imagino-o sozinho no rio, descalço de um pé, às três da manhã. É uma imagem que me persegue. Este prémio é a minha maneira de lhe devolver o nome."
+        "text": "Não tive o prazer de conhecer Baltazar Pinho. Admiro-lhe a coragem, mesmo que mal empregada. Do homem que enterraram em vez dele, pouco se sabe. Imagino-o sozinho no rio, descalço de um pé, às três da manhã. É uma imagem que me persegue. Este prémio é a minha maneira de devolver um nome a quem o perdeu."
       },
       "doc2": {
         "type": "Folha 44, 19 de novembro de 1989",
@@ -385,7 +385,7 @@
         "prompt": "¿Qué frase de la entrevista contiene algo que Monteiro no podía saber?",
         "answer": "Imagino-o sozinho no rio, descalço de um pé, às três da manhã.",
         "hint": "Busca un detalle que aparezca también en el folio 44.",
-        "explain": "«Descalço de um pé»: le faltaba un zapato. Ningún periódico lo contó, porque el folio se retiró antes de llegar al expediente. O lo leyó en aquellos papeles, o estaba allí.",
+        "explain": "«Descalço de um pé»: le faltaba un zapato. Ningún periódico lo contó, porque el folio se arrancó del expediente en 1989. O lo leyó en aquellos papeles, o estaba allí.",
         "onFail": "Amélia pone un dedo en el zapato y otro en la fecha del folio.",
         "tags": [
           "compreensao"
@@ -403,7 +403,7 @@
       "voicemail": {
         "who": "baltazar",
         "time": "Quarta-feira, 2 h 08",
-        "fr": "Boa noite. Fala um morto. Disseram-me que vão dar um prémio com o meu nome, e eu nunca ganhei nenhum. Nessa noite, no armazém, o Vítor levava o meu casaco, porque chovia. Eu estava atrás dos caixotes, com a máquina fotográfica. Não gritei. Tenho essa conta comigo desde então. Tenho também um negativo: vê-se o Moura a arranjar a manga, com uma âncora num punho. No outro punho, nada. Façam-lhe a pergunta que eu não fiz.",
+        "fr": "Boa noite. Fala um morto. Disseram-me que vão dar um prémio com o meu nome, e eu nunca ganhei nenhum. Nessa noite, no armazém, o Vítor trazia o meu casaco vestido, porque chovia. Eu estava atrás dos caixotes, com a máquina fotográfica. Não gritei. Depois pegaram fogo a tudo. Nem ao Henrique disse o nome de quem foi: sabê-lo era perigoso. Tenho essa conta por pagar desde então. Tenho também um negativo: vê-se o Moura a compor a manga, com uma âncora num punho. No outro punho, nada. Façam-lhe a pergunta que eu não fiz.",
         "label": "Correio de voz · 1 mensagem nova"
       },
       "gate": {
@@ -414,7 +414,7 @@
         "tr": "Vítor murió con el abrigo de Baltazar puesto.",
         "hint": "Se lo prestó porque llovía.",
         "explain": "Mataron a Vítor porque llevaba el abrigo de Baltazar. Y Baltazar, escondido, fotografió a quien lo hizo.",
-        "onFail": "Vuelves a ponerlo: «O Vítor levava o meu casaco».",
+        "onFail": "Vuelves a ponerlo: «O Vítor trazia o meu casaco vestido».",
         "tags": [
           "escuta"
         ],
@@ -518,7 +518,7 @@
       "place": "Rua da Lapa, 18 h 40",
       "kind": "dialogue",
       "art": "lx-palacete-escada",
-      "intro": "Viernes. Esperáis en la escalera de servicio, por donde os ha dejado entrar Benedita. Conceição lleva en el bolso una fotografía de su hermano y un alfiler viejo.",
+      "intro": "Viernes. Esperáis en la escalera de servicio, por donde os ha dejado entrar Benedita. Conceição lleva en el bolso una fotografía de su hermano y el alfiler que un hombre muy educado se dejó en su casa en 1990.",
       "chapter": {
         "title": "Dia 5 · Sexta-feira",
         "text": "Primera fila."
@@ -530,7 +530,7 @@
         },
         {
           "who": "conceicao",
-          "fr": "No espelho, ele pedia sempre perdão. Já não preciso. Basta-me que o digam por mim ou que ele não o possa negar."
+          "fr": "No espelho, ele pedia sempre perdão. Já não preciso que o peça. Basta-me que diga a verdade em voz alta, ou que não a possa negar."
         }
       ],
       "gate": {
@@ -618,7 +618,11 @@
           "perguntas"
         ],
         "clue": "confissao",
-        "next": "s9"
+        "next": "s9",
+        "accept": [
+          "Como sabia que ao morto faltava um sapato?",
+          "Como sabia que faltava ao morto um sapato?"
+        ]
       }
     },
     {
@@ -628,8 +632,8 @@
       "art": "lx-fundacao-gabinete",
       "intro": "Las diez de la noche. La fiscal ha hecho abrir la caja fuerte. Sobre el escritorio, sin copa ni discurso, el trofeo del premio.",
       "doc": {
-        "type": "Auto de busca",
-        "text": "No cofre do gabinete foram encontrados:\n1. Um passaporte em nome de Ernesto Moura, caducado em 1992.\n2. Um botão de punho dourado, em forma de âncora, sem par.\n3. Uma lista de painéis de azulejos, com os respetivos compradores, incompleta.\nO visado recusou prestar declarações, invocando cansaço."
+        "type": "Auto de busca e apreensão",
+        "text": "No cofre do gabinete foram encontrados:\n1. Um passaporte em nome de Ernesto Moura, caducado em 1992, com assinatura idêntica à do visado.\n2. Um botão de punho dourado, em forma de âncora, sem par.\n3. Uma lista de painéis de azulejos, com os respetivos compradores, incompleta.\nO visado recusou prestar declarações, invocando cansaço."
       },
       "gate": {
         "type": "choice",
@@ -736,13 +740,13 @@
         },
         {
           "id": "f2",
-          "fr": "No cofre dele estava o passaporte de Ernesto Moura.",
+          "fr": "No cofre de Monteiro estava o passaporte de Ernesto Moura.",
           "verified": true,
           "required": true
         },
         {
           "id": "f3",
-          "fr": "Pediu à secretária que mentisse sobre a noite em que morreu Raul Cordeiro.",
+          "fr": "Monteiro pediu à secretária que mentisse sobre a noite em que morreu Raul Cordeiro.",
           "verified": true
         },
         {
@@ -809,7 +813,7 @@
     "indiscreet": "Publicaste que Baltazar está vivo. Tres periodistas cogen un avión esa misma noche. Cuando llamas a su número, contesta una vecina: se ha marchado y no ha dejado dirección.",
     "rumour": "Acusaste a Benedita sin pruebas. La única testigo de la coartada falsa deja de contestar a la fiscal, y el abogado de Moura brinda por ti.",
     "ifClue": {
-      "punho": "El gemelo de la caja fuerte y el del folio 43 encajan en el mismo estuche. Matilde lo archiva con dos etiquetas y un solo número."
+      "punho": "El gemelo de la caja fuerte es idéntico al de la fotografía del folio 43. Matilde archiva las dos cosas con un solo número."
     }
   },
   "rewards": {
@@ -901,11 +905,6 @@
       "tê-lo-ei lido",
       "lo habré leído",
       "ler"
-    ],
-    [
-      "estivera",
-      "había estado",
-      "estar"
     ],
     [
       "publicara",

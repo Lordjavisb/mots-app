@@ -212,8 +212,8 @@
               {
                 "v": "Examinar",
                 "es": "Examinar",
-                "fr": "Fechado e deformado pelo calor. Está do lado de fora da porta.",
-                "tr": "Cerrado y deformado por el calor. Está por fuera de la puerta.",
+                "fr": "Fechado e deformado pelo calor. Os bombeiros encontraram-no do lado de fora das grades.",
+                "tr": "Cerrado y deformado por el calor. Los bomberos lo encontraron por fuera de las rejas.",
                 "key": true
               }
             ]
@@ -289,8 +289,8 @@
               {
                 "v": "Olhar",
                 "es": "Mirar",
-                "fr": "Ao lado, um termo de café e umas palavras cruzadas por acabar.",
-                "tr": "Al lado, un termo de café y un crucigrama sin terminar."
+                "fr": "Ao lado, um termo de café e por baixo da cadeira, umas palavras cruzadas por acabar.",
+                "tr": "Al lado, un termo de café y, debajo de la silla, un crucigrama sin terminar."
               }
             ]
           },
@@ -410,7 +410,11 @@
           "perguntas"
         ],
         "clue": "codigo-dois",
-        "next": "s5"
+        "next": "s5",
+        "accept": [
+          "Quem, além do senhor, conhecia o código do alarme?",
+          "Quem além do senhor, conhecia o código do alarme?"
+        ]
       }
     },
     {
@@ -438,8 +442,7 @@
           "escuta"
         ],
         "accept": [
-          "camioes",
-          "caminhões"
+          "camioes"
         ],
         "clue": "camioes",
         "next": "s6"
@@ -558,7 +561,7 @@
           }
         ],
         "hint": "¿Quién cobra los tres millones? ¿Quién firmó la salida de los camiones?",
-        "explain": "Avelar firma la declaración y cobra; Vidal autoriza los camiones y pone su código. Vendieron lo auténtico en Amberes, quemaron las copias y encerraron con ellas al único testigo.",
+        "explain": "Avelar firma la declaración y cobra; Vidal autoriza los camiones y pone su código. Vendieron lo auténtico en Amberes, quemaron las copias y encerraron con ellas al vigilante que lo había visto.",
         "onFail": "Amélia corrige con dos flechas: una para el dinero, otra para la llave.",
         "tags": [
           "deducao"
@@ -571,7 +574,7 @@
       "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
-      "intro": "«A fraude, qualquer juiz a vê. O homicídio é que é preciso prová-lo.»",
+      "intro": "«A fraude, qualquer juiz a vê. O homicídio é que é preciso provar.»",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -655,7 +658,10 @@
           "perguntas"
         ],
         "clue": "ordem",
-        "next": "s10"
+        "next": "s10",
+        "accept": [
+          "Como podem caixotes que já tinham saído para Antuérpia ter ardido?"
+        ]
       }
     },
     {
@@ -692,7 +698,7 @@
         ],
         "options": [
           "chegar",
-          "chega",
+          "chegaria",
           "chegue",
           "chegasse"
         ],
@@ -708,16 +714,16 @@
       "gate": {
         "type": "order",
         "kicker": "Redacción",
-        "prompt": "Ordena la entradilla.",
+        "prompt": "Ordena la entradilla: primero la salida de las piezas, después el fuego.",
         "tiles": [
           "Dois dias antes do incêndio,",
           "os azulejos autênticos foram retirados do armazém 14.",
           "O que ardeu na madrugada de quarta-feira",
           "foram imitações,",
-          "ao passo que o único homem que tinha visto sair os camiões",
+          "ao passo que o guarda que tinha visto sair os camiões",
           "ficou trancado lá dentro."
         ],
-        "answer": "Dois dias antes do incêndio, os azulejos autênticos foram retirados do armazém 14. O que ardeu na madrugada de quarta-feira foram imitações, ao passo que o único homem que tinha visto sair os camiões ficou trancado lá dentro.",
+        "answer": "Dois dias antes do incêndio, os azulejos autênticos foram retirados do armazém 14. O que ardeu na madrugada de quarta-feira foram imitações, ao passo que o guarda que tinha visto sair os camiões ficou trancado lá dentro.",
         "hint": "«Ao passo que» enlaza el fuego con el hombre.",
         "explain": "Cronología y contraste: primero la salida de las piezas, luego lo que ardió, y «ao passo que» para oponer las copias a la vida de Américo.",
         "onFail": "Amélia mueve la última tira al final: «O homem fica para o fim. É o que têm de recordar.»",
@@ -777,6 +783,9 @@
           "antes",
           "do",
           "incêndio"
+        ],
+        "accept": [
+          "Antes do incêndio o guarda foi fechado no armazém"
         ]
       },
       "facts": [

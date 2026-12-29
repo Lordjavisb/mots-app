@@ -292,7 +292,7 @@
               {
                 "v": "Ler",
                 "es": "Leer",
-                "fr": "«Prezada cliente, informamos que o seu depósito vence em março.»",
+                "fr": "«Estimada cliente, informamos que o seu depósito vence em março.»",
                 "tr": "«Estimada clienta: le informamos de que su depósito vence en marzo.»"
               }
             ]
@@ -393,7 +393,11 @@
           "perguntas"
         ],
         "clue": "gestor",
-        "next": "s5"
+        "next": "s5",
+        "accept": [
+          "Alguém mais na agência podia consultar a conta da dona Teresa?",
+          "Mais alguém podia consultar a conta da dona Teresa na agência?"
+        ]
       }
     },
     {
@@ -514,7 +518,7 @@
         ],
         "options": [
           "contar",
-          "conto",
+          "contaria",
           "contasse",
           "conte"
         ],
@@ -634,7 +638,7 @@
       ],
       "gate": {
         "type": "ask",
-        "prompt": "Pídele que escriba a «Marc» desde el móvil de Teresa… y pregúntale por qué suena el suyo.",
+        "prompt": "Teresa escribe a «Marc» desde su móvil y suena el de Nuno. Pregúntale por qué.",
         "tiles": [
           "Porque",
           "toca",
@@ -667,13 +671,16 @@
         ],
         "hint": "Quieres que explique lo inexplicable: «Porque…».",
         "explain": "«Porque toca…?» le obliga a dar una causa. Con «onde» o «como» puede contestar algo cierto y vacío.",
-        "onFail": "Teresa escribe otra vez: «Boa tarde, Marc.» Algo vibra en el bolsillo de Nuno. Repites la pregunta.",
+        "onFail": "Teresa escribe otra vez: «Bom dia, Marc.» Algo vibra en el bolsillo de Nuno. Repites la pregunta.",
         "confused": "Desculpe? Não percebi a pergunta.",
         "tags": [
           "perguntas"
         ],
         "clue": "confissao",
-        "next": "s10"
+        "next": "s10",
+        "accept": [
+          "Porque o seu telemóvel toca quando ela escreve ao Marc?"
+        ]
       }
     },
     {
@@ -685,7 +692,7 @@
       "gate": {
         "type": "order",
         "kicker": "Redacción",
-        "prompt": "Ordena la entradilla.",
+        "prompt": "Ordena la entradilla: primero la máscara, después el método.",
         "tiles": [
           "Embora se apresentasse como engenheiro estrangeiro,",
           "o autor das mensagens trabalhava a duzentos metros da vítima.",
@@ -754,6 +761,9 @@
           "gestor",
           "de",
           "conta"
+        ],
+        "accept": [
+          "O gestor de conta era o noivo da internet"
         ]
       },
       "facts": [
@@ -765,7 +775,7 @@
         },
         {
           "id": "f2",
-          "fr": "As transferências iam para a conta de uma terceira pessoa, que as entregava em mão.",
+          "fr": "As transferências iam para a conta de uma terceira pessoa, que levantava o dinheiro e o entregava em mão.",
           "verified": true
         },
         {
@@ -847,7 +857,7 @@
     }
   },
   "ending": {
-    "base": "El banco devuelve el dinero en seis semanas y pide que no se le nombre. Teresa cambia de banco y de cerradura. Las fotografías desaparecen con el segundo móvil, que Nuno arrojó al río y un buzo encontró por ochenta euros. Los billetes de Teresa no aparecen. En casa de Nuno solo hay facturas de la Leiloeira Avelar: cuarenta lotes sin valor, pagados en efectivo y nunca recogidos. Amélia las guarda aparte.",
+    "base": "El banco devuelve el dinero en seis semanas y pide que no se le nombre. Teresa cambia de banco y de cerradura. Las fotografías desaparecen con el segundo móvil, que Nuno arrojó al río y un buzo encontró por ochenta euros. Los billetes de Teresa no aparecen. En casa de Nuno solo hay facturas de la Leiloeira Avelar: cuarenta lotes sin valor que él mismo había puesto a la venta y que él mismo compró, en efectivo. Nunca los recogió. Amélia las guarda aparte.",
     "discreet": "Las fotografías no aparecen en el informe: bastaba con la amenaza. Teresa se lo cuenta a su hija ella misma, un domingo, con el portátil cerrado.",
     "indiscreet": "La frase sobre las fotografías se filtra a un foro. Teresa deja de contestar al teléfono; quien llama es su hija, y no para dar las gracias.",
     "rumour": "Escribiste que Sandra era cómplice. La detienen en el trabajo. Las pruebas la dejan libre al tercer día, sin empleo.",

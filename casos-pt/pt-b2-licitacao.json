@@ -142,11 +142,11 @@
       "place": "Sede da Leiloeira Avelar, 22 h",
       "kind": "dialogue",
       "art": "lx-escritorio-avelar",
-      "intro": "Palmira limpia también la Leiloeira. Esta noche lleva una ayudante nueva: tú, con bata azul y un cubo. El despacho de Rodrigo Avelar huele a cuero y a flores caras.",
+      "intro": "Palmira limpia también la Leiloeira. Esta noche no va sola: tú vas detrás, con bata azul y un cubo. El despacho de Rodrigo Avelar huele a cuero y a flores caras.",
       "lines": [
         {
           "who": "palmira",
-          "fr": "Não toque em nada que eu não toque. O doutor repara em tudo, menos em quem limpa."
+          "fr": "Não toque em nada em que eu não toque. O doutor repara em tudo, menos em quem limpa."
         }
       ],
       "questions": [
@@ -209,8 +209,8 @@
               {
                 "v": "Olhar",
                 "es": "Mirar",
-                "fr": "Um telemóvel barato, sem fotografias. No registo de chamadas há um único número: o da própria Leiloeira.",
-                "tr": "Un móvil barato, sin fotografías. En el registro de llamadas hay un solo número: el de la propia Leiloeira.",
+                "fr": "Um telemóvel barato, sem fotografias. Alguém apagou o registo de chamadas.",
+                "tr": "Un móvil barato, sin fotografías. Alguien ha borrado el registro de llamadas.",
                 "key": true
               }
             ]
@@ -248,8 +248,8 @@
               {
                 "v": "Remexer",
                 "es": "Rebuscar",
-                "fr": "Uma folha rasgada: alguém treinou a assinatura «P. Dias».",
-                "tr": "Una hoja rota: alguien ha ensayado la firma «P. Dias».",
+                "fr": "Uma folha rasgada: alguém treinou a assinatura «P. Dias» para os papéis deste ano.",
+                "tr": "Una hoja rota: alguien ha ensayado la firma «P. Dias» para los papeles de este año.",
                 "key": true
               }
             ]
@@ -321,8 +321,8 @@
       "art": "lx-agencia",
       "intro": "La lista de compradores es confidencial. Palmira la ha encontrado donde encuentra casi todo, en la papelera.",
       "doc": {
-        "type": "Leiloeira Avelar, lista de licitantes",
-        "text": "Licitante 17: por telefone\nRepresenta: Tejo Atlântico, Lda.\nLotes comprados em quatro anos: 61\nLotes levantados: 0\nPagamentos: em dinheiro, sempre dentro do prazo"
+        "type": "Leiloeira Avelar, lista de licitantes (leilões de Lisboa)",
+        "text": "Licitante 17: por telefone\nRepresenta: Tejo Atlântico, Lda.\nLotes comprados em quatro anos: 61\nLotes levantados: 0\nPagamentos: em dinheiro, em muitas parcelas pequenas, sempre dentro do prazo"
       },
       "gate": {
         "type": "choice",
@@ -334,7 +334,7 @@
           "Só compra lotes que não interessam a mais ninguém"
         ],
         "hint": "«Lotes levantados.»",
-        "explain": "«Levantar» un lote es recogerlo. Sesenta y una compras y ninguna recogida: al comprador no le interesan los objetos, sino la factura.",
+        "explain": "«Levantar» un lote es recogerlo. Sesenta y una compras y ninguna recogida: al comprador no le interesan los objetos, sino la factura. Y pagar en muchas partes pequeñas llama menos la atención.",
         "onFail": "Amélia rodea el cero con rotulador rojo.",
         "tags": [
           "compreensao"
@@ -372,16 +372,16 @@
         "prompt": "Completa la condición de la fiscal.",
         "sentence": "Se me ___ a prova até sábado, assino o mandado.",
         "answer": "trouxerem",
-        "tr": "Si me traéis la prueba antes del sábado, firmo la orden.",
+        "tr": "Si me traéis la prueba de aquí al sábado, firmo la orden.",
         "hint": "Condición real, mirando al futuro. El verbo es «trazer».",
-        "explain": "Se + futuro do conjuntivo: trouxerem. En español iría en presente («si me traéis»); en portugués, no.",
+        "explain": "Se + futuro do conjuntivo: trouxerem. En español iría en presente («si me traéis»); en portugués, para una condición futura, lo normal es el futuro do conjuntivo.",
         "onFail": "La fiscal señala el calendario: «Se me trouxerem. Até sábado».",
         "tags": [
           "futuro-conjuntivo"
         ],
         "options": [
           "trouxerem",
-          "trazem",
+          "trariam",
           "trouxessem",
           "tragam"
         ],
@@ -398,7 +398,7 @@
       "voicemail": {
         "who": "beatriz",
         "time": "Quarta-feira, 22 h 02",
-        "fr": "Boa noite. Chamo-me Beatriz e trabalho na Leiloeira. Sou eu que atendo o licitante 17 nos dias de leilão. Nunca se apresenta. Diz só «sim» ou «mais mil». Mas no último leilão aconteceu uma coisa. Quando o leiloeiro bateu, ouvi o martelo duas vezes: na sala e ao telefone, quase ao mesmo tempo. Ele não está no estrangeiro. Está aqui dentro. Deixei-lhe um envelope na receção do seu prédio.",
+        "fr": "Boa noite. Chamo-me Beatriz e trabalho na Leiloeira. Sou eu que atendo o licitante 17 nos dias de leilão. Nunca se apresenta. Diz só «sim» ou «mais mil». Mas no último leilão aconteceu uma coisa. Quando o leiloeiro bateu, ouvi o martelo duas vezes: na sala e ao telefone, quase ao mesmo tempo. Ele não está no estrangeiro. Está aqui dentro. Deixei-lhe um envelope na portaria do seu prédio.",
         "label": "Correio de voz · 1 mensagem nova"
       },
       "gate": {
@@ -422,17 +422,17 @@
       "place": "Escritório Valadares",
       "kind": "document",
       "art": "lx-agencia",
-      "intro": "El sobre de Beatriz trae los horarios de una cámara. Amélia le ha puesto al lado una entrevista de una revista de decoración.",
+      "intro": "El sobre de Beatriz trae los horarios de una cámara y los de la centralita. Amélia le ha puesto al lado una entrevista de una revista de decoración.",
       "chapter": {
         "title": "Dia 3 · Quinta-feira",
         "text": "Trece minutos."
       },
       "doc": {
         "type": "Rodrigo Avelar, entrevista a uma revista",
-        "text": "Herdei do meu pai o gosto pelos objetos. Durante os leilões, nunca saio da sala. Gosto de ver a cara das pessoas quando ganham. Não conheço pessoalmente nenhum dos nossos compradores. A discrição é o nosso único património."
+        "text": "Herdei do meu pai o gosto pelos objetos. Durante os leilões, nunca saio da sala. Gosto de ver a cara das pessoas quando ganham. Escolho pessoalmente cada peça do catálogo. A discrição é o nosso único património."
       },
       "doc2": {
-        "type": "Câmara do corredor, último leilão",
+        "type": "Câmara do corredor e registo de chamadas, último leilão",
         "text": "21 h 07: R. Avelar sai da sala\n21 h 08: início da chamada do licitante 17\n21 h 19: fim da chamada\n21 h 20: R. Avelar volta à sala"
       },
       "gate": {
@@ -655,7 +655,7 @@
         "answer": "Porque compra o senhor os seus próprios lotes?",
         "reply": {
           "who": "rodrigo",
-          "fr": "… Sabe quanto custa manter uma casa com este nome? O dinheiro chegava sujo e saía com fatura. Eu ficava com dez por cento. Outros dez iam para a Fundação, por «consultoria». Se querem alguém importante, perguntem ao doutor Monteiro. Se ele vos receber."
+          "fr": "… Sabe quanto custa manter uma casa com este nome? O dinheiro chega sujo e sai com fatura. Eu fico com dez por cento. Outros dez vão para a Fundação Avelar, por «consultoria». Se querem alguém importante, perguntem ao presidente, o doutor Monteiro. Se ele vos receber."
         },
         "wrong": [
           {
@@ -665,6 +665,10 @@
           {
             "match": "Quem compra os seus próprios lotes?",
             "fr": "Se soubesse, não lho dizia. A discrição é o nosso património."
+          },
+          {
+            "match": "Quando compra os seus próprios lotes?",
+            "fr": "Eu não compro. Eu vendo. É uma diferença considerável."
           }
         ],
         "hint": "Ya sabes que lo hace. Te falta la causa.",
@@ -675,7 +679,11 @@
           "perguntas"
         ],
         "clue": "confissao",
-        "next": "s11"
+        "next": "s11",
+        "accept": [
+          "Porque compra os seus próprios lotes?",
+          "Porque o senhor compra os seus próprios lotes?"
+        ]
       }
     },
     {
@@ -757,24 +765,27 @@
           "dono",
           "da",
           "leiloeira"
+        ],
+        "accept": [
+          "O dono da leiloeira era o licitante 17"
         ]
       },
       "facts": [
         {
           "id": "f1",
-          "fr": "As chamadas do licitante 17 coincidem com as ausências de Rodrigo Avelar.",
+          "fr": "No último leilão, a chamada do licitante 17 coincidiu com a ausência de Rodrigo Avelar.",
           "verified": true,
           "required": true
         },
         {
           "id": "f2",
-          "fr": "Em quatro anos, a Tejo Atlântico comprou sessenta e um lotes e não levantou nenhum.",
+          "fr": "Em quatro anos, a Tejo Atlântico comprou sessenta e um lotes nos leilões de Lisboa e não levantou nenhum.",
           "verified": true,
           "required": true
         },
         {
           "id": "f3",
-          "fr": "Durante as chamadas ouvia-se o martelo da própria sala.",
+          "fr": "Durante essa chamada, ouviu-se ao telefone o martelo da própria sala.",
           "verified": true
         },
         {
@@ -790,7 +801,7 @@
         },
         {
           "id": "f6",
-          "fr": "Dez por cento do dinheiro ia para a Fundação Avelar.",
+          "fr": "Segundo Rodrigo Avelar, dez por cento do dinheiro ia para a Fundação Avelar.",
           "verified": true
         }
       ],
@@ -820,11 +831,11 @@
     },
     "prazo": {
       "fr": "A procuradora assina o mandado se tiver a prova até sábado.",
-      "es": "La fiscal firma la orden si tiene la prueba antes del sábado."
+      "es": "La fiscal firma la orden si tiene la prueba de aquí al sábado."
     },
     "martelo": {
-      "fr": "Quando o licitante 17 telefona, ouve-se o martelo do leilão do outro lado.",
-      "es": "Cuando llama el licitador 17, al otro lado se oye el martillo de la subasta."
+      "fr": "No último leilão, ouviu-se o martelo da sala através do telefone do licitante 17.",
+      "es": "En la última subasta se oyó el martillo de la sala a través del teléfono del licitador 17."
     },
     "camara": {
       "fr": "O Rodrigo saiu da sala um minuto antes da chamada e voltou um minuto depois.",
@@ -840,7 +851,7 @@
     }
   },
   "ending": {
-    "base": "Rodrigo Avelar sale de la subasta esposado, por la puerta principal. La Leiloeira cierra al día siguiente con un cartel que dice «obras». El dinero de Tejo Atlântico queda bloqueado: el de los azulejos, el del camión y noventa y cuatro mil euros en billetes que un empleado de banca fue gastando en lotes sin valor. Hacienda pide disculpas a Palmira en una carta de dos líneas, y ella la pone en la nevera. El doctor Monteiro, de la Fundação, no recibe a nadie.",
+    "base": "Rodrigo Avelar sale de la subasta esposado, por la puerta principal. La Leiloeira cierra al día siguiente con un cartel que dice «obras». El dinero de Tejo Atlântico queda bloqueado: el de los azulejos, el del camión y noventa y cuatro mil euros que un empleado de banca fue metiendo en billetes, comprándose a sí mismo lotes sin valor. Hacienda pide disculpas a Palmira en una carta de dos líneas, y ella la pone en la nevera. El doctor Monteiro, de la Fundação, no recibe a nadie.",
     "discreet": "No escribiste que Palmira firmó sin leer. Ella lo cuenta ante el juez, con sus palabras, y consigue que se ría hasta el secretario.",
     "indiscreet": "Hacienda se agarra a tu frase: quien firma sin leer también responde. Palmira tarda once meses en quedar libre de la deuda.",
     "rumour": "Escribiste que Palmira cobraba. Le registran la casa un domingo por la mañana, delante de los vecinos. No encuentran más que un bolo-rei.",
@@ -896,7 +907,7 @@
       ],
       [
         "o mandado",
-        "la orden judicial"
+        "la orden, el mandamiento"
       ],
       [
         "o prazo",

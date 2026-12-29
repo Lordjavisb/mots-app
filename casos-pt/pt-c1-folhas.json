@@ -108,7 +108,7 @@
         },
         {
           "who": "ines",
-          "fr": "Nem eu me teria admirado, se não tivesse encontrado a campainha desligada da parede."
+          "fr": "Nem eu me teria admirado, se não tivesse encontrado a campainha desligada da tomada."
         },
         {
           "who": "ines",
@@ -175,11 +175,11 @@
           "clue": "campainha"
         },
         {
-          "ask": "O seu doente falava do passado?",
+          "ask": "O senhor Raul falava do passado?",
           "answer": "Só de um mês de novembro. Dizia que tinha posto um nome errado num morto."
         }
       ],
-      "minQuestions": 3,
+      "minQuestions": 4,
       "gate": {
         "type": "gap",
         "prompt": "Formula la sospecha sin darla por segura.",
@@ -237,7 +237,7 @@
               {
                 "v": "Virar",
                 "es": "Dar la vuelta",
-                "fr": "É de novembro de 1989. Atrás, coladas com fita, há duas folhas dobradas.",
+                "fr": "É de novembro de 1989. Atrás, coladas com fita-cola, há duas folhas dobradas.",
                 "tr": "Es de noviembre de 1989. Detrás, pegadas con cinta, hay dos hojas dobladas.",
                 "key": true
               }
@@ -330,7 +330,7 @@
       "intro": "Los dos folios estaban detrás de un calendario de 1989 que nadie se había atrevido a tirar. El 43 son fotografías. El 44 está escrito a máquina.",
       "doc": {
         "type": "Folha 44, auto de exame, 19 de novembro de 1989",
-        "text": "O relógio da vítima parara às duas e quarenta. Faltava-lhe o sapato esquerdo. Na mão direita, fechada com força, encontrou-se um botão de punho dourado, em forma de âncora, que não lhe pertencia. O agente que lavra este auto recebeu ordens para não o juntar ao processo."
+        "text": "O relógio da vítima parara às duas e quarenta. Faltava-lhe o sapato esquerdo. Na mão direita, fechada com força, encontrou-se um botão de punho dourado, em forma de âncora, que não lhe pertencia. À margem, a lápis: «Mandaram-me retirar esta folha. R. C.»"
       },
       "highlights": [
         {
@@ -365,7 +365,7 @@
       "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
-      "intro": "El contestador tiene un mensaje del sábado por la tarde. La oficina estaba cerrada. Amélia lo escucha de pie, con la mano en el respaldo de la silla.",
+      "intro": "El contestador tiene un mensaje del sábado por la tarde. La oficina estaba cerrada, y el lunes nadie lo miró. Amélia lo escucha de pie, con la mano en el respaldo de la silla.",
       "voicemail": {
         "who": "raul",
         "time": "Sábado, 18 h 20",
@@ -405,7 +405,7 @@
         },
         {
           "who": "matilde",
-          "fr": "A do velho Avelar é um rabisco. A de Moura é uma obra de arte. Um homem assim não muda de letra, por mais que mude de nome."
+          "fr": "A do velho Avelar é um rabisco. A do Moura é uma obra de arte. Um homem assim não muda de letra, por mais que mude de nome."
         }
       ],
       "gate": {
@@ -427,7 +427,7 @@
         "answer": "De que morreu Ernesto Moura segundo o registo?",
         "reply": {
           "who": "matilde",
-          "fr": "De um naufrágio, ao largo dos Açores, em 1990. O barco apareceu; ele, não. O tribunal deu-o por falecido e, dois meses depois, nasceu a Fundação Avelar, com um presidente de quem ninguém ouvira falar. Não sei se me faço entender."
+          "fr": "De um naufrágio, ao largo dos Açores, em 1990. O barco apareceu; ele, não. O tribunal deu-o por falecido e, dois meses depois, nasceu a Fundação Avelar, com um presidente, Eduardo Monteiro, de quem ninguém ouvira falar. Não sei se me faço entender."
         },
         "wrong": [
           {
@@ -447,7 +447,11 @@
           "perguntas"
         ],
         "clue": "naufragio",
-        "next": "s6"
+        "next": "s6",
+        "accept": [
+          "Segundo o registo de que morreu Ernesto Moura?",
+          "De que morreu segundo o registo Ernesto Moura?"
+        ]
       }
     },
     {
@@ -463,7 +467,7 @@
         },
         {
           "who": "conceicao",
-          "fr": "Falava como um padre e vestia como um ministro. Trazia um botão de punho com uma âncora. Só um. No outro punho tinha um alfinete."
+          "fr": "Falava como um padre e vestia-se como um ministro. Trazia um botão de punho com uma âncora. Só um. No outro punho tinha um alfinete."
         },
         {
           "who": "conceicao",
@@ -500,7 +504,7 @@
       "intro": "Un antiguo profesor de Inês, perito calígrafo, ha comparado la escritura de 1987 con el libro de visitas de la residencia. El sábado, el visitante firmó «E. Monteiro».",
       "doc": {
         "type": "Parecer de caligrafia",
-        "text": "Comparei a assinatura «E. Moura», de 1987, com a assinatura «E. Monteiro», do livro de visitas. Ambas partilham traços dificilmente atribuíveis ao acaso. O «M» fecha-se da direita para a esquerda e a pressão diminui sempre no mesmo ponto. Não posso, contudo, afirmar com certeza absoluta tratar-se da mesma pessoa. Recomendo que se procurem outros elementos."
+        "text": "Comparei a assinatura «E. Moura», de 1987, com a assinatura «E. Monteiro», do livro de visitas. Ambas partilham traços dificilmente atribuíveis ao acaso. O «M» fecha-se da direita para a esquerda e a pressão diminui sempre no mesmo ponto. Não posso, contudo, afirmar com certeza absoluta tratar-se da mesma pessoa. Junto em anexo as ampliações que serviram de base a este parecer."
       },
       "gate": {
         "type": "spot",
@@ -620,7 +624,7 @@
         },
         {
           "who": "adilia",
-          "fr": "Quando eu ia jantar, ouvi o Raul dizer: «Já não tenho medo de si, Moura.»"
+          "fr": "Ia eu jantar, às dez para as dez, quando ouvi o Raul dizer: «Já não tenho medo de si, Moura.»"
         },
         {
           "who": "adilia",
@@ -630,14 +634,14 @@
       "gate": {
         "type": "choice",
         "prompt": "Porque é que a Adília não deu importância ao que ouviu?",
-        "answer": "Porque julgou que o doente confundia os nomes",
+        "answer": "Porque julgou que o Raul já confundia os nomes",
         "options": [
-          "Porque julgou que o doente confundia os nomes",
+          "Porque julgou que o Raul já confundia os nomes",
           "Porque o visitante lhe pediu que guardasse segredo",
           "Porque não conseguiu ouvir a frase"
         ],
         "hint": "«Moura» no era el nombre del libro de visitas.",
-        "explain": "En el libro ponía Monteiro, y Raul lo llamó Moura. Adília pensó en la edad del enfermo. Era la única persona de la casa que no se equivocaba de nombre.",
+        "explain": "En el libro ponía Monteiro, y Raul lo llamó Moura. Adília pensó en la edad del residente. Raul era la única persona de la casa que no se equivocaba de nombre. Y a las diez menos diez, tres minutos después de que se desenchufara el timbre, el visitante seguía allí.",
         "onFail": "Adília se tapa la boca: «Não estava confuso. Estava a chamá-lo pelo nome».",
         "tags": [
           "compreensao"
@@ -661,9 +665,9 @@
           "porquanto a campainha fora desligada às 21 h 47.",
           "A essa hora encontrava-se no quarto um visitante",
           "que assinou como E. Monteiro",
-          "e a quem o doente chamou Moura."
+          "e a quem o residente chamou Moura."
         ],
-        "answer": "Raul Cordeiro morreu sem poder pedir ajuda, porquanto a campainha fora desligada às 21 h 47. A essa hora encontrava-se no quarto um visitante que assinou como E. Monteiro e a quem o doente chamou Moura.",
+        "answer": "Raul Cordeiro morreu sem poder pedir ajuda, porquanto a campainha fora desligada às 21 h 47. A essa hora encontrava-se no quarto um visitante que assinou como E. Monteiro e a quem o residente chamou Moura.",
         "hint": "«Porquanto» da la causa; «a essa hora» necesita una hora antes.",
         "explain": "Registro formal: «porquanto» (puesto que), «fora desligada» (había sido desenchufada) y «a quem», con preposición, al final.",
         "onFail": "Amélia junta dos tiras: «A essa hora? A que hora? Cola-as».",
@@ -735,12 +739,12 @@
         },
         {
           "id": "f3",
-          "fr": "O visitante assinou E. Monteiro e o doente chamou-lhe Moura.",
+          "fr": "O visitante assinou E. Monteiro e o residente chamou-lhe Moura.",
           "verified": true
         },
         {
           "id": "f4",
-          "fr": "A auxiliar de noite tinha ido jantar quando o doente precisou de ajuda.",
+          "fr": "A auxiliar de noite foi jantar durante a visita.",
           "verified": true,
           "sensitive": true
         },

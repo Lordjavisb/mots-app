@@ -174,7 +174,7 @@
         ],
         "options": [
           "atendeu",
-          "atendia",
+          "atendesse",
           "atenda",
           "tem atendido"
         ],
@@ -197,8 +197,8 @@
               {
                 "v": "Abrir",
                 "es": "Abrir",
-                "fr": "Faltam poucos. Os que restam são brancos; o folheto diz que deviam ser amarelos.",
-                "tr": "Faltan pocas. Las que quedan son blancas; el prospecto dice que deberían ser amarillas.",
+                "fr": "Faltam poucos. Os que restam são lisos; o folheto diz que deviam ter um «5» gravado.",
+                "tr": "Faltan pocas. Las que quedan son lisas; el prospecto dice que deberían llevar un «5» grabado.",
                 "key": true
               }
             ]
@@ -255,8 +255,8 @@
               {
                 "v": "Abrir",
                 "es": "Abrir",
-                "fr": "Um terceiro andar sobre a rua. Ninguém entra por aqui.",
-                "tr": "Un tercer piso sobre la calle. Por aquí no entra nadie."
+                "fr": "Um segundo andar sobre a rua. Ninguém entra por aqui.",
+                "tr": "Un segundo piso sobre la calle. Por aquí no entra nadie."
               }
             ]
           },
@@ -328,7 +328,7 @@
       "intro": "Amélia tiene una amiga en un laboratorio privado. El análisis llega antes que el café.",
       "doc": {
         "type": "Relatório de análise",
-        "text": "Amostra: comprimidos da caixa do senhor E. Hale.\nCor: branca (os originais são amarelos).\nComposição: açúcar e amido. Nenhum medicamento.\nConclusão: alguém substituiu os comprimidos.\nNota: o doente terá passado pelo menos três dias sem tratamento."
+        "text": "Amostra: comprimidos da caixa do senhor E. Hale.\nAspeto: brancos e lisos (os originais têm um «5» gravado).\nComposição: açúcar e amido. Nenhum medicamento.\nConclusão: alguém substituiu os comprimidos.\nNota: pelo número de comprimidos em falta, o doente terá passado pelo menos três dias sem tratamento."
       },
       "highlights": [
         {
@@ -414,7 +414,10 @@
           "perguntas"
         ],
         "clue": "laura-diz",
-        "next": "s5"
+        "next": "s5",
+        "accept": [
+          "Porque quando ele não atendeu não avisou ninguém?"
+        ]
       }
     },
     {
@@ -477,8 +480,8 @@
       ],
       "questions": [
         {
-          "ask": "De quem comprou ele o mapa?",
-          "answer": "De mim, há doze anos. Uma carta náutica de 1561, autêntica, naturalmente. Até tem certificado, com um selo dourado.",
+          "ask": "A quem comprou ele o mapa?",
+          "answer": "A mim, há doze anos. Uma carta náutica de 1561, autêntica, naturalmente. Até tem certificado, com um selo dourado.",
           "clue": "vendedor"
         },
         {
@@ -488,7 +491,7 @@
         },
         {
           "ask": "Quando chegou ele a Lisboa?",
-          "answer": "Na terça. Jantou em minha casa nessa mesma noite. Deixou cá o casaco e fui eu levar-lho.",
+          "answer": "Na terça passada. Jantou em minha casa nessa mesma noite. Deixou cá o casaco e fui eu levar-lho.",
           "clue": "terca"
         },
         {
@@ -497,7 +500,7 @@
           "clue": "museu"
         }
       ],
-      "minQuestions": 3,
+      "minQuestions": 4,
       "gate": {
         "type": "choice",
         "prompt": "O que ia acontecer ao mapa no sábado?",
@@ -577,10 +580,10 @@
             "answer": "Na terça-feira, ao jantar"
           },
           {
-            "label": "Como os arranjou?",
+            "label": "Como conseguiu trocá-los sem ninguém notar?",
             "options": [
-              "Roubou-os do hotel",
-              "Pediu-os ao médico",
+              "Subornou a empregada do hotel",
+              "Pediu ajuda ao médico",
               "Tomava os mesmos e conhecia a caixa"
             ],
             "answer": "Tomava os mesmos e conhecia a caixa"
@@ -765,6 +768,9 @@
           "três",
           "dias",
           "antes"
+        ],
+        "accept": [
+          "Três dias antes os comprimidos do hóspede foram trocados"
         ]
       },
       "facts": [
@@ -862,7 +868,7 @@
     }
   },
   "ending": {
-    "base": "La policía encuentra el mapa enrollado en el tubo, y las pastillas amarillas en el cajón de los sellos. En el mismo cajón aparece el certificado del mapa falso, con un sello dorado en forma de ancla y una firma: «A. Sequeira, perito». Amélia lo guarda en una carpeta nueva y archiva el expediente sin comentarios. En su idioma, eso es una felicitación.",
+    "base": "La policía encuentra el mapa enrollado en el tubo, y las pastillas auténticas, con su «5» grabado, en el cajón de los sellos. En el mismo cajón aparece el certificado del mapa falso, con un sello dorado en forma de ancla y una firma: «A. Sequeira, perito». Amélia lo guarda en una carpeta nueva y archiva el expediente sin comentarios. En su idioma, eso es una felicitación.",
     "discreet": "En el informe no figura la mentira de Laura Penn: había tenido miedo, nada más. Antes de embarcar te deja un disco de fado y una nota: «Obrigada por não perguntar duas vezes.»",
     "indiscreet": "La mentira de Laura consta en el informe y la policía la retiene cuatro días. Pierde el funeral.",
     "rumour": "Acusaste a Laura Penn sin pruebas. Amélia paga la rectificación de su bolsillo y te descuenta el importe durante seis meses.",

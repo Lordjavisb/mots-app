@@ -158,7 +158,7 @@
           "clue": "impermeavel"
         }
       ],
-      "minQuestions": 2,
+      "minQuestions": 3,
       "gate": {
         "type": "gap",
         "prompt": "Completa tus notas en estilo indirecto.",
@@ -175,7 +175,7 @@
           "tinha",
           "tem",
           "teve",
-          "teria a"
+          "tivesse"
         ],
         "next": "s3"
       },
@@ -389,7 +389,10 @@
           "mais-que-perfeito"
         ],
         "clue": "ameacas",
-        "next": "s5"
+        "next": "s5",
+        "accept": [
+          "Tinha o seu marido recebido ameaças?"
+        ]
       }
     },
     {
@@ -401,7 +404,7 @@
       "voicemail": {
         "who": "alvaro",
         "time": "Sexta-feira, 19 h 52",
-        "fr": "Boa noite. Trabalho na Leiloeira Avelar e tenho documentos perigosos e preciso de ajuda. Há dois anos que vendemos painéis de azulejos roubados de igrejas e palácios. As cópias ficam nas paredes; os verdadeiros vão para fora. Se me acontecer alguma coisa, procurem na Rua Nova do Carvalho. Perguntem por Vítor Lemos.",
+        "fr": "Boa noite. Trabalho na Leiloeira Avelar, tenho documentos perigosos e preciso de ajuda. Há dois anos que vendemos painéis de azulejos roubados de igrejas e palácios. As cópias ficam nas paredes; os verdadeiros vão para fora. Se me acontecer alguma coisa, procurem na Rua Nova do Carvalho. Perguntem por Vítor Lemos.",
         "label": "Correio de voz · 1 mensagem nova"
       },
       "gate": {
@@ -557,7 +560,7 @@
         "kicker": "Redacción",
         "options": [
           "tinha",
-          "tem",
+          "tenha",
           "teria tido",
           "tivesse"
         ],
@@ -579,6 +582,9 @@
           "leiloeira",
           "está",
           "vivo"
+        ],
+        "accept": [
+          "Está vivo o contabilista da leiloeira"
         ]
       },
       "facts": [

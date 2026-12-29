@@ -161,7 +161,7 @@
       "minQuestions": 3,
       "gate": {
         "type": "gap",
-        "prompt": "Completa la frase de Elvira en registro de rumor.",
+        "prompt": "Completa la frase en registro de rumor.",
         "sentence": "Segundo o afilhado, a viscondessa ___ escrito o codicilo em 1987.",
         "answer": "teria",
         "tr": "Según el ahijado, la vizcondesa habría escrito el codicilo en 1987.",
@@ -292,7 +292,7 @@
               {
                 "v": "Levantar",
                 "es": "Descolgar",
-                "fr": "Sem linha. Cortaram-na por falta de pagamento.",
+                "fr": "Sem linha. Cortaram-na depois da morte dela, por falta de pagamento.",
                 "tr": "Sin línea. La cortaron por falta de pago."
               }
             ]
@@ -381,7 +381,11 @@
           "perguntas"
         ],
         "clue": "testamento-1979",
-        "next": "s5"
+        "next": "s5",
+        "accept": [
+          "O que queria a viscondessa alterar no testamento?",
+          "O que é que queria a viscondessa alterar no testamento?"
+        ]
       }
     },
     {
@@ -499,7 +503,7 @@
       "minQuestions": 2,
       "gate": {
         "type": "gap",
-        "prompt": "Completa la frase de Elvira.",
+        "prompt": "Completa la frase como un rumor.",
         "sentence": "Duvido que ela ___ caído sozinha.",
         "answer": "tenha",
         "tr": "Dudo que se haya caído sola.",
@@ -667,7 +671,12 @@
           "perguntas"
         ],
         "clue": "confissao",
-        "next": "s10"
+        "next": "s10",
+        "accept": [
+          "Como podia a viscondessa escrever com uma ortografia que em 1987 ainda não existia?",
+          "Como podia a viscondessa escrever com uma ortografia que ainda não existia em 1987?",
+          "Como podia a viscondessa em 1987 escrever com uma ortografia que ainda não existia?"
+        ]
       }
     },
     {
@@ -723,7 +732,7 @@
         "kicker": "Redacción",
         "options": [
           "tinha passado",
-          "passou",
+          "tem passado",
           "passasse",
           "terá passado"
         ],

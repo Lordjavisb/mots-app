@@ -5,7 +5,7 @@
   "district": "baixa",
   "role": "detective",
   "title": "O último postal",
-  "premise": "La Fundação Avelar amenaza con demandar a la Gazeta das Colinas si vuelve a mencionar el nombre de Baltazar Pinho, el reportero enterrado en 1989 en el cementerio de los Prazeres. Demasiado celo para un muerto. En la redacción han ido apareciendo cuatro postales firmadas con una B., y nadie quiere decir en voz alta lo que sospecha. Amélia acepta el encargo sin cobrar. Nunca lo había hecho.",
+  "premise": "La Fundação Avelar amenaza con demandar a la Gazeta das Colinas por un artículo sobre la muerte de Baltazar Pinho, el reportero enterrado en 1989 en el cementerio de los Prazeres. Demasiado celo para un muerto. En la redacción han ido apareciendo cuatro postales firmadas con una B., y nadie quiere decir en voz alta lo que sospecha. Amélia acepta el encargo sin cobrar y sin explicar por qué.",
   "grammarTags": [
     "mesoclise",
     "rumor",
@@ -171,7 +171,7 @@
         },
         {
           "ask": "O que há sobre a Âncora Dourada?",
-          "answer": "A escritura. Sócios: Rodrigo Avelar, pai do atual, e um tal Ernesto Moura.",
+          "answer": "A escritura. Sócios: Rodrigo Avelar, pai do atual dono da Leiloeira Avelar, e um tal Ernesto Moura.",
           "clue": "socios"
         },
         {
@@ -181,7 +181,7 @@
         },
         {
           "ask": "Há fotografias do corpo?",
-          "answer": "Havia. São as duas folhas que faltam.",
+          "answer": "Havia. Devem estar nas folhas que faltam.",
           "clue": "folhas"
         }
       ],
@@ -375,7 +375,7 @@
         },
         {
           "who": "conceicao",
-          "fr": "O meu irmão conduzia camiões para a Âncora. Uma noite telefonou-me: «São, o que levamos não é material de construção.»"
+          "fr": "O meu irmão conduzia camiões para a Âncora. Até tinha um tatuado no braço. Uma noite telefonou-me: «São, o que levamos não é material de construção.»"
         },
         {
           "who": "conceicao",
@@ -414,7 +414,7 @@
           },
           {
             "match": "Porque é quem nunca contou isto à polícia?",
-            "fr": "Não o percebo. Fale mais devagar, que eu já não ouço bem."
+            "fr": "Não percebi. Fale mais devagar, que eu já não ouço bem."
           }
         ],
         "hint": "«Porque é que nunca…» + pasado.",
@@ -425,7 +425,10 @@
           "perguntas"
         ],
         "clue": "silencio",
-        "next": "s6"
+        "next": "s6",
+        "accept": [
+          "Porque nunca contou isto à polícia?"
+        ]
       }
     },
     {
@@ -436,7 +439,7 @@
       "intro": "Es de noche. Pones las cuatro postales en fila sobre la mesa que fue de Baltazar y las lees seguidas, por fin, como un solo texto.",
       "gate": {
         "type": "game",
-        "prompt": "Ordena las letras y completa lo que dicen las cuatro postales juntas.",
+        "prompt": "Ordena las letras y completa tu lectura de las cuatro postales.",
         "game": {
           "kind": "cifra",
           "title": "Os postais de Baltazar",
@@ -469,6 +472,10 @@
           "vocabulario"
         ],
         "next": "s7"
+      },
+      "doc": {
+        "type": "As quatro postais",
+        "text": "Falta sempre um azulejo. Conta-os.\nNa casa da Severina, o painel é falso. Eu fotografei o verdadeiro.\nO homem que conduzia os camiões chamava-se Vítor Lemos. Perguntem por ele.\nO armazém 14 já ardeu uma vez, na noite em que eu morri."
       }
     },
     {
@@ -598,7 +605,11 @@
         "wrong": [
           {
             "match": "Porque sabia que o Baltazar estava vivo?",
-            "fr": "Porque o escondi eu. Mas isso já você sabia, ou não estaria aqui."
+            "fr": "Porque o escondi eu. Mas isso já sabia, ou não estaria aqui, ou não estaria aqui."
+          },
+          {
+            "match": "Quem sabia que o Baltazar estava vivo?",
+            "fr": "Eu. E quem conduzia o cargueiro. Mais ninguém."
           }
         ],
         "hint": "«Desde quando» + imperfecto.",
@@ -609,7 +620,10 @@
           "perguntas"
         ],
         "clue": "henrique",
-        "next": "s9"
+        "next": "s9",
+        "accept": [
+          "Desde quando sabia que estava vivo o Baltazar?"
+        ]
       }
     },
     {
@@ -620,7 +634,7 @@
       "intro": "La quinta postal no estaba escondida. Henrique la guardaba en su cartera desde hacía un mes. Un cerro redondo, una bahía, un tranvía amarillo sobre un acueducto blanco.",
       "doc": {
         "type": "Postal do Rio de Janeiro",
-        "text": "Caro Henrique:\nQuando leres isto, já terei feito setenta e sete anos. Os Avelar envelheceram; eu também, mas com melhor vista.\nEm Santa Teresa chamam-me Vítor. Foi o único modo que encontrei de o manter vivo.\nTenho os negativos todos: mais de cem painéis verdadeiros, as matrículas dos camiões, a assinatura do velho. Se alguém tiver coragem de os vir buscar, que venha. Eu faço o café.\nQue ponham o nome dele na pedra. O meu, deixem-no cair.\nB."
+        "text": "Caro Henrique:\nJá fiz setenta e sete anos. Os Avelar envelheceram; eu também, mas com melhor vista.\nEm Santa Teresa chamam-me Vítor. Foi o único modo que encontrei de o manter vivo.\nTenho os negativos todos: mais de cem painéis verdadeiros, vendidos lá fora, as matrículas dos camiões, a assinatura do velho. Se alguém tiver coragem de os vir buscar, que venha. Eu faço o café.\nQue ponham o nome dele na pedra. O meu, deixem-no cair.\nB."
       },
       "highlights": [
         {
@@ -761,7 +775,7 @@
         },
         {
           "id": "f6",
-          "fr": "Existem negativos que podem provar a venda dos painéis roubados.",
+          "fr": "Segundo uma fonte, existem negativos que podem provar a venda dos painéis.",
           "verified": true
         }
       ],
@@ -790,7 +804,7 @@
       "es": "El chófer Vítor Lemos desapareció la misma semana."
     },
     "folhas": {
-      "fr": "Faltam as folhas com as fotografias do corpo.",
+      "fr": "Faltam duas folhas, talvez com as fotografias do corpo.",
       "es": "Faltan las hojas con las fotografías del cuerpo."
     },
     "tatuagem": {
@@ -820,7 +834,7 @@
   },
   "ending": {
     "base": "El sábado, en los Prazeres, un cantero borra un nombre y graba otro. Conceição lleva flores blancas. Henrique se queda junto a la verja, sin entrar. Amélia espera a que se vayan todos: «Já sabemos quem morreu. Falta saber quem o matou». Los socios de la Âncora Dourada eran dos: Rodrigo Avelar, padre, ya demasiado viejo para contestar preguntas, y un tal Ernesto Moura, del que nadie quiere hablar.",
-    "discreet": "No publicaste dónde vive ni cómo se llama ahora. Una semana después llega un sobre de Río con un solo negativo: el panel del barco, el verdadero, en la pared de la casa de Severina.",
+    "discreet": "No publicaste dónde vive ni cómo se llama ahora. Una semana después llega un sobre de Río con un solo negativo: el panel del barco, el verdadero, en la pared de la casa de Severina, la dueña de la casa de fados.",
     "indiscreet": "Publicaste el barrio y el nombre. Cuando llamas al número de la postal, contesta una vecina: el señor Vítor se marchó de madrugada con una maleta. No dejó dirección.",
     "rumour": "Acusaste a Henrique de un asesinato que no cometió. Él no pide rectificación: recoge su mesa y deja las llaves sobre la tuya.",
     "ifClue": {
@@ -952,16 +966,6 @@
       "soubesse",
       "supiera",
       "saber"
-    ],
-    [
-      "leres",
-      "leas",
-      "ler"
-    ],
-    [
-      "terei feito",
-      "habré cumplido",
-      "fazer"
     ],
     [
       "tiver",

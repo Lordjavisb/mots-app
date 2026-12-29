@@ -117,7 +117,7 @@
         },
         {
           "who": "rafael",
-          "fr": "A polícia diz que foi um descuido. O professor chorou no funeral. Chorou mais do que eu."
+          "fr": "A polícia diz que foi um descuido. O professor telefonou-me ontem, a chorar. Chorou mais do que eu."
         },
         {
           "who": "rafael",
@@ -152,8 +152,12 @@
       "place": "Restauros Sequeira",
       "kind": "dialogue",
       "art": "lx-oficina-rute",
-      "intro": "El taller sigue precintado. La inspectora Nogueira os deja pasar porque, según dice, ella también quiere mirar otra vez.",
+      "intro": "El taller está precintado desde esta mañana, por orden de la inspectora Nogueira. La fiscalía ya tiene los certificados que entregó Álvaro Reis, el contable de la Leiloeira; Sequeira alega que lo engañaron. La inspectora os deja pasar porque, según dice, ella también quiere mirar otra vez.",
       "lines": [
+        {
+          "who": "vera",
+          "fr": "Ouvi a mensagem que a Rute lhe deixou. Alguém abriu aquela porta às onze e vinte e quatro. O meu chefe diz que isso não prova nada."
+        },
         {
           "who": "vera",
           "fr": "Oficialmente, foi um acidente. Oficialmente, eu estou a almoçar."
@@ -171,12 +175,12 @@
         },
         {
           "ask": "O extrator estava avariado?",
-          "answer": "Não. Foi desligado às onze e quarenta e dois. O aparelho guarda a hora.",
+          "answer": "Não. Foi desligado às onze e quarenta e dois. O quadro elétrico regista a hora.",
           "clue": "extrator"
         },
         {
           "ask": "Quem tinha chave da oficina?",
-          "answer": "A Rute e o professor. Mais ninguém.",
+          "answer": "A Rute e o professor. Mais ninguém. A porta estava trancada e a chave dela não apareceu.",
           "clue": "chaves"
         },
         {
@@ -184,7 +188,7 @@
           "answer": "Num jantar em Belém, com os amigos do museu. Diz que depois foi para casa."
         }
       ],
-      "minQuestions": 3,
+      "minQuestions": 4,
       "gate": {
         "type": "gap",
         "prompt": "Completa tus notas.",
@@ -301,7 +305,7 @@
               {
                 "v": "Olhar",
                 "es": "Mirar",
-                "fr": "Há um casaco de lã em cima. A Rute não tinha pensado em ficar muito tempo.",
+                "fr": "Há um casaco de lã em cima. A Rute não contava ficar muito tempo.",
                 "tr": "Hay una chaqueta de lana encima. Rute no pensaba quedarse mucho."
               }
             ]
@@ -320,8 +324,8 @@
               {
                 "v": "Abrir",
                 "es": "Abrir",
-                "fr": "Selos de correio e um envelope grande a menos. A Rute mandou alguma coisa a alguém.",
-                "tr": "Sellos de correos y falta un sobre grande. Rute le mandó algo a alguien."
+                "fr": "Selos de correio e um maço de envelopes grandes. Falta um: a Rute mandou alguma coisa a alguém.",
+                "tr": "Sellos de correos y un paquete de sobres grandes. Falta uno: Rute le mandó algo a alguien."
               }
             ]
           }
@@ -401,6 +405,10 @@
           {
             "match": "Com quem saiu o professor Sequeira?",
             "fr": "Saiu sozinho. Os amigos ficaram para o café."
+          },
+          {
+            "match": "Com quem o professor Sequeira saiu?",
+            "fr": "Saiu sozinho. Os amigos ficaram para o café."
           }
         ],
         "hint": "«A que horas» + verbo.",
@@ -411,7 +419,10 @@
           "perguntas"
         ],
         "clue": "saida",
-        "next": "s5"
+        "next": "s5",
+        "accept": [
+          "A que horas o professor Sequeira saiu?"
+        ]
       }
     },
     {
@@ -539,7 +550,7 @@
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
-        "claim": "A Rute não ficou fechada com os vapores por acidente: alguém o preparou.",
+        "claim": "A Rute não ficou fechada com os vapores por acidente: alguém preparou tudo.",
         "answer": [
           "cunha",
           "extrator"
@@ -739,7 +750,7 @@
           "O próprio Sequeira, com os amigos do museu"
         ],
         "hint": "«Nunca lhe vi a cara.»",
-        "explain": "Sequeira copiaba y firmaba, pero no elegía. El sello del ancla y las listas llegaban por correo, y las órdenes, por teléfono. La misma voz educada de tu mensaje.",
+        "explain": "Sequeira encargaba las copias y firmaba, pero no elegía. El sello del ancla y las listas llegaban por correo, y las órdenes, por teléfono. La misma voz educada de tu mensaje.",
         "onFail": "La inspectora te mira: «Educado? Como a voz do seu telefone?».",
         "tags": [
           "compreensao"
@@ -767,7 +778,7 @@
         ],
         "answer": "Na noite em que a Rute morreu, o professor Sequeira não foi para casa: um táxi deixou-o na Graça às 23 h 21. Vinte e um minutos depois, alguém desligou o extrator da oficina.",
         "hint": "Primero la noche; las horas, en orden.",
-        "explain": "El orden cronológico acusa solo: lo que dijo, dónde estaba y qué pasó veintiún minutos después.",
+        "explain": "El orden cronológico acusa solo: adónde no fue, dónde estaba y qué pasó veintiún minutos después.",
         "onFail": "Amélia ordena las tiras por horas, como un horario de trenes.",
         "tags": [
           "conectores"
@@ -848,7 +859,7 @@
         },
         {
           "id": "f4",
-          "fr": "Durante anos, a Rute pintou vinte e três cópias sem perguntar para que serviam.",
+          "fr": "A Rute pintou vinte e três cópias, que ficaram no lugar dos originais.",
           "verified": true,
           "sensitive": true
         },
@@ -880,8 +891,8 @@
       "es": "El extractor se apagó a las 23:42."
     },
     "chaves": {
-      "fr": "Só a Rute e o professor tinham chave da oficina.",
-      "es": "Solo Rute y el profesor tenían llave del taller."
+      "fr": "Só a Rute e o professor tinham chave da oficina. A da Rute desapareceu.",
+      "es": "Solo Rute y el profesor tenían llave del taller. La de Rute ha desaparecido."
     },
     "lista": {
       "fr": "A Rute descobriu que as suas cópias substituíam os originais.",
@@ -910,7 +921,7 @@
   },
   "ending": {
     "base": "Anselmo Sequeira ingresa en prisión preventiva. El palacio pide que le devuelvan la medalla y nadie sabe dónde está. Con el cuaderno de Rute, la policía busca veintidós cuadros más; en cada casa, alguien se sube a una silla y encuentra una golondrina. En la pizarra, Amélia borra «Rute, 26» y escribe «Quem escolhia?». Lo deja sin respuesta.",
-    "discreet": "No escribiste que Rute había copiado sin preguntar. Rafael enmarca la última página del cuaderno y te manda una foto.",
+    "discreet": "No escribiste cuántas copias había pintado Rute. Rafael enmarca la última página del cuaderno y te manda una foto.",
     "indiscreet": "La defensa usa tu frase para llamar cómplice a Rute. Rafael tiene que oírlo en la sala, sentado y en silencio, durante dos horas.",
     "rumour": "Acusaste a la Leiloeira Avelar de un asesinato sin una sola prueba. Sus abogados consiguen retirar tu informe del expediente durante semanas.",
     "ifClue": {
