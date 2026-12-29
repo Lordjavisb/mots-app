@@ -5515,7 +5515,7 @@ function seasonEndHtml(id) {
   return `<article class="card season-end"><p class="kicker" style="margin-top:0">La trama · ${esc(arCase(x.s) ? x.s.es : x.s.title)}</p>
     ${st ? `<p class="nb-page" ${cla()}>${tapWords(st.fr)}</p><p class="sub">${esc(st.es)}</p>` : ''}
     ${next ? `<p class="lesson-intro">Siguiente caso: <b>${esc(caseTitleOf(next))}</b></p><button type="button" class="btn-primary" data-case="${esc(next)}">Abrir el siguiente caso</button>`
-      : `<p class="lesson-intro">Has cerrado la temporada ${esc(x.s.level)}.${nxtSz ? ` La historia de Lyon sigue en la temporada ${esc(nxtSz.level)}, «${esc(nxtSz.title)}».` : ' Ya conoces todos los secretos de la ciudad.'}</p>
+      : `<p class="lesson-intro">Has cerrado la temporada ${esc(x.s.level)}.${nxtSz ? ` La historia de ${esc(ui().city || 'Lyon')} sigue en la temporada ${esc(nxtSz.level)}, «${esc(nxtSz.title)}».` : ' Ya conoces todos los secretos de la ciudad.'}</p>
          ${nxtSz ? nextSeasonBtn(nxtSz) : ''}`}</article>`;
 }
 function renderCases() {

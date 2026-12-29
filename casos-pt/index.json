@@ -3,15 +3,107 @@
   "city": "Lisboa",
   "map": "lisboa",
   "districts": [
-    { "id": "alfama", "level": "A1", "name": "Alfama", "blurb": "Callejones, ropa tendida y azulejos bajo el castillo.", "cases": [{ "id": "pt-c1-azulejo", "title": "O azulejo que falta", "summary": "Cada mañana faltan azulejos en la misma pared de Alfama, y el barrio ya ha decidido que hay un ladrón.", "status": "ready", "role": "periodista", "es": "El azulejo que falta" }] },
-    { "id": "belem", "level": "A1", "name": "Belém", "blurb": "La torre, el río y la cola de los pasteles.", "cases": [{ "id": "pt-d1-mala", "title": "A mala do elétrico 15", "summary": "Una maleta sin nombre en el último tranvía: un vestido, una foto de boda y un billete solo de ida.", "status": "ready", "role": "periodista", "es": "La maleta del tranvía 15" }] },
-    { "id": "mouraria", "level": "A2", "name": "Mouraria", "blurb": "El barrio donde nació el fado, entre tabernas y escaleras.", "cases": [{ "id": "pt-c2-fado", "title": "O fado interrompido", "summary": "Se va la luz a mitad de un fado y, cuando vuelve, falta la caja. Todos señalan al último en llegar.", "status": "ready", "role": "periodista", "es": "El fado interrumpido" }] },
-    { "id": "graca", "level": "A2", "name": "Graça", "blurb": "Miradores, talleres de modista y la Feira da Ladra.", "cases": [{ "id": "pt-d2-noiva", "title": "A noiva da Feira da Ladra", "summary": "En el dobladillo de un vestido de novia del rastro hay una carta cosida, sin abrir, del 24 de abril de 1974.", "status": "ready", "role": "periodista", "es": "La novia de la Feira da Ladra" }] },
-    { "id": "cais-sodre", "level": "B1", "name": "Cais do Sodré", "blurb": "Transbordadores, pensiones y neones junto al Tajo.", "cases": [{ "id": "pt-c3-cacilheiro", "title": "O homem do cacilheiro", "summary": "Un abrigo doblado en el último barco. Los periódicos ya lo han ahogado; el contador de pasajeros dice otra cosa.", "status": "ready", "role": "periodista", "es": "El hombre del transbordador" }] },
-    { "id": "chiado", "level": "B1", "name": "Chiado", "blurb": "Librerías antiguas, hoteles y cafés con espejos.", "cases": [{ "id": "pt-d3-quarto23", "title": "O hóspede do quarto 23", "summary": "Un coleccionista muere la víspera de vender un mapa de doscientos mil euros. Sus pastillas eran de azúcar.", "status": "ready", "role": "detective", "es": "El huésped de la habitación 23" }] },
-    { "id": "marvila", "level": "B2", "name": "Marvila", "blurb": "Naves industriales a orillas del río, medio galerías, medio ruinas.", "cases": [{ "id": "pt-c4-armazem", "title": "O armazém 14", "summary": "Arde un almacén lleno de azulejos antiguos. Dentro estaba el vigilante, y la puerta se había cerrado por fuera.", "status": "ready", "role": "detective", "es": "El almacén 14" }] },
-    { "id": "oriente", "level": "B2", "name": "Parque das Nações", "blurb": "Torres de cristal, teleférico y la estación de Oriente.", "cases": [{ "id": "pt-d4-noivo", "title": "O noivo perfeito", "summary": "Marc es atento, viajero e ingeniero. Nunca enciende la cámara, y le debe a Teresa 94.000 euros.", "status": "ready", "role": "detective", "es": "El novio perfecto" }] },
-    { "id": "baixa", "level": "C1", "name": "Baixa", "blurb": "La cuadrícula de Pombal: redacciones, archivos y despachos.", "cases": [{ "id": "pt-c5-postal", "title": "O último postal", "summary": "Un reportero enterrado en 1989 sigue escribiendo postales. Alguien paga abogados para que no se lean.", "status": "ready", "role": "detective", "es": "La última postal" }] },
-    { "id": "lapa", "level": "C1", "name": "Lapa", "blurb": "Palacetes con goteras y apellidos largos.", "cases": [{ "id": "pt-d5-testamento", "title": "O testamento da viscondessa", "summary": "Una vizcondesa cae por la escalera de siempre. El papel que lo hereda todo tiene una letra de menos.", "status": "ready", "role": "detective", "es": "El testamento de la vizcondesa" }] }
+    {"id": "alfama", "level": "A1", "name": "Alfama", "blurb": "Callejones, ropa tendida y azulejos bajo el castillo.", "cases": [{"id": "pt-c1-azulejo", "title": "O azulejo que falta", "summary": "Cada mañana faltan azulejos en la misma pared de Alfama, y el barrio ya ha decidido que hay un ladrón.", "status": "ready", "role": "periodista", "es": "El azulejo que falta"}]},
+    {"id": "belem", "level": "A1", "name": "Belém", "blurb": "La torre, el río y la cola de los pasteles.", "cases": [{"id": "pt-d1-mala", "title": "A mala do elétrico 15", "summary": "Una maleta sin nombre en el último tranvía: un vestido, una foto de boda y un billete solo de ida.", "status": "ready", "role": "periodista", "es": "La maleta del tranvía 15"}, {"id": "pt-b1-perito", "title": "O perito", "summary": "Una joven copista muere en su taller y su jefe va a recibir una medalla. Quedan tres días.", "status": "ready", "role": "detective", "level": "B1", "es": "El perito"}]},
+    {"id": "mouraria", "level": "A2", "name": "Mouraria", "blurb": "El barrio donde nació el fado, entre tabernas y escaleras.", "cases": [{"id": "pt-c2-fado", "title": "O fado interrompido", "summary": "Se va la luz a mitad de un fado y, cuando vuelve, falta la caja. Todos señalan al último en llegar.", "status": "ready", "role": "periodista", "es": "El fado interrumpido"}, {"id": "pt-c1-folhas", "title": "As folhas que faltam", "summary": "Un antiguo policía muere con el timbre desenchufado, la víspera de contar lo que hizo en 1989.", "status": "ready", "role": "detective", "level": "C1", "es": "Los folios que faltan"}]},
+    {"id": "graca", "level": "A2", "name": "Graça", "blurb": "Miradores, talleres de modista y la Feira da Ladra.", "cases": [{"id": "pt-d2-noiva", "title": "A noiva da Feira da Ladra", "summary": "En el dobladillo de un vestido de novia del rastro hay una carta cosida, sin abrir, del 24 de abril de 1974.", "status": "ready", "role": "periodista", "es": "La novia de la Feira da Ladra"}, {"id": "pt-b1-retrato", "title": "A mulher do retrato", "summary": "Una anciana jura que el retrato de su madre ya no es su madre. Todos creen que está perdiendo la memoria.", "status": "ready", "role": "detective", "level": "B1", "es": "La mujer del retrato"}]},
+    {"id": "cais-sodre", "level": "B1", "name": "Cais do Sodré", "blurb": "Transbordadores, pensiones y neones junto al Tajo.", "cases": [{"id": "pt-c3-cacilheiro", "title": "O homem do cacilheiro", "summary": "Un abrigo doblado en el último barco. La prensa ya ha ahogado a su dueño; el contador de pasajeros dice otra cosa.", "status": "ready", "role": "detective", "es": "El hombre del transbordador"}]},
+    {"id": "chiado", "level": "B1", "name": "Chiado", "blurb": "Librerías antiguas, hoteles y cafés con espejos.", "cases": [{"id": "pt-d3-quarto23", "title": "O hóspede do quarto 23", "summary": "Un coleccionista muere la víspera de vender un mapa de doscientos mil euros. Sus pastillas eran de azúcar.", "status": "ready", "role": "detective", "es": "El huésped de la habitación 23"}]},
+    {"id": "marvila", "level": "B2", "name": "Marvila", "blurb": "Naves industriales a orillas del río, medio galerías, medio ruinas.", "cases": [{"id": "pt-c4-armazem", "title": "O armazém 14", "summary": "Arde un almacén lleno de azulejos antiguos. Dentro estaba el vigilante, y la puerta se había cerrado por fuera.", "status": "ready", "role": "detective", "es": "El almacén 14"}, {"id": "pt-b2-camiao", "title": "O camião da doca 9", "summary": "Un camión cae al agua con el conductor dentro. Dicen que se durmió, pero iba en el asiento del pasajero.", "status": "ready", "role": "detective", "level": "B2", "es": "El camión del muelle 9"}]},
+    {"id": "oriente", "level": "B2", "name": "Parque das Nações", "blurb": "Torres de cristal, teleférico y la estación de Oriente.", "cases": [{"id": "pt-d4-noivo", "title": "O noivo perfeito", "summary": "Marc es atento, viajero e ingeniero. Nunca enciende la cámara, y le debe a Teresa 94.000 euros.", "status": "ready", "role": "detective", "es": "El novio perfecto"}, {"id": "pt-b2-licitacao", "title": "A última licitação", "summary": "Una limpiadora descubre que es la gerente de una empresa que mueve millones. El sábado hay subasta.", "status": "ready", "role": "detective", "level": "B2", "es": "La última puja"}]},
+    {"id": "baixa", "level": "C1", "name": "Baixa", "blurb": "La cuadrícula de Pombal: redacciones, archivos y despachos.", "cases": [{"id": "pt-c5-postal", "title": "O último postal", "summary": "Un reportero enterrado en 1989 sigue escribiendo postales. Alguien paga abogados para que no se lean.", "status": "ready", "role": "detective", "es": "La última postal"}]},
+    {"id": "lapa", "level": "C1", "name": "Lapa", "blurb": "Palacetes con goteras y apellidos largos.", "cases": [{"id": "pt-d5-testamento", "title": "O testamento da viscondessa", "summary": "Una vizcondesa cae por la escalera de siempre. El papel que lo hereda todo tiene una letra de menos.", "status": "ready", "role": "detective", "es": "El testamento de la vizcondesa"}, {"id": "pt-c1-ancora", "title": "A Âncora Dourada", "summary": "Un premio con nombre de muerto, un presidente impecable y un zapato del que nadie había hablado.", "status": "ready", "role": "detective", "level": "C1", "es": "El Ancla Dorada"}]}
+  ],
+  "seasons": [
+    {
+      "level": "B1",
+      "title": "O selo da âncora",
+      "es": "El sello del ancla",
+      "question": "¿Quién firma que lo falso es auténtico?",
+      "cases": [
+        "pt-d3-quarto23",
+        "pt-c3-cacilheiro",
+        "pt-b1-retrato",
+        "pt-b1-perito"
+      ],
+      "steps": {
+        "pt-d3-quarto23": {
+          "fr": "O mapa falso tinha um certificado de autenticidade, com um selo dourado. Assinava-o um perito de Lisboa: A. Sequeira.",
+          "es": "El mapa falso tenía un certificado de autenticidad, con un sello dorado. Lo firmaba un perito de Lisboa: A. Sequeira."
+        },
+        "pt-c3-cacilheiro": {
+          "fr": "A Leiloeira Avelar vende azulejos roubados como se fossem legais. Todos os certificados são do mesmo perito, com uma âncora no selo.",
+          "es": "La Leiloeira Avelar vende azulejos robados como si fueran legales. Todos los certificados son del mismo perito, con un ancla en el sello."
+        },
+        "pt-b1-retrato": {
+          "fr": "Sequeira devolvia cópias e ficava com os originais. A Rute pintou vinte e três, e morreu na noite em que decidiu contá-lo.",
+          "es": "Sequeira devolvía copias y se quedaba con los originales. Rute pintó veintitrés, y murió la noche en que decidió contarlo."
+        },
+        "pt-b1-perito": {
+          "fr": "Sequeira fechou a janela da oficina. Mas quem escolhia os quadros e mandava os selos era um homem que ele só conhece pela voz.",
+          "es": "Sequeira cerró la ventana del taller. Pero quien elegía los cuadros y mandaba los sellos era un hombre al que solo conoce por la voz."
+        }
+      }
+    },
+    {
+      "level": "B2",
+      "title": "Dinheiro limpo",
+      "es": "Dinero limpio",
+      "question": "¿Cómo sale limpio de Lisboa el dinero sucio?",
+      "cases": [
+        "pt-d4-noivo",
+        "pt-c4-armazem",
+        "pt-b2-camiao",
+        "pt-b2-licitacao"
+      ],
+      "steps": {
+        "pt-d4-noivo": {
+          "fr": "O Nuno gastava em leilões o dinheiro das vítimas. Pagava em notas lotes sem valor da Leiloeira Avelar e nunca os ia buscar.",
+          "es": "Nuno gastaba en subastas el dinero de las víctimas. Pagaba en billetes lotes sin valor de la Leiloeira Avelar y nunca los recogía."
+        },
+        "pt-c4-armazem": {
+          "fr": "Os azulejos verdadeiros foram para Antuérpia antes do incêndio. Só havia um comprador: a Tejo Atlântico, uma empresa de Lisboa.",
+          "es": "Los azulejos auténticos se fueron a Amberes antes del incendio. Solo había un comprador: Tejo Atlântico, una empresa de Lisboa."
+        },
+        "pt-b2-camiao": {
+          "fr": "O Jorge Falé morreu porque descobriu que a Leiloeira comprava os seus próprios lotes. A Tejo Atlântico pagou a quem o matou.",
+          "es": "Jorge Falé murió porque descubrió que la Leiloeira compraba sus propios lotes. Tejo Atlântico pagó a quien lo mató."
+        },
+        "pt-b2-licitacao": {
+          "fr": "A Tejo Atlântico era de Rodrigo Avelar. Dez por cento de cada venda ia para a Fundação, para um tal doutor Monteiro.",
+          "es": "Tejo Atlântico era de Rodrigo Avelar. Un diez por ciento de cada venta iba a la Fundação, a un tal doctor Monteiro."
+        }
+      }
+    },
+    {
+      "level": "C1",
+      "title": "O segundo sócio",
+      "es": "El segundo socio",
+      "question": "¿Qué pasó en el Tajo una noche de noviembre de 1989?",
+      "cases": [
+        "pt-d5-testamento",
+        "pt-c5-postal",
+        "pt-c1-folhas",
+        "pt-c1-ancora"
+      ],
+      "steps": {
+        "pt-d5-testamento": {
+          "fr": "Em 1989, uma empresa chamada Âncora Dourada levou o painel da viscondessa e nunca o devolveu. O recibo está assinado por E. Moura.",
+          "es": "En 1989, una empresa llamada Âncora Dourada se llevó el panel de la vizcondesa y nunca lo devolvió. El recibo lo firma E. Moura."
+        },
+        "pt-c5-postal": {
+          "fr": "O homem enterrado nos Prazeres é Vítor Lemos, motorista da Âncora Dourada. Morreu com o casaco de Baltazar vestido.",
+          "es": "El hombre enterrado en los Prazeres es Vítor Lemos, chófer de la Âncora Dourada. Murió con el abrigo de Baltazar puesto."
+        },
+        "pt-c1-folhas": {
+          "fr": "O morto tinha na mão um botão de punho de Ernesto Moura, que terá morrido num naufrágio em 1990. Raul Cordeiro ouviu a voz dele na televisão.",
+          "es": "El muerto tenía en la mano un gemelo de Ernesto Moura, que habría muerto en un naufragio en 1990. Raul Cordeiro oyó su voz en la televisión."
+        },
+        "pt-c1-ancora": {
+          "fr": "Eduardo Monteiro é Ernesto Moura. Matou o Vítor em 1989 e deixou morrer o Raul. Os negativos que faltam estão no Rio.",
+          "es": "Eduardo Monteiro es Ernesto Moura. Mató a Vítor en 1989 y dejó morir a Raul. Los negativos que faltan están en Río."
+        }
+      }
+    }
   ]
 }

@@ -1,0 +1,982 @@
+{
+  "id": "pt-b2-licitacao",
+  "lang": "pt",
+  "level": "B2",
+  "district": "oriente",
+  "role": "detective",
+  "title": "A última licitação",
+  "premise": "Palmira Dias limpia oficinas desde hace cuarenta años. Esta semana, Hacienda le ha reclamado un millón doscientos mil euros: figura como gerente de una empresa, Tejo Atlântico, de la que nunca había oído hablar. Es la misma empresa que compra en Amberes los azulejos de la Leiloeira Avelar y que pagó a un hombre para que un camión cayera al agua. El sábado hay subasta. Quedan cuatro días.",
+  "grammarTags": [
+    "conjuntivo",
+    "futuro-conjuntivo",
+    "concessao",
+    "discurso-indireto"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s11",
+    "s12"
+  ],
+  "labels": {
+    "kicker": "Escritório Valadares, relatório para o Ministério Público",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora del Escritório Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "palmira": {
+      "name": "Palmira Dias",
+      "role": "Limpiadora y clienta",
+      "register": "vous",
+      "voice": {
+        "rate": 0.94,
+        "pitch": 1.02,
+        "voice": 0
+      }
+    },
+    "catarina": {
+      "name": "Catarina Prata",
+      "role": "Fiscal del Ministério Público",
+      "register": "vous",
+      "voice": {
+        "rate": 1.04,
+        "pitch": 0.98,
+        "voice": 0
+      }
+    },
+    "beatriz": {
+      "name": "Beatriz Nunes",
+      "role": "Telefonista de la Leiloeira",
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 1.12,
+        "voice": 0
+      }
+    },
+    "leiloeiro": {
+      "name": "El subastador",
+      "role": "Leiloeira Avelar",
+      "register": "vous",
+      "voice": {
+        "rate": 1.08,
+        "pitch": 0.96,
+        "voice": 1
+      }
+    },
+    "rodrigo": {
+      "name": "Rodrigo Avelar",
+      "role": "Director de la Leiloeira Avelar",
+      "register": "vous",
+      "voice": {
+        "rate": 0.98,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Escritório Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Martes, 7:30. Palmira viene antes de abrir, porque a las nueve empieza en otro edificio. Trae la carta en una funda de plástico.",
+      "chapter": {
+        "title": "Dia 1 · Terça-feira",
+        "text": "La gerente del cubo."
+      },
+      "lines": [
+        {
+          "who": "palmira",
+          "fr": "Limpo escritórios há quarenta anos. Dizem as Finanças que devo um milhão e duzentos mil euros."
+        },
+        {
+          "who": "palmira",
+          "fr": "Dizem que sou gerente de uma empresa. Eu sou gerente de um balde e de uma esfregona."
+        },
+        {
+          "who": "amelia",
+          "fr": "Como se chama a empresa?"
+        },
+        {
+          "who": "palmira",
+          "fr": "Tejo Atlântico. Nem sei onde fica."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que revela a carta das Finanças?",
+        "answer": "Que alguém usou o nome da Palmira sem lho dizer",
+        "options": [
+          "Que alguém usou o nome da Palmira sem lho dizer",
+          "Que a Palmira escondeu dinheiro ao Estado durante anos",
+          "Que a empresa vai despedir a Palmira"
+        ],
+        "hint": "Alguien que limpia oficinas no suele dirigir una empresa sin saberlo.",
+        "explain": "Palmira es una «testa de ferro»: su nombre tapa el de otra persona. Por eso el expediente llega a su puerta y no a la del dueño.",
+        "onFail": "Palmira vuelve a leer la palabra «gerente» y se ríe, sin ganas.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "gerente",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Sede da Leiloeira Avelar, 22 h",
+      "kind": "dialogue",
+      "art": "lx-escritorio-avelar",
+      "intro": "Palmira limpia también la Leiloeira. Esta noche lleva una ayudante nueva: tú, con bata azul y un cubo. El despacho de Rodrigo Avelar huele a cuero y a flores caras.",
+      "lines": [
+        {
+          "who": "palmira",
+          "fr": "Não toque em nada que eu não toque. O doutor repara em tudo, menos em quem limpa."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Assinou alguma vez papéis para ele?",
+          "answer": "Uma vez, há quatro anos. Disse-me que eram para a reforma. Eu estava com pressa para apanhar o autocarro.",
+          "clue": "assinatura"
+        },
+        {
+          "ask": "Quem tem o seu cartão de cidadão?",
+          "answer": "Tenho-o eu. Mas nesse dia ele pediu-mo, para tirar uma fotocópia.",
+          "clue": "cartao"
+        },
+        {
+          "ask": "Recebeu algum dinheiro da empresa?",
+          "answer": "Nem um cêntimo. Recebo o salário mínimo e um bolo-rei no Natal.",
+          "clue": "nada"
+        },
+        {
+          "ask": "O que guarda ele na secretária?",
+          "answer": "Dois telemóveis. Um é o de sempre. O outro só o tira da gaveta em dias de leilão."
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa lo que cuenta Palmira.",
+        "sentence": "O doutor Rodrigo pediu-lhe que ___ os papéis sem os ler.",
+        "answer": "assinasse",
+        "tr": "El doctor Rodrigo le pidió que firmara los papeles sin leerlos.",
+        "hint": "Petición contada en pasado.",
+        "explain": "«Pediu-lhe que» en pasado + imperfeito do conjuntivo: assinasse. En español pasa lo mismo: «le pidió que firmara».",
+        "onFail": "Palmira firma en el aire, muy deprisa: «Que assinasse. E eu assinei».",
+        "tags": [
+          "conjuntivo",
+          "discurso-indireto"
+        ],
+        "options": [
+          "assinasse",
+          "assinou",
+          "assine",
+          "assinava"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "telemovel",
+            "x": 38,
+            "y": 56,
+            "w": 16,
+            "h": 10,
+            "word": [
+              "o telemóvel",
+              "el móvil"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Um telemóvel barato, sem fotografias. No registo de chamadas há um único número: o da própria Leiloeira.",
+                "tr": "Un móvil barato, sin fotografías. En el registro de llamadas hay un solo número: el de la propia Leiloeira.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "retrato",
+            "x": 34,
+            "y": 6,
+            "w": 30,
+            "h": 28,
+            "word": [
+              "o retrato do pai",
+              "el retrato del padre"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Rodrigo Avelar, pai. Os olhos seguem quem limpa.",
+                "tr": "Rodrigo Avelar, padre. Los ojos siguen a quien limpia."
+              }
+            ]
+          },
+          {
+            "id": "cesto",
+            "x": 6,
+            "y": 76,
+            "w": 18,
+            "h": 20,
+            "word": [
+              "o cesto dos papéis",
+              "la papelera"
+            ],
+            "acts": [
+              {
+                "v": "Remexer",
+                "es": "Rebuscar",
+                "fr": "Uma folha rasgada: alguém treinou a assinatura «P. Dias».",
+                "tr": "Una hoja rota: alguien ha ensayado la firma «P. Dias».",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "orquideas",
+            "x": 72,
+            "y": 34,
+            "w": 22,
+            "h": 26,
+            "word": [
+              "as orquídeas",
+              "las orquídeas"
+            ],
+            "acts": [
+              {
+                "v": "Cheirar",
+                "es": "Oler",
+                "fr": "Naturais. Alguém as rega mais do que devia.",
+                "tr": "Naturales. Alguien las riega más de la cuenta."
+              }
+            ]
+          },
+          {
+            "id": "cofre",
+            "x": 2,
+            "y": 34,
+            "w": 22,
+            "h": 24,
+            "word": [
+              "o cofre",
+              "la caja fuerte"
+            ],
+            "acts": [
+              {
+                "v": "Experimentar",
+                "es": "Probar",
+                "fr": "Fechado. A Palmira limpa-o todas as semanas, por fora.",
+                "tr": "Cerrada. Palmira la limpia todas las semanas, por fuera."
+              }
+            ]
+          },
+          {
+            "id": "catalogo",
+            "x": 58,
+            "y": 64,
+            "w": 28,
+            "h": 14,
+            "word": [
+              "o catálogo",
+              "el catálogo"
+            ],
+            "acts": [
+              {
+                "v": "Folhear",
+                "es": "Hojear",
+                "fr": "O leilão de sábado. Ao lado do lote 40, um «17» a lápis.",
+                "tr": "La subasta del sábado. Junto al lote 40, un «17» a lápiz."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "La lista de compradores es confidencial. Palmira la ha encontrado donde encuentra casi todo, en la papelera.",
+      "doc": {
+        "type": "Leiloeira Avelar, lista de licitantes",
+        "text": "Licitante 17: por telefone\nRepresenta: Tejo Atlântico, Lda.\nLotes comprados em quatro anos: 61\nLotes levantados: 0\nPagamentos: em dinheiro, sempre dentro do prazo"
+      },
+      "gate": {
+        "type": "choice",
+        "prompt": "O que há de estranho no licitante 17?",
+        "answer": "Compra muito e nunca vai buscar o que compra",
+        "options": [
+          "Compra muito e nunca vai buscar o que compra",
+          "Paga sempre com atraso",
+          "Só compra lotes que não interessam a mais ninguém"
+        ],
+        "hint": "«Lotes levantados.»",
+        "explain": "«Levantar» un lote es recogerlo. Sesenta y una compras y ninguna recogida: al comprador no le interesan los objetos, sino la factura.",
+        "onFail": "Amélia rodea el cero con rotulador rojo.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "levantou",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Gabinete da procuradora",
+      "kind": "dialogue",
+      "art": "lx-notario",
+      "intro": "Catarina Prata tiene tres expedientes abiertos y un bocadillo sin empezar. Escucha de pie.",
+      "chapter": {
+        "title": "Dia 2 · Quarta-feira",
+        "text": "Lo que sabe todo el mundo."
+      },
+      "lines": [
+        {
+          "who": "catarina",
+          "fr": "Tenho uma empresa sem dono, uma gerente que limpa escadas e um morto dentro de um camião."
+        },
+        {
+          "who": "catarina",
+          "fr": "Sei quem está por trás. O país inteiro sabe. Mas o tribunal não julga o que o país sabe."
+        },
+        {
+          "who": "catarina",
+          "fr": "Preciso de uma ligação entre Rodrigo Avelar e o licitante 17. Só uma. E antes do leilão, porque depois o dinheiro já não está cá."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la condición de la fiscal.",
+        "sentence": "Se me ___ a prova até sábado, assino o mandado.",
+        "answer": "trouxerem",
+        "tr": "Si me traéis la prueba antes del sábado, firmo la orden.",
+        "hint": "Condición real, mirando al futuro. El verbo es «trazer».",
+        "explain": "Se + futuro do conjuntivo: trouxerem. En español iría en presente («si me traéis»); en portugués, no.",
+        "onFail": "La fiscal señala el calendario: «Se me trouxerem. Até sábado».",
+        "tags": [
+          "futuro-conjuntivo"
+        ],
+        "options": [
+          "trouxerem",
+          "trazem",
+          "trouxessem",
+          "tragam"
+        ],
+        "clue": "prazo",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "A tua casa, 22 h 10",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "Una mujer joven habla en un susurro. De fondo, un ascensor y pasos sobre mármol.",
+      "voicemail": {
+        "who": "beatriz",
+        "time": "Quarta-feira, 22 h 02",
+        "fr": "Boa noite. Chamo-me Beatriz e trabalho na Leiloeira. Sou eu que atendo o licitante 17 nos dias de leilão. Nunca se apresenta. Diz só «sim» ou «mais mil». Mas no último leilão aconteceu uma coisa. Quando o leiloeiro bateu, ouvi o martelo duas vezes: na sala e ao telefone, quase ao mesmo tempo. Ele não está no estrangeiro. Está aqui dentro. Deixei-lhe um envelope na receção do seu prédio.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "Ouviu o ___ duas vezes: na sala e ao telefone.",
+        "answer": "martelo",
+        "tr": "Oyó el martillo dos veces: en la sala y por teléfono.",
+        "hint": "Lo que golpea el subastador.",
+        "explain": "Si el martillo suena también al otro lado de la línea, el licitador 17 llama desde el mismo edificio.",
+        "onFail": "Vuelves a ponerlo: «ouvi o martelo duas vezes».",
+        "tags": [
+          "escuta"
+        ],
+        "clue": "martelo",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "El sobre de Beatriz trae los horarios de una cámara. Amélia le ha puesto al lado una entrevista de una revista de decoración.",
+      "chapter": {
+        "title": "Dia 3 · Quinta-feira",
+        "text": "Trece minutos."
+      },
+      "doc": {
+        "type": "Rodrigo Avelar, entrevista a uma revista",
+        "text": "Herdei do meu pai o gosto pelos objetos. Durante os leilões, nunca saio da sala. Gosto de ver a cara das pessoas quando ganham. Não conheço pessoalmente nenhum dos nossos compradores. A discrição é o nosso único património."
+      },
+      "doc2": {
+        "type": "Câmara do corredor, último leilão",
+        "text": "21 h 07: R. Avelar sai da sala\n21 h 08: início da chamada do licitante 17\n21 h 19: fim da chamada\n21 h 20: R. Avelar volta à sala"
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de la entrevista desmienten los horarios?",
+        "answer": "Durante os leilões, nunca saio da sala.",
+        "hint": "Mira qué hace Rodrigo a las 21:07.",
+        "explain": "Sale a las 21:07; a las 21:08 llama el licitador 17; la llamada termina a las 21:19 y a las 21:20 Rodrigo vuelve. No es una casualidad, es un horario.",
+        "onFail": "Amélia lee las horas en voz alta, como quien da la salida a un tren.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "camara",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Palmira ha traído bizcocho. Escribe en la pizarra con mejor letra que nadie.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem é o licitante 17?",
+            "options": [
+              "A Palmira Dias",
+              "Um colecionador belga",
+              "Rodrigo Avelar"
+            ],
+            "answer": "Rodrigo Avelar"
+          },
+          {
+            "label": "De onde telefona?",
+            "options": [
+              "De Antuérpia",
+              "Do próprio edifício",
+              "Da prisão"
+            ],
+            "answer": "Do próprio edifício"
+          },
+          {
+            "label": "Porque é que a empresa está em nome da Palmira?",
+            "options": [
+              "Para que ninguém chegasse ao verdadeiro dono",
+              "Porque ela a comprou",
+              "Como presente de reforma"
+            ],
+            "answer": "Para que ninguém chegasse ao verdadeiro dono"
+          },
+          {
+            "label": "O que ganha ele em comprar o que já é seu?",
+            "options": [
+              "Azulejos mais baratos",
+              "Dinheiro limpo, com fatura",
+              "Publicidade"
+            ],
+            "answer": "Dinheiro limpo, com fatura"
+          }
+        ],
+        "hint": "Los trece minutos del pasillo lo dicen casi todo.",
+        "explain": "Rodrigo puja por teléfono contra su propia sala, con una empresa que está a nombre de quien le limpia el despacho.",
+        "onFail": "Palmira corrige la casilla y sopla la tiza de la mesa.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s7p"
+      }
+    },
+    {
+      "id": "s7p",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La fiscal pidió una sola conexión. Amélia prefiere llevarle dos.",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "O licitante 17 é o próprio Rodrigo Avelar.",
+        "answer": [
+          "martelo",
+          "camara"
+        ],
+        "options": [
+          "martelo",
+          "camara",
+          "nada",
+          "levantou",
+          "cartao",
+          "prazo"
+        ],
+        "hint": "Una pista se oye; la otra se ve.",
+        "explain": "El martillo sitúa al licitador dentro del edificio; los horarios muestran que Rodrigo sale justo mientras dura la llamada. Los papeles de Palmira prueban que la usaron, pero no quién levantaba el teléfono.",
+        "onFail": "Amélia aparta la fotocopia: «Isto liga-o à empresa. Eu quero ligá-lo ao telefone».",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Escritório Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Sábado, 18:00. La fiscal ya ha firmado, pero quiere que él descuelgue una vez más. Palmira ha tenido una idea y nadie se atreve a mejorarla.",
+      "chapter": {
+        "title": "Dia 5 · Sábado",
+        "text": "La primera orden de Palmira."
+      },
+      "lines": [
+        {
+          "who": "palmira",
+          "fr": "Se a empresa é minha, quem manda sou eu. Ou não é assim?"
+        },
+        {
+          "who": "amelia",
+          "fr": "É exatamente assim."
+        },
+        {
+          "who": "palmira",
+          "fr": "Então vou dar uma ordem. Nunca dei nenhuma."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que pode a Palmira fazer no leilão?",
+        "answer": "Falar em nome da empresa, porque no papel é ela a gerente",
+        "options": [
+          "Falar em nome da empresa, porque no papel é ela a gerente",
+          "Comprar o lote 40 com o dinheiro que deve às Finanças",
+          "Fingir que é a mulher do Rodrigo Avelar para entrar na sala"
+        ],
+        "hint": "¿Quién manda en Tejo Atlântico, según los papeles?",
+        "explain": "Rodrigo la eligió porque era invisible. Pero la ley no distingue: si es la gerente, puede ordenar que la empresa deje de pujar.",
+        "onFail": "Palmira se quita la bata azul, la dobla y repite: «No papel, quem manda sou eu».",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Leiloeira Avelar, 21 h 10",
+      "kind": "dialogue",
+      "art": "lx-salao-leilao",
+      "intro": "Sala llena. Rodrigo acaba de salir al pasillo con el móvil en la mano. Beatriz levanta el auricular y te mira. Palmira se pone de pie en la última fila, con su vestido de bodas y bautizos.",
+      "lines": [
+        {
+          "who": "leiloeiro",
+          "fr": "Lote quarenta, painel de azulejos do século dezoito. Noventa mil euros, ao telefone, licitante 17."
+        },
+        {
+          "who": "palmira",
+          "fr": "Boa noite. Sou a gerente da Tejo Atlântico. Nós não oferecemos nada."
+        },
+        {
+          "who": "leiloeiro",
+          "fr": "Minha senhora… o licitante está em linha."
+        },
+        {
+          "who": "palmira",
+          "fr": "Então pergunte-lhe quem é, que eu também gostava de saber."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la crónica de la escena.",
+        "sentence": "Embora a Palmira ___ a gerente, ninguém na sala a conhecia.",
+        "answer": "fosse",
+        "tr": "Aunque Palmira era la gerente, nadie en la sala la conocía.",
+        "hint": "«Embora» siempre pide el mismo modo.",
+        "explain": "Embora + conjuntivo, también cuando el hecho es cierto: fosse. En español usarías «aunque era».",
+        "onFail": "Beatriz lo susurra desde su mesa, con el auricular en la mano: «Embora fosse…».",
+        "tags": [
+          "concessao",
+          "conjuntivo"
+        ],
+        "options": [
+          "fosse",
+          "era",
+          "foi",
+          "seria"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Corredor da Leiloeira",
+      "kind": "dialogue",
+      "art": "lx-leiloeira",
+      "intro": "Rodrigo está junto al retrato de su padre, con el segundo móvil en la mano. Desde la sala llega un murmullo que crece. La fiscal sube las escaleras sin prisa.",
+      "lines": [
+        {
+          "who": "rodrigo",
+          "fr": "Quem deixou entrar a mulher da limpeza?"
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale por qué compra sus propios lotes.",
+        "tiles": [
+          "Porque",
+          "compra",
+          "o",
+          "senhor",
+          "os",
+          "seus",
+          "próprios",
+          "lotes",
+          "?",
+          "Quando",
+          "Quem"
+        ],
+        "answer": "Porque compra o senhor os seus próprios lotes?",
+        "reply": {
+          "who": "rodrigo",
+          "fr": "… Sabe quanto custa manter uma casa com este nome? O dinheiro chegava sujo e saía com fatura. Eu ficava com dez por cento. Outros dez iam para a Fundação, por «consultoria». Se querem alguém importante, perguntem ao doutor Monteiro. Se ele vos receber."
+        },
+        "wrong": [
+          {
+            "match": "Quando compra o senhor os seus próprios lotes?",
+            "fr": "Eu não compro. Eu vendo. É uma diferença considerável."
+          },
+          {
+            "match": "Quem compra os seus próprios lotes?",
+            "fr": "Se soubesse, não lho dizia. A discrição é o nosso património."
+          }
+        ],
+        "hint": "Ya sabes que lo hace. Te falta la causa.",
+        "explain": "«Porque compra o senhor…?» no discute el hecho, solo pide el motivo. Y al justificarse, Rodrigo lo confirma todo y ofrece un nombre más alto que el suyo.",
+        "onFail": "El móvil sigue encendido: «Licitante 17, está em linha?». Repites la pregunta.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "confissao",
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La fiscal quiere el informe antes del lunes. Amélia ha abierto una botella que guardaba desde 2004.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla del informe.",
+        "tiles": [
+          "Durante quatro anos,",
+          "Rodrigo Avelar comprou os seus próprios lotes",
+          "por intermédio de uma empresa",
+          "cuja gerente não sabia que o era.",
+          "Desse modo,",
+          "o dinheiro sujo saía do leilão com fatura."
+        ],
+        "answer": "Durante quatro anos, Rodrigo Avelar comprou os seus próprios lotes por intermédio de uma empresa cuja gerente não sabia que o era. Desse modo, o dinheiro sujo saía do leilão com fatura.",
+        "hint": "«Cuja» necesita la empresa justo antes; «desse modo» introduce la consecuencia.",
+        "explain": "«Cuja gerente» concuerda con «gerente», no con «empresa». «Desse modo» enlaza el método con lo que se conseguía.",
+        "onFail": "Amélia junta dos tiras: «Cuja gerente de quê? Da empresa. Coladas».",
+        "tags": [
+          "conectores"
+        ],
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Y la cita, en estilo indirecto.",
+      "doc": {
+        "type": "Os teus apontamentos",
+        "text": "Rodrigo Avelar: «Fico com dez por cento do dinheiro. Outros dez vão para a Fundação.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Pasa la frase a estilo indirecto.",
+        "sentence": "Rodrigo Avelar admitiu que ___ com dez por cento do dinheiro.",
+        "answer": "ficava",
+        "tr": "Rodrigo Avelar admitió que se quedaba con el diez por ciento del dinero.",
+        "hint": "Era una costumbre, no algo de un solo día.",
+        "explain": "«Admitiu que» + imperfeito: el presente habitual «fico» pasa a «ficava».",
+        "onFail": "Amélia lo dice en voz baja: «Ficava. Todos os meses».",
+        "tags": [
+          "discurso-indireto",
+          "imperfeito"
+        ],
+        "options": [
+          "ficava",
+          "fique",
+          "ficasse",
+          "ficaria"
+        ],
+        "clue": "consultoria",
+        "kicker": "Redacción",
+        "next": "s13"
+      }
+    },
+    {
+      "id": "s13",
+      "place": "Escritório Valadares, 1 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Palmira se ha quedado dormida en la silla de los clientes, con los zapatos en la mano. Decide qué entra.",
+      "headline": {
+        "answer": "O licitante 17 era o dono da leiloeira",
+        "tiles": [
+          "O",
+          "licitante",
+          "17",
+          "era",
+          "o",
+          "dono",
+          "da",
+          "leiloeira"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "As chamadas do licitante 17 coincidem com as ausências de Rodrigo Avelar.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Em quatro anos, a Tejo Atlântico comprou sessenta e um lotes e não levantou nenhum.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "Durante as chamadas ouvia-se o martelo da própria sala.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Palmira Dias assinou os papéis sem os ler.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Palmira Dias recebia uma parte do dinheiro.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "Dez por cento do dinheiro ia para a Fundação Avelar.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "gerente": {
+      "fr": "No papel, a Palmira é gerente da Tejo Atlântico.",
+      "es": "Sobre el papel, Palmira es gerente de Tejo Atlântico."
+    },
+    "assinatura": {
+      "fr": "O Rodrigo pediu à Palmira que assinasse uns papéis «da reforma».",
+      "es": "Rodrigo pidió a Palmira que firmara unos papeles «de la jubilación»."
+    },
+    "cartao": {
+      "fr": "O Rodrigo fotocopiou o cartão de cidadão da Palmira.",
+      "es": "Rodrigo fotocopió el documento de identidad de Palmira."
+    },
+    "nada": {
+      "fr": "A Palmira nunca recebeu dinheiro da empresa.",
+      "es": "Palmira nunca recibió dinero de la empresa."
+    },
+    "levantou": {
+      "fr": "O licitante 17 comprou sessenta e um lotes e nunca levantou nenhum.",
+      "es": "El licitador 17 compró sesenta y un lotes y nunca recogió ninguno."
+    },
+    "prazo": {
+      "fr": "A procuradora assina o mandado se tiver a prova até sábado.",
+      "es": "La fiscal firma la orden si tiene la prueba antes del sábado."
+    },
+    "martelo": {
+      "fr": "Quando o licitante 17 telefona, ouve-se o martelo do leilão do outro lado.",
+      "es": "Cuando llama el licitador 17, al otro lado se oye el martillo de la subasta."
+    },
+    "camara": {
+      "fr": "O Rodrigo saiu da sala um minuto antes da chamada e voltou um minuto depois.",
+      "es": "Rodrigo salió de la sala un minuto antes de la llamada y volvió un minuto después."
+    },
+    "confissao": {
+      "fr": "O Rodrigo admitiu que comprava os seus próprios lotes.",
+      "es": "Rodrigo admitió que compraba sus propios lotes."
+    },
+    "consultoria": {
+      "fr": "Dez por cento do dinheiro ia para a Fundação Avelar, por «consultoria».",
+      "es": "Un diez por ciento del dinero iba a la Fundação Avelar, por «consultoría»."
+    }
+  },
+  "ending": {
+    "base": "Rodrigo Avelar sale de la subasta esposado, por la puerta principal. La Leiloeira cierra al día siguiente con un cartel que dice «obras». El dinero de Tejo Atlântico queda bloqueado: el de los azulejos, el del camión y noventa y cuatro mil euros en billetes que un empleado de banca fue gastando en lotes sin valor. Hacienda pide disculpas a Palmira en una carta de dos líneas, y ella la pone en la nevera. El doctor Monteiro, de la Fundação, no recibe a nadie.",
+    "discreet": "No escribiste que Palmira firmó sin leer. Ella lo cuenta ante el juez, con sus palabras, y consigue que se ría hasta el secretario.",
+    "indiscreet": "Hacienda se agarra a tu frase: quien firma sin leer también responde. Palmira tarda once meses en quedar libre de la deuda.",
+    "rumour": "Escribiste que Palmira cobraba. Le registran la casa un domingo por la mañana, delante de los vecinos. No encuentran más que un bolo-rei.",
+    "ifClue": {
+      "nada": "Palmira pide a Rodrigo, por carta certificada, cuatro años de sueldo de gerente. Su abogada dice que no es ninguna tontería."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "a licitação",
+        "la puja"
+      ],
+      [
+        "o licitante",
+        "el licitador"
+      ],
+      [
+        "o leiloeiro",
+        "el subastador"
+      ],
+      [
+        "o martelo",
+        "el martillo"
+      ],
+      [
+        "a gerente",
+        "la gerente"
+      ],
+      [
+        "as Finanças",
+        "Hacienda"
+      ],
+      [
+        "dever",
+        "deber"
+      ],
+      [
+        "a esfregona",
+        "la fregona"
+      ],
+      [
+        "o balde",
+        "el cubo"
+      ],
+      [
+        "a reforma",
+        "la jubilación"
+      ],
+      [
+        "levantar um lote",
+        "recoger un lote"
+      ],
+      [
+        "o mandado",
+        "la orden judicial"
+      ],
+      [
+        "o prazo",
+        "el plazo"
+      ],
+      [
+        "o testa de ferro",
+        "el testaferro"
+      ],
+      [
+        "a gaveta",
+        "el cajón"
+      ],
+      [
+        "a chamada",
+        "la llamada"
+      ],
+      [
+        "por intermédio de",
+        "a través de"
+      ],
+      [
+        "a consultoria",
+        "la consultoría"
+      ]
+    ],
+    "tutoiement": [
+      "palmira"
+    ]
+  },
+  "glossary": [
+    [
+      "repara",
+      "se fija",
+      "reparar"
+    ],
+    [
+      "pediu-mo",
+      "me lo pidió",
+      "pedir"
+    ],
+    [
+      "coladas",
+      "pegadas",
+      "colar"
+    ],
+    [
+      "bateu",
+      "golpeó",
+      "bater"
+    ],
+    [
+      "trouxerem",
+      "traéis, traen",
+      "trazer"
+    ],
+    [
+      "soubesse",
+      "supiera",
+      "saber"
+    ],
+    [
+      "fosse",
+      "fuera",
+      "ser"
+    ],
+    [
+      "mandar",
+      "mandar",
+      "mandar"
+    ],
+    [
+      "herdei",
+      "heredé",
+      "herdar"
+    ],
+    [
+      "receber",
+      "recibe",
+      "receber"
+    ]
+  ]
+}

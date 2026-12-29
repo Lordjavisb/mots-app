@@ -1,0 +1,1025 @@
+{
+  "id": "pt-b1-retrato",
+  "lang": "pt",
+  "level": "B1",
+  "district": "graca",
+  "role": "detective",
+  "title": "A mulher do retrato",
+  "premise": "Dona Ivone Paiva, 82 años, mandó limpiar el retrato de su madre. Cuando volvió a casa, lo miró y dijo: «Esta no es mi madre». Su sobrino cree que está perdiendo la cabeza y ya ha buscado una residencia. Ella ha vendido un anillo para pagar al Escritório Valadares. Quiere saber quién está equivocado, si ella o el cuadro.",
+  "grammarTags": [
+    "imperfeito",
+    "perfeito",
+    "relativos",
+    "perguntas",
+    "discurso-indireto"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s11",
+    "s12"
+  ],
+  "labels": {
+    "kicker": "Escritório Valadares, relatório para dona Ivone Paiva",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora del Escritório Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "ivone": {
+      "name": "Dona Ivone Paiva",
+      "role": "Clienta",
+      "register": "vous",
+      "voice": {
+        "rate": 0.84,
+        "pitch": 1.08,
+        "voice": 0
+      }
+    },
+    "fabio": {
+      "name": "Fábio Paiva",
+      "role": "Sobrino de Ivone",
+      "register": "vous",
+      "voice": {
+        "rate": 1.1,
+        "pitch": 0.98,
+        "voice": 1
+      }
+    },
+    "sequeira": {
+      "name": "Anselmo Sequeira",
+      "role": "Restaurador y perito",
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.86,
+        "voice": 1
+      }
+    },
+    "rute": {
+      "name": "Rute Vale",
+      "role": "Ayudante del taller",
+      "register": "vous",
+      "voice": {
+        "rate": 1.05,
+        "pitch": 1.12,
+        "voice": 0
+      }
+    },
+    "vera": {
+      "name": "Vera Nogueira",
+      "role": "Inspectora de la Polícia Judiciária",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.94,
+        "voice": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Escritório Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Lunes, 10:00. Dona Ivone se ha puesto el abrigo bueno. Coloca sobre la mesa una fotografía envuelta en papel de seda.",
+      "chapter": {
+        "title": "Dia 1 · Segunda-feira",
+        "text": "Una mujer que no reconoce a su madre."
+      },
+      "lines": [
+        {
+          "who": "ivone",
+          "fr": "Esta mulher tem a cara da minha mãe, mas não é o retrato da minha mãe."
+        },
+        {
+          "who": "ivone",
+          "fr": "O meu sobrinho diz que estou a perder a cabeça. Já marcou uma visita a um lar."
+        },
+        {
+          "who": "ivone",
+          "fr": "Tenho oitenta e dois anos. Esqueço-me das chaves. Da minha mãe, não."
+        },
+        {
+          "who": "amelia",
+          "fr": "Não lhe vou dizer que tem razão. Vou ver se tem."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que a dona Ivone quer?",
+        "answer": "Que alguém verifique se o quadro é o verdadeiro",
+        "options": [
+          "Que alguém verifique se o quadro é o verdadeiro",
+          "Que lhe arranjem um lugar tranquilo num lar",
+          "Que alguém a ajude a encontrar as chaves de casa"
+        ],
+        "hint": "«Não é o retrato da minha mãe.»",
+        "explain": "Reconoce que olvida las llaves, pero no la cara de su madre. Quiere que alguien compruebe el cuadro antes de que la den por perdida.",
+        "onFail": "Dona Ivone golpea la fotografía con un dedo: «O quadro. É o quadro que está errado».",
+        "tags": [
+          "compreensao"
+        ],
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Em casa da dona Ivone",
+      "kind": "dialogue",
+      "art": "lx-retrato",
+      "intro": "Un tercero sin ascensor, en Graça. El retrato ocupa la pared del fondo. Beatriz Paiva, 1938, sentada junto a una ventana, con un vestido verde y la mirada un poco burlona.",
+      "lines": [
+        {
+          "who": "ivone",
+          "fr": "Vejo este quadro todos os dias, há setenta e tal anos."
+        },
+        {
+          "who": "ivone",
+          "fr": "A minha mãe olhava para mim. Esta olha para o vestido."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Quando é que o quadro saiu de casa?",
+          "answer": "No dia 3 de setembro. Era só para uma limpeza. Voltou três semanas depois."
+        },
+        {
+          "ask": "Quem lhe recomendou a limpeza?",
+          "answer": "Recebi uma carta da Leiloeira Avelar. Ofereciam a limpeza, de graça. Achei simpático.",
+          "clue": "carta"
+        },
+        {
+          "ask": "Porque é que tem tanta certeza?",
+          "answer": "Quando era pequena, escrevi o meu nome atrás, a lápis. A minha mãe ralhou comigo. Agora não está lá nada.",
+          "clue": "nome"
+        },
+        {
+          "ask": "Quem tem chave desta casa?",
+          "answer": "Eu e o meu sobrinho, o Fábio. Mais ninguém.",
+          "clue": "chave"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "Quando ___ seis anos, a Ivone escreveu o nome atrás do quadro.",
+        "answer": "tinha",
+        "tr": "Cuando tenía seis años, Ivone escribió su nombre detrás del cuadro.",
+        "hint": "La edad es la situación de fondo, no la acción.",
+        "explain": "La edad en el pasado va en imperfeito («tinha»); la acción puntual, en perfeito («escreveu»).",
+        "onFail": "Dona Ivone levanta seis dedos: «Tinha seis anos. Seis!».",
+        "tags": [
+          "imperfeito",
+          "perfeito"
+        ],
+        "options": [
+          "tinha",
+          "teve",
+          "tenha",
+          "tem"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "retrato",
+            "x": 33,
+            "y": 8,
+            "w": 36,
+            "h": 40,
+            "word": [
+              "o retrato",
+              "el retrato"
+            ],
+            "acts": [
+              {
+                "v": "Observar",
+                "es": "Observar",
+                "fr": "No canto da janela pintada há uma andorinha minúscula. A dona Ivone nunca a tinha visto.",
+                "tr": "En la esquina de la ventana pintada hay una golondrina diminuta. Dona Ivone nunca la había visto.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "fotografia",
+            "x": 6,
+            "y": 50,
+            "w": 18,
+            "h": 14,
+            "word": [
+              "a fotografia do casamento",
+              "la foto de la boda"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "O casamento da Ivone, em 1962. Atrás dos noivos vê-se o retrato.",
+                "tr": "La boda de Ivone, en 1962. Detrás de los novios se ve el retrato.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "radio",
+            "x": 72,
+            "y": 50,
+            "w": 22,
+            "h": 14,
+            "word": [
+              "o rádio",
+              "la radio"
+            ],
+            "acts": [
+              {
+                "v": "Ligar",
+                "es": "Encender",
+                "fr": "Ainda funciona. Está sempre na mesma estação.",
+                "tr": "Todavía funciona. Siempre está en la misma emisora."
+              }
+            ]
+          },
+          {
+            "id": "poltrona",
+            "x": 2,
+            "y": 66,
+            "w": 40,
+            "h": 32,
+            "word": [
+              "a poltrona",
+              "el sillón"
+            ],
+            "acts": [
+              {
+                "v": "Tocar",
+                "es": "Tocar",
+                "fr": "O tecido está gasto de um lado só: o lado de onde se vê o quadro.",
+                "tr": "La tela está gastada por un solo lado: aquel desde el que se ve el cuadro."
+              }
+            ]
+          },
+          {
+            "id": "chaves",
+            "x": 52,
+            "y": 70,
+            "w": 16,
+            "h": 10,
+            "word": [
+              "as chaves",
+              "las llaves"
+            ],
+            "acts": [
+              {
+                "v": "Contar",
+                "es": "Contar",
+                "fr": "Quatro cópias da mesma chave, cada uma com um laço de cor diferente.",
+                "tr": "Cuatro copias de la misma llave, cada una con un lazo de distinto color."
+              }
+            ]
+          },
+          {
+            "id": "folheto",
+            "x": 72,
+            "y": 72,
+            "w": 22,
+            "h": 14,
+            "word": [
+              "o folheto do lar",
+              "el folleto de la residencia"
+            ],
+            "acts": [
+              {
+                "v": "Ler",
+                "es": "Leer",
+                "fr": "«Aqui, os seus pais sentem-se em casa.» Alguém escreveu por cima: «Não.»",
+                "tr": "«Aquí, sus padres se sienten en casa.» Alguien ha escrito encima: «No»."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Amélia ha ampliado la foto de la boda hasta que solo se ve la pared del fondo. Ha descrito las dos imágenes en una hoja, sin opinar.",
+      "doc": {
+        "type": "Fotografia do casamento, 1962",
+        "text": "A mulher está sentada à esquerda da janela. O vestido tem cinco botões. A janela está aberta. O céu está vazio."
+      },
+      "doc2": {
+        "type": "Retrato, estado atual",
+        "text": "A mulher está sentada à esquerda da janela. O vestido tem cinco botões. A janela está aberta. No céu, voa uma andorinha."
+      },
+      "gate": {
+        "type": "choice",
+        "prompt": "O que mudou no retrato entre 1962 e hoje?",
+        "answer": "Agora há uma ave no céu",
+        "options": [
+          "Agora há uma ave no céu",
+          "Agora falta um botão no vestido",
+          "Agora a janela está fechada"
+        ],
+        "hint": "Compara la ventana y el cielo de las dos descripciones.",
+        "explain": "En 1962 el cielo estaba vacío; hoy vuela una golondrina («andorinha»), que es un ave. Una limpieza puede quitar suciedad, pero no pinta pájaros.",
+        "onFail": "Amélia tapa la mitad de cada hoja con la mano y solo deja ver el cielo.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "andorinha",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Um café na Graça",
+      "kind": "dialogue",
+      "art": "lx-cafe",
+      "intro": "Fábio llega con uniforme de reparto y el casco en la mano. No se sienta hasta que se lo pides.",
+      "lines": [
+        {
+          "who": "fabio",
+          "fr": "A minha tia acha que lhe trocaram o quadro. Na semana passada achava que lhe tinham trocado o gato."
+        },
+        {
+          "who": "fabio",
+          "fr": "Eu gosto dela, está bem? Fui eu que levei o quadro à oficina e fui eu que o trouxe."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale el motivo de la visita a la residencia.",
+        "tiles": [
+          "Porque",
+          "marcou",
+          "uma",
+          "visita",
+          "ao",
+          "lar",
+          "?",
+          "Quando",
+          "Quem"
+        ],
+        "answer": "Porque marcou uma visita ao lar?",
+        "reply": {
+          "who": "fabio",
+          "fr": "Porque ela caiu duas vezes este ano e eu trabalho doze horas por dia. Não quero a casa dela. Quero conseguir dormir uma noite inteira."
+        },
+        "wrong": [
+          {
+            "match": "Quando marcou uma visita ao lar?",
+            "fr": "Na quinta-feira passada. Mas não é isso que quer saber, pois não?"
+          },
+          {
+            "match": "Quem marcou uma visita ao lar?",
+            "fr": "Fui eu. Já lhe disse que sim."
+          }
+        ],
+        "hint": "Quieres el motivo, no la fecha ni el nombre.",
+        "explain": "«Porque» + verbo pregunta por la causa. En Portugal se escribe junto también en las preguntas. Fábio no parece un ladrón, sino alguien agotado.",
+        "onFail": "Fábio mira el reloj. Le repites la pregunta con «porque».",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "fabio",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Dos papeles sobre la mesa. El primero venía pegado detrás del cuadro. El segundo lo ha encontrado Amélia en una librería de viejo, por dos euros.",
+      "doc": {
+        "type": "Restauros Sequeira, certificado",
+        "text": "Retrato de Beatriz Paiva, óleo sobre tela, 1938. O trabalho consistiu em limpeza e verniz. O quadro entrou a 3 de setembro e saiu a 24 de setembro. Declaro que a obra devolvida é a original. A oficina oferece garantia de dez anos."
+      },
+      "doc2": {
+        "type": "Leiloeira Avelar, catálogo de 20 de setembro",
+        "text": "Lote 18: Retrato de senhora com vestido verde, junto a uma janela\nÓleo sobre tela, 1938\nCertificado de autenticidade: A. Sequeira, com selo dourado (uma âncora)\nVendido por 38 000 €"
+      },
+      "highlights": [
+        {
+          "text": "com selo dourado (uma âncora)",
+          "clue": "selo"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase del certificado desmiente el catálogo?",
+        "answer": "Declaro que a obra devolvida é a original.",
+        "hint": "Fíjate en la fecha de la subasta: ¿dónde estaba entonces el cuadro?",
+        "explain": "El retrato entró en el taller el 3 de septiembre y salió el 24. El día 20, un cuadro idéntico se vendió por 38.000 euros. Si el original se vendió, lo que volvió a casa no podía ser el original.",
+        "onFail": "Amélia pone el dedo entre el 3 y el 24, justo encima del 20.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "leilao",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Restauros Sequeira",
+      "kind": "dialogue",
+      "art": "lx-atelier",
+      "intro": "Un taller con olor a barniz y trementina. Anselmo Sequeira lleva una bata impecable. Al fondo, una chica trabaja de espaldas y no levanta los ojos.",
+      "chapter": {
+        "title": "Dia 2 · Terça-feira",
+        "text": "El hombre que firma."
+      },
+      "lines": [
+        {
+          "who": "sequeira",
+          "fr": "Há quarenta anos que limpo quadros. Nunca perdi nenhum."
+        },
+        {
+          "who": "sequeira",
+          "fr": "A dona Ivone é muito idosa. Com a idade, a memória pinta por cima das coisas."
+        },
+        {
+          "who": "rute",
+          "fr": "O professor tem razão. Eu… eu só limpo os pincéis."
+        },
+        {
+          "who": "sequeira",
+          "fr": "A Rute é tímida. Não ligue."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Describe a la chica del fondo en tus notas.",
+        "sentence": "A rapariga ___ trabalha ao fundo tem tinta azul nas mãos.",
+        "answer": "que",
+        "tr": "La chica que trabaja al fondo tiene pintura azul en las manos.",
+        "hint": "Un relativo para persona, sin preposición delante.",
+        "explain": "«Que» sirve de sujeto para personas y cosas. «Quem» solo iría tras preposición («a rapariga com quem falei»). Y quien solo limpia pinceles no suele tener pintura fresca entre los dedos.",
+        "onFail": "Vuelves a mirar las manos de la chica: azul cielo, todavía húmedo.",
+        "tags": [
+          "relativos"
+        ],
+        "options": [
+          "que",
+          "quem",
+          "cuja",
+          "onde"
+        ],
+        "clue": "tinta",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "A tua casa, 23 h 30",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "El móvil vibra sobre la mesa. Una voz joven, muy cerca del micrófono. Se oye un ventilador.",
+      "voicemail": {
+        "who": "rute",
+        "time": "Terça-feira, 23 h 24",
+        "fr": "Boa noite. Fala a Rute, da oficina. O retrato da dona Ivone… fui eu que o pintei. A cópia, quero dizer. Ponho sempre uma andorinha, para saber quais são as minhas. Já são vinte e três. O professor não reparou. Escrevi tudo num caderno, com os nomes das casas. Amanhã, às nove, espero por si no Miradouro da Graça. Agora tenho de desligar, está alguém a abrir a porta.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "A Rute põe sempre uma ___ nas cópias que pinta.",
+        "answer": "andorinha",
+        "tr": "Rute pone siempre una golondrina en las copias que pinta.",
+        "hint": "Un pájaro que ya has visto.",
+        "explain": "«Ponho sempre uma andorinha, para saber quais são as minhas.» La golondrina es la firma secreta de Rute.",
+        "onFail": "Vuelves a ponerlo: «Ponho sempre uma andorinha».",
+        "tags": [
+          "escuta"
+        ],
+        "accept": [
+          "andorinhas"
+        ],
+        "clue": "copia",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Restauros Sequeira",
+      "kind": "dialogue",
+      "art": "lx-atelier",
+      "intro": "A las nueve no había nadie en el mirador. A las diez menos cuarto has bajado hasta el taller. Hay un coche de policía en la puerta y una sábana en el suelo.",
+      "chapter": {
+        "title": "Dia 3 · Quarta-feira",
+        "text": "Nadie en el mirador."
+      },
+      "lines": [
+        {
+          "who": "vera",
+          "fr": "Inspetora Vera Nogueira, da Judiciária. Conhecia a vítima?"
+        },
+        {
+          "who": "vera",
+          "fr": "Rute Vale, vinte e seis anos. Morreu esta noite, aqui dentro, por causa dos vapores do verniz."
+        },
+        {
+          "who": "vera",
+          "fr": "A janela estava fechada e o extrator, desligado. Parece um acidente. Não gosto da palavra «parece»."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "A que horas morreu?",
+          "answer": "Entre as onze e meia e a uma da manhã, segundo o médico."
+        },
+        {
+          "ask": "Quem a encontrou?",
+          "answer": "O professor Sequeira, às oito. Diz que ontem jantou fora e não voltou cá."
+        },
+        {
+          "ask": "O que encontraram na mesa dela?",
+          "answer": "Pincéis, tintas e um telemóvel sem bateria. Porquê? Devia haver mais alguma coisa?"
+        }
+      ],
+      "minQuestions": 2,
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é que devia estar na oficina e não está?",
+        "answer": "O caderno com os nomes das casas",
+        "options": [
+          "O caderno com os nomes das casas",
+          "A bata que o professor usava",
+          "O certificado do quadro da dona Ivone"
+        ],
+        "hint": "Rute te habló de él anoche, por teléfono.",
+        "explain": "Rute dijo que lo había escrito todo en un cuaderno. Ella está muerta y el cuaderno no aparece. Alguien se lo ha llevado, o ella lo escondió.",
+        "onFail": "La inspectora espera, con el bolígrafo en el aire. Te acuerdas del mensaje: «Escrevi tudo num caderno».",
+        "tags": [
+          "deducao"
+        ],
+        "clue": "caderno",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Amélia no ha dicho nada desde que has llegado. Escribe «Rute, 26» en una esquina de la pizarra y dibuja cuatro casillas.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "O que recebeu a dona Ivone?",
+            "options": [
+              "O original, mais limpo",
+              "Uma cópia pintada há pouco tempo",
+              "O retrato de outra mulher"
+            ],
+            "answer": "Uma cópia pintada há pouco tempo"
+          },
+          {
+            "label": "Quem a pintou?",
+            "options": [
+              "Rute Vale",
+              "Anselmo Sequeira",
+              "Fábio Paiva"
+            ],
+            "answer": "Rute Vale"
+          },
+          {
+            "label": "Onde foi parar o original?",
+            "options": [
+              "A casa do sobrinho",
+              "A um leilão",
+              "Ao lar"
+            ],
+            "answer": "A um leilão"
+          },
+          {
+            "label": "Para que servia a andorinha?",
+            "options": [
+              "Para enganar os compradores",
+              "Para assinar os certificados",
+              "Para reconhecer as cópias"
+            ],
+            "answer": "Para reconhecer as cópias"
+          }
+        ],
+        "hint": "El catálogo dice dónde acabó el original; el mensaje de Rute, el resto.",
+        "explain": "El cuadro entró en el taller, Rute hizo la copia y el original se vendió con un certificado de Sequeira. La golondrina era la única manera de distinguirlos.",
+        "onFail": "Amélia corrige con la tiza y no borra el nombre de Rute.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9p"
+      }
+    },
+    {
+      "id": "s9p",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«A Rute já não pode testemunhar», dice Amélia. «Prova-mo sem ela.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "O retrato que está em casa da dona Ivone é uma cópia.",
+        "answer": [
+          "andorinha",
+          "nome"
+        ],
+        "options": [
+          "andorinha",
+          "nome",
+          "carta",
+          "chave",
+          "fabio",
+          "caderno"
+        ],
+        "hint": "Busca dos diferencias entre el cuadro de hoy y el de antes.",
+        "explain": "La golondrina no está en la foto de 1962, y el nombre escrito a lápiz ha desaparecido. Una diferencia está delante y la otra, detrás. Lo demás explica quién pudo hacerlo, pero no demuestra que sea una copia.",
+        "onFail": "Amélia aparta las llaves y la carta: «Isso são pessoas. Fala-me do quadro».",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Restauros Sequeira",
+      "kind": "dialogue",
+      "art": "lx-atelier",
+      "intro": "Sequeira guarda los pinceles de Rute en una caja. Los limpia uno a uno, con mucho cuidado.",
+      "lines": [
+        {
+          "who": "sequeira",
+          "fr": "Pobre Rute. Avisei-a tantas vezes: abre a janela, rapariga."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale quién pintó la golondrina del retrato.",
+        "tiles": [
+          "Quem",
+          "pintou",
+          "a",
+          "andorinha",
+          "no",
+          "retrato",
+          "?",
+          "Quando",
+          "Porque"
+        ],
+        "answer": "Quem pintou a andorinha no retrato?",
+        "reply": {
+          "who": "sequeira",
+          "fr": "… Que andorinha? Se a Rute fazia cópias, fazia-as às escondidas. Eu assino centenas de certificados por ano. Não posso olhar para tudo."
+        },
+        "wrong": [
+          {
+            "match": "Quando pintou a andorinha no retrato?",
+            "fr": "Eu? Eu não pinto andorinhas. Eu limpo quadros."
+          },
+          {
+            "match": "Porque pintou a andorinha no retrato?",
+            "fr": "Isso é falso. Eu não pintei nada."
+          }
+        ],
+        "hint": "Quieres un nombre.",
+        "explain": "«Quem» pregunta por la persona sin acusar a nadie. Y él mismo elige a quién culpar: a una muerta. No se había fijado en la golondrina, así que Rute decía la verdad.",
+        "onFail": "Sequeira cierra la caja. Le enseñas la foto ampliada y preguntas otra vez: «Quem?».",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "culpa",
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Escritório Valadares, 19 h",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe para dona Ivone. Amélia quiere que lo entienda también el sobrino.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla del informe.",
+        "tiles": [
+          "O retrato que a dona Ivone recebeu em setembro",
+          "não é o original, mas uma cópia.",
+          "O verdadeiro foi vendido em leilão",
+          "quando ainda devia estar na oficina,",
+          "com um certificado assinado pelo mesmo perito."
+        ],
+        "answer": "O retrato que a dona Ivone recebeu em setembro não é o original, mas uma cópia. O verdadeiro foi vendido em leilão quando ainda devia estar na oficina, com um certificado assinado pelo mesmo perito.",
+        "hint": "Primero, qué tiene ella en casa; después, qué pasó con el otro.",
+        "explain": "«Não é… mas…» corrige la idea equivocada; luego, el destino del original, cuándo se vendió y con qué papel.",
+        "onFail": "Amélia mueve las tiras: «Primeiro o que ela tem. Depois o que lhe tiraram».",
+        "tags": [
+          "conectores"
+        ],
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La frase de Rute tiene que constar, ahora que ella no puede repetirla.",
+      "doc": {
+        "type": "Os teus apontamentos",
+        "text": "Rute Vale: «Pintei a cópia.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Pasa la frase a estilo indirecto.",
+        "sentence": "A Rute disse que ___ a cópia.",
+        "answer": "tinha pintado",
+        "tr": "Rute dijo que había pintado la copia.",
+        "hint": "Pintó la copia antes de decirlo.",
+        "explain": "«Disse que» + un hecho anterior: «pintei» pasa a mais-que-perfeito, «tinha pintado».",
+        "onFail": "Amélia dibuja una flecha hacia atrás: primero pintó, después lo dijo.",
+        "tags": [
+          "discurso-indireto",
+          "mais-que-perfeito"
+        ],
+        "options": [
+          "tinha pintado",
+          "pintaria",
+          "pinte",
+          "pintasse"
+        ],
+        "kicker": "Redacción",
+        "next": "s13"
+      }
+    },
+    {
+      "id": "s13",
+      "place": "Escritório Valadares, 21 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Dona Ivone leerá el informe esta noche, con Fábio al lado. Decide qué entra.",
+      "headline": {
+        "answer": "O retrato da dona Ivone é uma cópia",
+        "tiles": [
+          "O",
+          "retrato",
+          "da",
+          "dona",
+          "Ivone",
+          "é",
+          "uma",
+          "cópia"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Na fotografia de 1962 não há nenhuma andorinha no retrato.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Um retrato igual foi vendido a 20 de setembro, com um certificado de A. Sequeira.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "A Rute Vale pintou a cópia e marcou-a com uma andorinha.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "A dona Ivone caiu duas vezes este ano e esquece-se das chaves.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "O Fábio Paiva vendeu o retrato da tia para ficar com a casa.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "A Rute Vale morreu na oficina na noite em que nos telefonou.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "carta": {
+      "fr": "A Leiloeira Avelar ofereceu a limpeza do quadro, de graça.",
+      "es": "La Leiloeira Avelar ofreció gratis la limpieza del cuadro."
+    },
+    "nome": {
+      "fr": "A Ivone escreveu o nome atrás do quadro, a lápis. Agora não está lá nada.",
+      "es": "Ivone escribió su nombre detrás del cuadro, a lápiz. Ahora no hay nada."
+    },
+    "chave": {
+      "fr": "Só a Ivone e o sobrinho têm chave da casa.",
+      "es": "Solo Ivone y su sobrino tienen llave de la casa."
+    },
+    "andorinha": {
+      "fr": "No retrato de hoje há uma andorinha. Na fotografia de 1962, não.",
+      "es": "En el retrato de hoy hay una golondrina. En la fotografía de 1962, no."
+    },
+    "fabio": {
+      "fr": "O Fábio marcou a visita ao lar porque está cansado, não pela casa.",
+      "es": "Fábio concertó la visita a la residencia porque está agotado, no por la casa."
+    },
+    "leilao": {
+      "fr": "Um retrato igual foi vendido em leilão a 20 de setembro.",
+      "es": "Un retrato igual se vendió en subasta el 20 de septiembre."
+    },
+    "selo": {
+      "fr": "O certificado tem um selo dourado com uma âncora.",
+      "es": "El certificado lleva un sello dorado con un ancla."
+    },
+    "tinta": {
+      "fr": "A Rute, que diz que só limpa pincéis, tem tinta azul nas mãos.",
+      "es": "Rute, que dice que solo limpia pinceles, tiene pintura azul en las manos."
+    },
+    "copia": {
+      "fr": "A Rute pintou a cópia. Já fez vinte e três.",
+      "es": "Rute pintó la copia. Ya ha hecho veintitrés."
+    },
+    "caderno": {
+      "fr": "O caderno da Rute desapareceu.",
+      "es": "El cuaderno de Rute ha desaparecido."
+    },
+    "culpa": {
+      "fr": "O Sequeira diz que não sabia de nada e culpa a Rute.",
+      "es": "Sequeira dice que no sabía nada y culpa a Rute."
+    }
+  },
+  "ending": {
+    "base": "La inspectora Nogueira localiza el original en el comedor de un dentista de Cascais, que lo compró de buena fe. En el dorso, a lápiz y con letra de niña, pone «IVONE». El cuadro queda depositado hasta el juicio. Fábio anula la visita a la residencia y esa noche se queda a cenar. La policía mantiene, por ahora, que Rute murió por accidente. Dos días después, su hermano llama al despacho.",
+    "discreet": "No escribiste lo de las caídas. Se lo cuenta ella misma a su médico, y Fábio la acompaña.",
+    "indiscreet": "El abogado de la casa de subastas lee en tu informe que dona Ivone olvida las llaves y se cae. Pide un examen de su memoria antes de admitir su palabra.",
+    "rumour": "Acusaste a Fábio sin pruebas. Dona Ivone le devuelve la llave, él deja de contestar al teléfono y el lar llama para confirmar la visita.",
+    "ifClue": {
+      "selo": "Amélia recorta el sello dorado del catálogo y lo clava en el corcho. «Uma âncora», dice. «Já vi isto num certificado de um mapa.»"
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o retrato",
+        "el retrato"
+      ],
+      [
+        "o quadro",
+        "el cuadro"
+      ],
+      [
+        "a cópia",
+        "la copia"
+      ],
+      [
+        "a andorinha",
+        "la golondrina"
+      ],
+      [
+        "a limpeza",
+        "la limpieza"
+      ],
+      [
+        "o pincel",
+        "el pincel"
+      ],
+      [
+        "a tinta",
+        "la pintura, la tinta"
+      ],
+      [
+        "o verniz",
+        "el barniz"
+      ],
+      [
+        "a oficina",
+        "el taller"
+      ],
+      [
+        "o lar",
+        "la residencia de ancianos"
+      ],
+      [
+        "ralhar",
+        "regañar"
+      ],
+      [
+        "esquecer-se de",
+        "olvidarse de"
+      ],
+      [
+        "o selo",
+        "el sello"
+      ],
+      [
+        "o leilão",
+        "la subasta"
+      ],
+      [
+        "às escondidas",
+        "a escondidas"
+      ],
+      [
+        "o sobrinho",
+        "el sobrino"
+      ],
+      [
+        "idoso",
+        "anciano"
+      ],
+      [
+        "o telemóvel",
+        "el móvil"
+      ]
+    ],
+    "tutoiement": [
+      "ivone"
+    ]
+  },
+  "glossary": [
+    [
+      "ralhou",
+      "regañó",
+      "ralhar"
+    ],
+    [
+      "gasto",
+      "gastado",
+      "gastar"
+    ],
+    [
+      "devolvida",
+      "devuelta",
+      "devolver"
+    ],
+    [
+      "reparou",
+      "se fijó",
+      "reparar"
+    ],
+    [
+      "ligue",
+      "haga caso",
+      "ligar"
+    ],
+    [
+      "trocaram",
+      "cambiaron",
+      "trocar"
+    ],
+    [
+      "trouxe",
+      "traje, trajo",
+      "trazer"
+    ],
+    [
+      "desligado",
+      "apagado",
+      "desligar"
+    ],
+    [
+      "ponho",
+      "pongo",
+      "pôr"
+    ],
+    [
+      "achei",
+      "me pareció",
+      "achar"
+    ]
+  ]
+}

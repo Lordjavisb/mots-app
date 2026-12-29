@@ -3,37 +3,37 @@
   "lang": "pt",
   "level": "B1",
   "district": "cais-sodre",
-  "role": "periodista",
+  "role": "detective",
   "title": "O homem do cacilheiro",
-  "premise": "En el último barco de la noche entre Cais do Sodré y Cacilhas aparece un abrigo doblado sobre un banco. En el bolsillo, la cartera de Álvaro Reis, contable de una casa de subastas. Él no está. La policía draga el río; el barrio ya lo ha dado por muerto. Leonor te pide que cuentes solo lo que puedas demostrar.",
+  "premise": "En el último barco de la noche entre Cais do Sodré y Cacilhas aparece un abrigo doblado sobre un banco. En el bolsillo, la cartera de Álvaro Reis, contable de la Leiloeira Avelar. Él no está. La policía draga el río y la prensa ya lo ha dado por muerto. Su mujer, Helena, contrata al Escritório Valadares con una frase extraña: «Encontrem-no antes dos outros».",
   "grammarTags": [
     "discurso-indireto",
     "perfeito",
     "mais-que-perfeito"
   ],
   "start": "s1",
-  "helper": "Nélson",
+  "helper": "Amélia",
   "compose": [
     "s8",
     "s9"
   ],
   "labels": {
-    "kicker": "Gazeta das Colinas",
-    "headline": "Titular",
-    "facts": "¿Qué frases entran en la noticia?",
-    "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
-    "button": "Publicar",
-    "done": "Publicado",
-    "published": "Tu noticia"
+    "kicker": "Escritório Valadares, relatório para Helena Reis",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
   },
   "characters": {
-    "leonor": {
-      "name": "Leonor Bastos",
-      "role": "Jefa de la sección local",
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora del Escritório Valadares",
       "register": "tu",
       "voice": {
-        "rate": 1.05,
-        "pitch": 1.05,
+        "rate": 1.0,
+        "pitch": 0.92,
         "voice": 0
       }
     },
@@ -49,7 +49,7 @@
     },
     "helena": {
       "name": "Helena Reis",
-      "role": "Mujer de Álvaro",
+      "role": "Mujer de Álvaro y clienta",
       "register": "vous",
       "voice": {
         "rate": 0.95,
@@ -81,40 +81,40 @@
   "scenes": [
     {
       "id": "s1",
-      "place": "A redação",
+      "place": "Escritório Valadares",
       "kind": "dialogue",
-      "art": "lx-redacao",
-      "intro": "Lunes, 8:40. Leonor ha extendido sobre la mesa tres periódicos de la competencia. Los tres titulan igual.",
+      "art": "lx-agencia",
+      "intro": "Lunes, 8:40. Amélia ha extendido sobre la mesa tres periódicos del día. Los tres titulan igual.",
       "lines": [
         {
-          "who": "leonor",
+          "who": "amelia",
           "fr": "«Homem afoga-se no Tejo.» Os três dizem o mesmo e nenhum tem um corpo."
         },
         {
-          "who": "leonor",
+          "who": "amelia",
           "fr": "O casaco apareceu ontem à noite, no barco das onze e vinte."
         },
         {
-          "who": "leonor",
-          "fr": "O homem chama-se Álvaro Reis e trabalha na Leiloeira Avelar. Tem mulher, não tem filhos."
+          "who": "amelia",
+          "fr": "O homem chama-se Álvaro Reis e é contabilista da Leiloeira Avelar. A mulher telefonou-me às sete da manhã."
         },
         {
-          "who": "leonor",
-          "fr": "Se ele tiver caído ao rio, contamos. Se não tiver, também."
+          "who": "amelia",
+          "fr": "Não me perguntou se ele estava morto. Perguntou-me quanto tempo demorávamos a encontrá-lo."
         }
       ],
       "gate": {
         "type": "choice",
-        "prompt": "O que é que incomoda a Leonor nos outros jornais?",
+        "prompt": "O que é que incomoda a Amélia nos jornais?",
         "answer": "Que deem por certa uma morte sem corpo",
         "options": [
           "Que deem por certa uma morte sem corpo",
           "Que não digam o nome do homem",
-          "Que tenham publicado a notícia antes dela"
+          "Que tenham falado com a mulher dele"
         ],
         "hint": "«Nenhum tem um corpo.»",
         "explain": "Los tres dan la muerte por segura sin que haya aparecido nadie. «Nenhum» = ninguno.",
-        "onFail": "Leonor tacha la palabra «afoga-se» en los tres periódicos con el mismo rotulador.",
+        "onFail": "Amélia tacha la palabra «afoga-se» en los tres periódicos con el mismo rotulador.",
         "tags": [
           "opiniao"
         ],
@@ -340,11 +340,11 @@
       "place": "Em casa da Helena",
       "kind": "dialogue",
       "art": "lx-sala-helena",
-      "intro": "Un piso ordenado hasta el último libro. En la entrada, una maleta mediana que no llega a ocultar detrás del paragüero.",
+      "intro": "Un piso ordenado hasta el último libro. En la entrada, una maleta mediana asoma detrás del paragüero. Helena te ha contratado, pero no parece contenta de verte.",
       "lines": [
         {
           "who": "helena",
-          "fr": "Já disse tudo à polícia. O meu marido saiu às dez e não voltou."
+          "fr": "À polícia só disse que o meu marido saiu às dez e não voltou."
         },
         {
           "who": "helena",
@@ -394,14 +394,14 @@
     },
     {
       "id": "s5",
-      "place": "A redação, 21 h 15",
+      "place": "Escritório Valadares, 21 h 15",
       "kind": "task",
-      "art": "lx-noite",
-      "intro": "El móvil del diario se ilumina sobre la mesa. Hay un mensaje de voz del viernes, dos días antes de la desaparición. Nadie lo había escuchado.",
+      "art": "lx-agencia",
+      "intro": "El contestador del despacho parpadea. Hay un mensaje del viernes, dos días antes de la desaparición. La oficina ya estaba cerrada y nadie lo había escuchado.",
       "voicemail": {
         "who": "alvaro",
         "time": "Sexta-feira, 19 h 52",
-        "fr": "Boa noite. Trabalho na Leiloeira Avelar e tenho documentos que vos podem interessar. Há dois anos que vendemos painéis de azulejos roubados de igrejas e palácios. As cópias ficam nas paredes; os verdadeiros vão para fora. Se me acontecer alguma coisa, procurem na Rua Nova do Carvalho. Perguntem por Vítor Lemos.",
+        "fr": "Boa noite. Trabalho na Leiloeira Avelar e tenho documentos perigosos e preciso de ajuda. Há dois anos que vendemos painéis de azulejos roubados de igrejas e palácios. As cópias ficam nas paredes; os verdadeiros vão para fora. Se me acontecer alguma coisa, procurem na Rua Nova do Carvalho. Perguntem por Vítor Lemos.",
         "label": "Correio de voz · 1 mensagem nova"
       },
       "gate": {
@@ -475,11 +475,15 @@
         },
         {
           "who": "alvaro",
+          "fr": "Está tudo aqui. Cada painel roubado saía com um certificado. Assinava sempre o mesmo perito, um tal A. Sequeira."
+        },
+        {
+          "who": "alvaro",
           "fr": "Vítor Lemos? É um nome que encontrei nas contas mais antigas, de 1989. Era motorista. Deixou de receber em novembro desse ano e nunca mais aparece."
         },
         {
           "who": "alvaro",
-          "fr": "Não publiquem onde estou. Por favor."
+          "fr": "Digam à Helena que estou bem. Mas não escrevam onde estou. Por favor."
         }
       ],
       "gate": {
@@ -503,14 +507,14 @@
     },
     {
       "id": "s8",
-      "place": "A redação",
+      "place": "Escritório Valadares",
       "kind": "task",
-      "art": "lx-redacao-noite",
-      "intro": "Leonor quiere la entradilla ya. Tres datos y ni un adjetivo.",
+      "art": "lx-agencia",
+      "intro": "Amélia quiere el informe ya. Lo esencial, en orden y sin un solo adjetivo.",
       "gate": {
         "type": "order",
         "kicker": "Redacción",
-        "prompt": "Ordena la entradilla.",
+        "prompt": "Ordena la entradilla del informe.",
         "tiles": [
           "Ao contrário do que se noticiou,",
           "ninguém caiu ao Tejo na noite de domingo:",
@@ -521,7 +525,7 @@
         "answer": "Ao contrário do que se noticiou, ninguém caiu ao Tejo na noite de domingo: os registos da travessia mostram que saíram do barco tantas pessoas como as que tinham entrado.",
         "hint": "«Ao contrário do que…» abre; «tantas… como» cierra.",
         "explain": "Primero el desmentido, luego el hecho y al final la prueba, con la comparación «tantas pessoas como as que tinham entrado».",
-        "onFail": "Leonor mueve los trozos de papel: «Primeiro o desmentido. Depois a prova.»",
+        "onFail": "Amélia mueve los trozos de papel: «Primeiro o desmentido. Depois a prova.»",
         "tags": [
           "conectores"
         ],
@@ -530,9 +534,9 @@
     },
     {
       "id": "s9",
-      "place": "A redação",
+      "place": "Escritório Valadares",
       "kind": "task",
-      "art": "lx-redacao-noite",
+      "art": "lx-agencia",
       "intro": "Falta la cita. No se puede decir dónde está, pero sí lo que dijo.",
       "doc": {
         "type": "Os teus apontamentos",
@@ -546,7 +550,7 @@
         "tr": "Álvaro Reis afirmó que tenía documentos sobre la casa de subastas.",
         "hint": "El verbo introductor está en pasado.",
         "explain": "«Afirmou que» + imperfecto: el presente de la cita (tenho) pasa a tinha.",
-        "onFail": "Leonor corrige a lápiz: «Afirmou que tinha.»",
+        "onFail": "Amélia corrige a lápiz: «Afirmou que tinha.»",
         "tags": [
           "discurso-indireto"
         ],
@@ -562,10 +566,10 @@
     },
     {
       "id": "s10",
-      "place": "A redação, 23 h",
+      "place": "Escritório Valadares, 23 h",
       "kind": "article",
-      "art": "lx-redacao-noite",
-      "intro": "La portada espera. Cada frase tiene un precio.",
+      "art": "lx-agencia",
+      "intro": "El informe es para Helena, pero una copia irá a la fiscalía, y las copias viajan. Decide qué entra.",
       "headline": {
         "answer": "O contabilista da leiloeira está vivo",
         "tiles": [
@@ -586,7 +590,7 @@
         },
         {
           "id": "f2",
-          "fr": "Álvaro Reis afirma ter documentos sobre a venda de azulejos roubados.",
+          "fr": "Álvaro Reis afirma ter documentos sobre a venda de azulejos roubados, todos com certificados do mesmo perito.",
           "verified": true
         },
         {
@@ -644,12 +648,12 @@
     }
   },
   "ending": {
-    "base": "La portada de la Gazeta deja en ridículo a otras tres. Álvaro declara el martes ante la fiscalía, con abogada. La Leiloeira Avelar comunica que «sempre colaborou com a justiça».",
+    "base": "Al día siguiente, tres periódicos publican la misma rectificación en la página doce. Álvaro declara el martes ante la fiscalía, con abogada, y Helena deshace la maleta. La Leiloeira Avelar comunica que «sempre colaborou com a justiça». En la carpeta azul, Amélia cuenta cuarenta certificados con el mismo sello dorado, un ancla, y la misma firma: A. Sequeira.",
     "discreet": "No dijiste dónde estaba. Esa noche, dos hombres preguntan por él en seis pensiones de Cais do Sodré. En ninguna saben nada.",
     "indiscreet": "Cuando llega la policía, la habitación 5 está vacía y la ventana, abierta. Álvaro llama tres días después desde otra ciudad: «Eu tinha-lhe pedido uma coisa. Uma.»",
-    "rumour": "Diste por muerto a un hombre vivo. Helena recibe coronas de flores durante una semana.",
+    "rumour": "Diste por muerto a un hombre vivo. Helena, que sabe que no es verdad, recibe coronas de flores durante una semana.",
     "ifFact": {
-      "f2": "Severina llama desde la Mouraria: ha rascado con una uña el panel del barco, y la pintura se ha ido."
+      "f2": "La dueña de una casa de fados de la Mouraria llama al despacho: ha rascado con una uña su panel de azulejos, y la pintura se ha ido."
     }
   },
   "rewards": {
@@ -725,7 +729,7 @@
     "notebookPage": {
       "id": "pt3",
       "lang": "pt",
-      "intro": "La tercera postal estaba entre las páginas del libro de huéspedes. Dona Odete te la da al salir: «Vem cá parar todos os anos, sempre por novembro. O senhor Baltazar morava no 5.» Una bahía al atardecer, con un cerro redondo que no es de Lisboa.",
+      "intro": "La tercera postal estaba entre las páginas del libro de huéspedes. Dona Odete te la da al salir: «Vem cá parar todos os anos, sempre por novembro. O senhor Baltazar morava no 5.» Baltazar Pinho era un reportero que apareció ahogado en 1989. Una bahía al atardecer, con un cerro redondo que no es de Lisboa.",
       "text": "O homem que conduzia os camiões chamava-se Vítor Lemos. Perguntem por ele. — B."
     },
     "unlocks": [

@@ -1,0 +1,951 @@
+{
+  "id": "pt-c1-ancora",
+  "lang": "pt",
+  "level": "C1",
+  "district": "lapa",
+  "role": "detective",
+  "title": "A Âncora Dourada",
+  "premise": "La Fundação Avelar crea un premio de periodismo y le pone el nombre de Baltazar Pinho, el reportero al que quiso callar. Lo entregará su presidente, Eduardo Monteiro. Conceição Lemos cree que ese hombre se llama Ernesto Moura, que mató a su hermano Vítor en 1989 y que ha vuelto a matar. El primer crimen ya no se puede juzgar. El segundo, sí. Conceição no quiere venganza: quiere que él lo diga en voz alta.",
+  "grammarTags": [
+    "mesoclise",
+    "rumor",
+    "concessao",
+    "argumentacao",
+    "registo-formal"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s10",
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Escritório Valadares, relatório para Conceição Lemos",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora del Escritório Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "conceicao": {
+      "name": "Conceição Lemos",
+      "role": "Hermana de Vítor y clienta",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    },
+    "catarina": {
+      "name": "Catarina Prata",
+      "role": "Fiscal del Ministério Público",
+      "register": "vous",
+      "voice": {
+        "rate": 1.04,
+        "pitch": 0.98,
+        "voice": 0
+      }
+    },
+    "benedita": {
+      "name": "Benedita Rolo",
+      "role": "Secretaria de la Fundação",
+      "register": "vous",
+      "voice": {
+        "rate": 0.94,
+        "pitch": 1.06,
+        "voice": 0
+      }
+    },
+    "baltazar": {
+      "name": "Baltazar Pinho",
+      "role": "Reportero, oficialmente muerto",
+      "register": "vous",
+      "voice": {
+        "rate": 0.84,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    },
+    "monteiro": {
+      "name": "Eduardo Monteiro",
+      "role": "Presidente de la Fundação Avelar",
+      "register": "vous",
+      "voice": {
+        "rate": 0.82,
+        "pitch": 0.8,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Escritório Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Lunes, 10:00. Conceição deja el sobre encima de la mesa, boca abajo. Es papel bueno, de los que no se doblan solos.",
+      "chapter": {
+        "title": "Dia 1 · Segunda-feira",
+        "text": "Un premio con nombre de muerto."
+      },
+      "lines": [
+        {
+          "who": "conceicao",
+          "fr": "Convidaram-me. A mim. Com o meu nome escrito à mão."
+        },
+        {
+          "who": "conceicao",
+          "fr": "Quer que eu esteja na primeira fila a bater palmas."
+        }
+      ],
+      "doc": {
+        "type": "Convite",
+        "text": "A Fundação Avelar tem a honra de convidar V. Ex.ª para a entrega do primeiro Prémio de Jornalismo Baltazar Pinho.\nPresidirá à cerimónia o Doutor Eduardo Monteiro.\nSexta-feira, às 19 horas, na sede da Fundação, à Lapa.\nAgradece-se confirmação."
+      },
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que o convite é uma provocação?",
+        "answer": "Porque presta homenagem ao homem que a Fundação quis calar",
+        "options": [
+          "Porque presta homenagem ao homem que a Fundação quis calar",
+          "Porque não menciona a data da morte do Baltazar Pinho",
+          "Porque a cerimónia se realiza no aniversário da morte do Vítor"
+        ],
+        "hint": "¿Quién amenazó con abogados a quien nombrara a Baltazar?",
+        "explain": "La Fundação que compró silencios se queda ahora con el nombre. Quien organiza el homenaje decide qué se recuerda y qué no.",
+        "onFail": "Amélia da la vuelta al sobre con la punta de un lápiz: «Primeiro calam-no. Depois dão-lhe um prémio».",
+        "tags": [
+          "compreensao",
+          "registo-formal"
+        ],
+        "clue": "premio",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Gabinete da procuradora",
+      "kind": "dialogue",
+      "art": "lx-notario",
+      "intro": "Catarina Prata, la fiscal, ha leído el expediente de Raul Cordeiro, el agente que apareció muerto en una residencia con el timbre desenchufado. Habla despacio, para que nadie se haga ilusiones.",
+      "lines": [
+        {
+          "who": "catarina",
+          "fr": "O homicídio de Vítor Lemos prescreveu há muito. A justiça também tem prazos, por mais que nos custe."
+        },
+        {
+          "who": "catarina",
+          "fr": "O de Raul Cordeiro, não. Mas uma visita e uma campainha desligada não me chegam."
+        },
+        {
+          "who": "catarina",
+          "fr": "Dir-me-ão que o doutor Monteiro nem conhecia o doente. Se me provarem que ele é Ernesto Moura, tenho um motivo."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa lo que dice la fiscal.",
+        "sentence": "Ainda que ele ___ amanhã, o crime de 1989 já não pode ser julgado.",
+        "answer": "confesse",
+        "tr": "Aunque confiese mañana, el crimen de 1989 ya no puede juzgarse.",
+        "hint": "«Ainda que» pide siempre el mismo modo.",
+        "explain": "«Ainda que» + conjuntivo: confesse. El homicidio de Vítor ha prescrito; el de Raul, no.",
+        "onFail": "La fiscal cierra el tomo más viejo: «Ainda que confesse. Este já não».",
+        "tags": [
+          "concessao"
+        ],
+        "options": [
+          "confesse",
+          "confessa",
+          "confessará",
+          "confessou"
+        ],
+        "clue": "prescrito",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Fundação Avelar, gabinete do presidente",
+      "kind": "dialogue",
+      "art": "lx-fundacao-gabinete",
+      "intro": "El presidente está de viaje hasta el jueves. Benedita Rolo, su secretaria, os enseña el despacho para «un reportaje sobre el premio». Lo dice así, con comillas, y cierra la puerta por dentro.",
+      "lines": [
+        {
+          "who": "benedita",
+          "fr": "Trabalho para o senhor doutor há trinta anos. Sei como toma o café. Não sei onde nasceu."
+        },
+        {
+          "who": "benedita",
+          "fr": "Na semana passada li o nome daquele senhor do lar no jornal. E reconheci a data."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "De onde veio o doutor Monteiro?",
+          "answer": "Dos Açores, em 1990, segundo dizem. Terá perdido tudo num naufrágio: a família, os papéis, as fotografias."
+        },
+        {
+          "ask": "Onde estava ele nesse sábado à noite?",
+          "answer": "Pediu-me que dissesse que estivera aqui, a trabalhar. Não esteve. Eu é que estive.",
+          "clue": "alibi"
+        },
+        {
+          "ask": "De quem foi a ideia do prémio?",
+          "answer": "Dele. Escolheu ele o nome. Nunca o vi rir tanto."
+        },
+        {
+          "ask": "Porque decidiu falar?",
+          "answer": "Porque o meu pai também está num lar."
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Anota lo que cuenta Benedita, marcándolo como rumor.",
+        "sentence": "Segundo a secretária, Monteiro ___ perdido tudo num naufrágio.",
+        "answer": "terá",
+        "tr": "Según la secretaria, Monteiro lo habría perdido todo en un naufragio.",
+        "hint": "Lo cuenta ella; tú no lo das por cierto.",
+        "explain": "Futuro composto de rumor: «terá perdido». «Tinha perdido» lo afirmaría, y de un naufragio así conviene desconfiar.",
+        "onFail": "Benedita baja la voz: «Terá perdido. Eu não vi o barco».",
+        "tags": [
+          "rumor"
+        ],
+        "options": [
+          "terá",
+          "tenha",
+          "tinha",
+          "teve"
+        ],
+        "clue": "acores",
+        "next": "s4"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "cofre",
+            "x": 8,
+            "y": 32,
+            "w": 24,
+            "h": 22,
+            "word": [
+              "o cofre",
+              "la caja fuerte"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Antigo, com uma âncora gravada na porta. A Benedita não sabe o código.",
+                "tr": "Antigua, con un ancla grabada en la puerta. Benedita no sabe la combinación.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "caneta",
+            "x": 42,
+            "y": 58,
+            "w": 18,
+            "h": 10,
+            "word": [
+              "a caneta",
+              "la pluma"
+            ],
+            "acts": [
+              {
+                "v": "Experimentar",
+                "es": "Probar",
+                "fr": "De tinta preta. Em cima do papel, uma página inteira de «M» iguais.",
+                "tr": "De tinta negra. Sobre el papel, una página entera de emes iguales.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "quadro",
+            "x": 38,
+            "y": 6,
+            "w": 34,
+            "h": 26,
+            "word": [
+              "o quadro",
+              "el cuadro"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Um barco no meio de uma tempestade. O título diz: «O sobrevivente».",
+                "tr": "Un barco en medio de una tormenta. El título dice: «El superviviente»."
+              }
+            ]
+          },
+          {
+            "id": "bengalas",
+            "x": 76,
+            "y": 52,
+            "w": 16,
+            "h": 40,
+            "word": [
+              "as bengalas",
+              "los bastones"
+            ],
+            "acts": [
+              {
+                "v": "Contar",
+                "es": "Contar",
+                "fr": "Quatro bengalas e um gancho vazio.",
+                "tr": "Cuatro bastones y un gancho vacío."
+              }
+            ]
+          },
+          {
+            "id": "trofeu",
+            "x": 62,
+            "y": 54,
+            "w": 14,
+            "h": 16,
+            "word": [
+              "o troféu",
+              "el trofeo"
+            ],
+            "acts": [
+              {
+                "v": "Ler",
+                "es": "Leer",
+                "fr": "«Prémio Baltazar Pinho.» O gravador pôs no apelido um til que ele nunca teve.",
+                "tr": "«Prémio Baltazar Pinho.» El grabador ha añadido una tilde que el apellido nunca llevó."
+              }
+            ]
+          },
+          {
+            "id": "janela",
+            "x": 74,
+            "y": 8,
+            "w": 22,
+            "h": 34,
+            "word": [
+              "a janela",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Vê-se o rio inteiro. Um bom sítio para esperar que alguém não volte.",
+                "tr": "Se ve el río entero. Un buen sitio para esperar a que alguien no vuelva."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Monteiro ha concedido una entrevista para anunciar el premio. Amélia la recorta y la coloca al lado del folio 44, que Raul Cordeiro guardó hasta su muerte.",
+      "chapter": {
+        "title": "Dia 2 · Terça-feira",
+        "text": "Un hombre descalzo de un pie."
+      },
+      "doc": {
+        "type": "Entrevista a Eduardo Monteiro",
+        "text": "Não tive o prazer de conhecer Baltazar Pinho. Admiro-lhe a coragem, mesmo que mal empregada. Imagino-o sozinho no rio, descalço de um pé, às três da manhã. É uma imagem que me persegue. Este prémio é a minha maneira de lhe devolver o nome."
+      },
+      "doc2": {
+        "type": "Folha 44, 19 de novembro de 1989",
+        "text": "Faltava-lhe o sapato esquerdo.\nNota do arquivo: folha retirada do processo em 1989. Conteúdo nunca publicado. Devolvida pela família do agente Raul Cordeiro."
+      },
+      "highlights": [
+        {
+          "text": "Conteúdo nunca publicado.",
+          "clue": "folha"
+        }
+      ],
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de la entrevista contiene algo que Monteiro no podía saber?",
+        "answer": "Imagino-o sozinho no rio, descalço de um pé, às três da manhã.",
+        "hint": "Busca un detalle que aparezca también en el folio 44.",
+        "explain": "«Descalço de um pé»: le faltaba un zapato. Ningún periódico lo contó, porque el folio se retiró antes de llegar al expediente. O lo leyó en aquellos papeles, o estaba allí.",
+        "onFail": "Amélia pone un dedo en el zapato y otro en la fecha del folio.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "sapato",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "A tua casa, 2 h 15",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "Prefijo de Brasil. Una voz mayor, con restos de tabaco y de otro acento encima del suyo. Detrás se oye llover.",
+      "voicemail": {
+        "who": "baltazar",
+        "time": "Quarta-feira, 2 h 08",
+        "fr": "Boa noite. Fala um morto. Disseram-me que vão dar um prémio com o meu nome, e eu nunca ganhei nenhum. Nessa noite, no armazém, o Vítor levava o meu casaco, porque chovia. Eu estava atrás dos caixotes, com a máquina fotográfica. Não gritei. Tenho essa conta comigo desde então. Tenho também um negativo: vê-se o Moura a arranjar a manga, com uma âncora num punho. No outro punho, nada. Façam-lhe a pergunta que eu não fiz.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "O Vítor morreu com o ___ do Baltazar vestido.",
+        "answer": "casaco",
+        "tr": "Vítor murió con el abrigo de Baltazar puesto.",
+        "hint": "Se lo prestó porque llovía.",
+        "explain": "Mataron a Vítor porque llevaba el abrigo de Baltazar. Y Baltazar, escondido, fotografió a quien lo hizo.",
+        "onFail": "Vuelves a ponerlo: «O Vítor levava o meu casaco».",
+        "tags": [
+          "escuta"
+        ],
+        "clue": "punho",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Conceição se ha sentado en la silla de Amélia. Nadie se lo ha impedido.",
+      "chapter": {
+        "title": "Dia 3 · Quarta-feira",
+        "text": "La pregunta que nadie hizo."
+      },
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem matou o Vítor Lemos?",
+            "options": [
+              "Rodrigo Avelar, pai",
+              "Ernesto Moura",
+              "Raul Cordeiro"
+            ],
+            "answer": "Ernesto Moura"
+          },
+          {
+            "label": "Porque morreu ele e não o Baltazar?",
+            "options": [
+              "Porque levava o casaco do outro",
+              "Porque pediu dinheiro",
+              "Porque caiu ao rio"
+            ],
+            "answer": "Porque levava o casaco do outro"
+          },
+          {
+            "label": "Porque morreu o Raul Cordeiro?",
+            "options": [
+              "Porque roubara dinheiro da Fundação",
+              "Porque estava doente e só",
+              "Porque ia dizer quem era o Monteiro"
+            ],
+            "answer": "Porque ia dizer quem era o Monteiro"
+          },
+          {
+            "label": "Que erro cometeu o Monteiro?",
+            "options": [
+              "Convidou a Conceição",
+              "Contou um pormenor que ninguém publicara",
+              "Escolheu mal o nome do prémio"
+            ],
+            "answer": "Contou um pormenor que ninguém publicara"
+          }
+        ],
+        "hint": "El error está en la entrevista. Lo demás, en una noche de lluvia.",
+        "explain": "Moura mató a Vítor creyendo que era Baltazar, fingió morir en 1990 y volvió como Monteiro. Raul lo reconoció. Y él, de tanto pulir su historia, contó un detalle de más.",
+        "onFail": "Conceição corrige la primera casilla. Escribe el nombre entero, sin temblar.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s6p"
+      }
+    },
+    {
+      "id": "s6p",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«Vai dizer que o leu num jornal», avisa Amélia. «É o que eu diria.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "O Monteiro sabe coisas do morto de 1989 que nenhum jornal contou.",
+        "answer": [
+          "sapato",
+          "folha"
+        ],
+        "options": [
+          "sapato",
+          "folha",
+          "acores",
+          "alibi",
+          "premio",
+          "prescrito"
+        ],
+        "hint": "Una pista es lo que dijo; la otra, dónde estaba escrito.",
+        "explain": "Habló del zapato, y el zapato solo aparece en un folio que nunca se publicó. La coartada falsa apunta a la muerte de Raul, que es otra. Aquí se trata de lo que sabía.",
+        "onFail": "Amélia aparta la coartada: «Isso é de sábado. Eu estou em 1989».",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Rua da Lapa, 18 h 40",
+      "kind": "dialogue",
+      "art": "lx-palacete-escada",
+      "intro": "Viernes. Esperáis en la escalera de servicio, por donde os ha dejado entrar Benedita. Conceição lleva en el bolso una fotografía de su hermano y un alfiler viejo.",
+      "chapter": {
+        "title": "Dia 5 · Sexta-feira",
+        "text": "Primera fila."
+      },
+      "lines": [
+        {
+          "who": "conceicao",
+          "fr": "Passei metade da vida a ensaiar isto ao espelho."
+        },
+        {
+          "who": "conceicao",
+          "fr": "No espelho, ele pedia sempre perdão. Já não preciso. Basta-me que o digam por mim ou que ele não o possa negar."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase de Conceição.",
+        "sentence": "Se ele voltar a mentir, ___ na cara quem é.",
+        "answer": "dir-lhe-ei",
+        "tr": "Si vuelve a mentir, le diré a la cara quién es.",
+        "hint": "Futuro, con el pronombre dentro del verbo.",
+        "explain": "Mesóclisis en futuro: dir + lhe + ei = dir-lhe-ei. Con «se ele voltar», futuro do conjuntivo, la principal va en futuro, no en condicional.",
+        "onFail": "Conceição lo ensaya otra vez, en voz baja: «Dir-lhe-ei».",
+        "tags": [
+          "mesoclise",
+          "futuro-conjuntivo"
+        ],
+        "options": [
+          "dir-lhe-ei",
+          "direi-lhe",
+          "dir-lhe-ia",
+          "diria-lhe"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Fundação Avelar, salão nobre",
+      "kind": "dialogue",
+      "art": "lx-fundacao",
+      "intro": "Lámparas de cristal y doscientas sillas doradas. Eduardo Monteiro apoya las dos manos en el bastón y espera a que se haga el silencio, como quien está acostumbrado. Al fondo, de pie, la fiscal.",
+      "lines": [
+        {
+          "who": "monteiro",
+          "fr": "Minhas senhoras e meus senhores, a verdade é um luxo que poucos podem pagar."
+        },
+        {
+          "who": "conceicao",
+          "fr": "E o meu irmão, quanto pagou?"
+        },
+        {
+          "who": "monteiro",
+          "fr": "Creio que não tenho o prazer de a conhecer."
+        },
+        {
+          "who": "conceicao",
+          "fr": "Tem, sim. Em 1990 quis dar-me uma casa. Trazia um botão de punho com uma âncora. Só um."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale cómo sabía lo del zapato.",
+        "tiles": [
+          "Como",
+          "sabia",
+          "que",
+          "faltava",
+          "um",
+          "sapato",
+          "ao",
+          "morto",
+          "?",
+          "Quando",
+          "Porque"
+        ],
+        "answer": "Como sabia que faltava um sapato ao morto?",
+        "reply": {
+          "who": "monteiro",
+          "fr": "… Tê-lo-ei lido algures. Num jornal da época. … Não. Vejo pela sua cara que não. Que descuido. Tantos anos a polir cada frase, e tropecei num sapato. O Cordeiro avisou-me: «Um dia, há de falar de mais.» Também ele falava de mais."
+        },
+        "wrong": [
+          {
+            "match": "Quando sabia que faltava um sapato ao morto?",
+            "fr": "A pergunta não faz sentido. Repita-a, se for capaz."
+          },
+          {
+            "match": "Porque sabia que faltava um sapato ao morto?",
+            "fr": "Porque leio. É um hábito que recomendo."
+          }
+        ],
+        "hint": "Pregunta por la manera de saberlo.",
+        "explain": "«Como sabia que…?» da por hecho que lo sabía. Si lo leyó, tendrá que decir dónde. Y solo estaba escrito en el folio 44. Al nombrar a Cordeiro, además, reconoce que lo conocía.",
+        "onFail": "Monteiro mira hacia la salida. Repites la pregunta empezando por «Como», y el micrófono sigue abierto.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "confissao",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Fundação Avelar, gabinete do presidente",
+      "kind": "document",
+      "art": "lx-gabinete",
+      "intro": "Las diez de la noche. La fiscal ha hecho abrir la caja fuerte. Sobre el escritorio, sin copa ni discurso, el trofeo del premio.",
+      "doc": {
+        "type": "Auto de busca",
+        "text": "No cofre do gabinete foram encontrados:\n1. Um passaporte em nome de Ernesto Moura, caducado em 1992.\n2. Um botão de punho dourado, em forma de âncora, sem par.\n3. Uma lista de painéis de azulejos, com os respetivos compradores, incompleta.\nO visado recusou prestar declarações, invocando cansaço."
+      },
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é decisivo o passaporte?",
+        "answer": "Porque prova quem ele era e dá um motivo para a morte do Raul",
+        "options": [
+          "Porque prova quem ele era e dá um motivo para a morte do Raul",
+          "Porque prova que ele esteve no lar na noite de sábado",
+          "Porque permite, por fim, julgar o crime cometido em 1989"
+        ],
+        "hint": "Recuerda qué le faltaba a la fiscal.",
+        "explain": "El crimen de 1989 sigue prescrito. Pero el pasaporte une los dos nombres, y Raul murió por conocer el primero. Ese era el motivo que faltaba.",
+        "onFail": "Catarina levanta el pasaporte por una esquina: «Aqui está o meu motivo».",
+        "tags": [
+          "deducao"
+        ],
+        "clue": "passaporte",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe es para Conceição. Ha pedido que empiece por su hermano.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla del informe.",
+        "tiles": [
+          "Vítor Lemos foi morto em 1989 por Ernesto Moura,",
+          "que se fez passar por morto no ano seguinte",
+          "e regressou com o nome de Eduardo Monteiro.",
+          "Conquanto esse crime já não possa ser julgado,",
+          "é ele que explica a morte de Raul Cordeiro."
+        ],
+        "answer": "Vítor Lemos foi morto em 1989 por Ernesto Moura, que se fez passar por morto no ano seguinte e regressou com o nome de Eduardo Monteiro. Conquanto esse crime já não possa ser julgado, é ele que explica a morte de Raul Cordeiro.",
+        "hint": "«Conquanto» es un «aunque» muy formal: concede algo y anuncia un «pero».",
+        "explain": "Primero los hechos, en orden; después, la concesión («conquanto» + conjuntivo) y la frase que importa, con «é ele que» para poner el foco.",
+        "onFail": "Amélia deja la última tira para el final: «Um crime explica o outro».",
+        "tags": [
+          "argumentacao",
+          "concessao"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La frase de Monteiro, en estilo indirecto. Conceição lee por encima de tu hombro.",
+      "doc": {
+        "type": "Os teus apontamentos",
+        "text": "Eduardo Monteiro: «Tropecei num sapato.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Pasa la frase a estilo indirecto.",
+        "sentence": "Monteiro admitiu que ___ num sapato.",
+        "answer": "tropeçara",
+        "tr": "Monteiro admitió que había tropezado con un zapato.",
+        "hint": "Pasado anterior a otro pasado, en una sola palabra.",
+        "explain": "«Tropecei» pasa a mais-que-perfeito. En registro cuidado vale la forma simple: tropeçara = tinha tropeçado.",
+        "onFail": "Conceição lo aprueba con la cabeza: «Tropeçara. Soa a verdade antiga».",
+        "tags": [
+          "discurso-indireto",
+          "mais-que-perfeito-simples"
+        ],
+        "options": [
+          "tropeçara",
+          "tropece",
+          "tropeçasse",
+          "tropeçará"
+        ],
+        "kicker": "Redacción",
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Escritório Valadares, 1 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Baltazar sigue siendo un hombre que ha pagado por estar muerto. Decide qué entra.",
+      "headline": {
+        "answer": "Eduardo Monteiro é Ernesto Moura",
+        "tiles": [
+          "Eduardo",
+          "Monteiro",
+          "é",
+          "Ernesto",
+          "Moura"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Monteiro falou de um pormenor que só constava de uma folha nunca publicada.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "No cofre dele estava o passaporte de Ernesto Moura.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "Pediu à secretária que mentisse sobre a noite em que morreu Raul Cordeiro.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Baltazar Pinho está vivo e telefonou do Brasil.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "A secretária sabia de tudo e encobriu-o durante trinta anos.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "O crime de 1989 já prescreveu.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "premio": {
+      "fr": "A Fundação dá o nome do Baltazar a um prémio que ela própria criou.",
+      "es": "La Fundação pone el nombre de Baltazar a un premio que ha creado ella misma."
+    },
+    "prescrito": {
+      "fr": "O crime de 1989 já prescreveu.",
+      "es": "El crimen de 1989 ya ha prescrito."
+    },
+    "acores": {
+      "fr": "O Monteiro terá chegado dos Açores em 1990, depois de um naufrágio.",
+      "es": "Monteiro habría llegado de las Azores en 1990, tras un naufragio."
+    },
+    "alibi": {
+      "fr": "O Monteiro pediu à secretária que mentisse sobre a noite de sábado.",
+      "es": "Monteiro pidió a su secretaria que mintiera sobre la noche del sábado."
+    },
+    "sapato": {
+      "fr": "O Monteiro contou que ao morto faltava um sapato.",
+      "es": "Monteiro contó que al muerto le faltaba un zapato."
+    },
+    "folha": {
+      "fr": "Só a folha 44 falava do sapato, e nunca foi publicada.",
+      "es": "Solo el folio 44 hablaba del zapato, y nunca se publicó."
+    },
+    "punho": {
+      "fr": "O Baltazar fotografou o Moura, nessa noite, com um só botão de punho.",
+      "es": "Baltazar fotografió a Moura, aquella noche, con un solo gemelo."
+    },
+    "confissao": {
+      "fr": "O Monteiro admitiu, diante de todos, que ninguém escrevera sobre o sapato.",
+      "es": "Monteiro admitió, delante de todos, que nadie había escrito sobre el zapato."
+    },
+    "passaporte": {
+      "fr": "No cofre do Monteiro estava o passaporte de Ernesto Moura.",
+      "es": "En la caja fuerte de Monteiro estaba el pasaporte de Ernesto Moura."
+    }
+  },
+  "ending": {
+    "base": "Ernesto Moura entra en prisión por la muerte de Raul Cordeiro. Firma la notificación con su nombre antiguo y una letra perfecta. La Fundação cierra; el premio se queda sin entregar, y Conceição usa el trofeo para sujetar la puerta de su cocina. La lista de la caja fuerte está incompleta: faltan más de cien paneles, y solo un hombre los fotografió todos. Esa noche, Amélia deja sobre tu mesa un billete de avión abierto. «Alguém tem de ir ao Rio buscar esses negativos. Tens o passaporte em dia?»",
+    "discreet": "No escribiste que Baltazar vive. Una semana después llega de Río una postal sin firma, dirigida a Conceição. Dice solo: «Obrigado por ter perguntado».",
+    "indiscreet": "Publicaste que Baltazar está vivo. Tres periodistas cogen un avión esa misma noche. Cuando llamas a su número, contesta una vecina: se ha marchado y no ha dejado dirección.",
+    "rumour": "Acusaste a Benedita sin pruebas. La única testigo de la coartada falsa deja de contestar a la fiscal, y el abogado de Moura brinda por ti.",
+    "ifClue": {
+      "punho": "El gemelo de la caja fuerte y el del folio 43 encajan en el mismo estuche. Matilde lo archiva con dos etiquetas y un solo número."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o prémio",
+        "el premio"
+      ],
+      [
+        "a cerimónia",
+        "la ceremonia"
+      ],
+      [
+        "prescrever",
+        "prescribir"
+      ],
+      [
+        "o prazo",
+        "el plazo"
+      ],
+      [
+        "a homenagem",
+        "el homenaje"
+      ],
+      [
+        "o convite",
+        "la invitación"
+      ],
+      [
+        "bater palmas",
+        "aplaudir"
+      ],
+      [
+        "descalço",
+        "descalzo"
+      ],
+      [
+        "o pormenor",
+        "el detalle"
+      ],
+      [
+        "tropeçar",
+        "tropezar"
+      ],
+      [
+        "polir",
+        "pulir"
+      ],
+      [
+        "ainda que",
+        "aunque"
+      ],
+      [
+        "conquanto",
+        "aunque (formal)"
+      ],
+      [
+        "o cofre",
+        "la caja fuerte"
+      ],
+      [
+        "o visado",
+        "el investigado"
+      ],
+      [
+        "fazer-se passar por",
+        "hacerse pasar por"
+      ],
+      [
+        "a máquina fotográfica",
+        "la cámara de fotos"
+      ],
+      [
+        "o espelho",
+        "el espejo"
+      ]
+    ],
+    "tutoiement": [
+      "conceicao"
+    ]
+  },
+  "glossary": [
+    [
+      "dir-me-ão",
+      "me dirán",
+      "dizer"
+    ],
+    [
+      "tê-lo-ei lido",
+      "lo habré leído",
+      "ler"
+    ],
+    [
+      "estivera",
+      "había estado",
+      "estar"
+    ],
+    [
+      "publicara",
+      "había publicado",
+      "publicar"
+    ],
+    [
+      "roubara",
+      "había robado",
+      "roubar"
+    ],
+    [
+      "há de",
+      "ha de",
+      "haver"
+    ],
+    [
+      "constava",
+      "constaba",
+      "constar"
+    ],
+    [
+      "provarem",
+      "prueban",
+      "provar"
+    ],
+    [
+      "façam-lhe",
+      "háganle",
+      "fazer"
+    ],
+    [
+      "ensaiar",
+      "ensayar",
+      "ensaiar"
+    ],
+    [
+      "caducado",
+      "caducado",
+      "caducar"
+    ]
+  ]
+}

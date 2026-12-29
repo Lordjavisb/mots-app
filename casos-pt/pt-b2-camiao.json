@@ -1,0 +1,949 @@
+{
+  "id": "pt-b2-camiao",
+  "lang": "pt",
+  "level": "B2",
+  "district": "marvila",
+  "role": "detective",
+  "title": "O camião da doca 9",
+  "premise": "Un camión cae al agua de madrugada en los muelles de Marvila, con el conductor dentro. Jorge Falé llevaba treinta años al volante. El resumen policial dice que se durmió. Meses antes había transportado a Amberes las cajas de azulejos que salieron del almacén 14 dos días antes de que ardiera. Su hija Marta trae al despacho una frase que él le dijo en la cocina: «Se me perguntarem, não transportei nada».",
+  "grammarTags": [
+    "condicional",
+    "conjuntivo",
+    "passiva",
+    "conectores",
+    "futuro-conjuntivo"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s10",
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Escritório Valadares, relatório para o Ministério Público",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora del Escritório Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "marta": {
+      "name": "Marta Falé",
+      "role": "Hija del camionero",
+      "register": "vous",
+      "voice": {
+        "rate": 1.04,
+        "pitch": 1.04,
+        "voice": 0
+      }
+    },
+    "renato": {
+      "name": "Renato Luz",
+      "role": "Buzo de la Polícia Marítima",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    },
+    "lurdes": {
+      "name": "Lurdes",
+      "role": "Dueña del café del muelle",
+      "register": "vous",
+      "voice": {
+        "rate": 0.98,
+        "pitch": 0.96,
+        "voice": 0
+      }
+    },
+    "alvaro": {
+      "name": "Álvaro Reis",
+      "role": "Antiguo contable de la Leiloeira",
+      "register": "vous",
+      "voice": {
+        "rate": 0.98,
+        "pitch": 0.92,
+        "voice": 1
+      }
+    },
+    "helder": {
+      "name": "Hélder Pinto",
+      "role": "Encargado del muelle",
+      "register": "vous",
+      "voice": {
+        "rate": 1.06,
+        "pitch": 0.84,
+        "voice": 1
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Escritório Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Lunes, 9:20. Marta Falé no se sienta. Habla deprisa, como quien ha ensayado en el metro.",
+      "chapter": {
+        "title": "Dia 1 · Segunda-feira",
+        "text": "Un hombre que no transportó nada."
+      },
+      "lines": [
+        {
+          "who": "marta",
+          "fr": "O meu pai conduziu durante trinta anos. Nunca adormeceu ao volante. Nem uma multa tinha."
+        },
+        {
+          "who": "marta",
+          "fr": "Em outubro fez uma viagem a Antuérpia. Pagaram-lhe o dobro do normal e ele não perguntou porquê."
+        },
+        {
+          "who": "marta",
+          "fr": "No domingo da semana passada disse-me: «Se me perguntarem, não transportei nada.» Dois dias depois estava no fundo da doca."
+        },
+        {
+          "who": "amelia",
+          "fr": "De onde saiu essa carga?"
+        },
+        {
+          "who": "marta",
+          "fr": "De um armazém aqui em Marvila. O catorze."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que o Jorge podia ser incómodo para alguém?",
+        "answer": "Porque transportou os azulejos antes do incêndio",
+        "options": [
+          "Porque transportou os azulejos antes do incêndio",
+          "Porque se recusou a fazer a viagem a Antuérpia",
+          "Porque adormecia muitas vezes ao volante"
+        ],
+        "hint": "Amélia ya conoce ese almacén.",
+        "explain": "En el almacén 14 ardieron imitaciones; lo auténtico había salido antes en dos camiones. Jorge conducía uno de ellos. Era testigo, aunque quizá no lo supiera.",
+        "onFail": "Amélia saca una carpeta con los bordes chamuscados y la deja caer sobre la mesa.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "viagem",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Doca 9, Marvila",
+      "kind": "dialogue",
+      "art": "lx-doca",
+      "intro": "Han sacado el camión con una grúa. Todavía gotea. Renato Luz, el buzo que bajó a buscarlo, se frota las manos aunque no hace frío.",
+      "lines": [
+        {
+          "who": "renato",
+          "fr": "Li o resumo que saiu nos jornais. Não é o relatório que eu escrevi."
+        },
+        {
+          "who": "renato",
+          "fr": "No meu havia uma linha a mais. Alguém a achou desnecessária."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Em que lugar estava o corpo?",
+          "answer": "No do passageiro, com o cinto posto. Era essa a linha.",
+          "clue": "cinto"
+        },
+        {
+          "ask": "O travão estava avariado?",
+          "answer": "Não. Foi solto à mão. Um camião parado não se atira à água sozinho.",
+          "clue": "travao"
+        },
+        {
+          "ask": "Encontraram os óculos dele?",
+          "answer": "Não. Procurámos bem, porque a filha insistiu muito."
+        },
+        {
+          "ask": "Havia documentos na cabina?",
+          "answer": "Uma pasta fechada. Fechada e vazia, o que é curioso.",
+          "clue": "pasta"
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa el razonamiento del buzo.",
+        "sentence": "Se o Jorge ___ a conduzir, teríamos encontrado o corpo no outro banco.",
+        "answer": "estivesse",
+        "tr": "Si Jorge hubiera estado conduciendo, habríamos encontrado el cuerpo en el otro asiento.",
+        "hint": "Hipótesis que los hechos descartan.",
+        "explain": "Se + imperfeito do conjuntivo (estivesse) para lo irreal; en la principal, condicional composto («teríamos encontrado»).",
+        "onFail": "Renato señala el asiento del conductor, vacío: «Se estivesse. Mas não estava».",
+        "tags": [
+          "condicional",
+          "conjuntivo"
+        ],
+        "options": [
+          "estivesse",
+          "estiver",
+          "esteja",
+          "estaria"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "cinto",
+            "x": 58,
+            "y": 38,
+            "w": 14,
+            "h": 34,
+            "word": [
+              "o cinto de segurança",
+              "el cinturón de seguridad"
+            ],
+            "acts": [
+              {
+                "v": "Puxar",
+                "es": "Tirar",
+                "fr": "É o do passageiro. Foi cortado pelos mergulhadores: ainda estava preso.",
+                "tr": "Es el del pasajero. Lo cortaron los buzos: todavía estaba abrochado.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "travao",
+            "x": 38,
+            "y": 58,
+            "w": 14,
+            "h": 14,
+            "word": [
+              "o travão de mão",
+              "el freno de mano"
+            ],
+            "acts": [
+              {
+                "v": "Experimentar",
+                "es": "Probar",
+                "fr": "Funciona perfeitamente. Está em baixo.",
+                "tr": "Funciona perfectamente. Está bajado.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "volante",
+            "x": 8,
+            "y": 36,
+            "w": 34,
+            "h": 26,
+            "word": [
+              "o volante",
+              "el volante"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Na ranhura do cartão de condutor não há nada.",
+                "tr": "En la ranura de la tarjeta del conductor no hay nada."
+              }
+            ]
+          },
+          {
+            "id": "pasta",
+            "x": 60,
+            "y": 74,
+            "w": 30,
+            "h": 16,
+            "word": [
+              "a pasta",
+              "la carpeta"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Vazia. Nem um papel molhado.",
+                "tr": "Vacía. Ni un papel mojado."
+              }
+            ]
+          },
+          {
+            "id": "foto",
+            "x": 42,
+            "y": 8,
+            "w": 16,
+            "h": 14,
+            "word": [
+              "a fotografia",
+              "la fotografía"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "A Marta, no dia em que acabou o curso. A água não a estragou.",
+                "tr": "Marta, el día en que terminó la carrera. El agua no la ha estropeado."
+              }
+            ]
+          },
+          {
+            "id": "termo",
+            "x": 24,
+            "y": 76,
+            "w": 14,
+            "h": 18,
+            "word": [
+              "o termo",
+              "el termo"
+            ],
+            "acts": [
+              {
+                "v": "Abanar",
+                "es": "Agitar",
+                "fr": "Cheio. Não chegou a beber o café.",
+                "tr": "Lleno. No llegó a beberse el café."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "El aparato que registra la conducción aguantó el agua. Marta tenía derecho a una copia y la ha pedido por escrito, tres veces.",
+      "doc": {
+        "type": "Registo do tacógrafo, terça-feira",
+        "text": "03 h 04: motor ligado\n03 h 08: veículo em movimento\n03 h 12: fim do registo\nVelocidade máxima: 11 km/h\nCartão de condutor: nenhum"
+      },
+      "gate": {
+        "type": "choice",
+        "prompt": "O que é estranho neste registo?",
+        "answer": "Que o camião tenha andado sem cartão de condutor",
+        "options": [
+          "Que o camião tenha andado sem cartão de condutor",
+          "Que o camião fosse demasiado depressa na doca",
+          "Que o motor estivesse desligado desde a véspera"
+        ],
+        "hint": "¿Qué hace un profesional antes de arrancar?",
+        "explain": "Un camionero inserta su tarjeta antes de mover el camión, casi sin pensarlo. Quien condujo aquellos cuatro minutos no la tenía, o no quería dejar rastro.",
+        "onFail": "Marta saca de la cartera la tarjeta de su padre: «Estava em casa, na gaveta».",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "tacografo",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Café do cais",
+      "kind": "dialogue",
+      "art": "lx-cafe",
+      "intro": "El café abre a las cinco para los estibadores. En el perchero hay una chaqueta vaquera que nadie ha reclamado.",
+      "lines": [
+        {
+          "who": "lurdes",
+          "fr": "Na segunda ficou cá até tarde. Fechei a caixa e ele ainda ali estava, a olhar para a porta."
+        },
+        {
+          "who": "lurdes",
+          "fr": "Mostrou-me os óculos novos. Tinha-os comprado para a viagem."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale quién vino a buscar a Jorge aquella noche.",
+        "tiles": [
+          "Quem",
+          "veio",
+          "buscar",
+          "o",
+          "Jorge",
+          "nessa",
+          "noite",
+          "?",
+          "Quando",
+          "Porque"
+        ],
+        "answer": "Quem veio buscar o Jorge nessa noite?",
+        "reply": {
+          "who": "lurdes",
+          "fr": "O Hélder, o encarregado do cais. Disse-lhe: «Anda, que ele quer falar contigo.» O Jorge saiu tão depressa que deixou aqui o casaco, com os óculos no bolso. E ele sem óculos não via um palmo."
+        },
+        "wrong": [
+          {
+            "match": "Quando veio buscar o Jorge nessa noite?",
+            "fr": "Eu não fui buscar ninguém. Eu estava aqui, atrás do balcão."
+          },
+          {
+            "match": "Porque veio buscar o Jorge nessa noite?",
+            "fr": "Eu? Eu nem saí do café. Quem veio foi outra pessoa."
+          }
+        ],
+        "hint": "Quieres el nombre de una persona.",
+        "explain": "«Quem veio buscar…?»: Lurdes te da un nombre y, de paso, las gafas. Si Jorge no veía sin ellas, no pudo conducir después.",
+        "onFail": "Lurdes mira la chaqueta. Repites la pregunta empezando por «Quem».",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "oculos",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Café do cais",
+      "kind": "document",
+      "art": "lx-cafe",
+      "intro": "En el bolsillo interior de la chaqueta, con las gafas, hay una hoja doblada en ocho.",
+      "doc": {
+        "type": "Guia internacional de transporte (cópia)",
+        "text": "Remetente: Leiloeira Avelar, Lisboa\nTelefone: extensão 0147\nDestinatário: Tejo Atlântico, Lda., porto franco de Antuérpia\nTelefone: extensão 0147\nCarga: 212 caixotes\nÀ mão: «Liguei para o comprador e atendeu a Leiloeira. Vendem a si próprios. Porquê?»"
+      },
+      "gate": {
+        "type": "choice",
+        "prompt": "O que tinha percebido o Jorge?",
+        "answer": "Que o vendedor e o comprador eram a mesma pessoa",
+        "options": [
+          "Que o vendedor e o comprador eram a mesma pessoa",
+          "Que os azulejos eram falsos",
+          "Que lhe tinham pago menos dinheiro do que o combinado"
+        ],
+        "hint": "Compara los dos teléfonos y lee lo que escribió a mano.",
+        "explain": "Remitente y destinatario tienen el mismo número. Jorge, que solo quería llamar para avisar de un retraso, descubrió que alguien se compraba a sí mismo.",
+        "onFail": "Marta pasa el dedo por la letra de su padre: «A si próprios».",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "tejo",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "A tua casa, 23 h 50",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "Amélia ha llamado a un hombre que le debe un favor. Fue contable de la Leiloeira y ahora vive en otra ciudad, con otro número.",
+      "voicemail": {
+        "who": "alvaro",
+        "time": "Segunda-feira, 23 h 41",
+        "fr": "Boa noite. Fala Álvaro Reis, fui contabilista da Leiloeira Avelar. Vou explicar-lhe depressa, porque não gosto de telefones. Imagine que alguém tem dinheiro que não pode mostrar. Com esse dinheiro, compra em leilão um lote que já era seu. A leiloeira passa-lhe a fatura e o dinheiro volta ao dono, limpo. O que lhes interessa não são os azulejos, é a fatura. Se descobrirem quem está por trás da Tejo Atlântico, descobrem tudo.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "O que lhes interessa não são os azulejos, é a ___.",
+        "answer": "fatura",
+        "tr": "Lo que les interesa no son los azulejos, es la factura.",
+        "hint": "El papel que justifica un pago.",
+        "explain": "Blanqueo: compras tu propio lote con dinero sucio y el dinero vuelve a ti convertido en una venta legal, con factura. Los azulejos casi sobran.",
+        "onFail": "Vuelves a ponerlo: «O que lhes interessa é a fatura».",
+        "tags": [
+          "escuta"
+        ],
+        "accept": [
+          "factura"
+        ],
+        "clue": "fatura",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Hélder Pinto ha declarado por escrito, con abogado y sin faltas. El portón del muelle, en cambio, no tiene abogado.",
+      "chapter": {
+        "title": "Dia 2 · Terça-feira",
+        "text": "Entran dos, sale uno."
+      },
+      "doc": {
+        "type": "Declaração de Hélder Pinto",
+        "text": "Na segunda-feira acabei o turno às oito da noite. Jantei em casa e deitei-me cedo. Só voltei ao cais às sete da manhã, quando a polícia já lá estava. Lamento muito o que aconteceu ao Jorge."
+      },
+      "doc2": {
+        "type": "Registo do portão, doca 9",
+        "text": "seg. 20:04 H. Pinto (saída)\nter. 02:49 H. Pinto (entrada, com um passageiro)\nter. 03:27 H. Pinto (saída, sem passageiros)"
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de Hélder desmiente el registro del portón?",
+        "answer": "Só voltei ao cais às sete da manhã, quando a polícia já lá estava.",
+        "hint": "Busca su nombre en la madrugada del martes.",
+        "explain": "Entró a las 2:49 con un pasajero y salió a las 3:27. El camión cayó a las 3:12. Y nadie registró la salida del pasajero.",
+        "onFail": "Amélia cuenta con los dedos: entran dos, sale uno.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "portao",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Marta quiere quedarse a mirar. Amélia le da la tiza.",
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem ia ao volante?",
+            "options": [
+              "O Jorge, sem óculos",
+              "O Hélder",
+              "Ninguém: foi um acidente"
+            ],
+            "answer": "O Hélder"
+          },
+          {
+            "label": "O que tinha descoberto o Jorge?",
+            "options": [
+              "Que a Leiloeira comprava os seus próprios lotes",
+              "Que o camião tinha um defeito",
+              "Que o iam despedir"
+            ],
+            "answer": "Que a Leiloeira comprava os seus próprios lotes"
+          },
+          {
+            "label": "Onde ia sentado o Jorge?",
+            "options": [
+              "Na caixa do camião",
+              "No lugar do condutor",
+              "No lugar do passageiro"
+            ],
+            "answer": "No lugar do passageiro"
+          },
+          {
+            "label": "Para que serve a Tejo Atlântico?",
+            "options": [
+              "Para lavar dinheiro",
+              "Para restaurar azulejos",
+              "Para alugar camiões"
+            ],
+            "answer": "Para lavar dinheiro"
+          }
+        ],
+        "hint": "El buzo, el portón y el contable: cada uno te ha dado una casilla.",
+        "explain": "Hélder recogió a Jorge en el café, entró con él en el muelle, llevó el camión hasta el borde y saltó antes de que cayera. Jorge había hecho una llamada de más.",
+        "onFail": "Marta borra una casilla ella misma y aprieta la tiza hasta partirla.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8p"
+      }
+    },
+    {
+      "id": "s8p",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«O resumo oficial diz que ele adormeceu ao volante. Desmonta-mo», pide Amélia.",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "O Jorge Falé não conduzia o camião quando este caiu à doca.",
+        "answer": [
+          "cinto",
+          "oculos"
+        ],
+        "options": [
+          "cinto",
+          "oculos",
+          "travao",
+          "tejo",
+          "pasta",
+          "fatura"
+        ],
+        "hint": "Una pista dice dónde estaba; la otra, por qué no habría podido conducir.",
+        "explain": "Estaba atado en el asiento del pasajero y sus gafas se habían quedado en el café. El freno y la carpeta hacen sospechar, pero no dicen quién conducía.",
+        "onFail": "Marta aparta la ficha del dinero: «Isso explica porquê. Eu quero saber onde ele estava».",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Doca 9, Marvila",
+      "kind": "dialogue",
+      "art": "lx-doca",
+      "intro": "Hélder fuma de espaldas al agua. Cuando le enseñas el registro del portón, apaga el cigarrillo sin haberlo terminado.",
+      "chapter": {
+        "title": "Dia 3 · Quarta-feira",
+        "text": "Servicios de limpieza."
+      },
+      "lines": [
+        {
+          "who": "helder",
+          "fr": "Já disse tudo o que tinha a dizer. Está assinado."
+        },
+        {
+          "who": "helder",
+          "fr": "Ninguém gosta de ver um camião no fundo da doca. Muito menos quem lá trabalha."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale quién le mandó ir a buscar a Jorge.",
+        "tiles": [
+          "Quem",
+          "o",
+          "mandou",
+          "ir",
+          "buscar",
+          "o",
+          "Jorge",
+          "ao",
+          "café",
+          "?",
+          "Quando",
+          "Porque"
+        ],
+        "answer": "Quem o mandou ir buscar o Jorge ao café?",
+        "reply": {
+          "who": "helder",
+          "fr": "… O Vidal, o antigo chefe de segurança da Leiloeira. Telefonou-me da prisão. Disse que era só para o assustar. Depois pagaram-me três mil euros por «serviços de limpeza», em nome da Tejo Atlântico. Limpeza. Está a ver?"
+        },
+        "wrong": [
+          {
+            "match": "Quando o mandou ir buscar o Jorge ao café?",
+            "fr": "Mandou quem? Fale claro, que eu tenho de trabalhar."
+          },
+          {
+            "match": "Porque o mandou ir buscar o Jorge ao café?",
+            "fr": "Porque é que quem me mandou? Não disse nenhum nome."
+          }
+        ],
+        "hint": "No preguntes si alguien lo mandó: pregunta quién.",
+        "explain": "«Quem o mandou…?» da por hecho que obedecía órdenes. Le ofreces no ser el único culpable, y lo acepta.",
+        "onFail": "Hélder mira el agua. Repites la pregunta empezando por «Quem».",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "pagamento",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe irá a la fiscalía. Amélia quiere que la primera frase ya discuta con el resumen oficial.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla del informe.",
+        "tiles": [
+          "Embora o resumo oficial fale de um acidente,",
+          "Jorge Falé ia no lugar do passageiro, com o cinto posto,",
+          "quando o camião caiu à doca.",
+          "Quem conduziu o veículo foi pago",
+          "pela empresa que comprava os azulejos em Antuérpia."
+        ],
+        "answer": "Embora o resumo oficial fale de um acidente, Jorge Falé ia no lugar do passageiro, com o cinto posto, quando o camião caiu à doca. Quem conduziu o veículo foi pago pela empresa que comprava os azulejos em Antuérpia.",
+        "hint": "«Embora» abre con lo que vas a desmentir.",
+        "explain": "Concesión (embora + conjuntivo), hecho y, en la segunda frase, el dinero. La pasiva «foi pago» deja para el final a quien paga.",
+        "onFail": "Amélia pone la primera tira arriba: «Começa pelo que eles dizem. Depois diz-lhes que não».",
+        "tags": [
+          "conectores",
+          "passiva"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Falta la frase del dinero. En pasiva, porque importa la cantidad.",
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa la frase del informe.",
+        "sentence": "Os três mil euros ___ pagos pela Tejo Atlântico.",
+        "answer": "foram",
+        "tr": "Los tres mil euros fueron pagados por Tejo Atlântico.",
+        "hint": "Voz pasiva en pasado; mira el número del sujeto.",
+        "explain": "Pasiva con «ser»: foram pagos, en plural, porque el sujeto es «os três mil euros».",
+        "onFail": "Amélia subraya la «s» de «euros».",
+        "tags": [
+          "passiva"
+        ],
+        "options": [
+          "foram",
+          "foi",
+          "houveram",
+          "tinham"
+        ],
+        "kicker": "Redacción",
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Escritório Valadares, 20 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Marta leerá el informe antes de que salga. Decide qué entra.",
+      "headline": {
+        "answer": "Jorge Falé não ia ao volante do camião",
+        "tiles": [
+          "Jorge",
+          "Falé",
+          "não",
+          "ia",
+          "ao",
+          "volante",
+          "do",
+          "camião"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "O corpo foi encontrado no lugar do passageiro, com o cinto posto.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Hélder Pinto entrou no cais às 2 h 49 com um passageiro e saiu sozinho.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "A Tejo Atlântico pagou três mil euros a Hélder Pinto.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Jorge Falé recebeu o dobro do normal pela viagem e não perguntou porquê.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "Rodrigo Avelar esteve na doca nessa madrugada.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "O vendedor e o comprador dos azulejos têm o mesmo telefone.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "viagem": {
+      "fr": "O Jorge conduziu um dos camiões que saíram do armazém 14 antes do incêndio.",
+      "es": "Jorge condujo uno de los camiones que salieron del almacén 14 antes del incendio."
+    },
+    "cinto": {
+      "fr": "O corpo estava no lugar do passageiro, com o cinto posto.",
+      "es": "El cuerpo estaba en el asiento del pasajero, con el cinturón puesto."
+    },
+    "travao": {
+      "fr": "O travão de mão foi solto; não estava avariado.",
+      "es": "Soltaron el freno de mano; no estaba averiado."
+    },
+    "pasta": {
+      "fr": "A pasta dos documentos estava fechada e vazia.",
+      "es": "La carpeta de los documentos estaba cerrada y vacía."
+    },
+    "tacografo": {
+      "fr": "O camião andou quatro minutos, a 11 km/h, sem cartão de condutor.",
+      "es": "El camión se movió cuatro minutos, a 11 km/h, sin tarjeta de conductor."
+    },
+    "oculos": {
+      "fr": "Os óculos do Jorge ficaram no casaco, no café. Sem eles, não conduzia.",
+      "es": "Las gafas de Jorge se quedaron en la chaqueta, en el café. Sin ellas no conducía."
+    },
+    "tejo": {
+      "fr": "Quem vende e quem compra os azulejos tem o mesmo telefone.",
+      "es": "Quien vende y quien compra los azulejos tienen el mismo teléfono."
+    },
+    "fatura": {
+      "fr": "O dinheiro sujo entra no leilão e sai com fatura.",
+      "es": "El dinero sucio entra en la subasta y sale con factura."
+    },
+    "portao": {
+      "fr": "O Hélder entrou no cais às 2 h 49 com um passageiro.",
+      "es": "Hélder entró en el muelle a las 2:49 con un pasajero."
+    },
+    "pagamento": {
+      "fr": "A Tejo Atlântico pagou três mil euros ao Hélder.",
+      "es": "Tejo Atlântico pagó tres mil euros a Hélder."
+    }
+  },
+  "ending": {
+    "base": "Hélder Pinto firma una segunda declaración, esta vez sin abogado. A Paulo Vidal le retiran el teléfono y el permiso de visitas. Rodrigo Avelar, director de la Leiloeira, manda una corona de flores al funeral de Jorge; Marta la devuelve con portes debidos. En la pizarra solo queda una pregunta: ¿quién está detrás de Tejo Atlântico?",
+    "discreet": "No escribiste cuánto cobró Jorge por el viaje. Marta ingresa ese dinero, entero, en la cuenta de la viuda del vigilante del almacén.",
+    "indiscreet": "La prensa titula con el dinero que cobró Jorge. En el café del muelle, alguien descuelga su chaqueta del perchero y la deja en la calle.",
+    "rumour": "Situaste a Rodrigo Avelar en el muelle sin pruebas. Presenta setenta invitados que cenaron con él esa noche, y tu informe pierde crédito.",
+    "ifClue": {
+      "pasta": "Los documentos de la carpeta aparecen en casa de Hélder, dentro del horno. No llegó a encenderlo."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o camião",
+        "el camión"
+      ],
+      [
+        "a doca",
+        "la dársena, el muelle"
+      ],
+      [
+        "o cais",
+        "el muelle"
+      ],
+      [
+        "o condutor",
+        "el conductor"
+      ],
+      [
+        "conduzir",
+        "conducir"
+      ],
+      [
+        "o volante",
+        "el volante"
+      ],
+      [
+        "o cinto de segurança",
+        "el cinturón de seguridad"
+      ],
+      [
+        "o travão",
+        "el freno"
+      ],
+      [
+        "soltar",
+        "soltar"
+      ],
+      [
+        "os óculos",
+        "las gafas"
+      ],
+      [
+        "o encarregado",
+        "el encargado"
+      ],
+      [
+        "a fatura",
+        "la factura"
+      ],
+      [
+        "lavar dinheiro",
+        "blanquear dinero"
+      ],
+      [
+        "o mergulhador",
+        "el buzo"
+      ],
+      [
+        "a carga",
+        "la carga"
+      ],
+      [
+        "o portão",
+        "el portón"
+      ],
+      [
+        "assustar",
+        "asustar"
+      ],
+      [
+        "o resumo",
+        "el resumen"
+      ]
+    ],
+    "tutoiement": [
+      "marta"
+    ]
+  },
+  "glossary": [
+    [
+      "atira",
+      "lanza",
+      "atirar"
+    ],
+    [
+      "solto",
+      "soltado",
+      "soltar"
+    ],
+    [
+      "adormeceu",
+      "se quedó dormido",
+      "adormecer"
+    ],
+    [
+      "andou",
+      "se movió",
+      "andar"
+    ],
+    [
+      "percebido",
+      "comprendido",
+      "perceber"
+    ],
+    [
+      "atendeu",
+      "contestó",
+      "atender"
+    ],
+    [
+      "desmonta-mo",
+      "desmóntamelo",
+      "desmontar"
+    ],
+    [
+      "descobrirem",
+      "descubren",
+      "descobrir"
+    ],
+    [
+      "perguntarem",
+      "preguntan",
+      "perguntar"
+    ],
+    [
+      "um palmo",
+      "un palmo",
+      "palmo"
+    ]
+  ]
+}

@@ -1,0 +1,1051 @@
+{
+  "id": "pt-b1-perito",
+  "lang": "pt",
+  "level": "B1",
+  "district": "belem",
+  "role": "detective",
+  "title": "O perito",
+  "premise": "Rute Vale murió intoxicada en el taller donde trabajaba. La policía habla de accidente y el domingo, en un palacio de Belém, su jefe recibirá una medalla. Anselmo Sequeira ha firmado durante cuarenta años lo que es auténtico y lo que no. Rafael, el hermano de Rute, no puede pagar al despacho. Amélia le pide a cambio que le cuente cómo era ella.",
+  "grammarTags": [
+    "mais-que-perfeito",
+    "conjuntivo",
+    "perguntas",
+    "discurso-indireto"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s12",
+    "s13"
+  ],
+  "labels": {
+    "kicker": "Escritório Valadares, relatório para a Polícia Judiciária",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora del Escritório Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "rafael": {
+      "name": "Rafael Vale",
+      "role": "Hermano de Rute",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.98,
+        "voice": 1
+      }
+    },
+    "vera": {
+      "name": "Vera Nogueira",
+      "role": "Inspectora de la Polícia Judiciária",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.94,
+        "voice": 0
+      }
+    },
+    "celso": {
+      "name": "Celso",
+      "role": "Camarero en Belém",
+      "register": "vous",
+      "voice": {
+        "rate": 1.14,
+        "pitch": 1.04,
+        "voice": 1
+      }
+    },
+    "sequeira": {
+      "name": "Anselmo Sequeira",
+      "role": "Restaurador y perito",
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.86,
+        "voice": 1
+      }
+    },
+    "voz": {
+      "name": "Voz desconocida",
+      "role": "Un señor muy educado",
+      "register": "vous",
+      "voice": {
+        "rate": 0.82,
+        "pitch": 0.8,
+        "voice": 1
+      }
+    },
+    "ivone": {
+      "name": "Dona Ivone Paiva",
+      "role": "Dueña de un retrato copiado",
+      "register": "vous",
+      "voice": {
+        "rate": 0.84,
+        "pitch": 1.08,
+        "voice": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Escritório Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Jueves, 9:00. Rafael Vale es enfermero y viene del turno de noche. Trae un inhalador azul en una bolsa de plástico.",
+      "chapter": {
+        "title": "Dia 1 · Quinta-feira",
+        "text": "Tres días para una medalla."
+      },
+      "lines": [
+        {
+          "who": "rafael",
+          "fr": "A minha irmã tinha asma desde os quatro anos. Nunca trabalhava com a janela fechada. Nem em janeiro."
+        },
+        {
+          "who": "rafael",
+          "fr": "A polícia diz que foi um descuido. O professor chorou no funeral. Chorou mais do que eu."
+        },
+        {
+          "who": "rafael",
+          "fr": "E no domingo vão dar-lhe uma medalha."
+        },
+        {
+          "who": "amelia",
+          "fr": "No domingo. Então temos três dias."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que o Rafael não acredita no acidente?",
+        "answer": "Porque a Rute tinha asma e abria sempre a janela",
+        "options": [
+          "Porque a Rute tinha asma e abria sempre a janela",
+          "Porque a Rute nunca trabalhava depois das dez",
+          "Porque a Rute queria mudar de cidade e de trabalho"
+        ],
+        "hint": "Mira lo que trae en la bolsa.",
+        "explain": "Una persona con asma no trabaja con barniz y la ventana cerrada. Rafael conoce la costumbre; ahora hay que probar que esa noche alguien la cambió.",
+        "onFail": "Rafael pone el inhalador en tu mano: «Asma. Desde os quatro anos».",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "asma",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Restauros Sequeira",
+      "kind": "dialogue",
+      "art": "lx-oficina-rute",
+      "intro": "El taller sigue precintado. La inspectora Nogueira os deja pasar porque, según dice, ella también quiere mirar otra vez.",
+      "lines": [
+        {
+          "who": "vera",
+          "fr": "Oficialmente, foi um acidente. Oficialmente, eu estou a almoçar."
+        },
+        {
+          "who": "vera",
+          "fr": "Perguntem depressa."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "A janela abria?",
+          "answer": "Abria, mas não naquela noite. Havia uma cunha de madeira do lado de fora. Ninguém a tinha visto.",
+          "clue": "cunha"
+        },
+        {
+          "ask": "O extrator estava avariado?",
+          "answer": "Não. Foi desligado às onze e quarenta e dois. O aparelho guarda a hora.",
+          "clue": "extrator"
+        },
+        {
+          "ask": "Quem tinha chave da oficina?",
+          "answer": "A Rute e o professor. Mais ninguém.",
+          "clue": "chaves"
+        },
+        {
+          "ask": "Onde estava o professor?",
+          "answer": "Num jantar em Belém, com os amigos do museu. Diz que depois foi para casa."
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa tus notas.",
+        "sentence": "Quando o professor chegou, de manhã, a Rute já ___ morrido.",
+        "answer": "tinha",
+        "tr": "Cuando llegó el profesor, por la mañana, Rute ya había muerto.",
+        "hint": "Una acción pasada anterior a otra pasada.",
+        "explain": "Primero murió, después llegó él: mais-que-perfeito, «tinha morrido». El «já» ayuda a verlo.",
+        "onFail": "La inspectora dibuja dos rayas en su libreta: la noche y la mañana.",
+        "tags": [
+          "mais-que-perfeito",
+          "cronologia"
+        ],
+        "options": [
+          "tinha",
+          "tem",
+          "teve",
+          "tenha"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "janela",
+            "x": 8,
+            "y": 10,
+            "w": 34,
+            "h": 38,
+            "word": [
+              "a janela",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "Empurrar",
+                "es": "Empujar",
+                "fr": "Não abre. Do lado de fora, há uma cunha de madeira nova.",
+                "tr": "No se abre. Por fuera hay una cuña de madera nueva.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "extrator",
+            "x": 60,
+            "y": 6,
+            "w": 26,
+            "h": 16,
+            "word": [
+              "o extrator",
+              "el extractor"
+            ],
+            "acts": [
+              {
+                "v": "Examinar",
+                "es": "Examinar",
+                "fr": "Funciona. O botão está em «desligado».",
+                "tr": "Funciona. El botón está en «apagado».",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "cavalete",
+            "x": 44,
+            "y": 26,
+            "w": 34,
+            "h": 40,
+            "word": [
+              "o cavalete",
+              "el caballete"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Um quadro por acabar: um rio, um barco e, no céu, nada. Ainda faltava a andorinha.",
+                "tr": "Un cuadro sin terminar: un río, un barco y, en el cielo, nada. Aún faltaba la golondrina."
+              }
+            ]
+          },
+          {
+            "id": "frascos",
+            "x": 4,
+            "y": 56,
+            "w": 30,
+            "h": 18,
+            "word": [
+              "os frascos",
+              "los frascos"
+            ],
+            "acts": [
+              {
+                "v": "Cheirar",
+                "es": "Oler",
+                "fr": "Verniz. Um dos frascos está tombado e vazio.",
+                "tr": "Barniz. Uno de los frascos está volcado y vacío."
+              }
+            ]
+          },
+          {
+            "id": "banco",
+            "x": 38,
+            "y": 68,
+            "w": 24,
+            "h": 26,
+            "word": [
+              "o banco",
+              "el taburete"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Há um casaco de lã nas costas. A Rute não tinha pensado em ficar muito tempo.",
+                "tr": "Hay una chaqueta de lana en el respaldo. Rute no pensaba quedarse mucho."
+              }
+            ]
+          },
+          {
+            "id": "gaveta",
+            "x": 68,
+            "y": 60,
+            "w": 28,
+            "h": 18,
+            "word": [
+              "a gaveta",
+              "el cajón"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Selos de correio e um envelope grande a menos. A Rute mandou alguma coisa a alguém.",
+                "tr": "Sellos de correos y falta un sobre grande. Rute le mandó algo a alguien."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Rafael vuelve por la tarde sin aliento. Al llegar a casa ha encontrado un sobre en el buzón. Rute lo echó al correo el martes, unas horas antes de morir.",
+      "doc": {
+        "type": "Caderno da Rute Vale",
+        "text": "N.º 12: Nossa Senhora do Rio, da capela de São Gens\nN.º 19: Paisagem do Douro, da família Antunes\nN.º 23: Beatriz Paiva, da dona Ivone\nO professor dizia que eram encomendas e que os donos queriam uma cópia. Mas hoje vi o n.º 23 num catálogo, vendido como verdadeiro. Os donos ficam com as minhas cópias e não sabem.\nSe me acontecer alguma coisa, procurem as andorinhas."
+      },
+      "gate": {
+        "type": "choice",
+        "prompt": "O que tinha descoberto a Rute?",
+        "answer": "Que as suas cópias ficavam no lugar dos quadros verdadeiros",
+        "options": [
+          "Que as suas cópias ficavam no lugar dos quadros verdadeiros",
+          "Que o professor estragava os quadros que devia limpar",
+          "Que outra pessoa copiava os quadros que ela pintava"
+        ],
+        "hint": "¿Qué recibían los dueños al final?",
+        "explain": "Le decían que eran encargos. Al ver el retrato en el catálogo entendió que los originales se vendían y que a los dueños les devolvían sus copias.",
+        "onFail": "Rafael lee la última línea en voz alta y no puede terminarla.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "lista",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Um restaurante em Belém",
+      "kind": "dialogue",
+      "art": "lx-hotel-bar",
+      "intro": "El comedor está cerrado, pero la barra no. Celso seca copas y habla sin que le preguntes, hasta que le preguntas.",
+      "chapter": {
+        "title": "Dia 2 · Sexta-feira",
+        "text": "La hora del postre."
+      },
+      "lines": [
+        {
+          "who": "celso",
+          "fr": "O professor? Um cavalheiro. Vem cá sempre com os senhores do museu."
+        },
+        {
+          "who": "celso",
+          "fr": "Na terça eram sete à mesa. Falaram da medalha a noite inteira."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale a qué hora se fue el profesor Sequeira.",
+        "tiles": [
+          "A",
+          "que",
+          "horas",
+          "saiu",
+          "o",
+          "professor",
+          "Sequeira",
+          "?",
+          "Com",
+          "quem"
+        ],
+        "answer": "A que horas saiu o professor Sequeira?",
+        "reply": {
+          "who": "celso",
+          "fr": "Às onze menos dez. Lembro-me bem, porque não quis sobremesa e pediu um táxi com muita pressa. Os outros ficaram até à meia-noite."
+        },
+        "wrong": [
+          {
+            "match": "Com quem saiu o professor Sequeira?",
+            "fr": "Saiu sozinho. Os amigos ficaram para o café."
+          }
+        ],
+        "hint": "«A que horas» + verbo.",
+        "explain": "«A que horas saiu…?» pide una hora concreta. Celso tiene un buen motivo para acordarse: nadie se marcha de allí sin postre.",
+        "onFail": "Celso cuelga una copa y espera. Señalas el reloj de la pared.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "saida",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "La inspectora ha dejado una copia de la declaración «olvidada» en la silla. Amélia conoce a alguien en la central de taxis.",
+      "doc": {
+        "type": "Declaração de Anselmo Sequeira",
+        "text": "Na terça-feira jantei em Belém com seis amigos. Saí antes da sobremesa porque estava cansado. Apanhei um táxi e fui diretamente para casa, na Estrela. Encontrei a pobre Rute na manhã seguinte, às oito."
+      },
+      "doc2": {
+        "type": "Recibo de táxi, terça-feira",
+        "text": "Recolha: Belém, 22 h 54\nDestino: Largo da Graça\nChegada: 23 h 21\nPago em dinheiro"
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase de la declaración desmiente el recibo del taxi?",
+        "answer": "Apanhei um táxi e fui diretamente para casa, na Estrela.",
+        "hint": "El taxi paró muy cerca del taller.",
+        "explain": "Dijo que se fue a casa, en Estrela. El taxi lo dejó en el Largo da Graça, a dos calles del taller, a las 23:21. Veintiún minutos después, alguien apagó el extractor.",
+        "onFail": "Amélia te acerca un plano: la Estrela está al oeste; la Graça, al este.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "taxi",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "A tua casa, 0 h 30",
+      "kind": "task",
+      "art": "lx-noite",
+      "intro": "Número oculto. Una voz de hombre mayor, lenta y amable, como la de un locutor antiguo.",
+      "voicemail": {
+        "who": "voz",
+        "time": "Sábado, 0 h 24",
+        "fr": "Boa noite. Não nos conhecemos. Sou amigo do professor Sequeira e de outras pessoas que gostam de coisas bonitas. A medalha de domingo é importante para muita gente. A rapariga teve um acidente, é muito triste. Deixem descansar os mortos. Os vivos é que precisam de cuidado, sobretudo os que trabalham em escritórios velhos, com tanta madeira. Durma bem.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "É melhor deixar descansar os ___.",
+        "answer": "mortos",
+        "tr": "Es mejor dejar descansar a los muertos.",
+        "hint": "Lo contrario de los vivos.",
+        "explain": "«Deixem descansar os mortos.» No grita ni insulta. La amenaza está en lo que sabe de ti.",
+        "onFail": "Vuelves a ponerlo. La voz no cambia de tono ni una sola vez.",
+        "tags": [
+          "escuta"
+        ],
+        "clue": "voz",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Sábado. Amélia ha escuchado el mensaje dos veces y ha comprado un extintor. Ahora borra la pizarra.",
+      "chapter": {
+        "title": "Dia 3 · Sábado",
+        "text": "Las horas, en orden."
+      },
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Onde estava o Sequeira às 23 h 30?",
+            "options": [
+              "Em casa",
+              "Perto da oficina",
+              "Num restaurante de Belém"
+            ],
+            "answer": "Perto da oficina"
+          },
+          {
+            "label": "Como morreu a Rute?",
+            "options": [
+              "Caiu da janela",
+              "Enganou-se no verniz",
+              "Alguém fechou a janela e desligou o extrator"
+            ],
+            "answer": "Alguém fechou a janela e desligou o extrator"
+          },
+          {
+            "label": "Porque é que ela era um perigo?",
+            "options": [
+              "Sabia para onde iam os originais",
+              "Queria a medalha",
+              "Pintava mal"
+            ],
+            "answer": "Sabia para onde iam os originais"
+          },
+          {
+            "label": "Quem ganhava com o silêncio dela?",
+            "options": [
+              "O irmão",
+              "O empregado do restaurante",
+              "Quem assinava os certificados"
+            ],
+            "answer": "Quem assinava os certificados"
+          }
+        ],
+        "hint": "Pon las horas en orden: la cena, el taxi, el extractor.",
+        "explain": "Sequeira sale de Belém a las 22:54, llega a Graça a las 23:21 y el extractor se apaga a las 23:42. Rute acababa de contar por teléfono lo que sabía.",
+        "onFail": "Amélia traza una línea recta entre Belém y Graça.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s7p"
+      }
+    },
+    {
+      "id": "s7p",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«O juiz vai dizer que foi um descuido», avisa Amélia.",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "A Rute não ficou fechada com os vapores por acidente: alguém o preparou.",
+        "answer": [
+          "cunha",
+          "extrator"
+        ],
+        "options": [
+          "cunha",
+          "extrator",
+          "saida",
+          "asma",
+          "voz",
+          "lista"
+        ],
+        "hint": "Busca dos cosas que alguien hizo con las manos aquella noche.",
+        "explain": "La cuña bloqueaba la ventana desde fuera, donde Rute no podía ponerla, y el extractor funcionaba hasta que alguien lo apagó a las 23:42. El asma hace raro el descuido, pero no prueba que hubiera otra persona.",
+        "onFail": "Amélia deja a un lado el inhalador: «Isso mostra como ela era. Eu quero o que lhe fizeram».",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Escritório Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "El plan de Amélia cabe en una servilleta. Dona Ivone ha prestado su cuadro, el falso.",
+      "lines": [
+        {
+          "who": "amelia",
+          "fr": "Amanhã, o professor vai explicar ao público como se reconhece uma obra autêntica."
+        },
+        {
+          "who": "amelia",
+          "fr": "Vamos levar-lhe o retrato da dona Ivone, o da andorinha. Ele próprio certificou que era o original."
+        },
+        {
+          "who": "amelia",
+          "fr": "E alguém lhe vai perguntar, com toda a educação, se o quadro é verdadeiro."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que a pergunta da Amélia é uma armadilha?",
+        "answer": "Porque as duas respostas possíveis comprometem o Sequeira",
+        "options": [
+          "Porque as duas respostas possíveis comprometem o Sequeira",
+          "Porque o Sequeira nunca viu aquele quadro nem o conhece",
+          "Porque a dona Ivone vai dizer que o quadro é verdadeiro"
+        ],
+        "hint": "Piensa qué pasa si dice «sí» y qué pasa si dice «no».",
+        "explain": "Si dice que es auténtico, miente delante de una sala entera, con una golondrina a la vista. Si dice que es una copia, reconoce que su certificado era falso.",
+        "onFail": "Amélia dibuja dos puertas en la servilleta y las tacha las dos.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Belém, junto ao rio",
+      "kind": "dialogue",
+      "art": "lx-belem-jardim",
+      "intro": "Domingo, 17:30. Falta media hora. Rafael camina de un lado a otro delante del palacio, con la chaqueta del funeral.",
+      "chapter": {
+        "title": "Dia 4 · Domingo",
+        "text": "La medalla."
+      },
+      "lines": [
+        {
+          "who": "rafael",
+          "fr": "E se eu não conseguir? E se me levantar e lhe disser tudo?"
+        },
+        {
+          "who": "rafael",
+          "fr": "A Rute dizia que eu falava sempre cedo de mais."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa el consejo que le das.",
+        "sentence": "É importante que o Rafael ___ calado até ao fim.",
+        "answer": "esteja",
+        "tr": "Es importante que Rafael esté callado hasta el final.",
+        "hint": "«É importante que» pide otro modo.",
+        "explain": "«É importante que» + presente do conjuntivo: esteja. Si Rafael grita antes de tiempo, Sequeira tendrá una excusa para marcharse.",
+        "onFail": "Rafael respira hondo: «Está bem. Até ao fim».",
+        "tags": [
+          "conjuntivo"
+        ],
+        "options": [
+          "esteja",
+          "está",
+          "estar",
+          "estava"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Palácio em Belém",
+      "kind": "dialogue",
+      "art": "lx-fundacao",
+      "intro": "Techos dorados y doscientas sillas. Sequeira, con la medalla ya en la solapa, señala el retrato que dona Ivone sostiene en las rodillas.",
+      "lines": [
+        {
+          "who": "sequeira",
+          "fr": "Um perito não vê quadros. Vê mentiras."
+        },
+        {
+          "who": "ivone",
+          "fr": "Senhor professor, este retrato é verdadeiro?"
+        },
+        {
+          "who": "sequeira",
+          "fr": "Minha senhora, limpei-o eu próprio em setembro. É autêntico, sem dúvida nenhuma."
+        },
+        {
+          "who": "ivone",
+          "fr": "Então explique-me a andorinha."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Es el momento. Pregúntale por qué certificó una copia.",
+        "tiles": [
+          "Porque",
+          "assinou",
+          "o",
+          "certificado",
+          "de",
+          "uma",
+          "cópia",
+          "?",
+          "Quando",
+          "Quem"
+        ],
+        "answer": "Porque assinou o certificado de uma cópia?",
+        "reply": {
+          "who": "sequeira",
+          "fr": "… Porque mo pediram. Vinte e três vezes. A rapariga pintava bem de mais e começou a fazer perguntas. Eu não lhe toquei. Eu só fechei uma janela."
+        },
+        "wrong": [
+          {
+            "match": "Quando assinou o certificado de uma cópia?",
+            "fr": "Assino centenas por ano. Não me lembro das datas."
+          },
+          {
+            "match": "Quem assinou o certificado de uma cópia?",
+            "fr": "Um perito, naturalmente. Quem havia de ser?"
+          }
+        ],
+        "hint": "Con «quando» puede no acordarse. Pide la causa.",
+        "explain": "«Porque assinou…?» da por hecho que firmó y que era una copia. En la sala no se oye nada. Rafael sigue callado, hasta el final.",
+        "onFail": "Un señor de la primera fila tose. Repites la pregunta más alto, con «porque».",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "confissao",
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Polícia Judiciária, 22 h",
+      "kind": "dialogue",
+      "art": "lx-gabinete",
+      "intro": "Una lámpara, tres vasos de agua. La inspectora te deja escuchar desde la puerta. Sequeira se ha quitado la medalla y no sabe dónde ponerla.",
+      "lines": [
+        {
+          "who": "sequeira",
+          "fr": "O selo da âncora não é meu. Mandavam-mo pelo correio, com a lista dos quadros."
+        },
+        {
+          "who": "sequeira",
+          "fr": "Nunca lhe vi a cara. Telefonava sempre à noite. Muito educado, muito calmo."
+        },
+        {
+          "who": "vera",
+          "fr": "E o nome?"
+        },
+        {
+          "who": "sequeira",
+          "fr": "Um dia perguntei-lho. Riu-se. Disse que os nomes se gastam."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Quem escolhia os quadros?",
+        "answer": "Um homem que o Sequeira só conhece pela voz",
+        "options": [
+          "Um homem que o Sequeira só conhece pela voz",
+          "A Rute Vale, a partir dos catálogos da Leiloeira",
+          "O próprio Sequeira, com os amigos do museu"
+        ],
+        "hint": "«Nunca lhe vi a cara.»",
+        "explain": "Sequeira copiaba y firmaba, pero no elegía. El sello del ancla y las listas llegaban por correo, y las órdenes, por teléfono. La misma voz educada de tu mensaje.",
+        "onFail": "La inspectora te mira: «Educado? Como a voz do seu telefone?».",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "ancora",
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Escritório Valadares, 23 h",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe irá a la inspectora Nogueira. Amélia pide horas, no adjetivos.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla del informe.",
+        "tiles": [
+          "Na noite em que a Rute morreu,",
+          "o professor Sequeira não foi para casa:",
+          "um táxi deixou-o na Graça às 23 h 21.",
+          "Vinte e um minutos depois,",
+          "alguém desligou o extrator da oficina."
+        ],
+        "answer": "Na noite em que a Rute morreu, o professor Sequeira não foi para casa: um táxi deixou-o na Graça às 23 h 21. Vinte e um minutos depois, alguém desligou o extrator da oficina.",
+        "hint": "Primero la noche; las horas, en orden.",
+        "explain": "El orden cronológico acusa solo: lo que dijo, dónde estaba y qué pasó veintiún minutos después.",
+        "onFail": "Amélia ordena las tiras por horas, como un horario de trenes.",
+        "tags": [
+          "conectores"
+        ],
+        "next": "s13"
+      }
+    },
+    {
+      "id": "s13",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "La confesión, en una sola línea.",
+      "doc": {
+        "type": "Os teus apontamentos",
+        "text": "Anselmo Sequeira: «Fechei a janela.»"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Pasa la frase a estilo indirecto.",
+        "sentence": "O Sequeira confessou que ___ a janela.",
+        "answer": "tinha fechado",
+        "tr": "Sequeira confesó que había cerrado la ventana.",
+        "hint": "Cerró la ventana antes de confesarlo.",
+        "explain": "«Confessou que» + hecho anterior: «fechei» pasa a «tinha fechado».",
+        "onFail": "Amélia lo escribe dos veces, para estar segura.",
+        "tags": [
+          "discurso-indireto",
+          "mais-que-perfeito"
+        ],
+        "options": [
+          "tinha fechado",
+          "fechasse",
+          "fecharia",
+          "feche"
+        ],
+        "kicker": "Redacción",
+        "next": "s14"
+      }
+    },
+    {
+      "id": "s14",
+      "place": "Escritório Valadares, meia-noite",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Rafael ha pedido leerlo antes que nadie. Decide qué entra.",
+      "headline": {
+        "answer": "A morte de Rute Vale não foi um acidente",
+        "tiles": [
+          "A",
+          "morte",
+          "de",
+          "Rute",
+          "Vale",
+          "não",
+          "foi",
+          "um",
+          "acidente"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "Na noite da morte, um táxi deixou Anselmo Sequeira perto da oficina às 23 h 21.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "O extrator foi desligado às 23 h 42.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "A janela estava presa por fora com uma cunha de madeira.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "Durante anos, a Rute pintou vinte e três cópias sem perguntar para que serviam.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "A Leiloeira Avelar mandou matar a Rute Vale.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "O Sequeira recebia os selos e as listas pelo correio.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "asma": {
+      "fr": "A Rute tinha asma e trabalhava sempre com a janela aberta.",
+      "es": "Rute tenía asma y trabajaba siempre con la ventana abierta."
+    },
+    "cunha": {
+      "fr": "A janela estava presa por fora com uma cunha de madeira.",
+      "es": "La ventana estaba bloqueada por fuera con una cuña de madera."
+    },
+    "extrator": {
+      "fr": "O extrator foi desligado às 23 h 42.",
+      "es": "El extractor se apagó a las 23:42."
+    },
+    "chaves": {
+      "fr": "Só a Rute e o professor tinham chave da oficina.",
+      "es": "Solo Rute y el profesor tenían llave del taller."
+    },
+    "lista": {
+      "fr": "A Rute descobriu que as suas cópias substituíam os originais.",
+      "es": "Rute descubrió que sus copias sustituían a los originales."
+    },
+    "saida": {
+      "fr": "O Sequeira saiu do jantar às onze menos dez, com pressa.",
+      "es": "Sequeira salió de la cena a las once menos diez, con prisa."
+    },
+    "taxi": {
+      "fr": "O táxi deixou o Sequeira no Largo da Graça às 23 h 21.",
+      "es": "El taxi dejó a Sequeira en el Largo da Graça a las 23:21."
+    },
+    "voz": {
+      "fr": "Um homem muito educado quer que deixemos o caso.",
+      "es": "Un hombre muy educado quiere que dejemos el caso."
+    },
+    "confissao": {
+      "fr": "O Sequeira confessou que fechou a janela.",
+      "es": "Sequeira confesó que cerró la ventana."
+    },
+    "ancora": {
+      "fr": "Quem mandava os selos da âncora era um homem que o Sequeira só conhece pela voz.",
+      "es": "Los sellos del ancla los mandaba un hombre al que Sequeira solo conoce por la voz."
+    }
+  },
+  "ending": {
+    "base": "Anselmo Sequeira ingresa en prisión preventiva. El palacio pide que le devuelvan la medalla y nadie sabe dónde está. Con el cuaderno de Rute, la policía busca veintidós cuadros más; en cada casa, alguien se sube a una silla y encuentra una golondrina. En la pizarra, Amélia borra «Rute, 26» y escribe «Quem escolhia?». Lo deja sin respuesta.",
+    "discreet": "No escribiste que Rute había copiado sin preguntar. Rafael enmarca la última página del cuaderno y te manda una foto.",
+    "indiscreet": "La defensa usa tu frase para llamar cómplice a Rute. Rafael tiene que oírlo en la sala, sentado y en silencio, durante dos horas.",
+    "rumour": "Acusaste a la Leiloeira Avelar de un asesinato sin una sola prueba. Sus abogados consiguen retirar tu informe del expediente durante semanas.",
+    "ifClue": {
+      "voz": "La voz no vuelve a llamar. El lunes llega al despacho un ramo de flores blancas, sin tarjeta. En la cinta hay un dibujo dorado: un ancla."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "o perito",
+        "el perito, el experto"
+      ],
+      [
+        "a medalha",
+        "la medalla"
+      ],
+      [
+        "o acidente",
+        "el accidente"
+      ],
+      [
+        "o descuido",
+        "el descuido"
+      ],
+      [
+        "a cunha",
+        "la cuña"
+      ],
+      [
+        "o extrator",
+        "el extractor"
+      ],
+      [
+        "desligar",
+        "apagar"
+      ],
+      [
+        "avariado",
+        "averiado"
+      ],
+      [
+        "a janela",
+        "la ventana"
+      ],
+      [
+        "a encomenda",
+        "el encargo"
+      ],
+      [
+        "o dono",
+        "el dueño"
+      ],
+      [
+        "a sobremesa",
+        "el postre"
+      ],
+      [
+        "a pressa",
+        "la prisa"
+      ],
+      [
+        "a armadilha",
+        "la trampa"
+      ],
+      [
+        "calado",
+        "callado"
+      ],
+      [
+        "os vapores",
+        "los vapores"
+      ],
+      [
+        "a asma",
+        "el asma"
+      ],
+      [
+        "confessar",
+        "confesar"
+      ]
+    ],
+    "tutoiement": [
+      "rafael"
+    ]
+  },
+  "glossary": [
+    [
+      "mo",
+      "me lo",
+      "me"
+    ],
+    [
+      "perguntei-lho",
+      "se lo pregunté",
+      "perguntar"
+    ],
+    [
+      "gastam",
+      "gastan",
+      "gastar"
+    ],
+    [
+      "deixem",
+      "dejen",
+      "deixar"
+    ],
+    [
+      "conseguir",
+      "consigo",
+      "conseguir"
+    ],
+    [
+      "disser",
+      "digo",
+      "dizer"
+    ],
+    [
+      "tombado",
+      "volcado",
+      "tombar"
+    ],
+    [
+      "presa",
+      "sujeta, bloqueada",
+      "prender"
+    ],
+    [
+      "apanhei",
+      "cogí",
+      "apanhar"
+    ],
+    [
+      "riu-se",
+      "se rio",
+      "rir-se"
+    ]
+  ]
+}

@@ -494,11 +494,12 @@
           "clue": "tres"
         },
         {
-          "ask": "Porque decidiu falar?",
-          "answer": "Porque a minha avó também se chama Teresa."
+          "ask": "O que fazia ele ao dinheiro?",
+          "answer": "Comprava velharias num leilão. Pagava em notas e nem as ia buscar. Eu achava aquilo esquisito. Foi por isso, e porque a minha avó também se chama Teresa, que decidi falar.",
+          "clue": "leilao"
         }
       ],
-      "minQuestions": 2,
+      "minQuestions": 3,
       "gate": {
         "type": "gap",
         "prompt": "Completa la pregunta de Sandra.",
@@ -839,10 +840,14 @@
     "confissao": {
       "fr": "O Nuno confessou à frente da Teresa.",
       "es": "Nuno confesó delante de Teresa."
+    },
+    "leilao": {
+      "fr": "O Nuno gastava o dinheiro num leilão e nem ia buscar o que comprava.",
+      "es": "Nuno gastaba el dinero en una subasta y ni recogía lo que compraba."
     }
   },
   "ending": {
-    "base": "El banco devuelve el dinero en seis semanas y pide que no se le nombre. Teresa cambia de banco y de cerradura. Las fotografías desaparecen con el segundo móvil, que Nuno arrojó al río y un buzo encontró por ochenta euros.",
+    "base": "El banco devuelve el dinero en seis semanas y pide que no se le nombre. Teresa cambia de banco y de cerradura. Las fotografías desaparecen con el segundo móvil, que Nuno arrojó al río y un buzo encontró por ochenta euros. Los billetes de Teresa no aparecen. En casa de Nuno solo hay facturas de la Leiloeira Avelar: cuarenta lotes sin valor, pagados en efectivo y nunca recogidos. Amélia las guarda aparte.",
     "discreet": "Las fotografías no aparecen en el informe: bastaba con la amenaza. Teresa se lo cuenta a su hija ella misma, un domingo, con el portátil cerrado.",
     "indiscreet": "La frase sobre las fotografías se filtra a un foro. Teresa deja de contestar al teléfono; quien llama es su hija, y no para dar las gracias.",
     "rumour": "Escribiste que Sandra era cómplice. La detienen en el trabajo. Las pruebas la dejan libre al tercer día, sin empleo.",

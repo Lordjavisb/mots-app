@@ -1,0 +1,953 @@
+{
+  "id": "pt-c1-folhas",
+  "lang": "pt",
+  "level": "C1",
+  "district": "mouraria",
+  "role": "detective",
+  "title": "As folhas que faltam",
+  "premise": "Raul Cordeiro, antiguo agente de policía, muere un sábado por la noche en una residencia de la Mouraria. Tenía ochenta años y el corazón cansado; nadie se extraña. Nadie, salvo su hija Inês, que ha encontrado el timbre de la cama desenchufado. La víspera, él le había prometido dos folios que faltan desde 1989 en el expediente de un ahogado. El que hoy, por fin, tiene su verdadero nombre en la lápida: Vítor Lemos.",
+  "grammarTags": [
+    "mais-que-perfeito-simples",
+    "conjuntivo-composto",
+    "mesoclise",
+    "rumor",
+    "registo-formal"
+  ],
+  "start": "s1",
+  "helper": "Amélia",
+  "compose": [
+    "s10",
+    "s11"
+  ],
+  "labels": {
+    "kicker": "Escritório Valadares, relatório para Inês Cordeiro",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué incluyes en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "amelia": {
+      "name": "Amélia Valadares",
+      "role": "Directora del Escritório Valadares",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.92,
+        "voice": 0
+      }
+    },
+    "ines": {
+      "name": "Inês Cordeiro",
+      "role": "Hija de Raul",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.04,
+        "voice": 0
+      }
+    },
+    "adilia": {
+      "name": "Adília Serra",
+      "role": "Auxiliar de noche",
+      "register": "vous",
+      "voice": {
+        "rate": 0.98,
+        "pitch": 0.96,
+        "voice": 0
+      }
+    },
+    "raul": {
+      "name": "Raul Cordeiro",
+      "role": "Antiguo agente",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.84,
+        "voice": 1
+      }
+    },
+    "matilde": {
+      "name": "Matilde Rosa",
+      "role": "Archivera",
+      "register": "vous",
+      "voice": {
+        "rate": 1.02,
+        "pitch": 1.06,
+        "voice": 0
+      }
+    },
+    "conceicao": {
+      "name": "Conceição Lemos",
+      "role": "Hermana de Vítor Lemos",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.0,
+        "voice": 0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "Escritório Valadares",
+      "kind": "dialogue",
+      "art": "lx-agencia",
+      "intro": "Martes, 9:10. Inês Cordeiro enseña Portugués en un instituto y habla como si alguien fuera a corregirla.",
+      "chapter": {
+        "title": "Dia 1 · Terça-feira",
+        "text": "Una vergüenza y dos folios."
+      },
+      "lines": [
+        {
+          "who": "ines",
+          "fr": "O meu pai morreu no sábado à noite. Tinha oitenta anos e um coração gasto. Ninguém se admirou."
+        },
+        {
+          "who": "ines",
+          "fr": "Nem eu me teria admirado, se não tivesse encontrado a campainha desligada da parede."
+        },
+        {
+          "who": "ines",
+          "fr": "Na véspera dissera-me: «Vem no domingo. Tenho duas folhas para te dar e uma vergonha para te contar.»"
+        },
+        {
+          "who": "amelia",
+          "fr": "Folhas numeradas?"
+        },
+        {
+          "who": "ines",
+          "fr": "Quarenta e três e quarenta e quatro."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "O que leva a Inês a desconfiar?",
+        "answer": "A campainha desligada e as folhas que o pai lhe prometera",
+        "options": [
+          "A campainha desligada e as folhas que o pai lhe prometera",
+          "A idade avançada do pai e o silêncio do médico do lar",
+          "O facto de o lar lhe ter escondido a morte durante dias"
+        ],
+        "hint": "Son dos detalles. Uno está en la habitación; el otro, en una conversación.",
+        "explain": "Un timbre desenchufado puede ser un descuido. La víspera de una confesión, deja de parecerlo. «Prometera» es el mais-que-perfeito simple: tinha prometido.",
+        "onFail": "Inês corrige el orden, por deformación profesional: primero el timbre, después los folios.",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "folhas",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "Lar de Santa Justa, quarto 6",
+      "kind": "dialogue",
+      "art": "lx-lar-quarto",
+      "intro": "La cama ya está hecha. Adília Serra se ha quedado junto a la puerta, con las manos en los bolsillos de la bata. Sobre la mesilla, una caja de pastéis de nata con un solo hueco.",
+      "lines": [
+        {
+          "who": "adilia",
+          "fr": "Encontrei-o às onze, na ronda. Estava virado para a parede, para o lado da campainha."
+        },
+        {
+          "who": "adilia",
+          "fr": "Se tivesse tocado, eu tinha vindo a correr. Não tocou."
+        }
+      ],
+      "questions": [
+        {
+          "ask": "Teve visitas nesse sábado?",
+          "answer": "Um senhor de bengala, muito educado. Trouxe-lhe uma caixa de pastéis de nata, que ele nem podia comer.",
+          "clue": "visita"
+        },
+        {
+          "ask": "A que horas saiu o visitante?",
+          "answer": "A entrada, assinou-a às nove e meia. A saída, não. E olhe que quem assina com tanto cuidado não costuma esquecer-se.",
+          "clue": "livro"
+        },
+        {
+          "ask": "Quem desligou a campainha?",
+          "answer": "Eu não fui. O sistema regista tudo: às nove e quarenta e sete, «dispositivo desligado».",
+          "clue": "campainha"
+        },
+        {
+          "ask": "O seu doente falava do passado?",
+          "answer": "Só de um mês de novembro. Dizia que tinha posto um nome errado num morto."
+        }
+      ],
+      "minQuestions": 3,
+      "gate": {
+        "type": "gap",
+        "prompt": "Formula la sospecha sin darla por segura.",
+        "sentence": "É possível que o visitante ___ desligado a campainha.",
+        "answer": "tenha",
+        "tr": "Es posible que el visitante haya desenchufado el timbre.",
+        "hint": "«É possível que» + un hecho ya pasado.",
+        "explain": "Conjuntivo compuesto: tenha + participio. Todavía es una posibilidad, no una acusación.",
+        "onFail": "Adília mira el enchufe: «Que tenha sido ele? Eu não disse isso».",
+        "tags": [
+          "conjuntivo-composto"
+        ],
+        "options": [
+          "tenha",
+          "tem",
+          "terá",
+          "teria"
+        ],
+        "next": "s3"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "campainha",
+            "x": 8,
+            "y": 38,
+            "w": 16,
+            "h": 18,
+            "word": [
+              "a campainha",
+              "el timbre"
+            ],
+            "acts": [
+              {
+                "v": "Seguir o fio",
+                "es": "Seguir el cable",
+                "fr": "A ficha está no chão, a um metro da parede. Da cama, ninguém lhe chega.",
+                "tr": "La clavija está en el suelo, a un metro de la pared. Desde la cama nadie la alcanza.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "calendario",
+            "x": 62,
+            "y": 10,
+            "w": 22,
+            "h": 26,
+            "word": [
+              "o calendário",
+              "el calendario"
+            ],
+            "acts": [
+              {
+                "v": "Virar",
+                "es": "Dar la vuelta",
+                "fr": "É de novembro de 1989. Atrás, coladas com fita, há duas folhas dobradas.",
+                "tr": "Es de noviembre de 1989. Detrás, pegadas con cinta, hay dos hojas dobladas.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "caixa",
+            "x": 66,
+            "y": 56,
+            "w": 24,
+            "h": 14,
+            "word": [
+              "a caixa de pastéis",
+              "la caja de pasteles"
+            ],
+            "acts": [
+              {
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Falta um. O Raul era diabético: não foi ele que o comeu.",
+                "tr": "Falta uno. Raul era diabético: no se lo comió él."
+              }
+            ]
+          },
+          {
+            "id": "cadeira",
+            "x": 68,
+            "y": 70,
+            "w": 28,
+            "h": 28,
+            "word": [
+              "a cadeira das visitas",
+              "la silla de las visitas"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Está encostada à cama. A conversa foi em voz baixa.",
+                "tr": "Está pegada a la cama. Hablaron en voz baja."
+              }
+            ]
+          },
+          {
+            "id": "televisao",
+            "x": 34,
+            "y": 8,
+            "w": 24,
+            "h": 18,
+            "word": [
+              "a televisão",
+              "el televisor"
+            ],
+            "acts": [
+              {
+                "v": "Ligar",
+                "es": "Encender",
+                "fr": "Está no canal das notícias, sem som.",
+                "tr": "Está en el canal de noticias, sin sonido."
+              }
+            ]
+          },
+          {
+            "id": "oculos",
+            "x": 28,
+            "y": 62,
+            "w": 16,
+            "h": 10,
+            "word": [
+              "os óculos",
+              "las gafas"
+            ],
+            "acts": [
+              {
+                "v": "Olhar",
+                "es": "Mirar",
+                "fr": "Estão dobrados em cima de um caderno de caligrafia.",
+                "tr": "Están plegadas encima de un cuaderno de caligrafía."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Los dos folios estaban detrás de un calendario de 1989 que nadie se había atrevido a tirar. El 43 son fotografías. El 44 está escrito a máquina.",
+      "doc": {
+        "type": "Folha 44, auto de exame, 19 de novembro de 1989",
+        "text": "O relógio da vítima parara às duas e quarenta. Faltava-lhe o sapato esquerdo. Na mão direita, fechada com força, encontrou-se um botão de punho dourado, em forma de âncora, que não lhe pertencia. O agente que lavra este auto recebeu ordens para não o juntar ao processo."
+      },
+      "highlights": [
+        {
+          "text": "um botão de punho dourado, em forma de âncora",
+          "clue": "botao"
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Aclara el tiempo verbal en tus notas.",
+        "sentence": "«O relógio parara» é o mesmo que «o relógio ___ parado».",
+        "answer": "tinha",
+        "tr": "«O relógio parara» es lo mismo que «el reloj se había parado».",
+        "hint": "No es un futuro ni un condicional, aunque lo parezca.",
+        "explain": "«Parara» es el mais-que-perfeito simples: equivale a «tinha parado». Solo se usa en textos cuidados, como un acta de 1989.",
+        "onFail": "Inês lo aclara sin poder evitarlo: «Mais-que-perfeito simples. Tinha parado».",
+        "tags": [
+          "mais-que-perfeito-simples"
+        ],
+        "options": [
+          "tinha",
+          "teria",
+          "terá",
+          "tenha"
+        ],
+        "clue": "botao",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El contestador tiene un mensaje del sábado por la tarde. La oficina estaba cerrada. Amélia lo escucha de pie, con la mano en el respaldo de la silla.",
+      "voicemail": {
+        "who": "raul",
+        "time": "Sábado, 18 h 20",
+        "fr": "Boa tarde. O meu nome é Raul Cordeiro e fui agente da polícia. Em 1989 mandaram-me retirar duas folhas de um processo. Quem mo ordenou não era polícia: era sócio de uma empresa de camiões, a Âncora Dourada. Chamava-se Ernesto Moura e está oficialmente morto desde 1990. Pois vi-o na televisão no mês passado, a entregar uma bolsa de estudo da Fundação Avelar. Mudou de nome, mudou de cara, mas a voz não envelhece. Hoje telefonei-lhe a dizer que ia contar tudo. Quis ser correto. Talvez não devesse.",
+        "label": "Correio de voz · 1 mensagem nova"
+      },
+      "gate": {
+        "type": "gap",
+        "prompt": "Escucha y completa.",
+        "sentence": "Ernesto Moura está oficialmente ___ desde 1990.",
+        "answer": "morto",
+        "tr": "Ernesto Moura está oficialmente muerto desde 1990.",
+        "hint": "Raul lo vio en la televisión. Oficialmente, no debería.",
+        "explain": "Raul reconoció la voz de un hombre dado por muerto. El que entregaba la beca en nombre de la Fundação Avelar es su presidente, Eduardo Monteiro.",
+        "onFail": "Vuelves a ponerlo: «oficialmente morto».",
+        "tags": [
+          "escuta"
+        ],
+        "clue": "voz",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "Arquivo Municipal",
+      "kind": "dialogue",
+      "art": "lx-arquivo",
+      "intro": "Matilde Rosa ya tenía la caja de 1989 encima de la mesa. Dice que esta vez no se ha sorprendido.",
+      "chapter": {
+        "title": "Dia 2 · Quarta-feira",
+        "text": "La letra no cambia."
+      },
+      "lines": [
+        {
+          "who": "matilde",
+          "fr": "A escritura da Âncora Dourada tem duas assinaturas."
+        },
+        {
+          "who": "matilde",
+          "fr": "A do velho Avelar é um rabisco. A de Moura é uma obra de arte. Um homem assim não muda de letra, por mais que mude de nome."
+        }
+      ],
+      "gate": {
+        "type": "ask",
+        "prompt": "Pregúntale de qué murió Moura, según el registro.",
+        "tiles": [
+          "De",
+          "que",
+          "morreu",
+          "Ernesto",
+          "Moura",
+          "segundo",
+          "o",
+          "registo",
+          "?",
+          "Quando",
+          "Onde"
+        ],
+        "answer": "De que morreu Ernesto Moura segundo o registo?",
+        "reply": {
+          "who": "matilde",
+          "fr": "De um naufrágio, ao largo dos Açores, em 1990. O barco apareceu; ele, não. O tribunal deu-o por falecido e, dois meses depois, nasceu a Fundação Avelar, com um presidente de quem ninguém ouvira falar. Não sei se me faço entender."
+        },
+        "wrong": [
+          {
+            "match": "Quando morreu Ernesto Moura segundo o registo?",
+            "fr": "Em 1990. Mas a data é o menos interessante."
+          },
+          {
+            "match": "Onde morreu Ernesto Moura segundo o registo?",
+            "fr": "No mar, consta. E o mar tem as costas largas."
+          }
+        ],
+        "hint": "Preguntas por la causa de la muerte: «morrer de».",
+        "explain": "«Morrer de» + causa: «de que morreu». «Segundo o registo» te cubre las espaldas: preguntas qué dice el papel, no qué pasó.",
+        "onFail": "Matilde abre el registro por 1990 y espera a que lo preguntes bien.",
+        "confused": "Desculpe? Não percebi a pergunta.",
+        "tags": [
+          "perguntas"
+        ],
+        "clue": "naufragio",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "Cemitério dos Prazeres",
+      "kind": "dialogue",
+      "art": "lx-cemiterio",
+      "intro": "La lápida nueva dice «Vítor Lemos, motorista». Conceição limpia las letras con un pañuelo, aunque están limpias.",
+      "lines": [
+        {
+          "who": "conceicao",
+          "fr": "O senhor que me ofereceu a casa? Lembro-me muito bem. Foi no fim de 1990."
+        },
+        {
+          "who": "conceicao",
+          "fr": "Falava como um padre e vestia como um ministro. Trazia um botão de punho com uma âncora. Só um. No outro punho tinha um alfinete."
+        },
+        {
+          "who": "conceicao",
+          "fr": "Pensei: tanto dinheiro e ninguém que lhe cosa a camisa."
+        }
+      ],
+      "gate": {
+        "type": "gap",
+        "prompt": "Completa lo que dice Conceição.",
+        "sentence": "Se o ouvisse falar, ___ pela voz.",
+        "answer": "reconhecê-lo-ia",
+        "tr": "Si lo oyera hablar, lo reconocería por la voz.",
+        "hint": "Condicional, y nada que atraiga el pronombre hacia delante.",
+        "explain": "Mesóclisis: reconhecer + o + ia = reconhecê-lo-ia. La «r» cae y la vocal lleva acento.",
+        "onFail": "Conceição lo repite despacio, sílaba a sílaba, como quien reza.",
+        "tags": [
+          "mesoclise"
+        ],
+        "options": [
+          "reconhecê-lo-ia",
+          "reconheceria-o",
+          "reconhecer-lhe-ia",
+          "reconhecê-lo-á"
+        ],
+        "clue": "par",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "Escritório Valadares",
+      "kind": "document",
+      "art": "lx-agencia",
+      "intro": "Un antiguo profesor de Inês, perito calígrafo, ha comparado la escritura de 1987 con el libro de visitas de la residencia. El sábado, el visitante firmó «E. Monteiro».",
+      "doc": {
+        "type": "Parecer de caligrafia",
+        "text": "Comparei a assinatura «E. Moura», de 1987, com a assinatura «E. Monteiro», do livro de visitas. Ambas partilham traços dificilmente atribuíveis ao acaso. O «M» fecha-se da direita para a esquerda e a pressão diminui sempre no mesmo ponto. Não posso, contudo, afirmar com certeza absoluta tratar-se da mesma pessoa. Recomendo que se procurem outros elementos."
+      },
+      "gate": {
+        "type": "spot",
+        "prompt": "¿Qué frase impide presentar el informe como prueba definitiva?",
+        "answer": "Não posso, contudo, afirmar com certeza absoluta tratar-se da mesma pessoa.",
+        "hint": "Busca un conector que frena todo lo anterior.",
+        "explain": "«Contudo» = sin embargo. El perito ve los mismos rasgos, pero no lo da por seguro. Un buen informe dice también lo que no sabe, y a vosotros os obliga a buscar una segunda prueba.",
+        "onFail": "Inês subraya «contudo» con lápiz rojo: «Está tudo aqui. Numa palavra».",
+        "tags": [
+          "registo-formal"
+        ],
+        "clue": "assinaturas",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Amélia ha colgado los dos folios en la pizarra con imanes. Nadie quiere ponerse delante.",
+      "chapter": {
+        "title": "Dia 3 · Quinta-feira",
+        "text": "Dos nombres y una voz."
+      },
+      "gate": {
+        "type": "board",
+        "prompt": "Completa el tablero de deducción.",
+        "slots": [
+          {
+            "label": "Quem visitou o Raul no sábado?",
+            "options": [
+              "Um colega da polícia",
+              "Eduardo Monteiro",
+              "O perito de caligrafia"
+            ],
+            "answer": "Eduardo Monteiro"
+          },
+          {
+            "label": "Porque é que o Raul era perigoso?",
+            "options": [
+              "Tinha dívidas",
+              "Queria mudar de lar",
+              "Guardava as folhas e reconhecera a voz"
+            ],
+            "answer": "Guardava as folhas e reconhecera a voz"
+          },
+          {
+            "label": "Como morreu?",
+            "options": [
+              "Envenenado com os pastéis",
+              "Sem poder pedir ajuda",
+              "Numa queda"
+            ],
+            "answer": "Sem poder pedir ajuda"
+          },
+          {
+            "label": "O que aconteceu a Ernesto Moura em 1990?",
+            "options": [
+              "Afogou-se nos Açores",
+              "Fugiu para o Rio",
+              "Mudou de nome"
+            ],
+            "answer": "Mudou de nome"
+          }
+        ],
+        "hint": "Los pasteles estaban para distraer: Raul no los probó.",
+        "explain": "Raul avisó a Moura de que iba a hablar. Moura fue a verlo con otro nombre y una caja de pasteles, desenchufó el timbre y esperó. No necesitó hacer nada más.",
+        "onFail": "Amélia corrige la última casilla y mira la fecha de los folios.",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s8p"
+      }
+    },
+    {
+      "id": "s8p",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "«O calígrafo não chega», dice Amélia. «Preciso de alguém que o tenha conhecido antes.»",
+      "gate": {
+        "type": "proof",
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "Eduardo Monteiro, presidente da Fundação, é Ernesto Moura.",
+        "answer": [
+          "assinaturas",
+          "voz"
+        ],
+        "options": [
+          "assinaturas",
+          "voz",
+          "campainha",
+          "naufragio",
+          "folhas",
+          "livro"
+        ],
+        "hint": "Una pista es de tinta; la otra, de oído.",
+        "explain": "Las firmas comparten rasgos y Raul, que conoció a Moura, reconoció su voz en Monteiro. El naufragio explica cómo desapareció, pero no quién es ahora. El timbre habla de otra muerte.",
+        "onFail": "Amélia separa los folios en dos montones: «Isto é o que ele fez. Eu pergunto-te quem ele é».",
+        "tags": [
+          "deducao"
+        ],
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "Lar de Santa Justa",
+      "kind": "dialogue",
+      "art": "lx-lar",
+      "intro": "Adília sale del turno. Le enseñas una fotografía de Eduardo Monteiro recortada de la memoria anual de la Fundação.",
+      "lines": [
+        {
+          "who": "adilia",
+          "fr": "É ele. Na fotografia não se vê a bengala, mas é ele."
+        },
+        {
+          "who": "adilia",
+          "fr": "Quando eu ia jantar, ouvi o Raul dizer: «Já não tenho medo de si, Moura.»"
+        },
+        {
+          "who": "adilia",
+          "fr": "No livro estava outro nome. Os velhos trocam os nomes, coitados. Pensei que fosse isso."
+        }
+      ],
+      "gate": {
+        "type": "choice",
+        "prompt": "Porque é que a Adília não deu importância ao que ouviu?",
+        "answer": "Porque julgou que o doente confundia os nomes",
+        "options": [
+          "Porque julgou que o doente confundia os nomes",
+          "Porque o visitante lhe pediu que guardasse segredo",
+          "Porque não conseguiu ouvir a frase"
+        ],
+        "hint": "«Moura» no era el nombre del libro de visitas.",
+        "explain": "En el libro ponía Monteiro, y Raul lo llamó Moura. Adília pensó en la edad del enfermo. Era la única persona de la casa que no se equivocaba de nombre.",
+        "onFail": "Adília se tapa la boca: «Não estava confuso. Estava a chamá-lo pelo nome».",
+        "tags": [
+          "compreensao"
+        ],
+        "clue": "nome",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "El informe será para Inês; ella decidirá a quién enseñárselo. Amélia ha afilado un lápiz.",
+      "gate": {
+        "type": "order",
+        "kicker": "Redacción",
+        "prompt": "Ordena la entradilla del informe.",
+        "tiles": [
+          "Raul Cordeiro morreu sem poder pedir ajuda,",
+          "porquanto a campainha fora desligada às 21 h 47.",
+          "A essa hora encontrava-se no quarto um visitante",
+          "que assinou como E. Monteiro",
+          "e a quem o doente chamou Moura."
+        ],
+        "answer": "Raul Cordeiro morreu sem poder pedir ajuda, porquanto a campainha fora desligada às 21 h 47. A essa hora encontrava-se no quarto um visitante que assinou como E. Monteiro e a quem o doente chamou Moura.",
+        "hint": "«Porquanto» da la causa; «a essa hora» necesita una hora antes.",
+        "explain": "Registro formal: «porquanto» (puesto que), «fora desligada» (había sido desenchufada) y «a quem», con preposición, al final.",
+        "onFail": "Amélia junta dos tiras: «A essa hora? A que hora? Cola-as».",
+        "tags": [
+          "registo-formal",
+          "conectores"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "intro": "Hay algo que todavía no podéis demostrar, y la frase tiene que notarlo.",
+      "gate": {
+        "type": "gap",
+        "prompt": "Marca que la información no está confirmada.",
+        "sentence": "Segundo Raul Cordeiro, Ernesto Moura ___ mudado de nome em 1990.",
+        "answer": "terá",
+        "tr": "Según Raul Cordeiro, Ernesto Moura habría cambiado de nombre en 1990.",
+        "hint": "El futuro de rumor, el de los periódicos.",
+        "explain": "«Terá mudado»: atribuyes el dato a Raul sin darlo por cierto. «Tinha mudado» lo afirmaría.",
+        "onFail": "Inês asiente: «Terá. Por enquanto, terá».",
+        "tags": [
+          "rumor"
+        ],
+        "options": [
+          "terá",
+          "tenha",
+          "tinha",
+          "teve"
+        ],
+        "kicker": "Redacción",
+        "next": "s12"
+      }
+    },
+    {
+      "id": "s12",
+      "place": "Escritório Valadares, 22 h",
+      "kind": "article",
+      "art": "lx-agencia",
+      "intro": "Inês ha pedido que no la protejas, pero tampoco a él. Decide qué entra.",
+      "headline": {
+        "answer": "A campainha foi desligada durante a visita",
+        "tiles": [
+          "A",
+          "campainha",
+          "foi",
+          "desligada",
+          "durante",
+          "a",
+          "visita"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "A campainha foi desligada às 21 h 47, enquanto o visitante estava no quarto.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "Raul Cordeiro guardava duas folhas retiradas de um processo de 1989.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "O visitante assinou E. Monteiro e o doente chamou-lhe Moura.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "A auxiliar de noite tinha ido jantar quando o doente precisou de ajuda.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "A auxiliar desligou a campainha para poder descansar.",
+          "verified": false
+        },
+        {
+          "id": "f6",
+          "fr": "O morto de 1989 tinha na mão um botão de punho em forma de âncora.",
+          "verified": true
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "clues": {
+    "folhas": {
+      "fr": "O Raul ia entregar à filha as folhas 43 e 44.",
+      "es": "Raul iba a entregarle a su hija los folios 43 y 44."
+    },
+    "visita": {
+      "fr": "Um senhor de bengala, muito educado, visitou o Raul nessa noite.",
+      "es": "Un señor con bastón, muy educado, visitó a Raul esa noche."
+    },
+    "livro": {
+      "fr": "O visitante assinou a entrada às nove e meia e não assinou a saída.",
+      "es": "El visitante firmó la entrada a las nueve y media y no firmó la salida."
+    },
+    "campainha": {
+      "fr": "A campainha foi desligada às 21 h 47, durante a visita.",
+      "es": "El timbre se desenchufó a las 21:47, durante la visita."
+    },
+    "botao": {
+      "fr": "O morto de 1989 tinha na mão um botão de punho em forma de âncora.",
+      "es": "El muerto de 1989 tenía en la mano un gemelo con forma de ancla."
+    },
+    "voz": {
+      "fr": "O Raul reconheceu a voz de Ernesto Moura na televisão.",
+      "es": "Raul reconoció la voz de Ernesto Moura en la televisión."
+    },
+    "naufragio": {
+      "fr": "Ernesto Moura foi dado por morto num naufrágio, em 1990. O corpo nunca apareceu.",
+      "es": "A Ernesto Moura lo dieron por muerto en un naufragio, en 1990. El cuerpo nunca apareció."
+    },
+    "par": {
+      "fr": "O homem que quis comprar o silêncio da Conceição só tinha um botão de punho.",
+      "es": "El hombre que quiso comprar el silencio de Conceição solo llevaba un gemelo."
+    },
+    "assinaturas": {
+      "fr": "As assinaturas de Moura e de Monteiro partilham os mesmos traços.",
+      "es": "Las firmas de Moura y de Monteiro comparten los mismos rasgos."
+    },
+    "nome": {
+      "fr": "A Adília ouviu o Raul chamar «Moura» ao visitante.",
+      "es": "Adília oyó a Raul llamar «Moura» al visitante."
+    }
+  },
+  "ending": {
+    "base": "Inês lleva los folios 43 y 44 al Arquivo Municipal. Matilde los coloca entre el 42 y el 45, con guantes, y durante un momento nadie habla. La fiscalía ordena la autopsia de Raul. Desde la Fundação llega una nota de pésame, escrita a mano, con una caligrafía admirable.",
+    "discreet": "No escribiste que Adília había ido a cenar. Declara por voluntad propia y añade una cosa: antes de irse, el señor del bastón le había dicho que cenara tranquila.",
+    "indiscreet": "La residencia despide a Adília antes de que declare. Cuando el juez la llama, ya trabaja en otra ciudad y no quiere acordarse de nada.",
+    "rumour": "Acusaste a Adília sin pruebas. La Fundação paga la abogada de la residencia, y el visitante del bastón desaparece de la conversación.",
+    "ifClue": {
+      "par": "Conceição busca en su costurero y encuentra el alfiler. El hombre se lo había dejado sobre la mesa, en 1990, junto a las llaves de la casa."
+    }
+  },
+  "rewards": {
+    "vocab": [
+      [
+        "a folha",
+        "el folio, la hoja"
+      ],
+      [
+        "o lar",
+        "la residencia"
+      ],
+      [
+        "a campainha",
+        "el timbre"
+      ],
+      [
+        "a bengala",
+        "el bastón"
+      ],
+      [
+        "a véspera",
+        "la víspera"
+      ],
+      [
+        "a vergonha",
+        "la vergüenza"
+      ],
+      [
+        "o botão de punho",
+        "el gemelo"
+      ],
+      [
+        "o auto",
+        "el acta"
+      ],
+      [
+        "o naufrágio",
+        "el naufragio"
+      ],
+      [
+        "falecido",
+        "fallecido"
+      ],
+      [
+        "o sócio",
+        "el socio"
+      ],
+      [
+        "o rabisco",
+        "el garabato"
+      ],
+      [
+        "o parecer",
+        "el dictamen"
+      ],
+      [
+        "contudo",
+        "sin embargo"
+      ],
+      [
+        "porquanto",
+        "puesto que"
+      ],
+      [
+        "partilhar",
+        "compartir"
+      ],
+      [
+        "o traço",
+        "el rasgo"
+      ],
+      [
+        "a bolsa de estudo",
+        "la beca"
+      ]
+    ],
+    "tutoiement": [
+      "ines"
+    ]
+  },
+  "glossary": [
+    [
+      "dissera-me",
+      "me había dicho",
+      "dizer"
+    ],
+    [
+      "prometera",
+      "había prometido",
+      "prometer"
+    ],
+    [
+      "reconhecera",
+      "había reconocido",
+      "reconhecer"
+    ],
+    [
+      "ouvira",
+      "había oído",
+      "ouvir"
+    ],
+    [
+      "parara",
+      "se había parado",
+      "parar"
+    ],
+    [
+      "fora",
+      "había sido",
+      "ser"
+    ],
+    [
+      "lavra",
+      "redacta, levanta",
+      "lavrar"
+    ],
+    [
+      "gasto",
+      "gastado",
+      "gastar"
+    ],
+    [
+      "consta",
+      "consta, se dice",
+      "constar"
+    ],
+    [
+      "cosa",
+      "cosa",
+      "coser"
+    ],
+    [
+      "coitados",
+      "pobres",
+      "coitado"
+    ],
+    [
+      "mo",
+      "me lo",
+      "me"
+    ]
+  ]
+}
