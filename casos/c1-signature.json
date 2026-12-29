@@ -242,16 +242,75 @@
         "onFail": "Morand vuelve a encender la lámpara ultravioleta: el papel se ilumina de azul. «Les papiers de 1831 ne font pas cela».",
         "next": "s4"
       },
-      "art": "archives-v",
+      "art": "uv-v",
       "search": {
         "ratio": 0.8,
         "spots": [
           {
+            "id": "lampe",
+            "x": 51,
+            "y": 40,
+            "w": 39,
+            "h": 23,
+            "word": [
+              "la lampe à ultraviolets",
+              "la lámpara ultravioleta"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Morand allume la lampe. La salle devient violette. Tout ce qui contient des produits modernes se met à briller.",
+                "tr": "Morand enciende la lámpara. La sala se vuelve violeta. Todo lo que contiene productos modernos empieza a brillar."
+              }
+            ]
+          },
+          {
+            "id": "lettre",
+            "x": 36,
+            "y": 63,
+            "w": 22,
+            "h": 10,
+            "word": [
+              "la lettre de la chemise 7",
+              "la carta de la carpetilla 7"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Sous la lampe, la lettre de la chemise 7 brille d'un blanc bleuté, comme une chemise neuve. Un papier de 1831 ne fait jamais ça.",
+                "tr": "Bajo la lámpara, la carta de la carpetilla 7 brilla con un blanco azulado, como una camisa nueva. Un papel de 1831 nunca hace eso.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "lettre2",
+            "x": 59,
+            "y": 70,
+            "w": 24,
+            "h": 12,
+            "word": [
+              "l'autre lettre",
+              "la otra carta"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une autre lettre du même fonds, authentique. Sous la lampe, elle reste terne, presque grise. Voilà un vrai papier de 1831.",
+                "tr": "Otra carta del mismo fondo, auténtica. Bajo la lámpara sigue apagada, casi gris. Así es un papel de 1831 de verdad.",
+                "key": true
+              }
+            ]
+          },
+          {
             "id": "boite",
-            "x": 8,
-            "y": 47,
-            "w": 45,
-            "h": 22,
+            "x": 14,
+            "y": 49,
+            "w": 35,
+            "h": 15,
             "word": [
               "la boîte",
               "la caja"
@@ -260,57 +319,17 @@
               {
                 "v": "Ouvrir",
                 "es": "Abrir",
-                "fr": "La boîte du fonds « Révolte des canuts, 1831 ». La chemise n° 7 contient une lettre signée. Trop belle. Trop propre.",
-                "tr": "La caja del fondo «Revuelta de los canuts, 1831». La carpetilla n.º 7 contiene una carta firmada. Demasiado bonita. Demasiado limpia.",
-                "key": true
-              }
-            ]
-          },
-          {
-            "id": "enveloppe",
-            "x": 14,
-            "y": 66,
-            "w": 20,
-            "h": 9,
-            "word": [
-              "l'enveloppe",
-              "el sobre"
-            ],
-            "acts": [
-              {
-                "v": "Regarder",
-                "es": "Mirar",
-                "fr": "Une enveloppe de laboratoire, avec le rapport d'analyse de la lettre n° 7.",
-                "tr": "Un sobre de laboratorio con el informe de análisis de la carta n.º 7.",
-                "key": true
-              }
-            ]
-          },
-          {
-            "id": "loupe",
-            "x": 50,
-            "y": 58,
-            "w": 14,
-            "h": 6,
-            "word": [
-              "la loupe",
-              "la lupa"
-            ],
-            "acts": [
-              {
-                "v": "Prendre",
-                "es": "Coger",
-                "fr": "Sous la loupe, l'encre est parfaitement régulière, sans aucune craquelure. Une encre de deux siècles se fendille.",
-                "tr": "Con la lupa, la tinta es perfectamente regular, sin una sola grieta. Una tinta de dos siglos se cuartea."
+                "fr": "La boîte du fonds « Révolte des canuts, 1831 ». Dans la chemise 7, la place de la lettre est marquée par une feuille de papier neutre.",
+                "tr": "La caja del fondo «Revuelta de los canuts, 1831». En la carpetilla 7, el sitio de la carta está marcado con una hoja de papel neutro."
               }
             ]
           },
           {
             "id": "gants",
-            "x": 59,
-            "y": 56,
-            "w": 14,
-            "h": 7,
+            "x": 4,
+            "y": 69,
+            "w": 25,
+            "h": 13,
             "word": [
               "les gants",
               "los guantes"
@@ -319,66 +338,65 @@
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Les gants de coton de Camille, encore dans leur sachet, avec son nom au feutre.",
-                "tr": "Los guantes de algodón de Camille, todavía en su bolsita, con su nombre a rotulador."
+                "fr": "Des gants de coton blanc. Morand les met pour toucher chaque document. Celui qui a échangé la lettre en portait aussi : aucune empreinte.",
+                "tr": "Guantes de algodón blanco. Morand se los pone para tocar cada documento. Quien cambió la carta también los llevaba: ninguna huella."
               }
             ]
           },
           {
-            "id": "lampe",
-            "x": 44,
-            "y": 40,
-            "w": 14,
-            "h": 18,
+            "id": "loupe",
+            "x": 25,
+            "y": 79,
+            "w": 27,
+            "h": 14,
             "word": [
-              "la lampe",
-              "la lámpara"
-            ],
-            "acts": [
-              {
-                "v": "Allumer",
-                "es": "Encender",
-                "fr": "Morand allume une lampe à ultraviolets. Le papier de la lettre n° 7 devient bleu, presque fluorescent.",
-                "tr": "Morand enciende una lámpara ultravioleta. El papel de la carta n.º 7 se vuelve azul, casi fluorescente.",
-                "key": true
-              }
-            ]
-          },
-          {
-            "id": "chariot",
-            "x": 60,
-            "y": 42,
-            "w": 35,
-            "h": 48,
-            "word": [
-              "le chariot",
-              "el carrito"
+              "la loupe",
+              "la lupa"
             ],
             "acts": [
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Sur le chariot, les six boîtes consultées par Vidal entre 2019 et 2021. Toutes rouvertes, toutes vérifiées.",
-                "tr": "En el carrito, las seis cajas que consultó Vidal entre 2019 y 2021. Todas reabiertas, todas revisadas."
+                "fr": "À la loupe, la signature est parfaite, sans une hésitation. Un homme de 1831, avec une plume d'oie, aurait laissé des bavures.",
+                "tr": "Con la lupa, la firma es perfecta, sin un titubeo. Un hombre de 1831, con pluma de ave, habría dejado algún borrón."
               }
             ]
           },
           {
-            "id": "etageres",
-            "x": 0,
-            "y": 4,
-            "w": 60,
+            "id": "inventaire",
+            "x": 70,
+            "y": 76,
+            "w": 30,
+            "h": 19,
+            "word": [
+              "l'inventaire",
+              "el inventario"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "L'inventaire de Morand, à la plume, sans une rature. À côté de « chemise 7 », il vient d'ajouter un point d'interrogation.",
+                "tr": "El inventario de Morand, a pluma, sin una tachadura. Junto a «carpetilla 7» acaba de añadir un signo de interrogación."
+              }
+            ]
+          },
+          {
+            "id": "fenetre",
+            "x": 9,
+            "y": 10,
+            "w": 21,
             "h": 33,
             "word": [
-              "les étagères",
-              "las estanterías"
+              "la fenêtre",
+              "la ventana"
             ],
             "acts": [
               {
                 "v": "Regarder",
                 "es": "Mirar",
-                "fr": "Au fond, l'endroit où était l'échelle roulante. Il ne reste qu'une marque claire sur le sol.",
-                "tr": "Al fondo, el sitio donde estaba la escalera rodante. Solo queda una marca clara en el suelo."
+                "fr": "Dehors, il pleut sur Lyon. Le bâtiment est fermé au public ; Morand a gardé les clés pour toi.",
+                "tr": "Fuera llueve sobre Lyon. El edificio está cerrado al público; Morand se ha quedado con las llaves por ti."
               }
             ]
           }

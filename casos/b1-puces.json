@@ -480,9 +480,9 @@
     },
     {
       "id": "s8",
-      "place": "Commissariat de la Guillotière, 11 h",
+      "place": "Commissariat de la Guillotière, cour, 11 h",
       "kind": "document",
-      "intro": "La capitana Roche ha registrado la furgoneta. Te deja ver, sin tocar, dos cosas que han encontrado en la guantera.",
+      "intro": "En el patio de la comisaría, la capitana Roche ha abierto la furgoneta de Mercier. Te deja mirar, sin tocar nada. Lo que había en la guantera ya está en bolsas de pruebas.",
       "doc": {
         "type": "Carnet de Yann Mercier (extraits)",
         "text": "Mme R., rue d'Austerlitz : veuve, seule, sourde, pas de chien. Bague or, deux tableaux. Dort tôt.\nMme F., Croix-Rousse : veuve, seule. Tableau quais, montre or gravée. Part chez sa sœur le 9.\nLes B., quai Pierre-Scize : couple. Femme méfiante. Laisser tomber."
@@ -515,7 +515,166 @@
         "clue": "carnet",
         "next": "s9"
       },
-      "art": "commissariat"
+      "art": "fourgon-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "veste",
+            "x": 10,
+            "y": 15,
+            "w": 30,
+            "h": 41,
+            "word": [
+              "la veste de travail",
+              "la chaqueta de trabajo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une veste de travail bleue, bien repassée. Sur la poche, une ampoule brodée : le logo de « Lumière Expertises ». Il la portait pour sonner chez les vieilles dames.",
+                "tr": "Una chaqueta de trabajo azul, bien planchada. En el bolsillo, una bombilla bordada: el logo de «Lumière Expertises». Se la ponía para llamar a la puerta de las ancianas."
+              }
+            ]
+          },
+          {
+            "id": "plan",
+            "x": 55,
+            "y": 36,
+            "w": 16,
+            "h": 12,
+            "word": [
+              "le plan",
+              "el plano"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un plan de Lyon, avec quatre cercles au stylo. Trois correspondent au carnet. Le quatrième, à Montchat, n'a pas encore de nom.",
+                "tr": "Un plano de Lyon con cuatro círculos de bolígrafo. Tres coinciden con la libreta. El cuarto, en Montchat, todavía no tiene nombre."
+              }
+            ]
+          },
+          {
+            "id": "boiteagants",
+            "x": 59,
+            "y": 49,
+            "w": 13,
+            "h": 8,
+            "word": [
+              "la boîte à gants",
+              "la guantera"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "La boîte à gants est vide. La capitaine te montre ce qu'elle y a trouvé, sous plastique : un petit carnet noir et un catalogue de vente plié en quatre.",
+                "tr": "La guantera está vacía. La capitana te enseña lo que ha encontrado dentro, en bolsas de plástico: una libretita negra y un catálogo de subasta doblado en cuatro.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "loupe",
+            "x": 54,
+            "y": 56,
+            "w": 18,
+            "h": 8,
+            "word": [
+              "la loupe",
+              "la lupa"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une loupe de bijoutier et une petite balance électronique. Il n'estimait rien du tout : il pesait l'or.",
+                "tr": "Una lupa de joyero y una pequeña báscula electrónica. No tasaba nada: pesaba el oro."
+              }
+            ]
+          },
+          {
+            "id": "tableaux",
+            "x": 1,
+            "y": 64,
+            "w": 22,
+            "h": 20,
+            "word": [
+              "les tableaux",
+              "los cuadros"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Trois petits tableaux, emballés dans des couvertures. Au dos de chacun, au crayon, un nom de rue et une date.",
+                "tr": "Tres cuadritos envueltos en mantas. En el reverso de cada uno, a lápiz, el nombre de una calle y una fecha."
+              }
+            ]
+          },
+          {
+            "id": "bijoux",
+            "x": 24,
+            "y": 73,
+            "w": 22,
+            "h": 23,
+            "word": [
+              "la boîte à chaussures",
+              "la caja de zapatos"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une boîte à chaussures pleine de bagues et de montres. Au milieu des bijoux, un appareil auditif beige. Mme Ravel était sourde.",
+                "tr": "Una caja de zapatos llena de anillos y relojes. Entre las joyas, un audífono beis. Mme Ravel era sorda.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "prospectus",
+            "x": 45,
+            "y": 71,
+            "w": 21,
+            "h": 11,
+            "word": [
+              "les prospectus",
+              "los folletos"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Des centaines de prospectus ficelés : « Lumière Expertises. Estimation gratuite à domicile. Discrétion assurée. »",
+                "tr": "Cientos de folletos atados con cordel: «Lumière Expertises. Tasación gratuita a domicilio. Discreción garantizada»."
+              }
+            ]
+          },
+          {
+            "id": "gants",
+            "x": 47,
+            "y": 83,
+            "w": 17,
+            "h": 13,
+            "word": [
+              "les gants",
+              "los guantes"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une boîte de gants en latex, presque vide. Sur les bijoux, la police n'a trouvé aucune empreinte.",
+                "tr": "Una caja de guantes de látex, casi vacía. En las joyas, la policía no ha encontrado ninguna huella."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s9",

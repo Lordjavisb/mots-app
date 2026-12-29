@@ -221,7 +221,185 @@
         "clue": "morts",
         "next": "s3"
       },
-      "art": "atelier"
+      "art": "atelier-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "corde",
+            "x": 17,
+            "y": 8,
+            "w": 66,
+            "h": 22,
+            "word": [
+              "les feuilles qui sèchent",
+              "las hojas que se secan"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Des feuilles de papier sèchent sur une corde. Elles ont la couleur du thé. Demain, elles auront cent ans de plus.",
+                "tr": "Hojas de papel secándose en una cuerda. Tienen color de té. Mañana tendrán cien años más."
+              }
+            ]
+          },
+          {
+            "id": "coupure",
+            "x": 30,
+            "y": 29,
+            "w": 14,
+            "h": 15,
+            "word": [
+              "la coupure de presse",
+              "el recorte de prensa"
+            ],
+            "acts": [
+              {
+                "v": "Lire",
+                "es": "Leer",
+                "fr": "Une coupure jaunie, punaisée au-dessus du bureau : « Une jeune archiviste meurt dans une chute aux Archives municipales. » 13 mars 2021. Pourquoi la garder là ?",
+                "tr": "Un recorte amarillento, clavado encima de la mesa: «Una joven archivera muere en una caída en el Archivo municipal». 13 de marzo de 2021. ¿Por qué lo tiene ahí?",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "presse",
+            "x": 7,
+            "y": 36,
+            "w": 22,
+            "h": 25,
+            "word": [
+              "la presse",
+              "la prensa"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une presse ancienne, en fonte, pour aplatir le papier après l'avoir mouillé. Un vieux papier n'a jamais de plis neufs.",
+                "tr": "Una prensa antigua de hierro fundido, para alisar el papel después de mojarlo. Un papel viejo nunca tiene pliegues nuevos."
+              }
+            ]
+          },
+          {
+            "id": "tampons",
+            "x": 35,
+            "y": 45,
+            "w": 18,
+            "h": 9,
+            "word": [
+              "les tampons",
+              "los sellos"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Des tampons anciens, en bois et en laiton. Sur l'un d'eux, tu reconnais l'emblème des Archives municipales.",
+                "tr": "Sellos antiguos, de madera y latón. En uno de ellos reconoces el emblema del Archivo municipal."
+              }
+            ]
+          },
+          {
+            "id": "lampe",
+            "x": 59,
+            "y": 41,
+            "w": 9,
+            "h": 14,
+            "word": [
+              "la lampe à ultraviolets",
+              "la lámpara ultravioleta"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une petite lampe à ultraviolets. Il vérifie lui-même que ses papiers ne brillent plus. Il a appris de ses erreurs.",
+                "tr": "Una pequeña lámpara ultravioleta. Él mismo comprueba que sus papeles ya no brillan. Ha aprendido de sus errores."
+              }
+            ]
+          },
+          {
+            "id": "feuilles",
+            "x": 49,
+            "y": 51,
+            "w": 23,
+            "h": 9,
+            "word": [
+              "les feuilles d'exercice",
+              "las hojas de práctica"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "La même signature, cent fois, de plus en plus sûre. Tout en bas, la dernière est parfaite : « L. Achard ».",
+                "tr": "La misma firma, cien veces, cada vez más segura. Abajo del todo, la última es perfecta: «L. Achard».",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "bocaux",
+            "x": 75,
+            "y": 43,
+            "w": 22,
+            "h": 13,
+            "word": [
+              "les bocaux",
+              "los tarros"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Des bocaux de thé et de café froid. C'est avec ça qu'on vieillit le papier. Ça sent la cuisine, pas l'atelier.",
+                "tr": "Tarros de té y café frío. Con eso se envejece el papel. Huele a cocina, no a taller."
+              }
+            ]
+          },
+          {
+            "id": "papier",
+            "x": 29,
+            "y": 53,
+            "w": 19,
+            "h": 8,
+            "word": [
+              "le papier ancien",
+              "el papel antiguo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une pile de papier ancien, vierge. Du vrai papier du XIXe siècle, acheté au poids chez les brocanteurs.",
+                "tr": "Un montón de papel antiguo en blanco. Papel auténtico del siglo XIX, comprado al peso a los chamarileros."
+              }
+            ]
+          },
+          {
+            "id": "coffre",
+            "x": 30,
+            "y": 70,
+            "w": 21,
+            "h": 25,
+            "word": [
+              "le coffre-fort",
+              "la caja fuerte"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un petit coffre-fort, fermé à clé. Quand tu le regardes, Vidal vient se placer devant, sans avoir l'air d'y toucher.",
+                "tr": "Una pequeña caja fuerte, cerrada con llave. Cuando la miras, Vidal se coloca delante, como quien no quiere la cosa."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s3",

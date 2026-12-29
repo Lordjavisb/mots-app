@@ -317,9 +317,9 @@
         "title": "Jour 2 · Jeudi",
         "text": "Nivel -3 del aparcamiento, siete de la mañana."
       },
-      "place": "Hôtel de police, 11 h",
+      "place": "Parking, niveau -3, 7 h",
       "kind": "document",
-      "intro": "En el box de Fred, detrás de unos neumáticos, la policía ha encontrado un móvil viejo envuelto en una bolsa de congelados. Aubry te enseña la conversación con un contacto llamado solo «B.».",
+      "intro": "El teniente Aubry ha hecho cortar el candado del box de Fred. Te deja mirar desde la puerta, sin entrar. Detrás de los neumáticos han encontrado un móvil viejo envuelto en una bolsa de congelados. Aubry te enseña la conversación con un contacto llamado solo «B.».",
       "doc": {
         "type": "Messages du téléphone de F. Marchetti (contact enregistré sous « B »)",
         "text": "06/04 B : Casier 118. Une enveloppe kraft. Le vigile la récupère cette nuit.\n06/04 Fred : Et après ?\n06/04 B : Après, plus de vigile.\n02/05 Fred : Le vigile a disparu. Il sait tout. Je veux le double, sinon je parle.\n02/05 B : Ce soir, Vénissieux. Je n'en dirai pas plus."
@@ -342,7 +342,146 @@
         "onFail": "Aubry lee el último mensaje en voz alta, despacio: «Ce soir, Vénissieux». Era la noche en que murió.",
         "next": "s6"
       },
-      "art": "commissariat"
+      "art": "box-v",
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "calendrier",
+            "x": 24,
+            "y": 12,
+            "w": 15,
+            "h": 12,
+            "word": [
+              "le calendrier",
+              "el calendario"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un calendrier de garage. En avril, tous les jeudis sont entourés en rouge. Le 2 mai aussi, avec une seule lettre : « V ».",
+                "tr": "Un calendario de taller. En abril, todos los jueves están rodeados en rojo. El 2 de mayo también, con una sola letra: «V»."
+              }
+            ]
+          },
+          {
+            "id": "pneus",
+            "x": 10,
+            "y": 42,
+            "w": 16,
+            "h": 27,
+            "word": [
+              "les pneus",
+              "los neumáticos"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Derrière la pile de pneus, le sac de congélation où était caché le téléphone. Fred savait qu'il en aurait besoin un jour.",
+                "tr": "Detrás de la pila de neumáticos, la bolsa de congelados donde estaba escondido el móvil. Fred sabía que algún día le haría falta.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "etabli",
+            "x": 45,
+            "y": 50,
+            "w": 36,
+            "h": 20,
+            "word": [
+              "l'établi",
+              "el banco de trabajo"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un établi, des outils rangés au millimètre. Trop propres. Quelqu'un est passé ici avant la police.",
+                "tr": "Un banco de trabajo con las herramientas ordenadas al milímetro. Demasiado limpias. Alguien ha pasado por aquí antes que la policía."
+              }
+            ]
+          },
+          {
+            "id": "bidon",
+            "x": 78,
+            "y": 66,
+            "w": 15,
+            "h": 13,
+            "word": [
+              "le bidon",
+              "el bidón"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un bidon d'essence rouge, vide. Le bouchon manque. Aubry : « À Vénissieux, à côté de la voiture, on a ramassé un bouchon rouge. »",
+                "tr": "Un bidón de gasolina rojo, vacío. Le falta el tapón. Aubry: «En Vénissieux, al lado del coche, recogimos un tapón rojo»."
+              }
+            ]
+          },
+          {
+            "id": "housse",
+            "x": 19,
+            "y": 69,
+            "w": 34,
+            "h": 13,
+            "word": [
+              "la housse",
+              "la funda"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Une housse de voiture, en tas par terre. La voiture qu'elle couvrait n'est plus là : celle de Bruno, celle qu'il avait prêtée à Fred.",
+                "tr": "Una funda de coche, amontonada en el suelo. El coche que tapaba ya no está: el de Bruno, el que le había prestado a Fred."
+              }
+            ]
+          },
+          {
+            "id": "sac",
+            "x": 50,
+            "y": 75,
+            "w": 31,
+            "h": 18,
+            "word": [
+              "le sac de sport",
+              "la bolsa de deporte"
+            ],
+            "acts": [
+              {
+                "v": "Ouvrir",
+                "es": "Abrir",
+                "fr": "Des liasses de billets de 50 €, tenues par des élastiques. Aubry les a comptées : 12 000 €. Le prix du silence de Fred, versé en plusieurs fois.",
+                "tr": "Fajos de billetes de 50 € sujetos con gomas. Aubry los ha contado: 12.000 €. El precio del silencio de Fred, pagado en varias veces."
+              }
+            ]
+          },
+          {
+            "id": "cadenas",
+            "x": 20,
+            "y": 88,
+            "w": 18,
+            "h": 9,
+            "word": [
+              "le cadenas",
+              "el candado"
+            ],
+            "acts": [
+              {
+                "v": "Regarder",
+                "es": "Mirar",
+                "fr": "Un cadenas coupé à la pince : c'est la police, ce matin. Avant elle, personne n'avait forcé la porte. Celui qui est venu avait la clé.",
+                "tr": "Un candado cortado con cizalla: ha sido la policía, esta mañana. Antes, nadie había forzado la puerta. Quien vino tenía la llave."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "s6",
