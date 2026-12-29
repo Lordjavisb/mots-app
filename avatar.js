@@ -227,7 +227,7 @@ function avMenu() {
     </ul>
     <h3 class="kicker set-h">Ajustes</h3>
     <ul class="set-list">
-      ${[['vibra', 'Vibración', 'Al fallar y al ganar un juego'], ['anim', 'Animaciones', 'Ondas al pulsar y movimiento del avatar'], ['avReact', 'Reacciones del avatar', 'Se alegra si aciertas y se enfada si fallas'],
+      ${[['leer', 'Leer al tocar', 'Pronuncia cada palabra cuando la tocas'], ['vibra', 'Vibración', 'Al fallar y al ganar un juego'], ['anim', 'Animaciones', 'Ondas al pulsar y movimiento del avatar'], ['avReact', 'Reacciones del avatar', 'Se alegra si aciertas y se enfada si fallas'],
         ['trad', 'Traducción de los rótulos', 'Rótulos en castellano bajo los del idioma, hasta A2'], ['rom', 'Lectura en alfabeto latino', 'Junto al árabe, entre paréntesis, hasta B1']]
         .map(([k, t, d]) => `<li class="set-item"><label class="set-sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-pref="${k}"${pref(k) ? ' checked' : ''}></label></li>`).join('')}
     </ul>

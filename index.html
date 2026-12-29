@@ -2112,7 +2112,7 @@ const LANG_UI = {
 };
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
 /* Ajustes de la app (desde la ficha del avatar) */
-const PREF_KEY = 'mots.prefs', PREF_DEF = { vibra: true, anim: true, avReact: true, rom: true, trad: true };
+const PREF_KEY = 'mots.prefs', PREF_DEF = { vibra: true, anim: true, avReact: true, rom: true, trad: true, leer: true };
 function prefs() { try { return Object.assign({}, PREF_DEF, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch (e) { return Object.assign({}, PREF_DEF); } }
 const pref = k => prefs()[k];
 function setPref(k, v) { const p = prefs(); p[k] = v; try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch (e) { /* sin almacenamiento */ } applyPrefs(); }
@@ -2656,6 +2656,9 @@ async function openWordPop(word, anchor, zoneEl) {
   WP.el = $('#wpop'); WP.word = w; WP.res = GLOSS.has(WP.lang + ':' + w) ? GLOSS.get(WP.lang + ':' + w) : undefined; WP.anchor = anchor || null;
   if (anchor) anchor.classList.add('w-on');
   WP.el.innerHTML = wpopHtml(); WP.el.hidden = false;
+  /* Se oye al tocarla, salvo que el ejercicio pregunte justo cómo se lee y aún no se haya contestado */
+  const spoils = S.view === 'lessons' && L.phase === 'ex' && !L.result && (curEx() || {}).prompt === '¿Cómo se lee?';
+  if (pref('leer') && !spoils && canListen(WP.lang)) speak(w, false, WP.lang);
   if (WP.res !== undefined) return;
   const ctl = new AbortController(); WP.ctl = ctl;
   const timer = setTimeout(() => ctl.abort(), 12000);
