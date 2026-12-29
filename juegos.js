@@ -607,7 +607,7 @@ async function showGames() {
     const chip = t => `<button type="button" class="tense" data-gm-theme="${t.id}" aria-pressed="${GM.theme === t.id}">${esc(t.name)}</button>`;
     themeRow = `<p class="gm-lab">Tema</p><div class="gm-src gm-themes" role="group" aria-label="Tema de vocabulario">${chip({ id: 'mix', name: 'Al azar' })}${tl.level.map(chip).join('')}${tl.basic.length ? '<span class="gm-src-sep" aria-hidden="true"></span>' + tl.basic.map(chip).join('') : ''}</div>`;
     const qt = (PRACTICE_TOPICS[lang] || []).filter(t => GM_QUICK.includes(t.id));
-    if (qt.length) quick = `<p class="gm-lab gm-lab-q">Ejercicios rápidos</p><div class="gm-quick">${qt.map(t => `<button type="button" class="gm-q" data-gm-quick="${t.id}"><b>${esc(t.name)}</b><small>${esc(t.desc.split(' / ')[0])}</small></button>`).join('')}</div>`;
+    if (qt.length) quick = `<p class="gm-lab gm-lab-q">Ejercicios rápidos</p><div class="gm-quick">${qt.map(t => `<button type="button" class="gm-q" data-gm-quick="${t.id}"><b ${LA(lang)}>${esc(topicName(t, lang))}</b><small>${esc(lang === 'ar' && pref('trad') ? t.name : t.desc.split(' / ')[0])}</small></button>`).join('')}</div>`;
   }
   box.innerHTML = `${escHead('marche', ui().study.games, 'Vocabulario')}${pick}${note}${themeRow}${daily}<ul class="gm-grid">${list}</ul>${quick}`;
 }

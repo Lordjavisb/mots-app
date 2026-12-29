@@ -1107,6 +1107,15 @@ html{touch-action:pan-x pan-y}
 .hint-poor{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted)}.hint-poor svg{flex:none;margin-top:1px}
 /* Oferta de traslado */
 .hm2-move{margin:22px 0 4px;padding:16px;border:1px dashed var(--hair2);border-radius:14px;background:#FBF8F1}
+.t-es{margin:2px 0 0;font:400 14px/1.35 'Archivo',sans-serif;color:var(--muted);text-align:left}
+#lessonBox .banner [lang="ar"],.hm2-move [lang="ar"]{text-align:left}.banner .kicker[lang="ar"],.mv-paper[lang="ar"]{font:700 16px/1.5 'Amiri',serif;letter-spacing:0}
+.hm2-move h3[lang="ar"]{font:700 23px/1.4 'Amiri',serif}.mv-txt[lang="ar"]{font:400 19px/1.75 'Amiri',serif;text-align:right!important}.level-name [lang="ar"]{font:700 19px/1.3 'Amiri',serif}
+.node-lbl .t[lang="ar"]{text-align:left}.node-lbl.r .t[lang="ar"]{text-align:right}.carta-n b[lang="ar"]{font:700 20px/1.4 'Amiri',serif}.gm-q b[lang="ar"]{font:700 18px/1.4 'Amiri',serif;text-align:left}
+.sheet .u-title[lang="ar"]{text-align:left}.map-lvl [lang="ar"],.lvl-name [lang="ar"]{font:700 16px/1.4 'Amiri',serif}
+.banner .kicker[lang="ar"]{margin:0;font-size:14px;line-height:1.25}.banner .u-title[lang="ar"]{font-size:19px;line-height:1.35}.banner .t-es{margin:0;font-size:13px;line-height:1.2}
+.banner:has([lang="ar"]){padding-top:6px;padding-bottom:7px}
+.node-lbl .t[lang="ar"]{line-height:1.6}#lessonBox .card>.u-title[lang="ar"],.th-title[lang="ar"],.th-it[lang="ar"]{text-align:left!important}
+.folder-meta bdi[lang="ar"]{font:700 18px/1.3 'Amiri',serif}.hm2-move .t-es{margin-bottom:8px}
 .mv-paper{margin:0;font:italic 600 13px 'Newsreader',Georgia,serif;color:var(--muted)}
 .hm2-move h3{margin:4px 0 6px;font:600 21px/1.2 'Newsreader',Georgia,serif}
 .mv-txt{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--muted)}
@@ -2107,7 +2116,7 @@ const LANG_UI = {
     doors: { inv: 'A investigação', study: 'A formação', games: 'O vocabulário' },
     inv: { case: 'Caso', carnet: 'Caderno', registre: 'Arquivo', plan: 'Mapa' },
     study: { lessons: 'Percurso', theory: 'Teoria', review: 'Revisões', search: 'Palavras', practice: 'Prática', games: 'Vocabulário', teoria: 'Teoria' },
-    notebook: { title: 'Las postales de Baltazar', n: 5, unit: 'postales', empty: 'Algunos casos resueltos traen una postal sin firma. Son cinco.' }
+    notebook: { title: 'Os postais do Baltazar', n: 5, unit: 'postales', empty: 'Algunos casos resueltos traen una postal sin firma. Son cinco.' }
   }
 };
 const LAST_KEY = 'mots.last', LANG_KEY = 'mots.lang';
@@ -2176,6 +2185,13 @@ function bilingual() {
   if (!lv) { try { lv = localStorage.getItem(levelKey()); } catch (e) { lv = null; } }
   return !lv || ['A1', 'A2'].includes(lv);
 }
+/* Títulos de unidades, lecciones, teoría y práctica: en el idioma que se estudia. En árabe llevan su traducción (campo «es»),
+   salvo que se apaguen las traducciones en los ajustes */
+const glosa = x => x && x.es && pref('trad') ? x.es : '';
+const glosaHtml = x => glosa(x) ? `<p class="t-es" lang="es" dir="ltr">${esc(glosa(x))}</p>` : '';
+/* Atributos de un título según su escritura */
+const ta = t => hasAr(String(t || '')) ? 'lang="ar" dir="rtl"' : `lang="${S.lang}"`;
+const enLinea = x => `<bdi ${ta(x.title)}>${esc(x.title)}</bdi>${glosa(x) ? ` (${esc(glosa(x))})` : ''}`;
 /* Títulos de caso: en árabe, el título en castellano manda y el árabe va debajo, donde iba la transliteración */
 const arCase = k => cl() === 'ar' && !!k.es;
 function caseTitleSub(k) { return arCase(k) ? `<span class="case-ar" lang="ar" dir="rtl">${esc(k.title)}</span>` : ''; }
@@ -2299,8 +2315,8 @@ function studyFolderHtml() {
         ${tabs.map(l => `<button type="button" role="tab" class="tf-tab${l === front ? ' active' : ''}" aria-selected="${l === front}" ${l === front ? '' : `data-sfront="${esc(l.id)}"`} aria-label="${esc(l.id)}, ${esc(l.name)}">${esc(l.id)}</button>`).join('')}
       </div>
       <div class="folder-body${firstActive ? ' first-active' : ''}" role="tabpanel">
-        <div class="level-line"><span class="level-big">${esc(front.id)}</span><span class="level-name">${esc(front.name)}<span class="ruler" style="--p:${info.pct}%" aria-label="${info.pct} % del nivel"><i></i></span></span></div>
-        <p class="folder-meta">${info.lesson ? `${info.pct ? 'Siguiente lección' : 'Primera lección'}: <span lang="${S.lang}">${esc(info.lesson.title)}</span>` : 'Nivel completado.'}</p>
+        <div class="level-line"><span class="level-big">${esc(front.id)}</span><span class="level-name"><span ${ta(front.name)} style="text-align:left">${esc(front.name)}</span><span class="ruler" style="--p:${info.pct}%" aria-label="${info.pct} % del nivel"><i></i></span></span></div>
+        <p class="folder-meta">${info.lesson ? `${info.pct ? 'Siguiente lección' : 'Primera lección'}: ${enLinea(info.lesson)}` : 'Nivel completado.'}</p>
         <button type="button" class="btn-ghost" data-home="study" data-level="${esc(front.id)}">${bt('map')} ${esc(front.id)}</button>
         <div class="tf-more">
           ${(PRACTICE_TOPICS[S.lang] || []).length ? `<button type="button" class="btn-ghost" data-home="practice" data-level="${esc(front.id)}">${ICON.target}<span>Práctica a la carta</span></button>` : ''}
@@ -2405,9 +2421,15 @@ function drawHome2() {
 /* Traslado a otra ciudad: de momento solo se anuncia (París aún no existe). Requisitos: cerrar al menos una temporada
    (o, si el idioma no tiene temporadas, todos los casos de la ciudad), 5.000 XP y fichas. */
 const MOVES = {
-  fr: { to: 'París', kick: 'Agence Morel · Ascenso', title: 'Una oficina propia en París', txt: 'Simone Morel abre una oficina de la agencia en París y quiere que la dirijas tú. Si cumples los requisitos, puedes aceptar el puesto.' },
-  ar: { to: 'Beirut', kick: 'Una propuesta de Rami · Ascenso', title: 'Un despacho propio en Beirut', txt: 'Un antiguo colega de Rami dirige una agencia de investigación en Beirut y busca a alguien para abrir un despacho. Rami te ha recomendado. Si cumples los requisitos, el puesto es tuyo.' },
-  pt: { to: 'Río de Janeiro', kick: 'Escritório Valadares · Ascenso', title: 'Un despacho propio en Río de Janeiro', txt: 'Amélia Valadares necesita a alguien al otro lado del Atlántico: hay unos negativos que recoger en Santa Teresa y un despacho por abrir. Si cumples los requisitos, puedes aceptar el puesto.' } };
+  fr: { to: 'París', kick: 'Agence Morel · Promotion', title: 'Un bureau à toi à Paris',
+    txt: "Simone Morel ouvre un bureau de l'agence à Paris et veut que tu le diriges. Si tu remplis les conditions, tu peux accepter le poste.",
+    es: 'Simone Morel abre una oficina de la agencia en París y quiere que la dirijas tú. Si cumples los requisitos, puedes aceptar el puesto.' },
+  ar: { to: 'Beirut', kick: 'اِقْتِراحٌ مِنْ رامي · تَرْقِيَة', title: 'مَكْتَبٌ جَديدٌ في بَيْروت', titleEs: 'Un despacho nuevo en Beirut',
+    txt: 'زَميلٌ قَديمٌ لِرامي يُديرُ وَكالَةَ تَحْقيقٍ في بَيْروت، وَيَبْحَثُ عَنْ شَخْصٍ يَفْتَحُ مَكْتَبًا جَديدًا. اِقْتَرَحَ رامي اسْمَك. عِنْدَ اسْتيفاءِ الشُّروط، الوَظيفَةُ لَك.',
+    es: 'Un antiguo colega de Rami dirige una agencia de investigación en Beirut y busca a alguien para abrir un despacho. Rami te ha recomendado. Si cumples los requisitos, el puesto es tuyo.' },
+  pt: { to: 'Río de Janeiro', kick: 'Escritório Valadares · Promoção', title: 'O teu próprio escritório no Rio de Janeiro',
+    txt: 'A Amélia Valadares precisa de alguém do outro lado do Atlântico: há uns negativos para ir buscar a Santa Teresa e um escritório por abrir. Se cumprires os requisitos, podes aceitar o lugar.',
+    es: 'Amélia Valadares necesita a alguien al otro lado del Atlántico: hay unos negativos que recoger en Santa Teresa y un despacho por abrir. Si cumples los requisitos, puedes aceptar el puesto.' } };
 const fmtN = v => String(v).replace(/\B(?=(\d{3})+$)/g, '.');
 function moveHtml(done, n) {
   const m = MOVES[S.lang]; if (!m || !n) return '';
@@ -2419,8 +2441,8 @@ function moveHtml(done, n) {
     : [`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n];
   const reqs = [first, [`Tener ${String(xpNeed).replace(/\B(?=(\d{3})+$)/g, '.')} XP de ${NAMES[S.lang].toLowerCase()}`, xpOf(P, S.lang), xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
   const ok = reqs.every(r => r[1] >= r[2]);
-  return `<article class="hm2-move"><p class="mv-paper">${esc(m.kick)}</p><h3>${esc(m.title)}</h3>
-    <p class="mv-txt">${esc(m.txt)}</p>
+  return `<article class="hm2-move"><p class="mv-paper" ${ta(m.kick)}>${esc(m.kick)}</p><h3 ${ta(m.title)}>${esc(m.title)}</h3>${glosaHtml({ es: m.titleEs })}
+    <p class="mv-txt" ${ta(m.txt)}>${esc(m.txt)}</p><details class="intro-es"><summary>Ver en castellano</summary><p>${esc(m.es)}</p></details>
     <ul class="mv-reqs">${reqs.map(r => `<li class="${r[1] >= r[2] ? 'ok' : ''}"><span>${r[0]}</span><b>${fmtN(Math.min(r[1], r[2]))}/${fmtN(r[2])}</b></li>`).join('')}</ul>
     <button type="button" class="btn-ghost" data-hm2="move"${ok ? '' : ' disabled'}>Aceptar el puesto en ${esc(m.to)}</button></article>`;
 }
@@ -2511,11 +2533,11 @@ function continueTarget() {
   const r = loadResume();
   if (r && L.units && L.units[r.file] && (L.units[r.file].lang || r.file.slice(0, 2)) === S.lang && r.file.startsWith(S.lang + '-')) {
     const u = L.units[r.file], les = r.idx === 'control' ? null : u.lessons[+r.idx];
-    return { kind: 'resume', title: les ? les.title : 'Control de unidad', sub: `Formación · ejercicio ${r.ei + 1} de ${r.total}` };
+    return { kind: 'resume', title: les ? les.title : UI().controlTitle, es: les ? glosa(les) : glosa({ es: UI().controlEs }), sub: `Formación · ejercicio ${r.ei + 1} de ${r.total}` };
   }
   /* El caso en curso ya está en la carpeta de investigación: aquí, solo la formación */
   const n = nextLessonInfo();
-  if (n && n.lesson) return { kind: 'next', file: n.unit.file, idx: n.unit.lessons.indexOf(n.lesson), title: n.lesson.title, sub: `Formación · ${n.level.id} · siguiente lección` };
+  if (n && n.lesson) return { kind: 'next', file: n.unit.file, idx: n.unit.lessons.indexOf(n.lesson), title: n.lesson.title, es: glosa(n.lesson), sub: `Formación · ${n.level.id} · siguiente lección` };
   return null;
 }
 function continueHtml() {
@@ -3161,8 +3183,8 @@ function buildControl(u, exIds) {
     : shuffle(u.lessons.filter(l => !l.passage && !l.lines).flatMap(l => shuffle([...l.exercises]).slice(0, 2)));
   return {
     id: 'control',
-    title: UI().controlTitle,
-    focus: 'Repaso mixto · ' + u.title,
+    title: UI().controlTitle, es: UI().controlEs,
+    focus: 'Repaso mixto · ' + (u.es || u.title),
     intro: `${exercises.length} ejercicios mezclados de todas las lecciones de la unidad. Supera al menos la mitad para ganar el trofeo y abrir el camino a la unidad siguiente.`,
     exercises
   };
@@ -3242,11 +3264,12 @@ async function fetchJson(path) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
+const lvlName = lv => `<bdi ${ta(ui().name)}>${esc(ui().name)}</bdi> · ${esc(lv.id)} · <bdi ${ta(lv.name)}>${esc(lv.name)}</bdi>`;
 const currentLevel = () => L.index.levels.find(l => l.id === L.level) || L.index.levels[0];
 const COURSE_KEY = 'mots.course';
 const COURSE_UI = {
   fr: { stage: 'Étape', start: 'Départ', end: 'Arrivée', control: 'Contrôle', controlTitle: 'Contrôle de l’unité' },
-  ar: { stage: 'Etapa', start: 'Salida', end: 'Llegada', control: 'Examen', controlTitle: 'Examen de la unidad' },
+  ar: { stage: 'المَرْحَلَة', start: 'البِدايَة', end: 'النِّهايَة', control: 'اِخْتِبار', controlTitle: 'اِخْتِبارُ الوَحْدَة', controlEs: 'Examen de la unidad' },
   pt: { stage: 'Etapa', start: 'Partida', end: 'Chegada', control: 'Controlo', controlTitle: 'Controlo da unidade' }
 };
 const UI = () => COURSE_UI[L.index && L.index.lang] || COURSE_UI.fr;
@@ -3284,7 +3307,7 @@ function levelsHtml() {
   return `${courses}<div class="lvls" role="group" aria-label="Nivel">${L.index.levels.map(l => {
     const pct = Math.round(100 * levelProgress(l));
     return `<button type="button" class="lvl" data-level="${esc(l.id)}" aria-pressed="${l.id === L.level}" aria-label="${esc(l.id)} · ${esc(l.name)} · ${pct} %">${esc(l.id)}<span class="lvl-mini" aria-hidden="true"><i style="width:${pct}%"></i></span></button>`;
-  }).join('')}</div><p class="lvl-name">${esc(L.index.name)} · ${esc(cur.id)} · ${esc(cur.name)}</p>`;
+  }).join('')}</div><p class="lvl-name">${lvlName(cur)}</p>`;
 }
 async function ensureLessons(box) {
     if (!L.catalog) {
@@ -3380,7 +3403,7 @@ function nextExercise() {
 function lessonTop() {
   const counter = L.phase === 'ex' ? `${L.ei + 1} / ${curLesson().exercises.length}` : '';
   const th = (L.phase === 'ex' || L.phase === 'intro') ? lessonFiche() : null;
-  return `<div class="l-top">${th ? `<button type="button" class="th-link" data-theory="${esc(th.id)}">${BOOK} Teoría: ${esc(th.title)}</button>` : ''}<span class="l-top-r"><span class="tag">${counter}</span>${L.phase === 'ex' || L.phase === 'intro' ? `<button type="button" class="icon-btn" data-act="lookup" aria-label="Buscar una palabra en el diccionario"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>` : ''}</span></div>`;
+  return `<div class="l-top">${th ? `<button type="button" class="th-link" data-theory="${esc(th.id)}">${BOOK} Teoría: <bdi>${esc(th.title)}</bdi></button>` : ''}<span class="l-top-r"><span class="tag">${counter}</span>${L.phase === 'ex' || L.phase === 'intro' ? `<button type="button" class="icon-btn" data-act="lookup" aria-label="Buscar una palabra en el diccionario"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>` : ''}</span></div>`;
 }
 function optionsHtml(ex, checked) {
   return `<div class="opts" role="group" aria-label="Opciones">${L.order.map((o, i) => {
@@ -3502,7 +3525,7 @@ function feedbackHtml(ex) {
   if (r === 'ok' && L.overridden) html += '<div class="why">Tu respuesta queda guardada como válida para este ejercicio.</div>';
   if (canSayAnswer(ex)) html += sayAnswerHtml('data-say-ans');
   const th = r !== 'ok' ? lessonFiche() : null;
-  if (th) html += `<button type="button" class="th-link th-fb" data-theory="${esc(th.id)}">${BOOK} Repasar la teoría: ${esc(th.title)}</button>`;
+  if (th) html += `<button type="button" class="th-link th-fb" data-theory="${esc(th.id)}">${BOOK} Repasar la teoría: <bdi>${esc(th.title)}</bdi></button>`;
   return html + '</div>';
 }
 function actionHtml(ex) {
@@ -3828,6 +3851,18 @@ const PRACTICE_TOPICS = {
   ]
 };
 
+/* Nombres de los temas en el idioma que se estudia (el castellano de cada tema queda como traducción en árabe) */
+const TOPIC_NAMES = {
+  fr: { conj: 'La conjugaison', art: 'Les articles et les partitifs', subj: 'Le subjonctif', 'fr-pron': 'Les pronoms compléments', 'fr-comp': 'Comparatifs et superlatifs', 'fr-neg': 'La négation', 'fr-prep': 'Prépositions de lieu et de temps', 'fr-rel': 'Les pronoms relatifs',
+    'b-num': 'Les nombres', 'b-time': "L'heure", 'b-ord': 'Les ordinaux', 'b-prep': 'Où est-ce ?', 'b-prof': 'Les métiers', 'b-pais': 'Pays et nationalités' },
+  pt: { conj: 'A conjugação', 'pt-contr': 'Contrações e artigos', 'pt-pron': 'Os pronomes e o seu lugar', 'pt-pass': 'Os passados', subj: 'O conjuntivo', 'pt-inf': 'O infinitivo pessoal', 'pt-serestar': 'Ser, estar, ficar, andar', 'pt-falsos': 'Falsos amigos',
+    'b-num': 'Os números', 'b-time': 'As horas', 'b-ord': 'Os ordinais', 'b-prep': 'Onde está?', 'b-prof': 'As profissões', 'b-pais': 'Países e nacionalidades' },
+  ar: { pron: 'الضَّمائِر', arconj: 'تَصْريفُ الأَفْعال', aradj: 'الصِّفاتُ وَالجُموع', ardual: 'المُثَنّى', 'ar-neg': 'النَّفْي', 'ar-idafa': 'الإِضافَة', 'ar-prep': 'حُروفُ الجَرِّ وَالضَّمائِر', 'ar-inna': 'كانَ وَإِنَّ وَأَخَواتُهُما',
+    'e-formas': 'أَشْكالُ الحُروف', 'e-union': 'وَصْلُ الحُروف', 'e-leer': 'القِراءَةُ بِالحَرَكات', 'e-signos': 'عَلاماتُ الكِتابَة',
+    'b-num': 'الأَعْداد', 'b-time': 'السّاعَة', 'b-ord': 'الأَعْدادُ التَّرْتيبِيَّة', 'b-prep': 'أَيْنَ هُوَ؟', 'b-prof': 'المِهَن', 'b-pais': 'البُلْدانُ وَالجِنْسِيّات' }
+};
+const topicName = (t, lang) => (TOPIC_NAMES[lang || L.course] || {})[t.id] || t.name;
+
 /* ---------- Práctica a la carta: configuración, mezcla y sesión ---------- */
 const PRACTICE_KEY = 'mots.practice';
 const TENSE_ORDER = ['pres', 'pc', 'imp', 'fut', 'cond', 'subj'];
@@ -3882,7 +3917,7 @@ function startPractice(over) {
   if (!built.exercises.length) return;
   L.unit = { id: 'practica', file: null, lang: L.index.lang, title: 'Práctica', lessons: [] };
   L.idx = 'practice';
-  L.lesson = { id: 'practica', kind: 'practice', title: built.topic.name, focus: 'Práctica a la carta', intro: '', exercises: built.exercises, counts: built.counts };
+  L.lesson = { id: 'practica', kind: 'practice', title: topicName(built.topic), es: L.course === 'ar' ? built.topic.name : '', focus: 'Práctica a la carta', intro: '', exercises: built.exercises, counts: built.counts };
   L.key = 'practica';
   L.mistakes = []; L.results = []; L.score = 0; L.outcome = null;
   L.ei = -1;
@@ -3906,8 +3941,8 @@ function practiceSetupHtml() {
   const item = t => {
     const due = practiceDue(t.id).length;
     return `<li><button type="button" class="carta-it" data-topic="${t.id}" aria-pressed="${cur(t)}">
-        <span class="carta-n"><b>${esc(t.name)}</b><i aria-hidden="true"></i><em aria-hidden="true">${cur(t) ? '✓' : ''}</em></span>
-        ${t.basic ? '' : `<span class="carta-d" dir="ltr">${esc(t.desc)}</span>`}
+        <span class="carta-n"><b ${ta(topicName(t))}>${esc(topicName(t))}</b><i aria-hidden="true"></i><em aria-hidden="true">${cur(t) ? '✓' : ''}</em></span>
+        ${L.course === 'ar' && pref('trad') ? `<span class="carta-d" dir="ltr">${esc(t.name)}</span>` : t.basic ? '' : `<span class="carta-d" dir="ltr">${esc(t.desc)}</span>`}
         ${due ? `<span class="tp-due">${due} ${due === 1 ? 'fallo pendiente' : 'fallos pendientes'}</span>` : ''}
       </button>${cur(t) && opts ? `<div class="carta-op">${opts}</div>` : ''}</li>`;
   };
@@ -3985,8 +4020,8 @@ function mapModel() {
     const banner = { u, num: ui + 1, top: y - 6, y: y + PLACE_H + 12, done: !!(P.lessons[bossKey] && P.lessons[bossKey].stars), total: u.lessons.length + 1, passed: 0 };
     banners.push(banner);
     y += PLACE_H + 104;
-    const items = u.lessons.map((l, i) => ({ f, u, idx: String(i), key: u.id + '/' + l.id, title: l.title, sub: l.focus, num: i + 1, count: l.exercises.length, reading: !!(l.passage || l.lines) }));
-    items.push({ f, u, idx: 'control', key: bossKey, title: UI().control, sub: 'Repaso de la unidad', boss: true, count: Math.min(12, u.lessons.filter(l => !l.passage && !l.lines).length * 2) });
+    const items = u.lessons.map((l, i) => ({ f, u, idx: String(i), key: u.id + '/' + l.id, title: l.title, es: l.es, sub: l.focus, num: i + 1, count: l.exercises.length, reading: !!(l.passage || l.lines) }));
+    items.push({ f, u, idx: 'control', key: bossKey, title: UI().control, es: UI().controlEs, sub: 'Repaso de la unidad', boss: true, count: Math.min(12, u.lessons.filter(l => !l.passage && !l.lines).length * 2) });
     items.forEach((it, k) => {
       const off = OFFSETS[n % OFFSETS.length];
       it.x = MID + off;
@@ -4089,7 +4124,7 @@ function mapHtml(m, head = '') {
   const painted = paintedRoad(m);
   const decos = m.decos.map(d => `<div class="deco" style="left:${d.x}px;top:${d.y}px"><img src="art/deco-${d.name}.webp" alt="" loading="lazy" decoding="async"></div>`).join('');
   const banners = m.banners.map(b => `<img class="place" src="${placeSrc(b.u)}" style="top:${b.top}px;height:${PLACE_H}px" alt="" decoding="async"${b.num > 1 ? ' loading="lazy"' : ''}><div class="banner${b.done ? ' done' : ''}" style="top:${b.y}px">
-      <div class="b-txt"><p class="kicker">${UI().stage} ${b.num} · ${esc(b.u.region || '')}</p><h3 class="u-title">${esc(b.u.title)}</h3>
+      <div class="b-txt"><p class="kicker" ${ta(b.u.title)}>${UI().stage} ${b.num} · ${esc(b.u.place || b.u.region || '')}</p><h3 class="u-title" ${ta(b.u.title)}>${esc(b.u.title)}</h3>${glosaHtml(b.u)}
         <span class="b-prog"><span class="b-bar"><i style="width:${Math.round(100 * b.passed / b.total)}%"></i></span>${b.passed}/${b.total}</span></div>
       ${b.done ? `<span class="b-trophy" aria-label="Unidad completada">${ICON.trophy('#C9952B', 26)}</span>` : ''}
     </div>`).join('');
@@ -4105,7 +4140,7 @@ function mapHtml(m, head = '') {
     return `<button type="button" class="node ${it.state}${it.boss ? ' boss' : ''}" style="left:${it.x}px;top:${it.y}px" data-node="${i}" aria-label="${esc(label)}" aria-haspopup="dialog">${inner}</button>
       <div class="node-lbl ${it.state}${left ? ' r' : ''}" style="left:${lx}px;top:${it.y}px" aria-hidden="true">
         ${it.state === 'done' ? starsHtml(it.stars) : ''}
-        <span class="t" ${la(it.title)}>${esc(it.title)}</span>${esc(it.sub)}
+        <span class="t" ${la(it.title)}>${esc(it.title)}</span>${esc(it.state === 'skip' ? it.sub : it.boss ? it.sub : glosa(it) || it.sub)}
         ${RES && RES.key === it.key ? `<span class="resume">En curso · ${RES.ei + 1}/${RES.total}</span>` : ''}
       </div>`;
   }).join('');
@@ -4129,7 +4164,7 @@ function renderMap() {
   const box = $('#lessonBox');
   const lv = currentLevel();
   const m = MAP = mapModel();
-  box.innerHTML = mapHtml(m, `<p class="lvl-name map-lvl">${esc(L.index.name)} · ${esc(lv.id)} · ${esc(lv.name)}</p>`);
+  box.innerHTML = mapHtml(m, `<p class="lvl-name map-lvl">${lvlName(lv)}</p>`);
   const target = m.cur >= 0 ? m.cur : m.nodes.length - 1;
   const from = L.pinAt[lv.id];
   const pinEl = $('#pin');
@@ -4177,7 +4212,7 @@ function openSheet(i) {
   sheet.innerHTML = `<div class="sheet-grip" aria-hidden="true"></div>
     <div class="sheet-head">${landmarkImg(it.u, 60)}<div>
       <p class="kicker" style="margin:0">${it.boss ? 'Control de unidad' : it.reading ? 'Lectura' : 'Lección ' + it.num} · ${it.count} ejercicios</p>
-      <h3 class="u-title" id="sheetTitle" ${la(it.title)} style="margin:2px 0 0">${esc(it.title)}</h3>
+      <h3 class="u-title" id="sheetTitle" ${la(it.title)} style="margin:2px 0 0">${esc(it.title)}</h3>${it.boss ? '' : glosaHtml(it)}
       <p class="sub" style="margin:2px 0 0">${esc(it.sub)}</p></div></div>
     ${body}`;
   sheet.hidden = false;
@@ -4260,7 +4295,7 @@ function renderLessons() {
     box.innerHTML = `${lessonTop()}
       <article class="card">
         <div class="kicker" style="margin-top:0">${esc(l.focus)}</div>
-        <h3 class="u-title" ${la(l.title)}>${esc(l.title)}</h3>
+        <h3 class="u-title" ${la(l.title)}>${esc(l.title)}</h3>${glosaHtml(l)}
         <p class="lesson-intro">${esc(l.intro)}</p>
         ${l.passage ? passageHtml(l.passage, true) : l.lines ? passageHtml('', true, 'Texto de la lectura', l.lines) : ''}
         <button type="button" class="btn-primary" data-act="begin">${bt('start')}</button>
@@ -4808,7 +4843,7 @@ function gateHtml(g) {
   }
   if (checked && g.type === 'ask') html += askReplyHtml(g, st);
   const thc = ficheForTags(g.tags, cl(), (curCase() || {}).level, g.fiche);
-  if (thc) html += `<button type="button" class="th-link" data-theory="${esc(thc.id)}" data-th-lang="${cl()}">${BOOK} Teoría: ${esc(thc.title)}</button>`;
+  if (thc) html += `<button type="button" class="th-link" data-theory="${esc(thc.id)}" data-th-lang="${cl()}">${BOOK} Teoría: <bdi>${esc(thc.title)}</bdi></button>`;
   if (!checked) {
     const helper = curCase().helper || (curCase().role === 'detective' ? 'Simone' : 'Karim');
     const paid = st.hint || ((curProg() || {}).hints || []).includes(curScene().id), have = fichas(cl());
@@ -5072,8 +5107,8 @@ function ficheHtml(f, lang) {
     return '';
   }).join('');
   const see = (f.see || []).map(id => ficheById(id, lang)).filter(Boolean);
-  return `<article class="th-fiche"><p class="kicker" style="margin-top:0">${esc(f.level)}${f.sub ? ' · ' + esc(f.sub) : ''}</p><h3 class="th-title" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</h3>${body}
-    ${see.length ? `<p class="kicker">Ver también</p><div class="th-see">${see.map(x => `<button type="button" class="th-link" data-theory="${esc(x.id)}" data-th-lang="${lang}">${BOOK} ${esc(x.title)}</button>`).join('')}</div>` : ''}</article>`;
+  return `<article class="th-fiche"><p class="kicker" style="margin-top:0">${esc(f.level)}${f.sub ? ' · ' + esc(f.sub) : ''}</p><h3 class="th-title" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</h3>${glosaHtml(f)}${body}
+    ${see.length ? `<p class="kicker">Ver también</p><div class="th-see">${see.map(x => `<button type="button" class="th-link" data-theory="${esc(x.id)}" data-th-lang="${lang}">${BOOK} <bdi>${esc(x.title)}</bdi></button>`).join('')}</div>` : ''}</article>`;
 }
 async function openTheory(id, lang, push) {
   lang = lang || S.lang;
@@ -5159,7 +5194,7 @@ async function showTheory() {
   drawTheory();
 }
 function ficheIndex(f) {
-  if (!f._ix) f._ix = fold([f.title, f.sub, f.keywords, ...(f.body || []).flatMap(b => b[0] === 'table' ? b[1].flat() : b.slice(1))].join(' ').replace(/[`*]/g, ''));
+  if (!f._ix) f._ix = fold([f.title, f.es || '', f.sub, f.keywords, ...(f.body || []).flatMap(b => b[0] === 'table' ? b[1].flat() : b.slice(1))].join(' ').replace(/[`*]/g, ''));
   return f._ix;
 }
 function drawTheory() {
@@ -5179,7 +5214,7 @@ function drawTheory() {
   const hit = f => !q || ficheIndex(f).includes(q);
   const groups = levels.map(lv => {
     const fs = d.fiches.filter(f => f.level === lv && hit(f));
-    return fs.length ? `<p class="kicker">${esc(lv)}${d.levels && d.levels[lv] ? ' · ' + esc(d.levels[lv]) : ''}</p><div class="th-list">${fs.map(f => `<button type="button" class="th-item" data-theory="${esc(f.id)}"><span class="th-it" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</span><span class="th-is">${esc(f.sub || '')}</span></button>`).join('')}</div>` : '';
+    return fs.length ? `<p class="kicker">${esc(lv)}${d.levels && d.levels[lv] ? ' · ' + esc(d.levels[lv]) : ''}</p><div class="th-list">${fs.map(f => `<button type="button" class="th-item" data-theory="${esc(f.id)}"><span class="th-it" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</span><span class="th-is" dir="auto">${esc(glosa(f) || f.sub || '')}</span></button>`).join('')}</div>` : '';
   }).join('');
   const lvBar = TH.level && !q ? `<p class="th-lvbar">Teoría de ${esc(TH.level)} · <button type="button" class="btn-link" data-th-all>Ver todos los niveles</button></p>` : '';
   $('#thResults').innerHTML = lvBar + (groups || '<p class="msg">Ninguna ficha coincide con la búsqueda.</p>');
@@ -5435,7 +5470,7 @@ async function renderCarnet(box) {
     return `<details class="nb-case"${x.k.id === curId ? ' open' : ''}><summary class="front-h">${arCase(x.k) ? `<span class="nbc-title" lang="es">${esc(x.k.es)}${caseTitleSub(x.k)}</span>` : `<span class="nbc-title" ${cla()}>${esc(x.k.title)}</span>`}<span>${esc(x.d.name)} · ${clues.length} ${clues.length === 1 ? 'pista' : 'pistas'}</span></summary>
         ${clues.length ? `<ul class="clues">${clues.map(cl => `<li><span ${cla()}>${tapWords(cl.fr)}</span><div class="sub">${esc(cl.es)}</div></li>`).join('')}</ul>` : '<p class="sub">No anotaste pistas en este caso.</p>'}</details>`;
   }).join('');
-  const nb = ui().notebook || { title: 'El cuaderno de Mireille', n: 5, unit: 'páginas', empty: 'Cada caso resuelto te devuelve una página arrancada.' };
+  const nb = ui().notebook || { title: 'Le carnet de Mireille', n: 5, unit: 'páginas', empty: 'Cada caso resuelto te devuelve una página arrancada.' };
   const pages = Object.values(s.notebook).filter(pg => langOfId(pg.case) === cl());
   box.innerHTML = `<div class="front">
       ${sections || '<p class="msg">Aquí se irán guardando las pistas que anotes en cada caso: frases subrayadas, respuestas de los testigos y datos comprobados.</p>'}
@@ -5572,7 +5607,7 @@ function renderCases() {
         ${Object.values(p.written || {}).filter(w => w.ok).map(w => `<div class="published"><p class="kicker" style="margin-top:0">Escrito por ti</p><p class="pub-body" ${cla()}>${tapWords(w.text)}</p></div>`).join('')}
         ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span ${cla()}>${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
       </article>
-      ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">${esc((ui().notebook || {}).title || 'El cuaderno de Mireille')}</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" ${cla()}>${tapWords(page.text)}</p></article>` : ''}
+      ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">${esc((ui().notebook || {}).title || 'Le carnet de Mireille')}</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" ${cla()}>${tapWords(page.text)}</p></article>` : ''}
       ${seasonEndHtml(C.cur)}
       <div class="actions"><button type="button" class="btn-ghost" data-case="${esc(C.cur)}">Jugar otra vez</button><button type="button" class="${seasonOf(C.cur) && seasonOf(C.cur).s.cases[seasonOf(C.cur).i + 1] ? 'btn-ghost' : 'btn-primary'}" data-cact="exit">Ver los casos</button></div>`;
     updateLessonReturn();
