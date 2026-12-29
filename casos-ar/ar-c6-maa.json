@@ -3,9 +3,9 @@
  "lang": "ar",
  "level": "C1",
  "district": "abdoun",
- "role": "periodista",
+ "role": "detective",
  "title": "الماء العكر",
- "premise": "En una escuela de Abdoun, veinte alumnos han enfermado del estómago en una sola semana. Desde hace un mes, el agua llega en camiones cisterna de una empresa nueva, mucho más barata. Laila quiere el reportaje, pero con una condición: nada que no puedas demostrar. Y nadie que hable contigo debe pagarlo.",
+ "premise": "En una escuela de Abdoun, veinte alumnos han enfermado del estómago en una sola semana. La directora, Suha, sospecha del agua, que desde hace un mes llega en camiones cisterna de una empresa nueva y muy barata; la empresa amenaza con demandar a quien diga algo. Suha pide ayuda a Rami: quiere un informe para el ministerio que nadie pueda tumbar. Y nadie que hable con vosotros debe pagarlo.",
  "grammarTags": [
   "istithna",
   "kada",
@@ -16,25 +16,25 @@
  "compose": [
   "s10"
  ],
- "helper": "Laila",
+ "helper": "Rami",
  "labels": {
-  "kicker": "صحيفة الصباح · تحقيق",
-  "headline": "Titular",
-  "facts": "¿Qué cuentas en el reportaje?",
-  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y protege a quien te lo pidió.",
-  "button": "Publicar",
-  "done": "Publicado",
-  "published": "Tu reportaje"
+  "kicker": "تقرير لمديرة المدرسة",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué pones en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
  },
  "characters": {
-  "laila": {
-   "name": "ليلى حدّاد",
-   "role": "Redactora jefe",
+  "rami": {
+   "name": "رامي",
+   "role": "Inspector retirado",
    "register": "tu",
    "voice": {
-    "rate": 0.85,
-    "pitch": 1.0,
-    "voice": 0
+    "rate": 0.8,
+    "pitch": 0.8,
+    "voice": 1
    }
   },
   "suha": {
@@ -106,8 +106,8 @@
    "es": "El laboratorio mandó el informe a la empresa hace tres semanas, y el director impidió enviarlo al ministerio."
   },
   "bir": {
-   "fr": "يملأ أبو خالد الصهريج من بئر خاصة في الأغوار، لا من محطة الوزارة.",
-   "es": "Abu Jaled llena la cisterna en un pozo privado del valle del Jordán, no en la estación del ministerio."
+   "fr": "يملأ أبو خالد الصهريج من بئر خاصة في مزرعة الصيرفي بالأغوار، لا من محطة الوزارة.",
+   "es": "Abu Jaled llena la cisterna en un pozo privado de la finca Al-Sayrafi, en el valle del Jordán, no en la estación del ministerio."
   },
   "wizara": {
    "fr": "أكدت الوزارة أن الشركة غير مسجلة وأن البئر لم تحصل على أي ترخيص.",
@@ -125,39 +125,39 @@
  "scenes": [
   {
    "id": "s1",
-   "place": "صحيفة الصباح · la redacción",
+   "place": "مقهى الحي",
    "kind": "dialogue",
-   "art": "sabah",
-   "intro": "Lunes, 8:45. Laila tiene delante una lista de nombres de niños y no la suelta.",
+   "art": "maqha-hayy",
+   "intro": "Lunes, 8:45. Rami tiene delante una lista de nombres de niños que le ha dado la directora de una escuela, y no la suelta.",
    "lines": [
     {
-     "who": "laila",
+     "who": "rami",
      "fr": "مرض عشرون تلميذا في مدرسة بعبدون خلال أسبوع واحد، كلهم بآلام في المعدة."
     },
     {
-     "who": "laila",
-     "fr": "يقال إن الماء الذي يصل إلى المدرسة يأتي في صهاريج شركة خاصة جديدة."
+     "who": "rami",
+     "fr": "مديرة المدرسة، سهى، تشك في الماء: يصل إلى المدرسة في صهاريج شركة خاصة جديدة."
     },
     {
-     "who": "laila",
-     "fr": "لا أريد أن ننشر إلا ما نستطيع إثباته. ولا أريد أن يدفع أحد ثمن كلامه معنا."
+     "who": "rami",
+     "fr": "طلبت مني تقريرا للوزارة، وشرطها واضح: ألا نكتب إلا ما نستطيع إثباته، وألا يدفع أحد ثمن كلامه معنا."
     }
    ],
    "gate": {
-    "prompt": "ماذا تطلب ليلى؟",
-    "answer": "ألا ننشر إلا ما نستطيع إثباته",
+    "prompt": "ماذا تشترط سهى؟",
+    "answer": "ألا نكتب إلا ما نستطيع إثباته",
     "options": [
-     "ألا ننشر إلا ما نستطيع إثباته",
-     "أن ننشر الخبر فورا",
+     "ألا نكتب إلا ما نستطيع إثباته",
+     "أن نرسل التقرير فورا",
      "أن نتصل بالوزير قبل كل شيء"
     ],
     "hint": "Escucha la última frase.",
-    "explain": "«لا أريد أن ننشر إلا ما نستطيع إثباته»: solo lo que podamos demostrar. لا … إلا: solo.",
+    "explain": "«ألا نكتب إلا ما نستطيع إثباته»: que no escribamos más que lo que podamos demostrar. ألّا = أنْ + لا; y لا … إلا equivale a «solo».",
     "tags": [
      "istithna"
     ],
     "fiche": "ar-excepcion",
-    "onFail": "Laila: «إلا ما نستطيع إثباته. لا شيء غير ذلك.»",
+    "onFail": "Rami: «إلا ما نستطيع إثباته. لا شيء غير ذلك.»",
     "clue": "tullab",
     "type": "choice",
     "next": "s2"
@@ -168,7 +168,7 @@
    "place": "مدرسة عبدون الأساسية · el pasillo",
    "kind": "dialogue",
    "art": "madrasa",
-   "intro": "En el pasillo de la escuela huele a lejía. La directora, Suha, habla bajo para que no la oigan los niños.",
+   "intro": "La directora, Suha, os espera en el pasillo, que huele a lejía. Habla bajo para que no la oigan los niños.",
    "lines": [
     {
      "who": "suha",
@@ -208,10 +208,10 @@
   },
   {
    "id": "s3",
-   "place": "صحيفة الصباح",
+   "place": "مقهى الحي",
    "kind": "document",
-   "art": "sabah",
-   "intro": "Esa noche llega un correo sin firma con un PDF adjunto.",
+   "art": "maqha-hayy",
+   "intro": "Esa noche, Rami recibe un correo sin firma con un PDF adjunto. Te lo reenvía sin una palabra.",
    "doc": {
     "type": "مختبر النقاء — تقرير تحليل",
     "text": "العينة رقم ٣٣٧\nالمصدر: صهريج شركة الينبوع، مدرسة عبدون الأساسية\nالنتيجة: بكتيريا قولونية تتجاوز الحد المسموح به بعشر مرات\nالتوصية: وقف استخدام الماء فورا"
@@ -303,7 +303,7 @@
    "lines": [
     {
      "who": "abukhalid",
-     "fr": "أملأ الصهريج من بئر خاصة هنا في الأغوار، لا من محطة الوزارة."
+     "fr": "أملأ الصهريج من بئر خاصة هنا في الأغوار، في مزرعة الصيرفي، لا من محطة الوزارة."
     },
     {
      "who": "abukhalid",
@@ -353,8 +353,8 @@
        {
         "v": "تَتَبَّعْهُ",
         "es": "Seguirla",
-        "fr": "الخُرْطومُ يَذْهَبُ إِلى فُتْحَةٍ في الأَرْضِ، بِلا اسْمٍ وَلا رَقْمٍ.",
-        "tr": "La manguera va a una boca en el suelo, sin nombre ni número.",
+        "fr": "الخُرْطومُ ما زالَ يَقْطُرُ، وَعَلَيْهِ طينٌ أَحْمَرُ مِنَ المَزْرَعَةِ.",
+        "tr": "La manguera todavía gotea y tiene barro rojo de la finca.",
         "key": true
        }
       ]
@@ -478,10 +478,10 @@
   },
   {
    "id": "s6",
-   "place": "صحيفة الصباح",
+   "place": "مقهى الحي",
    "kind": "document",
-   "art": "sabah",
-   "intro": "Laila ha llamado al Ministerio de Agua. Responden por escrito en dos horas.",
+   "art": "maqha-hayy",
+   "intro": "Suha ha escrito al Ministerio de Agua con vuestros datos. Responden por escrito en dos horas.",
    "doc": {
     "type": "بيان — وزارة المياه",
     "text": "أكدت الوزارة أن شركة الينبوع غير مسجلة لديها كمزود لمياه الشرب.\nوأضافت أن البئر التي تستخدمها الشركة في الأغوار لم تحصل على أي ترخيص.\nوقد تم إرسال فريق للتفتيش صباح اليوم."
@@ -501,7 +501,7 @@
      "tawkid"
     ],
     "fiche": "ar-prensa",
-    "onFail": "Laila subraya: «غير مسجلة… لم تحصل على أي ترخيص».",
+    "onFail": "Rami subraya: «غير مسجلة… لم تحصل على أي ترخيص».",
     "clue": "wizara",
     "type": "choice",
     "next": "s7"
@@ -524,7 +524,7 @@
     },
     {
      "who": "kamal",
-     "fr": "وإذا نشرتم كلمة واحدة، فسنرفع دعوى على صحيفتكم."
+     "fr": "وإذا كتبتم كلمة واحدة في تقريركم، فسنرفع دعوى عليكم."
     }
    ],
    "gate": {
@@ -556,11 +556,11 @@
    "lines": [
     {
      "who": "zabun",
-     "fr": "تكتب عن الينبوع؟ الكل يعرف: الشركة لابن عم وزير."
+     "fr": "تسأل عن الينبوع؟ الكل يعرف: الشركة لابن عم وزير."
     },
     {
      "who": "zabun",
-     "fr": "لهذا لا يقترب منها أحد. اكتب هذا!"
+     "fr": "لهذا لا يقترب منها أحد. اكتبه في تقريرك!"
     },
     {
      "who": "zabun",
@@ -576,7 +576,7 @@
      "نعم، قالته منى"
     ],
     "hint": "«الدليل؟… الكل يعرف».",
-    "explain": "No hay ninguna prueba: «todo el mundo lo sabe» no es una fuente. Publicarlo sería un rumor, y además daría a la empresa la demanda que busca.",
+    "explain": "No hay ninguna prueba: «todo el mundo lo sabe» no es una fuente. Ponerlo en el informe sería meter un rumor, y además daría a la empresa la demanda que busca.",
     "tags": [
      "comprehension"
     ],
@@ -588,10 +588,10 @@
   },
   {
    "id": "s9",
-   "place": "صحيفة الصباح",
+   "place": "مقهى الحي",
    "kind": "task",
-   "art": "sabah",
-   "intro": "Laila: «¿Qué puedes afirmar sin miedo a la demanda? Dame dos pistas.»",
+   "art": "maqha-hayy",
+   "intro": "Rami: «¿Qué puedes afirmar sin miedo a la demanda? Dame dos pistas.»",
    "gate": {
     "prompt": "¿Qué pistas lo demuestran?",
     "claim": "شركة الينبوع تبيع للمدرسة ماء ملوثا من بئر غير مرخصة.",
@@ -606,8 +606,8 @@
      "ishaa"
     ],
     "hint": "Un documento técnico y uno oficial.",
-    "explain": "El análisis del laboratorio prueba la contaminación del agua de su cisterna, y el ministerio confirma que el pozo no tiene licencia. Los niños enfermos son el motivo del reportaje, no la prueba; el primo del ministro, un rumor.",
-    "onFail": "Laila: «¿Qué dice el laboratorio? ¿Y el ministerio?»",
+    "explain": "El análisis del laboratorio prueba la contaminación del agua de su cisterna, y el ministerio confirma que el pozo no tiene licencia. Los niños enfermos son el motivo del informe, no la prueba; el primo del ministro, un rumor.",
+    "onFail": "Rami: «¿Qué dice el laboratorio? ¿Y qué dice el ministerio?»",
     "tags": [
      "deduction"
     ],
@@ -617,13 +617,13 @@
   },
   {
    "id": "s10",
-   "place": "صحيفة الصباح",
+   "place": "مقهى الحي",
    "kind": "task",
-   "art": "sabah",
-   "intro": "Empiezas la entradilla.",
+   "art": "maqha-hayy",
+   "intro": "Empiezas el informe.",
    "gate": {
-    "kicker": "Reportaje",
-    "prompt": "Ordena la primera frase.",
+    "kicker": "Informe",
+    "prompt": "Ordena la primera frase del informe.",
     "answer": "أكد مختبر مستقل أن مياه الصهاريج ملوثة",
     "hint": "Verbo de prensa, quién lo afirma y qué.",
     "explain": "أكد + sujeto + أنَّ: «un laboratorio independiente confirmó que…». Sin nombre: así se protege a la fuente.",
@@ -631,17 +631,17 @@
      "sahafa",
      "inna"
     ],
-    "onFail": "Laila: «أكد… مختبر مستقل… أن… مياه الصهاريج… ملوثة»",
+    "onFail": "Rami ordena: «أكد… مختبر مستقل… أن مياه الصهاريج… ملوثة».",
     "type": "order",
     "next": "s11"
    }
   },
   {
    "id": "s11",
-   "place": "صحيفة الصباح",
+   "place": "مقهى الحي",
    "kind": "article",
-   "art": "sabah",
-   "intro": "El reportaje irá mañana en portada. El abogado del periódico lo leerá antes.",
+   "art": "maqha-hayy",
+   "intro": "Suha mandará el informe al ministerio mañana a primera hora. El abogado de la escuela lo leerá antes.",
    "headline": {
     "answer": "مياه ملوثة في صهاريج مدرسة عبدون",
     "accept": [],
@@ -678,6 +678,11 @@
      "verified": true
     },
     {
+     "id": "f7",
+     "fr": "البئر غير المرخصة في مزرعة الصيرفي بالأغوار.",
+     "verified": true
+    },
+    {
      "id": "f5",
      "fr": "منى، الفنية في المختبر، هي التي سربت التقرير.",
      "verified": true,
@@ -693,10 +698,10 @@
   }
  ],
  "ending": {
-  "base": "El reportaje sale el miércoles. A mediodía, el ministerio precinta el pozo del valle del Jordán y la escuela vuelve a la red pública. Al Yanbu anuncia una demanda que nunca llega a presentar.",
-  "discreet": "Nadie sabe de dónde salió el informe. Una semana después te llega un mensaje desde un número desconocido: una foto de una bata colgada en una percha y una sola palabra: «شكرا».",
-  "indiscreet": "El reportaje nombraba a Muna. El director del laboratorio la despide esa misma tarde y la empresa la denuncia por revelar secretos. Laila paga el abogado de su bolsillo, sin decírtelo.",
-  "rumour": "Además, el reportaje hablaba del primo del ministro. No había prueba. La demanda llega en tres días, y el juez ordena retirar el artículo entero, también lo que era verdad.",
+  "base": "Suha manda el informe el miércoles. A mediodía, el ministerio precinta el pozo de la finca Al-Sayrafi, en el valle del Jordán, y la escuela vuelve a la red pública. Al Yanbu anuncia una demanda que nunca llega a presentar.",
+  "discreet": "Nadie sabe de dónde salió el informe del laboratorio. Una semana después te llega un mensaje desde un número desconocido: la foto de una bata colgada en una percha y una sola palabra: «شكرا».",
+  "indiscreet": "El informe nombraba a Muna. El director del laboratorio la despide esa misma tarde y la empresa la denuncia por revelar secretos. Rami le paga el abogado de su bolsillo, sin decírtelo.",
+  "rumour": "Además, el informe hablaba del primo del ministro. No había pruebas. El ministerio lo usa para desacreditar el informe entero, y durante una semana nadie habla de los niños, sino del primo.",
   "ifClue": {}
  },
  "rewards": {
@@ -930,6 +935,61 @@
    "الفنية",
    "la técnica",
    "فَنِّيّ"
+  ],
+  [
+   "مديرة",
+   "directora",
+   "مُدير"
+  ],
+  [
+   "تقرير",
+   "informe",
+   "تَقْرير"
+  ],
+  [
+   "نكتب",
+   "escribamos",
+   "كَتَبَ"
+  ],
+  [
+   "نرسل",
+   "enviemos",
+   "أَرْسَلَ"
+  ],
+  [
+   "تقريركم",
+   "vuestro informe",
+   "تَقْرير"
+  ],
+  [
+   "عليكم",
+   "contra vosotros",
+   "عَلى"
+  ],
+  [
+   "تسأل",
+   "preguntas",
+   "سَأَلَ"
+  ],
+  [
+   "اكتبه",
+   "escríbelo",
+   "كَتَبَ"
+  ],
+  [
+   "تقريرك",
+   "tu informe",
+   "تَقْرير"
+  ],
+  [
+   "الصيرفي",
+   "Al-Sayrafi (apellido)",
+   "الصَّيْرَفي"
+  ],
+  [
+   "مزرعة",
+   "finca",
+   "مَزْرَعَة"
   ]
  ]
 }

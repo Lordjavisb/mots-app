@@ -1,0 +1,1157 @@
+{
+ "id": "ar-b2-shaqqa",
+ "lang": "ar",
+ "level": "B2",
+ "district": "shmeisani",
+ "role": "detective",
+ "title": "شقة الطابق السادس",
+ "premise": "Una asociación que acoge a trabajadoras domésticas llama a Rami. Grace, una keniana de veintinueve años, se ha escapado de la casa donde la mandaban a trabajar. Dice que vive con otras mujeres en un piso de Shmeisani, encerradas y sin pasaporte. Hace dos semanas, una de ellas cayó desde el balcón de ese piso. La fiscalía archivó el caso en un día.",
+ "grammarTags": [
+  "hal",
+  "kana-akhawat",
+  "adad",
+  "asila"
+ ],
+ "start": "s1",
+ "compose": [
+  "s9"
+ ],
+ "helper": "Rami",
+ "labels": {
+  "kicker": "تقرير لجمعية بيت الأمان",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué pones en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "rami": {
+   "name": "رامي",
+   "role": "Inspector retirado",
+   "register": "tu",
+   "voice": {
+    "rate": 0.8,
+    "pitch": 0.8,
+    "voice": 1
+   }
+  },
+  "grace": {
+   "name": "غريس",
+   "role": "Trabajadora doméstica keniana",
+   "register": "vous",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 1.1,
+    "voice": 0
+   }
+  },
+  "natur": {
+   "name": "أبو سمير",
+   "role": "Portero del edificio",
+   "register": "vous",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 0.85,
+    "voice": 1
+   }
+  },
+  "hiba": {
+   "name": "هبة",
+   "role": "La clienta de las fotos",
+   "register": "vous",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  }
+ },
+ "clues": {
+  "shaqqa": {
+   "fr": "هربت غريس من بيت كانت تعمل فيه. تعيش في شقة في الشميساني مع نساء أخريات بلا جوازات.",
+   "es": "Grace se escapó de una casa donde trabajaba. Vive en un piso de Shmeisani con otras mujeres sin pasaporte."
+  },
+  "mufal": {
+   "fr": "كان باب الشقة مقفلا من الخارج دائما.",
+   "es": "La puerta del piso estaba siempre cerrada con llave por fuera."
+  },
+  "sharashif": {
+   "fr": "رأت غريس ماري في الليلة الأخيرة تربط الشراشف بعضها ببعض.",
+   "es": "Grace vio a Mary, la última noche, atar las sábanas unas con otras."
+  },
+  "tanzif": {
+   "fr": "محضر الشرطة: سقطت ماري أثناء تنظيف نافذة، والشاهد الوحيد هو الناطور.",
+   "es": "Atestado policial: Mary cayó mientras limpiaba una ventana; el único testigo es el portero."
+  },
+  "yawmiyya": {
+   "fr": "يأخذ رجل النساء كل صباح إلى البيوت، ويعيدهن في الليل، ويقفل الباب.",
+   "es": "Un hombre se lleva cada mañana a las mujeres a trabajar en casas, las trae de noche y cierra con llave."
+  },
+  "kafil": {
+   "fr": "مستأجر الشقة مكتب الأفق، ونديم الحسن كفيل عقد الإيجار.",
+   "es": "El piso lo alquila la agencia Al Ufuq, con Nadim al-Hasan como avalista del contrato."
+  },
+  "hiba": {
+   "fr": "نديم الحسن هو زوج هبة.",
+   "es": "Nadim al-Hasan es el marido de Hiba."
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "مقهى الحي",
+   "kind": "dialogue",
+   "art": "maqha-hayy",
+   "intro": "Rami cuelga el teléfono y deja dinero en la mesa sin esperar la cuenta.",
+   "lines": [
+    {
+     "who": "rami",
+     "fr": "اتصلت بي ربى، مديرة جمعية «بيت الأمان». عندها امرأة هربت أمس من بيت كانت تعمل فيه."
+    },
+    {
+     "who": "rami",
+     "fr": "تقول إنها تعيش مع نساء أخريات في شقة في الشميساني، وإن جوازاتهن مع رجل لا تعرف اسمه."
+    },
+    {
+     "who": "rami",
+     "fr": "وقبل أسبوعين سقطت امرأة من شرفة تلك الشقة. من الطابق السادس."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا حدث قبل أسبوعين؟",
+    "answer": "سقطت امرأة من شرفة الشقة",
+    "options": [
+     "سقطت امرأة من شرفة الشقة",
+     "هربت كل النساء من الشقة",
+     "أغلقت الشرطة الشقة"
+    ],
+    "hint": "Escucha la última frase.",
+    "explain": "«سقطت امرأة من شرفة تلك الشقة»: una mujer cayó desde el balcón de ese piso. Rami añade el piso, el sexto, como quien no quiere decir más.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Rami: «سقطت… من الطابق السادس.»",
+    "clue": "shaqqa",
+    "type": "choice",
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "جمعية بيت الأمان",
+   "kind": "dialogue",
+   "art": "jamiyya",
+   "intro": "Una casa sencilla en Jabal al-Hussein. Grace está sentada en una cocina pintada de amarillo, con las manos alrededor de un vaso de té. Habla un árabe aprendido en cocinas ajenas.",
+   "lines": [
+    {
+     "who": "grace",
+     "fr": "اسمي غريس. من كينيا. جئت إلى الأردن قبل سنتين لأعمل في البيوت."
+    },
+    {
+     "who": "grace",
+     "fr": "في المطار أخذوا جوازي. قالوا: نعيده إليك عندما ينتهي العقد. وعلى الورق، كفيلي رجل لم أره أبدا."
+    },
+    {
+     "who": "grace",
+     "fr": "كنا اثنتي عشرة امرأة في شقة واحدة. والباب مقفل من الخارج، دائما."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "كنا ___ امرأة في شقة واحدة.",
+    "answer": "اثنتي عشرة",
+    "options": [
+     "اثنتي عشرة",
+     "اثنتا عشرة",
+     "اثني عشر",
+     "اثنا عشر"
+    ],
+    "tr": "Éramos doce mujeres en un solo piso.",
+    "hint": "Tras كان, el predicado va en acusativo; y امرأة es femenino.",
+    "explain": "كُنّا + predicado en acusativo: اِثْنَتَيْ عَشْرَةَ, en femenino porque امرأة es femenino. اثنتا عشرة sería nominativo; اثنا/اثني عشر, masculino.",
+    "tags": [
+     "kana-akhawat",
+     "adad"
+    ],
+    "fiche": "ar-numeros",
+    "onFail": "Grace cuenta con los dedos: «اثنتي عشرة… كنا اثنتي عشرة».",
+    "clue": "mufal",
+    "type": "gap",
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "جمعية بيت الأمان",
+   "kind": "dialogue",
+   "art": "jamiyya",
+   "intro": "Cuando le preguntas por la mujer que cayó, Grace deja el vaso en la mesa.",
+   "lines": [
+    {
+     "who": "grace",
+     "fr": "ماري كانت صديقتي. كانت تقول: سأخرج من هنا، ولو من الشرفة."
+    },
+    {
+     "who": "grace",
+     "fr": "في تلك الليلة ربطت الشراشف بعضها ببعض. رأيتها، وتظاهرت بأنني نائمة."
+    },
+    {
+     "who": "grace",
+     "fr": "في الصباح قال لنا الرجل: ماري سقطت وهي تنظف النافذة. ثم أخذ هواتفنا."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا فعلت ماري في تلك الليلة؟",
+    "answer": "ربطت الشراشف بعضها ببعض",
+    "options": [
+     "ربطت الشراشف بعضها ببعض",
+     "نظفت النوافذ",
+     "اتصلت بالشرطة"
+    ],
+    "hint": "Escucha la segunda frase.",
+    "explain": "«ربطت الشراشف بعضها ببعض»: ató las sábanas unas con otras. Para bajar por la fachada, no para limpiar. بعضها ببعض expresa reciprocidad: «unas con otras».",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Grace hace un nudo con las manos: «الشراشف… ربطتها».",
+    "clue": "sharashif",
+    "type": "choice",
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "مقهى الحي",
+   "kind": "document",
+   "art": "maqha-hayy",
+   "intro": "Un antiguo compañero de Rami le deja leer el atestado de la muerte de Mary. Es una sola página.",
+   "doc": {
+    "type": "محضر — مديرية شرطة العاصمة",
+    "text": "المتوفاة: ماري و.، ٢٦ سنة، عاملة منزل، الجنسية: كينية\nسبب الوفاة: سقوط من الطابق السادس أثناء تنظيف نافذة\nالشاهد: ناطور العمارة، أبو سمير\nالساعة: السادسة والنصف صباحا\nالطب الشرعي: إصابات تتفق مع السقوط\nالقرار: حفظ الأوراق بقرار من المدعي العام"
+   },
+   "gate": {
+    "prompt": "من هو الشاهد الوحيد في المحضر؟",
+    "answer": "ناطور العمارة",
+    "options": [
+     "ناطور العمارة",
+     "غريس",
+     "صاحب الشقة"
+    ],
+    "hint": "Busca la palabra الشاهد.",
+    "explain": "«الشاهد: ناطور العمارة»: el único testigo es el portero. Y la causa del atestado, «أثناء تنظيف نافذة», mientras limpiaba una ventana, es la misma versión que aquel hombre les dio a las mujeres.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Rami pone el dedo en la tercera línea: «الشاهد… الناطور».",
+    "clue": "tanzif",
+    "type": "choice",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "عمارة الريحان · la portería",
+   "kind": "dialogue",
+   "art": "imara",
+   "intro": "El portero, Abu Samir, sale de su garita con un vaso de té. No os invita a sentaros.",
+   "lines": [
+    {
+     "who": "natur",
+     "fr": "نعم، رأيتها تسقط. كانت تنظف النافذة. هذا كل شيء."
+    },
+    {
+     "who": "natur",
+     "fr": "الساعة؟ السادسة والنصف… أو السابعة. لا أذكر بالضبط."
+    },
+    {
+     "who": "natur",
+     "fr": "هذه شقة مكتب. يدفعون الإيجار نقدا، وأنا لا أسأل."
+    }
+   ],
+   "gate": {
+    "prompt": "Pregúntale quién tiene la llave de la puerta del piso.",
+    "tiles": [
+     "من",
+     "يملك",
+     "مفتاح",
+     "باب",
+     "الشقة",
+     "؟",
+     "متى",
+     "أين"
+    ],
+    "answer": "من يملك مفتاح باب الشقة؟",
+    "accept": [
+     "من يملك مفتاح الشقة؟"
+    ],
+    "reply": {
+     "who": "natur",
+     "fr": "رجل يأتي كل صباح بسيارة صغيرة. يأخذ النساء إلى البيوت، ويعيدهن في الليل، ويقفل الباب. وأنا… عندي مفتاح للطوارئ."
+    },
+    "wrong": [
+     {
+      "match": "أين مفتاح باب الشقة؟",
+      "fr": "المفتاح؟ مع صاحبه طبعا."
+     }
+    ],
+    "confused": "ماذا؟ لا أفهم.",
+    "hint": "«¿Quién tiene…?»: من + يملك.",
+    "explain": "«من يملك مفتاح باب الشقة؟»: ¿quién tiene la llave? يملك es «poseer». La respuesta lo cambia todo: él también tiene una.",
+    "tags": [
+     "asila"
+    ],
+    "onFail": "Rami pregunta por ti: «من يملك مفتاح باب الشقة؟»",
+    "clue": "yawmiyya",
+    "type": "ask",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "عمارة الريحان · el sexto piso",
+   "kind": "document",
+   "art": "shaqqa-v",
+   "intro": "Con la llave del portero subís al sexto. El piso está vacío: se llevaron a las mujeres anoche, en cuanto Grace no volvió. En un cajón de la cocina, Rami encuentra un contrato.",
+   "doc": {
+    "type": "عقد إيجار — الشقة ٦١، عمارة الريحان",
+    "text": "المستأجر: مكتب الأفق للتوظيف\nالمدة: سنة واحدة\nالأجرة: تدفع نقدا\nالكفيل: نديم الحسن\nعنوان الكفيل: الشميساني، شارع عبد الحميد شرف، فيلا ١٤\nالاستعمال: «سكن موظفات»"
+   },
+   "gate": {
+    "prompt": "من هو كفيل الإيجار؟",
+    "answer": "نديم الحسن",
+    "options": [
+     "نديم الحسن",
+     "وائل",
+     "أبو سمير"
+    ],
+    "hint": "Lee la tercera línea.",
+    "explain": "«الكفيل: نديم الحسن»: el avalista del alquiler. El piso lo alquila Al Ufuq, la agencia falsa, y lo avala Nadim, el hombre que recogía el dinero cada jueves. «سكن موظفات», vivienda de empleadas, es el eufemismo.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Rami lee despacio: «الكفيل… نديم الحسن».",
+    "clue": "kafil",
+    "type": "choice",
+    "next": "s7"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "asirra",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الأَسِرَّة",
+       "las literas"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "ستة أَسِرَّة بطابقين: اثنا عشر فراشا. على كل فراش رقم، لا اسم.",
+        "tr": "Seis literas: doce colchones. En cada colchón hay un número, no un nombre."
+       }
+      ]
+     },
+     {
+      "id": "lawh",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "اللوح الأبيض",
+       "la pizarra blanca"
+      ],
+      "acts": [
+       {
+        "v": "اِقْرَأْ",
+        "es": "Leer",
+        "fr": "أسماء بيوت، وأيام، وأسعار: «بيت الحمدان: ستة أيام — ١٥ دينارا لليوم». تحت كل بيت رقم فراش.",
+        "tr": "Nombres de casas, días y precios: «Casa Hamdan: seis días, 15 dinares al día». Debajo de cada casa, el número de un colchón.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "sharshaf",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الشرشف",
+       "la sábana"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "على حديد الشرفة بقايا شرشف مربوط بعقدة قوية. لم يفكه أحد.",
+        "tr": "En la barandilla del balcón quedan restos de una sábana atada con un nudo fuerte. Nadie lo ha deshecho.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "khizana",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الخزانة الحديدية",
+       "el armario de metal"
+      ],
+      "acts": [
+       {
+        "v": "اِفْتَحْ",
+        "es": "Abrir",
+        "fr": "خزانة حديدية مقفلة. رامي يفتحها بسكين. في الداخل جواز واحد نسوه: جواز ماري. اسمها الكامل ماري وانجيرو، من نيروبي.",
+        "tr": "Un armario de metal cerrado. Rami lo abre con un cuchillo. Dentro hay un pasaporte que olvidaron: el de Mary. Se llamaba Mary Wanjiru y era de Nairobi.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "bab",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الباب",
+       "la puerta"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "للباب قفل من الخارج فقط. من الداخل لا يوجد مقبض.",
+        "tr": "La puerta solo tiene cerradura por fuera. Por dentro no hay picaporte."
+       }
+      ]
+     },
+     {
+      "id": "thallaja",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الثلاجة",
+       "la nevera"
+      ],
+      "acts": [
+       {
+        "v": "اِقْرَأْ",
+        "es": "Leer",
+        "fr": "ثلاجة عليها قفل صغير، وورقة: «الأكل للعاملات يوم الجمعة فقط».",
+        "tr": "Una nevera con un candado pequeño y una nota: «Comida para las trabajadoras solo los viernes»."
+       }
+      ]
+     },
+     {
+      "id": "nafidha",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "نافذة المطبخ",
+       "la ventana de la cocina"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "لا دلو ولا ممسحة ولا منظف. لا أحد ينظف النوافذ في هذه الشقة.",
+        "tr": "Ni cubo, ni fregona, ni limpiacristales. En este piso nadie limpia las ventanas."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "place": "بيت هبة · el salón",
+   "kind": "dialogue",
+   "art": "bayt-hiba",
+   "intro": "Rami conoce esa dirección: es la casa de Hiba. Y se acuerda de lo que contó Adel: el maletero del marido, lleno de pasaportes. Hiba os abre ella misma. Cuando oye el nombre de Nadim se sienta, y durante un minuto entero no dice nada.",
+   "lines": [
+    {
+     "who": "hiba",
+     "fr": "نديم زوجي. يقول إن عنده شركة استيراد وتصدير."
+    },
+    {
+     "who": "hiba",
+     "fr": "صور الأربعاء… كنت أظن أن هذا أسوأ أسراره."
+    },
+    {
+     "who": "hiba",
+     "fr": "اثنتا عشرة امرأة في شقة مقفلة؟ وكان يعود إلى البيت كل ليلة ويقبل ابني…"
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا كانت هبة تظن؟",
+    "answer": "أن صور الأربعاء أسوأ أسرار زوجها",
+    "options": [
+     "أن صور الأربعاء أسوأ أسرار زوجها",
+     "أن زوجها يعمل في الخليج",
+     "أن عادل يكذب عليها"
+    ],
+    "hint": "Escucha la segunda frase.",
+    "explain": "«كنت أظن أن هذا أسوأ أسراره»: creía que eso (la otra mujer) era su peor secreto. أسوأ es el elativo de سيئ: «el peor».",
+    "tags": [
+     "comprehension",
+     "tafdil"
+    ],
+    "fiche": "ar-comparativo",
+    "onFail": "Hiba, sin levantar la vista: «أسوأ أسراره… هكذا كنت أظن».",
+    "clue": "hiba",
+    "type": "choice",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "مقهى الحي",
+   "kind": "task",
+   "art": "maqha-hayy",
+   "intro": "Rami: «El atestado dice que se cayó limpiando. Demuéstrame que no. Dos pistas.»",
+   "gate": {
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "ماري لم تسقط وهي تنظف النافذة: كانت تحاول الهرب.",
+    "answer": [
+     "mufal",
+     "sharashif"
+    ],
+    "options": [
+     "tanzif",
+     "mufal",
+     "sharashif",
+     "yawmiyya"
+    ],
+    "hint": "Una pista explica por qué no podía salir por la puerta; otra, qué preparó esa noche.",
+    "explain": "La puerta se cerraba siempre por fuera y Mary había atado las sábanas: intentaba bajar por la fachada. El atestado repite la versión del portero, y nada más.",
+    "onFail": "Rami: «¿Por qué no salió por la puerta? ¿Y qué hizo esa noche?»",
+    "tags": [
+     "deduction"
+    ],
+    "type": "proof",
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "مقهى الحي",
+   "kind": "task",
+   "art": "maqha-hayy",
+   "intro": "Rami te deja escribir la primera frase. «Con la misma gramática que el atestado», dice. «Pero con la verdad dentro.»",
+   "gate": {
+    "kicker": "Informe",
+    "prompt": "Ordena la primera frase del informe.",
+    "answer": "سقطت ماري وهي تحاول الهرب",
+    "hint": "Verbo, quién, y lo que estaba haciendo en ese momento.",
+    "explain": "«سقطت ماري وهي تحاول الهرب»: Mary cayó cuando intentaba escapar. وهي + presente es una frase de estado (جملة حالية): describe lo que hacía en ese momento. Es la estructura del atestado, «وهي تنظف», con la verdad dentro.",
+    "tags": [
+     "hal"
+    ],
+    "onFail": "Rami ordena: «سقطت… ماري… وهي… تحاول… الهرب».",
+    "type": "order",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "مقهى الحي",
+   "kind": "article",
+   "art": "maqha-hayy",
+   "intro": "Rubá, la directora de la asociación, llevará el informe a la fiscalía con un abogado.",
+   "headline": {
+    "answer": "ماري لم تسقط وهي تنظف النافذة",
+    "tiles": [
+     "ماري",
+     "لم",
+     "تسقط",
+     "وهي",
+     "تنظف",
+     "النافذة"
+    ],
+    "accept": []
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "كانت ماري وانجيرو وإحدى عشرة امرأة محبوسات في شقة مقفلة من الخارج.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "مستأجر الشقة مكتب الأفق، ونديم الحسن كفيل عقد الإيجار.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f3",
+     "fr": "وجد جواز ماري في خزانة مقفلة في الشقة.",
+     "verified": true
+    },
+    {
+     "id": "f4",
+     "fr": "غريس هي التي هربت وتكلمت.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f5",
+     "fr": "الناطور دفع ماري من الشرفة.",
+     "verified": false
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "ending": {
+  "base": "La fiscalía reabre la muerte de Mary. Abu Samir cambia su declaración: a las seis y media dormía; le pagaron por decir que la vio limpiando. De las otras diez mujeres no hay rastro: alguien las sacó del piso la misma noche en que Grace se escapó.",
+  "discreet": "Nadie sabe quién habló. Sin embajada keniana en Amán, la asociación tarda semanas en conseguirle un documento de viaje. Grace no lo quiere todavía: ha decidido declarar, y se pasa las tardes con Rubá identificando, en la pizarra del piso, cada una de las casas.",
+  "indiscreet": "El informe nombraba a Grace. Esa misma semana, su «patrocinador», el hombre al que nunca ha visto, la denuncia por fuga y por robo. Ahora es ella la que tiene una orden de búsqueda, y su familia en Kenia se entera por una llamada de la agencia.",
+  "rumour": "Además, el informe decía que el portero empujó a Mary. No hay ninguna prueba. Su abogado lo usa para que el juez desconfíe de todo el informe, y durante un mes nadie toca el caso.",
+  "ifClue": {}
+ },
+ "rewards": {
+  "tutoiement": [],
+  "unlocks": [],
+  "vocab": [
+   [
+    "جواز سفر",
+    "pasaporte"
+   ],
+   [
+    "عاملة منزل",
+    "trabajadora doméstica"
+   ],
+   [
+    "مقفل",
+    "cerrado con llave"
+   ],
+   [
+    "شرشف / شراشف",
+    "sábana(s)"
+   ],
+   [
+    "شرفة",
+    "balcón"
+   ],
+   [
+    "محضر",
+    "atestado"
+   ],
+   [
+    "ناطور",
+    "portero"
+   ],
+   [
+    "كفيل",
+    "avalista"
+   ],
+   [
+    "إيجار",
+    "alquiler"
+   ],
+   [
+    "وهي تفعل",
+    "mientras hacía (frase de estado)"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "شقة",
+   "piso",
+   "شَقَّة"
+  ],
+  [
+   "الطابق",
+   "la planta",
+   "طابِق"
+  ],
+  [
+   "السادس",
+   "sexto",
+   "سادِس"
+  ],
+  [
+   "جمعية",
+   "asociación",
+   "جَمْعِيَّة"
+  ],
+  [
+   "الأمان",
+   "la seguridad",
+   "أَمان"
+  ],
+  [
+   "هربت",
+   "se escapó",
+   "هَرَبَ"
+  ],
+  [
+   "أخريات",
+   "otras",
+   "أُخْرى"
+  ],
+  [
+   "جوازاتهن",
+   "sus pasaportes (de ellas)",
+   "جَواز"
+  ],
+  [
+   "شرفة",
+   "balcón",
+   "شُرْفَة"
+  ],
+  [
+   "كينيا",
+   "Kenia",
+   "كينِيا"
+  ],
+  [
+   "البيوت",
+   "las casas",
+   "بَيْت"
+  ],
+  [
+   "سقطت",
+   "cayó",
+   "سَقَطَ"
+  ],
+  [
+   "تسقط",
+   "caer",
+   "سَقَطَ"
+  ],
+  [
+   "سقوط",
+   "caída",
+   "سُقوط"
+  ],
+  [
+   "ولو",
+   "aunque sea",
+   "وَلَوْ"
+  ],
+  [
+   "نائمة",
+   "dormida",
+   "نائِم"
+  ],
+  [
+   "تظاهرت",
+   "fingí",
+   "تَظاهَرَ"
+  ],
+  [
+   "قفل",
+   "cerradura, candado",
+   "قُفْل"
+  ],
+  [
+   "كفيلي",
+   "mi patrocinador",
+   "كَفيل"
+  ],
+  [
+   "الجنسية",
+   "la nacionalidad",
+   "جِنْسِيَّة"
+  ],
+  [
+   "كينية",
+   "keniana",
+   "كينِيّ"
+  ],
+  [
+   "حفظ",
+   "archivo (de un caso)",
+   "حِفْظ"
+  ],
+  [
+   "الأوراق",
+   "los papeles, la causa",
+   "وَرَقَة"
+  ],
+  [
+   "المدعي",
+   "el fiscal (con العام)",
+   "مُدَّعٍ"
+  ],
+  [
+   "إصابات",
+   "lesiones",
+   "إِصابَة"
+  ],
+  [
+   "الأجرة",
+   "el alquiler, el pago",
+   "أُجْرَة"
+  ],
+  [
+   "عنوان",
+   "dirección",
+   "عُنْوان"
+  ],
+  [
+   "هربت",
+   "huyó / huí",
+   "هَرَبَ"
+  ],
+  [
+   "تعيش",
+   "vive",
+   "عاشَ"
+  ],
+  [
+   "وانجيرو",
+   "Wanjiru (apellido keniano)",
+   "وانْجيرو"
+  ],
+  [
+   "نيروبي",
+   "Nairobi",
+   "نَيْروبي"
+  ],
+  [
+   "نعيده",
+   "te lo devolvemos",
+   "أَعادَ"
+  ],
+  [
+   "العقد",
+   "el contrato",
+   "عَقْد"
+  ],
+  [
+   "اثنتي",
+   "doce (con عشرة)",
+   "اِثْنَتا"
+  ],
+  [
+   "عشرة",
+   "(doce)",
+   "عَشْرَة"
+  ],
+  [
+   "مقفل",
+   "cerrado con llave",
+   "مُقْفَل"
+  ],
+  [
+   "مقفلا",
+   "cerrado con llave",
+   "مُقْفَل"
+  ],
+  [
+   "الخارج",
+   "fuera",
+   "خارِج"
+  ],
+  [
+   "ربطت",
+   "ató",
+   "رَبَطَ"
+  ],
+  [
+   "الشراشف",
+   "las sábanas",
+   "شَرْشَف"
+  ],
+  [
+   "شرشف",
+   "sábana",
+   "شَرْشَف"
+  ],
+  [
+   "بعضها",
+   "unas",
+   "بَعْض"
+  ],
+  [
+   "ببعض",
+   "con otras",
+   "بَعْض"
+  ],
+  [
+   "تنظف",
+   "limpiaba",
+   "نَظَّفَ"
+  ],
+  [
+   "هواتفنا",
+   "nuestros móviles",
+   "هاتِف"
+  ],
+  [
+   "محضر",
+   "atestado",
+   "مَحْضَر"
+  ],
+  [
+   "مديرية",
+   "dirección",
+   "مُديرِيَّة"
+  ],
+  [
+   "العاصمة",
+   "la capital",
+   "عاصِمَة"
+  ],
+  [
+   "المتوفاة",
+   "la fallecida",
+   "مُتَوَفّى"
+  ],
+  [
+   "عاملة",
+   "trabajadora",
+   "عامِل"
+  ],
+  [
+   "منزل",
+   "casa",
+   "مَنْزِل"
+  ],
+  [
+   "الوفاة",
+   "la muerte",
+   "وَفاة"
+  ],
+  [
+   "أثناء",
+   "durante, mientras",
+   "أَثْناءَ"
+  ],
+  [
+   "تنظيف",
+   "limpieza",
+   "تَنْظيف"
+  ],
+  [
+   "الشاهد",
+   "el testigo",
+   "شاهِد"
+  ],
+  [
+   "ناطور",
+   "portero",
+   "ناطور"
+  ],
+  [
+   "العمارة",
+   "el edificio",
+   "عِمارَة"
+  ],
+  [
+   "القضية",
+   "el caso",
+   "قَضِيَّة"
+  ],
+  [
+   "مغلقة",
+   "cerrada",
+   "مُغْلَق"
+  ],
+  [
+   "بالضبط",
+   "exactamente",
+   "ضَبْط"
+  ],
+  [
+   "الإيجار",
+   "el alquiler",
+   "إيجار"
+  ],
+  [
+   "يملك",
+   "tiene, posee",
+   "مَلَكَ"
+  ],
+  [
+   "ويعيدهن",
+   "y las trae de vuelta",
+   "أَعادَ"
+  ],
+  [
+   "ويقفل",
+   "y cierra con llave",
+   "أَقْفَلَ"
+  ],
+  [
+   "للطوارئ",
+   "para emergencias",
+   "طارِئ"
+  ],
+  [
+   "المستأجر",
+   "el inquilino",
+   "مُسْتَأْجِر"
+  ],
+  [
+   "الكفيل",
+   "el avalista",
+   "كَفيل"
+  ],
+  [
+   "كفيل",
+   "avalista",
+   "كَفيل"
+  ],
+  [
+   "سكن",
+   "vivienda",
+   "سَكَن"
+  ],
+  [
+   "موظفات",
+   "empleadas",
+   "مُوَظَّف"
+  ],
+  [
+   "الريحان",
+   "Al Rayhan (nombre del edificio)",
+   "رَيْحان"
+  ],
+  [
+   "استيراد",
+   "importación",
+   "اِسْتيراد"
+  ],
+  [
+   "وتصدير",
+   "y exportación",
+   "تَصْدير"
+  ],
+  [
+   "أظن",
+   "creía",
+   "ظَنَّ"
+  ],
+  [
+   "أسوأ",
+   "el peor",
+   "أَسْوَأ"
+  ],
+  [
+   "أسراره",
+   "sus secretos",
+   "سِرّ"
+  ],
+  [
+   "ويقبل",
+   "y besaba",
+   "قَبَّلَ"
+  ],
+  [
+   "تحاول",
+   "intentaba",
+   "حاوَلَ"
+  ],
+  [
+   "الهرب",
+   "huir",
+   "هَرَب"
+  ],
+  [
+   "محبوسات",
+   "encerradas",
+   "مَحْبوس"
+  ],
+  [
+   "إحدى",
+   "una (fem.)",
+   "إِحْدى"
+  ],
+  [
+   "فراش",
+   "colchón",
+   "فِراش"
+  ],
+  [
+   "أسرة",
+   "camas (أَسِرَّة) / familia (أُسْرَة)",
+   "سَرير"
+  ],
+  [
+   "بطابقين",
+   "de dos pisos (literas)",
+   "طابِق"
+  ],
+  [
+   "اللوح",
+   "la pizarra",
+   "لَوْح"
+  ],
+  [
+   "عقدة",
+   "nudo",
+   "عُقْدَة"
+  ],
+  [
+   "يفكه",
+   "lo deshizo",
+   "فَكَّ"
+  ],
+  [
+   "خزانة",
+   "armario",
+   "خِزانَة"
+  ],
+  [
+   "حديدية",
+   "de hierro",
+   "حَديدِيّ"
+  ],
+  [
+   "بسكين",
+   "con un cuchillo",
+   "سِكّين"
+  ],
+  [
+   "نسوه",
+   "lo olvidaron",
+   "نَسِيَ"
+  ],
+  [
+   "مقبض",
+   "picaporte",
+   "مَقْبِض"
+  ],
+  [
+   "ثلاجة",
+   "nevera",
+   "ثَلّاجَة"
+  ],
+  [
+   "دلو",
+   "cubo",
+   "دَلْو"
+  ],
+  [
+   "ممسحة",
+   "fregona",
+   "مِمْسَحَة"
+  ],
+  [
+   "منظف",
+   "limpiador",
+   "مُنَظِّف"
+  ]
+ ]
+}

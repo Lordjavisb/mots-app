@@ -42,7 +42,7 @@ const PLANO_ART = { 'c1-boulangerie': 'rue-boulangerie', 'c2-traboule': 'traboul
   'd1-horloge': 'antiquaire', 'd2-violon': 'theatre', 'd3-chien': 'parc-lac', 'd4-consignes': 'consignes', 'd5-lettre': 'typo',
   'ar-c1-mataam': 'amman-rue', 'ar-d2-haqiba': 'funduq', 'ar-d1-daftar': 'makhbaz', 'ar-c2-rasm': 'zuhur', 'ar-c3-umla': 'qalaa',
   'ar-c4-sinama': 'sinama', 'ar-d3-daraj': 'daraj',
-  'ar-c5-wazifa': 'wakala', 'ar-d4-suwar': 'nakhil-mamarr', 'ar-d5-makhtut': 'maktaba', 'ar-c6-maa': 'madrasa',
+  'ar-c5-wazifa': 'wakala', 'ar-b1-wakala': 'bayt-yusuf', 'ar-b1-hariq': 'sinama-hariq', 'ar-b2-shaqqa': 'imara', 'ar-b2-matar': 'matar', 'ar-c1-haris': 'bir-v', 'ar-c1-mufattish': 'yanbu', 'ar-d4-suwar': 'nakhil-mamarr', 'ar-d5-makhtut': 'maktaba', 'ar-c6-maa': 'madrasa',
   'pt-c1-azulejo': 'lx-alfama-painel', 'pt-d1-mala': 'lx-eletrico-rua', 'pt-c2-fado': 'lx-fado', 'pt-d2-noiva': 'lx-feira', 'pt-c3-cacilheiro': 'lx-cais', 'pt-d3-quarto23': 'lx-livraria',
   'pt-c4-armazem': 'lx-armazem', 'pt-d4-noivo': 'lx-oriente', 'pt-c5-postal': 'lx-cemiterio', 'pt-d5-testamento': 'lx-palacete',
   'pt-b1-retrato': 'lx-casa-madalena', 'pt-b1-perito': 'lx-oficina-azulejos', 'pt-b2-camiao': 'lx-cais', 'pt-b2-licitacao': 'lx-leiloeira', 'pt-c1-folhas': 'lx-arquivo', 'pt-c1-ancora': 'lx-gabinete' };

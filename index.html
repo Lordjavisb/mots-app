@@ -2345,8 +2345,8 @@ function drawHome2() {
   }
   requestAnimationFrame(() => { hm2Snap(HM2.st, true); Plano.redraw(); });
 }
-/* Traslado a otra ciudad: de momento solo se anuncia (París aún no existe). Requisitos: todos los casos de la ciudad,
-   un poco más XP de la que dan esos casos con 3 estrellas y fichas. */
+/* Traslado a otra ciudad: de momento solo se anuncia (París aún no existe). Requisitos: cerrar al menos una temporada
+   (o, si el idioma no tiene temporadas, todos los casos de la ciudad), 5.000 XP y fichas. */
 const MOVES = {
   fr: { to: 'París', kick: 'Agence Morel · Ascenso', title: 'Una oficina propia en París', txt: 'Simone Morel abre una oficina de la agencia en París y quiere que la dirijas tú. Si cumples los requisitos, puedes aceptar el puesto.' },
   ar: { to: 'Beirut', kick: 'Una propuesta de Rami · Ascenso', title: 'Un despacho propio en Beirut', txt: 'Un antiguo colega de Rami dirige una agencia de investigación en Beirut y busca a alguien para abrir un despacho. Rami te ha recomendado. Si cumples los requisitos, el puesto es tuyo.' },
@@ -2356,7 +2356,11 @@ function moveHtml(done, n) {
   const m = MOVES[S.lang]; if (!m || !n) return '';
   /* XP: 5.000, un umbral de constancia (las lecciones dan unos 100 XP cada una; los casos, 50 como mucho) */
   const P = loadProgress(), xpNeed = 5000, f = fichas();
-  const reqs = [[`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n], [`Tener ${String(xpNeed).replace(/\B(?=(\d{3})+$)/g, '.')} XP de ${NAMES[S.lang].toLowerCase()}`, xpOf(P, S.lang), xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
+  const pr = loadCases().progress, szs = seasons();
+  const first = szs.length
+    ? [`Cerrar al menos una temporada (${szs.map(s => esc(s.level)).join(', ')})`, szs.filter(s => s.cases.every(id => (pr[id] || {}).done)).length, 1]
+    : [`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n];
+  const reqs = [first, [`Tener ${String(xpNeed).replace(/\B(?=(\d{3})+$)/g, '.')} XP de ${NAMES[S.lang].toLowerCase()}`, xpOf(P, S.lang), xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
   const ok = reqs.every(r => r[1] >= r[2]);
   return `<article class="hm2-move"><p class="mv-paper">${esc(m.kick)}</p><h3>${esc(m.title)}</h3>
     <p class="mv-txt">${esc(m.txt)}</p>
@@ -4513,7 +4517,7 @@ const caseTitleOf = id => { const k = caseEntry(id); return k ? (arCase(k) ? k.e
 function lockMsg(k) {
   if (levelLocked(k)) { const lv = caseLevel(k); return `${lockText(lv)}. ${lockCount(lv)}`; }
   const x = seasonOf(k.id), first = seasonFirstPending(x.s);
-  return `Es el caso ${x.i + 1} de 4 de la temporada ${x.s.level}. Los casos se juegan en orden: ${first && first !== k.id ? `ahora toca «${caseTitleOf(first)}».` : 'resuelve antes el anterior.'}`;
+  return `Es el caso ${x.i + 1} de ${x.s.cases.length} de la temporada ${x.s.level}. Los casos se juegan en orden: ${first && first !== k.id ? `ahora toca «${caseTitleOf(first)}».` : 'resuelve antes el anterior.'}`;
 }
 function lockBtns(k, go, trainAttr) {
   if (levelLocked(k)) { const lv = caseLevel(k); return `<button type="button" class="btn-primary" ${trainAttr(lv)}>${bt('map')} ${esc(lv)}</button><button type="button" class="btn-link acc-link" data-acc="${esc(lv)}">Ya tengo el nivel: prueba de acceso</button>`; }
@@ -5183,7 +5187,7 @@ const ART_EXT = Object.fromEntries('agence antiquaire arriere-boutique arriere-b
 const LX_ART = ['lx-redacao', 'lx-redacao-noite', 'lx-alfama-largo', 'lx-cafe', 'lx-oficina-azulejos', 'lx-eletrico-rua', 'lx-pastelaria', 'lx-fado-corredor', 'lx-belem-jardim', 'lx-fado-cozinha', 'lx-mouraria-beco', 'lx-noiva-carta', 'lx-casa-madalena', 'lx-sala-helena', 'lx-agencia', 'lx-pensao', 'lx-leiloeira', 'lx-cais', 'lx-livraria', 'lx-noite', 'lx-hotel-bar', 'lx-sala-gloria', 'lx-banco', 'lx-palacete-escada', 'lx-notario', 'lx-gabinete', 'lx-oriente', 'lx-cemiterio', 'lx-alfama-painel', 'lx-fado', 'lx-cacilheiro', 'lx-armazem', 'lx-arquivo', 'lx-eletrico', 'lx-feira', 'lx-hotel-quarto', 'lx-apartamento', 'lx-palacete'];
 LX_ART.forEach(a => { ART_EXT[a] = 'webp'; });
 /* Ilustraciones encargadas que aún no existen: la escena se pinta sin imagen y sin pedir el archivo */
-const ART_PENDING = new Set();
+const ART_PENDING = new Set(["bayt-yusuf", "bayt-yusuf-v", "dairat", "darna", "sinama-hariq", "sinama-hariq-v", "mustashfa", "jamiyya", "imara", "shaqqa-v", "maktab-nadim-v", "matar", "bayt-aghwar", "bir-v", "saha-v", "shahina"]);
 const artReady = a => !!a && !(ART_PENDING.has(a) && !ART_EXT[a]) && (!/^lx-/.test(a) || !!ART_EXT[a]);
 const artSrc = a => /[/.]/.test(a) ? (/^(https?:|\/)/.test(a) ? a : casesDir() + a) : 'art/' + a + '.' + (ART_EXT[a] || 'svg');
 /* Diálogo por pasos, como en un videojuego: una intervención cada vez */
@@ -5531,7 +5535,7 @@ function renderCases() {
   if (C.phase === 'premise') {
     box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p>${(() => { const k = caseEntry(C.cur); return k && arCase(k) ? `<h3 class="u-title" lang="es">${esc(k.es)}</h3>${caseTitleSub(k)}` : `<h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom"${ra()}>${rom(c.title)}</p>` : ''}`; })()}
       <p class="lesson-intro">${esc(c.premise)}</p>
-      <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota del artículo baja.</p>
+      <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota ${c.role === 'detective' ? 'del informe' : 'del artículo'} baja.</p>
       <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">${bt('start')}</button></article>`;
     updateLessonReturn();
     return;
@@ -5549,7 +5553,7 @@ function renderCases() {
         <h3 class="u-title">Caso cerrado</h3>
         <p class="sub">${notes.length ? 'A tener en cuenta: ' + esc(notes.join('; ')) + '.' : 'Nota impecable: todo comprobado y bien contado.'}</p>
         ${parts.map(t => `<p class="lesson-intro">${esc(t)}</p>`).join('')}
-        ${(c.rewards.tutoiement || []).map(w => o.rumour ? `<p class="sub">${esc((c.characters[w] || {}).name || w)} sigue tratándote de usted: un rumor publicado pesa.</p>` : `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
+        ${(c.rewards.tutoiement || []).map(w => o.rumour ? `<p class="sub">${esc((c.characters[w] || {}).name || w)} sigue tratándote de usted: ${c.role === 'detective' ? 'un rumor en el informe' : 'un rumor publicado'} pesa.</p>` : `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
         ${c.compose ? `<div class="published"><p class="kicker" style="margin-top:0">${esc((c.labels || {}).published || 'La nota publicada')}</p><p class="pub-head" ${cla()}>${esc(o.headline || '')}</p>${c.compose.map(k => { const g = (c.scenes.find(x => x.id === k) || {}).gate; if (!g) return ''; const t = g.type === 'order' && g.tiles ? g.tiles.join(' ') : g.sentence ? g.sentence.replace(/_{3,}/, g.answer) : g.answer; return `<p class="pub-body" ${cla()}>${tapWords(t)}</p>`; }).join('')}</div>` : ''}
         ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span ${cla()}>${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
       </article>

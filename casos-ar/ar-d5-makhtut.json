@@ -96,6 +96,10 @@
   "iitiraf": {
    "fr": "نادية: «بعناه. وما سرق لم يكن إلا النسخة. لكنني لم أقتله.»",
    "es": "Nadia: «Lo vendimos. Lo robado no era más que la copia. Pero yo no lo maté.»"
+  },
+  "mazraa": {
+   "fr": "رفض هشام ثلاث مرات أن يؤجر مزرعة الأغوار لشركة مياه. بعد موته أجرتها نادية.",
+   "es": "Hisham se negó tres veces a alquilar la finca del valle del Jordán a una empresa de agua. Tras su muerte, Nadia se la alquiló."
   }
  },
  "scenes": [
@@ -309,7 +313,7 @@
    "intro": "Salma os deja entrar en el despacho cuando Nadia sale. En el cajón hay una carta sin enviar.",
    "doc": {
     "type": "رسالة لم ترسل — إلى المحامي",
-    "text": "عزيزي المحامي،\nلقد اكتشفت اليوم أن المخطوط الذي في الخزانة ليس إلا نسخة. لم أكد أصدق عيني.\nأرجو أن تأتي غدا صباحا؛ لا أريد أن أتكلم في الهاتف، ولا أن يسمعني أحد في البيت.\nهشام — ٢٨ آب"
+    "text": "عزيزي المحامي،\nلقد اكتشفت اليوم أن المخطوط الذي في الخزانة ليس إلا نسخة. لم أكد أصدق عيني.\nأرجو أن تأتي غدا صباحا؛ لا أريد أن أتكلم في الهاتف، ولا أن يسمعني أحد في البيت.\nوجاءني اليوم، للمرة الثالثة، رجل من شركة مياه يريد أن يستأجر مزرعة الأغوار. قلت له للمرة الثالثة: لا.\nهشام — ٢٨ آب"
    },
    "gate": {
     "prompt": "Completa tus notas.",
@@ -519,6 +523,10 @@
     },
     {
      "who": "nadia",
+     "fr": "وبعد موته أجرت مزرعة الأغوار لشركة مياه. المزرعة باسمي وباسمه. هو كان يرفض، وأنا كنت أحتاج إلى المال."
+    },
+    {
+     "who": "nadia",
      "fr": "لكنني لم أقتله. قلبه هو الذي قتله. وأنتم لا تستطيعون أن تثبتوا غير ذلك."
     }
    ],
@@ -539,7 +547,8 @@
     "clue": "iitiraf",
     "type": "choice",
     "next": "s9"
-   }
+   },
+   "highlights": []
   },
   {
    "id": "s9",
@@ -613,10 +622,10 @@
   }
  ],
  "ending": {
-  "base": "La aseguradora rechaza la reclamación y lo pone en manos de la fiscalía. El manuscrito original aparece seis meses después en una subasta de Londres, con un nuevo propietario y una historia inventada.",
-  "discreet": "Nadie sabe quién vio a Nadia aquella tarde. Salma sigue limpiando la biblioteca vacía hasta que se vende la casa; luego Rami le encuentra trabajo en casa de una prima.",
+  "base": "La aseguradora rechaza la reclamación y lo pone en manos de la fiscalía. Al salir, Rami ve en la mesa de Nadia un contrato recién firmado: la finca del valle del Jordán, a nombre de los dos, alquilada a una empresa de agua llamada Al Yanbu. Meses después, el manuscrito original aparece en una subasta de Londres, con un nuevo propietario y una historia inventada.",
+  "discreet": "Nadie sabe quién habló. Salma sigue limpiando la biblioteca vacía hasta que se vende la casa; luego Rami le encuentra trabajo en casa de una prima.",
   "indiscreet": "El informe nombraba a Salma. Nadia la despide esa misma tarde, sin pagarle el mes. Rami pasa una semana buscándole trabajo, sin decirte nada.",
-  "rumour": "Además, el informe acusaba a Nadia de haber matado a su marido. La autopsia confirma el infarto, y su abogado usa tu error para pedir que se anule todo lo demás.",
+  "rumour": "Además, el informe acusaba a Nadia de haber matado a su marido. El médico que firmó el certificado de defunción confirma el infarto, y su abogado usa tu error para pedir que se anule todo lo demás.",
   "ifClue": {}
  },
  "rewards": {
@@ -884,6 +893,56 @@
    "سرق",
    "fue robado",
    "سَرَقَ"
+  ],
+  [
+   "يستأجر",
+   "alquilar (tomar en alquiler)",
+   "اِسْتَأْجَرَ"
+  ],
+  [
+   "مزرعة",
+   "finca",
+   "مَزْرَعَة"
+  ],
+  [
+   "الأغوار",
+   "el valle del Jordán",
+   "الأَغْوار"
+  ],
+  [
+   "للمرة",
+   "por vez",
+   "مَرَّة"
+  ],
+  [
+   "الثالثة",
+   "tercera",
+   "ثالِث"
+  ],
+  [
+   "أجرت",
+   "alquiló / alquilé (dar en alquiler)",
+   "أَجَّرَ"
+  ],
+  [
+   "أجرتها",
+   "la alquiló",
+   "أَجَّرَ"
+  ],
+  [
+   "باسمي",
+   "a mi nombre",
+   "اِسْم"
+  ],
+  [
+   "وباسمه",
+   "y a su nombre",
+   "اِسْم"
+  ],
+  [
+   "يرفض",
+   "se negaba",
+   "رَفَضَ"
   ]
  ]
 }

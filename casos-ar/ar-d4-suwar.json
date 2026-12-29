@@ -18,7 +18,7 @@
  ],
  "helper": "Rami",
  "labels": {
-  "kicker": "تقرير لرامي وهبة",
+  "kicker": "تقرير لهبة",
   "headline": "Conclusión del informe",
   "facts": "¿Qué pones en el informe?",
   "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
@@ -90,12 +90,16 @@
    "es": "Adel era el chófer del marido de Hiba y lo despidieron hace tres meses por robar."
   },
   "kamira": {
-   "fr": "ظل عادل واقفا أمام نافذة الغرفة ٥١٢ ساعتين، ومعه كاميرا.",
-   "es": "Adel pasó dos horas de pie ante la ventana de la 512, con una cámara."
+   "fr": "ظل عادل واقفا أمام نافذة الغرفة ٥١٢ ساعتين، ومعه كاميرا موجهة إلى المقهى.",
+   "es": "Adel pasó dos horas de pie ante la ventana de la 512, con una cámara apuntando al café."
   },
   "tahdid": {
    "fr": "عادل: «إذا ذهبتم إلى الشرطة، أرسلت الصور إلى الجميع.»",
    "es": "Adel: «Si vais a la policía, mando las fotos a todo el mundo.»"
+  },
+  "jawazat": {
+   "fr": "عادل: طُردتُ لأنني فتحت حقيبة في سيارة زوج هبة، وفيها عشرات الجوازات.",
+   "es": "Adel: «Me despidieron por abrir una bolsa en el coche del marido de Hiba, llena de pasaportes ajenos»."
   }
  },
  "scenes": [
@@ -190,7 +194,7 @@
    "intro": "Hiba deja sobre la mesa el último sobre y una de las fotos.",
    "doc": {
     "type": "الظرف والصورة",
-    "text": "على ظهر الظرف، مطبوع: «فندق النخيل — الشميساني»\nفي زاوية الصورة: ١٢/٣ — ٢٢:١٥ (يوم أربعاء)\nالصورة ملتقطة من فوق، من نافذة عالية مقابل مقهى الفندق."
+    "text": "على ظهر الظرف، مطبوع: «فندق النخيل — الشميساني»\nفي زاوية الصورة: ١١/٣ — ٢٢:١٥ (يوم أربعاء)\nالصورة ملتقطة من فوق، من نافذة عالية مقابل مقهى الفندق."
    },
    "gate": {
     "prompt": "من أين التقطت الصورة؟",
@@ -381,7 +385,7 @@
     "accept": [],
     "reply": {
      "who": "tariq",
-     "fr": "باسم وليد سالم. لكن… رأيت بطاقته مرة حين سقطت محفظته. اسمه الحقيقي عادل."
+     "fr": "باسم وليد سالم. لا يعطينا هويته، ويترك لي عشرة دنانير كل مرة. لكن… رأيت بطاقته مرة حين سقطت محفظته. اسمه الحقيقي عادل."
     },
     "wrong": [
      {
@@ -439,14 +443,14 @@
   },
   {
    "id": "s6",
-   "place": "فندق النخيل · el pasillo del quinto",
+   "place": "فندق النخيل · السطح المقابل",
    "kind": "dialogue",
    "art": "nakhil-mamarr",
-   "intro": "El miércoles siguiente, a las diez, esperáis en el pasillo del quinto piso. Desde la azotea de enfrente se ve la ventana de la 512: hay un hombre junto a ella.",
+   "intro": "El miércoles siguiente, a las diez, Rami y tú vigiláis desde la azotea de enfrente: junto a la ventana de la 512 hay un hombre.",
    "lines": [
     {
      "who": "rami",
-     "fr": "انظر: لم يتحرك منذ ساعتين."
+     "fr": "لم يتحرك منذ ساعتين."
     },
     {
      "who": "rami",
@@ -478,10 +482,10 @@
   },
   {
    "id": "s7",
-   "place": "فندق النخيل · el pasillo",
+   "place": "فندق النخيل · السطح المقابل",
    "kind": "task",
    "art": "nakhil-mamarr",
-   "intro": "Rami: «Antes de llamar a esa puerta, dime qué pistas demuestran que es él.»",
+   "intro": "Rami: «Antes de cruzar y llamar a esa puerta, dime qué pistas demuestran que es él.»",
    "gate": {
     "prompt": "¿Qué pistas lo demuestran?",
     "claim": "عادل هو الذي يبتز هبة.",
@@ -518,6 +522,10 @@
     },
     {
      "who": "adel",
+     "fr": "طردني لأنني فتحت حقيبة في صندوق سيارته. كان فيها جوازات سفر، عشرات، وليست جوازاته."
+    },
+    {
+     "who": "adel",
      "fr": "لم أرد أن أوذي أحدا. كنت أريد مالي فقط."
     },
     {
@@ -534,7 +542,7 @@
      "بأن يسافر إلى الخليج"
     ],
     "hint": "Escucha la última frase.",
-    "explain": "إذا + pasado, y la respuesta también en pasado (أرسلتُ): «si vais a la policía, mando las fotos a todos». Es una amenaza condicional: si vais a la policía, las manda.",
+    "explain": "إذا + pasado, y la respuesta también en pasado (أرسلتُ): «si vais a la policía, mando las fotos a todo el mundo». El pasado en las dos partes es normal en las condicionales con إذا.",
     "tags": [
      "shart"
     ],
@@ -561,7 +569,8 @@
     ],
     "onFail": "Rami: «عادل… هو الذي… يرسل الرسائل… إلى هبة».",
     "type": "order",
-    "next": "s10"
+    "next": "s10",
+    "clue": "jawazat"
    }
   },
   {
@@ -590,7 +599,7 @@
     },
     {
      "id": "f2",
-     "fr": "التقطت الصور من الغرفة ٥١٢ التي يحجزها كل أربعاء باسم مزور.",
+     "fr": "التقطت الصور من الغرفة ٥١٢ التي يحجزها عادل كل أربعاء باسم مستعار.",
      "verified": true,
      "required": true
     },
@@ -615,7 +624,7 @@
   }
  ],
  "ending": {
-  "base": "Detienen a Adel el jueves por la mañana, en la oficina de correos, con un sobre blanco en la mano. Las fotos aparecen en una tarjeta de memoria en su chaqueta.",
+  "base": "Detienen a Adel el jueves al amanecer, en el portal de Hiba, con un sobre blanco en la mano. Las fotos aparecen en una tarjeta de memoria en su chaqueta. En la tarjeta hay además otras fotos que nadie esperaba: el maletero abierto de un coche, lleno de pasaportes ajenos.",
   "discreet": "Las fotos no salen de la comisaría. Hiba te manda un mensaje de una sola línea: «شكرا. الباقي شأني» (gracias; lo demás es asunto mío).",
   "indiscreet": "El informe hablaba de los miércoles del marido. Un agente se lo cuenta a un periodista, y la historia aparece en una web de cotilleos. Hiba no vuelve a contestar a Rami.",
   "rumour": "Además, el informe acusaba al marido de haber pagado a Adel. No era verdad. El abogado de Adel lo usa en el juicio, y la acusación pierde fuerza.",
@@ -745,7 +754,7 @@
   ],
   [
    "مقابل",
-   "frente a",
+   "frente a; a cambio de",
    "مُقابِل"
   ],
   [
@@ -862,6 +871,51 @@
    "مزور",
    "falso",
    "مُزَوَّر"
+  ],
+  [
+   "نقدا",
+   "en efectivo",
+   "نَقْدًا"
+  ],
+  [
+   "بلا حق",
+   "sin motivo, injustamente",
+   "حَقّ"
+  ],
+  [
+   "مستعار",
+   "falso (nombre), alias",
+   "مُسْتَعار"
+  ],
+  [
+   "هويته",
+   "su documento de identidad",
+   "هُوِيَّة"
+  ],
+  [
+   "دنانير",
+   "dinares",
+   "دينار"
+  ],
+  [
+   "صندوق",
+   "maletero",
+   "صُنْدوق"
+  ],
+  [
+   "جوازات",
+   "pasaportes",
+   "جَواز"
+  ],
+  [
+   "عشرات",
+   "decenas",
+   "عَشَرات"
+  ],
+  [
+   "حقيبة",
+   "bolsa, maleta",
+   "حَقيبَة"
   ]
  ]
 }

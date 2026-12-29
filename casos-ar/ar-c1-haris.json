@@ -1,0 +1,1109 @@
+{
+ "id": "ar-c1-haris",
+ "lang": "ar",
+ "level": "C1",
+ "district": "abdoun",
+ "role": "detective",
+ "title": "حارس البئر",
+ "premise": "Un mes después de que el ministerio precintara el pozo de la finca Al-Sayrafi, aparece ahogado en la balsa de riego Odeh, el guarda de la finca. La policía dice que se cayó de noche, borracho. Una semana antes, Odeh había llamado a Rami para decirle una sola frase: «Los camiones han vuelto».",
+ "grammarTags": [
+  "shart",
+  "an-mansub",
+  "majhul",
+  "istithna"
+ ],
+ "start": "s1",
+ "compose": [
+  "s9"
+ ],
+ "helper": "Rami",
+ "labels": {
+  "kicker": "تقرير للنيابة العامة",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué pones en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "rami": {
+   "name": "رامي",
+   "role": "Inspector retirado",
+   "register": "tu",
+   "voice": {
+    "rate": 0.8,
+    "pitch": 0.8,
+    "voice": 1
+   }
+  },
+  "ummali": {
+   "name": "أم علي",
+   "role": "Viuda de Odeh",
+   "register": "vous",
+   "voice": {
+    "rate": 0.75,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "abukhalid": {
+   "name": "أبو خالد",
+   "role": "Conductor de cisterna",
+   "register": "tu",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 0.8,
+    "voice": 1
+   }
+  },
+  "fawwaz": {
+   "name": "فواز العطار",
+   "role": "Dueño de Al Yanbu",
+   "register": "vous",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 0.85,
+    "voice": 1
+   }
+  }
+ },
+ "clues": {
+  "ada": {
+   "fr": "قبل أسبوع من موته قال عودة لرامي: «الصهاريج عادت».",
+   "es": "Una semana antes de morir, Odeh le dijo a Rami: «Los camiones han vuelto»."
+  },
+  "hatif": {
+   "fr": "كان عودة يصور الصهاريج كل ليلة، لكن هاتفه لم يكن معه عندما وجدوه.",
+   "es": "Odeh fotografiaba los camiones cada noche, pero no llevaba el móvil encima cuando lo encontraron."
+  },
+  "klor": {
+   "fr": "لا دياتومات في رئتي عودة، وفيهما كلور أكثر بكثير مما في ماء الشبكة. وماء البركة مليء بالدياتومات، وبلا كلور.",
+   "es": "Los pulmones de Odeh no tienen diatomeas y sí mucho más cloro que el agua de la red; la balsa está llena de diatomeas y no tiene cloro."
+  },
+  "suwar": {
+   "fr": "صور عودة: صهاريج الينبوع تتزود بالماء من البئر ليلا، بعد كسر الختم.",
+   "es": "Las fotos de Odeh: las cisternas de Al Yanbu cargando agua de noche, después de romper el precinto."
+  },
+  "klor_sahrij": {
+   "fr": "أبو خالد: «لو لم نضع الكلور في الصهريج لظهرت البكتيريا في التحليل».",
+   "es": "Abu Jaled: «Echamos cloro a la cisterna para que no salgan las bacterias en los análisis»."
+  },
+  "tasrih": {
+   "fr": "وقّع المفتش سامر خليل تصريحا «للري» بعد إغلاق البئر.",
+   "es": "El inspector Samer Jalil firmó un permiso «de riego» después del precinto del pozo."
+  },
+  "sakran": {
+   "fr": "فواز العطار: «عودة كان يشرب، والكل يعرف ذلك».",
+   "es": "Fawwaz al-Attar: «Odeh bebía, y todo el mundo lo sabe»."
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "مقهى الحي",
+   "kind": "dialogue",
+   "art": "maqha-hayy",
+   "intro": "Rami no ha dormido. Tiene el móvil boca arriba sobre la mesa, como si esperara una llamada que ya no va a llegar.",
+   "lines": [
+    {
+     "who": "rami",
+     "fr": "وجدوا عودة، حارس مزرعة الصيرفي، غريقا في بركة المزرعة."
+    },
+    {
+     "who": "rami",
+     "fr": "الشرطة تقول إنه وقع فيها ليلا. لكن عودة كان يعرف كل حجر في تلك المزرعة."
+    },
+    {
+     "who": "rami",
+     "fr": "وقبل أسبوع اتصل بي وقال جملة واحدة: الصهاريج عادت."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا قال عودة لرامي قبل أسبوع؟",
+    "answer": "إن الصهاريج عادت",
+    "options": [
+     "إن الصهاريج عادت",
+     "إنه يريد أن يترك عمله",
+     "إن البئر جفت"
+    ],
+    "hint": "Escucha la última frase.",
+    "explain": "«الصهاريج عادت»: los camiones han vuelto. Un mes después del precinto, alguien seguía sacando agua del pozo.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Rami, sin levantar la vista: «عادت. هذا كل ما قاله.»",
+    "clue": "ada",
+    "type": "choice",
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "الأغوار · casa de Odeh",
+   "kind": "dialogue",
+   "art": "bayt-aghwar",
+   "intro": "Una casa baja de bloques entre invernaderos. Umm Ali ha cubierto el espejo con una tela. Habla sin llorar, mirando la puerta.",
+   "lines": [
+    {
+     "who": "ummali",
+     "fr": "كان يخرج كل ليلة ليصور الصهاريج. قال لي: إذا حدث لي شيء، فالصور في هاتفي."
+    },
+    {
+     "who": "ummali",
+     "fr": "لكن هاتفه لم يكن معه عندما وجدوه. ولا ساعته، التي أهديته إياها في عرسنا."
+    },
+    {
+     "who": "ummali",
+     "fr": "عودة لم يشرب الخمر في حياته. والشرطة كتبت أنه كان سكران."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "إذا حدث لي شيء، ___ في هاتفي.",
+    "answer": "فالصور",
+    "options": [
+     "فالصور",
+     "الصور",
+     "ثم الصور",
+     "لكن الصور"
+    ],
+    "tr": "Si me pasa algo, las fotos están en mi móvil.",
+    "hint": "La respuesta de la condición es una frase nominal.",
+    "explain": "Cuando la respuesta de una condición es una frase nominal, va introducida por فـ: إذا حدث لي شيء، فالصور في هاتفي. Sin esa فـ, la frase queda coja.",
+    "tags": [
+     "shart"
+    ],
+    "fiche": "ar-condicional",
+    "onFail": "Umm Ali lo repite despacio: «إذا حدث لي شيء… فالصور في هاتفي».",
+    "clue": "hatif",
+    "type": "gap",
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "مقهى الحي",
+   "kind": "document",
+   "art": "maqha-hayy",
+   "intro": "El forense es un viejo conocido de Rami. El informe completo aún no ha llegado a la fiscalía: la comisaría cerró el atestado como accidente antes de recibir los análisis. Le deja leer un resumen, sin copia.",
+   "doc": {
+    "type": "تقرير الطب الشرعي — مختصر",
+    "text": "سبب الوفاة: الغرق.\nلا أثر للدياتومات (الطحالب المجهرية) في الرئتين ولا في نخاع العظم، مع أن ماء البركة مليء بها.\nفي الرئتين ماء فيه نسبة عالية من الكلور، أعلى بكثير مما في ماء الشبكة.\nكدمات على الكتفين تتفق مع إمساك الضحية بقوة.\nنسبة الكحول في الدم: صفر."
+   },
+   "gate": {
+    "prompt": "ماذا يعني وجود الكلور في رئتيه؟",
+    "answer": "أنه غرق في ماء غير ماء البركة",
+    "options": [
+     "أنه غرق في ماء غير ماء البركة",
+     "أنه شرب ماء الصنبور",
+     "أن البركة ملوثة"
+    ],
+    "hint": "Compara los pulmones con la balsa.",
+    "explain": "La balsa está llena de diatomeas, algas microscópicas, y en sus pulmones no hay ninguna: Odeh no se ahogó allí. Lo ahogaron en otra agua, muy clorada, y lo tiraron a la balsa. Y el alcohol en sangre es cero: el atestado mentía.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Rami tapa la segunda línea con el dedo, y luego la destapa: «لا أثر للدياتومات».",
+    "clue": "klor",
+    "type": "choice",
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "مزرعة الصيرفي · la caseta del pozo",
+   "kind": "document",
+   "art": "bir-v",
+   "intro": "La caseta del pozo, al amanecer. La policía ya ha estado aquí, pero nadie ha mirado con calma. Detrás de una piedra suelta, Rami encuentra un móvil envuelto en una bolsa. Lo fotografía donde está antes de tocarlo, y lo guarda en una bolsa limpia para entregarlo.",
+   "doc": {
+    "type": "صور الهاتف",
+    "text": "١١/١١ — ٠٠:٥٠: الختم الأحمر على البئر مكسور\n١٢/١١ — ٠١:١٠: صهريج أزرق، الرقم ٤٤-٧٧٢١، يتزود بالماء من البئر\n١٢/١١ — ٠١:٢٥: سيارة بيضاء، ورجل ببذلة يتكلم مع السائق\n١٩/١١ — ٢٣:٥٨: صورة سوداء. لا شيء."
+   },
+   "gate": {
+    "prompt": "ماذا تثبت الصور؟",
+    "answer": "أن الصهاريج عادت إلى البئر بعد إغلاقها",
+    "options": [
+     "أن الصهاريج عادت إلى البئر بعد إغلاقها",
+     "أن البئر ما زالت مغلقة",
+     "أن عودة كان يعمل للشركة"
+    ],
+    "hint": "Mira las fechas y la primera foto.",
+    "explain": "Los camiones cargan de noche y el precinto está roto: el pozo funciona otra vez. La última foto es del 19 a las 23:58. Está negra.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Rami pasa las fotos una a una, hasta la negra.",
+    "clue": "suwar",
+    "type": "choice",
+    "next": "s5"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "khatm",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الختم الأحمر",
+       "el precinto rojo"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "ختم الوزارة الأحمر مكسور، والسلك مقطوع بكماشة. قطع نظيف.",
+        "tr": "El precinto rojo del ministerio está roto; el alambre, cortado con alicates. Un corte limpio.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "hajar",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الحجر",
+       "la piedra"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "حجر يتحرك في الحائط. خلفه كان الهاتف، ملفوفا بكيس. عودة خبأه هنا.",
+        "tr": "Una piedra que se mueve en la pared. Detrás estaba el móvil, envuelto en una bolsa. Odeh lo escondió aquí.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "baramil",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "البراميل",
+       "los bidones"
+      ],
+      "acts": [
+       {
+        "v": "اِقْرَأْ",
+        "es": "Leer",
+        "fr": "براميل زرقاء مكتوب عليها: «كلور — للاستعمال الصناعي». لماذا الكلور عند بئر مختومة؟",
+        "tr": "Bidones azules con un rótulo: «Cloro — uso industrial». ¿Para qué quiere cloro un pozo precintado?",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "athar",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "آثار العجلات",
+       "las rodadas"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "آثار عجلات عريضة في الطين، جديدة. صهريج كبير مر من هنا الليلة الماضية.",
+        "tr": "Rodadas anchas en el barro, recientes. Un camión grande pasó por aquí anoche."
+       }
+      ]
+     },
+     {
+      "id": "kursi",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الكرسي",
+       "la silla"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "كرسي بلاستيك وترمس شاي بارد. من هنا كان عودة يرى الطريق كله.",
+        "tr": "Una silla de plástico y un termo de té frío. Desde aquí, Odeh veía todo el camino."
+       }
+      ]
+     },
+     {
+      "id": "madakhkha",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "المضخة",
+       "la bomba"
+      ],
+      "acts": [
+       {
+        "v": "اِلْمِسْ",
+        "es": "Tocar",
+        "fr": "المضخة ما زالت دافئة. اشتغلت الليلة الماضية.",
+        "tr": "La bomba todavía está caliente. Ha funcionado esta misma noche."
+       }
+      ]
+     },
+     {
+      "id": "birka",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "البركة",
+       "la balsa"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "ماء أخضر راكد. لا رائحة كلور، ولا أي رائحة غير رائحة الطين.",
+        "tr": "Agua verde y estancada. Ni olor a cloro ni a nada que no sea barro."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "place": "الأغوار · la gasolinera",
+   "kind": "dialogue",
+   "art": "aghwar",
+   "intro": "Encuentras a Abu Jaled en la gasolinera de siempre. Esta vez no fuma: le tiemblan las manos.",
+   "lines": [
+    {
+     "who": "abukhalid",
+     "fr": "نعم، عدنا بعد ثلاثة أسابيع. قالوا: الختم لا يهم، معنا ورقة من الوزارة."
+    },
+    {
+     "who": "abukhalid",
+     "fr": "ونضع الكلور في الصهريج، فلو لم نضعه لظهرت البكتيريا في التحليل."
+    },
+    {
+     "who": "abukhalid",
+     "fr": "عودة… رأيته تلك الليلة يركض نحو الصهريج رقم ٤٤. بعد ذلك لم أره."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "لو لم نضع الكلور في الصهريج، ___ البكتيريا في التحليل.",
+    "answer": "لظهرت",
+    "options": [
+     "لظهرت",
+     "ستظهر",
+     "فتظهر",
+     "تظهر"
+    ],
+    "tr": "Si no echáramos cloro a la cisterna, saldrían las bacterias en el análisis.",
+    "hint": "Condición irreal: لو… لـ + pasado.",
+    "explain": "Con لو (condición irreal) la respuesta va en pasado y suele llevar لـ: لظهرت. ستظهر o تظهر serían de una condición real; y فـ no introduce la respuesta de لو.",
+    "tags": [
+     "shart"
+    ],
+    "fiche": "ar-condicional",
+    "onFail": "Abu Jaled baja la voz: «لو لم نضعه… لظهرت».",
+    "clue": "klor_sahrij",
+    "type": "gap",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "الأغوار · la gasolinera",
+   "kind": "document",
+   "art": "aghwar",
+   "intro": "Abu Jaled saca de la guantera un papel doblado en cuatro: «Esto nos lo dio el hombre del coche blanco. Un inspector.»",
+   "doc": {
+    "type": "تصريح مؤقت — وزارة المياه والري",
+    "text": "يسمح لشركة الينبوع باستعمال البئر الواقعة في مزرعة الصيرفي\nلمدة ثلاثة أشهر، «لأغراض الري فقط».\nالتاريخ: ٢ تشرين الثاني\nالتوقيع: المفتش سامر خليل"
+   },
+   "gate": {
+    "prompt": "بماذا يسمح التصريح؟",
+    "answer": "باستعمال البئر للري فقط",
+    "options": [
+     "باستعمال البئر للري فقط",
+     "ببيع الماء للمدارس",
+     "بحفر بئر جديدة"
+    ],
+    "hint": "Lee la segunda línea.",
+    "explain": "«لأغراض الري فقط»: solo para riego. Y la fecha, 2 de noviembre, es posterior al precinto. Con ese papel, Al Yanbu cargaba agua «de riego» para venderla como potable en Abdoun. سمح rige بـ: بماذا يسمح، باستعمال.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Rami lee en voz alta: «لأغراض الري فقط».",
+    "clue": "tasrih",
+    "type": "choice",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "مكاتب شركة الينبوع",
+   "kind": "dialogue",
+   "art": "yanbu",
+   "intro": "Las oficinas de Al Yanbu. El portavoz de la otra vez ya no está: os recibe el dueño, Fawwaz al-Attar, que abre y cierra un mechero de oro sin encenderlo.",
+   "lines": [
+    {
+     "who": "fawwaz",
+     "fr": "عودة كان رجلا مسكينا. كان يشرب، والكل يعرف ذلك."
+    },
+    {
+     "who": "fawwaz",
+     "fr": "التصريح قانوني. اسألوا الوزارة."
+    },
+    {
+     "who": "fawwaz",
+     "fr": "وإذا أردتم نصيحتي: الأغوار مكان خطير في الليل. الناس يغرقون هناك."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا يقول فواز عن عودة؟",
+    "answer": "إنه كان يشرب",
+    "options": [
+     "إنه كان يشرب",
+     "إنه لا يعرفه",
+     "إنه كان يعمل عنده"
+    ],
+    "hint": "Escucha la primera frase.",
+    "explain": "«كان يشرب»: bebía. El forense dice cero alcohol en sangre. Fawwaz repite el atestado… y termina con una advertencia que apenas disimula.",
+    "tags": [
+     "comprehension",
+     "kana"
+    ],
+    "onFail": "Fawwaz lo repite, sonriendo: «كان يشرب. الكل يعرف».",
+    "clue": "sakran",
+    "type": "choice",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "مقهى الحي",
+   "kind": "task",
+   "art": "maqha-hayy",
+   "intro": "Rami: «La policía dice que se cayó a la balsa. Demuéstrame que no, con dos pistas, y vamos a la fiscalía.»",
+   "gate": {
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "عودة لم يقع في البركة: أغرق في ماء صهريج.",
+    "answer": [
+     "klor",
+     "klor_sahrij"
+    ],
+    "options": [
+     "ada",
+     "klor",
+     "klor_sahrij",
+     "sakran"
+    ],
+    "hint": "Una pista dice qué agua había en sus pulmones; otra, qué agua lleva cloro en esa finca.",
+    "explain": "Sus pulmones no tienen diatomeas y sí cloro, mucho más que el agua del grifo; la balsa, al revés. Esa dosis solo la tiene el agua que Al Yanbu cloraba en las cisternas para pasar los análisis. Lo de que bebía, el forense ya lo ha desmentido.",
+    "onFail": "Rami: «¿Qué agua tenía dentro? ¿Y dónde hay agua así en esa finca?»",
+    "tags": [
+     "deduction"
+    ],
+    "type": "proof",
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "مقهى الحي",
+   "kind": "task",
+   "art": "maqha-hayy",
+   "intro": "Rami te pasa la hoja. «La primera frase, que la entienda hasta un juez cansado.»",
+   "gate": {
+    "kicker": "Informe",
+    "prompt": "Ordena la primera frase del informe.",
+    "answer": "غرق عودة في ماء صهريج لا في البركة",
+    "hint": "Verbo, quién, dónde… y dónde no.",
+    "explain": "«غرق عودة في ماء صهريج، لا في البركة»: Odeh se ahogó en agua de una cisterna, no en la balsa. لا delante de un complemento lo niega por contraste: «y no en…».",
+    "tags": [
+     "jumla-fi3liyya"
+    ],
+    "onFail": "Rami ordena: «غرق… عودة… في ماء صهريج… لا في البركة».",
+    "type": "order",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "مقهى الحي",
+   "kind": "article",
+   "art": "maqha-hayy",
+   "intro": "Rami llevará el informe a la fiscalía en persona.",
+   "headline": {
+    "answer": "عودة لم يغرق في البركة",
+    "tiles": [
+     "عودة",
+     "لم",
+     "يغرق",
+     "في",
+     "البركة"
+    ],
+    "accept": []
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "لا دياتومات في رئتي عودة، وفيهما ماء فيه كلور كثير، وماء البركة مليء بالدياتومات وبلا كلور.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "عادت صهاريج الينبوع إلى البئر بعد كسر ختم الوزارة.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f3",
+     "fr": "وقّع المفتش سامر خليل تصريحا للري بعد إغلاق البئر.",
+     "verified": true
+    },
+    {
+     "id": "f4",
+     "fr": "أبو خالد رأى عودة يركض نحو الصهريج تلك الليلة.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f5",
+     "fr": "فواز العطار أغرق عودة بيده.",
+     "verified": false
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "ending": {
+  "base": "La fiscalía abre una investigación por homicidio. La cisterna 44-7721 no vuelve a salir del patio de Al Yanbu: en el registro figura «en mantenimiento». El inspector Samer Jalil se da de baja por enfermedad al día siguiente.",
+  "discreet": "Nadie sabe que Abu Jaled habló. Sigue conduciendo su cisterna, ahora con agua de la estación del ministerio, y cada viernes deja una caja de tomates en la puerta de Umm Ali.",
+  "indiscreet": "El informe nombraba a Abu Jaled. Al Yanbu lo despide esa misma tarde, y dos hombres lo esperan a la salida de la gasolinera para recordarle que tiene siete hijos.",
+  "rumour": "Además, el informe decía que Fawwaz ahogó a Odeh con sus propias manos. No hay prueba de eso. Su abogado lo usa para pedir que se aparte a Rami de cualquier declaración.",
+  "ifClue": {}
+ },
+ "rewards": {
+  "tutoiement": [],
+  "unlocks": [],
+  "vocab": [
+   [
+    "حارس",
+    "guarda"
+   ],
+   [
+    "غريق",
+    "ahogado"
+   ],
+   [
+    "غرق",
+    "ahogarse"
+   ],
+   [
+    "أغرق",
+    "ahogar (a alguien)"
+   ],
+   [
+    "بركة",
+    "balsa, estanque"
+   ],
+   [
+    "الطب الشرعي",
+    "medicina forense"
+   ],
+   [
+    "كلور",
+    "cloro"
+   ],
+   [
+    "ختم",
+    "precinto, sello"
+   ],
+   [
+    "تصريح",
+    "permiso"
+   ],
+   [
+    "الري",
+    "el riego"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "حارس",
+   "guarda",
+   "حارِس"
+  ],
+  [
+   "غريقا",
+   "ahogado",
+   "غَريق"
+  ],
+  [
+   "بركة",
+   "balsa",
+   "بِرْكَة"
+  ],
+  [
+   "البركة",
+   "la balsa",
+   "بِرْكَة"
+  ],
+  [
+   "حجر",
+   "piedra",
+   "حَجَر"
+  ],
+  [
+   "جملة",
+   "frase",
+   "جُمْلَة"
+  ],
+  [
+   "عادت",
+   "han vuelto",
+   "عادَ"
+  ],
+  [
+   "يترك",
+   "dejar",
+   "تَرَكَ"
+  ],
+  [
+   "جفت",
+   "se secó",
+   "جَفَّ"
+  ],
+  [
+   "ليصور",
+   "para fotografiar",
+   "صَوَّرَ"
+  ],
+  [
+   "حدث",
+   "ocurre",
+   "حَدَثَ"
+  ],
+  [
+   "فالصور",
+   "pues las fotos",
+   "صورَة"
+  ],
+  [
+   "ساعته",
+   "su reloj",
+   "ساعَة"
+  ],
+  [
+   "أهديته",
+   "le regalé",
+   "أَهْدى"
+  ],
+  [
+   "إياها",
+   "(lo)",
+   "إِيّا"
+  ],
+  [
+   "عرسنا",
+   "nuestra boda",
+   "عُرْس"
+  ],
+  [
+   "الخمر",
+   "el alcohol",
+   "خَمْر"
+  ],
+  [
+   "سكران",
+   "borracho",
+   "سَكْران"
+  ],
+  [
+   "الطب",
+   "la medicina",
+   "طِبّ"
+  ],
+  [
+   "الشرعي",
+   "forense",
+   "شَرْعِيّ"
+  ],
+  [
+   "الغرق",
+   "el ahogamiento",
+   "غَرَق"
+  ],
+  [
+   "الرئتين",
+   "los pulmones",
+   "رِئَة"
+  ],
+  [
+   "رئتيه",
+   "sus pulmones",
+   "رِئَة"
+  ],
+  [
+   "رئتي",
+   "los pulmones de",
+   "رِئَة"
+  ],
+  [
+   "نسبة",
+   "proporción, tasa",
+   "نِسْبَة"
+  ],
+  [
+   "الكلور",
+   "el cloro",
+   "كْلور"
+  ],
+  [
+   "كلور",
+   "cloro",
+   "كْلور"
+  ],
+  [
+   "يحتوي",
+   "contiene",
+   "اِحْتَوى"
+  ],
+  [
+   "كدمات",
+   "moratones",
+   "كَدْمَة"
+  ],
+  [
+   "الكتفين",
+   "los hombros",
+   "كَتِف"
+  ],
+  [
+   "أمسكه",
+   "lo agarró",
+   "أَمْسَكَ"
+  ],
+  [
+   "بقوة",
+   "con fuerza",
+   "قُوَّة"
+  ],
+  [
+   "الكحول",
+   "el alcohol",
+   "كُحول"
+  ],
+  [
+   "الدم",
+   "la sangre",
+   "دَم"
+  ],
+  [
+   "صفر",
+   "cero",
+   "صِفْر"
+  ],
+  [
+   "الصنبور",
+   "el grifo",
+   "صُنْبور"
+  ],
+  [
+   "ببذلة",
+   "con traje",
+   "بَذْلَة"
+  ],
+  [
+   "الختم",
+   "el precinto",
+   "خَتْم"
+  ],
+  [
+   "مكسور",
+   "roto",
+   "مَكْسور"
+  ],
+  [
+   "تثبت",
+   "demuestran",
+   "أَثْبَتَ"
+  ],
+  [
+   "إغلاقها",
+   "su cierre",
+   "إِغْلاق"
+  ],
+  [
+   "السلك",
+   "el alambre",
+   "سِلْك"
+  ],
+  [
+   "مقطوع",
+   "cortado",
+   "مَقْطوع"
+  ],
+  [
+   "بكماشة",
+   "con alicates",
+   "كَمّاشَة"
+  ],
+  [
+   "خبأه",
+   "lo escondió",
+   "خَبَّأَ"
+  ],
+  [
+   "ملفوفا",
+   "envuelto",
+   "مَلْفوف"
+  ],
+  [
+   "براميل",
+   "bidones",
+   "بَرْميل"
+  ],
+  [
+   "الصناعي",
+   "industrial",
+   "صِناعِيّ"
+  ],
+  [
+   "آثار",
+   "huellas",
+   "أَثَر"
+  ],
+  [
+   "عجلات",
+   "ruedas",
+   "عَجَلَة"
+  ],
+  [
+   "عريضة",
+   "anchas",
+   "عَريض"
+  ],
+  [
+   "الطين",
+   "el barro",
+   "طين"
+  ],
+  [
+   "ترمس",
+   "termo",
+   "تِرْمُس"
+  ],
+  [
+   "المضخة",
+   "la bomba",
+   "مِضَخَّة"
+  ],
+  [
+   "دافئة",
+   "caliente",
+   "دافِئ"
+  ],
+  [
+   "اشتغلت",
+   "funcionó",
+   "اِشْتَغَلَ"
+  ],
+  [
+   "راكد",
+   "estancada",
+   "راكِد"
+  ],
+  [
+   "التحليل",
+   "el análisis",
+   "تَحْليل"
+  ],
+  [
+   "يركض",
+   "corriendo",
+   "رَكَضَ"
+  ],
+  [
+   "تصريح",
+   "permiso",
+   "تَصْريح"
+  ],
+  [
+   "مؤقت",
+   "provisional",
+   "مُؤَقَّت"
+  ],
+  [
+   "والري",
+   "y riego",
+   "رَيّ"
+  ],
+  [
+   "الري",
+   "el riego",
+   "رَيّ"
+  ],
+  [
+   "لأغراض",
+   "con fines de",
+   "غَرَض"
+  ],
+  [
+   "المفتش",
+   "el inspector",
+   "مُفَتِّش"
+  ],
+  [
+   "بحفر",
+   "cavar",
+   "حَفْر"
+  ],
+  [
+   "مسكينا",
+   "pobre",
+   "مِسْكين"
+  ],
+  [
+   "نصيحتي",
+   "mi consejo",
+   "نَصيحَة"
+  ],
+  [
+   "يغرقون",
+   "se ahogan",
+   "غَرِقَ"
+  ],
+  [
+   "أغرق",
+   "fue ahogado",
+   "أَغْرَقَ"
+  ],
+  [
+   "يغرق",
+   "se ahogó",
+   "غَرِقَ"
+  ],
+  [
+   "بيده",
+   "con su mano",
+   "يَد"
+  ],
+  [
+   "وقع",
+   "se cayó / firmó (وَقَّعَ)",
+   "وَقَعَ"
+  ],
+  [
+   "وقّع",
+   "firmó",
+   "وَقَّعَ"
+  ],
+  [
+   "للدياتومات",
+   "diatomeas",
+   "دِياتومات"
+  ],
+  [
+   "دياتومات",
+   "diatomeas",
+   "دِياتومات"
+  ],
+  [
+   "بالدياتومات",
+   "de diatomeas",
+   "دِياتومات"
+  ],
+  [
+   "المجهرية",
+   "microscópicas",
+   "مِجْهَرِيّ"
+  ],
+  [
+   "الطحالب",
+   "las algas",
+   "طُحْلُب"
+  ],
+  [
+   "نخاع",
+   "médula",
+   "نُخاع"
+  ],
+  [
+   "العظم",
+   "el hueso",
+   "عَظْم"
+  ],
+  [
+   "الشبكة",
+   "la red (de agua)",
+   "شَبَكَة"
+  ],
+  [
+   "تتفق",
+   "concuerdan",
+   "اِتَّفَقَ"
+  ],
+  [
+   "إمساك",
+   "sujetar",
+   "إِمْساك"
+  ],
+  [
+   "الضحية",
+   "la víctima",
+   "ضَحِيَّة"
+  ],
+  [
+   "مليء",
+   "lleno",
+   "مَليء"
+  ],
+  [
+   "يتزود",
+   "se abastece",
+   "تَزَوَّدَ"
+  ],
+  [
+   "لظهرت",
+   "saldrían",
+   "ظَهَرَ"
+  ],
+  [
+   "نضعه",
+   "lo echamos",
+   "وَضَعَ"
+  ],
+  [
+   "مختومة",
+   "precintado",
+   "مَخْتوم"
+  ],
+  [
+   "الواقعة",
+   "situado",
+   "واقِع"
+  ],
+  [
+   "تشرين",
+   "noviembre (con الثاني, en el Levante)",
+   "تِشْرين"
+  ]
+ ]
+}

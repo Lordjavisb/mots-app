@@ -1,0 +1,992 @@
+{
+ "id": "ar-b2-matar",
+ "lang": "ar",
+ "level": "B2",
+ "district": "shmeisani",
+ "role": "detective",
+ "title": "الرحلة الأخيرة إلى دبي",
+ "premise": "Tres días después del piso de Shmeisani, Hiba llama a Rami a las siete de la tarde: Nadim está haciendo la maleta. Dice que se va a Dubái una semana. Si sube a ese avión, no volverá, y con él desaparecerán once pasaportes: el de Grace y los de diez mujeres que nadie encuentra.",
+ "grammarTags": [
+  "kana-akhawat",
+  "asila",
+  "muthanna",
+  "kana-mudari3"
+ ],
+ "start": "s1",
+ "compose": [
+  "s8"
+ ],
+ "helper": "Rami",
+ "labels": {
+  "kicker": "تقرير للمقدم فراس",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué pones en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "rami": {
+   "name": "رامي",
+   "role": "Inspector retirado",
+   "register": "tu",
+   "voice": {
+    "rate": 0.8,
+    "pitch": 0.8,
+    "voice": 1
+   }
+  },
+  "hiba": {
+   "name": "هبة",
+   "role": "La clienta de las fotos",
+   "register": "vous",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "firas": {
+   "name": "المقدم فراس",
+   "role": "Teniente coronel de la unidad contra la trata, amigo de Rami",
+   "register": "vous",
+   "voice": {
+    "rate": 0.85,
+    "pitch": 0.8,
+    "voice": 1
+   }
+  },
+  "nadim": {
+   "name": "نديم الحسن",
+   "role": "El marido de Hiba",
+   "register": "vous",
+   "voice": {
+    "rate": 0.9,
+    "pitch": 0.9,
+    "voice": 1
+   }
+  }
+ },
+ "clues": {
+  "safar": {
+   "fr": "نديم يحزم حقيبته ويقول إنه مسافر إلى دبي لأسبوع.",
+   "es": "Nadim hace la maleta y dice que se va una semana a Dubái."
+  },
+  "dalil": {
+   "fr": "فراس يحتاج قبل الحادية عشرة إلى دليل يربط نديم بالجوازات أو بالمال، ليطلب من المدعي العام منعه من السفر.",
+   "es": "Antes de las once, Firas necesita una prueba que ate a Nadim a los pasaportes o al dinero, para pedir al fiscal que le prohíba salir del país."
+  },
+  "daftar": {
+   "fr": "في دفتر نديم أسماء بيوت، وأمام كل بيت حرف امرأة وثمنها.",
+   "es": "En el cuaderno de Nadim hay nombres de casas y, al lado, la inicial de una mujer y su precio."
+  },
+  "rasail": {
+   "fr": "كتب «و» لنديم: «يجب أن نسافر الليلة». ونديم: «الجوازات معي في الخزنة».",
+   "es": "«W» escribió a Nadim: «Tenemos que irnos esta noche». Y Nadim: «Los pasaportes están conmigo, en la caja fuerte»."
+  },
+  "wael": {
+   "fr": "وائل مسافر مع نديم في الطائرة نفسها.",
+   "es": "Wael viaja con Nadim en el mismo avión."
+  },
+  "majnuna": {
+   "fr": "نديم: «ماري كانت مجنونة. من يقفز من الطابق السادس؟»",
+   "es": "Nadim: «Mary estaba loca. ¿Quién salta desde un sexto piso?»"
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "بيت هبة · al teléfono",
+   "kind": "dialogue",
+   "art": "telephone",
+   "intro": "Las siete de la tarde. Hiba habla en voz muy baja; se oye un grifo abierto, para tapar su voz.",
+   "lines": [
+    {
+     "who": "hiba",
+     "fr": "نديم يحزم حقيبته. يقول إنه مسافر إلى دبي لأسبوع."
+    },
+    {
+     "who": "hiba",
+     "fr": "لم يسافر مرة واحدة دون أن يودع ابنه. هذه المرة لا يريد حتى أن يراه."
+    },
+    {
+     "who": "hiba",
+     "fr": "في مكتبه خزنة. لا أعرف رقمها، لكنني أعرف أنه يستعمل تاريخ ميلاد ابننا لكل شيء."
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا يقول نديم؟",
+    "answer": "إنه مسافر إلى دبي لأسبوع",
+    "options": [
+     "إنه مسافر إلى دبي لأسبوع",
+     "إنه ذاهب إلى الشرطة",
+     "إنه سيأخذ ابنه معه"
+    ],
+    "hint": "Escucha la primera frase.",
+    "explain": "«مسافر إلى دبي لأسبوع»: se va de viaje a Dubái una semana. مسافر es un participio activo con valor de futuro cercano: «está a punto de viajar».",
+    "tags": [
+     "comprehension"
+    ],
+    "fiche": "ar-participios",
+    "onFail": "Hiba: «إلى دبي… لأسبوع، كما يقول».",
+    "clue": "safar",
+    "type": "choice",
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "مقهى الحي",
+   "kind": "dialogue",
+   "art": "maqha-hayy",
+   "intro": "El teniente coronel Firas, amigo de Rami desde la academia, os escucha sin tomar notas. Mira el reloj dos veces.",
+   "lines": [
+    {
+     "who": "firas",
+     "fr": "شهادة عاملة هربت، وعقد إيجار، وصور صندوق سيارة بلا وجوه ولا أرقام… هذا لا يكفي ليصدر المدعي العام قرار منع سفر."
+    },
+    {
+     "who": "firas",
+     "fr": "أحتاج إلى دليل يربطه بالجوازات نفسها. أو بالمال."
+    },
+    {
+     "who": "firas",
+     "fr": "عندكم حتى الحادية عشرة. بعد منتصف الليل يصبح خارج الأردن، ولا أستطيع أن أفعل شيئا."
+    }
+   ],
+   "gate": {
+    "prompt": "Completa tus notas.",
+    "sentence": "بعد منتصف الليل ___ نديم خارج الأردن.",
+    "answer": "يصبح",
+    "options": [
+     "يصبح",
+     "أصبح",
+     "كان",
+     "ليس"
+    ],
+    "tr": "Pasada la medianoche, Nadim ya estará fuera de Jordania.",
+    "hint": "Un cambio que todavía no ha ocurrido.",
+    "explain": "أصبح / يصبح: «pasar a estar, convertirse». Es hermana de كان. En presente tiene aquí valor de futuro: «ya estará fuera de Jordania». أصبح, en pasado, diría que ya ha ocurrido.",
+    "tags": [
+     "kana-akhawat"
+    ],
+    "fiche": "ar-kana-hermanas",
+    "onFail": "Firas da un golpecito en el reloj: «بعد منتصف الليل يصبح خارج الأردن».",
+    "clue": "dalil",
+    "type": "gap",
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "بيت هبة · el despacho de Nadim",
+   "kind": "document",
+   "art": "maktab-nadim-v",
+   "intro": "Nadim ha salido a cenar con un cliente; volverá a las nueve a por la maleta y por lo que haya en la caja. Hiba os abre el despacho de casa; el código de la caja fuerte es la fecha de nacimiento de su hijo. Funciona a la primera.",
+   "doc": {
+    "type": "دفتر أسود — صفحة آذار",
+    "text": "بيت الحمدان — غ. — ٢٥٠٠ + ١٥ لليوم\nبيت العويس — م. — ٣٠٠٠ — (انتهى)\nبيت السعدي — ر. — ٢٢٠٠ + ١٥ لليوم\nبيت الخطيب — ب. — ٢٥٠٠ — «لا تعطوها هاتفا»"
+   },
+   "gate": {
+    "prompt": "ماذا تعني الأرقام في الدفتر؟",
+    "answer": "ما يدفعه كل بيت مقابل كل امرأة",
+    "options": [
+     "ما يدفعه كل بيت مقابل كل امرأة",
+     "أجور النساء",
+     "أرقام الشقق"
+    ],
+    "hint": "Mira qué hay delante de cada número.",
+    "explain": "Las cantidades no son sueldos: cada casa paga una vez a Nadim por la mujer, y luego por cada día de trabajo. «غ.» es Grace. Y junto a «م.», Mary, alguien escribió «انتهى»: terminado.",
+    "tags": [
+     "comprehension"
+    ],
+    "onFail": "Rami pasa el dedo por la columna: «بيت… امرأة… ثمن».",
+    "clue": "daftar",
+    "type": "choice",
+    "next": "s4"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "khazna",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الخزنة",
+       "la caja fuerte"
+      ],
+      "acts": [
+       {
+        "v": "اِفْتَحْ",
+        "es": "Abrir",
+        "fr": "في الخزنة أحد عشر جواز سفر، بأسماء نساء من كينيا وسريلانكا والفلبين.",
+        "tr": "En la caja fuerte hay once pasaportes, a nombre de mujeres de Kenia, Sri Lanka y Filipinas.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "daftar",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الدفتر الأسود",
+       "el cuaderno negro"
+      ],
+      "acts": [
+       {
+        "v": "اِقْرَأْ",
+        "es": "Leer",
+        "fr": "دفتر صغير: أسماء بيوت، وأمام كل بيت حرف وثمن. ليست أجورا. هذه أثمان.",
+        "tr": "Un cuaderno pequeño: nombres de casas y, al lado, una inicial y un precio. No son sueldos. Son precios.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "tadhkira",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "التذكرتان",
+       "los billetes"
+      ],
+      "acts": [
+       {
+        "v": "اِقْرَأْ",
+        "es": "Leer",
+        "fr": "تذكرتان مطبوعتان: عمان — دبي، الليلة، الساعة ٢٣:٤٥. واحدة باسم نديم الحسن، والثانية باسم وائل.",
+        "tr": "Dos billetes impresos: Amán–Dubái, esta noche, a las 23:45. Uno a nombre de Nadim al-Hasan; el otro, a nombre de Wael."
+       }
+      ]
+     },
+     {
+      "id": "haqiba",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الحقيبة الرياضية",
+       "la bolsa de deporte"
+      ],
+      "acts": [
+       {
+        "v": "اِفْتَحْ",
+        "es": "Abrir",
+        "fr": "حقيبة رياضية تحت المكتب، فيها عشرات الجوازات الأردنية. أحدها جواز ياسمين.",
+        "tr": "Una bolsa de deporte bajo el escritorio, con decenas de pasaportes jordanos. Uno es el de Yasmín.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "sura",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الصورة",
+       "la foto"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "صورة هبة وابنها في إطار فضي. الزجاج نظيف جدا.",
+        "tr": "Una foto de Hiba y su hijo en un marco de plata. El cristal está muy limpio."
+       }
+      ]
+     },
+     {
+      "id": "khatm",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الختم",
+       "el sello"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "ختم مكتب الأفق، في درج نديم. والمكتب «مغلق» منذ شهر.",
+        "tr": "El sello de la agencia Al Ufuq, en el cajón de Nadim. Y la agencia lleva un mes «cerrada»."
+       }
+      ]
+     },
+     {
+      "id": "hatif",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "word": [
+       "الهاتف القديم",
+       "el móvil viejo"
+      ],
+      "acts": [
+       {
+        "v": "اُنْظُرْ",
+        "es": "Mirar",
+        "fr": "هاتف قديم بلا اسم. فيه رقم واحد فقط: «و».",
+        "tr": "Un móvil viejo, sin nombre. Solo tiene un número: «W».",
+        "key": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "place": "بيت هبة · el despacho de Nadim",
+   "kind": "document",
+   "art": "maktab-nadim-v",
+   "intro": "Rami enciende el móvil viejo con un pañuelo. Los mensajes son de esta misma tarde.",
+   "doc": {
+    "type": "رسائل الهاتف الثاني — اليوم",
+    "text": "و: الناطور تكلم مع الشرطة. يجب أن نسافر الليلة.\nنديم: الجوازات معي في الخزنة. لا تتصل من رقمك.\nو: والنساء؟\nنديم: في سحاب. لا أحد يعرف المكان."
+   },
+   "gate": {
+    "prompt": "ماذا يريد «و»؟",
+    "answer": "أن يسافرا الليلة",
+    "options": [
+     "أن يسافرا الليلة",
+     "أن يعيدا الجوازات",
+     "أن يذهبا إلى الشرطة"
+    ],
+    "hint": "Lee el primer mensaje.",
+    "explain": "«يجب أن نسافر الليلة»: tenemos que irnos esta noche. En la pregunta, يسافرا va en dual y sin ن porque sigue a أن: «que (los dos) se vayan».",
+    "tags": [
+     "muthanna",
+     "an-mansub"
+    ],
+    "fiche": "ar-dual",
+    "onFail": "Rami lee en voz alta: «يجب أن نسافر الليلة».",
+    "clue": "rasail",
+    "type": "choice",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "بيت هبة · el pasillo",
+   "kind": "dialogue",
+   "art": "bayt-hiba",
+   "intro": "Hiba os espera en el pasillo con el abrigo puesto, como si ella también fuera a irse.",
+   "lines": [
+    {
+     "who": "hiba",
+     "fr": "إذا دخل السجن، فسيقرأ ابني اسم أبيه في الصحف كل يوم."
+    },
+    {
+     "who": "hiba",
+     "fr": "لكن لهؤلاء النساء أهل ينتظرونهن أيضا. خذوا الدفتر والجوازات. لن أمنعكم."
+    }
+   ],
+   "gate": {
+    "prompt": "Pregúntale si sabe a qué hora despega el avión.",
+    "tiles": [
+     "هل",
+     "تعرفين",
+     "متى",
+     "تقلع",
+     "الطائرة",
+     "؟",
+     "أين",
+     "لماذا"
+    ],
+    "answer": "هل تعرفين متى تقلع الطائرة؟",
+    "accept": [],
+    "reply": {
+     "who": "hiba",
+     "fr": "في الحادية عشرة وخمس وأربعين دقيقة. ورجل اسمه وائل معه: رأيت اسمه على التذكرة الثانية."
+    },
+    "wrong": [
+     {
+      "match": "هل تعرفين أين تقلع الطائرة؟",
+      "fr": "من مطار الملكة علياء، طبعا. من أين غيره؟"
+     }
+    ],
+    "confused": "عفوا؟",
+    "hint": "Pregunta de sí o no a una mujer: هل + تعرفين.",
+    "explain": "«هل تعرفين متى تقلع الطائرة؟»: ¿sabes a qué hora despega el avión? تعرفين es «tú» femenino (con ين final), y متى introduce la pregunta indirecta.",
+    "tags": [
+     "asila"
+    ],
+    "onFail": "Rami pregunta por ti: «هل تعرفين متى تقلع الطائرة؟»",
+    "clue": "wael",
+    "type": "ask",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "طريق المطار",
+   "kind": "task",
+   "art": "matar",
+   "intro": "En el coche, camino del aeropuerto, Firas llama: «Mandadme lo que tengáis. Dos cosas que lo aten a los pasaportes.»",
+   "gate": {
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "نديم ووائل كانا يحتجزان جوازات النساء ويبيعان عملهن.",
+    "answer": [
+     "daftar",
+     "rasail"
+    ],
+    "options": [
+     "safar",
+     "dalil",
+     "daftar",
+     "rasail"
+    ],
+    "hint": "Una pista muestra el negocio; otra, que los dos lo sabían y querían huir.",
+    "explain": "El cuaderno de Nadim pone precio a cada mujer, y los mensajes del segundo móvil prueban que los pasaportes estaban en su caja fuerte y que pensaba huir con Wael. El viaje, por sí solo, no es delito.",
+    "onFail": "Firas: «Necesito el negocio y la huida. ¿Qué tenéis?»",
+    "tags": [
+     "deduction"
+    ],
+    "type": "proof",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "مطار الملكة علياء · la puerta 12",
+   "kind": "dialogue",
+   "art": "matar",
+   "intro": "Puerta 12. Firas y dos agentes de paisano, con la prohibición de salida que el fiscal ha firmado hace veinte minutos. Nadim os ve llegar y no intenta correr; Wael sí, y no llega lejos. En su bolsillo, Firas encuentra un móvil viejo: el único número guardado es el de Nadim.",
+   "lines": [
+    {
+     "who": "nadim",
+     "fr": "أنا رجل أعمال. هؤلاء النساء جئن بإرادتهن، ووقعن عقودا."
+    },
+    {
+     "who": "nadim",
+     "fr": "الجوازات؟ نحفظها لهن، حتى لا تضيع. هذا ما يفعله الجميع."
+    },
+    {
+     "who": "firas",
+     "fr": "حجز جواز سفر الغير جريمة يا سيد نديم، حتى لو فعلها الجميع."
+    },
+    {
+     "who": "nadim",
+     "fr": "وماري؟ ماري كانت مجنونة. من يقفز من الطابق السادس؟"
+    }
+   ],
+   "gate": {
+    "prompt": "ماذا يقول نديم عن ماري؟",
+    "answer": "إنها كانت مجنونة",
+    "options": [
+     "إنها كانت مجنونة",
+     "إنها سقطت وهي تنظف النافذة",
+     "إنه لم يعرفها"
+    ],
+    "hint": "Escucha la última frase.",
+    "explain": "«ماري كانت مجنونة»: Mary estaba loca. Ni siquiera repite la versión del atestado: ya no le hace falta. «من يقفز…؟» es una pregunta retórica: no espera respuesta.",
+    "tags": [
+     "comprehension",
+     "kana"
+    ],
+    "onFail": "Nadim lo repite, mirando a Firas: «كانت مجنونة».",
+    "clue": "majnuna",
+    "type": "choice",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "مطار الملكة علياء · una oficina de la policía",
+   "kind": "task",
+   "art": "matar",
+   "intro": "Firas te deja una mesa y un bolígrafo: el informe tiene que estar en la fiscalía a primera hora.",
+   "gate": {
+    "kicker": "Informe",
+    "prompt": "Ordena la primera frase del informe.",
+    "answer": "كان نديم ووائل يحتجزان جوازات النساء",
+    "hint": "كان, los dos sujetos y lo que hacían.",
+    "explain": "«كان نديم ووائل يحتجزان جوازات النساء»: Nadim y Wael retenían los pasaportes de las mujeres. Como hay dos sujetos delante, el verbo que los sigue va en dual: يحتجزان.",
+    "tags": [
+     "kana-mudari3",
+     "muthanna"
+    ],
+    "fiche": "ar-dual",
+    "onFail": "Firas ordena: «كان… نديم ووائل… يحتجزان… جوازات النساء».",
+    "type": "order",
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "مطار الملكة علياء · una oficina de la policía",
+   "kind": "article",
+   "art": "matar",
+   "intro": "Firas firmará el informe contigo.",
+   "headline": {
+    "answer": "الجوازات كانت في خزنة نديم",
+    "tiles": [
+     "الجوازات",
+     "كانت",
+     "في",
+     "خزنة",
+     "نديم"
+    ],
+    "accept": []
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "وجد أحد عشر جواز سفر في خزنة نديم الحسن.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "في دفتر نديم أسماء بيوت، وأمام كل بيت الحرف الأول من اسم امرأة وثمنها.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f3",
+     "fr": "كتب وائل لنديم: «يجب أن نسافر الليلة».",
+     "verified": true
+    },
+    {
+     "id": "f4",
+     "fr": "هبة هي التي أعطتنا رقم الخزنة.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f5",
+     "fr": "نديم قتل ماري.",
+     "verified": false
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "ending": {
+  "base": "Nadim y Wael pasan la noche en el calabozo del aeropuerto, con los billetes todavía en el bolsillo. Al amanecer, la policía entra en una nave de Sahab: diez mujeres, dos colchones y un cubo. Grace va con Rubá y las llama a cada una por su nombre, el de verdad, no el número del colchón. Pasan a Dar Karama, el centro de acogida para víctimas de trata; tres semanas después, el fiscal les devuelve los pasaportes: ocho vuelven a casa y dos se quedan en Jordania con un contrato nuevo, firmado por ellas. En la bolsa de deporte había veintiocho pasaportes jordanos; Yasmín recupera el suyo con una pegatina de pruebas en la tapa. La muerte de Mary Wanjiru sigue abierta.",
+  "discreet": "Nadie sabe quién abrió la caja fuerte. Hiba se muda con su hijo a casa de su madre. Un mes después te llega un sobre blanco, como los de Adel: dentro, una foto de su hijo con una cometa, y nada más.",
+  "indiscreet": "El informe decía que Hiba dio el código. El abogado de Nadim la presenta como una esposa despechada que fabrica pruebas, y el juez pasa semanas discutiendo el cuaderno.",
+  "rumour": "Además, el informe acusaba a Nadim de haber matado a Mary. No hay prueba de eso. La defensa se agarra a esa frase, y el juicio por los pasaportes se retrasa medio año.",
+  "ifClue": {}
+ },
+ "rewards": {
+  "tutoiement": [],
+  "unlocks": [],
+  "vocab": [
+   [
+    "خزنة",
+    "caja fuerte"
+   ],
+   [
+    "يحتجز",
+    "retener"
+   ],
+   [
+    "أقلعت الطائرة",
+    "despegó el avión"
+   ],
+   [
+    "تذكرة",
+    "billete"
+   ],
+   [
+    "أصبح / يصبح",
+    "pasar a estar"
+   ],
+   [
+    "دليل",
+    "prueba"
+   ],
+   [
+    "بإرادته",
+    "por su propia voluntad"
+   ],
+   [
+    "مجنون",
+    "loco"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "الرحلة",
+   "el vuelo, el viaje",
+   "رِحْلَة"
+  ],
+  [
+   "يحزم",
+   "hace (la maleta)",
+   "حَزَمَ"
+  ],
+  [
+   "حقيبته",
+   "su maleta",
+   "حَقيبَة"
+  ],
+  [
+   "مسافر",
+   "se va de viaje",
+   "مُسافِر"
+  ],
+  [
+   "لأسبوع",
+   "una semana",
+   "أُسْبوع"
+  ],
+  [
+   "يودعه",
+   "despedirse de él",
+   "وَدَّعَ"
+  ],
+  [
+   "خزنة",
+   "caja fuerte",
+   "خَزْنَة"
+  ],
+  [
+   "الخزنة",
+   "la caja fuerte",
+   "خَزْنَة"
+  ],
+  [
+   "رقمها",
+   "su número",
+   "رَقْم"
+  ],
+  [
+   "يستعمل",
+   "usa",
+   "اِسْتَعْمَلَ"
+  ],
+  [
+   "ميلاد",
+   "nacimiento",
+   "ميلاد"
+  ],
+  [
+   "ذاهب",
+   "va",
+   "ذاهِب"
+  ],
+  [
+   "شهادة",
+   "testimonio",
+   "شَهادَة"
+  ],
+  [
+   "يكفي",
+   "basta",
+   "كَفى"
+  ],
+  [
+   "لأمنع",
+   "para impedir",
+   "مَنَعَ"
+  ],
+  [
+   "السفر",
+   "viajar",
+   "سَفَر"
+  ],
+  [
+   "دليل",
+   "prueba",
+   "دَليل"
+  ],
+  [
+   "يربطه",
+   "lo ate",
+   "رَبَطَ"
+  ],
+  [
+   "منتصف",
+   "mitad (منتصف الليل: medianoche)",
+   "مُنْتَصَف"
+  ],
+  [
+   "يصبح",
+   "pasa a estar",
+   "أَصْبَحَ"
+  ],
+  [
+   "أصبح",
+   "pasó a estar",
+   "أَصْبَحَ"
+  ],
+  [
+   "تعني",
+   "significan",
+   "عَنى"
+  ],
+  [
+   "يدفعه",
+   "paga",
+   "دَفَعَ"
+  ],
+  [
+   "مقابل",
+   "a cambio de; frente a",
+   "مُقابِل"
+  ],
+  [
+   "أجور",
+   "sueldos",
+   "أَجْر"
+  ],
+  [
+   "انتهى",
+   "terminado",
+   "اِنْتَهى"
+  ],
+  [
+   "تعطوها",
+   "le deis",
+   "أَعْطى"
+  ],
+  [
+   "أثمان",
+   "precios",
+   "ثَمَن"
+  ],
+  [
+   "سريلانكا",
+   "Sri Lanka",
+   "سْريلانْكا"
+  ],
+  [
+   "الفلبين",
+   "Filipinas",
+   "الفِلِبّين"
+  ],
+  [
+   "إطار",
+   "marco",
+   "إِطار"
+  ],
+  [
+   "فضي",
+   "de plata",
+   "فِضِّيّ"
+  ],
+  [
+   "ختم",
+   "sello",
+   "خَتْم"
+  ],
+  [
+   "الناطور",
+   "el portero",
+   "ناطور"
+  ],
+  [
+   "سحاب",
+   "Sahab (zona industrial al sur de Amán)",
+   "سَحاب"
+  ],
+  [
+   "يسافرا",
+   "(que) se vayan los dos",
+   "سافَرَ"
+  ],
+  [
+   "يعيدا",
+   "(que) devuelvan los dos",
+   "أَعادَ"
+  ],
+  [
+   "يذهبا",
+   "(que) vayan los dos",
+   "ذَهَبَ"
+  ],
+  [
+   "السجن",
+   "la cárcel",
+   "سِجْن"
+  ],
+  [
+   "الصحف",
+   "los periódicos",
+   "صَحيفَة"
+  ],
+  [
+   "أمنعكم",
+   "os lo impediré",
+   "مَنَعَ"
+  ],
+  [
+   "تعرفين",
+   "sabes (tú, mujer)",
+   "عَرَفَ"
+  ],
+  [
+   "تقلع",
+   "despega",
+   "أَقْلَعَ"
+  ],
+  [
+   "الطائرة",
+   "el avión",
+   "طائِرَة"
+  ],
+  [
+   "علياء",
+   "Alia (el aeropuerto Reina Alia)",
+   "عَلْياء"
+  ],
+  [
+   "حجز",
+   "retener",
+   "حَجْز"
+  ],
+  [
+   "الغير",
+   "ajeno, de otros",
+   "غَيْر"
+  ],
+  [
+   "جريمة",
+   "delito",
+   "جَريمَة"
+  ],
+  [
+   "يصدر",
+   "dicte",
+   "أَصْدَرَ"
+  ],
+  [
+   "قرار",
+   "orden, decisión",
+   "قَرار"
+  ],
+  [
+   "منع",
+   "prohibición",
+   "مَنْع"
+  ],
+  [
+   "وجوه",
+   "caras",
+   "وَجْه"
+  ],
+  [
+   "أهل",
+   "familia",
+   "أَهْل"
+  ],
+  [
+   "ينتظرونهن",
+   "las esperan",
+   "اِنْتَظَرَ"
+  ],
+  [
+   "التذكرتان",
+   "los dos billetes",
+   "تَذْكِرَة"
+  ],
+  [
+   "تذكرتان",
+   "dos billetes",
+   "تَذْكِرَة"
+  ],
+  [
+   "مطبوعتان",
+   "impresos (dos)",
+   "مَطْبوع"
+  ],
+  [
+   "الرياضية",
+   "de deporte",
+   "رِياضِيّ"
+  ],
+  [
+   "الأردنية",
+   "jordanos",
+   "أُرْدُنِيّ"
+  ],
+  [
+   "الأردن",
+   "Jordania",
+   "الأُرْدُنّ"
+  ],
+  [
+   "الحادية",
+   "(las) once",
+   "حادِيَة"
+  ],
+  [
+   "دقيقة",
+   "minuto",
+   "دَقيقَة"
+  ],
+  [
+   "قتل",
+   "mató",
+   "قَتَلَ"
+  ],
+  [
+   "يحتجزان",
+   "retienen (los dos)",
+   "اِحْتَجَزَ"
+  ],
+  [
+   "ويبيعان",
+   "y venden (los dos)",
+   "باعَ"
+  ],
+  [
+   "عملهن",
+   "su trabajo (de ellas)",
+   "عَمَل"
+  ],
+  [
+   "أعمال",
+   "negocios",
+   "عَمَل"
+  ],
+  [
+   "بإرادتهن",
+   "por su voluntad",
+   "إِرادَة"
+  ],
+  [
+   "ووقعن",
+   "y firmaron (ellas)",
+   "وَقَّعَ"
+  ],
+  [
+   "نحفظها",
+   "se los guardamos",
+   "حَفِظَ"
+  ],
+  [
+   "تضيع",
+   "se pierdan",
+   "ضاعَ"
+  ],
+  [
+   "مجنونة",
+   "loca",
+   "مَجْنون"
+  ],
+  [
+   "يقفز",
+   "salta",
+   "قَفَزَ"
+  ]
+ ]
+}

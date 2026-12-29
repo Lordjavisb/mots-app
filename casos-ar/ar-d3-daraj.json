@@ -18,7 +18,7 @@
  ],
  "helper": "Rami",
  "labels": {
-  "kicker": "تقرير للمفتش رامي",
+  "kicker": "تَقْريرٌ لِلضّابِطِ المُتَقاعِدِ رامي",
   "headline": "Conclusión del informe",
   "facts": "¿Qué pones en el informe para la policía?",
   "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
@@ -100,6 +100,10 @@
   "iitiraf": {
    "fr": "عِمادٌ: «كُنْتُ هُناكَ… لٰكِنَّني لَمْ أَدْفَعْهُ.»",
    "es": "Imad: «Estuve allí… pero no lo empujé.»"
+  },
+  "darna": {
+   "fr": "وَقَّعَ عِمادٌ لِشَرِكَةِ «دارِنا» وَرَقَةً: إِذا صارَ بَيْتُ عَمِّهِ لَهُ، يَبيعُهُ لَها.",
+   "es": "Imad firmó un papel para la inmobiliaria Darna: si la casa de su tío pasaba a ser suya, se la vendería."
   }
  },
  "scenes": [
@@ -159,7 +163,7 @@
     },
     {
      "who": "ummhasan",
-     "fr": "وَأَمْسِ، قَبْلَ مُنْتَصَفِ اللَّيْلِ، سَمِعْتُ رَجُلَيْنِ يَتَشاجَرانِ في بَيْتِهِ."
+     "fr": "وَأَمْسِ، بَعْدَ السّاعَةِ الحادِيَةَ عَشْرَةَ بِقَليلٍ، سَمِعْتُ رَجُلَيْنِ يَتَشاجَرانِ في بَيْتِهِ."
     },
     {
      "who": "ummhasan",
@@ -196,7 +200,7 @@
    "art": "bayt-khayyat-v",
    "intro": "Rami consigue la llave. En la mesa del salón, entre carretes de hilo, hay un sobre del notario abierto.",
    "doc": {
-    "type": "مَكْتَبُ الكاتِبِ العَدْلِ — عَمّان",
+    "type": "مَكْتَبُ الكاتِبِ العَدْلِ — عَمّانُ",
     "text": "وَصِيَّةٌ جَديدَةٌ\nالتّاريخُ: ١٤/١١\nيَتْرُكُ السَّيِّدُ سَعيدٌ الحَلَبِيُّ (أَبو نَبيلٍ) بَيْتَهُ في الأَشْرَفِيَّةِ لِمَدْرَسَةِ الحَيِّ.\nلا يَتْرُكُ شَيْئًا لِابْنِ أَخيهِ عِمادٍ.\nهٰذِهِ الوَصِيَّةُ تُلْغي الوَصِيَّةَ الَّتي كُتِبَتْ سَنَةَ ٢٠١٩."
    },
    "gate": {
@@ -208,7 +212,7 @@
      "لِجارَتِهِ أُمِّ حَسَنٍ"
     ],
     "hint": "Lee la tercera línea.",
-    "explain": "La casa va a la escuela del barrio, y a Imad no le deja nada. Y el testamento es de ayer: el día antes de morir. الَّتي (la que) se refiere a الوَصِيَّة, femenino.",
+    "explain": "La casa va a la escuela del barrio, y a Imad no le deja nada. Y el testamento es del mismo día de su muerte. الَّتي (la que) se refiere a الوَصِيَّة, femenino.",
     "tags": [
      "comprehension",
      "mawsul"
@@ -420,7 +424,7 @@
    "place": "الأَشْرَفِيَّةُ · la tienda de la esquina",
    "kind": "dialogue",
    "art": "dukkan",
-   "intro": "Al pie de la escalera, Mahmud baja la persiana de su tienda. Ha visto llegar a la policía de madrugada.",
+   "intro": "Al pie de la escalera, Mahmud sube la persiana de su tienda. Ha visto llegar a la policía de madrugada.",
    "lines": [
     {
      "who": "mahmud",
@@ -466,7 +470,7 @@
    "art": "bayt-khayyat",
    "intro": "El móvil de Abu Nabil está en el suelo, junto a la puerta. Rami lo enciende con un pañuelo. Hay un mensaje de anoche.",
    "doc": {
-    "type": "رِسالَةٌ عَلى الهاتِفِ — مِنْ: عِماد — ٢٢:٤٠",
+    "type": "رِسالَةٌ عَلى الهاتِفِ — مِنْ: عِمادٍ — ٢٢:٤٠",
     "text": "يا عَمّي، إِذا لَمْ تُساعِدْني اللَّيْلَةَ، سَيَقْتُلونَني.\nالرِّجالُ الَّذينَ أَدينُ لَهُمْ بِالمالِ لا يَنْتَظِرونَ.\nأَنا قادِمٌ."
    },
    "gate": {
@@ -531,6 +535,10 @@
     },
     {
      "who": "karim",
+     "fr": "أَخَذْتُ مالًا مِنْ شَرِكَةِ «دارِنا»، وَوَقَّعْتُ لَهُمْ وَرَقَةً: إِذا صارَ البَيْتُ لي، أَبيعُهُ لَهُمْ."
+    },
+    {
+     "who": "karim",
      "fr": "قالَ لي إِنَّهُ غَيَّرَ الوَصِيَّةَ. تَشاجَرْنا في البَيْتِ، ثُمَّ خَرَجَ وَرائي إِلى الدَّرَجِ."
     },
     {
@@ -553,7 +561,7 @@
      "nafy-lam"
     ],
     "onFail": "Imad repite, llorando: «لَمْ أَدْفَعْهُ…».",
-    "clue": "iitiraf",
+    "clue": "darna",
     "type": "choice",
     "next": "s9"
    }
@@ -575,7 +583,11 @@
     ],
     "onFail": "Rami ordena: «كانَ عِمادٌ… في بَيْتِ عَمِّهِ… لَيْلَةَ مَوْتِهِ».",
     "type": "order",
-    "next": "s10"
+    "next": "s10",
+    "clue": "iitiraf",
+    "accept": [
+     "كانَ عِمادٌ لَيْلَةَ مَوْتِهِ في بَيْتِ عَمِّهِ"
+    ]
    }
   },
   {
@@ -585,16 +597,18 @@
    "art": "maqha-hayy",
    "intro": "Rami llevará el informe a sus antiguos compañeros esta misma tarde.",
    "headline": {
-    "answer": "عِمادٌ كَذَبَ عَنْ لَيْلَةِ مَوْتِ عَمِّهِ",
+    "answer": "عِمادٌ كَذَبَ بِشَأْنِ لَيْلَةِ مَوْتِ عَمِّهِ",
     "tiles": [
      "عِمادٌ",
      "كَذَبَ",
-     "عَنْ",
+     "بِشَأْنِ",
      "لَيْلَةِ",
      "مَوْتِ",
      "عَمِّهِ"
     ],
-    "accept": []
+    "accept": [
+     "كَذَبَ عِمادٌ بِشَأْنِ لَيْلَةِ مَوْتِ عَمِّهِ"
+    ]
    },
    "facts": [
     {
@@ -605,7 +619,7 @@
     },
     {
      "id": "f2",
-     "fr": "غَيَّرَ أَبو نَبيلٍ وَصِيَّتَهُ قَبْلَ مَوْتِهِ بِيَوْمٍ.",
+     "fr": "غَيَّرَ أَبو نَبيلٍ وَصِيَّتَهُ يَوْمَ مَوْتِهِ.",
      "verified": true,
      "required": true
     },
@@ -630,7 +644,7 @@
   }
  ],
  "ending": {
-  "base": "La policía reabre el caso. Imad pasa dos días en comisaría; la casa de Abu Nabil, con sus carretes de hilo, queda precintada hasta que el testamento se cumpla.",
+  "base": "La policía reabre el caso. Imad pasa dos días en comisaría; la casa de Abu Nabil, con sus carretes de hilo, queda precintada hasta que el testamento se cumpla. En el bolsillo de Imad aparece un papel firmado con el membrete de una inmobiliaria del barrio: «Darna».",
   "discreet": "Nadie sabe quién oyó la discusión. Umm Hasan te deja en la puerta una bolsa de maamoul, sin nota. Rami: «هٰذا هُوَ العَمَلُ… أَنْ تَحْمِيَ مَنْ يَتَكَلَّمُ».",
   "indiscreet": "El informe nombraba a Umm Hasan. Esa noche alguien rompe la bombilla de su rellano. Al día siguiente se va a casa de su hija, en Zarqa, y no vuelve.",
   "rumour": "Además, el informe afirmaba que Imad empujó a su tío. No estaba demostrado. Su abogado lo usa para desacreditar todo lo demás, y la acusación se viene abajo.",
@@ -691,7 +705,7 @@
  "glossary": [
   [
    "الدرج",
-   "la escalera",
+   "la escalera (دَرَج); también «el cajón» (دُرْج)",
    "دَرَج"
   ],
   [
@@ -866,7 +880,7 @@
   ],
   [
    "كذب",
-   "mintió",
+   "mintió (كَذَبَ); mentira (كَذِب)",
    "كَذَبَ"
   ],
   [
@@ -903,6 +917,91 @@
    "الشرطة",
    "la policía",
    "شُرْطَة"
+  ],
+  [
+   "شركة",
+   "empresa",
+   "شَرِكَة"
+  ],
+  [
+   "دارنا",
+   "Darna (nombre de una inmobiliaria: «nuestra casa»)",
+   "دارِنا"
+  ],
+  [
+   "وقعت",
+   "firmé / firmó ella (وَقَّعَ); se cayó (وَقَعَتْ)",
+   "وَقَّعَ"
+  ],
+  [
+   "ورقة",
+   "un papel",
+   "وَرَقَة"
+  ],
+  [
+   "صار",
+   "pasó a ser",
+   "صارَ"
+  ],
+  [
+   "أبيعه",
+   "la vendo",
+   "باعَ"
+  ],
+  [
+   "أخذت",
+   "cogí",
+   "أَخَذَ"
+  ],
+  [
+   "مالا",
+   "dinero",
+   "مال"
+  ],
+  [
+   "الحي",
+   "el barrio",
+   "حَيّ"
+  ],
+  [
+   "حي",
+   "barrio",
+   "حَيّ"
+  ],
+  [
+   "يخرج",
+   "salía",
+   "خَرَجَ"
+  ],
+  [
+   "أبدا",
+   "nunca",
+   "أَبَدًا"
+  ],
+  [
+   "ورائي",
+   "detrás de mí",
+   "وَراءَ"
+  ],
+  [
+   "بشأن",
+   "sobre, acerca de",
+   "شَأْن"
+  ],
+  [
+   "الضابط",
+   "el oficial",
+   "ضابِط"
+  ],
+  [
+   "المتقاعد",
+   "retirado",
+   "مُتَقاعِد"
+  ],
+  [
+   "بقليل",
+   "poco (después)",
+   "قَليل"
   ]
  ]
 }
