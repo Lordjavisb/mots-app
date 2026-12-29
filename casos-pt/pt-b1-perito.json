@@ -166,7 +166,7 @@
       "questions": [
         {
           "ask": "A janela abria?",
-          "answer": "Abria, mas não naquela noite. Havia uma cunha de madeira do lado de fora. Ninguém a tinha visto.",
+          "answer": "Abria, mas não naquela noite. Havia uma cunha de madeira do lado de fora, no terraço. Tirei-a eu esta manhã.",
           "clue": "cunha"
         },
         {
@@ -212,29 +212,29 @@
           {
             "id": "janela",
             "x": 8,
-            "y": 10,
-            "w": 34,
-            "h": 38,
+            "y": 9,
+            "w": 38,
+            "h": 52,
             "word": [
               "a janela",
               "la ventana"
             ],
             "acts": [
               {
-                "v": "Empurrar",
-                "es": "Empujar",
-                "fr": "Não abre. Do lado de fora, há uma cunha de madeira nova.",
-                "tr": "No se abre. Por fuera hay una cuña de madera nueva.",
+                "v": "Abrir",
+                "es": "Abrir",
+                "fr": "Agora já abre. A cunha que a prendia por fora está no parapeito: a inspetora tirou-a.",
+                "tr": "Ahora sí se abre. La cuña que la bloqueaba por fuera está en el alféizar: la quitó la inspectora.",
                 "key": true
               }
             ]
           },
           {
             "id": "extrator",
-            "x": 60,
-            "y": 6,
-            "w": 26,
-            "h": 16,
+            "x": 76,
+            "y": 5,
+            "w": 20,
+            "h": 20,
             "word": [
               "o extrator",
               "el extractor"
@@ -251,10 +251,10 @@
           },
           {
             "id": "cavalete",
-            "x": 44,
-            "y": 26,
-            "w": 34,
-            "h": 40,
+            "x": 47,
+            "y": 19,
+            "w": 39,
+            "h": 47,
             "word": [
               "o cavalete",
               "el caballete"
@@ -270,10 +270,10 @@
           },
           {
             "id": "frascos",
-            "x": 4,
-            "y": 56,
-            "w": 30,
-            "h": 18,
+            "x": 2,
+            "y": 74,
+            "w": 21,
+            "h": 14,
             "word": [
               "os frascos",
               "los frascos"
@@ -289,9 +289,9 @@
           },
           {
             "id": "banco",
-            "x": 38,
-            "y": 68,
-            "w": 24,
+            "x": 34,
+            "y": 74,
+            "w": 27,
             "h": 26,
             "word": [
               "o banco",
@@ -301,17 +301,17 @@
               {
                 "v": "Olhar",
                 "es": "Mirar",
-                "fr": "Há um casaco de lã nas costas. A Rute não tinha pensado em ficar muito tempo.",
-                "tr": "Hay una chaqueta de lana en el respaldo. Rute no pensaba quedarse mucho."
+                "fr": "Há um casaco de lã em cima. A Rute não tinha pensado em ficar muito tempo.",
+                "tr": "Hay una chaqueta de lana encima. Rute no pensaba quedarse mucho."
               }
             ]
           },
           {
             "id": "gaveta",
-            "x": 68,
-            "y": 60,
-            "w": 28,
-            "h": 18,
+            "x": 69,
+            "y": 75,
+            "w": 31,
+            "h": 19,
             "word": [
               "a gaveta",
               "el cajón"

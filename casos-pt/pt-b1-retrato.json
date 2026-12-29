@@ -142,7 +142,7 @@
       "place": "Em casa da dona Ivone",
       "kind": "dialogue",
       "art": "lx-retrato",
-      "intro": "Un tercero sin ascensor, en Graça. El retrato ocupa la pared del fondo. Beatriz Paiva, 1938, sentada junto a una ventana, con un vestido verde y la mirada un poco burlona.",
+      "intro": "Un tercero sin ascensor, en Graça. El retrato ocupa la pared del fondo. Beatriz Paiva, 1938, sentada junto a una ventana, con un vestido verde y la mirada perdida.",
       "lines": [
         {
           "who": "ivone",
@@ -150,7 +150,7 @@
         },
         {
           "who": "ivone",
-          "fr": "A minha mãe olhava para mim. Esta olha para o vestido."
+          "fr": "A minha mãe olhava para mim. Esta olha para o lado."
         }
       ],
       "questions": [
@@ -201,10 +201,10 @@
         "spots": [
           {
             "id": "retrato",
-            "x": 33,
-            "y": 8,
-            "w": 36,
-            "h": 40,
+            "x": 30,
+            "y": 11,
+            "w": 40,
+            "h": 39,
             "word": [
               "o retrato",
               "el retrato"
@@ -213,38 +213,38 @@
               {
                 "v": "Observar",
                 "es": "Observar",
-                "fr": "No canto da janela pintada há uma andorinha minúscula. A dona Ivone nunca a tinha visto.",
-                "tr": "En la esquina de la ventana pintada hay una golondrina diminuta. Dona Ivone nunca la había visto.",
+                "fr": "No céu da janela pintada há uma pequena andorinha. A dona Ivone nunca a tinha visto.",
+                "tr": "En el cielo de la ventana pintada hay una pequeña golondrina. Dona Ivone nunca la había visto.",
                 "key": true
               }
             ]
           },
           {
             "id": "fotografia",
-            "x": 6,
-            "y": 50,
+            "x": 8,
+            "y": 41,
             "w": 18,
-            "h": 14,
+            "h": 16,
             "word": [
               "a fotografia do casamento",
               "la foto de la boda"
             ],
             "acts": [
               {
-                "v": "Olhar",
-                "es": "Mirar",
-                "fr": "O casamento da Ivone, em 1962. Atrás dos noivos vê-se o retrato.",
-                "tr": "La boda de Ivone, en 1962. Detrás de los novios se ve el retrato.",
+                "v": "Abrir a moldura",
+                "es": "Abrir el marco",
+                "fr": "O casamento da Ivone, em 1962. Por trás há outra fotografia do mesmo dia: nessa vê-se o retrato na parede.",
+                "tr": "La boda de Ivone, en 1962. Detrás hay otra foto del mismo día: en esa se ve el retrato en la pared.",
                 "key": true
               }
             ]
           },
           {
             "id": "radio",
-            "x": 72,
-            "y": 50,
-            "w": 22,
-            "h": 14,
+            "x": 74,
+            "y": 47,
+            "w": 23,
+            "h": 15,
             "word": [
               "o rádio",
               "la radio"
@@ -260,10 +260,10 @@
           },
           {
             "id": "poltrona",
-            "x": 2,
-            "y": 66,
-            "w": 40,
-            "h": 32,
+            "x": 0,
+            "y": 57,
+            "w": 39,
+            "h": 37,
             "word": [
               "a poltrona",
               "el sillón"
@@ -272,17 +272,17 @@
               {
                 "v": "Tocar",
                 "es": "Tocar",
-                "fr": "O tecido está gasto de um lado só: o lado de onde se vê o quadro.",
-                "tr": "La tela está gastada por un solo lado: aquel desde el que se ve el cuadro."
+                "fr": "O tecido está gasto e rasgado. É daqui que a Ivone olha para o quadro.",
+                "tr": "La tela está gastada y rota. Desde aquí mira Ivone el cuadro."
               }
             ]
           },
           {
             "id": "chaves",
-            "x": 52,
-            "y": 70,
-            "w": 16,
-            "h": 10,
+            "x": 43,
+            "y": 78,
+            "w": 28,
+            "h": 11,
             "word": [
               "as chaves",
               "las llaves"
@@ -298,10 +298,10 @@
           },
           {
             "id": "folheto",
-            "x": 72,
-            "y": 72,
-            "w": 22,
-            "h": 14,
+            "x": 71,
+            "y": 76,
+            "w": 26,
+            "h": 11,
             "word": [
               "o folheto do lar",
               "el folleto de la residencia"
@@ -323,14 +323,14 @@
       "place": "Escritório Valadares",
       "kind": "document",
       "art": "lx-agencia",
-      "intro": "Amélia ha ampliado la foto de la boda hasta que solo se ve la pared del fondo. Ha descrito las dos imágenes en una hoja, sin opinar.",
+      "intro": "Amélia ha ampliado una foto de la boda, la que se hizo en el salón, hasta que solo se ve la pared del fondo. Ha descrito las dos imágenes en una hoja, sin opinar.",
       "doc": {
         "type": "Fotografia do casamento, 1962",
-        "text": "A mulher está sentada à esquerda da janela. O vestido tem cinco botões. A janela está aberta. O céu está vazio."
+        "text": "A mulher está sentada à esquerda da janela. As mãos estão juntas no colo. A janela está aberta. O céu está vazio."
       },
       "doc2": {
         "type": "Retrato, estado atual",
-        "text": "A mulher está sentada à esquerda da janela. O vestido tem cinco botões. A janela está aberta. No céu, voa uma andorinha."
+        "text": "A mulher está sentada à esquerda da janela. As mãos estão juntas no colo. A janela está aberta. No céu, voa uma andorinha."
       },
       "gate": {
         "type": "choice",
@@ -338,7 +338,7 @@
         "answer": "Agora há uma ave no céu",
         "options": [
           "Agora há uma ave no céu",
-          "Agora falta um botão no vestido",
+          "Agora as mãos estão separadas",
           "Agora a janela está fechada"
         ],
         "hint": "Compara la ventana y el cielo de las dos descripciones.",
