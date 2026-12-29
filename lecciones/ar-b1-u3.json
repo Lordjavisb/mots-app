@@ -1,0 +1,859 @@
+{
+  "id": "ar-b1-u3",
+  "lang": "ar",
+  "level": "B1",
+  "title": "Trabajo y derechos",
+  "description": "Buscar empleo, expresar deseos y reclamar.",
+  "region": "Jeddah",
+  "theme": "mer",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Buscar trabajo",
+      "focus": "Currículum, entrevista y contrato",
+      "tags": [
+        "jumla-ismiyya"
+      ],
+      "intro": "وَظيفَةٌ (puesto), مُقابَلَةٌ (entrevista), سيرَةٌ ذاتِيَّةٌ (currículum), عَقْدٌ (contrato), راتِبٌ (sueldo), خِبْرَةٌ (experiencia). Verbos: قَدَّمَ عَلى وَظيفَةٍ (presentarse a un puesto), وَظَّفَ (contratar), اِسْتَقالَ (dimitir). بَحَثَ عَنْ = buscar, siempre con عَنْ.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "مُقابَلَةٌ",
+              "entrevista"
+            ],
+            [
+              "راتِبٌ",
+              "sueldo"
+            ],
+            [
+              "عَقْدٌ",
+              "contrato"
+            ],
+            [
+              "خِبْرَةٌ",
+              "experiencia"
+            ],
+            [
+              "اِسْتَقالَ",
+              "dimitió"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "أَبْحَثُ ___ وَظيفَةٍ جَديدَةٍ.",
+          "options": [
+            "إِلى",
+            "عَنْ",
+            "في",
+            "عَلى"
+          ],
+          "answer": "عَنْ",
+          "tr": "Busco un nuevo empleo.",
+          "explain": "بَحَثَ عَنْ."
+        },
+        {
+          "type": "gap",
+          "sentence": "عِنْدي ___ عَمَلٍ غَدًا صَباحًا.",
+          "options": [
+            "راتِبُ",
+            "خِبْرَةُ",
+            "المُقابَلَةُ",
+            "مُقابَلَةُ"
+          ],
+          "answer": "مُقابَلَةُ",
+          "tr": "Tengo una entrevista de trabajo mañana por la mañana."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué documento resume tus estudios y empleos?",
+          "options": [
+            "المُقابَلَةُ",
+            "السّيرَةُ الذّاتِيَّةُ",
+            "العَقْدُ",
+            "الرّاتِبُ"
+          ],
+          "answer": "السّيرَةُ الذّاتِيَّةُ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "اِسْتَقالَتْ مِنْ عَمَلِها الأُسْبوعَ الماضِيَ.",
+          "options": [
+            "Dimitió la semana pasada.",
+            "Buscó trabajo la semana pasada.",
+            "La despidieron la semana pasada.",
+            "Empezó a trabajar la semana pasada."
+          ],
+          "answer": "Dimitió la semana pasada."
+        },
+        {
+          "type": "gap",
+          "sentence": "لَدَيَّ ___ خَمْسِ سَنَواتٍ في هذا المَجالِ.",
+          "options": [
+            "خِبْرَةُ",
+            "عَقْدٌ",
+            "راتِبٌ",
+            "وَظيفَةُ"
+          ],
+          "answer": "خِبْرَةُ",
+          "tr": "Tengo cinco años de experiencia en este campo."
+        },
+        {
+          "type": "order",
+          "answer": "وَقَّعْتُ العَقْدَ بَعْدَ المُقابَلَةِ بِأُسْبوعٍ",
+          "tr": "Firmé el contrato una semana después de la entrevista."
+        },
+        {
+          "type": "listen",
+          "answer": "ما خِبْرَتُكَ في هذا المَجالِ؟",
+          "options": [
+            "أَيْنَ عَقْدُكَ الجَديدُ؟",
+            "ما خِبْرَتُكَ في هذا المَجالِ؟",
+            "مَتى المُقابَلَةُ؟",
+            "ما راتِبُكَ في هذا العَمَلِ؟"
+          ],
+          "tr": "¿Qué experiencia tiene en este campo?"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «dimitió»?",
+          "options": [
+            "اِسْتَقالَ",
+            "خِبْرَةٌ",
+            "عَقْدٌ",
+            "راتِبٌ"
+          ],
+          "answer": "اِسْتَقالَ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «contrato»?",
+          "options": [
+            "اِسْتَقالَ",
+            "راتِبٌ",
+            "خِبْرَةٌ",
+            "عَقْدٌ"
+          ],
+          "answer": "عَقْدٌ"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Es necesario que…",
+      "focus": "El subjuntivo tras أَنْ",
+      "tags": [
+        "mudari3"
+      ],
+      "intro": "Tras أَنْ, لَنْ, كَيْ, لِـ y حَتّى (para que), el presente va en subjuntivo: ـُ pasa a ـَ (يَذْهَبَ) y ـونَ, ـينَ pierden la nūn: يَذْهَبونَ, أَنْ يَذْهَبوا. Expresiones: يَجِبُ أَنْ, مِنَ الأَفْضَلِ أَنْ, مِنَ المُهِمِّ أَنْ, قَبْلَ أَنْ.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "يَجِبُ أَنْ ___ في المَوْعِدِ. (vosotros)",
+          "options": [
+            "تَصِلوا",
+            "يَصِلوا",
+            "وَصَلْتُمْ",
+            "تَصِلونَ"
+          ],
+          "answer": "تَصِلوا",
+          "tr": "Tenéis que llegar puntuales.",
+          "explain": "En subjuntivo cae la nūn."
+        },
+        {
+          "type": "gap",
+          "sentence": "مِنَ الأَفْضَلِ أَنْ ___ بِالقِطارِ.",
+          "options": [
+            "نُسافِرَ",
+            "نُسافِرونَ",
+            "سافَرْنا",
+            "نُسافِرُ"
+          ],
+          "answer": "نُسافِرَ",
+          "tr": "Es mejor que viajemos en tren."
+        },
+        {
+          "type": "gap",
+          "sentence": "أَغْلِقِ البابَ ___ أَنْ تَخْرُجَ.",
+          "options": [
+            "بَعْدَ ما",
+            "لِأَنَّ",
+            "مُنْذُ",
+            "قَبْلَ"
+          ],
+          "answer": "قَبْلَ",
+          "tr": "Cierra la puerta antes de salir."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es la forma tras أَنْ de «يَعْمَلونَ»?",
+          "options": [
+            "يَعْمَلُ",
+            "يَعْمَلوا",
+            "يَعْمَلونَ",
+            "عَمِلوا"
+          ],
+          "answer": "يَعْمَلوا"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "يَجِبُ أَنْ",
+              "hay que"
+            ],
+            [
+              "مِنَ المُهِمِّ أَنْ",
+              "es importante que"
+            ],
+            [
+              "مِنَ الأَفْضَلِ أَنْ",
+              "es mejor que"
+            ],
+            [
+              "قَبْلَ أَنْ",
+              "antes de que"
+            ],
+            [
+              "بَعْدَ أَنْ",
+              "después de que"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "مِنَ المُهِمِّ أَنْ تَقْرَأَ العَقْدَ.",
+          "options": [
+            "El contrato no es importante.",
+            "Es importante que leas el contrato.",
+            "Es importante firmar el contrato.",
+            "Has leído un contrato importante."
+          ],
+          "answer": "Es importante que leas el contrato."
+        },
+        {
+          "type": "order",
+          "answer": "يَجِبُ أَنْ يَعْرِفوا الحَقيقَةَ قَبْلَ الاِجْتِماعِ",
+          "tr": "Tienen que saber la verdad antes de la reunión."
+        },
+        {
+          "type": "listen",
+          "answer": "مِنَ الأَفْضَلِ أَنْ نَنْتَظِرَ",
+          "options": [
+            "مِنَ الأَفْضَلِ أَنْ نَذْهَبَ",
+            "مِنَ المُهِمِّ أَنْ يَنْتَظِرَ",
+            "مِنَ الأَفْضَلِ أَنْ نَنْتَظِرَ",
+            "يَجِبُ أَنْ نَنْتَظِرَ"
+          ],
+          "tr": "Es mejor que esperemos."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «es mejor que»?",
+          "options": [
+            "يَجِبُ أَنْ",
+            "مِنَ الأَفْضَلِ أَنْ",
+            "بَعْدَ أَنْ",
+            "قَبْلَ أَنْ"
+          ],
+          "answer": "مِنَ الأَفْضَلِ أَنْ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «hay que»?",
+          "options": [
+            "مِنَ الأَفْضَلِ أَنْ",
+            "بَعْدَ أَنْ",
+            "يَجِبُ أَنْ",
+            "قَبْلَ أَنْ"
+          ],
+          "answer": "يَجِبُ أَنْ"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Espero, temo, me alegra",
+      "focus": "Emociones y deseos",
+      "tags": [
+        "mudari3"
+      ],
+      "intro": "آمُلُ أَنْ, أَتَمَنّى أَنْ (espero, deseo que), أَخافُ أَنْ (temo que), يَسُرُّني أَنْ (me alegra), يُؤْسِفُني أَنَّ (lamento que). أَنْ + subjuntivo mira a algo por ocurrir; أَنَّ + nombre afirma un hecho: أَعْرِفُ أَنَّهُ مَريضٌ.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "آمُلُ أَنْ ___ الجَوُّ جَميلًا غَدًا.",
+          "options": [
+            "كانَ",
+            "يَكونَ",
+            "يَكونُ",
+            "تَكونَ"
+          ],
+          "answer": "يَكونَ",
+          "tr": "Espero que mañana haga buen tiempo."
+        },
+        {
+          "type": "gap",
+          "sentence": "أَعْرِفُ ___ مَشْغولٌ.",
+          "options": [
+            "أَنْ",
+            "أَنْ تَكونُ",
+            "أَنَّ",
+            "أَنَّكَ"
+          ],
+          "answer": "أَنَّكَ",
+          "tr": "Sé que estás ocupado.",
+          "explain": "Un hecho: أَنَّ + pronombre."
+        },
+        {
+          "type": "gap",
+          "sentence": "أَخافُ أَنْ ___ عَمَلي.",
+          "options": [
+            "فَقَدْتُ",
+            "أَفْقِدَ",
+            "أَفْقِدُ",
+            "تَفْقِدُ"
+          ],
+          "answer": "أَفْقِدَ",
+          "tr": "Temo perder mi trabajo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál afirma un hecho y no un deseo?",
+          "options": [
+            "أُريدُ أَنْ تَبْقى",
+            "أَتَمَنّى أَنْ تَنْجَحَ",
+            "أَعْرِفُ أَنَّها هُنا",
+            "آمُلُ أَنْ تَأْتِيَ"
+          ],
+          "answer": "أَعْرِفُ أَنَّها هُنا"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "يَسُرُّني أَنْ أَعْمَلَ مَعَكُمْ.",
+          "options": [
+            "Temo trabajar con ustedes.",
+            "Quiero que trabajen conmigo.",
+            "Lamento trabajar con ustedes.",
+            "Me alegra trabajar con ustedes."
+          ],
+          "answer": "Me alegra trabajar con ustedes."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "آمُلُ",
+              "espero"
+            ],
+            [
+              "أَخافُ",
+              "temo"
+            ],
+            [
+              "يَسُرُّني",
+              "me alegra"
+            ],
+            [
+              "يُؤْسِفُني",
+              "lamento"
+            ],
+            [
+              "أَتَمَنّى",
+              "deseo"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "أَتَمَنّى أَنْ تَجِدَ عَمَلًا في أَقْرَبِ وَقْتٍ",
+          "tr": "Deseo que encuentres trabajo lo antes posible."
+        },
+        {
+          "type": "listen",
+          "answer": "آمُلُ أَنْ تَنْجَحَ",
+          "options": [
+            "آمُلُ أَنْ أَنْجَحَ",
+            "أَخافُ أَنْ تَفْشَلَ",
+            "أَعْرِفُ أَنَّكَ نَجَحْتَ",
+            "آمُلُ أَنْ تَنْجَحَ"
+          ],
+          "tr": "Espero que tengas éxito."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «deseo»?",
+          "options": [
+            "يُؤْسِفُني",
+            "أَتَمَنّى",
+            "أَخافُ",
+            "يَسُرُّني"
+          ],
+          "answer": "أَتَمَنّى"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «lamento»?",
+          "options": [
+            "يَسُرُّني",
+            "آمُلُ",
+            "يُؤْسِفُني",
+            "أَتَمَنّى"
+          ],
+          "answer": "يُؤْسِفُني"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "No lo haré",
+      "focus": "لَنْ y las negaciones",
+      "tags": [
+        "mustaqbal"
+      ],
+      "intro": "Para negar el futuro: لَنْ + subjuntivo: لَنْ أَذْهَبَ (no iré). Resumen: لا niega el presente; لَمْ + yusivo, el pasado; لَنْ, el futuro; لَيْسَ, la frase sin verbo. لَيْسَ se conjuga: لَسْتُ, لَسْتَ, لَيْسَتْ, لَيْسوا.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "___ أَنْسى هذا اليَوْمَ أَبَدًا.",
+          "options": [
+            "لَمْ",
+            "ما كانَ",
+            "لَيْسَ",
+            "لَنْ"
+          ],
+          "answer": "لَنْ",
+          "tr": "Nunca olvidaré este día."
+        },
+        {
+          "type": "gap",
+          "sentence": "لَنْ ___ العَقْدَ. (yo)",
+          "options": [
+            "أُوَقِّعُ",
+            "أُوَقِّعَ",
+            "أُوَقِّعْ",
+            "وَقَّعْتُ"
+          ],
+          "answer": "أُوَقِّعَ",
+          "tr": "No firmaré el contrato.",
+          "explain": "لَنْ pide subjuntivo."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ مُديرَ الشَّرِكَةِ. (yo)",
+          "options": [
+            "لَنْ",
+            "لَسْتُ",
+            "لَيْسَ",
+            "لا"
+          ],
+          "answer": "لَسْتُ",
+          "tr": "No soy el director de la empresa."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ يُجيبوا عَلى رِسالَتي حَتّى الآنَ.",
+          "options": [
+            "لَنْ",
+            "لَيْسوا",
+            "لا",
+            "لَمْ"
+          ],
+          "answer": "لَمْ",
+          "tr": "No han contestado a mi carta hasta ahora."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "لا أَذْهَبُ",
+              "no voy"
+            ],
+            [
+              "لَمْ أَذْهَبْ",
+              "no fui"
+            ],
+            [
+              "لَنْ أَذْهَبَ",
+              "no iré"
+            ],
+            [
+              "لَسْتُ ذاهِبًا",
+              "no estoy yendo"
+            ],
+            [
+              "لا تَذْهَبْ",
+              "no vayas"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué partícula niega el futuro?",
+          "options": [
+            "لَمْ",
+            "لا",
+            "لَنْ",
+            "لَيْسَ"
+          ],
+          "answer": "لَنْ"
+        },
+        {
+          "type": "order",
+          "answer": "لَنْ نَبْدَأَ الاِجْتِماعَ قَبْلَ وُصولِها",
+          "tr": "No empezaremos la reunión antes de que llegue."
+        },
+        {
+          "type": "listen",
+          "answer": "لَنْ أَعودَ",
+          "options": [
+            "لا أَعودُ",
+            "لَنْ أَعودَ",
+            "لَمْ أَعُدْ",
+            "لَنْ يَعودَ"
+          ],
+          "tr": "No volveré."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «no iré»?",
+          "options": [
+            "لَسْتُ ذاهِبًا",
+            "لَمْ أَذْهَبْ",
+            "لَنْ أَذْهَبَ",
+            "لا أَذْهَبُ"
+          ],
+          "answer": "لَنْ أَذْهَبَ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «no voy»?",
+          "options": [
+            "لَنْ أَذْهَبَ",
+            "لا أَذْهَبُ",
+            "لَمْ أَذْهَبْ",
+            "لا تَذْهَبْ"
+          ],
+          "answer": "لا أَذْهَبُ"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Fue robado",
+      "focus": "La pasiva y sus alternativas",
+      "tags": [
+        "majhul"
+      ],
+      "intro": "En pasado, la pasiva cambia las vocales a u-i: سَرَقَ, سُرِقَ (robó, fue robado). Muy frecuente en prensa: تَمَّ + maṣdar: تَمَّ تَأْجيلُ الاِجْتِماعِ (se aplazó la reunión). En la lengua corriente se usa «ellos»: سَرَقوا سَيّارَتي, me robaron el coche.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "___ سَيّارَتي أَمْسِ.",
+          "options": [
+            "سَرَقَ",
+            "سُرِقَتْ",
+            "تَسْرِقُ",
+            "سَرَقَتْ"
+          ],
+          "answer": "سُرِقَتْ",
+          "tr": "Ayer me robaron el coche.",
+          "explain": "Pasiva: vocales u-i."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ تَأْجيلُ الاِجْتِماعِ.",
+          "options": [
+            "كانَ",
+            "تَمَّ",
+            "تَمامًا",
+            "لَنْ"
+          ],
+          "answer": "تَمَّ",
+          "tr": "Se ha aplazado la reunión."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ هذا الجِسْرُ عامَ 1902.",
+          "options": [
+            "بُنِيَ",
+            "بِناءُ",
+            "يَبْني",
+            "بَنى"
+          ],
+          "answer": "بُنِيَ",
+          "tr": "Este puente se construyó en 1902."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es pasiva?",
+          "options": [
+            "كاتَبَ",
+            "كُتِبَ",
+            "كَتَبَ",
+            "كاتِب"
+          ],
+          "answer": "كُتِبَ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "تَمَّ فَتْحُ المَتْحَفِ أَمْسِ.",
+          "options": [
+            "El museo se abrió ayer.",
+            "El museo abrirá mañana.",
+            "Ayer cerraron el museo.",
+            "Abrí el museo ayer."
+          ],
+          "answer": "El museo se abrió ayer."
+        },
+        {
+          "type": "order",
+          "answer": "وُجِدَ المِفْتاحُ تَحْتَ البابِ",
+          "tr": "La llave fue encontrada debajo de la puerta."
+        },
+        {
+          "type": "listen",
+          "answer": "سُرِقَتِ السّاعَةُ",
+          "options": [
+            "سَرَقَ السّاعَةَ",
+            "سُرِقَتِ السّاعَةُ",
+            "وُجِدَتِ السّاعَةُ",
+            "سُرِقَ المالُ"
+          ],
+          "tr": "El reloj fue robado."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Una queja formal",
+      "focus": "Reclamar con cortesía",
+      "intro": "Estructura: el hecho, el perjuicio y lo que pides. أَكْتُبُ إِلَيْكُمْ بِخُصوصِ… (les escribo en relación con…); وَصَلَ الجِهازُ مَكْسورًا (llegó roto); أَرْجو اسْتِبْدالَهُ (ruego que lo cambien). اِشْتَكى مِنْ = quejarse de; شَكْوى = queja; ضَمانٌ = garantía.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "شَكْوى",
+              "queja"
+            ],
+            [
+              "ضَمانٌ",
+              "garantía"
+            ],
+            [
+              "فاتورَةٌ",
+              "factura"
+            ],
+            [
+              "مَكْسورٌ",
+              "roto"
+            ],
+            [
+              "اِسْتِبْدالٌ",
+              "cambio, sustitución"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "أَكْتُبُ إِلَيْكُمْ ___ الطَّلَبِ رَقْمِ عَشَرَةٍ.",
+          "options": [
+            "بِسَبَبِ أَنَّ",
+            "لِأَنَّ",
+            "عِنْدَما",
+            "بِخُصوصِ"
+          ],
+          "answer": "بِخُصوصِ",
+          "tr": "Les escribo en relación con el pedido número diez."
+        },
+        {
+          "type": "gap",
+          "sentence": "وَصَلَ الجِهازُ ___.",
+          "options": [
+            "مَكْسورًا",
+            "مَكْسورَةً",
+            "المَكْسورُ",
+            "مَكْسورٌ"
+          ],
+          "answer": "مَكْسورًا",
+          "tr": "El aparato llegó roto.",
+          "explain": "Describe cómo llegó: acusativo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué frase es firme y cortés a la vez?",
+          "options": [
+            "أُريدُ مالي الآنَ!",
+            "لا يَهُمُّ، شُكْرًا",
+            "أَنْتُمْ لُصوصٌ!",
+            "أَرْجو اسْتِبْدالَ الجِهازِ في أَقْرَبِ وَقْتٍ"
+          ],
+          "answer": "أَرْجو اسْتِبْدالَ الجِهازِ في أَقْرَبِ وَقْتٍ"
+        },
+        {
+          "type": "gap",
+          "sentence": "هَلْ ما زالَتْ ___ مَعَكَ؟",
+          "options": [
+            "الفاتورَةُ",
+            "الضَّمانُ",
+            "الشَّكْوى في",
+            "الجِهازُ"
+          ],
+          "answer": "الفاتورَةُ",
+          "tr": "¿Todavía tiene la factura?"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "الضَّمانُ لِمُدَّةِ سَنَتَيْنِ.",
+          "options": [
+            "Hace dos años que lo compré.",
+            "No tiene garantía.",
+            "La garantía ha caducado.",
+            "La garantía es de dos años."
+          ],
+          "answer": "La garantía es de dos años."
+        },
+        {
+          "type": "order",
+          "answer": "أَرْجو الرَّدَّ خِلالَ أُسْبوعٍ واحِدٍ",
+          "tr": "Ruego respuesta en el plazo de una semana."
+        },
+        {
+          "type": "listen",
+          "answer": "أُريدُ أَنْ أُقَدِّمَ شَكْوى",
+          "options": [
+            "أُريدُ أَنْ أُقَدِّمَ شَكْوى",
+            "أُريدُ أَنْ أُقَدِّمَ هَدِيَّةً",
+            "قَدَّمْتُ شَكْوى أَمْسِ",
+            "لا أُريدُ أَنْ أَشْتَكِيَ"
+          ],
+          "tr": "Quiero presentar una queja."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «factura»?",
+          "options": [
+            "مَكْسورٌ",
+            "شَكْوى",
+            "فاتورَةٌ",
+            "اِسْتِبْدالٌ"
+          ],
+          "answer": "فاتورَةٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «cambio, sustitución»?",
+          "options": [
+            "مَكْسورٌ",
+            "اِسْتِبْدالٌ",
+            "فاتورَةٌ",
+            "ضَمانٌ"
+          ],
+          "answer": "اِسْتِبْدالٌ"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: cuatro días en la oficina",
+      "focus": "Lectura y comprensión",
+      "intro": "Una empresa de Jeddah prueba la semana de cuatro días. Palabras nuevas: المُوَظَّفونَ (los empleados), زَبائِنُ (clientes), طَلَباتُ التَّوْظيفِ (solicitudes de empleo). Lee el texto con calma. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "كَمْ يَوْمًا يَعْمَلُ المُوَظَّفونَ في الأُسْبوعِ؟",
+          "options": [
+            "خَمْسَةَ أَيّامٍ",
+            "أَرْبَعَةَ أَيّامٍ",
+            "سِتَّةَ أَيّامٍ"
+          ],
+          "answer": "أَرْبَعَةَ أَيّامٍ",
+          "tr": "¿Cuántos días a la semana trabajan los empleados?"
+        },
+        {
+          "type": "choice",
+          "prompt": "مِمَّ كانَتِ المُديرَةُ تَخافُ؟",
+          "options": [
+            "مِنْ شَكاوى الزَّبائِنِ",
+            "مِنَ السَّفَرِ",
+            "مِنَ الرّاتِبِ الجَديدِ"
+          ],
+          "answer": "مِنْ شَكاوى الزَّبائِنِ",
+          "tr": "¿Qué temía la directora?"
+        },
+        {
+          "type": "choice",
+          "prompt": "ماذا حَدَثَ لِلاِجْتِماعاتِ؟",
+          "options": [
+            "زادَتْ كَثيرًا",
+            "أَصْبَحَتْ أَطْوَلَ",
+            "تَمَّ إِلْغاءُ كَثيرٍ مِنْها"
+          ],
+          "answer": "تَمَّ إِلْغاءُ كَثيرٍ مِنْها",
+          "tr": "¿Qué pasó con las reuniones?"
+        },
+        {
+          "type": "choice",
+          "prompt": "ماذا يَقولُ بَعْضُ المُوَظَّفينَ؟",
+          "options": [
+            "إِنَّ الرّاتِبَ قَليلٌ",
+            "إِنَّ الاِجْتِماعاتِ كَثيرَةٌ",
+            "إِنَّ اليَوْمَ أَصْبَحَ طَويلًا جِدًّا"
+          ],
+          "answer": "إِنَّ اليَوْمَ أَصْبَحَ طَويلًا جِدًّا",
+          "tr": "¿Qué dicen algunos empleados?"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «el sueldo» (con preposición).",
+          "answer": "بِالرّاتِبِ"
+        },
+        {
+          "type": "choice",
+          "prompt": "هَلِ القَرارُ نِهائِيٌّ؟",
+          "options": [
+            "نَعَمْ، مُنْذُ اليَوْمِ",
+            "نَعَمْ، لِأَنَّهُ قانونٌ",
+            "لا، سَتَتَّخِذُهُ المُديرَةُ في نِهايَةِ السَّنَةِ"
+          ],
+          "answer": "لا، سَتَتَّخِذُهُ المُديرَةُ في نِهايَةِ السَّنَةِ",
+          "tr": "¿La decisión es definitiva?"
+        }
+      ],
+      "lines": [
+        [
+          "في شَرِكَةٍ صَغيرَةٍ في جَدَّةَ، يَعْمَلُ المُوَظَّفونَ أَرْبَعَةَ أَيّامٍ في الأُسْبوعِ بِالرّاتِبِ نَفْسِهِ.",
+          "fī sharikatin ṣaghīratin fī Jaddata, yaʿmalu l-muwaẓẓafūna arbaʿata ayyāmin fī l-usbūʿi bi-r-rātibi nafsihi."
+        ],
+        [
+          "قالَتِ المُديرَةُ: «كُنْتُ أَخافُ أَنْ يَشْتَكِيَ الزَّبائِنُ، لكِنْ لَمْ يَشْتَكِ أَحَدٌ».",
+          "qālati l-mudīratu: «kuntu akhāfu an yashtakiya z-zabāʾinu, lākin lam yashtaki aḥadun»."
+        ],
+        [
+          "تَمَّ إِلْغاءُ كَثيرٍ مِنَ الاِجْتِماعاتِ.",
+          "tamma ilghāʾu kathīrin mina l-ijtimāʿāti."
+        ],
+        [
+          "بَعْضُ المُوَظَّفينَ يَقولونَ إِنَّ اليَوْمَ أَصْبَحَ طَويلًا جِدًّا.",
+          "baʿḍu l-muwaẓẓafīna yaqūlūna inna l-yawma aṣbaḥa ṭawīlan jiddan."
+        ],
+        [
+          "لكِنَّ طَلَباتِ التَّوْظيفِ زادَتْ كَثيرًا.",
+          "lākinna ṭalabāti t-tawẓīfi zādat kathīran."
+        ],
+        [
+          "لَنْ تَتَّخِذَ المُديرَةُ قَرارًا نِهائِيًّا قَبْلَ نِهايَةِ السَّنَةِ.",
+          "lan tattakhidha l-mudīratu qarāran nihāʾiyyan qabla nihāyati s-sanati."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,915 @@
+{
+  "id": "ar-alif-u4",
+  "lang": "ar",
+  "level": "Alif",
+  "title": "Primeras frases",
+  "description": "Pronunciar seguido, unir palabras y leer una nota.",
+  "region": "Siwa",
+  "theme": "desierto",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Uno, una",
+      "focus": "Masculino y femenino",
+      "intro": "El femenino se forma casi siempre añadiendo ة: طَالِب, طَالِبَة; كَبِير, كَبِيرَة. Algunos son femeninos sin marca: شَمْس (sol), أَرْض (tierra), يَد (mano), نَار (fuego). El adjetivo va detrás y concuerda: بِنْت صَغِيرَة.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "طَالِب",
+              "un estudiante"
+            ],
+            [
+              "طَالِبَة",
+              "una estudiante"
+            ],
+            [
+              "كَبِير",
+              "grande (masculino)"
+            ],
+            [
+              "كَبِيرَة",
+              "grande (femenino)"
+            ],
+            [
+              "شَمْس",
+              "sol"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es el femenino de «صَغِير»?",
+          "options": [
+            "أَصْغَر",
+            "صَغِيرَة",
+            "صَغِيرِين",
+            "صُغَار"
+          ],
+          "answer": "صَغِيرَة"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es femenino aunque no termine en ة?",
+          "options": [
+            "بَيْت",
+            "بَاب",
+            "كِتَاب",
+            "شَمْس"
+          ],
+          "answer": "شَمْس"
+        },
+        {
+          "type": "gap",
+          "sentence": "بِنْت ___",
+          "options": [
+            "الصَّغِير",
+            "صَغِيرَة",
+            "صَغِير",
+            "صَغِيرًا"
+          ],
+          "answer": "صَغِيرَة",
+          "tr": "una niña pequeña",
+          "explain": "El adjetivo concuerda: femenino."
+        },
+        {
+          "type": "gap",
+          "sentence": "بَيْت ___",
+          "options": [
+            "كَبِير",
+            "كَبِيرَة",
+            "الكَبِيرَة",
+            "كُبْرَى"
+          ],
+          "answer": "كَبِير",
+          "tr": "una casa grande",
+          "explain": "بَيْت es masculino."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "جَمِيلَة",
+          "options": [
+            "jamāl",
+            "jamīl",
+            "jumla",
+            "jamīla"
+          ],
+          "answer": "jamīla",
+          "tr": "bonita"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "مَدِينَة جَمِيلَة",
+          "options": [
+            "una ciudad bonita",
+            "la ciudad grande",
+            "una niña bonita",
+            "una casa bonita"
+          ],
+          "answer": "una ciudad bonita"
+        },
+        {
+          "type": "listen",
+          "answer": "طَالِبَة",
+          "options": [
+            "طَلَب",
+            "طَالِبَة",
+            "طُلَّاب",
+            "طَالِب"
+          ],
+          "tr": "una estudiante"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «sol»?",
+          "options": [
+            "كَبِير",
+            "كَبِيرَة",
+            "شَمْس",
+            "طَالِب"
+          ],
+          "answer": "شَمْس"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «grande (masculino)»?",
+          "options": [
+            "كَبِير",
+            "كَبِيرَة",
+            "طَالِب",
+            "شَمْس"
+          ],
+          "answer": "كَبِير"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Unir palabras",
+      "focus": "wa-, bi-, li-",
+      "tags": [
+        "huruf-jarr"
+      ],
+      "intro": "Algunas palabras de una letra se escriben pegadas a la siguiente: وَ (wa-, y), بِـ (bi-, con, en), لِـ (li-, para, de), كَـ (ka-, como). Con لِـ, la alif del artículo desaparece: لِلطَّالِب (li-ṭ-ṭālib, para el estudiante).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "وَ",
+              "y"
+            ],
+            [
+              "بِـ",
+              "con, en"
+            ],
+            [
+              "لِـ",
+              "para, de"
+            ],
+            [
+              "كَـ",
+              "como"
+            ],
+            [
+              "فِي",
+              "en"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «شَاي وَقَهْوَة»?",
+          "options": [
+            "té con café",
+            "té y café",
+            "té o café",
+            "té, no café"
+          ],
+          "answer": "té y café"
+        },
+        {
+          "type": "gap",
+          "sentence": "قَهْوَة ___ حَلِيب",
+          "options": [
+            "لِـ",
+            "بِـ",
+            "وَلا",
+            "كَـ"
+          ],
+          "answer": "بِـ",
+          "tr": "café con leche"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "لِلْبَيْت",
+          "options": [
+            "li-bayt",
+            "li-l-bayt",
+            "al-bayt",
+            "bi-l-bayt"
+          ],
+          "answer": "li-l-bayt",
+          "tr": "para la casa"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se escribe لِـ + الوَلَد?",
+          "options": [
+            "لِالْوَلَد",
+            "لِوَلَدال",
+            "لِلْوَلَد",
+            "الوَلَدلِ"
+          ],
+          "answer": "لِلْوَلَد",
+          "explain": "La alif del artículo cae."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "هٰذَا لِلطَّالِبَة.",
+          "options": [
+            "Esto es del profesor.",
+            "Esta estudiante es nueva.",
+            "Esta es la estudiante.",
+            "Esto es para la estudiante."
+          ],
+          "answer": "Esto es para la estudiante."
+        },
+        {
+          "type": "choice",
+          "prompt": "En «وَالبَيْت», ¿cuál es la primera palabra pegada?",
+          "options": [
+            "ال",
+            "وَ",
+            "بَيْت",
+            "ت"
+          ],
+          "answer": "وَ"
+        },
+        {
+          "type": "listen",
+          "answer": "قَهْوَة وَشَاي",
+          "options": [
+            "قَهْوَة بِالحَلِيب",
+            "مَاء وَشَاي",
+            "قَهْوَة وَشَاي",
+            "شَاي بِالسُّكَّر"
+          ],
+          "tr": "café y té"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «para, de»?",
+          "options": [
+            "بِـ",
+            "لِـ",
+            "كَـ",
+            "وَ"
+          ],
+          "answer": "لِـ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «en»?",
+          "options": [
+            "لِـ",
+            "فِي",
+            "وَ",
+            "بِـ"
+          ],
+          "answer": "فِي"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "El enlace: alif waṣla",
+      "focus": "Leer seguido",
+      "intro": "La alif del artículo solo suena al empezar a hablar. Tras una palabra acabada en vocal, desaparece: فِي البَيْت se lee fī l-bayt, no «fī al-bayt». Con letra solar: مِنَ السُّوق, mina s-sūq. Pasa también en اِسْم (ism): مَا اسْمُكَ؟, mā smuka.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "فِي البَيْت",
+          "options": [
+            "fī al-bayt",
+            "fī l-bayt",
+            "fa-l-bayt",
+            "fī bayt"
+          ],
+          "answer": "fī l-bayt",
+          "tr": "en la casa"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "مِنَ السُّوق",
+          "options": [
+            "mina s-sūq",
+            "mina al-sūq",
+            "man sūq",
+            "min al-sūq"
+          ],
+          "answer": "mina s-sūq",
+          "tr": "del mercado"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "مَا اسْمُكَ؟",
+          "options": [
+            "mā samaka",
+            "man ismuka",
+            "mā ismuk",
+            "mā smuka"
+          ],
+          "answer": "mā smuka",
+          "tr": "¿Cómo te llamas?"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuándo suena la alif de ال?",
+          "options": [
+            "Solo con letras solares",
+            "Nunca",
+            "Siempre",
+            "Al empezar a hablar"
+          ],
+          "answer": "Al empezar a hablar"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "إِلَى المَدِينَة",
+          "options": [
+            "ilī madīna",
+            "ilā l-madīna",
+            "al-madīna",
+            "ilā al-madīna"
+          ],
+          "answer": "ilā l-madīna",
+          "tr": "a la ciudad"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "فِي البَيْت",
+              "en la casa"
+            ],
+            [
+              "مِنَ السُّوق",
+              "del mercado"
+            ],
+            [
+              "إِلَى المَدِينَة",
+              "a la ciudad"
+            ],
+            [
+              "عَلَى البَاب",
+              "en la puerta"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "الكِتَاب عَلَى الطَّاوِلَة.",
+          "options": [
+            "El libro está en la casa.",
+            "El libro está sobre la mesa.",
+            "La mesa es para el libro.",
+            "El libro es de la mesa."
+          ],
+          "answer": "El libro está sobre la mesa."
+        },
+        {
+          "type": "listen",
+          "answer": "فِي السُّوق",
+          "options": [
+            "إِلَى السُّوق",
+            "فِي السُّوق",
+            "مِنَ السُّوق",
+            "فِي البَيْت"
+          ],
+          "tr": "en el mercado"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «del mercado»?",
+          "options": [
+            "فِي البَيْت",
+            "مِنَ السُّوق",
+            "إِلَى المَدِينَة",
+            "عَلَى البَاب"
+          ],
+          "answer": "مِنَ السُّوق"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «en la puerta»?",
+          "options": [
+            "عَلَى البَاب",
+            "مِنَ السُّوق",
+            "فِي البَيْت",
+            "إِلَى المَدِينَة"
+          ],
+          "answer": "عَلَى البَاب"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Mi, tu, su",
+      "focus": "Terminaciones de posesión",
+      "tags": [
+        "idafa"
+      ],
+      "intro": "La posesión se pega al final: كِتَابِي (mi libro), كِتَابُكَ (tu libro, a un hombre), كِتَابُكِ (a una mujer), كِتَابُهُ (su libro, de él), كِتَابُهَا (de ella). Con ة, la tāʾ se abre: سَيَّارَة, سَيَّارَتِي. El posesivo excluye el artículo.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "كِتَابِي",
+              "mi libro"
+            ],
+            [
+              "كِتَابُكَ",
+              "tu libro (a un hombre)"
+            ],
+            [
+              "كِتَابُهُ",
+              "su libro (de él)"
+            ],
+            [
+              "كِتَابُهَا",
+              "su libro (de ella)"
+            ],
+            [
+              "سَيَّارَتِي",
+              "mi coche"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se dice «mi casa»?",
+          "options": [
+            "بَيْت",
+            "بَيْتُهُ",
+            "بَيْتِي",
+            "البَيْتِي"
+          ],
+          "answer": "بَيْتِي",
+          "explain": "Con posesivo no hay artículo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué le pasa a la ة en سَيَّارَتِي?",
+          "options": [
+            "No cambia",
+            "Se escribe ه",
+            "Desaparece",
+            "Se escribe ت y suena t"
+          ],
+          "answer": "Se escribe ت y suena t"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "اِسْمِي",
+          "options": [
+            "ismī",
+            "samī",
+            "ismuka",
+            "ismuhu"
+          ],
+          "answer": "ismī",
+          "tr": "mi nombre"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "هٰذِهِ سَيَّارَتُهَا.",
+          "options": [
+            "Este es su coche (de él).",
+            "Este es mi coche.",
+            "Este es su coche (de ella).",
+            "El coche es nuevo."
+          ],
+          "answer": "Este es su coche (de ella)."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ سَامِي.",
+          "options": [
+            "اِسْم",
+            "الاِسْمِي",
+            "اِسْمِي",
+            "اِسْمُهَا"
+          ],
+          "answer": "اِسْمِي",
+          "tr": "Me llamo Sami."
+        },
+        {
+          "type": "choice",
+          "prompt": "Le preguntas a una mujer su nombre. ¿Qué dices?",
+          "options": [
+            "مَا اسْمُهُ؟",
+            "مَا اسْمُكَ؟",
+            "مَا اسْمِي؟",
+            "مَا اسْمُكِ؟"
+          ],
+          "answer": "مَا اسْمُكِ؟"
+        },
+        {
+          "type": "listen",
+          "answer": "بَيْتِي",
+          "options": [
+            "البَيْت",
+            "بَيْتُهَا",
+            "بَيْتِي",
+            "بَيْتُكَ"
+          ],
+          "tr": "mi casa"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «mi coche»?",
+          "options": [
+            "سَيَّارَتِي",
+            "كِتَابُهَا",
+            "كِتَابُهُ",
+            "كِتَابُكَ"
+          ],
+          "answer": "سَيَّارَتِي"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «mi libro»?",
+          "options": [
+            "سَيَّارَتِي",
+            "كِتَابُكَ",
+            "كِتَابِي",
+            "كِتَابُهَا"
+          ],
+          "answer": "كِتَابِي"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Frases sin «ser»",
+      "focus": "Leer una frase entera",
+      "tags": [
+        "jumla-ismiyya"
+      ],
+      "intro": "En presente no se usa «ser»: القَهْوَة لَذِيذَة es «el café está rico». Si los dos llevan artículo o ninguno, es solo un grupo: القَهْوَة اللَّذِيذَة, «el café rico». La diferencia entre frase y grupo es el artículo del adjetivo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "البَيْت كَبِير.",
+          "options": [
+            "Mi casa",
+            "La casa es grande.",
+            "La casa grande",
+            "Una casa grande"
+          ],
+          "answer": "La casa es grande."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál significa «la casa grande», sin ser una frase?",
+          "options": [
+            "بَيْت كَبِير",
+            "البَيْت الكَبِير",
+            "البَيْت كَبِير",
+            "كَبِير البَيْت"
+          ],
+          "answer": "البَيْت الكَبِير"
+        },
+        {
+          "type": "gap",
+          "sentence": "القَهْوَة ___.",
+          "options": [
+            "اللَّذِيذ",
+            "لَذِيذِي",
+            "لَذِيذَة",
+            "لَذِيذ"
+          ],
+          "answer": "لَذِيذَة",
+          "tr": "El café está rico.",
+          "explain": "قَهْوَة es femenino."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "أَنَا طَالِبَة.",
+          "options": [
+            "Mi estudiante",
+            "Soy estudiante (un hombre).",
+            "Soy estudiante (una mujer).",
+            "Eres estudiante."
+          ],
+          "answer": "Soy estudiante (una mujer)."
+        },
+        {
+          "type": "order",
+          "answer": "الشَّاي حَارّ وَالمَاء بَارِد",
+          "tr": "El té está caliente y el agua, fría."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "لَذِيذ",
+              "rico"
+            ],
+            [
+              "حَارّ",
+              "caliente"
+            ],
+            [
+              "بَارِد",
+              "frío"
+            ],
+            [
+              "جَدِيد",
+              "nuevo"
+            ],
+            [
+              "قَدِيم",
+              "antiguo"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué falta en «البَيْت جَدِيد» comparado con el español?",
+          "options": [
+            "El verbo «ser»",
+            "El adjetivo",
+            "El artículo",
+            "Nada"
+          ],
+          "answer": "El verbo «ser»"
+        },
+        {
+          "type": "listen",
+          "answer": "البَيْت جَدِيد",
+          "options": [
+            "بَيْت جَدِيد",
+            "البَيْت جَدِيد",
+            "البَيْت الجَدِيد",
+            "البَيْت قَدِيم"
+          ],
+          "tr": "La casa es nueva."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «nuevo»?",
+          "options": [
+            "جَدِيد",
+            "قَدِيم",
+            "بَارِد",
+            "لَذِيذ"
+          ],
+          "answer": "جَدِيد"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «antiguo»?",
+          "options": [
+            "جَدِيد",
+            "قَدِيم",
+            "بَارِد",
+            "حَارّ"
+          ],
+          "answer": "قَدِيم"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "La silueta de una raíz",
+      "focus": "Tres letras, muchas palabras",
+      "intro": "Casi toda palabra árabe nace de tres consonantes. De ك ت ب salen كِتَاب (libro), كَاتِب (escritor), مَكْتَب (oficina), مَكْتَبَة (biblioteca). De د ر س: دَرْس (lección), مَدْرَسَة (escuela), مُدَرِّس (profesor). Reconocer la raíz ayuda a adivinar palabras nuevas.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "كِتَاب",
+              "libro"
+            ],
+            [
+              "كَاتِب",
+              "escritor"
+            ],
+            [
+              "مَكْتَب",
+              "oficina"
+            ],
+            [
+              "دَرْس",
+              "lección"
+            ],
+            [
+              "مُدَرِّس",
+              "profesor"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué raíz tiene «مَكْتَبَة»?",
+          "options": [
+            "م ك ت",
+            "ك ت ب",
+            "م ت ب",
+            "ت ب ة"
+          ],
+          "answer": "ك ت ب"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es de la misma raíz que «دَرْس»?",
+          "options": [
+            "سُوق",
+            "مَكْتَب",
+            "مَدْرَسَة",
+            "دَار"
+          ],
+          "answer": "مَدْرَسَة"
+        },
+        {
+          "type": "choice",
+          "prompt": "طَبَخَ es «cocinar». ¿Qué será «مَطْبَخ»?",
+          "options": [
+            "receta",
+            "cocina, el lugar",
+            "cocinero",
+            "comida quemada"
+          ],
+          "answer": "cocina, el lugar",
+          "explain": "El prefijo مَـ suele indicar lugar."
+        },
+        {
+          "type": "choice",
+          "prompt": "لَعِبَ es «jugar». ¿Qué será «مَلْعَب»?",
+          "options": [
+            "partido perdido",
+            "campo de juego",
+            "jugador",
+            "juguete"
+          ],
+          "answer": "campo de juego"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "مَطْبَخ",
+          "options": [
+            "ṭabbākh",
+            "maṭbakh",
+            "maṭbūkh",
+            "muṭbikh"
+          ],
+          "answer": "maṭbakh",
+          "tr": "cocina"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra no pertenece a la raíz en «مَكْتَب»?",
+          "options": [
+            "ك",
+            "ب",
+            "م",
+            "ت"
+          ],
+          "answer": "م"
+        },
+        {
+          "type": "listen",
+          "answer": "كَاتِب",
+          "options": [
+            "مَكْتَبَة",
+            "كَاتِب",
+            "مَكْتَب",
+            "كِتَاب"
+          ],
+          "tr": "escritor"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «libro»?",
+          "options": [
+            "دَرْس",
+            "كَاتِب",
+            "مَكْتَب",
+            "كِتَاب"
+          ],
+          "answer": "كِتَاب"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «profesor»?",
+          "options": [
+            "مَكْتَب",
+            "مُدَرِّس",
+            "كِتَاب",
+            "دَرْس"
+          ],
+          "answer": "مُدَرِّس"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: una nota en el oasis",
+      "focus": "Lectura y comprensión",
+      "intro": "En Siwa, el dueño del albergue te deja una nota. Lee el texto con calma. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo. Si tienes activada la lectura en alfabeto latino, la verás bajo cada frase.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se llama el dueño?",
+          "options": [
+            "Sami",
+            "Yusuf",
+            "Tariq",
+            "Karim"
+          ],
+          "answer": "Karim"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo es la casa?",
+          "options": [
+            "Nueva",
+            "Antigua",
+            "Grande",
+            "Pequeña"
+          ],
+          "answer": "Antigua"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Dónde está el té?",
+          "options": [
+            "En la mesa",
+            "En la cocina",
+            "En la puerta",
+            "En el mercado"
+          ],
+          "answer": "En la cocina"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «frío».",
+          "answer": "بارِدٌ"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «mi casa».",
+          "answer": "بَيْتي"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué es «التَّمْر»?",
+          "options": [
+            "Los limones",
+            "El pan, y está caliente",
+            "Los dátiles, y están ricos",
+            "El café, y está frío"
+          ],
+          "answer": "Los dátiles, y están ricos"
+        }
+      ],
+      "lines": [
+        [
+          "مَرْحَبًا! اِسْمي كَريمٌ.",
+          "marḥaban! ismī Karīmun."
+        ],
+        [
+          "هذا بَيْتي، وَهُوَ قَديمٌ.",
+          "hādhā baytī, wa-huwa qadīmun."
+        ],
+        [
+          "الشّايُ في المَطْبَخِ.",
+          "ash-shāyu fī l-maṭbakhi."
+        ],
+        [
+          "الماءُ بارِدٌ وَالتَّمْرُ لَذيذٌ.",
+          "al-māʾu bāridun wa-t-tamru ladhīdhun."
+        ]
+      ]
+    }
+  ]
+}

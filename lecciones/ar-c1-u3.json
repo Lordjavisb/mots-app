@@ -1,0 +1,875 @@
+{
+  "id": "ar-c1-u3",
+  "lang": "ar",
+  "level": "C1",
+  "title": "Ideas y poder",
+  "description": "Sintetizar, matizar y leer entre líneas.",
+  "region": "Bagdad",
+  "theme": "nilo",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Sintetizar fuentes",
+      "focus": "Confrontar documentos",
+      "tags": [
+        "conectores"
+      ],
+      "intro": "Una síntesis confronta, no opina: يَتَّفِقُ الكاتِبانِ عَلى (los dos autores coinciden en), في حينَ أَنَّ (mientras que), خِلافًا لِـ (a diferencia de), يَتَبَيَّنُ مِمّا سَبَقَ أَنَّ (de lo anterior se desprende que), وَخُلاصَةُ القَوْلِ (en resumen), عَلى حَدٍّ سَواءٍ (por igual).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "يَتَّفِقُ عَلى",
+              "coincide en"
+            ],
+            [
+              "خِلافًا لِـ",
+              "a diferencia de"
+            ],
+            [
+              "في حينَ أَنَّ",
+              "mientras que"
+            ],
+            [
+              "خُلاصَةُ القَوْلِ",
+              "en resumen"
+            ],
+            [
+              "عَلى حَدٍّ سَواءٍ",
+              "por igual"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "تَتَّفِقُ التَّقاريرُ الثَّلاثَةُ ___ نُقْطَةٍ واحِدَةٍ.",
+          "options": [
+            "إِلى",
+            "بِـ",
+            "مِنْ",
+            "عَلى"
+          ],
+          "answer": "عَلى",
+          "tr": "Los tres informes coinciden en un punto."
+        },
+        {
+          "type": "gap",
+          "sentence": "يَتَبَيَّنُ مِمّا ___ أَنَّ الإِصْلاحَ فَشِلَ.",
+          "options": [
+            "سِباقٍ",
+            "سابِقٌ",
+            "سَبَقَ",
+            "يَسْبِقَ"
+          ],
+          "answer": "سَبَقَ",
+          "tr": "De lo anterior se desprende que la reforma fracasó."
+        },
+        {
+          "type": "gap",
+          "sentence": "يُؤَيِّدُ الأَوَّلُ القانونَ، ___ يَنْتَقِدُهُ الثّاني.",
+          "options": [
+            "عَلى حَدِّ",
+            "خِلافًا",
+            "في حينِ",
+            "خُلاصَةُ"
+          ],
+          "answer": "في حينِ",
+          "tr": "El primero apoya la ley, mientras que el segundo la critica."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué fórmula cierra una síntesis?",
+          "options": [
+            "بِالمُناسَبَةِ",
+            "في حينَ أَنَّ",
+            "خِلافًا لِذلِكَ",
+            "وَخُلاصَةُ القَوْلِ"
+          ],
+          "answer": "وَخُلاصَةُ القَوْلِ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "يَهُمُّ الأَمْرُ الأَغْنِياءَ وَالفُقَراءَ عَلى حَدٍّ سَواءٍ.",
+          "options": [
+            "El asunto separa a ricos y pobres.",
+            "Los ricos son iguales que los pobres.",
+            "El asunto interesa por igual a ricos y pobres.",
+            "El asunto solo interesa a los ricos."
+          ],
+          "answer": "El asunto interesa por igual a ricos y pobres."
+        },
+        {
+          "type": "order",
+          "answer": "لا يَتَناقَضُ التَّحْليلانِ بَلْ يُكَمِّلُ أَحَدُهُما الآخَرَ",
+          "tr": "Los dos análisis no se contradicen, sino que se complementan."
+        },
+        {
+          "type": "listen",
+          "answer": "خِلافًا لِما قيلَ",
+          "options": [
+            "وَفْقًا لِما قيلَ",
+            "خِلافًا لِما قيلَ",
+            "رَغْمَ ما قيلَ",
+            "إِضافَةً إِلى ما قيلَ"
+          ],
+          "tr": "a diferencia de lo que se dijo"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «a diferencia de»?",
+          "options": [
+            "يَتَّفِقُ عَلى",
+            "خُلاصَةُ القَوْلِ",
+            "في حينَ أَنَّ",
+            "خِلافًا لِـ"
+          ],
+          "answer": "خِلافًا لِـ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «en resumen»?",
+          "options": [
+            "عَلى حَدٍّ سَواءٍ",
+            "خُلاصَةُ القَوْلِ",
+            "في حينَ أَنَّ",
+            "يَتَّفِقُ عَلى"
+          ],
+          "answer": "خُلاصَةُ القَوْلِ"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Las imágenes de la prensa",
+      "focus": "Metáforas políticas",
+      "tags": [
+        "sahafa"
+      ],
+      "intro": "صَبَّ الزَّيْتَ عَلى النّارِ (echar leña al fuego), دَقَّ ناقوسَ الخَطَرِ (dar la voz de alarma), وَضَعَ النِّقاطَ عَلى الحُروفِ (poner los puntos sobre las íes), ذَرَّ الرَّمادَ في العُيونِ (engañar con apariencias), شَدُّ الحَبْلِ (tira y afloja), ضَوْءٌ أَخْضَرُ (luz verde).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "صَبَّ الزَّيْتَ عَلى النّارِ",
+              "echó leña al fuego"
+            ],
+            [
+              "دَقَّ ناقوسَ الخَطَرِ",
+              "dio la voz de alarma"
+            ],
+            [
+              "وَضَعَ النِّقاطَ عَلى الحُروفِ",
+              "puso los puntos sobre las íes"
+            ],
+            [
+              "شَدُّ الحَبْلِ",
+              "tira y afloja"
+            ],
+            [
+              "أَعْطى الضَّوْءَ الأَخْضَرَ",
+              "dio luz verde"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "صَبَّتْ تَصْريحاتُهُ ___ عَلى النّارِ.",
+          "options": [
+            "الماءَ",
+            "الزَّيْتَ",
+            "الحَبْرَ",
+            "الرَّمادَ"
+          ],
+          "answer": "الزَّيْتَ",
+          "tr": "Sus declaraciones echaron leña al fuego.",
+          "explain": "En árabe se echa aceite."
+        },
+        {
+          "type": "gap",
+          "sentence": "دَقَّ الأَطِبّاءُ ___ الخَطَرِ.",
+          "options": [
+            "ناقوسَ",
+            "بابَ",
+            "نُقْطَةَ",
+            "زَيْتَ"
+          ],
+          "answer": "ناقوسَ",
+          "tr": "Los médicos dieron la voz de alarma."
+        },
+        {
+          "type": "gap",
+          "sentence": "حانَ الوَقْتُ لِوَضْعِ النِّقاطِ عَلى ___.",
+          "options": [
+            "الحُروفِ",
+            "الأَوْراقِ",
+            "السُّطورِ",
+            "الكَلِماتِ"
+          ],
+          "answer": "الحُروفِ",
+          "tr": "Es hora de poner los puntos sobre las íes."
+        },
+        {
+          "type": "choice",
+          "prompt": "«هذا الإِعْلانُ ذَرٌّ لِلرَّمادِ في العُيونِ» quiere decir que el anuncio…",
+          "options": [
+            "es puro engaño",
+            "es urgente",
+            "es muy claro",
+            "es emocionante"
+          ],
+          "answer": "es puro engaño"
+        },
+        {
+          "type": "choice",
+          "prompt": "Si un gobierno «أَعْطى الضَّوْءَ الأَخْضَرَ», ha…",
+          "options": [
+            "autorizado algo",
+            "cambiado un semáforo",
+            "aprobado una ley ecológica",
+            "cortado la luz"
+          ],
+          "answer": "autorizado algo"
+        },
+        {
+          "type": "order",
+          "answer": "ما زالَ شَدُّ الحَبْلِ مُسْتَمِرًّا بَيْنَ الحِزْبَيْنِ",
+          "tr": "Sigue el tira y afloja entre los dos partidos."
+        },
+        {
+          "type": "listen",
+          "answer": "أَعْطى الضَّوْءَ الأَخْضَرَ",
+          "options": [
+            "رَأى الضَّوْءَ الأَخْضَرَ",
+            "دَقَّ ناقوسَ الخَطَرِ",
+            "أَطْفَأَ الضَّوْءَ الأَخْضَرَ",
+            "أَعْطى الضَّوْءَ الأَخْضَرَ"
+          ],
+          "tr": "Dio luz verde."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «dio la voz de alarma»?",
+          "options": [
+            "دَقَّ ناقوسَ الخَطَرِ",
+            "شَدُّ الحَبْلِ",
+            "أَعْطى الضَّوْءَ الأَخْضَرَ",
+            "وَضَعَ النِّقاطَ عَلى الحُروفِ"
+          ],
+          "answer": "دَقَّ ناقوسَ الخَطَرِ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «puso los puntos sobre las íes»?",
+          "options": [
+            "وَضَعَ النِّقاطَ عَلى الحُروفِ",
+            "صَبَّ الزَّيْتَ عَلى النّارِ",
+            "أَعْطى الضَّوْءَ الأَخْضَرَ",
+            "شَدُّ الحَبْلِ"
+          ],
+          "answer": "وَضَعَ النِّقاطَ عَلى الحُروفِ"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Graduar la certeza",
+      "focus": "Matizar lo que se afirma",
+      "tags": [
+        "tawkid"
+      ],
+      "intro": "De menos a más: مِنَ المُحْتَمَلِ أَنْ (es posible que), يَبْدو أَنَّ (parece que), مِنَ المُرَجَّحِ أَنْ (es probable que), لا بُدَّ أَنَّ (seguro que, debe de), لا شَكَّ في أَنَّ (no hay duda de que). رُبَّما y لَعَلَّ (quizá); لَعَلَّ se comporta como إِنَّ: لَعَلَّهُ نَسِيَ.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "مِنَ المُحْتَمَلِ",
+              "es posible"
+            ],
+            [
+              "مِنَ المُرَجَّحِ",
+              "es probable"
+            ],
+            [
+              "يَبْدو",
+              "parece"
+            ],
+            [
+              "لا بُدَّ",
+              "es inevitable, seguro"
+            ],
+            [
+              "لا شَكَّ",
+              "no hay duda"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ نَسِيَ المَوْعِدَ.",
+          "options": [
+            "يَبْدو أَنْ",
+            "لا بُدَّ",
+            "لَعَلَّهُ",
+            "لَعَلَّ"
+          ],
+          "answer": "لَعَلَّهُ",
+          "tr": "Quizá haya olvidado la cita.",
+          "explain": "لَعَلَّ necesita nombre o pronombre."
+        },
+        {
+          "type": "gap",
+          "sentence": "مِنَ المُرَجَّحِ أَنْ ___ التَّصْويتُ.",
+          "options": [
+            "تَأْجيلَ",
+            "يُؤَجَّلَ",
+            "يُؤَجَّلُ",
+            "أُجِّلَ"
+          ],
+          "answer": "يُؤَجَّلَ",
+          "tr": "Es probable que se aplace la votación."
+        },
+        {
+          "type": "gap",
+          "sentence": "لا شَكَّ ___ أَنَّهُ كَذَبَ.",
+          "options": [
+            "في",
+            "عَنْ",
+            "إِلى",
+            "عَلى"
+          ],
+          "answer": "في",
+          "tr": "No hay duda de que mintió."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál expresa mayor certeza?",
+          "options": [
+            "لا شَكَّ في أَنَّهُ يَعْرِفُ",
+            "رُبَّما يَعْرِفُ",
+            "يَبْدو أَنَّهُ يَعْرِفُ",
+            "مِنَ المُحْتَمَلِ أَنْ يَعْرِفَ"
+          ],
+          "answer": "لا شَكَّ في أَنَّهُ يَعْرِفُ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "لا بُدَّ مِنَ الاِنْتِظارِ.",
+          "options": [
+            "Quizá esperemos.",
+            "No hay que esperar.",
+            "No queda más remedio que esperar.",
+            "Se acabó la espera."
+          ],
+          "answer": "No queda más remedio que esperar."
+        },
+        {
+          "type": "order",
+          "answer": "يَبْدو أَنَّ القَرارَ كانَ جاهِزًا مُنْذُ البِدايَةِ",
+          "tr": "Parece que la decisión estaba lista desde el principio."
+        },
+        {
+          "type": "listen",
+          "answer": "مِنَ المُحْتَمَلِ أَنْ يَعودَ",
+          "options": [
+            "مِنَ المُحْتَمَلِ أَنْ يَعودَ",
+            "لا بُدَّ أَنْ يَعودَ",
+            "لَنْ يَعودَ",
+            "لا شَكَّ في أَنَّهُ عادَ"
+          ],
+          "tr": "Es posible que vuelva."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «es probable»?",
+          "options": [
+            "لا بُدَّ",
+            "لا شَكَّ",
+            "مِنَ المُرَجَّحِ",
+            "مِنَ المُحْتَمَلِ"
+          ],
+          "answer": "مِنَ المُرَجَّحِ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «parece»?",
+          "options": [
+            "مِنَ المُحْتَمَلِ",
+            "يَبْدو",
+            "لا بُدَّ",
+            "لا شَكَّ"
+          ],
+          "answer": "يَبْدو"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Condensar con el maṣdar",
+      "focus": "De la frase al grupo nominal",
+      "intro": "El árabe escrito prefiere nombres: أُغْلِقَ المَصْنَعُ, إِغْلاقُ المَصْنَعِ (el cierre). Patrones: II تَفْعيل (تَأْجيل), III مُفاعَلَة, IV إِفْعال (إِغْلاق), VIII اِفْتِعال (اِنْتِخاب), X اِسْتِفْعال (اِسْتِقْلال). El objeto pasa a ser segundo término: اِنْتِخابُ الرَّئيسِ.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "إِغْلاقٌ",
+              "cierre"
+            ],
+            [
+              "تَأْجيلٌ",
+              "aplazamiento"
+            ],
+            [
+              "اِنْتِخابٌ",
+              "elección"
+            ],
+            [
+              "اِسْتِقْلالٌ",
+              "independencia"
+            ],
+            [
+              "رَفْضٌ",
+              "rechazo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "أَدّى ___ المَصْنَعِ إِلى اِحْتِجاجاتٍ.",
+          "options": [
+            "مُغْلَقُ",
+            "إِغْلاقُ",
+            "الإِغْلاقُ",
+            "أَغْلَقَ"
+          ],
+          "answer": "إِغْلاقُ",
+          "tr": "El cierre de la fábrica provocó protestas."
+        },
+        {
+          "type": "gap",
+          "sentence": "تَمَّ ___ الجَلْسَةِ إِلى الغَدِ.",
+          "options": [
+            "مُؤَجَّلَةُ",
+            "أَجَّلَ",
+            "التَّأْجيلُ",
+            "تَأْجيلُ"
+          ],
+          "answer": "تَأْجيلُ",
+          "tr": "Se aplazó la sesión hasta mañana."
+        },
+        {
+          "type": "gap",
+          "sentence": "كانَ ___ الوَزيرِ مُتَوَقَّعًا.",
+          "options": [
+            "رَفَضَ",
+            "رافِضًا",
+            "رَفْضُ",
+            "الرَّفْضُ"
+          ],
+          "answer": "رَفْضُ",
+          "tr": "La negativa del ministro era previsible."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es el maṣdar de «اِنْتَخَبَ»?",
+          "options": [
+            "ناخِب",
+            "اِنْتِخاب",
+            "مُنْتَخَب",
+            "نَخْبَة"
+          ],
+          "answer": "اِنْتِخاب"
+        },
+        {
+          "type": "choice",
+          "prompt": "Condensa «ارْتَفَعَ سِعْرُ القَمْحِ».",
+          "options": [
+            "القَمْحُ مُرْتَفِعٌ",
+            "اِرْتِفاعُ سِعْرِ القَمْحِ",
+            "سِعْرُ القَمْحِ المُرْتَفِعُ",
+            "رَفَعَ سِعْرَ القَمْحِ"
+          ],
+          "answer": "اِرْتِفاعُ سِعْرِ القَمْحِ"
+        },
+        {
+          "type": "order",
+          "answer": "يَتَطَلَّبُ تَطْبيقُ القانونِ سَنَواتٍ طَويلَةً",
+          "tr": "La aplicación de la ley exige largos años."
+        },
+        {
+          "type": "listen",
+          "answer": "بَعْدَ انْتِخابِ الرَّئيسِ",
+          "options": [
+            "بَعْدَ اسْتِقالَةِ الرَّئيسِ",
+            "بَعْدَ انْتِخابِ الرَّئيسِ",
+            "قَبْلَ انْتِخابِ الرَّئيسِ",
+            "بَعْدَ وُصولِ الرَّئيسِ"
+          ],
+          "tr": "tras la elección del presidente"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «independencia»?",
+          "options": [
+            "اِسْتِقْلالٌ",
+            "إِغْلاقٌ",
+            "اِنْتِخابٌ",
+            "تَأْجيلٌ"
+          ],
+          "answer": "اِسْتِقْلالٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «rechazo»?",
+          "options": [
+            "رَفْضٌ",
+            "إِغْلاقٌ",
+            "اِنْتِخابٌ",
+            "اِسْتِقْلالٌ"
+          ],
+          "answer": "رَفْضٌ"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Retomar sin repetir",
+      "focus": "Cohesión del texto",
+      "tags": [
+        "conectores"
+      ],
+      "intro": "Para no repetir: هذا الأَخيرُ (este último), المَذْكورُ (el citado), الأَمْرُ الَّذي (lo cual), مِثْلُ هذا + nombre (tal), الأَوَّلُ… وَالثّاني. أَمّا… فَـ introduce un tema nuevo: أَمّا الوَزيرُ فَلَمْ يُجِبْ (en cuanto al ministro, no contestó). La فَـ es obligatoria.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "هذا الأَخيرُ",
+              "este último"
+            ],
+            [
+              "الأَمْرُ الَّذي",
+              "lo cual"
+            ],
+            [
+              "المَذْكورُ",
+              "el citado"
+            ],
+            [
+              "أَمّا… فَـ",
+              "en cuanto a…"
+            ],
+            [
+              "مِثْلُ هذا القَرارِ",
+              "tal decisión"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "أَمّا المُديرُ ___ لَمْ يُجِبْ.",
+          "options": [
+            "ثُمَّ",
+            "فَـ",
+            "لكِنْ",
+            "وَ"
+          ],
+          "answer": "فَـ",
+          "tr": "En cuanto al director, no contestó.",
+          "explain": "أَمّا exige فَـ."
+        },
+        {
+          "type": "gap",
+          "sentence": "ارْتَفَعَتِ الإِيجاراتُ، الأَمْرُ ___ يُقْلِقُ الطُّلّابَ.",
+          "options": [
+            "الَّذي",
+            "الَّتي",
+            "ما",
+            "أَنَّ"
+          ],
+          "answer": "الَّذي",
+          "tr": "Los alquileres han subido, lo cual preocupa a los estudiantes."
+        },
+        {
+          "type": "gap",
+          "sentence": "التَقى العُمْدَةُ بِالوَزيرِ، وَوَعَدَ هذا ___ بِالمُساعَدَةِ.",
+          "options": [
+            "الَّذي",
+            "الأَوَّلُ مِنْهُ",
+            "الأَخيرُ",
+            "الآخَرُ"
+          ],
+          "answer": "الأَخيرُ",
+          "tr": "El alcalde se reunió con el ministro, y este último prometió ayuda."
+        },
+        {
+          "type": "choice",
+          "prompt": "En «زارَ سامي خالِدًا، وَكانَ هذا الأَخيرُ مَريضًا», ¿quién estaba enfermo?",
+          "options": [
+            "Los dos",
+            "Sami",
+            "Jálid",
+            "Ninguno"
+          ],
+          "answer": "Jálid"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "مِثْلُ هذا القَرارِ لا يُتَّخَذُ بِسُهولَةٍ.",
+          "options": [
+            "Nadie ha tomado la decisión.",
+            "Una decisión así no se toma a la ligera.",
+            "Tomaron una decisión parecida.",
+            "Esta decisión es fácil."
+          ],
+          "answer": "Una decisión así no se toma a la ligera."
+        },
+        {
+          "type": "order",
+          "answer": "أَمّا الفَصْلُ الثّاني فَيَتَناوَلُ تاريخَ المَدينَةِ",
+          "tr": "En cuanto al segundo capítulo, trata la historia de la ciudad."
+        },
+        {
+          "type": "listen",
+          "answer": "أَمّا أَنا فَسَأَبْقى",
+          "options": [
+            "أَمّا أَنا فَسَأَبْقى",
+            "أَمّا هُوَ فَسَيَبْقى",
+            "أَمّا أَنا فَلَنْ أَبْقى",
+            "أَنا أَيْضًا سَأَبْقى"
+          ],
+          "tr": "En cuanto a mí, me quedaré."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «lo cual»?",
+          "options": [
+            "هذا الأَخيرُ",
+            "الأَمْرُ الَّذي",
+            "المَذْكورُ",
+            "أَمّا… فَـ"
+          ],
+          "answer": "الأَمْرُ الَّذي"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «este último»?",
+          "options": [
+            "مِثْلُ هذا القَرارِ",
+            "الأَمْرُ الَّذي",
+            "أَمّا… فَـ",
+            "هذا الأَخيرُ"
+          ],
+          "answer": "هذا الأَخيرُ"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Decir sin decir",
+      "focus": "Ironía, eufemismo y lítotes",
+      "tags": [
+        "tawkid"
+      ],
+      "intro": "الكِنايَةُ alude sin nombrar: اِنْتَقَلَ إِلى رَحْمَةِ اللهِ (falleció), كَثيرُ الرَّمادِ («de mucha ceniza», generoso, porque cocina para muchos). Lítotes: لا بَأْسَ بِهِ (no está mal). Ironía: ما شاءَ اللهُ!, según el tono. الاِسْتِغْناءُ عَنْ مُوَظَّفٍ = prescindir de un empleado, despedirlo.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "اِنْتَقَلَ جارُنا إِلى ___ اللهِ. (falleció)",
+          "options": [
+            "بَيْتِ",
+            "أَرْضِ",
+            "مَدينَةِ",
+            "رَحْمَةِ"
+          ],
+          "answer": "رَحْمَةِ",
+          "tr": "Nuestro vecino falleció."
+        },
+        {
+          "type": "gap",
+          "sentence": "تَمَّ الاِسْتِغْناءُ ___ عِشْرينَ مُوَظَّفًا.",
+          "options": [
+            "مِنْ",
+            "عَنْ",
+            "بِـ",
+            "إِلى"
+          ],
+          "answer": "عَنْ",
+          "tr": "Se prescindió de veinte empleados."
+        },
+        {
+          "type": "choice",
+          "prompt": "En la poesía antigua, de un hombre «كَثيرُ الرَّمادِ» se dice que es…",
+          "options": [
+            "pobre",
+            "fumador",
+            "sucio",
+            "generoso con sus invitados"
+          ],
+          "answer": "generoso con sus invitados"
+        },
+        {
+          "type": "choice",
+          "prompt": "«لا بَأْسَ بِهِ» dicho de una comida significa que…",
+          "options": [
+            "está fría",
+            "está bastante bien",
+            "no hay comida",
+            "está malísima"
+          ],
+          "answer": "está bastante bien"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es un eufemismo de despedir?",
+          "options": [
+            "فَصْلُ المُوَظَّفِ",
+            "طَرْدُ المُوَظَّفِ",
+            "الاِسْتِغْناءُ عَنِ المُوَظَّفِ",
+            "تَوْظيفُ المُوَظَّفِ"
+          ],
+          "answer": "الاِسْتِغْناءُ عَنِ المُوَظَّفِ"
+        },
+        {
+          "type": "choice",
+          "prompt": "Un amigo llega con dos horas de retraso y le dicen: «ما شاءَ اللهُ عَلى الدِّقَّةِ!». Es…",
+          "options": [
+            "una pregunta",
+            "una disculpa",
+            "una ironía sobre su puntualidad",
+            "una felicitación sincera"
+          ],
+          "answer": "una ironía sobre su puntualidad"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "لَمْ يَكُنِ المَرْحومُ كَريمًا جِدًّا.",
+          "options": [
+            "Murió sin ser querido.",
+            "El difunto no era misericordioso.",
+            "El difunto era generosísimo.",
+            "El difunto no era muy generoso."
+          ],
+          "answer": "El difunto no era muy generoso."
+        },
+        {
+          "type": "order",
+          "answer": "لا يَخْفى عَلَيْكُمْ أَنَّ العَقْدَ يَنْتَهي غَدًا",
+          "tr": "No se les oculta que el contrato vence mañana."
+        },
+        {
+          "type": "listen",
+          "answer": "الأَكْلُ لا بَأْسَ بِهِ",
+          "options": [
+            "لا أُريدُ الأَكْلَ",
+            "الأَكْلُ لا بَأْسَ بِهِ",
+            "الأَكْلُ بارِدٌ",
+            "الأَكْلُ لَذيذٌ جِدًّا"
+          ],
+          "tr": "La comida no está mal."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: la respuesta del califa",
+      "focus": "Lectura y comprensión",
+      "intro": "Un articulista de Bagdad recuerda una anécdota inventada. Palabras nuevas: السفراء (los embajadores), المراوغة (las evasivas), يلزم (obliga, compromete), الحنين (la nostalgia), محاسبة (rendición de cuentas). Este texto va sin vocales, como un periódico. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "لماذا كانت كلمة الخليفة قوية؟",
+          "options": [
+            "لأنها لا تلزمه بشيء",
+            "لأنها كانت قانونا",
+            "لأنها طويلة"
+          ],
+          "answer": "لأنها لا تلزمه بشيء",
+          "tr": "¿Por qué tenía fuerza la palabra del califa?"
+        },
+        {
+          "type": "choice",
+          "prompt": "ماذا يفعل حكام اليوم في رأي الكاتب؟",
+          "options": [
+            "يصمتون",
+            "يكتبون الرسائل",
+            "يعدون كثيرا"
+          ],
+          "answer": "يعدون كثيرا",
+          "tr": "¿Qué hacen los gobernantes de hoy, según el autor?"
+        },
+        {
+          "type": "choice",
+          "prompt": "هل يدافع الكاتب عن الحكم بلا محاسبة؟",
+          "options": [
+            "لا، يقول إنه لا يصلح نموذجا",
+            "لا يذكر رأيه",
+            "نعم، بلا شك"
+          ],
+          "answer": "لا، يقول إنه لا يصلح نموذجا",
+          "tr": "¿Defiende el autor gobernar sin rendir cuentas?"
+        },
+        {
+          "type": "choice",
+          "prompt": "ما فضيلة صمت الخليفة؟",
+          "options": [
+            "لم يكن يخيب أمل أحد",
+            "كان يخيف السفراء",
+            "كان يمنع الحروب"
+          ],
+          "answer": "لم يكن يخيب أمل أحد",
+          "tr": "¿Qué virtud tenía el silencio del califa?"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «quizá».",
+          "answer": "لعل"
+        },
+        {
+          "type": "choice",
+          "prompt": "ماذا فقدت السلطة في رأي الكاتب؟",
+          "options": [
+            "القصور",
+            "انتباه من يستمع إليها",
+            "المال"
+          ],
+          "answer": "انتباه من يستمع إليها",
+          "tr": "¿Qué ha perdido el poder, según el autor?"
+        }
+      ],
+      "lines": [
+        [
+          "يُروى أن أحد الخلفاء في بغداد مل مراوغة السفراء، فصار يجيبهم جميعا بكلمة واحدة: «سنرى».",
+          ""
+        ],
+        [
+          "لم تكن هذه الكلمة تلزمه بشيء، الأمر الذي منحها كل قوتها.",
+          ""
+        ],
+        [
+          "أما حكام اليوم فيعدون كل يوم بشيء جديد.",
+          ""
+        ],
+        [
+          "لعل هذا الحنين سخيف، فالحكم بلا محاسبة لا يصلح نموذجا لأحد.",
+          ""
+        ],
+        [
+          "غير أن صمت الخليفة كانت له فضيلة واحدة على الأقل: لم يكن يخيب أمل أحد.",
+          ""
+        ],
+        [
+          "وخلاصة القول إن السلطة، من كثرة ما تكلمت، فقدت انتباه من يستمع إليها.",
+          ""
+        ]
+      ]
+    }
+  ]
+}

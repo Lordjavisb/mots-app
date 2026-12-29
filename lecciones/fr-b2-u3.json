@@ -1,0 +1,657 @@
+{
+  "id": "fr-b2-u3",
+  "lang": "fr",
+  "level": "B2",
+  "title": "Trabajo, leyes y precisión",
+  "description": "Léxico laboral y judicial, preposiciones y anterioridad.",
+  "region": "Champagne",
+  "theme": "vignes",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Le monde du travail",
+      "focus": "Conflictos, condiciones y carrera",
+      "intro": "Licencier (despedir) no es démissionner (dimitir). Un préavis es el plazo previo; une grève, una huelga; un syndicat, un sindicato; le chômage, el paro; une prime, un plus; les heures supplémentaires, las horas extra. Être en arrêt = estar de baja.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "licencier",
+              "despedir"
+            ],
+            [
+              "une grève",
+              "una huelga"
+            ],
+            [
+              "le chômage",
+              "el paro"
+            ],
+            [
+              "une prime",
+              "un plus"
+            ],
+            [
+              "un préavis",
+              "un plazo de preaviso"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "L'usine a ___ cent vingt salariés.",
+          "options": [
+            "embauché de",
+            "chômé",
+            "démissionné",
+            "licencié"
+          ],
+          "answer": "licencié",
+          "tr": "La fábrica ha despedido a ciento veinte trabajadores."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle est ___ arrêt maladie depuis lundi.",
+          "options": [
+            "de",
+            "en",
+            "dans l'",
+            "au"
+          ],
+          "answer": "en",
+          "tr": "Está de baja desde el lunes."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les syndicats ont déposé un ___ de grève.",
+          "options": [
+            "avis de",
+            "chantage",
+            "licenciement",
+            "préavis"
+          ],
+          "answer": "préavis",
+          "tr": "Los sindicatos han presentado un preaviso de huelga."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il a ___ de son poste pour voyager. (dejar el puesto)",
+          "answer": "démissionné",
+          "tr": "Dimitió de su puesto para viajar."
+        },
+        {
+          "type": "order",
+          "answer": "Les heures supplémentaires devront être payées ou récupérées",
+          "tr": "Las horas extra tendrán que pagarse o recuperarse."
+        },
+        {
+          "type": "translate",
+          "prompt": "Está en paro desde hace seis meses.",
+          "answer": "Il est au chômage depuis six mois.",
+          "accept": [
+            "Elle est au chômage depuis six mois."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Les négociations sont au point mort.",
+          "tr": "Las negociaciones están en punto muerto."
+        },
+        {
+          "type": "order",
+          "answer": "Il a démissionné de son poste pour voyager",
+          "tr": "Dimitió de su puesto para viajar."
+        },
+        {
+          "type": "listen",
+          "answer": "L'usine a licencié cent vingt salariés.",
+          "tr": "La fábrica ha despedido a ciento veinte trabajadores."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Devant le juge",
+      "focus": "Vocabulario judicial",
+      "tags": [
+        "registre-juridique"
+      ],
+      "intro": "Porter plainte contre = denunciar; être mis en examen = ser investigado formalmente; un prévenu = un acusado; un témoin = un testigo; condamner à = condenar a; acquitter = absolver; faire appel = recurrir. Un procès es un juicio y un jugement, la sentencia.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "un procès",
+              "un juicio"
+            ],
+            [
+              "un témoin",
+              "un testigo"
+            ],
+            [
+              "porter plainte",
+              "denunciar"
+            ],
+            [
+              "acquitter",
+              "absolver"
+            ],
+            [
+              "faire appel",
+              "recurrir"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle a porté plainte ___ son ancien employeur.",
+          "options": [
+            "de",
+            "contre",
+            "à",
+            "sur"
+          ],
+          "answer": "contre",
+          "tr": "Denunció a su antiguo jefe."
+        },
+        {
+          "type": "gap",
+          "sentence": "Faute de preuves, il a été ___.",
+          "options": [
+            "arrêté",
+            "acquitté",
+            "condamné",
+            "accusé"
+          ],
+          "answer": "acquitté",
+          "tr": "Por falta de pruebas, fue absuelto."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il a été condamné ___ deux ans de prison avec sursis.",
+          "options": [
+            "à",
+            "par",
+            "de",
+            "pour"
+          ],
+          "answer": "à",
+          "tr": "Fue condenado a dos años de prisión en suspenso."
+        },
+        {
+          "type": "gap",
+          "sentence": "L'avocate a décidé de faire ___ du jugement.",
+          "answer": "appel",
+          "tr": "La abogada decidió recurrir la sentencia."
+        },
+        {
+          "type": "order",
+          "answer": "Le témoin affirme ne pas avoir reconnu le prévenu",
+          "tr": "El testigo afirma no haber reconocido al acusado."
+        },
+        {
+          "type": "translate",
+          "prompt": "El juicio empezará en marzo.",
+          "answer": "Le procès commencera en mars.",
+          "accept": [
+            "Le procès débutera en mars."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "La parole est à la défense.",
+          "tr": "Tiene la palabra la defensa."
+        },
+        {
+          "type": "order",
+          "answer": "L'avocate a décidé de faire appel du jugement",
+          "tr": "La abogada decidió recurrir la sentencia."
+        },
+        {
+          "type": "listen",
+          "answer": "Elle a porté plainte contre son ancien employeur.",
+          "tr": "Denunció a su antiguo jefe."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Penser à, tenir à",
+      "focus": "Verbos que cambian con la preposición",
+      "intro": "Tenir à (importar mucho), tenir de (parecerse a). Penser à (pensar en), penser de (opinar). Manquer à (echar de menos), manquer de (carecer). Se rendre à (ir), se rendre compte de (darse cuenta). Jouer à un juego, jouer de un instrumento. Con à + persona de penser, tenir: à lui, no lui.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Je tiens beaucoup ___ cette montre.",
+          "options": [
+            "-",
+            "de",
+            "en",
+            "à"
+          ],
+          "answer": "à",
+          "tr": "Le tengo mucho cariño a este reloj."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu me ___.",
+          "options": [
+            "manque",
+            "manques à",
+            "me manques",
+            "manques"
+          ],
+          "answer": "manques",
+          "tr": "Te echo de menos.",
+          "explain": "El que falta es el sujeto: tu me manques."
+        },
+        {
+          "type": "gap",
+          "sentence": "Qu'est-ce que tu penses ___ sa proposition ?",
+          "options": [
+            "à",
+            "sur",
+            "en",
+            "de"
+          ],
+          "answer": "de",
+          "tr": "¿Qué opinas de su propuesta?"
+        },
+        {
+          "type": "gap",
+          "sentence": "Ce texte manque ___ clarté.",
+          "options": [
+            "de",
+            "à",
+            "en",
+            "la"
+          ],
+          "answer": "de",
+          "tr": "A este texto le falta claridad."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il tient ___ sa mère : le même caractère. (se parece)",
+          "answer": "de",
+          "tr": "Ha salido a su madre: el mismo carácter."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «manquer».",
+          "source": "Je regrette l'absence de Paris.",
+          "answer": "Paris me manque.",
+          "tr": "Echo de menos París."
+        },
+        {
+          "type": "translate",
+          "prompt": "Pienso en ella a menudo.",
+          "answer": "Je pense souvent à elle."
+        },
+        {
+          "type": "listen",
+          "answer": "Je ne m'étais pas rendu compte de l'heure.",
+          "tr": "No me había dado cuenta de la hora."
+        },
+        {
+          "type": "listen",
+          "answer": "Tu me manques.",
+          "tr": "Te echo de menos."
+        },
+        {
+          "type": "listen",
+          "answer": "Ce texte manque de clarté.",
+          "tr": "A este texto le falta claridad."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Quand tu auras fini",
+      "focus": "Futuro anterior",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Être o avoir en futuro + participio: j'aurai fini, elle sera partie. Expresa algo acabado antes de otro momento futuro: quand tu auras fini, appelle-moi. En español usamos subjuntivo; el francés, futuro. También suposición: il aura manqué son train = habrá perdido el tren.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Dès que j'___ des nouvelles, je t'écrirai.",
+          "options": [
+            "aie",
+            "aurai eu",
+            "aurais",
+            "avais"
+          ],
+          "answer": "aurai eu",
+          "tr": "En cuanto tenga noticias, te escribiré."
+        },
+        {
+          "type": "gap",
+          "sentence": "Quand vous ___, vous éteindrez la lumière.",
+          "options": [
+            "soyez partis",
+            "partiez",
+            "êtes partis",
+            "serez partis"
+          ],
+          "answer": "serez partis",
+          "tr": "Cuando os hayáis ido, apagaréis la luz.",
+          "explain": "Aquí el francés no usa subjuntivo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il n'est pas là ? Il ___ son bus.",
+          "options": [
+            "avait raté",
+            "ratera",
+            "rate",
+            "aura raté"
+          ],
+          "answer": "aura raté",
+          "tr": "¿No está? Habrá perdido el autobús."
+        },
+        {
+          "type": "gap",
+          "sentence": "Une fois que tu ___ le livre, prête-le-moi. (lire)",
+          "answer": "auras lu",
+          "tr": "Una vez que hayas leído el libro, préstamelo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle ___ avant midi, c'est sûr. (arriver)",
+          "answer": "sera arrivée",
+          "tr": "Habrá llegado antes de mediodía, seguro."
+        },
+        {
+          "type": "order",
+          "answer": "Dans un mois nous aurons terminé les travaux",
+          "tr": "Dentro de un mes habremos terminado las obras."
+        },
+        {
+          "type": "translate",
+          "prompt": "En cuanto termines, llámame.",
+          "answer": "Dès que tu auras fini, appelle-moi.",
+          "accept": [
+            "Dès que tu auras terminé, appelle-moi.",
+            "Appelle-moi dès que tu auras fini.",
+            "Appelle-moi dès que tu auras terminé."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "D'ici là, tout le monde aura oublié.",
+          "tr": "Para entonces, todo el mundo lo habrá olvidado."
+        },
+        {
+          "type": "order",
+          "answer": "Une fois que tu auras lu le livre, prête-le-moi",
+          "tr": "Una vez que hayas leído el libro, préstamelo."
+        },
+        {
+          "type": "listen",
+          "answer": "Il n'est pas là ? Il aura raté son bus.",
+          "tr": "¿No está? Habrá perdido el autobús."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Un ancien ami",
+      "focus": "El lugar del adjetivo",
+      "tags": [
+        "description"
+      ],
+      "intro": "Algunos adjetivos cambian de sentido: un ancien hôtel (antiguo, que ya no lo es), un hôtel ancien (viejo). Un grand homme (importante), un homme grand (alto). Mon propre lit (mío), un lit propre (limpio). Un pauvre homme (desgraciado), un homme pauvre (sin dinero). La dernière semaine (final), la semaine dernière (pasada).",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "C'est un ___ : aujourd'hui, c'est un musée.",
+          "options": [
+            "couvent ancien",
+            "ancien couvent",
+            "couvent antique",
+            "vieux d'un couvent"
+          ],
+          "answer": "ancien couvent",
+          "tr": "Es un antiguo convento: hoy es un museo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il a perdu sa femme et son travail, le ___ !",
+          "options": [
+            "homme seul",
+            "propre homme",
+            "pauvre homme",
+            "homme pauvre"
+          ],
+          "answer": "pauvre homme",
+          "tr": "Ha perdido a su mujer y el trabajo, ¡pobre hombre!"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Mes propres mains» significa…",
+          "options": [
+            "las manos lavadas",
+            "mis propias manos",
+            "mis manos limpias",
+            "unas manos ajenas"
+          ],
+          "answer": "mis propias manos"
+        },
+        {
+          "type": "choice",
+          "prompt": "«La semaine dernière» es…",
+          "options": [
+            "la semana final",
+            "la próxima semana",
+            "la última semana de una serie",
+            "la semana pasada"
+          ],
+          "answer": "la semana pasada"
+        },
+        {
+          "type": "gap",
+          "sentence": "Je l'ai vu de mes ___.",
+          "options": [
+            "propres yeux",
+            "yeux mêmes",
+            "propre œil",
+            "yeux propres"
+          ],
+          "answer": "propres yeux",
+          "tr": "Lo vi con mis propios ojos."
+        },
+        {
+          "type": "gap",
+          "sentence": "Napoléon fut un ___ homme, pas un homme grand.",
+          "answer": "grand",
+          "tr": "Napoleón fue un gran hombre, no un hombre alto."
+        },
+        {
+          "type": "translate",
+          "prompt": "Es una antigua alumna mía.",
+          "answer": "C'est une de mes anciennes élèves.",
+          "accept": [
+            "C'est une ancienne élève à moi.",
+            "C'est mon ancienne élève."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "C'est la seule solution possible.",
+          "tr": "Es la única solución posible."
+        },
+        {
+          "type": "listen",
+          "answer": "C'est un ancien couvent : aujourd'hui, c'est un musée.",
+          "tr": "Es un antiguo convento: hoy es un museo."
+        },
+        {
+          "type": "order",
+          "answer": "Napoléon fut un grand homme, pas un homme grand",
+          "tr": "Napoleón fue un gran hombre, no un hombre alto."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Encore faut-il…",
+      "focus": "Inversión tras ciertos adverbios",
+      "tags": [
+        "registre"
+      ],
+      "intro": "En registro cuidado, algunos adverbios al principio provocan inversión: sans doute viendra-t-il, peut-être a-t-elle raison, aussi (así que) avons-nous refusé, à peine était-il parti que…, encore faut-il le prouver. En la lengua corriente: peut-être qu'elle a raison.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Peut-être ___ raison.",
+          "options": [
+            "a elle",
+            "a-t-elle",
+            "elle a",
+            "qu'a-t-elle"
+          ],
+          "answer": "a-t-elle",
+          "tr": "Quizá tenga razón."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les preuves manquent, ___ le dossier a-t-il été classé.",
+          "options": [
+            "alors",
+            "aussi",
+            "car",
+            "donc"
+          ],
+          "answer": "aussi",
+          "tr": "Faltan pruebas, por lo que el expediente se ha archivado.",
+          "explain": "Aussi con inversión = por eso."
+        },
+        {
+          "type": "gap",
+          "sentence": "À peine était-il entré ___ le téléphone sonna.",
+          "options": [
+            "que",
+            "quand que",
+            "et",
+            "lorsque"
+          ],
+          "answer": "que",
+          "tr": "Apenas había entrado cuando sonó el teléfono."
+        },
+        {
+          "type": "gap",
+          "sentence": "L'idée est bonne ; encore ___-il la financer. (falloir)",
+          "answer": "faut",
+          "tr": "La idea es buena; pero hay que financiarla."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro cuidado.",
+          "source": "Peut-être qu'il viendra.",
+          "answer": "Peut-être viendra-t-il.",
+          "tr": "Quizá venga."
+        },
+        {
+          "type": "order",
+          "answer": "Sans doute avez-vous déjà entendu cette histoire",
+          "tr": "Seguramente ya ha oído esta historia."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente, con «sans doute que».",
+          "source": "Sans doute a-t-il oublié.",
+          "answer": "Sans doute qu'il a oublié.",
+          "tr": "Seguramente se ha olvidado."
+        },
+        {
+          "type": "listen",
+          "answer": "Aussi avons-nous décidé de renoncer.",
+          "tr": "Por eso hemos decidido renunciar."
+        },
+        {
+          "type": "order",
+          "answer": "À peine était-il entré que le téléphone sonna",
+          "tr": "Apenas había entrado cuando sonó el teléfono."
+        },
+        {
+          "type": "listen",
+          "answer": "Peut-être a-t-elle raison.",
+          "tr": "Quizá tenga razón."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Le procès des vendangeurs",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "À quoi le prestataire est-il condamné ?",
+          "options": [
+            "À la fermeture de son entreprise",
+            "À deux ans de prison ferme",
+            "À une simple amende",
+            "À deux ans de prison, dont un avec sursis"
+          ],
+          "answer": "À deux ans de prison, dont un avec sursis"
+        },
+        {
+          "type": "choice",
+          "prompt": "Où logeait-il les vendangeurs ?",
+          "options": [
+            "Dans un petit hôtel",
+            "Chez des habitants",
+            "Dans un ancien garage",
+            "Dans les caves du village"
+          ],
+          "answer": "Dans un ancien garage"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que va faire la défense ?",
+          "options": [
+            "Payer la prime promise",
+            "Accepter le jugement",
+            "Faire appel",
+            "Porter plainte contre les témoins"
+          ],
+          "answer": "Faire appel"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que laisse entendre l'avocate des plaignants ?",
+          "options": [
+            "Que les témoins ont menti",
+            "Que le juge s'est trompé",
+            "Que les grandes maisons ont préféré ne rien savoir",
+            "Que les grandes maisons étaient innocentes"
+          ],
+          "answer": "Que les grandes maisons ont préféré ne rien savoir"
+        },
+        {
+          "type": "gap",
+          "sentence": "Sans doute ___-elles tout. (ignorer, imparfait)",
+          "answer": "ignoraient",
+          "tr": "Seguramente lo ignoraban todo."
+        },
+        {
+          "type": "choice",
+          "prompt": "« Encore faudrait-il qu'elles aient posé la question » veut dire que…",
+          "options": [
+            "elles ne l'ont sans doute pas posée",
+            "il est trop tôt pour la poser",
+            "elles l'ont posée plusieurs fois",
+            "elles la poseront de nouveau"
+          ],
+          "answer": "elles ne l'ont sans doute pas posée"
+        }
+      ],
+      "passage": "Le tribunal de Châlons a condamné hier un prestataire viticole à deux ans de prison, dont un avec sursis. Il logeait cinquante-sept vendangeurs dans un ancien garage, sans eau chaude ni lits propres. « On nous avait promis une prime ; nous n'avons même pas été payés », a déclaré l'un des témoins, venu du Mali. La défense, qui invoquait une « désorganisation passagère », fera appel. Les grandes maisons de champagne, elles, ne figuraient pas parmi les prévenus : sans doute ignoraient-elles tout, a ironisé l'avocate des plaignants. Encore faudrait-il qu'elles aient posé la question."
+    }
+  ]
+}

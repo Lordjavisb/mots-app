@@ -609,7 +609,7 @@ async function showGames() {
     const qt = (PRACTICE_TOPICS[lang] || []).filter(t => GM_QUICK.includes(t.id));
     if (qt.length) quick = `<p class="gm-lab gm-lab-q">Ejercicios rápidos</p><div class="gm-quick">${qt.map(t => `<button type="button" class="gm-q" data-gm-quick="${t.id}"><b>${esc(t.name)}</b><small>${esc(t.desc.split(' / ')[0])}</small></button>`).join('')}</div>`;
   }
-  box.innerHTML = `${pick}${note}${themeRow}${daily}<ul class="gm-grid">${list}</ul>${quick}`;
+  box.innerHTML = `${escHead('marche', ui().study.games, 'Vocabulario')}${pick}${note}${themeRow}${daily}<ul class="gm-grid">${list}</ul>${quick}`;
 }
 /* ---------- Temas de vocabulario: los del nivel y los básicos (de basicos.js) ---------- */
 /* Nombres de los temas básicos en francés, como los de los niveles */

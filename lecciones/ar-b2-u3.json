@@ -1,0 +1,871 @@
+{
+  "id": "ar-b2-u3",
+  "lang": "ar",
+  "level": "B2",
+  "title": "Trabajo, leyes y precisión",
+  "description": "Léxico laboral y judicial, preposiciones y matices del verbo.",
+  "region": "Casablanca",
+  "theme": "cote",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "El mundo laboral",
+      "focus": "Conflictos y condiciones",
+      "tags": [
+        "jumla-ismiyya"
+      ],
+      "intro": "إِضْرابٌ (huelga), نِقابَةٌ (sindicato), البِطالَةُ (el paro), فَصَلَ مِنَ العَمَلِ (despedir), إِجازَةٌ (vacaciones, permiso), إِجازَةٌ مَرَضِيَّةٌ (baja médica), ساعاتٌ إِضافِيَّةٌ (horas extra), مُفاوَضاتٌ (negociaciones), زِيادَةُ الأُجورِ (subida salarial).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "إِضْرابٌ",
+              "huelga"
+            ],
+            [
+              "نِقابَةٌ",
+              "sindicato"
+            ],
+            [
+              "البِطالَةُ",
+              "el paro"
+            ],
+            [
+              "مُفاوَضاتٌ",
+              "negociaciones"
+            ],
+            [
+              "إِجازَةٌ",
+              "vacaciones"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ المَصْنَعُ مِئَةً وَعِشْرينَ عامِلًا.",
+          "options": [
+            "فَصَلَ",
+            "فاوَضَ",
+            "اِسْتَقالَ",
+            "أَضْرَبَ"
+          ],
+          "answer": "فَصَلَ",
+          "tr": "La fábrica despidió a ciento veinte trabajadores."
+        },
+        {
+          "type": "gap",
+          "sentence": "أَعْلَنَتِ النِّقاباتُ ___ لِمُدَّةِ يَوْمَيْنِ.",
+          "options": [
+            "إِجازَةً",
+            "إِضْرابًا",
+            "راتِبًا",
+            "بِطالَةً"
+          ],
+          "answer": "إِضْرابًا",
+          "tr": "Los sindicatos convocaron una huelga de dos días."
+        },
+        {
+          "type": "gap",
+          "sentence": "يُطالِبُ العُمّالُ ___ الأُجورِ.",
+          "options": [
+            "عَلى زِيادَةِ",
+            "بِزِيادَةِ",
+            "زِيادَةَ",
+            "مِنْ زِيادَةِ"
+          ],
+          "answer": "بِزِيادَةِ",
+          "tr": "Los trabajadores reclaman una subida de los salarios.",
+          "explain": "طالَبَ بِـ."
+        },
+        {
+          "type": "choice",
+          "prompt": "Alguien está enfermo y no va a trabajar. Está en…",
+          "options": [
+            "مُفاوَضاتٍ",
+            "إِجازَةٍ مَرَضِيَّةٍ",
+            "إِضْرابٍ",
+            "بِطالَةٍ"
+          ],
+          "answer": "إِجازَةٍ مَرَضِيَّةٍ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "وَصَلَتِ المُفاوَضاتُ إِلى طَريقٍ مَسْدودٍ.",
+          "options": [
+            "Las negociaciones han terminado con acuerdo.",
+            "Las negociaciones empiezan hoy.",
+            "Los negociadores han cortado la carretera.",
+            "Las negociaciones han llegado a un punto muerto."
+          ],
+          "answer": "Las negociaciones han llegado a un punto muerto."
+        },
+        {
+          "type": "order",
+          "answer": "يَجِبُ أَنْ تُدْفَعَ السّاعاتُ الإِضافِيَّةُ كامِلَةً",
+          "tr": "Las horas extra deben pagarse íntegras."
+        },
+        {
+          "type": "listen",
+          "answer": "اِرْتَفَعَتْ نِسْبَةُ البِطالَةِ",
+          "options": [
+            "اِنْخَفَضَتْ نِسْبَةُ البِطالَةِ",
+            "اِنْتَهى الإِضْرابُ",
+            "اِرْتَفَعَتِ الأُجورُ",
+            "اِرْتَفَعَتْ نِسْبَةُ البِطالَةِ"
+          ],
+          "tr": "Ha subido la tasa de paro."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «sindicato»?",
+          "options": [
+            "إِجازَةٌ",
+            "نِقابَةٌ",
+            "البِطالَةُ",
+            "مُفاوَضاتٌ"
+          ],
+          "answer": "نِقابَةٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «el paro»?",
+          "options": [
+            "مُفاوَضاتٌ",
+            "إِجازَةٌ",
+            "إِضْرابٌ",
+            "البِطالَةُ"
+          ],
+          "answer": "البِطالَةُ"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Ante el juez",
+      "focus": "Vocabulario judicial",
+      "tags": [
+        "sahafa"
+      ],
+      "intro": "مَحْكَمَةٌ (tribunal), قاضٍ (juez), شاهِدٌ (testigo), مُتَّهَمٌ (acusado), دَليلٌ (prueba), حُكْمٌ (sentencia), بَراءَةٌ (inocencia, absolución). رَفَعَ دَعْوى ضِدَّ (demandar a), حُكِمَ عَلَيْهِ بِـ (fue condenado a), اِسْتَأْنَفَ (recurrir).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "مَحْكَمَةٌ",
+              "tribunal"
+            ],
+            [
+              "شاهِدٌ",
+              "testigo"
+            ],
+            [
+              "مُتَّهَمٌ",
+              "acusado"
+            ],
+            [
+              "دَليلٌ",
+              "prueba"
+            ],
+            [
+              "حُكْمٌ",
+              "sentencia"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "رَفَعَتْ دَعْوى ___ مُديرِها السّابِقِ.",
+          "options": [
+            "إِلى",
+            "مِنْ",
+            "ضِدَّ",
+            "بِـ"
+          ],
+          "answer": "ضِدَّ",
+          "tr": "Demandó a su antiguo jefe."
+        },
+        {
+          "type": "gap",
+          "sentence": "حُكِمَ ___ بِالسَّجْنِ سَنَتَيْنِ.",
+          "options": [
+            "إِلَيْهِ",
+            "لَهُ",
+            "مِنْهُ",
+            "عَلَيْهِ"
+          ],
+          "answer": "عَلَيْهِ",
+          "tr": "Fue condenado a dos años de cárcel.",
+          "explain": "حُكِمَ عَلى… بِـ…"
+        },
+        {
+          "type": "gap",
+          "sentence": "لا يوجَدُ ___ كافٍ ضِدَّ المُتَّهَمِ.",
+          "options": [
+            "قاضٍ",
+            "دَليلٌ",
+            "شاهِدَةٌ",
+            "حُكْمٌ"
+          ],
+          "answer": "دَليلٌ",
+          "tr": "No hay pruebas suficientes contra el acusado."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué hace quien «يَسْتَأْنِفُ الحُكْمَ»?",
+          "options": [
+            "Lee la sentencia",
+            "Acepta la sentencia",
+            "Recurre la sentencia",
+            "Dicta la sentencia"
+          ],
+          "answer": "Recurre la sentencia"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "أَنْكَرَ المُتَّهَمُ التُّهْمَةَ.",
+          "options": [
+            "El acusado negó el cargo.",
+            "El testigo reconoció al acusado.",
+            "El acusado confesó.",
+            "El juez acusó al testigo."
+          ],
+          "answer": "El acusado negó el cargo."
+        },
+        {
+          "type": "order",
+          "answer": "لَمْ يَتَعَرَّفِ الشّاهِدُ عَلى المُتَّهَمِ",
+          "tr": "El testigo no reconoció al acusado."
+        },
+        {
+          "type": "listen",
+          "answer": "حَكَمَتِ المَحْكَمَةُ بِالبَراءَةِ",
+          "options": [
+            "بَدَأَتِ المَحْكَمَةُ",
+            "حَكَمَتِ المَحْكَمَةُ بِالبَراءَةِ",
+            "حَكَمَتِ المَحْكَمَةُ بِالسَّجْنِ",
+            "أُجِّلَتِ المَحْكَمَةُ"
+          ],
+          "tr": "El tribunal dictó la absolución."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «testigo»?",
+          "options": [
+            "شاهِدٌ",
+            "مُتَّهَمٌ",
+            "مَحْكَمَةٌ",
+            "دَليلٌ"
+          ],
+          "answer": "شاهِدٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «tribunal»?",
+          "options": [
+            "دَليلٌ",
+            "شاهِدٌ",
+            "مَحْكَمَةٌ",
+            "مُتَّهَمٌ"
+          ],
+          "answer": "مَحْكَمَةٌ"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Verbos con preposición",
+      "focus": "La preposición cambia el sentido",
+      "tags": [
+        "huruf-jarr"
+      ],
+      "intro": "رَغِبَ في (desear), رَغِبَ عَنْ (rechazar). نَظَرَ إِلى (mirar), نَظَرَ في (examinar un asunto). اِعْتَمَدَ عَلى (depender de), اِهْتَمَّ بِـ (interesarse por), اِشْتاقَ إِلى (echar de menos), اِعْتَذَرَ عَنْ (disculparse por), قامَ بِـ (llevar a cabo).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "اِعْتَمَدَ عَلى",
+              "depender de"
+            ],
+            [
+              "اِهْتَمَّ بِـ",
+              "interesarse por"
+            ],
+            [
+              "اِشْتاقَ إِلى",
+              "echar de menos"
+            ],
+            [
+              "اِعْتَذَرَ عَنْ",
+              "disculparse por"
+            ],
+            [
+              "قامَ بِـ",
+              "llevar a cabo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "أَشْتاقُ ___ مَدينَتي.",
+          "options": [
+            "بِـ",
+            "عَنْ",
+            "إِلى",
+            "في"
+          ],
+          "answer": "إِلى",
+          "tr": "Echo de menos mi ciudad."
+        },
+        {
+          "type": "gap",
+          "sentence": "تَعْتَمِدُ المَدينَةُ ___ الميناءِ.",
+          "options": [
+            "عَلى",
+            "عَنْ",
+            "في",
+            "إِلى"
+          ],
+          "answer": "عَلى",
+          "tr": "La ciudad depende del puerto."
+        },
+        {
+          "type": "gap",
+          "sentence": "نَعْتَذِرُ ___ التَّأْخيرِ.",
+          "options": [
+            "إِلى",
+            "عَلى",
+            "بِـ",
+            "عَنِ"
+          ],
+          "answer": "عَنِ",
+          "tr": "Pedimos disculpas por el retraso."
+        },
+        {
+          "type": "gap",
+          "sentence": "قامَتِ الشُّرْطَةُ ___ التَّحْقيقِ.",
+          "options": [
+            "عَنْ",
+            "في",
+            "بِـ",
+            "إِلى"
+          ],
+          "answer": "بِـ",
+          "tr": "La policía llevó a cabo la investigación."
+        },
+        {
+          "type": "choice",
+          "prompt": "«نَظَرَتِ المَحْكَمَةُ في القَضِيَّةِ» significa que el tribunal…",
+          "options": [
+            "rechazó el caso",
+            "cerró el caso",
+            "examinó el caso",
+            "miró hacia el edificio"
+          ],
+          "answer": "examinó el caso"
+        },
+        {
+          "type": "order",
+          "answer": "لا تَهْتَمُّ أُخْتي بِالسِّياسَةِ أَبَدًا",
+          "tr": "A mi hermana no le interesa nada la política."
+        },
+        {
+          "type": "listen",
+          "answer": "أَشْتاقُ إِلَيْكَ",
+          "options": [
+            "أَهْتَمُّ بِكَ",
+            "أَعْتَذِرُ إِلَيْكَ",
+            "أَشْتاقُ إِلَيْكَ",
+            "أَعْتَمِدُ عَلَيْكَ"
+          ],
+          "tr": "Te echo de menos."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «interesarse por»?",
+          "options": [
+            "اِهْتَمَّ بِـ",
+            "اِشْتاقَ إِلى",
+            "اِعْتَمَدَ عَلى",
+            "قامَ بِـ"
+          ],
+          "answer": "اِهْتَمَّ بِـ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «depender de»?",
+          "options": [
+            "اِعْتَذَرَ عَنْ",
+            "اِعْتَمَدَ عَلى",
+            "اِشْتاقَ إِلى",
+            "اِهْتَمَّ بِـ"
+          ],
+          "answer": "اِعْتَمَدَ عَلى"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Ya, quizá, solía",
+      "focus": "قَدْ y el tiempo",
+      "tags": [
+        "kana-mudari3"
+      ],
+      "intro": "قَدْ + pasado confirma: قَدْ وَصَلَ (ya ha llegado). قَدْ + presente = quizá: قَدْ يَصِلُ. كانَ قَدْ + pasado = había…: كانَ قَدْ وَصَلَ. سَيَكونُ قَدْ + pasado = habrá…. Una misma partícula, dos sentidos según el verbo que la sigue.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "عِنْدَما وَصَلْنا، ___ خَرَجَ.",
+          "options": [
+            "سَوْفَ",
+            "قَدْ يَكونُ",
+            "كانَ قَدْ",
+            "لَنْ"
+          ],
+          "answer": "كانَ قَدْ",
+          "tr": "Cuando llegamos, había salido."
+        },
+        {
+          "type": "gap",
+          "sentence": "قَدْ ___ المَطَرُ غَدًا.",
+          "options": [
+            "نُزولُ",
+            "نَزَلَ",
+            "يَنْزِلُ",
+            "يَنْزِلَ"
+          ],
+          "answer": "يَنْزِلُ",
+          "tr": "Quizá llueva mañana.",
+          "explain": "قَدْ + presente: posibilidad."
+        },
+        {
+          "type": "choice",
+          "prompt": "«قَدْ وَصَلَ القِطارُ» significa…",
+          "options": [
+            "El tren llegará.",
+            "Quizá llegue el tren.",
+            "El tren ya ha llegado.",
+            "El tren no ha llegado."
+          ],
+          "answer": "El tren ya ha llegado."
+        },
+        {
+          "type": "choice",
+          "prompt": "«قَدْ يَصِلُ القِطارُ» significa…",
+          "options": [
+            "El tren ya ha llegado.",
+            "El tren llegaba.",
+            "Quizá llegue el tren.",
+            "El tren acaba de salir."
+          ],
+          "answer": "Quizá llegue el tren."
+        },
+        {
+          "type": "gap",
+          "sentence": "غَدًا ___ أَنْهَيْتُ التَّقْريرَ.",
+          "options": [
+            "قَدْ",
+            "لَمْ",
+            "كُنْتُ قَدْ",
+            "سَأَكونُ قَدْ"
+          ],
+          "answer": "سَأَكونُ قَدْ",
+          "tr": "Mañana habré terminado el informe."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "قَدْ ذَهَبَ",
+              "ya se ha ido"
+            ],
+            [
+              "قَدْ يَذْهَبُ",
+              "quizá vaya"
+            ],
+            [
+              "كانَ قَدْ ذَهَبَ",
+              "se había ido"
+            ],
+            [
+              "كانَ يَذْهَبُ",
+              "solía ir, iba"
+            ],
+            [
+              "سَيَذْهَبُ",
+              "irá"
+            ]
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "كانَتْ قَدْ قَرَأَتِ الرِّسالَةَ قَبْلَ وُصولي",
+          "tr": "Ella había leído la carta antes de que yo llegara."
+        },
+        {
+          "type": "listen",
+          "answer": "قَدْ يَكونُ في البَيْتِ",
+          "options": [
+            "لَنْ يَكونَ في البَيْتِ",
+            "قَدْ كانَ في البَيْتِ",
+            "يَجِبُ أَنْ يَكونَ في البَيْتِ",
+            "قَدْ يَكونُ في البَيْتِ"
+          ],
+          "tr": "Puede que esté en casa."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «se había ido»?",
+          "options": [
+            "كانَ يَذْهَبُ",
+            "قَدْ ذَهَبَ",
+            "سَيَذْهَبُ",
+            "كانَ قَدْ ذَهَبَ"
+          ],
+          "answer": "كانَ قَدْ ذَهَبَ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «quizá vaya»?",
+          "options": [
+            "كانَ قَدْ ذَهَبَ",
+            "سَيَذْهَبُ",
+            "قَدْ يَذْهَبُ",
+            "كانَ يَذْهَبُ"
+          ],
+          "answer": "قَدْ يَذْهَبُ"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Uno de, el mismo, el otro",
+      "focus": "نَفْس, أَحَد, آخَر",
+      "tags": [
+        "jumla-ismiyya"
+      ],
+      "intro": "نَفْسُ + nombre = el mismo: في نَفْسِ اليَوْمِ; detrás refuerza: المُديرُ نَفْسُهُ (el director en persona). أَحَدُ, إِحْدى + plural = uno, una de. آخَرُ, أُخْرى = otro, otra; آخِرُ, con kasra, = último. الآخَرونَ = los demás.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "آخَرُ",
+              "otro"
+            ],
+            [
+              "آخِرُ",
+              "último"
+            ],
+            [
+              "أُخْرى",
+              "otra"
+            ],
+            [
+              "أَحَدُ",
+              "uno de"
+            ],
+            [
+              "إِحْدى",
+              "una de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "قالَ لي ___ الجيرانِ إِنَّهُ سَمِعَ صَوْتًا.",
+          "options": [
+            "أَحَدُ",
+            "إِحْدى",
+            "نَفْسُ",
+            "آخَرُ"
+          ],
+          "answer": "أَحَدُ",
+          "tr": "Uno de los vecinos me dijo que había oído un ruido."
+        },
+        {
+          "type": "gap",
+          "sentence": "وَصَلَتْ ___ المُوَظَّفاتِ مُتَأَخِّرَةً.",
+          "options": [
+            "واحِدٌ",
+            "أَحَدُ",
+            "أُخْرى",
+            "إِحْدى"
+          ],
+          "answer": "إِحْدى",
+          "tr": "Una de las empleadas llegó tarde."
+        },
+        {
+          "type": "gap",
+          "sentence": "أُريدُ غُرْفَةً ___.",
+          "options": [
+            "آخِرَ",
+            "إِحْدى",
+            "آخَرَ",
+            "أُخْرى"
+          ],
+          "answer": "أُخْرى",
+          "tr": "Quiero otra habitación.",
+          "explain": "غُرْفَة es femenino."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa «المُديرُ نَفْسُهُ»?",
+          "options": [
+            "el último director",
+            "el mismo director de siempre",
+            "otro director",
+            "el director en persona"
+          ],
+          "answer": "el director en persona"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál significa «el último día»?",
+          "options": [
+            "يَوْمٌ آخَرُ",
+            "أَحَدُ الأَيّامِ",
+            "آخِرُ يَوْمٍ",
+            "نَفْسُ اليَوْمِ"
+          ],
+          "answer": "آخِرُ يَوْمٍ"
+        },
+        {
+          "type": "order",
+          "answer": "وَقَعَ الحادِثُ في نَفْسِ الشّارِعِ",
+          "tr": "El accidente ocurrió en la misma calle."
+        },
+        {
+          "type": "listen",
+          "answer": "في يَوْمٍ آخَرَ",
+          "options": [
+            "في أَحَدِ الأَيّامِ",
+            "في آخِرِ يَوْمٍ",
+            "في يَوْمٍ آخَرَ",
+            "في نَفْسِ اليَوْمِ"
+          ],
+          "tr": "otro día"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «una de»?",
+          "options": [
+            "آخِرُ",
+            "أُخْرى",
+            "إِحْدى",
+            "آخَرُ"
+          ],
+          "answer": "إِحْدى"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «uno de»?",
+          "options": [
+            "إِحْدى",
+            "آخِرُ",
+            "أَحَدُ",
+            "أُخْرى"
+          ],
+          "answer": "أَحَدُ"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "El hombre cuyo hijo…",
+      "focus": "Relativos con pronombre de retorno",
+      "tags": [
+        "mawsul"
+      ],
+      "intro": "La frase de relativo retoma el nombre con un pronombre: الرَّجُلُ الَّذي قابَلْتُهُ (el hombre al que conocí), البَيْتُ الَّذي أَسْكُنُ فيهِ (la casa en la que vivo), المَرْأَةُ الَّتي ابْنُها طَبيبٌ (la mujer cuyo hijo es médico). Si el nombre es indefinido, no hay الَّذي: رَجُلٌ يَعْرِفُني.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "هذا هُوَ المُحامي الَّذي ___ أَمْسِ.",
+          "options": [
+            "قابَلَني إِلَيْهِ",
+            "قابَلْتُ لَهُ",
+            "قابَلْتُها",
+            "قابَلْتُهُ"
+          ],
+          "answer": "قابَلْتُهُ",
+          "tr": "Este es el abogado al que conocí ayer."
+        },
+        {
+          "type": "gap",
+          "sentence": "البَيْتُ الَّذي أَسْكُنُ ___ قَديمٌ.",
+          "options": [
+            "فيهِ",
+            "في",
+            "لَهُ",
+            "فيها"
+          ],
+          "answer": "فيهِ",
+          "tr": "La casa en la que vivo es antigua."
+        },
+        {
+          "type": "gap",
+          "sentence": "أَعْرِفُ امْرَأَةً ___ خَمْسَ لُغاتٍ.",
+          "options": [
+            "مُتَكَلِّمُ",
+            "الَّذي يَتَكَلَّمُ",
+            "الَّتي تَتَكَلَّمُ",
+            "تَتَكَلَّمُ"
+          ],
+          "answer": "تَتَكَلَّمُ",
+          "tr": "Conozco a una mujer que habla cinco idiomas.",
+          "explain": "Nombre indefinido: sin الَّتي."
+        },
+        {
+          "type": "gap",
+          "sentence": "الشَّرِكَةُ الَّتي أَعْمَلُ ___ كَبيرَةٌ.",
+          "options": [
+            "لَهُ",
+            "لَها",
+            "عَنْ",
+            "مَعَهُ"
+          ],
+          "answer": "لَها",
+          "tr": "La empresa para la que trabajo es grande."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "التَقَيْتُ بِرَجُلٍ ابْنُهُ قاضٍ.",
+          "options": [
+            "Conocí a un hombre cuyo hijo es juez.",
+            "Conocí a un juez y a su hijo.",
+            "El hijo del juez me conoció.",
+            "Conocí al hijo de un juez."
+          ],
+          "answer": "Conocí a un hombre cuyo hijo es juez."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué falta en «الكِتابُ الَّذي قَرَأْتُ» para que esté completa en estilo cuidado?",
+          "options": [
+            "El artículo",
+            "El pronombre: قَرَأْتُهُ",
+            "La palabra «هُوَ»",
+            "Otro verbo"
+          ],
+          "answer": "El pronombre: قَرَأْتُهُ"
+        },
+        {
+          "type": "order",
+          "answer": "القَضِيَّةُ الَّتي نَتَحَدَّثُ عَنْها مُعَقَّدَةٌ",
+          "tr": "El caso del que hablamos es complicado."
+        },
+        {
+          "type": "listen",
+          "answer": "الرَّجُلُ الَّذي سَأَلْتُهُ",
+          "options": [
+            "الرَّجُلُ الَّذي سَأَلَني",
+            "المَرْأَةُ الَّتي سَأَلْتُها",
+            "الرَّجُلُ الَّذي سَأَلَهُ",
+            "الرَّجُلُ الَّذي سَأَلْتُهُ"
+          ],
+          "tr": "el hombre al que pregunté"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: la fábrica de sardinas",
+      "focus": "Lectura y comprensión",
+      "intro": "Un juicio en Casablanca. Palabras nuevas: تعليب السردين (el enlatado de sardinas), مكافأة (una prima), المدعيات (las demandantes), سوء تنظيم (mala organización). Este texto va sin vocales, como un periódico. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "بماذا حكمت المحكمة على صاحب المصنع؟",
+          "options": [
+            "بالسجن سنتين",
+            "بالبراءة",
+            "بدفع غرامة"
+          ],
+          "answer": "بالسجن سنتين",
+          "tr": "¿A qué condenó el tribunal al dueño de la fábrica?"
+        },
+        {
+          "type": "choice",
+          "prompt": "أين كانت العاملات ينمن؟",
+          "options": [
+            "في مخزن قديم",
+            "في بيوتهن",
+            "في فندق"
+          ],
+          "answer": "في مخزن قديم",
+          "tr": "¿Dónde dormían las trabajadoras?"
+        },
+        {
+          "type": "choice",
+          "prompt": "ماذا سيفعل محامي المتهم؟",
+          "options": [
+            "سيقبل الحكم",
+            "سيستأنف الحكم",
+            "سيدفع المكافأة"
+          ],
+          "answer": "سيستأنف الحكم",
+          "tr": "¿Qué hará el abogado del acusado?"
+        },
+        {
+          "type": "choice",
+          "prompt": "ما رأي محامية المدعيات في الشركات الكبيرة؟",
+          "options": [
+            "تقول إنها دفعت الأجور",
+            "تظن أنها بريئة",
+            "لا تصدق أنها لم تلاحظ شيئا"
+          ],
+          "answer": "لا تصدق أنها لم تلاحظ شيئا",
+          "tr": "¿Qué piensa la abogada de las demandantes de las grandes empresas?"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «una de».",
+          "answer": "إحدى"
+        },
+        {
+          "type": "choice",
+          "prompt": "بماذا كانوا قد وعدوا العاملات؟",
+          "options": [
+            "بإجازة",
+            "بمكافأة",
+            "ببيت جديد"
+          ],
+          "answer": "بمكافأة",
+          "tr": "¿Qué les habían prometido a las trabajadoras?"
+        }
+      ],
+      "lines": [
+        [
+          "حكمت محكمة في الدار البيضاء أمس على صاحب مصنع لتعليب السردين بالسجن سنتين.",
+          ""
+        ],
+        [
+          "كانت خمسون عاملة ينمن في مخزن قديم لا ماء ساخنا فيه.",
+          ""
+        ],
+        [
+          "قالت إحدى الشاهدات: «كانوا قد وعدونا بمكافأة، لكنهم لم يدفعوا لنا حتى الأجور».",
+          ""
+        ],
+        [
+          "تحدث محامي المتهم عن «سوء تنظيم بسيط»، وأعلن أنه سيستأنف الحكم.",
+          ""
+        ],
+        [
+          "أما الشركات الكبيرة التي كانت تشتري السردين من المصنع، فلم تكن بين المتهمين.",
+          ""
+        ],
+        [
+          "قالت محامية المدعيات ساخرة: «قد لا تكون هذه الشركات قد لاحظت شيئا».",
+          ""
+        ]
+      ]
+    }
+  ]
+}

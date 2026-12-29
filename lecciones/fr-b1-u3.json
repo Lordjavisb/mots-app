@@ -1,0 +1,652 @@
+{
+  "id": "fr-b1-u3",
+  "lang": "fr",
+  "level": "B1",
+  "title": "Trabajo y derechos",
+  "description": "Buscar empleo, expresar deseos y reclamar.",
+  "region": "Grenoble",
+  "theme": "montagne",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Postuler à un emploi",
+      "focus": "Currículum, carta y entrevista",
+      "intro": "Postuler à un poste, passer un entretien, être embauché. En la carta: je me permets de vous adresser ma candidature; je serais heureux de vous rencontrer. Le CDI es el contrato indefinido; le CDD, el temporal. Un stage son unas prácticas y une formation, unos estudios o un curso.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "un entretien",
+              "una entrevista"
+            ],
+            [
+              "embaucher",
+              "contratar"
+            ],
+            [
+              "un stage",
+              "unas prácticas"
+            ],
+            [
+              "un CDI",
+              "un contrato indefinido"
+            ],
+            [
+              "démissionner",
+              "dimitir"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle a passé un ___ hier et elle attend la réponse.",
+          "options": [
+            "contrat",
+            "interview",
+            "entretien",
+            "examen"
+          ],
+          "answer": "entretien",
+          "tr": "Hizo una entrevista ayer y espera la respuesta.",
+          "explain": "Entretien (d'embauche) es la de trabajo; interview, la de prensa."
+        },
+        {
+          "type": "gap",
+          "sentence": "J'ai postulé ___ un poste de graphiste.",
+          "options": [
+            "sur",
+            "pour à",
+            "en",
+            "à"
+          ],
+          "answer": "à",
+          "tr": "Me presenté a un puesto de grafista."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es la fórmula adecuada en una carta de presentación?",
+          "options": [
+            "Coucou, je cherche du boulot",
+            "Je me permets de vous adresser ma candidature",
+            "Donnez-moi ce poste",
+            "Je vous envoie mon truc"
+          ],
+          "answer": "Je me permets de vous adresser ma candidature"
+        },
+        {
+          "type": "gap",
+          "sentence": "Après son stage, l'entreprise l'a ___. (embaucher)",
+          "answer": "embauché",
+          "accept": [
+            "embauchée"
+          ],
+          "tr": "Tras las prácticas, la empresa la contrató."
+        },
+        {
+          "type": "order",
+          "answer": "Je serais heureux de vous rencontrer lors d'un entretien",
+          "tr": "Estaría encantado de conocerle en una entrevista."
+        },
+        {
+          "type": "translate",
+          "prompt": "Tiene un contrato indefinido desde marzo.",
+          "answer": "Il a un CDI depuis mars.",
+          "accept": [
+            "Elle a un CDI depuis mars.",
+            "Il est en CDI depuis mars.",
+            "Elle est en CDI depuis mars."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Pourquoi avez-vous quitté votre dernier poste ?",
+          "tr": "¿Por qué dejó su último puesto?"
+        },
+        {
+          "type": "order",
+          "answer": "Après son stage, l'entreprise l'a embauché",
+          "tr": "Tras las prácticas, la empresa la contrató."
+        },
+        {
+          "type": "listen",
+          "answer": "J'ai postulé à un poste de graphiste.",
+          "tr": "Me presenté a un puesto de grafista."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Il faut que tu saches",
+      "focus": "Formar el subjuntivo",
+      "tags": [
+        "subjonctif",
+        "subj"
+      ],
+      "intro": "Se parte de ils en presente: ils prennent, que je prenne. Terminaciones: -e, -es, -e, -ions, -iez, -ent. Irregulares: être (sois), avoir (aie), faire (fasse), aller (aille), pouvoir (puisse), savoir (sache). Se usa tras il faut que, il vaut mieux que, avant que, pour que.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Il faut que tu ___ à l'heure.",
+          "options": [
+            "soyes",
+            "es",
+            "seras",
+            "sois"
+          ],
+          "answer": "sois",
+          "tr": "Tienes que ser puntual."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il vaut mieux que nous ___ le train.",
+          "options": [
+            "prendrons",
+            "prenons",
+            "prennions",
+            "prenions"
+          ],
+          "answer": "prenions",
+          "tr": "Más vale que cojamos el tren."
+        },
+        {
+          "type": "gap",
+          "sentence": "Je parle lentement pour que tout le monde ___.",
+          "options": [
+            "compris",
+            "comprend",
+            "comprendra",
+            "comprenne"
+          ],
+          "answer": "comprenne",
+          "tr": "Hablo despacio para que todos entiendan."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il faut que je ___ la vérité. (savoir)",
+          "answer": "sache",
+          "tr": "Tengo que saber la verdad."
+        },
+        {
+          "type": "gap",
+          "sentence": "Partons avant qu'il ne ___ nuit. (faire)",
+          "answer": "fasse",
+          "tr": "Vámonos antes de que anochezca."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «il faut que».",
+          "source": "Vous devez faire une copie.",
+          "answer": "Il faut que vous fassiez une copie.",
+          "tr": "Tenéis que hacer una copia."
+        },
+        {
+          "type": "translate",
+          "prompt": "Tengo que irme. (con «il faut que»)",
+          "answer": "Il faut que je parte.",
+          "accept": [
+            "Il faut que je m'en aille."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Il faudrait qu'on en parle.",
+          "tr": "Tendríamos que hablar de ello."
+        },
+        {
+          "type": "order",
+          "answer": "Il faut que tu sois à l'heure",
+          "tr": "Tienes que ser puntual."
+        },
+        {
+          "type": "listen",
+          "answer": "Il vaut mieux que nous prenions le train.",
+          "tr": "Más vale que cojamos el tren."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Je suis contente que…",
+      "focus": "Deseos y emociones",
+      "tags": [
+        "subjonctif",
+        "subj"
+      ],
+      "intro": "Voluntad y sentimiento llevan subjuntivo si cambia el sujeto: je veux que tu viennes, je suis triste qu'il parte. Con el mismo sujeto, infinitivo: je veux venir, je suis content de partir. Atención: espérer que va con indicativo: j'espère que tu viendras.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Je suis ravie que vous ___ là.",
+          "options": [
+            "soyez",
+            "êtes",
+            "étiez",
+            "serez"
+          ],
+          "answer": "soyez",
+          "tr": "Me encanta que estéis aquí."
+        },
+        {
+          "type": "gap",
+          "sentence": "J'espère qu'il ___ beau demain.",
+          "options": [
+            "fasse",
+            "ferait",
+            "fera",
+            "faisait"
+          ],
+          "answer": "fera",
+          "tr": "Espero que mañana haga buen tiempo.",
+          "explain": "Espérer que pide indicativo, no subjuntivo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle a peur ___ son travail.",
+          "options": [
+            "de perdre",
+            "qu'elle perde",
+            "perdre",
+            "de perd"
+          ],
+          "answer": "de perdre",
+          "tr": "Tiene miedo de perder el trabajo.",
+          "explain": "Mismo sujeto: de + infinitivo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Je voudrais que tu ___ avec moi. (venir)",
+          "answer": "viennes",
+          "tr": "Me gustaría que vinieras conmigo."
+        },
+        {
+          "type": "gap",
+          "sentence": "C'est dommage que vous ne ___ pas rester. (pouvoir)",
+          "answer": "puissiez",
+          "tr": "Es una pena que no podáis quedaros."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une las dos ideas con «que».",
+          "source": "Tu pars. Je suis triste.",
+          "answer": "Je suis triste que tu partes.",
+          "tr": "Me da pena que te vayas."
+        },
+        {
+          "type": "order",
+          "answer": "Ses parents préfèrent qu'elle finisse ses études",
+          "tr": "Sus padres prefieren que termine los estudios."
+        },
+        {
+          "type": "listen",
+          "answer": "Ça m'étonne qu'elle ne réponde pas.",
+          "tr": "Me extraña que no conteste."
+        },
+        {
+          "type": "order",
+          "answer": "J'espère qu'il fera beau demain",
+          "tr": "Espero que mañana haga buen tiempo."
+        },
+        {
+          "type": "listen",
+          "answer": "Je suis ravie que vous soyez là.",
+          "tr": "Me encanta que estéis aquí."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Une loi a été votée",
+      "focus": "La voz pasiva",
+      "tags": [
+        "passif"
+      ],
+      "intro": "Être en el tiempo que toque + participio concordado: la loi est votée, a été votée, sera votée. El agente va con par. En la lengua corriente se prefiere on (on a volé mon vélo) o se + verbo (ça se mange froid).",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Le pont ___ en 1902.",
+          "options": [
+            "a été construit",
+            "est construit",
+            "a construit",
+            "s'a construit"
+          ],
+          "answer": "a été construit",
+          "tr": "El puente se construyó en 1902."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les résultats seront ___ lundi.",
+          "options": [
+            "publiées",
+            "publié",
+            "publier",
+            "publiés"
+          ],
+          "answer": "publiés",
+          "tr": "Los resultados se publicarán el lunes.",
+          "explain": "El participio concuerda con résultats."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ce plat ___ avec les doigts.",
+          "options": [
+            "s'est mangé",
+            "mange",
+            "se mange",
+            "est mangé par"
+          ],
+          "answer": "se mange",
+          "tr": "Este plato se come con los dedos."
+        },
+        {
+          "type": "gap",
+          "sentence": "La lettre a été ___ hier. (envoyer)",
+          "answer": "envoyée",
+          "tr": "La carta se envió ayer."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a pasiva.",
+          "source": "Un inconnu a trouvé le portefeuille.",
+          "answer": "Le portefeuille a été trouvé par un inconnu.",
+          "tr": "La cartera fue encontrada por un desconocido."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «on».",
+          "source": "Mon vélo a été volé.",
+          "answer": "On a volé mon vélo.",
+          "accept": [
+            "On m'a volé mon vélo."
+          ],
+          "tr": "Me han robado la bici."
+        },
+        {
+          "type": "translate",
+          "prompt": "La reunión ha sido aplazada.",
+          "answer": "La réunion a été reportée."
+        },
+        {
+          "type": "listen",
+          "answer": "Le journal est lu par des milliers de personnes.",
+          "tr": "El periódico lo leen miles de personas."
+        },
+        {
+          "type": "order",
+          "answer": "Le pont a été construit en 1902",
+          "tr": "El puente se construyó en 1902."
+        },
+        {
+          "type": "listen",
+          "answer": "Les résultats seront publiés lundi.",
+          "tr": "Los resultados se publicarán el lunes."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Chaque, plusieurs, aucun",
+      "focus": "Los indefinidos",
+      "intro": "Chaque + singular; chacun va solo. Plusieurs es invariable. Quelques + nombre plural; quelques-uns va solo. Aucun exige ne: aucun client n'est venu. Certains… d'autres. Tout le monde lleva el verbo en singular.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "___ employé reçoit un badge.",
+          "options": [
+            "Plusieurs",
+            "Tous",
+            "Chaque",
+            "Chacun"
+          ],
+          "answer": "Chaque",
+          "tr": "Cada empleado recibe una tarjeta."
+        },
+        {
+          "type": "gap",
+          "sentence": "Je n'ai reçu ___ réponse.",
+          "options": [
+            "aucune",
+            "rien",
+            "personne",
+            "pas"
+          ],
+          "answer": "aucune",
+          "tr": "No he recibido ninguna respuesta."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tout le monde ___ d'accord.",
+          "options": [
+            "êtes",
+            "est",
+            "sont",
+            "soient"
+          ],
+          "answer": "est",
+          "tr": "Todo el mundo está de acuerdo."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ sont pour, d'autres sont contre.",
+          "options": [
+            "Aucuns",
+            "Certains",
+            "Chacuns",
+            "Quelque"
+          ],
+          "answer": "Certains",
+          "tr": "Algunos están a favor, otros en contra."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il a visité ___ appartements avant de choisir. (varios)",
+          "answer": "plusieurs",
+          "tr": "Visitó varios pisos antes de elegir."
+        },
+        {
+          "type": "gap",
+          "sentence": "Parmi ces photos, ___ sont excellentes. (unas cuantas, pronombre)",
+          "answer": "quelques-unes",
+          "tr": "Entre estas fotos, unas cuantas son excelentes."
+        },
+        {
+          "type": "order",
+          "answer": "Chacun a donné son avis pendant la réunion",
+          "tr": "Cada uno dio su opinión durante la reunión."
+        },
+        {
+          "type": "translate",
+          "prompt": "Ningún cliente se ha quejado.",
+          "answer": "Aucun client ne s'est plaint."
+        },
+        {
+          "type": "order",
+          "answer": "Parmi ces photos, quelques-unes sont excellentes",
+          "tr": "Entre estas fotos, unas cuantas son excelentes."
+        },
+        {
+          "type": "listen",
+          "answer": "Je n'ai reçu aucune réponse.",
+          "tr": "No he recibido ninguna respuesta."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Faire une réclamation",
+      "focus": "Quejarse con cortesía",
+      "tags": [
+        "politesse",
+        "conditionnel"
+      ],
+      "intro": "Estructura: el hecho, el perjuicio y lo que pides. Je vous écris au sujet de…; or, le produit est arrivé cassé; je vous demande de bien vouloir me rembourser. Se plaindre de = quejarse. Un remboursement, un échange, un geste commercial.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "rembourser",
+              "reembolsar"
+            ],
+            [
+              "échanger",
+              "cambiar"
+            ],
+            [
+              "un défaut",
+              "un defecto"
+            ],
+            [
+              "se plaindre",
+              "quejarse"
+            ],
+            [
+              "le délai",
+              "el plazo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Je vous écris au ___ de ma commande du 3 mai.",
+          "options": [
+            "cas",
+            "motif",
+            "sujet",
+            "propos que"
+          ],
+          "answer": "sujet",
+          "tr": "Le escribo en relación con mi pedido del 3 de mayo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Je souhaiterais ___ remboursé.",
+          "options": [
+            "que je sois",
+            "d'être",
+            "avoir",
+            "être"
+          ],
+          "answer": "être",
+          "tr": "Desearía que me devolvieran el dinero.",
+          "explain": "Mismo sujeto: infinitivo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué frase es firme y cortés a la vez?",
+          "options": [
+            "Je vous demande de bien vouloir remplacer l'appareil",
+            "Je veux mon argent, vite",
+            "Vous êtes des voleurs",
+            "Tant pis, laissez tomber"
+          ],
+          "answer": "Je vous demande de bien vouloir remplacer l'appareil"
+        },
+        {
+          "type": "gap",
+          "sentence": "L'appareil est ___ en panne au bout de deux jours. (tomber)",
+          "answer": "tombé",
+          "tr": "El aparato se averió a los dos días.",
+          "explain": "Tomber en panne = averiarse."
+        },
+        {
+          "type": "order",
+          "answer": "Sans réponse de votre part sous huit jours je saisirai un médiateur",
+          "tr": "Si no me responden en ocho días, acudiré a un mediador."
+        },
+        {
+          "type": "translate",
+          "prompt": "El producto llegó roto.",
+          "answer": "Le produit est arrivé cassé."
+        },
+        {
+          "type": "listen",
+          "answer": "Avez-vous gardé le ticket de caisse ?",
+          "tr": "¿Ha guardado el tique de compra?"
+        },
+        {
+          "type": "order",
+          "answer": "Je souhaiterais être remboursé",
+          "tr": "Desearía que me devolvieran el dinero."
+        },
+        {
+          "type": "listen",
+          "answer": "L'appareil est tombé en panne au bout de deux jours.",
+          "tr": "El aparato se averió a los dos días."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : La semaine de quatre jours",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Qu'est-ce qui a changé dans l'entreprise ?",
+          "options": [
+            "On fait plus de réunions qu'avant",
+            "On travaille quatre jours pour le même salaire",
+            "On gagne moins et on travaille moins",
+            "On ferme pendant tout le mois de janvier"
+          ],
+          "answer": "On travaille quatre jours pour le même salaire"
+        },
+        {
+          "type": "choice",
+          "prompt": "De quoi la directrice avait-elle peur ?",
+          "options": [
+            "Que les salariés démissionnent",
+            "Que l'entreprise perde de l'argent",
+            "Que personne ne vienne le lundi",
+            "Que les clients se plaignent"
+          ],
+          "answer": "Que les clients se plaignent"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que critiquent certains salariés ?",
+          "options": [
+            "Le manque de vacances",
+            "Le salaire trop bas",
+            "Le bruit dans les bureaux",
+            "Les journées trop longues"
+          ],
+          "answer": "Les journées trop longues"
+        },
+        {
+          "type": "choice",
+          "prompt": "Quel effet positif est cité ?",
+          "options": [
+            "L'entreprise a plus de clients",
+            "Les salaires ont augmenté",
+            "Tout le monde travaille chez soi",
+            "Il y a deux fois plus de candidatures"
+          ],
+          "answer": "Il y a deux fois plus de candidatures"
+        },
+        {
+          "type": "gap",
+          "sentence": "Il faut que nous ___ prudents. (rester)",
+          "answer": "restions",
+          "tr": "Tenemos que seguir siendo prudentes."
+        },
+        {
+          "type": "choice",
+          "prompt": "La décision est-elle définitive ?",
+          "options": [
+            "Non, on fera le bilan dans un an",
+            "Oui, depuis janvier",
+            "Non, on reprend le vendredi en été",
+            "Oui, c'est la loi"
+          ],
+          "answer": "Non, on fera le bilan dans un an"
+        }
+      ],
+      "passage": "Chez Alpéa, une petite entreprise de Grenoble, le vendredi n'existe plus. Depuis janvier, les trente-deux salariés travaillent quatre jours pour le même salaire. « Au début, j'avais peur que les clients se plaignent », avoue la directrice. Aucun client n'est parti. En revanche, plusieurs réunions ont été supprimées et chacun doit prévenir ses collègues avant de s'absenter. Tout le monde n'est pas enthousiaste : certains trouvent les journées trop longues. Mais les candidatures ont doublé. « Il faut que nous restions prudents, conclut-elle. On fera le bilan dans un an. »"
+    }
+  ]
+}

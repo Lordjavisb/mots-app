@@ -1,0 +1,702 @@
+{
+  "id": "fr-a1-u4",
+  "lang": "fr",
+  "level": "A1",
+  "title": "Salud, fechas y planes",
+  "description": "El cuerpo, el calendario, obligaciones e invitaciones.",
+  "region": "Lille",
+  "theme": "village",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "J'ai mal",
+      "focus": "El cuerpo y cómo te sientes",
+      "intro": "Avoir mal à + parte del cuerpo: j'ai mal à la tête, au dos, aux pieds. Avoir se usa también para faim, soif, froid, chaud, sommeil, peur: j'ai faim = tengo hambre. Nunca «je suis faim».",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "la tête",
+              "la cabeza"
+            ],
+            [
+              "le dos",
+              "la espalda"
+            ],
+            [
+              "la gorge",
+              "la garganta"
+            ],
+            [
+              "le ventre",
+              "la barriga"
+            ],
+            [
+              "le bras",
+              "el brazo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "J'ai mal ___ dos.",
+          "options": [
+            "au",
+            "le",
+            "du",
+            "à le"
+          ],
+          "answer": "au",
+          "tr": "Me duele la espalda.",
+          "explain": "à + le = au."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle ___ froid : ferme la fenêtre !",
+          "options": [
+            "est",
+            "a",
+            "va",
+            "fait"
+          ],
+          "answer": "a",
+          "tr": "Tiene frío: ¡cierra la ventana!",
+          "explain": "Frío y calor de personas, con avoir."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il a mal ___ dents.",
+          "options": [
+            "les",
+            "des",
+            "à les",
+            "aux"
+          ],
+          "answer": "aux",
+          "tr": "Le duelen los dientes.",
+          "explain": "à + les = aux."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu as ___ ? Il y a des sandwichs. (hambre)",
+          "answer": "faim",
+          "tr": "¿Tienes hambre? Hay bocadillos."
+        },
+        {
+          "type": "order",
+          "answer": "J'ai mal à la gorge depuis hier",
+          "tr": "Me duele la garganta desde ayer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Tengo sed.",
+          "answer": "J'ai soif.",
+          "explain": "Avoir, no être."
+        },
+        {
+          "type": "listen",
+          "answer": "Vous avez mal où ?",
+          "tr": "¿Dónde le duele?"
+        },
+        {
+          "type": "listen",
+          "answer": "Tu as faim ? Il y a des sandwichs.",
+          "tr": "¿Tienes hambre? Hay bocadillos."
+        },
+        {
+          "type": "listen",
+          "answer": "Il a mal aux dents.",
+          "tr": "Le duelen los dientes."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Le calendrier",
+      "focus": "Días, meses y fechas",
+      "tags": [
+        "heure",
+        "jours"
+      ],
+      "intro": "Las fechas llevan le y número cardinal: le 14 juillet; solo el primero es ordinal: le 1er mai. Los meses van con en: en août. Le lundi significa todos los lunes; lundi, este lunes. Días y meses, en minúscula.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "janvier",
+              "enero"
+            ],
+            [
+              "août",
+              "agosto"
+            ],
+            [
+              "lundi",
+              "lunes"
+            ],
+            [
+              "dimanche",
+              "domingo"
+            ],
+            [
+              "février",
+              "febrero"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Mon anniversaire est ___ 3 mars.",
+          "options": [
+            "en",
+            "le",
+            "au",
+            "du"
+          ],
+          "answer": "le",
+          "tr": "Mi cumpleaños es el 3 de marzo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Nous partons ___ juillet.",
+          "options": [
+            "le",
+            "dans",
+            "au",
+            "en"
+          ],
+          "answer": "en",
+          "tr": "Nos vamos en julio.",
+          "explain": "Mes: en, o au mois de."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ samedi, je joue toujours au tennis.",
+          "options": [
+            "Ce",
+            "Au",
+            "Le",
+            "En"
+          ],
+          "answer": "Le",
+          "tr": "Los sábados siempre juego al tenis.",
+          "explain": "Le + día = costumbre."
+        },
+        {
+          "type": "gap",
+          "sentence": "On est le ___ mai : c'est férié. (primero)",
+          "answer": "premier",
+          "accept": [
+            "1er"
+          ],
+          "tr": "Estamos a uno de mayo: es festivo."
+        },
+        {
+          "type": "order",
+          "answer": "Le musée est fermé le mardi",
+          "tr": "El museo cierra los martes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Mi hermana llega el lunes.",
+          "answer": "Ma sœur arrive lundi.",
+          "explain": "Un lunes concreto: sin artículo."
+        },
+        {
+          "type": "listen",
+          "answer": "Quel jour sommes-nous ?",
+          "tr": "¿Qué día es hoy?"
+        },
+        {
+          "type": "order",
+          "answer": "Le samedi, je joue toujours au tennis",
+          "tr": "Los sábados siempre juego al tenis."
+        },
+        {
+          "type": "listen",
+          "answer": "Mon anniversaire est le 3 mars.",
+          "tr": "Mi cumpleaños es el 3 de marzo."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Je dois, je peux, je veux",
+      "focus": "Obligación, permiso y deseo",
+      "intro": "Devoir: je dois, tu dois, il doit, nous devons, ils doivent. Pouvoir: je peux, tu peux, il peut, nous pouvons, ils peuvent. Vouloir: je veux, il veut, nous voulons, ils veulent. Les sigue un infinitivo sin preposición: je dois partir.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "devoir",
+              "deber"
+            ],
+            [
+              "pouvoir",
+              "poder"
+            ],
+            [
+              "vouloir",
+              "querer"
+            ],
+            [
+              "il faut",
+              "hay que"
+            ],
+            [
+              "savoir",
+              "saber"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Je ne ___ pas venir, je travaille.",
+          "options": [
+            "pouvons",
+            "peux",
+            "peut",
+            "peus"
+          ],
+          "answer": "peux",
+          "tr": "No puedo ir, trabajo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Vous ___ prendre le métro ligne 1.",
+          "options": [
+            "doit",
+            "devons",
+            "devez",
+            "doivez"
+          ],
+          "answer": "devez",
+          "tr": "Tiene que coger la línea 1."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les enfants ___ regarder un film.",
+          "options": [
+            "voulons",
+            "veut",
+            "veulent",
+            "voulent"
+          ],
+          "answer": "veulent",
+          "tr": "Los niños quieren ver una película."
+        },
+        {
+          "type": "gap",
+          "sentence": "Nous ___ partir à huit heures. (devoir)",
+          "answer": "devons",
+          "tr": "Tenemos que salir a las ocho."
+        },
+        {
+          "type": "gap",
+          "sentence": "Est-ce que je ___ ouvrir la fenêtre ? (pouvoir)",
+          "answer": "peux",
+          "tr": "¿Puedo abrir la ventana?"
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Quieres un café?",
+          "answer": "Tu veux un café ?",
+          "accept": [
+            "Est-ce que tu veux un café ?",
+            "Veux-tu un café ?"
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "On doit acheter du pain.",
+          "tr": "Tenemos que comprar pan."
+        },
+        {
+          "type": "order",
+          "answer": "Je ne peux pas venir, je travaille",
+          "tr": "No puedo ir, trabajo."
+        },
+        {
+          "type": "listen",
+          "answer": "Est-ce que je peux ouvrir la fenêtre ?",
+          "tr": "¿Puedo abrir la ventana?"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Pas de, plus de",
+      "focus": "Negar cantidades",
+      "intro": "Ne… pas rodea al verbo: je ne fume pas. Un, une, des, du, de la pasan a de: j'ai un chien, je n'ai pas de chien. Los artículos definidos no cambian: je n'aime pas le lait. Con être tampoco: ce n'est pas un problème. Ne… plus = ya no.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Je n'ai pas ___ voiture.",
+          "options": [
+            "une",
+            "d'une",
+            "la",
+            "de"
+          ],
+          "answer": "de",
+          "tr": "No tengo coche."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle n'aime pas ___ poisson.",
+          "options": [
+            "de",
+            "le",
+            "du",
+            "un"
+          ],
+          "answer": "le",
+          "tr": "No le gusta el pescado.",
+          "explain": "Le, la, les no cambian."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ce n'est pas ___ bonne idée.",
+          "options": [
+            "de",
+            "la",
+            "une",
+            "d'"
+          ],
+          "answer": "une",
+          "tr": "No es una buena idea.",
+          "explain": "Con être, el artículo se mantiene."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il ne travaille ___ ici : il a changé d'emploi.",
+          "options": [
+            "pas de",
+            "jamais de",
+            "plus",
+            "rien"
+          ],
+          "answer": "plus",
+          "tr": "Ya no trabaja aquí: ha cambiado de empleo.",
+          "explain": "Ne… plus = ya no."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Ponlo en negativo.",
+          "source": "Nous avons des enfants.",
+          "answer": "Nous n'avons pas d'enfants.",
+          "tr": "No tenemos hijos.",
+          "explain": "Des pasa a d' ante vocal."
+        },
+        {
+          "type": "order",
+          "answer": "Il n'y a plus de lait dans le frigo",
+          "tr": "Ya no queda leche en la nevera."
+        },
+        {
+          "type": "translate",
+          "prompt": "No bebo café.",
+          "answer": "Je ne bois pas de café."
+        },
+        {
+          "type": "listen",
+          "answer": "Je n'ai pas le temps.",
+          "tr": "No tengo tiempo."
+        },
+        {
+          "type": "order",
+          "answer": "Ce n'est pas une bonne idée",
+          "tr": "No es una buena idea."
+        },
+        {
+          "type": "listen",
+          "answer": "Il ne travaille plus ici : il a changé d'emploi.",
+          "tr": "Ya no trabaja aquí: ha cambiado de empleo."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Hier",
+      "focus": "Primer pasado",
+      "tags": [
+        "passe-compose"
+      ],
+      "intro": "Para contar lo que hiciste: avoir en presente + participio. -er pasa a -é (parler, parlé), -ir a -i (finir, fini), -re a -u (vendre, vendu). Irregulares frecuentes: fait, vu, pris, bu, eu. La negación rodea a avoir: je n'ai pas dormi.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "fait",
+              "hecho"
+            ],
+            [
+              "vu",
+              "visto"
+            ],
+            [
+              "pris",
+              "cogido"
+            ],
+            [
+              "bu",
+              "bebido"
+            ],
+            [
+              "mangé",
+              "comido"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Hier, j'___ un bon film.",
+          "options": [
+            "suis vu",
+            "vu",
+            "ai vu",
+            "ai voir"
+          ],
+          "answer": "ai vu",
+          "tr": "Ayer vi una buena película."
+        },
+        {
+          "type": "gap",
+          "sentence": "Nous ___ au restaurant.",
+          "options": [
+            "mangeons",
+            "sommes mangé",
+            "avons mangé",
+            "avons manger"
+          ],
+          "answer": "avons mangé",
+          "tr": "Comimos en el restaurante."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu ___ tes devoirs ?",
+          "options": [
+            "as finu",
+            "es fini",
+            "as finir",
+            "as fini"
+          ],
+          "answer": "as fini",
+          "tr": "¿Has terminado los deberes?"
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle a ___ le train de sept heures. (prendre)",
+          "answer": "pris",
+          "tr": "Cogió el tren de las siete."
+        },
+        {
+          "type": "order",
+          "answer": "Je n'ai pas dormi cette nuit",
+          "tr": "No he dormido esta noche."
+        },
+        {
+          "type": "translate",
+          "prompt": "Ayer trabajé en casa.",
+          "answer": "Hier, j'ai travaillé à la maison.",
+          "accept": [
+            "Hier, j'ai travaillé chez moi.",
+            "J'ai travaillé à la maison hier.",
+            "J'ai travaillé chez moi hier."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Vous avez fait bon voyage ?",
+          "tr": "¿Ha tenido buen viaje?"
+        },
+        {
+          "type": "order",
+          "answer": "Tu as fini tes devoirs",
+          "tr": "¿Has terminado los deberes?"
+        },
+        {
+          "type": "listen",
+          "answer": "Hier, j'ai vu un bon film.",
+          "tr": "Ayer vi una buena película."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "On y va ?",
+      "focus": "Invitar, aceptar y rechazar",
+      "intro": "Invitar: tu veux venir ?, ça te dit de… ? Aceptar: avec plaisir, d'accord, bonne idée. Rechazar: désolé, je ne peux pas, une autre fois. On = nosotros en la lengua hablada, con verbo en tercera persona: on va au cinéma.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "avec plaisir",
+              "con mucho gusto"
+            ],
+            [
+              "désolé",
+              "lo siento"
+            ],
+            [
+              "d'accord",
+              "de acuerdo"
+            ],
+            [
+              "une autre fois",
+              "otra vez será"
+            ],
+            [
+              "bonne idée",
+              "buena idea"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "On ___ au théâtre ce soir ?",
+          "options": [
+            "va",
+            "vas",
+            "allons",
+            "vont"
+          ],
+          "answer": "va",
+          "tr": "¿Vamos al teatro esta noche?",
+          "explain": "On lleva el verbo en tercera persona."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ça te ___ de prendre un verre ?",
+          "options": [
+            "dit",
+            "dis",
+            "parle",
+            "fait"
+          ],
+          "answer": "dit",
+          "tr": "¿Te apetece tomar algo?"
+        },
+        {
+          "type": "choice",
+          "prompt": "Te invitan y no puedes. ¿Qué dices?",
+          "options": [
+            "Avec plaisir, à ce soir",
+            "Désolé, je suis déjà pris ce soir",
+            "De rien, bonne soirée",
+            "Bonne idée, on y va"
+          ],
+          "answer": "Désolé, je suis déjà pris ce soir",
+          "explain": "Déjà pris = ya tengo un compromiso."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ plaisir ! À quelle heure ?",
+          "answer": "Avec",
+          "tr": "¡Con mucho gusto! ¿A qué hora?"
+        },
+        {
+          "type": "order",
+          "answer": "Tu veux venir à la maison samedi soir",
+          "tr": "¿Quieres venir a casa el sábado por la noche?"
+        },
+        {
+          "type": "translate",
+          "prompt": "De acuerdo, hasta mañana.",
+          "answer": "D'accord, à demain."
+        },
+        {
+          "type": "listen",
+          "answer": "Je passe te prendre à huit heures.",
+          "tr": "Paso a recogerte a las ocho."
+        },
+        {
+          "type": "order",
+          "answer": "Ça te dit de prendre un verre",
+          "tr": "¿Te apetece tomar algo?"
+        },
+        {
+          "type": "listen",
+          "answer": "On va au théâtre ce soir ?",
+          "tr": "¿Vamos al teatro esta noche?"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Un message de Zoé",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el mensaje con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Por qué escribe Zoé?",
+          "options": [
+            "Para pedir un médico",
+            "Para felicitarlo",
+            "Para decir que no puede ir a la fiesta",
+            "Para invitar a Hugo a su casa"
+          ],
+          "answer": "Para decir que no puede ir a la fiesta"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Dónde se resfrió?",
+          "options": [
+            "En el mercado de Navidad",
+            "En el trabajo",
+            "En el cine",
+            "En la fiesta"
+          ],
+          "answer": "En el mercado de Navidad",
+          "explain": "Prendre froid = coger frío."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué le ha dicho el médico?",
+          "options": [
+            "Que vuelva el sábado",
+            "Que no hable",
+            "Que se quede en cama tres días",
+            "Que beba mucha agua"
+          ],
+          "answer": "Que se quede en cama tres días"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué propone para el 20?",
+          "options": [
+            "Ir al mercado",
+            "Ir al cine",
+            "Cenar juntos",
+            "Hacer otra fiesta"
+          ],
+          "answer": "Ir al cine"
+        },
+        {
+          "type": "gap",
+          "sentence": "J'ai mal à la ___.",
+          "answer": "gorge",
+          "tr": "Me duele la garganta."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué le pide a Hugo?",
+          "options": [
+            "Un trozo de tarta",
+            "Dinero",
+            "Una medicina",
+            "Una foto"
+          ],
+          "answer": "Un trozo de tarta"
+        }
+      ],
+      "passage": "Salut Hugo ! Je ne peux pas venir à ta fête samedi. Hier, j'ai pris froid au marché de Noël et aujourd'hui j'ai mal à la gorge et j'ai de la fièvre. Le médecin a dit : « Vous devez rester au lit trois jours. » Quelle mauvaise semaine ! Mais je suis libre le 20 décembre. On va au cinéma ? Il y a un nouveau film avec ton acteur préféré. Dis bonjour à tout le monde et garde-moi un morceau de gâteau ! Bises, Zoé"
+    }
+  ]
+}

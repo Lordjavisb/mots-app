@@ -4,7 +4,8 @@
   "district": "croix-rousse",
   "role": "detective",
   "title": "Les puces du Canal",
-  "premise": "Hace tres semanas entraron a robar en casa de Germaine Faure, 82 años, en la Croix-Rousse, mientras visitaba a su hermana. Se llevaron un cuadro pequeño y el reloj de bolsillo de su difunto marido. La policía tomó nota y nada más. El domingo, un vecino vio el cuadro en un puesto de los Puces du Canal, el gran mercadillo de Villeurbanne. Germaine se presenta en la Agence Morel con sus ahorros en un sobre.",
+  "premise": "Il y a trois semaines, des voleurs sont entrés chez Germaine Faure, 82 ans, à la Croix-Rousse, pendant qu'elle rendait visite à sa sœur. Ils ont pris un petit tableau et la montre de poche de son mari, qui est mort. La police a noté les faits, et rien de plus. Dimanche, un voisin a vu le tableau sur un stand des Puces du Canal, le grand marché de Villeurbanne. Germaine arrive à l'Agence Morel avec ses économies dans une enveloppe.",
+  "premiseEs": "Hace tres semanas entraron a robar en casa de Germaine Faure, 82 años, en la Croix-Rousse, mientras visitaba a su hermana. Se llevaron un cuadro pequeño y el reloj de bolsillo de su difunto marido. La policía tomó nota y nada más. El domingo, un vecino vio el cuadro en un puesto de los Puces du Canal, el gran mercadillo de Villeurbanne. Germaine se presenta en la Agence Morel con sus ahorros en un sobre.",
   "grammarTags": [
     "passe-compose",
     "imparfait",
@@ -131,11 +132,13 @@
       "id": "s1",
       "chapter": {
         "title": "Jour 1 · Lundi",
-        "text": "Una clienta con un sobre."
+        "text": "Une cliente avec une enveloppe.",
+        "textEs": "Una clienta con un sobre."
       },
       "place": "Agence Morel, quai de Serbie",
       "kind": "dialogue",
-      "intro": "Lunes, 10:00. Germaine Faure se sienta muy recta, con el bolso sobre las rodillas. Deja un sobre en la mesa: «Pour vos honoraires».",
+      "intro": "Lundi, 10 h. Germaine Faure s'assoit, très droite, son sac sur les genoux. Elle pose une enveloppe sur la table : « Pour vos honoraires. »",
+      "introEs": "Lunes, 10:00. Germaine Faure se sienta muy recta, con el bolso sobre las rodillas. Deja un sobre en la mesa: «Pour vos honoraires».",
       "lines": [
         {
           "who": "germaine",
@@ -194,7 +197,8 @@
       "id": "s2",
       "place": "Agence Morel",
       "kind": "document",
-      "intro": "Germaine ha guardado el folleto que el joven le dejó en el buzón. Papel brillante, una bombilla dibujada.",
+      "intro": "Germaine a gardé le prospectus que le jeune homme avait laissé dans sa boîte aux lettres. Du papier brillant, une ampoule dessinée.",
+      "introEs": "Germaine ha guardado el folleto que el joven le dejó en el buzón. Papel brillante, una bombilla dibujada.",
       "doc": {
         "type": "Prospectus",
         "text": "LUMIÈRE EXPERTISES\nVous avez des objets anciens ? Connaissez leur valeur !\nEstimation gratuite à domicile, sans engagement.\nTableaux, bijoux, montres, argenterie.\nDiscrétion assurée.\nAppelez-nous : 04 65 71 19 30"
@@ -231,7 +235,8 @@
       "id": "s3",
       "place": "Puces du Canal, Villeurbanne",
       "kind": "dialogue",
-      "intro": "Lunes por la tarde. El mercadillo está cerrado, pero algunos vendedores ordenan sus puestos bajo la llovizna: mesas plegables, muebles viejos, discos. En el puesto 112, entre dos espejos, el cuadro de Germaine. Su dueño fuma un cigarrillo liado.",
+      "intro": "Lundi après-midi. Le marché est fermé, mais quelques vendeurs rangent leurs stands sous une pluie fine : des tables pliantes, de vieux meubles, des disques. Au stand 112, entre deux miroirs, le tableau de Germaine. Le vendeur fume une cigarette roulée.",
+      "introEs": "Lunes por la tarde. El mercadillo está cerrado, pero algunos vendedores ordenan sus puestos bajo la llovizna: mesas plegables, muebles viejos, discos. En el puesto 112, entre dos espejos, el cuadro de Germaine. Su dueño fuma un cigarrillo liado.",
       "questions": [
         {
           "ask": "Il était venu comment ?",
@@ -294,11 +299,13 @@
       "id": "s4",
       "chapter": {
         "title": "Jour 2 · Mardi",
-        "text": "Simone ha hecho unas llamadas."
+        "text": "Simone a passé quelques coups de fil.",
+        "textEs": "Simone ha hecho unas llamadas."
       },
       "place": "Agence Morel, 9 h",
       "kind": "document",
-      "intro": "La capitana Roche le ha pasado a Simone, sin papeles oficiales, la lista de robos parecidos de los dos últimos meses. Simone ha llamado a todas las víctimas.",
+      "intro": "La capitaine Roche a donné à Simone, sans rien d'officiel, la liste des cambriolages semblables des deux derniers mois. Simone a appelé toutes les victimes.",
+      "introEs": "La capitana Roche le ha pasado a Simone, sin papeles oficiales, la lista de robos parecidos de los dos últimos meses. Simone ha llamado a todas las víctimas.",
       "doc": {
         "type": "Notes de Simone : cambriolages, octobre et novembre",
         "text": "M. Gauthier, 79 ans, Brotteaux : argenterie. Estimation gratuite reçue : oui.\nMme Lemoine, 84 ans, Croix-Rousse : bijoux. Estimation gratuite reçue : oui.\nMme Ravel, 86 ans, Croix-Rousse : tableaux, bague. Estimation gratuite reçue : oui. Décédée deux jours après le vol.\nMme Faure, 82 ans, Croix-Rousse : tableau, montre. Estimation gratuite reçue : oui."
@@ -334,7 +341,8 @@
       "id": "s5",
       "place": "Au téléphone",
       "kind": "dialogue",
-      "intro": "Llamas al nieto de Mme Ravel, la víctima que murió. Lucas Ravel habla en voz baja, como si alguien pudiera oírle.",
+      "intro": "Tu appelles le petit-fils de Mme Ravel, la victime qui est morte. Lucas Ravel parle à voix basse, comme si quelqu'un pouvait l'entendre.",
+      "introEs": "Llamas al nieto de Mme Ravel, la víctima que murió. Lucas Ravel habla en voz baja, como si alguien pudiera oírle.",
       "lines": [
         {
           "who": "lucas",
@@ -386,7 +394,8 @@
       "id": "s6",
       "place": "Chez toi, mardi, 23 h 05",
       "kind": "task",
-      "intro": "Ya en casa, el móvil vibra: un mensaje de voz de Bernard Coste, el vendedor del mercadillo. No hay transcripción.",
+      "intro": "Le soir, chez toi, ton téléphone vibre : un message vocal de Bernard Coste, le vendeur des puces. Il n'y a pas de transcription.",
+      "introEs": "Ya en casa, el móvil vibra: un mensaje de voz de Bernard Coste, el vendedor del mercadillo. No hay transcripción.",
       "voicemail": {
         "who": "coste",
         "time": "Mardi, 23 h 05",
@@ -416,11 +425,13 @@
       "id": "s7",
       "chapter": {
         "title": "Jour 3 · Samedi",
-        "text": "Seis y media de la mañana, todavía de noche."
+        "text": "Six heures et demie du matin, il fait encore nuit.",
+        "textEs": "Seis y media de la mañana, todavía de noche."
       },
       "place": "Puces du Canal, 7 h",
       "kind": "dialogue",
-      "intro": "La capitana Roche espera en un coche sin distintivos. Tú, en el puesto 112, finges ordenar discos. A las 7:04 llega una furgoneta blanca. Baja un joven con chaqueta azul y una bombilla bordada en el pecho.",
+      "intro": "La capitaine Roche attend dans une voiture banalisée. Toi, au stand 112, tu fais semblant de ranger des disques. À 7 h 04, une camionnette blanche arrive. Un jeune homme en descend, veste bleue, une ampoule brodée sur la poitrine.",
+      "introEs": "La capitana Roche espera en un coche sin distintivos. Tú, en el puesto 112, finges ordenar discos. A las 7:04 llega una furgoneta blanca. Baja un joven con chaqueta azul y una bombilla bordada en el pecho.",
       "lines": [
         {
           "who": "mercier",
@@ -482,7 +493,8 @@
       "id": "s8",
       "place": "Commissariat de la Guillotière, cour, 11 h",
       "kind": "document",
-      "intro": "En el patio de la comisaría, la capitana Roche ha abierto la furgoneta de Mercier. Te deja mirar, sin tocar nada. Lo que había en la guantera ya está en bolsas de pruebas.",
+      "intro": "Dans la cour du commissariat, la capitaine Roche a ouvert la camionnette de Mercier. Elle te laisse regarder, sans rien toucher. Les objets de la boîte à gants sont déjà dans des sachets.",
+      "introEs": "En el patio de la comisaría, la capitana Roche ha abierto la furgoneta de Mercier. Te deja mirar, sin tocar nada. Lo que había en la guantera ya está en bolsas de pruebas.",
       "doc": {
         "type": "Carnet de Yann Mercier (extraits)",
         "text": "Mme R., rue d'Austerlitz : veuve, seule, sourde, pas de chien. Bague or, deux tableaux. Dort tôt.\nMme F., Croix-Rousse : veuve, seule. Tableau quais, montre or gravée. Part chez sa sœur le 9.\nLes B., quai Pierre-Scize : couple. Femme méfiante. Laisser tomber."
@@ -680,7 +692,8 @@
       "id": "s9",
       "place": "Commissariat de la Guillotière",
       "kind": "dialogue",
-      "intro": "Mercier no dice una palabra en el interrogatorio. La capitana Roche sale a fumar contigo al patio.",
+      "intro": "Mercier ne dit pas un mot pendant l'interrogatoire. La capitaine Roche sort fumer avec toi dans la cour.",
+      "introEs": "Mercier no dice una palabra en el interrogatorio. La capitana Roche sale a fumar contigo al patio.",
       "lines": [
         {
           "who": "nadia",
@@ -719,7 +732,8 @@
       "id": "s10",
       "place": "Agence Morel, samedi soir",
       "kind": "task",
-      "intro": "Simone borra la pizarra y dibuja cuatro casillas. Arriba, sin borrar, sigue la pregunta de siempre: «Expert ?».",
+      "intro": "Simone efface le tableau et dessine quatre cases. En haut, elle n'a pas effacé la question habituelle : « Expert ? »",
+      "introEs": "Simone borra la pizarra y dibuja cuatro casillas. Arriba, sin borrar, sigue la pregunta de siempre: «Expert ?».",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
@@ -775,7 +789,8 @@
       "id": "s10p",
       "place": "Agence Morel, samedi soir",
       "kind": "task",
-      "intro": "Simone señala la primera casilla. «Pour Mme Faure, c'est ça l'essentiel. Mais il faut le prouver».",
+      "intro": "Simone montre la première case. « Pour Mme Faure, c'est ça l'essentiel. Mais il faut le prouver. »",
+      "introEs": "Simone señala la primera casilla. «Pour Mme Faure, c'est ça l'essentiel. Mais il faut le prouver».",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -849,7 +864,8 @@
       "id": "s11",
       "place": "Agence Morel, dimanche",
       "kind": "article",
-      "intro": "El informe es para Germaine, pero lo leerá también la capitana Roche. Y quizá, algún día, un juez.",
+      "intro": "Le rapport est pour Germaine, mais la capitaine Roche le lira aussi. Et peut-être, un jour, un juge.",
+      "introEs": "El informe es para Germaine, pero lo leerá también la capitana Roche. Y quizá, algún día, un juez.",
       "headline": {
         "answer": "Les fausses estimations choisissaient les victimes",
         "tiles": [

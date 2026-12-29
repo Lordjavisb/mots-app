@@ -1,0 +1,663 @@
+{
+  "id": "pt-b1-u3",
+  "lang": "pt",
+  "level": "B1",
+  "title": "Trabalho e direitos",
+  "description": "Buscar empleo, expresar deseos y reclamar.",
+  "region": "Estremadura",
+  "theme": "cote",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Candidatar-se a um emprego",
+      "focus": "Currículum, carta y entrevista",
+      "intro": "Candidatar-se a uma vaga, ir a uma entrevista, ser contratado. Un contrato a termo es temporal; sem termo, indefinido. Estágio = prácticas; despedir = despedir; demitir-se = dimitir. En la carta: venho por este meio apresentar a minha candidatura; fico a aguardar a sua resposta.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a entrevista",
+              "la entrevista"
+            ],
+            [
+              "contratar",
+              "contratar"
+            ],
+            [
+              "o estágio",
+              "las prácticas"
+            ],
+            [
+              "a vaga",
+              "la vacante"
+            ],
+            [
+              "demitir-se",
+              "dimitir"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Ela candidatou-se ___ uma vaga de tradutora.",
+          "options": [
+            "em",
+            "por",
+            "para",
+            "a"
+          ],
+          "answer": "a",
+          "tr": "Se presentó a una vacante de traductora."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tem um contrato sem ___: é fixo.",
+          "options": [
+            "estágio",
+            "termo",
+            "fim de",
+            "prazo de"
+          ],
+          "answer": "termo",
+          "tr": "Tiene un contrato indefinido: es fijo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es la fórmula adecuada en una carta de presentación?",
+          "options": [
+            "Venho por este meio apresentar a minha candidatura",
+            "Olá, ando à procura de trabalho",
+            "Deem-me o lugar",
+            "Mando-vos as minhas coisas"
+          ],
+          "answer": "Venho por este meio apresentar a minha candidatura"
+        },
+        {
+          "type": "gap",
+          "sentence": "Depois do estágio, a empresa ___-a. (contratar)",
+          "answer": "contratou",
+          "tr": "Tras las prácticas, la empresa la contrató."
+        },
+        {
+          "type": "order",
+          "answer": "Fico a aguardar a sua resposta com muito interesse",
+          "tr": "Quedo a la espera de su respuesta con mucho interés."
+        },
+        {
+          "type": "translate",
+          "prompt": "Dimitió la semana pasada.",
+          "answer": "Demitiu-se na semana passada.",
+          "accept": [
+            "Demitiu-se a semana passada.",
+            "Ele demitiu-se na semana passada.",
+            "Ela demitiu-se na semana passada."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Porque é que saiu do último emprego?",
+          "tr": "¿Por qué dejó su último empleo?"
+        },
+        {
+          "type": "listen",
+          "answer": "Tem um contrato sem termo: é fixo.",
+          "tr": "Tiene un contrato indefinido: es fijo."
+        },
+        {
+          "type": "listen",
+          "answer": "Ela candidatou-se a uma vaga de tradutora.",
+          "tr": "Se presentó a una vacante de traductora."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "É preciso que saibas",
+      "focus": "Formar el conjuntivo",
+      "tags": [
+        "conjuntivo",
+        "conj"
+      ],
+      "intro": "Se parte de eu en presente: faço, faça; venho, venha; peço, peça. Terminaciones cruzadas: -ar lleva -e (fale), -er e -ir llevan -a (coma, parta). Irregulares: seja, esteja, haja, vá, saiba, queira, dê. Se usa tras é preciso que, é melhor que, para que, antes que.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "É preciso que ___ a horas.",
+          "options": [
+            "chegas",
+            "chegarás",
+            "chegues",
+            "chega"
+          ],
+          "answer": "chegues",
+          "tr": "Tienes que llegar a tiempo."
+        },
+        {
+          "type": "gap",
+          "sentence": "É melhor que nós ___ de comboio.",
+          "options": [
+            "vamos",
+            "iremos",
+            "fomos",
+            "vaiamos"
+          ],
+          "answer": "vamos",
+          "tr": "Es mejor que vayamos en tren.",
+          "explain": "El conjuntivo de ir es vá, vás, vá, vamos, vão."
+        },
+        {
+          "type": "gap",
+          "sentence": "Falo devagar para que todos ___.",
+          "options": [
+            "percebam",
+            "perceberão",
+            "perceber",
+            "percebem"
+          ],
+          "answer": "percebam",
+          "tr": "Hablo despacio para que todos entiendan."
+        },
+        {
+          "type": "gap",
+          "sentence": "É preciso que tu ___ a verdade. (saber)",
+          "answer": "saibas",
+          "tr": "Es necesario que sepas la verdad."
+        },
+        {
+          "type": "gap",
+          "sentence": "Vamos embora antes que ___ noite. (ser)",
+          "answer": "seja",
+          "tr": "Vámonos antes de que sea de noche."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «é preciso que».",
+          "source": "Vocês têm de fazer uma cópia.",
+          "answer": "É preciso que vocês façam uma cópia.",
+          "accept": [
+            "É preciso que façam uma cópia."
+          ],
+          "tr": "Es necesario que hagan una copia."
+        },
+        {
+          "type": "translate",
+          "prompt": "Quizá esté en casa.",
+          "answer": "Talvez esteja em casa.",
+          "accept": [
+            "Talvez ele esteja em casa.",
+            "Talvez ela esteja em casa."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Oxalá não chova amanhã.",
+          "tr": "Ojalá no llueva mañana."
+        },
+        {
+          "type": "order",
+          "answer": "Falo devagar para que todos percebam",
+          "tr": "Hablo despacio para que todos entiendan."
+        },
+        {
+          "type": "listen",
+          "answer": "É melhor que nós vamos de comboio.",
+          "tr": "Es mejor que vayamos en tren."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Espero que venhas",
+      "focus": "Deseos y emociones",
+      "tags": [
+        "conjuntivo",
+        "conj"
+      ],
+      "intro": "Voluntad, emoción y duda llevan conjuntivo si cambia el sujeto: quero que venhas, tenho pena que partas. También esperar que: espero que venhas. Con el mismo sujeto, infinitivo: quero vir. Tras achar que afirmativo, indicativo; tras não acho que, conjuntivo.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Espero que ___ bom tempo amanhã.",
+          "options": [
+            "fará",
+            "faz",
+            "fazer",
+            "faça"
+          ],
+          "answer": "faça",
+          "tr": "Espero que mañana haga buen tiempo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Fico contente que ___ aqui. (vocês)",
+          "options": [
+            "estão",
+            "estarem",
+            "estejam",
+            "estavam"
+          ],
+          "answer": "estejam",
+          "tr": "Me alegra que estéis aquí."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ela tem medo ___ o emprego.",
+          "options": [
+            "perder",
+            "de perder",
+            "que perca",
+            "a perder"
+          ],
+          "answer": "de perder",
+          "tr": "Tiene miedo de perder el empleo.",
+          "explain": "Mismo sujeto: infinitivo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Gostava que tu ___ comigo. (vir, imperfeito do conjuntivo)",
+          "answer": "viesses",
+          "tr": "Me gustaría que vinieras conmigo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Não acho que ele ___ razão. (ter)",
+          "answer": "tenha",
+          "tr": "No creo que tenga razón."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une las dos ideas con «que».",
+          "source": "Vais embora. Tenho pena.",
+          "answer": "Tenho pena que vás embora.",
+          "accept": [
+            "Tenho pena que te vás embora."
+          ],
+          "tr": "Me da pena que te vayas."
+        },
+        {
+          "type": "order",
+          "answer": "Os pais preferem que ela acabe o curso",
+          "tr": "Sus padres prefieren que termine la carrera."
+        },
+        {
+          "type": "listen",
+          "answer": "Admira-me que ela não responda.",
+          "tr": "Me extraña que no conteste."
+        },
+        {
+          "type": "order",
+          "answer": "Espero que faça bom tempo amanhã",
+          "tr": "Espero que mañana haga buen tiempo."
+        },
+        {
+          "type": "listen",
+          "answer": "Ela tem medo de perder o emprego.",
+          "tr": "Tiene miedo de perder el empleo."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Foi construído em 1902",
+      "focus": "Pasiva y «se»",
+      "tags": [
+        "passiva"
+      ],
+      "intro": "Ser en el tiempo que toque + participio concordado: a lei foi votada, será votada. El agente con por: pelo povo. Con estar se expresa el resultado: a loja está fechada. En la lengua corriente se prefiere se: vendem-se casas, fala-se inglês.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "A ponte ___ construída em 1902.",
+          "options": [
+            "foi sida",
+            "é",
+            "esteve",
+            "foi"
+          ],
+          "answer": "foi",
+          "tr": "El puente se construyó en 1902."
+        },
+        {
+          "type": "gap",
+          "sentence": "Os resultados serão ___ na segunda.",
+          "options": [
+            "publicado",
+            "publicados",
+            "publicar",
+            "publicadas"
+          ],
+          "answer": "publicados",
+          "tr": "Los resultados se publicarán el lunes."
+        },
+        {
+          "type": "gap",
+          "sentence": "O livro foi escrito ___ minha avó.",
+          "options": [
+            "por",
+            "da",
+            "pela",
+            "por a"
+          ],
+          "answer": "pela",
+          "tr": "El libro lo escribió mi abuela.",
+          "explain": "por + a = pela."
+        },
+        {
+          "type": "gap",
+          "sentence": "___-se apartamentos. (alugar, cartel)",
+          "answer": "Alugam",
+          "tr": "Se alquilan pisos.",
+          "explain": "El verbo concuerda con apartamentos."
+        },
+        {
+          "type": "gap",
+          "sentence": "A carta foi ___ ontem. (entregar)",
+          "answer": "entregue",
+          "tr": "La carta se entregó ayer.",
+          "explain": "Entregar tiene participio corto: entregue."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a pasiva.",
+          "source": "Um desconhecido encontrou a carteira.",
+          "answer": "A carteira foi encontrada por um desconhecido.",
+          "tr": "La cartera fue encontrada por un desconocido."
+        },
+        {
+          "type": "translate",
+          "prompt": "La reunión fue aplazada.",
+          "answer": "A reunião foi adiada."
+        },
+        {
+          "type": "listen",
+          "answer": "Aqui come-se muito bem.",
+          "tr": "Aquí se come muy bien."
+        },
+        {
+          "type": "order",
+          "answer": "A carta foi entregue ontem",
+          "tr": "La carta se entregó ayer."
+        },
+        {
+          "type": "listen",
+          "answer": "O livro foi escrito pela minha avó.",
+          "tr": "El libro lo escribió mi abuela."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Qualquer, cada, nenhum",
+      "focus": "Los indefinidos",
+      "intro": "Cada + singular; cada um va solo. Qualquer, plural quaisquer. Nenhum, nenhuma niegan. Vários, bastante, muitos. Toda a gente lleva el verbo en singular: toda a gente sabe. Alguém y ninguém son personas; algo y nada, cosas. Uns… outros.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "___ funcionário recebe um cartão.",
+          "options": [
+            "Vários",
+            "Cada",
+            "Todos",
+            "Cada um"
+          ],
+          "answer": "Cada",
+          "tr": "Cada empleado recibe una tarjeta."
+        },
+        {
+          "type": "gap",
+          "sentence": "Não recebi ___ resposta.",
+          "options": [
+            "nenhuma",
+            "ninguém",
+            "alguma coisa",
+            "nada"
+          ],
+          "answer": "nenhuma",
+          "tr": "No recibí ninguna respuesta."
+        },
+        {
+          "type": "gap",
+          "sentence": "Toda a gente ___ de acordo.",
+          "options": [
+            "está",
+            "estar",
+            "estão",
+            "estamos"
+          ],
+          "answer": "está",
+          "tr": "Todo el mundo está de acuerdo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Podes vir a ___ hora.",
+          "options": [
+            "cada",
+            "alguém",
+            "qualquer",
+            "quaisquer"
+          ],
+          "answer": "qualquer",
+          "tr": "Puedes venir a cualquier hora."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ são a favor, outros são contra.",
+          "answer": "Uns",
+          "tr": "Unos están a favor, otros en contra."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ele visitou ___ apartamentos antes de escolher. (varios)",
+          "answer": "vários",
+          "tr": "Visitó varios pisos antes de elegir."
+        },
+        {
+          "type": "order",
+          "answer": "Cada um deu a sua opinião na reunião",
+          "tr": "Cada uno dio su opinión en la reunión."
+        },
+        {
+          "type": "translate",
+          "prompt": "Ningún cliente se quejó.",
+          "answer": "Nenhum cliente se queixou.",
+          "accept": [
+            "Nenhum cliente reclamou."
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Ele visitou vários apartamentos antes de escolher",
+          "tr": "Visitó varios pisos antes de elegir."
+        },
+        {
+          "type": "listen",
+          "answer": "Não recebi nenhuma resposta.",
+          "tr": "No recibí ninguna respuesta."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Fazer uma reclamação",
+      "focus": "Quejarse con cortesía",
+      "tags": [
+        "registo"
+      ],
+      "intro": "Estructura: el hecho, el perjuicio y lo que pides. Escrevo a propósito de…; ora, o produto chegou partido; agradecia que me devolvessem o dinheiro. En todo comercio portugués hay un livro de reclamações y es obligatorio facilitarlo. Queixar-se de = quejarse.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "devolver",
+              "devolver"
+            ],
+            [
+              "trocar",
+              "cambiar"
+            ],
+            [
+              "o defeito",
+              "el defecto"
+            ],
+            [
+              "queixar-se",
+              "quejarse"
+            ],
+            [
+              "o prazo",
+              "el plazo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Escrevo a ___ da minha encomenda de 3 de maio.",
+          "options": [
+            "sujeito",
+            "caso",
+            "causa que",
+            "propósito"
+          ],
+          "answer": "propósito",
+          "tr": "Escribo en relación con mi pedido del 3 de mayo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Agradecia que me ___ o dinheiro.",
+          "options": [
+            "devolver",
+            "devolveram",
+            "devolvessem",
+            "devolvem"
+          ],
+          "answer": "devolvessem",
+          "tr": "Agradecería que me devolvieran el dinero.",
+          "explain": "Agradecia que + imperfecto de conjuntivo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué frase es firme y cortés a la vez?",
+          "options": [
+            "Quero o meu dinheiro já",
+            "Solicito a substituição do aparelho",
+            "Deixe lá, não faz mal",
+            "Vocês são uns ladrões"
+          ],
+          "answer": "Solicito a substituição do aparelho"
+        },
+        {
+          "type": "choice",
+          "prompt": "Quieres dejar constancia escrita en una tienda de Portugal. ¿Qué pides?",
+          "options": [
+            "A conta",
+            "O livro de receitas",
+            "O livro de reclamações",
+            "O cartão de cliente"
+          ],
+          "answer": "O livro de reclamações"
+        },
+        {
+          "type": "gap",
+          "sentence": "O aparelho ___-se ao fim de dois dias. (avariar)",
+          "answer": "avariou",
+          "tr": "El aparato se averió a los dos días."
+        },
+        {
+          "type": "translate",
+          "prompt": "El producto llegó roto.",
+          "answer": "O produto chegou partido.",
+          "accept": [
+            "O produto chegou estragado."
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Caso não respondam no prazo de oito dias farei queixa",
+          "tr": "Si no responden en ocho días, presentaré una queja."
+        },
+        {
+          "type": "listen",
+          "answer": "Guardou o talão de compra?",
+          "tr": "¿Ha guardado el tique de compra?"
+        },
+        {
+          "type": "order",
+          "answer": "O aparelho avariou-se ao fim de dois dias",
+          "tr": "El aparato se averió a los dos días."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: A semana de quatro dias",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "O que mudou na empresa?",
+          "options": [
+            "Fazem-se mais reuniões do que antes",
+            "Trabalha-se quatro dias com o mesmo salário",
+            "Fecha-se durante todo o mês de janeiro",
+            "Ganha-se menos e trabalha-se menos"
+          ],
+          "answer": "Trabalha-se quatro dias com o mesmo salário"
+        },
+        {
+          "type": "choice",
+          "prompt": "De que é que a diretora tinha medo?",
+          "options": [
+            "De que os funcionários se demitissem",
+            "De que os clientes se queixassem",
+            "De que ninguém viesse à segunda",
+            "De que a empresa perdesse dinheiro"
+          ],
+          "answer": "De que os clientes se queixassem"
+        },
+        {
+          "type": "choice",
+          "prompt": "O que criticam alguns funcionários?",
+          "options": [
+            "O salário demasiado baixo",
+            "A falta de férias",
+            "Os dias demasiado compridos",
+            "O barulho no escritório"
+          ],
+          "answer": "Os dias demasiado compridos"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que efeito positivo é referido?",
+          "options": [
+            "Há o dobro das candidaturas",
+            "Os salários subiram",
+            "Há mais clientes",
+            "Toda a gente trabalha em casa"
+          ],
+          "answer": "Há o dobro das candidaturas"
+        },
+        {
+          "type": "gap",
+          "sentence": "É preciso que ___ cautela. (ter, nós)",
+          "answer": "tenhamos",
+          "tr": "Es necesario que tengamos cautela."
+        },
+        {
+          "type": "choice",
+          "prompt": "A decisão é definitiva?",
+          "options": [
+            "Sim, desde janeiro",
+            "Não, fazem as contas daqui a um ano",
+            "Sim, por lei",
+            "Não, voltam à sexta-feira no verão"
+          ],
+          "answer": "Não, fazem as contas daqui a um ano"
+        }
+      ],
+      "passage": "Na Maré Alta, uma pequena empresa de Peniche, a sexta-feira deixou de existir. Desde janeiro, os trinta e dois funcionários trabalham quatro dias com o mesmo salário. «No início, tinha medo de que os clientes se queixassem», confessa a diretora. Nenhum foi embora. Em contrapartida, várias reuniões foram eliminadas e cada um tem de avisar os colegas antes de faltar. Nem toda a gente está entusiasmada: alguns acham os dias demasiado compridos. Mas as candidaturas duplicaram. «É preciso que tenhamos cautela», conclui. «Daqui a um ano fazemos as contas.»"
+    }
+  ]
+}

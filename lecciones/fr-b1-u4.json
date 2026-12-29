@@ -1,0 +1,646 @@
+{
+  "id": "fr-b1-u4",
+  "lang": "fr",
+  "level": "B1",
+  "title": "Actualidad y medio ambiente",
+  "description": "Informar, explicar causas y contrastar ideas.",
+  "region": "Corse",
+  "theme": "mer",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "À cause de, grâce à",
+      "focus": "Causa y consecuencia",
+      "tags": [
+        "connecteurs",
+        "causa"
+      ],
+      "intro": "Causa negativa: à cause de; positiva: grâce à. Comme abre la frase; parce que responde a pourquoi; puisque recuerda algo que ya se sabe. Consecuencia: donc, c'est pourquoi, du coup (coloquial), si bien que.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "___ la tempête, les bateaux sont restés au port.",
+          "options": [
+            "Comme",
+            "À cause de",
+            "Parce que",
+            "Grâce à"
+          ],
+          "answer": "À cause de",
+          "tr": "A causa de la tormenta, los barcos se quedaron en el puerto."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ ton aide, j'ai fini à temps.",
+          "options": [
+            "Car",
+            "À cause de",
+            "Puisque",
+            "Grâce à"
+          ],
+          "answer": "Grâce à",
+          "tr": "Gracias a tu ayuda, terminé a tiempo."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ il n'y avait plus de place, nous avons dormi sur la plage.",
+          "options": [
+            "Comme",
+            "Car",
+            "Parce que",
+            "Donc"
+          ],
+          "answer": "Comme",
+          "tr": "Como no quedaba sitio, dormimos en la playa.",
+          "explain": "Al principio de la frase, comme."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ tu connais la route, conduis !",
+          "options": [
+            "À cause que",
+            "Car",
+            "Donc",
+            "Puisque"
+          ],
+          "answer": "Puisque",
+          "tr": "Ya que conoces el camino, ¡conduce!"
+        },
+        {
+          "type": "gap",
+          "sentence": "Il n'a pas plu depuis avril, ___ l'eau est limitée. (así que)",
+          "answer": "donc",
+          "accept": [
+            "alors"
+          ],
+          "tr": "No ha llovido desde abril, así que el agua está limitada."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo empezando por «comme».",
+          "source": "Je suis resté parce que j'étais malade.",
+          "answer": "Comme j'étais malade, je suis resté.",
+          "tr": "Como estaba enfermo, me quedé."
+        },
+        {
+          "type": "order",
+          "answer": "Le port est fermé c'est pourquoi le ferry a du retard",
+          "tr": "El puerto está cerrado, por eso el ferri lleva retraso."
+        },
+        {
+          "type": "listen",
+          "answer": "Du coup, on fait quoi ?",
+          "tr": "Entonces, ¿qué hacemos?"
+        },
+        {
+          "type": "order",
+          "answer": "Puisque tu connais la route, conduis",
+          "tr": "Ya que conoces el camino, ¡conduce!"
+        },
+        {
+          "type": "order",
+          "answer": "Grâce à ton aide, j'ai fini à temps",
+          "tr": "Gracias a tu ayuda, terminé a tiempo."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Alors que, malgré",
+      "focus": "Contraste y concesión",
+      "tags": [
+        "concession"
+      ],
+      "intro": "Malgré + nombre: malgré la pluie. Bien que + subjuntivo: bien qu'il pleuve. Alors que y tandis que contrastan dos hechos con indicativo. Pourtant y cependant abren una frase nueva. Avoir beau + infinitivo: j'ai beau chercher, je ne trouve pas.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "___ la chaleur, ils ont continué à marcher.",
+          "options": [
+            "Bien que",
+            "Malgré",
+            "Pourtant",
+            "Alors que"
+          ],
+          "answer": "Malgré",
+          "tr": "A pesar del calor, siguieron andando.",
+          "explain": "Le sigue un nombre."
+        },
+        {
+          "type": "gap",
+          "sentence": "Bien qu'il ___ tard, le bar est plein.",
+          "options": [
+            "était",
+            "est",
+            "sera",
+            "soit"
+          ],
+          "answer": "soit",
+          "tr": "Aunque es tarde, el bar está lleno."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle adore la mer ___ son mari préfère la montagne.",
+          "options": [
+            "malgré",
+            "alors que",
+            "bien que",
+            "pourtant"
+          ],
+          "answer": "alors que",
+          "tr": "A ella le encanta el mar, mientras que su marido prefiere la montaña."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il est riche. ___, il vit simplement. (sin embargo)",
+          "answer": "Pourtant",
+          "accept": [
+            "Cependant",
+            "Toutefois"
+          ],
+          "tr": "Es rico. Sin embargo, vive con sencillez."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Usa «malgré».",
+          "source": "Il était fatigué, mais il est venu.",
+          "answer": "Malgré sa fatigue, il est venu.",
+          "accept": [
+            "Malgré la fatigue, il est venu.",
+            "Il est venu malgré sa fatigue.",
+            "Il est venu malgré la fatigue."
+          ],
+          "tr": "A pesar del cansancio, vino."
+        },
+        {
+          "type": "order",
+          "answer": "J'ai beau lui expliquer il ne m'écoute pas",
+          "tr": "Por mucho que se lo explico, no me escucha."
+        },
+        {
+          "type": "translate",
+          "prompt": "Aunque es caro, lo compro. (con «bien que»)",
+          "answer": "Bien que ce soit cher, je l'achète.",
+          "accept": [
+            "Bien que ce soit cher, je le prends."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "On a beau dire, ça fait du bien.",
+          "tr": "Se diga lo que se diga, sienta bien."
+        },
+        {
+          "type": "order",
+          "answer": "Bien qu'il soit tard, le bar est plein",
+          "tr": "Aunque es tarde, el bar está lleno."
+        },
+        {
+          "type": "listen",
+          "answer": "Malgré la chaleur, ils ont continué à marcher.",
+          "tr": "A pesar del calor, siguieron andando."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "En marchant",
+      "focus": "El gerundio",
+      "intro": "En + participio presente: en marchant, en faisant, en étant. Expresa simultaneidad (il chante en travaillant), manera (on apprend en essayant) o condición. El sujeto debe ser el mismo. Se forma con nous: nous buvons, en buvant. Irregulares: étant, ayant, sachant. No equivale a «estar + gerundio»: eso es être en train de.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Il s'est blessé ___ du vélo.",
+          "options": [
+            "en faisant",
+            "en train de faire",
+            "faisant à",
+            "en faire"
+          ],
+          "answer": "en faisant",
+          "tr": "Se hizo daño montando en bici."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle est ___ manger.",
+          "options": [
+            "en train de",
+            "en mangeant",
+            "en",
+            "mangeant"
+          ],
+          "answer": "en train de",
+          "tr": "Está comiendo.",
+          "explain": "Acción en curso: être en train de."
+        },
+        {
+          "type": "gap",
+          "sentence": "En ___ plus tôt, tu aurais trouvé une place.",
+          "options": [
+            "arrivé",
+            "arrivent",
+            "arrivant",
+            "arriver"
+          ],
+          "answer": "arrivant",
+          "tr": "Llegando antes, habrías encontrado sitio."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ne parle pas en ___ ! (manger)",
+          "answer": "mangeant",
+          "tr": "¡No hables comiendo!",
+          "explain": "La -e mantiene el sonido suave de la g."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il a répondu en ___. (sourire)",
+          "answer": "souriant",
+          "tr": "Contestó sonriendo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Usa el gerundio.",
+          "source": "Je travaille et j'écoute la radio.",
+          "answer": "Je travaille en écoutant la radio.",
+          "accept": [
+            "J'écoute la radio en travaillant."
+          ],
+          "tr": "Trabajo escuchando la radio."
+        },
+        {
+          "type": "translate",
+          "prompt": "Aprendo francés leyendo.",
+          "answer": "J'apprends le français en lisant."
+        },
+        {
+          "type": "listen",
+          "answer": "Il est sorti en claquant la porte.",
+          "tr": "Salió dando un portazo."
+        },
+        {
+          "type": "order",
+          "answer": "Il s'est blessé en faisant du vélo",
+          "tr": "Se hizo daño montando en bici."
+        },
+        {
+          "type": "listen",
+          "answer": "En arrivant plus tôt, tu aurais trouvé une place.",
+          "tr": "Llegando antes, habrías encontrado sitio."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Il a demandé si…",
+      "focus": "Preguntas y pasado en estilo indirecto",
+      "tags": [
+        "discours-indirect",
+        "discours-rapporte"
+      ],
+      "intro": "Con el verbo introductor en pasado cambian los tiempos: presente, imparfait; passé composé, plus-que-parfait; futuro, condicional. Las preguntas de sí o no llevan si; qu'est-ce que pasa a ce que; las órdenes, a de + infinitivo. Demain pasa a le lendemain; hier, a la veille.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Il a dit qu'il ___ le lendemain.",
+          "options": [
+            "viendra",
+            "viendrait",
+            "vient",
+            "est venu"
+          ],
+          "answer": "viendrait",
+          "tr": "Dijo que vendría al día siguiente."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle m'a demandé ___ j'avais faim.",
+          "options": [
+            "si",
+            "ce que",
+            "que",
+            "est-ce que"
+          ],
+          "answer": "si",
+          "tr": "Me preguntó si tenía hambre."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il voulait savoir ___ tu faisais.",
+          "options": [
+            "que",
+            "si",
+            "ce que",
+            "qu'est-ce que"
+          ],
+          "answer": "ce que",
+          "tr": "Quería saber qué hacías."
+        },
+        {
+          "type": "gap",
+          "sentence": "Le maire a affirmé que le projet ___ terminé. (être)",
+          "answer": "était",
+          "tr": "El alcalde afirmó que el proyecto estaba terminado."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a estilo indirecto: Elle m'a demandé…",
+          "source": "« Où habites-tu ? »",
+          "answer": "Elle m'a demandé où j'habitais.",
+          "tr": "Me preguntó dónde vivía."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a estilo indirecto: Il m'a dit…",
+          "source": "« Ferme la porte. »",
+          "answer": "Il m'a dit de fermer la porte.",
+          "tr": "Me dijo que cerrara la puerta."
+        },
+        {
+          "type": "translate",
+          "prompt": "Dijo que había perdido las llaves.",
+          "answer": "Il a dit qu'il avait perdu les clés.",
+          "accept": [
+            "Il a dit qu'il avait perdu ses clés.",
+            "Elle a dit qu'elle avait perdu les clés.",
+            "Elle a dit qu'elle avait perdu ses clés."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "On m'a dit que tu cherchais du travail.",
+          "tr": "Me han dicho que buscabas trabajo."
+        },
+        {
+          "type": "order",
+          "answer": "Le maire a affirmé que le projet était terminé",
+          "tr": "El alcalde afirmó que el proyecto estaba terminado."
+        },
+        {
+          "type": "listen",
+          "answer": "Elle m'a demandé si j'avais faim.",
+          "tr": "Me preguntó si tenía hambre."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Je te le donne",
+      "focus": "Dos pronombres juntos",
+      "tags": [
+        "pronoms"
+      ],
+      "intro": "Orden: me, te, nous, vous + le, la, les; después le, la, les + lui, leur; y al final y, en. Je te le donne; je le lui donne; il m'en parle. En imperativo afirmativo: donne-le-moi. No hay «se lo»: es le lui o le leur.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Ce livre ? Je ___ ai déjà rendu. (a ella)",
+          "options": [
+            "se le",
+            "lui le",
+            "la lui",
+            "le lui"
+          ],
+          "answer": "le lui",
+          "tr": "¿Ese libro? Ya se lo he devuelto.",
+          "explain": "Le va delante de lui."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les photos, il ___ a montrées. (a nosotros)",
+          "options": [
+            "les leur",
+            "nous leur",
+            "les nous",
+            "nous les"
+          ],
+          "answer": "nous les",
+          "tr": "Las fotos nos las enseñó."
+        },
+        {
+          "type": "gap",
+          "sentence": "De ses problèmes ? Il ne ___ parle jamais. (a mí)",
+          "options": [
+            "m'en",
+            "me le",
+            "m'y",
+            "en me"
+          ],
+          "answer": "m'en",
+          "tr": "¿De sus problemas? Nunca me habla de ellos."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu veux la clé ? Je te ___ donne.",
+          "answer": "la",
+          "tr": "¿Quieres la llave? Te la doy."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye los dos complementos.",
+          "source": "Je donne les billets à Paul.",
+          "answer": "Je les lui donne.",
+          "tr": "Se los doy."
+        },
+        {
+          "type": "order",
+          "answer": "Ne me le répète pas toutes les cinq minutes",
+          "tr": "No me lo repitas cada cinco minutos."
+        },
+        {
+          "type": "translate",
+          "prompt": "¡Dámelo!",
+          "answer": "Donne-le-moi !"
+        },
+        {
+          "type": "listen",
+          "answer": "Je vous l'avais bien dit.",
+          "tr": "Ya se lo había dicho."
+        },
+        {
+          "type": "listen",
+          "answer": "Tu veux la clé ? Je te la donne.",
+          "tr": "¿Quieres la llave? Te la doy."
+        },
+        {
+          "type": "listen",
+          "answer": "De ses problèmes ? Il ne m'en parle jamais.",
+          "tr": "¿De sus problemas? Nunca me habla de ellos."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Protéger la planète",
+      "focus": "Vocabulario del medio ambiente",
+      "intro": "Le réchauffement climatique, la sécheresse, les déchets, le tri. Trier = separar residuos; gaspiller = derrochar; jeter = tirar. En matière de = en cuestión de. Para proponer: on pourrait, il suffirait de, à condition de.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "les déchets",
+              "los residuos"
+            ],
+            [
+              "la sécheresse",
+              "la sequía"
+            ],
+            [
+              "gaspiller",
+              "derrochar"
+            ],
+            [
+              "trier",
+              "separar, clasificar"
+            ],
+            [
+              "une espèce menacée",
+              "una especie amenazada"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Il faut ___ le verre et le papier.",
+          "options": [
+            "tirer",
+            "trier",
+            "polluer",
+            "gaspiller"
+          ],
+          "answer": "trier",
+          "tr": "Hay que separar el vidrio y el papel."
+        },
+        {
+          "type": "gap",
+          "sentence": "On ___ trop d'eau en été.",
+          "options": [
+            "gaspille",
+            "trie",
+            "protège",
+            "recycle"
+          ],
+          "answer": "gaspille",
+          "tr": "Se derrocha demasiada agua en verano."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il suffirait ___ éteindre les lumières.",
+          "options": [
+            "d'",
+            "pour",
+            "à",
+            "que"
+          ],
+          "answer": "d'",
+          "tr": "Bastaría con apagar las luces."
+        },
+        {
+          "type": "gap",
+          "sentence": "Le niveau de la mer ___ chaque année. (monter)",
+          "answer": "monte",
+          "tr": "El nivel del mar sube cada año."
+        },
+        {
+          "type": "order",
+          "answer": "Les plages sont nettoyées chaque printemps par des bénévoles",
+          "tr": "Cada primavera, unos voluntarios limpian las playas."
+        },
+        {
+          "type": "translate",
+          "prompt": "Tiramos demasiada comida.",
+          "answer": "On jette trop de nourriture.",
+          "accept": [
+            "Nous jetons trop de nourriture."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Cette forêt met cent ans à repousser.",
+          "tr": "Este bosque tarda cien años en volver a crecer."
+        },
+        {
+          "type": "order",
+          "answer": "Le niveau de la mer monte chaque année",
+          "tr": "El nivel del mar sube cada año."
+        },
+        {
+          "type": "listen",
+          "answer": "Il faut trier le verre et le papier.",
+          "tr": "Hay que separar el vidrio y el papel."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Le gardien des posidonies",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Que fait Dominique aujourd'hui ?",
+          "options": [
+            "Il continue à pêcher au large",
+            "Il demande aux bateaux de déplacer leur ancre",
+            "Il vend des bouées aux touristes",
+            "Il donne des amendes"
+          ],
+          "answer": "Il demande aux bateaux de déplacer leur ancre"
+        },
+        {
+          "type": "choice",
+          "prompt": "Qu'est-ce que la posidonie ?",
+          "options": [
+            "Une plante marine qui abrite beaucoup d'espèces",
+            "Un rocher célèbre de Bonifacio",
+            "Un type de bateau de pêche",
+            "Un poisson protégé par la loi"
+          ],
+          "answer": "Une plante marine qui abrite beaucoup d'espèces"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que lui répondait-on au début ?",
+          "options": [
+            "Qu'on le savait déjà",
+            "Que la mer était assez grande",
+            "Qu'on ne parlait pas français",
+            "Qu'on paierait l'amende"
+          ],
+          "answer": "Que la mer était assez grande"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que préfère-t-il faire ?",
+          "options": [
+            "Écrire aux journaux",
+            "Expliquer plutôt que punir",
+            "Appeler la police",
+            "Interdire l'entrée du port"
+          ],
+          "answer": "Expliquer plutôt que punir"
+        },
+        {
+          "type": "gap",
+          "sentence": "Bien qu'une amende ___ prévue, il préfère expliquer. (être)",
+          "answer": "soit",
+          "tr": "Aunque está prevista una multa, prefiere explicar."
+        },
+        {
+          "type": "choice",
+          "prompt": "Qui ne l'écoute toujours pas ?",
+          "options": [
+            "Les pêcheurs du village",
+            "Les gens de la mairie",
+            "Les propriétaires des plus gros yachts",
+            "Les touristes à pied"
+          ],
+          "answer": "Les propriétaires des plus gros yachts"
+        }
+      ],
+      "passage": "Dominique Santoni a été pêcheur pendant trente ans au large de Bonifacio. Aujourd'hui, il passe ses étés à demander aux plaisanciers de déplacer leur ancre. En effet, la posidonie, une plante marine qui abrite des centaines d'espèces, est arrachée par les bateaux et met un siècle à repousser. « Au début, on me répondait que la mer était assez grande », raconte-t-il en souriant. Bien qu'une amende soit prévue, il préfère expliquer. Grâce à lui, une vingtaine de bouées ont été installées. Malgré ces progrès, les plus gros yachts continuent de s'ancrer là où ils veulent."
+    }
+  ]
+}

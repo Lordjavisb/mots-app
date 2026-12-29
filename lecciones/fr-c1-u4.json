@@ -1,0 +1,733 @@
+{
+  "id": "fr-c1-u4",
+  "lang": "fr",
+  "level": "C1",
+  "title": "La lengua viva",
+  "description": "Variedades, trampas y lenguajes especiales.",
+  "region": "Québec",
+  "theme": "montagne",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Du Québec à Bruxelles",
+      "focus": "El francés fuera de Francia",
+      "tags": [
+        "registre"
+      ],
+      "intro": "En Bélgica y Suiza: septante (70), nonante (90); en Suiza, también huitante. En Quebec: magasiner (ir de compras), un char (coche), une blonde (novia), déjeuner, dîner, souper para las tres comidas; tu veux-tu ? como pregunta. Fin de semaine en vez de week-end; courriel en vez de mail.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "septante",
+              "setenta (Bélgica, Suiza)"
+            ],
+            [
+              "magasiner",
+              "ir de compras (Quebec)"
+            ],
+            [
+              "un char",
+              "un coche (Quebec)"
+            ],
+            [
+              "souper",
+              "cenar (Quebec)"
+            ],
+            [
+              "un courriel",
+              "un correo electrónico"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "En Belgique, 90 se dit ___.",
+          "options": [
+            "nonante",
+            "neuvante",
+            "huitante",
+            "quatre-vingt-dix"
+          ],
+          "answer": "nonante",
+          "tr": "En Bélgica, 90 se dice nonante."
+        },
+        {
+          "type": "gap",
+          "sentence": "À Montréal, on va ___ le samedi.",
+          "options": [
+            "boutiquer",
+            "magasin",
+            "magasiner",
+            "shopping"
+          ],
+          "answer": "magasiner",
+          "tr": "En Montreal se va de compras los sábados."
+        },
+        {
+          "type": "choice",
+          "prompt": "Un quebequés te dice: «On soupe à six heures.» Te invita a…",
+          "options": [
+            "desayunar",
+            "cenar",
+            "merendar",
+            "tomar sopa"
+          ],
+          "answer": "cenar"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Ma blonde arrive ce soir», en Quebec, significa…",
+          "options": [
+            "Llega una mujer rubia",
+            "Llega mi cerveza",
+            "Mi hermana llega esta noche",
+            "Mi novia llega esta noche"
+          ],
+          "answer": "Mi novia llega esta noche"
+        },
+        {
+          "type": "gap",
+          "sentence": "J'ai payé ___ francs suisses. (70, en Ginebra)",
+          "answer": "septante",
+          "tr": "He pagado setenta francos suizos."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo al francés de Francia.",
+          "source": "Je magasine en fin de semaine.",
+          "answer": "Je fais les magasins le week-end.",
+          "accept": [
+            "Je fais du shopping le week-end.",
+            "Je fais les courses le week-end."
+          ],
+          "tr": "Voy de compras los fines de semana."
+        },
+        {
+          "type": "listen",
+          "answer": "Tu veux-tu un café ?",
+          "tr": "¿Quieres un café? (Quebec)",
+          "explain": "El segundo tu es una partícula interrogativa."
+        },
+        {
+          "type": "order",
+          "answer": "À Montréal, on va magasiner le samedi",
+          "tr": "En Montreal se va de compras los sábados."
+        },
+        {
+          "type": "listen",
+          "answer": "J'ai payé septante francs suisses.",
+          "tr": "He pagado setenta francos suizos."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Les faux amis",
+      "focus": "Parecidos engañosos",
+      "tags": [
+        "nuance"
+      ],
+      "intro": "Actuellement (en este momento), éventuellement (quizá, llegado el caso), sensible (sensible), constipé (estreñido), embrasser (besar), salir (ensuciar), subir (sufrir, padecer), entendre (oír), gâteau (pastel), nombre (número), quitter (dejar), débile (tonto).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "subir",
+              "sufrir, padecer"
+            ],
+            [
+              "salir",
+              "ensuciar"
+            ],
+            [
+              "entendre",
+              "oír"
+            ],
+            [
+              "éventuellement",
+              "llegado el caso"
+            ],
+            [
+              "constipé",
+              "estreñido"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Le pays a ___ une grave crise.",
+          "options": [
+            "monté",
+            "subi",
+            "souffri",
+            "salie"
+          ],
+          "answer": "subi",
+          "tr": "El país ha sufrido una grave crisis."
+        },
+        {
+          "type": "gap",
+          "sentence": "Viens demain, ou ___ samedi si tu préfères.",
+          "options": [
+            "eventuel",
+            "finalement",
+            "éventuellement",
+            "actuellement"
+          ],
+          "answer": "éventuellement",
+          "tr": "Ven mañana, o quizá el sábado si lo prefieres."
+        },
+        {
+          "type": "choice",
+          "prompt": "Tienes la nariz tapada. ¿Qué dices?",
+          "options": [
+            "Je suis enrhumé",
+            "Je suis embarrassé",
+            "Je suis embrassé",
+            "Je suis constipé"
+          ],
+          "answer": "Je suis enrhumé",
+          "explain": "Constipé es estreñido."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Elle a quitté Paul» significa que…",
+          "options": [
+            "le quitó algo",
+            "lo dejó",
+            "lo echó de casa",
+            "se lo llevó"
+          ],
+          "answer": "lo dejó"
+        },
+        {
+          "type": "gap",
+          "sentence": "Attention, tu vas ___ ta chemise ! (ensuciar)",
+          "answer": "salir",
+          "tr": "¡Cuidado, te vas a manchar la camisa!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Actualmente vive en Quebec.",
+          "answer": "Actuellement, il vit au Québec.",
+          "accept": [
+            "Il vit actuellement au Québec.",
+            "Elle vit actuellement au Québec.",
+            "Actuellement, elle vit au Québec."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Je ne t'entends pas, ça coupe.",
+          "tr": "No te oigo, se corta."
+        },
+        {
+          "type": "order",
+          "answer": "Attention, tu vas salir ta chemise",
+          "tr": "¡Cuidado, te vas a manchar la camisa!"
+        },
+        {
+          "type": "listen",
+          "answer": "Le pays a subi une grave crise.",
+          "tr": "El país ha sufrido una grave crisis."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Pièges à l'écrit",
+      "focus": "Homófonos y concordancias difíciles",
+      "intro": "Quand, quant à, qu'en. Près de (cerca), prêt à (dispuesto a). Davantage (más), d'avantages (de ventajas). Quelque (unos, aproximadamente), quel que. Se rappeler algo, se souvenir de algo. Après que lleva indicativo: après qu'il est parti. Tout adverbio concuerda ante femenino con consonante: toute petite.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "___ à lui, il n'a rien dit.",
+          "options": [
+            "Camp",
+            "Quand",
+            "Quant",
+            "Qu'en"
+          ],
+          "answer": "Quant",
+          "tr": "En cuanto a él, no dijo nada."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il est ___ à tout pour réussir.",
+          "options": [
+            "pris",
+            "prêt",
+            "près",
+            "prés"
+          ],
+          "answer": "prêt",
+          "tr": "Está dispuesto a todo para triunfar."
+        },
+        {
+          "type": "gap",
+          "sentence": "Nous devrions lire ___.",
+          "options": [
+            "d'avantage",
+            "l'avantage",
+            "d'avantages",
+            "davantage"
+          ],
+          "answer": "davantage",
+          "tr": "Deberíamos leer más."
+        },
+        {
+          "type": "gap",
+          "sentence": "Je me rappelle ___.",
+          "options": [
+            "sur cette soirée",
+            "à cette soirée",
+            "cette soirée",
+            "de cette soirée"
+          ],
+          "answer": "cette soirée",
+          "tr": "Recuerdo esa noche.",
+          "explain": "Se rappeler, sin preposición."
+        },
+        {
+          "type": "gap",
+          "sentence": "Après qu'il est ___, tout le monde a parlé. (partir)",
+          "answer": "parti",
+          "tr": "Después de que se fuera, todos hablaron."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle est ___ surprise. (tout)",
+          "answer": "toute",
+          "tr": "Está muy sorprendida."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es correcta?",
+          "options": [
+            "Ils se sont parler",
+            "Ils se sont parlés",
+            "Ils s'ont parlé",
+            "Ils se sont parlé"
+          ],
+          "answer": "Ils se sont parlé",
+          "explain": "Parler à: el pronombre es indirecto y no hay concordancia."
+        },
+        {
+          "type": "order",
+          "answer": "Quelque cent personnes attendaient près de la gare",
+          "tr": "Unas cien personas esperaban cerca de la estación."
+        },
+        {
+          "type": "order",
+          "answer": "Elle est toute surprise",
+          "tr": "Está muy sorprendida."
+        },
+        {
+          "type": "listen",
+          "answer": "Quant à lui, il n'a rien dit.",
+          "tr": "En cuanto a él, no dijo nada."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Le langage familier",
+      "focus": "Coloquial y verlan",
+      "tags": [
+        "registre"
+      ],
+      "intro": "Coloquial: bosser (currar), un boulot, un truc, le fric, un flic, piquer (robar), être crevé, kiffer. El verlan invierte sílabas: louche, chelou (raro); fête, teuf; femme, meuf; énervé, vénère. El ne de la negación desaparece: j'sais pas. Entenderlo es útil; usarlo exige confianza.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "bosser",
+              "currar"
+            ],
+            [
+              "le fric",
+              "la pasta"
+            ],
+            [
+              "chelou",
+              "raro"
+            ],
+            [
+              "être crevé",
+              "estar reventado"
+            ],
+            [
+              "une teuf",
+              "una fiesta"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Il est ___, ce mec : il ne parle à personne. (verlan de «louche»)",
+          "options": [
+            "ouf",
+            "relou",
+            "chelou",
+            "vénère"
+          ],
+          "answer": "chelou",
+          "tr": "Es raro, ese tío: no habla con nadie."
+        },
+        {
+          "type": "gap",
+          "sentence": "Je suis ___, je rentre me coucher.",
+          "options": [
+            "piqué",
+            "kiffé",
+            "crevé",
+            "bossé"
+          ],
+          "answer": "crevé",
+          "tr": "Estoy reventado, me voy a la cama."
+        },
+        {
+          "type": "choice",
+          "prompt": "«On m'a piqué mon vélo» en registro corriente es…",
+          "options": [
+            "On m'a prêté mon vélo",
+            "On m'a vendu mon vélo",
+            "On m'a crevé mon vélo",
+            "On m'a volé mon vélo"
+          ],
+          "answer": "On m'a volé mon vélo"
+        },
+        {
+          "type": "gap",
+          "sentence": "Demain, je ___ jusqu'à vingt heures. (bosser)",
+          "answer": "bosse",
+          "tr": "Mañana curro hasta las ocho de la tarde."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente.",
+          "source": "J'ai pas de fric.",
+          "answer": "Je n'ai pas d'argent.",
+          "tr": "No tengo dinero."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente.",
+          "source": "Quel boulot !",
+          "answer": "Quel travail !",
+          "tr": "¡Qué trabajo!"
+        },
+        {
+          "type": "listen",
+          "answer": "T'inquiète, je gère.",
+          "tr": "Tranqui, yo me encargo."
+        },
+        {
+          "type": "order",
+          "answer": "Je suis crevé, je rentre me coucher",
+          "tr": "Estoy reventado, me voy a la cama."
+        },
+        {
+          "type": "listen",
+          "answer": "Demain, je bosse jusqu'à vingt heures.",
+          "tr": "Mañana curro hasta las ocho de la tarde."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Presque le même mot",
+      "focus": "Parónimos",
+      "tags": [
+        "nuance"
+      ],
+      "intro": "Se parecen y no son lo mismo: éminent (ilustre), imminent (inminente); conjecture (suposición), conjoncture (coyuntura); infraction, effraction (con fractura); acception (sentido), acceptation; prolongement (en el espacio), prolongation (en el tiempo); luxurieux (lujurioso), luxuriant (exuberante).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "imminent",
+              "inminente"
+            ],
+            [
+              "éminent",
+              "ilustre"
+            ],
+            [
+              "une effraction",
+              "un allanamiento con fractura"
+            ],
+            [
+              "une infraction",
+              "una infracción"
+            ],
+            [
+              "luxuriant",
+              "exuberante"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Son départ est ___ : ses valises sont prêtes.",
+          "options": [
+            "émergent",
+            "éminent",
+            "immanent",
+            "imminent"
+          ],
+          "answer": "imminent",
+          "tr": "Su marcha es inminente: tiene las maletas listas."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les cambrioleurs sont entrés par ___.",
+          "options": [
+            "infraction",
+            "infection",
+            "fraction",
+            "effraction"
+          ],
+          "answer": "effraction",
+          "tr": "Los ladrones entraron forzando la puerta."
+        },
+        {
+          "type": "gap",
+          "sentence": "Dans la ___ actuelle, personne n'investit.",
+          "options": [
+            "conjecture",
+            "conjugaison",
+            "conjoncture",
+            "conjonction"
+          ],
+          "answer": "conjoncture",
+          "tr": "En la coyuntura actual, nadie invierte."
+        },
+        {
+          "type": "gap",
+          "sentence": "Une végétation ___ couvrait la vallée.",
+          "options": [
+            "luxe",
+            "luxurieuse",
+            "luxuriante",
+            "luxueuse"
+          ],
+          "answer": "luxuriante",
+          "tr": "Una vegetación exuberante cubría el valle."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il s'est perdu en ___ sur la cause de l'accident. (suposiciones)",
+          "answer": "conjectures",
+          "tr": "Se perdió en conjeturas sobre la causa del accidente."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Dans toutes les acceptions du terme» habla de…",
+          "options": [
+            "todos los sentidos de la palabra",
+            "la aceptación general",
+            "las condiciones del contrato",
+            "todas las excepciones"
+          ],
+          "answer": "todos los sentidos de la palabra"
+        },
+        {
+          "type": "order",
+          "answer": "La prolongation du match a duré trente minutes",
+          "tr": "La prórroga del partido duró treinta minutos."
+        },
+        {
+          "type": "order",
+          "answer": "Une végétation luxuriante couvrait la vallée",
+          "tr": "Una vegetación exuberante cubría el valle."
+        },
+        {
+          "type": "listen",
+          "answer": "Son départ est imminent : ses valises sont prêtes.",
+          "tr": "Su marcha es inminente: tiene las maletas listas."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "La langue du droit",
+      "focus": "Leer un contrato",
+      "tags": [
+        "registre-juridique"
+      ],
+      "intro": "El francés jurídico ama las fórmulas fijas: le présent contrat, ci-après dénommé, nonobstant (no obstante), à défaut de (a falta de), sous réserve de (a reserva de), en vertu de, il est stipulé que. Résilier = rescindir; échoir = vencer; le preneur = el arrendatario; le bailleur = el arrendador.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "résilier",
+              "rescindir"
+            ],
+            [
+              "le bailleur",
+              "el arrendador"
+            ],
+            [
+              "nonobstant",
+              "no obstante"
+            ],
+            [
+              "sous réserve de",
+              "a reserva de"
+            ],
+            [
+              "à défaut de",
+              "a falta de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Le bail peut être ___ avec un préavis de trois mois.",
+          "options": [
+            "résigné",
+            "résilié",
+            "résolu à",
+            "résidé"
+          ],
+          "answer": "résilié",
+          "tr": "El contrato de alquiler puede rescindirse con tres meses de preaviso."
+        },
+        {
+          "type": "gap",
+          "sentence": "À ___ de paiement, le contrat prendra fin.",
+          "options": [
+            "défaut",
+            "faute",
+            "manque",
+            "absence que"
+          ],
+          "answer": "défaut",
+          "tr": "A falta de pago, el contrato finalizará."
+        },
+        {
+          "type": "gap",
+          "sentence": "La société Lanvier, ___ dénommée « le bailleur »…",
+          "options": [
+            "ci-après",
+            "ci-gît",
+            "après-ci",
+            "ci-devant"
+          ],
+          "answer": "ci-après",
+          "tr": "La sociedad Lanvier, en adelante «el arrendador»…"
+        },
+        {
+          "type": "gap",
+          "sentence": "En ___ de l'article 12, la caution est restituée.",
+          "answer": "vertu",
+          "tr": "En virtud del artículo 12, se devuelve la fianza."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente.",
+          "source": "Nonobstant la pluie, la visite aura lieu.",
+          "answer": "Malgré la pluie, la visite aura lieu.",
+          "tr": "A pesar de la lluvia, se hará la visita."
+        },
+        {
+          "type": "order",
+          "answer": "Le présent contrat est conclu pour une durée de trois ans",
+          "tr": "El presente contrato se celebra por una duración de tres años."
+        },
+        {
+          "type": "listen",
+          "answer": "Sous réserve de l'accord des deux parties.",
+          "tr": "A reserva del acuerdo de ambas partes."
+        },
+        {
+          "type": "order",
+          "answer": "À défaut de paiement, le contrat prendra fin",
+          "tr": "A falta de pago, el contrato finalizará."
+        },
+        {
+          "type": "order",
+          "answer": "En vertu de l'article 12, la caution est restituée",
+          "tr": "En virtud del artículo 12, se devuelve la fianza."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : La dame aux mots",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Que collectionne Rolande ?",
+          "options": [
+            "Les timbres",
+            "Les recettes de cuisine",
+            "Les mots de ses voisins",
+            "Les livres anciens"
+          ],
+          "answer": "Les mots de ses voisins"
+        },
+        {
+          "type": "choice",
+          "prompt": "Pourquoi dit-elle « septante » ?",
+          "options": [
+            "Parce qu'elle a vécu à Genève",
+            "Parce qu'elle s'est trompée",
+            "Parce qu'elle est belge",
+            "Parce qu'on le dit à Paris"
+          ],
+          "answer": "Parce qu'elle a vécu à Genève"
+        },
+        {
+          "type": "choice",
+          "prompt": "Quelle condition l'éditeur a-t-il posée ?",
+          "options": [
+            "Signer d'un autre nom",
+            "Adapter certaines expressions",
+            "S'installer à Paris",
+            "Baisser le prix du livre"
+          ],
+          "answer": "Adapter certaines expressions"
+        },
+        {
+          "type": "choice",
+          "prompt": "Pourquoi a-t-elle refusé ?",
+          "options": [
+            "Parce qu'elle n'avait pas le temps",
+            "Parce qu'un mot corrigé est un mot perdu",
+            "Parce qu'elle déteste Paris",
+            "Parce qu'elle voulait plus d'argent"
+          ],
+          "answer": "Parce qu'un mot corrigé est un mot perdu"
+        },
+        {
+          "type": "gap",
+          "sentence": "Les cahiers sont ___ à servir. (près / prêts)",
+          "answer": "prêts",
+          "tr": "Los cuadernos están listos para servir."
+        },
+        {
+          "type": "choice",
+          "prompt": "Quel est le ton de la fin ?",
+          "options": [
+            "Accusateur",
+            "Tragique",
+            "Affectueux, avec une pointe d'humour",
+            "Scientifique"
+          ],
+          "answer": "Affectueux, avec une pointe d'humour"
+        }
+      ],
+      "passage": "À Québec, Rolande Tremblay collectionne les mots comme d'autres les timbres. Institutrice à la retraite, elle note dans des cahiers tout ce que ses voisins disent et que les dictionnaires ignorent. « Actuellement, j'en suis à septante cahiers », plaisante-t-elle, elle qui a vécu dix ans à Genève. Un éditeur parisien lui a proposé un livre, sous réserve de « traduire » certaines expressions. Elle a refusé tout net : après qu'on a corrigé un mot, dit-elle, il ne revient plus. Ses cahiers dorment donc dans la cuisine, entre la farine et le sirop d'érable, prêts à servir."
+    }
+  ]
+}

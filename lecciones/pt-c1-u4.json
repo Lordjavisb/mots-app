@@ -1,0 +1,734 @@
+{
+  "id": "pt-c1-u4",
+  "lang": "pt",
+  "level": "C1",
+  "title": "A língua viva",
+  "description": "Variedades, trampas y lenguajes especiales.",
+  "region": "Lagos",
+  "theme": "mer",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "De Luanda a Maputo",
+      "focus": "El portugués en África",
+      "intro": "En Angola: bué (mucho, llegado también a Lisboa), musseque (barrio pobre), kota (persona mayor), candongueiro (furgoneta de transporte). En Mozambique: machamba (huerta), chapa (furgoneta), estamos juntos como despedida. La norma escrita sigue a la europea; el ritmo y el léxico, no.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "bué",
+              "mucho"
+            ],
+            [
+              "kota",
+              "persona mayor"
+            ],
+            [
+              "musseque",
+              "barrio humilde de Luanda"
+            ],
+            [
+              "machamba",
+              "huerta (Mozambique)"
+            ],
+            [
+              "chapa",
+              "furgoneta de transporte (Mozambique)"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Esta música é ___ fixe!",
+          "options": [
+            "muito de",
+            "kota",
+            "bem que",
+            "bué"
+          ],
+          "answer": "bué",
+          "tr": "¡Esta música mola mucho!",
+          "explain": "Bué viene de Angola."
+        },
+        {
+          "type": "gap",
+          "sentence": "Em Maputo, vou para o trabalho de ___.",
+          "options": [
+            "machamba",
+            "musseque",
+            "kota",
+            "chapa"
+          ],
+          "answer": "chapa",
+          "tr": "En Maputo voy al trabajo en furgoneta."
+        },
+        {
+          "type": "choice",
+          "prompt": "En Luanda, «o meu kota» puede ser…",
+          "options": [
+            "mi hijo pequeño",
+            "mi casa",
+            "mi coche",
+            "mi padre"
+          ],
+          "answer": "mi padre"
+        },
+        {
+          "type": "choice",
+          "prompt": "Un mozambiqueño se despide: «Estamos juntos.» Quiere decir…",
+          "options": [
+            "vamos a vivir juntos",
+            "cuenta conmigo, hasta luego",
+            "somos familia",
+            "espérame aquí"
+          ],
+          "answer": "cuenta conmigo, hasta luego"
+        },
+        {
+          "type": "gap",
+          "sentence": "A minha avó planta milho na ___. (huerta, en Mozambique)",
+          "answer": "machamba",
+          "tr": "Mi abuela planta maíz en la huerta."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente europeo.",
+          "source": "Está bué calor.",
+          "answer": "Está muito calor.",
+          "tr": "Hace mucho calor."
+        },
+        {
+          "type": "order",
+          "answer": "O português de Angola tem um ritmo próprio",
+          "tr": "El portugués de Angola tiene un ritmo propio."
+        },
+        {
+          "type": "listen",
+          "answer": "Tenho bué saudades tuas.",
+          "tr": "Te echo mucho de menos."
+        },
+        {
+          "type": "order",
+          "answer": "Em Maputo, vou para o trabalho de chapa",
+          "tr": "En Maputo voy al trabajo en furgoneta."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Os falsos amigos (II)",
+      "focus": "Más parecidos engañosos",
+      "tags": [
+        "falsos-amigos"
+      ],
+      "intro": "Esquisito (raro), apelido (apellido), espantoso (asombroso, según contexto), polvo (pulpo), vaso (maceta), copo (vaso), oficina (taller), escritório (oficina), ninho (nido), salsa (perejil), rato (ratón), cena (escena; coloquial, cosa), largo (ancho; plaza).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "esquisito",
+              "raro"
+            ],
+            [
+              "polvo",
+              "pulpo"
+            ],
+            [
+              "copo",
+              "vaso"
+            ],
+            [
+              "oficina",
+              "taller"
+            ],
+            [
+              "salsa",
+              "perejil"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Deixei o carro na ___.",
+          "options": [
+            "escrivaninha",
+            "loja de",
+            "oficina",
+            "escritório"
+          ],
+          "answer": "oficina",
+          "tr": "Dejé el coche en el taller."
+        },
+        {
+          "type": "gap",
+          "sentence": "Põe ___ picada por cima do peixe.",
+          "options": [
+            "polvo de",
+            "cebolinho de",
+            "salsa",
+            "molho"
+          ],
+          "answer": "salsa",
+          "tr": "Pon perejil picado por encima del pescado."
+        },
+        {
+          "type": "choice",
+          "prompt": "«A rua é larga» significa que la calle es…",
+          "options": [
+            "recta",
+            "estrecha",
+            "larga",
+            "ancha"
+          ],
+          "answer": "ancha"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Que homem esquisito!» quiere decir…",
+          "options": [
+            "¡Qué hombre tan raro!",
+            "¡Qué hombre tan guapo!",
+            "¡Qué hombre tan refinado!",
+            "¡Qué hombre tan listo!"
+          ],
+          "answer": "¡Qué hombre tan raro!"
+        },
+        {
+          "type": "gap",
+          "sentence": "Um ___ de água, por favor. (vaso)",
+          "answer": "copo",
+          "tr": "Un vaso de agua, por favor."
+        },
+        {
+          "type": "translate",
+          "prompt": "He pedido pulpo a la brasa.",
+          "answer": "Pedi polvo na brasa.",
+          "accept": [
+            "Pedi polvo assado na brasa.",
+            "Pedi polvo grelhado."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Qual é o seu apelido?",
+          "tr": "¿Cuál es su apellido?"
+        },
+        {
+          "type": "order",
+          "answer": "Um copo de água, por favor",
+          "tr": "Un vaso de agua, por favor."
+        },
+        {
+          "type": "listen",
+          "answer": "Põe salsa picada por cima do peixe.",
+          "tr": "Pon perejil picado por encima del pescado."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Armadilhas da escrita",
+      "focus": "Homófonos y dudas frecuentes",
+      "intro": "Há (hace, hay), à (a la), a. Mas (pero), más (malas). Porque, porquê, por que. Senão (si no, sino), se não. Trás, traz (trae). Vêm (vienen), vêem se escribe hoy veem (ven). Tem, têm. De mais, demais. Ir ao encontro de (a favor), ir de encontro a (contra).",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Cheguei ___ dois dias.",
+          "options": [
+            "à",
+            "a",
+            "ah",
+            "há"
+          ],
+          "answer": "há",
+          "tr": "Llegué hace dos días."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eles ___ o jogo em casa.",
+          "options": [
+            "veem",
+            "vem",
+            "vêm",
+            "vê"
+          ],
+          "answer": "veem",
+          "tr": "Ven el partido en casa.",
+          "explain": "Veem es de ver; vêm, de vir."
+        },
+        {
+          "type": "gap",
+          "sentence": "Despacha-te, ___ perdemos o comboio.",
+          "options": [
+            "se não",
+            "senão",
+            "sem não",
+            "sinão"
+          ],
+          "answer": "senão",
+          "tr": "Date prisa, si no, perdemos el tren."
+        },
+        {
+          "type": "gap",
+          "sentence": "A proposta vai ___ que queremos: aprovamos!",
+          "options": [
+            "de encontro ao",
+            "no encontro o",
+            "contra o",
+            "ao encontro do"
+          ],
+          "answer": "ao encontro do",
+          "tr": "La propuesta va en la línea de lo que queremos: ¡la aprobamos!"
+        },
+        {
+          "type": "gap",
+          "sentence": "Ela ___ sempre o almoço de casa. (trazer)",
+          "answer": "traz",
+          "tr": "Siempre trae la comida de casa."
+        },
+        {
+          "type": "gap",
+          "sentence": "Não sei o ___ da demora. (el motivo)",
+          "answer": "porquê",
+          "tr": "No sé el porqué de la tardanza."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es correcta?",
+          "options": [
+            "Houveram muitos problemas",
+            "Houve muitos problemas",
+            "Ouve muitos problemas",
+            "Haviam muitos problemas"
+          ],
+          "answer": "Houve muitos problemas",
+          "explain": "Haver, «existir», solo en singular."
+        },
+        {
+          "type": "order",
+          "answer": "Se não chover vamos à praia à tarde",
+          "tr": "Si no llueve, vamos a la playa por la tarde."
+        },
+        {
+          "type": "listen",
+          "answer": "A proposta vai ao encontro do que queremos: aprovamos!",
+          "tr": "La propuesta va en la línea de lo que queremos: ¡la aprobamos!"
+        },
+        {
+          "type": "listen",
+          "answer": "Ela traz sempre o almoço de casa.",
+          "tr": "Siempre trae la comida de casa."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "A linguagem familiar",
+      "focus": "Coloquial y jerga",
+      "tags": [
+        "registo"
+      ],
+      "intro": "Fixe (guay), gajo (tío), malta (la peña), pá (muletilla), chatice (fastidio), seca (rollo), bica (café solo en Lisboa), massa y guita (pasta), bazar (pirarse), curtir (molar), tás a ver? (¿sabes?). Está se reduce a tá; estás, a tás. Entenderlo es útil; usarlo exige confianza.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "fixe",
+              "guay"
+            ],
+            [
+              "malta",
+              "la peña"
+            ],
+            [
+              "chatice",
+              "fastidio"
+            ],
+            [
+              "bazar",
+              "pirarse"
+            ],
+            [
+              "guita",
+              "pasta, dinero"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Que ___! Perdi as chaves.",
+          "options": [
+            "fixe",
+            "guita",
+            "malta",
+            "chatice"
+          ],
+          "answer": "chatice",
+          "tr": "¡Qué fastidio! He perdido las llaves."
+        },
+        {
+          "type": "gap",
+          "sentence": "Já é tarde, vou ___.",
+          "options": [
+            "fixar",
+            "bazar",
+            "secar",
+            "curtir"
+          ],
+          "answer": "bazar",
+          "tr": "Ya es tarde, me piro."
+        },
+        {
+          "type": "choice",
+          "prompt": "«A malta vai toda» quiere decir…",
+          "options": [
+            "no va nadie",
+            "la mala va también",
+            "va la familia",
+            "va toda la peña"
+          ],
+          "answer": "va toda la peña"
+        },
+        {
+          "type": "gap",
+          "sentence": "O teu primo é um ___ porreiro. (tío)",
+          "answer": "gajo",
+          "accept": [
+            "tipo"
+          ],
+          "tr": "Tu primo es un tío majo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente.",
+          "source": "Não tenho guita.",
+          "answer": "Não tenho dinheiro.",
+          "tr": "No tengo dinero."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente.",
+          "source": "Tá fixe!",
+          "answer": "Está bem!",
+          "accept": [
+            "Está ótimo!",
+            "Está bom!"
+          ],
+          "tr": "¡Está bien!"
+        },
+        {
+          "type": "order",
+          "answer": "Ó pá deixa-te de histórias",
+          "tr": "Tío, déjate de cuentos."
+        },
+        {
+          "type": "listen",
+          "answer": "Tás a ver o que é que eu quero dizer?",
+          "tr": "¿Ves lo que quiero decir?"
+        },
+        {
+          "type": "listen",
+          "answer": "Que chatice! Perdi as chaves.",
+          "tr": "¡Qué fastidio! He perdido las llaves."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Quase a mesma palavra",
+      "focus": "Parónimos",
+      "intro": "Se parecen y no son lo mismo: iminente (inminente), eminente (ilustre); descrição, discrição; cumprimento (saludo), comprimento (longitud); concelho (municipio), conselho (consejo); despensa, dispensa; ratificar, retificar; emigrar, imigrar; acento, assento.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o concelho",
+              "el municipio"
+            ],
+            [
+              "o conselho",
+              "el consejo"
+            ],
+            [
+              "o comprimento",
+              "la longitud"
+            ],
+            [
+              "o cumprimento",
+              "el saludo"
+            ],
+            [
+              "a discrição",
+              "la discreción"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Lagos é a sede do ___.",
+          "options": [
+            "concerto",
+            "concelho",
+            "concílio",
+            "conselho"
+          ],
+          "answer": "concelho",
+          "tr": "Lagos es la cabecera del municipio."
+        },
+        {
+          "type": "gap",
+          "sentence": "A sala tem dez metros de ___.",
+          "options": [
+            "cumprimento",
+            "largura e",
+            "complemento",
+            "comprimento"
+          ],
+          "answer": "comprimento",
+          "tr": "La sala tiene diez metros de largo."
+        },
+        {
+          "type": "gap",
+          "sentence": "O colapso do muro está ___: afastem-se!",
+          "options": [
+            "imanente",
+            "eminente",
+            "iminente",
+            "evidente que"
+          ],
+          "answer": "iminente",
+          "tr": "El derrumbe del muro es inminente: ¡apártense!"
+        },
+        {
+          "type": "gap",
+          "sentence": "Peço-lhe a maior ___ sobre este assunto.",
+          "options": [
+            "distinção",
+            "discreção",
+            "discrição",
+            "descrição"
+          ],
+          "answer": "discrição",
+          "tr": "Le pido la mayor discreción sobre este asunto."
+        },
+        {
+          "type": "gap",
+          "sentence": "Dou-te um ___: não assines. (consejo)",
+          "answer": "conselho",
+          "tr": "Te doy un consejo: no firmes."
+        },
+        {
+          "type": "choice",
+          "prompt": "«O parlamento ratificou o tratado» significa que lo…",
+          "options": [
+            "aprobó",
+            "corrigió",
+            "tradujo",
+            "rechazó"
+          ],
+          "answer": "aprobó"
+        },
+        {
+          "type": "order",
+          "answer": "Com os melhores cumprimentos",
+          "tr": "Un cordial saludo. (cierre de carta)"
+        },
+        {
+          "type": "order",
+          "answer": "Peço-lhe a maior discrição sobre este assunto",
+          "tr": "Le pido la mayor discreción sobre este asunto."
+        },
+        {
+          "type": "listen",
+          "answer": "O colapso do muro está iminente: afastem-se!",
+          "tr": "El derrumbe del muro es inminente: ¡apártense!"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "A língua do direito",
+      "focus": "Leer un contrato",
+      "tags": [
+        "registo"
+      ],
+      "intro": "El portugués jurídico ama las fórmulas: o presente contrato, doravante designado (en adelante), não obstante, na falta de, sob pena de, sem prejuízo de, nos termos do artigo 12.º. Rescindir; caducar; o senhorio e o arrendatário; o outorgante (el firmante); a cláusula.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "doravante",
+              "en adelante"
+            ],
+            [
+              "o outorgante",
+              "el firmante"
+            ],
+            [
+              "o arrendatário",
+              "el arrendatario"
+            ],
+            [
+              "sob pena de",
+              "so pena de"
+            ],
+            [
+              "nos termos de",
+              "en los términos de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "O contrato pode ser ___ com três meses de aviso prévio.",
+          "options": [
+            "rescindido",
+            "rescisado",
+            "rescendido",
+            "resignado"
+          ],
+          "answer": "rescindido",
+          "tr": "El contrato puede rescindirse con tres meses de preaviso."
+        },
+        {
+          "type": "gap",
+          "sentence": "A sociedade Lanteiro, ___ designada «senhorio»…",
+          "options": [
+            "de ora",
+            "adiante de",
+            "daqui",
+            "doravante"
+          ],
+          "answer": "doravante",
+          "tr": "La sociedad Lanteiro, en adelante «el arrendador»…"
+        },
+        {
+          "type": "gap",
+          "sentence": "Nos ___ do artigo 12.º, a caução é devolvida.",
+          "options": [
+            "outorgantes",
+            "fins",
+            "prazos",
+            "termos"
+          ],
+          "answer": "termos",
+          "tr": "Según lo dispuesto en el artículo 12, se devuelve la fianza."
+        },
+        {
+          "type": "gap",
+          "sentence": "Deve pagar até ao dia 8, sob ___ de multa.",
+          "answer": "pena",
+          "tr": "Debe pagar antes del día 8, so pena de multa."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a registro corriente.",
+          "source": "Não obstante a chuva, a visita realizar-se-á.",
+          "answer": "Apesar da chuva, a visita vai realizar-se.",
+          "accept": [
+            "Apesar da chuva, a visita realiza-se.",
+            "Apesar da chuva, vai haver visita.",
+            "Apesar da chuva, há visita.",
+            "Apesar da chuva, a visita vai fazer-se."
+          ],
+          "tr": "A pesar de la lluvia, se hará la visita."
+        },
+        {
+          "type": "order",
+          "answer": "O presente contrato é celebrado pelo prazo de três anos",
+          "tr": "El presente contrato se celebra por un plazo de tres años."
+        },
+        {
+          "type": "listen",
+          "answer": "Sem prejuízo do disposto na cláusula quinta.",
+          "tr": "Sin perjuicio de lo dispuesto en la cláusula quinta."
+        },
+        {
+          "type": "order",
+          "answer": "Nos termos do artigo 12.º, a caução é devolvida",
+          "tr": "Según lo dispuesto en el artículo 12, se devuelve la fianza."
+        },
+        {
+          "type": "listen",
+          "answer": "Deve pagar até ao dia 8, sob pena de multa.",
+          "tr": "Debe pagar antes del día 8, so pena de multa."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: A senhora das palavras",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "O que coleciona a Dona Custódia?",
+          "options": [
+            "Livros antigos",
+            "Selos",
+            "As palavras dos pescadores",
+            "Receitas de cozinha"
+          ],
+          "answer": "As palavras dos pescadores"
+        },
+        {
+          "type": "choice",
+          "prompt": "Porque é que ela diz «bué»?",
+          "options": [
+            "Porque viveu em Luanda",
+            "Porque é brasileira",
+            "Porque nasceu em Lisboa",
+            "Porque se enganou"
+          ],
+          "answer": "Porque viveu em Luanda"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que condição pôs a editora?",
+          "options": [
+            "Corrigir certas expressões",
+            "Baixar o preço do livro",
+            "Mudar-se para Lisboa",
+            "Assinar com outro nome"
+          ],
+          "answer": "Corrigir certas expressões"
+        },
+        {
+          "type": "choice",
+          "prompt": "«Ia de encontro a tudo o que defende» quer dizer que a proposta…",
+          "options": [
+            "concordava com as ideias dela",
+            "chegou tarde de mais",
+            "chocava com as ideias dela",
+            "a deixou muito contente"
+          ],
+          "answer": "chocava com as ideias dela"
+        },
+        {
+          "type": "gap",
+          "sentence": "Os cadernos estão entre a farinha e a ___. (perejil)",
+          "answer": "salsa",
+          "tr": "Los cuadernos están entre la harina y el perejil."
+        },
+        {
+          "type": "choice",
+          "prompt": "Qual é o tom do final?",
+          "options": [
+            "Acusador",
+            "Afetuoso, com uma ponta de humor",
+            "Científico",
+            "Trágico"
+          ],
+          "answer": "Afetuoso, com uma ponta de humor"
+        }
+      ],
+      "passage": "Em Lagos, a Dona Custódia Reis coleciona palavras como outros colecionam selos. Professora reformada, aponta em cadernos tudo o que os pescadores dizem e os dicionários ignoram. «Já tenho bué cadernos», brinca ela, que viveu dez anos em Luanda. Uma editora de Lisboa propôs-lhe um livro, desde que «corrigisse» certas expressões. Recusou de imediato: uma palavra emendada, diz ela, nunca mais volta. A proposta ia, de resto, de encontro a tudo o que defende. Os cadernos ficaram, pois, na cozinha, entre a farinha e a salsa, prontos a servir."
+    }
+  ]
+}

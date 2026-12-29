@@ -1,0 +1,708 @@
+{
+  "id": "fr-a2-u3",
+  "lang": "fr",
+  "level": "A2",
+  "title": "Casa y ciudad",
+  "description": "Alquilar, orientarse, normas y planes de futuro.",
+  "region": "Nantes",
+  "theme": "cote",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Louer un appartement",
+      "focus": "Vocabulario y condiciones",
+      "tags": [
+        "lieux"
+      ],
+      "intro": "Para alquilar: louer; el alquiler: le loyer; gastos incluidos: charges comprises. Le locataire es el inquilino y le propriétaire, el dueño. Los pisos se describen por piezas: un trois-pièces tiene dos dormitorios y salón. Au rez-de-chaussée, au premier étage.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "le loyer",
+              "el alquiler"
+            ],
+            [
+              "le locataire",
+              "el inquilino"
+            ],
+            [
+              "l'ascenseur",
+              "el ascensor"
+            ],
+            [
+              "meublé",
+              "amueblado"
+            ],
+            [
+              "la caution",
+              "la fianza"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Le ___ est de 650 euros par mois.",
+          "options": [
+            "prix fixe",
+            "loyer",
+            "locataire",
+            "logement"
+          ],
+          "answer": "loyer",
+          "tr": "El alquiler es de 650 euros al mes."
+        },
+        {
+          "type": "gap",
+          "sentence": "L'appartement est ___ troisième étage.",
+          "options": [
+            "en",
+            "dans le",
+            "à la",
+            "au"
+          ],
+          "answer": "au",
+          "tr": "El piso está en la tercera planta."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Charges comprises» significa que…",
+          "options": [
+            "hay que pagar aparte la luz",
+            "está amueblado",
+            "no hay fianza",
+            "los gastos están incluidos"
+          ],
+          "answer": "los gastos están incluidos"
+        },
+        {
+          "type": "gap",
+          "sentence": "Je cherche un studio ___ : je n'ai pas de meubles. (amueblado)",
+          "answer": "meublé",
+          "tr": "Busco un estudio amueblado: no tengo muebles."
+        },
+        {
+          "type": "order",
+          "answer": "Est-ce que je peux visiter l'appartement demain matin",
+          "tr": "¿Puedo visitar el piso mañana por la mañana?"
+        },
+        {
+          "type": "translate",
+          "prompt": "El dueño vive en la planta baja.",
+          "answer": "Le propriétaire habite au rez-de-chaussée.",
+          "accept": [
+            "Le propriétaire vit au rez-de-chaussée."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Il faut payer deux mois de caution.",
+          "tr": "Hay que pagar dos meses de fianza."
+        },
+        {
+          "type": "order",
+          "answer": "L'appartement est au troisième étage",
+          "tr": "El piso está en la tercera planta."
+        },
+        {
+          "type": "listen",
+          "answer": "Le loyer est de 650 euros par mois.",
+          "tr": "El alquiler es de 650 euros al mes."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Tournez à gauche",
+      "focus": "Dar indicaciones",
+      "tags": [
+        "directions"
+      ],
+      "intro": "El imperativo se forma sin sujeto: tourne, tournons, tournez. Los verbos en -er pierden la -s de tú: regarde. Indicaciones: tout droit, à gauche, à droite, jusqu'à, au coin de, traversez. Con pronombre: prenez-la, pero ne la prenez pas.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "tout droit",
+              "todo recto"
+            ],
+            [
+              "au coin de",
+              "en la esquina de"
+            ],
+            [
+              "traverser",
+              "cruzar"
+            ],
+            [
+              "le carrefour",
+              "el cruce"
+            ],
+            [
+              "jusqu'à",
+              "hasta"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ tout droit jusqu'au pont.",
+          "options": [
+            "Va-vous",
+            "Allez",
+            "Allons-vous",
+            "Aller"
+          ],
+          "answer": "Allez",
+          "tr": "Vaya todo recto hasta el puente."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ la première rue à droite, tu vas la voir.",
+          "options": [
+            "Prendre",
+            "Prends",
+            "Prend",
+            "Prenez"
+          ],
+          "answer": "Prends",
+          "tr": "Coge la primera calle a la derecha, la vas a ver.",
+          "explain": "Imperativo de tú: prends."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ne ___ pas la place, c'est dangereux.",
+          "options": [
+            "traversé",
+            "traversez",
+            "traversent",
+            "traverser"
+          ],
+          "answer": "traversez",
+          "tr": "No cruce la plaza, es peligroso."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ la carte, on est ici ! (regarder, tú)",
+          "answer": "Regarde",
+          "tr": "¡Mira el mapa, estamos aquí!",
+          "explain": "Los verbos en -er no llevan -s."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a imperativo (vous).",
+          "source": "Vous devez tourner au feu.",
+          "answer": "Tournez au feu.",
+          "tr": "Gire en el semáforo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Sigue recto y gira a la izquierda.",
+          "answer": "Continue tout droit et tourne à gauche.",
+          "accept": [
+            "Va tout droit et tourne à gauche."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "C'est à dix minutes à pied.",
+          "tr": "Está a diez minutos andando."
+        },
+        {
+          "type": "order",
+          "answer": "Regarde la carte, on est ici",
+          "tr": "¡Mira el mapa, estamos aquí!"
+        },
+        {
+          "type": "listen",
+          "answer": "Ne traversez pas la place, c'est dangereux.",
+          "tr": "No cruce la plaza, es peligroso."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Il faut, il est interdit de",
+      "focus": "Normas y permisos",
+      "intro": "Il faut + infinitivo: hay que. Il ne faut pas: no se debe. Il est interdit de + infinitivo: está prohibido. On peut, on a le droit de: se puede. Avoir besoin de = necesitar: j'ai besoin de repos.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "interdit",
+              "prohibido"
+            ],
+            [
+              "obligatoire",
+              "obligatorio"
+            ],
+            [
+              "permis",
+              "permitido"
+            ],
+            [
+              "avoir le droit de",
+              "tener derecho a"
+            ],
+            [
+              "avoir besoin de",
+              "necesitar"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Il est interdit ___ fumer ici.",
+          "options": [
+            "-",
+            "de",
+            "pour",
+            "à"
+          ],
+          "answer": "de",
+          "tr": "Está prohibido fumar aquí."
+        },
+        {
+          "type": "gap",
+          "sentence": "J'ai besoin ___ ton aide.",
+          "options": [
+            "d'",
+            "de",
+            "-",
+            "à"
+          ],
+          "answer": "de",
+          "tr": "Necesito tu ayuda.",
+          "explain": "Avoir besoin de."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il ___ réserver, c'est toujours plein.",
+          "options": [
+            "a",
+            "faut",
+            "est besoin",
+            "doit"
+          ],
+          "answer": "faut",
+          "tr": "Hay que reservar, siempre está lleno."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il ne ___ pas nourrir les pigeons.",
+          "answer": "faut",
+          "tr": "No se debe dar de comer a las palomas."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «il est interdit de».",
+          "source": "On ne peut pas se garer ici.",
+          "answer": "Il est interdit de se garer ici.",
+          "tr": "Está prohibido aparcar aquí."
+        },
+        {
+          "type": "order",
+          "answer": "Vous n'avez pas le droit d'entrer sans billet",
+          "tr": "No tiene derecho a entrar sin billete."
+        },
+        {
+          "type": "listen",
+          "answer": "Le casque est obligatoire.",
+          "tr": "El casco es obligatorio."
+        },
+        {
+          "type": "order",
+          "answer": "Il est interdit de fumer ici",
+          "tr": "Está prohibido fumar aquí."
+        },
+        {
+          "type": "listen",
+          "answer": "Il ne faut pas nourrir les pigeons.",
+          "tr": "No se debe dar de comer a las palomas."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Demain, on verra",
+      "focus": "El futuro simple",
+      "tags": [
+        "futur",
+        "conj"
+      ],
+      "intro": "Infinitivo + -ai, -as, -a, -ons, -ez, -ont: je parlerai, il finira. En -re cae la -e: je prendrai. Raíces irregulares: ser- (être), aur- (avoir), ir- (aller), fer- (faire), verr- (voir), viendr- (venir), pourr- (pouvoir). Se usa para previsiones y promesas.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "je serai",
+              "seré"
+            ],
+            [
+              "j'aurai",
+              "tendré"
+            ],
+            [
+              "j'irai",
+              "iré"
+            ],
+            [
+              "je ferai",
+              "haré"
+            ],
+            [
+              "je verrai",
+              "veré"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Demain, il ___ beau.",
+          "options": [
+            "faira",
+            "fera de",
+            "va faire du",
+            "fera"
+          ],
+          "answer": "fera",
+          "tr": "Mañana hará buen tiempo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Nous ___ à la mer cet été.",
+          "options": [
+            "allerons",
+            "irons",
+            "iront",
+            "irrons"
+          ],
+          "answer": "irons",
+          "tr": "Iremos al mar este verano."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu ___ ta réponse lundi.",
+          "options": [
+            "seras",
+            "avoiras",
+            "aura",
+            "auras"
+          ],
+          "answer": "auras",
+          "tr": "Tendrás tu respuesta el lunes."
+        },
+        {
+          "type": "gap",
+          "sentence": "Je t'___ ce soir, promis. (appeler)",
+          "answer": "appellerai",
+          "tr": "Te llamaré esta noche, prometido.",
+          "explain": "Appeler dobla la l."
+        },
+        {
+          "type": "gap",
+          "sentence": "Vous ___ venir avec vos enfants. (pouvoir)",
+          "answer": "pourrez",
+          "tr": "Podréis venir con vuestros hijos."
+        },
+        {
+          "type": "translate",
+          "prompt": "Un día viviré en Nantes.",
+          "answer": "Un jour, j'habiterai à Nantes.",
+          "accept": [
+            "Un jour, je vivrai à Nantes."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "On verra ça la semaine prochaine.",
+          "tr": "Ya lo veremos la semana que viene."
+        },
+        {
+          "type": "order",
+          "answer": "Demain, il fera beau",
+          "tr": "Mañana hará buen tiempo."
+        },
+        {
+          "type": "listen",
+          "answer": "Vous pourrez venir avec vos enfants.",
+          "tr": "Podréis venir con vuestros hijos."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "J'en prends deux",
+      "focus": "El pronombre en",
+      "tags": [
+        "pronoms"
+      ],
+      "intro": "En sustituye a de + cosa o a una cantidad: tu veux du pain ? Oui, j'en veux. Si hay número, se mantiene: j'en ai trois. Va delante del verbo: il n'en reste plus. Le, la, les sustituyen algo concreto: tu vois le bus ? Je le vois.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Des tomates ? J'___ prends un kilo.",
+          "options": [
+            "y",
+            "les",
+            "leur",
+            "en"
+          ],
+          "answer": "en",
+          "tr": "¿Tomates? Me llevo un kilo.",
+          "explain": "Cantidad: en."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu as des frères ? Oui, j'en ai ___.",
+          "options": [
+            "deux",
+            "les deux",
+            "de",
+            "des"
+          ],
+          "answer": "deux",
+          "tr": "¿Tienes hermanos? Sí, tengo dos.",
+          "explain": "Con en se conserva el número."
+        },
+        {
+          "type": "gap",
+          "sentence": "La clé ? Je ___ cherche partout.",
+          "options": [
+            "la",
+            "lui",
+            "y",
+            "en"
+          ],
+          "answer": "la",
+          "tr": "¿La llave? La busco por todas partes.",
+          "explain": "Objeto concreto: la."
+        },
+        {
+          "type": "gap",
+          "sentence": "Du café ? Non merci, je n'___ bois pas.",
+          "answer": "en",
+          "tr": "¿Café? No, gracias, no tomo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye lo repetido por un pronombre.",
+          "source": "Il reste trois chaises.",
+          "answer": "Il en reste trois.",
+          "tr": "Quedan tres."
+        },
+        {
+          "type": "order",
+          "answer": "Il n'y en a plus au magasin",
+          "tr": "Ya no quedan en la tienda."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Cuántos quieres?",
+          "answer": "Combien tu en veux ?",
+          "accept": [
+            "Tu en veux combien ?",
+            "Combien est-ce que tu en veux ?",
+            "Combien en veux-tu ?"
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "J'en ai besoin pour demain.",
+          "tr": "Lo necesito para mañana."
+        },
+        {
+          "type": "listen",
+          "answer": "Des tomates ? J'en prends un kilo.",
+          "tr": "¿Tomates? Me llevo un kilo."
+        },
+        {
+          "type": "listen",
+          "answer": "La clé ? Je la cherche partout.",
+          "tr": "¿La llave? La busco por todas partes."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Le plus beau quartier",
+      "focus": "Superlativos",
+      "intro": "Le plus, le moins + adjetivo + de: la ville la plus agréable du pays. Si el adjetivo va delante, basta un artículo: la plus belle rue. Bon da le meilleur; bien, le mieux; mauvais, le pire. Aussi… que iguala.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "le meilleur",
+              "el mejor"
+            ],
+            [
+              "le pire",
+              "el peor"
+            ],
+            [
+              "le moins cher",
+              "el más barato"
+            ],
+            [
+              "aussi grand que",
+              "tan grande como"
+            ],
+            [
+              "de plus en plus",
+              "cada vez más"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "C'est le quartier ___ calme de la ville.",
+          "options": [
+            "plus que",
+            "plus",
+            "le plus",
+            "de plus"
+          ],
+          "answer": "le plus",
+          "tr": "Es el barrio más tranquilo de la ciudad.",
+          "explain": "Detrás del nombre se repite el artículo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Voici ___ boulangerie du coin.",
+          "options": [
+            "le meilleur",
+            "la meilleure",
+            "la plus bonne",
+            "la mieux"
+          ],
+          "answer": "la meilleure",
+          "tr": "Esta es la mejor panadería de la zona.",
+          "explain": "Bon tiene superlativo propio."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ce studio est ___ grand que l'autre.",
+          "options": [
+            "autant",
+            "tant",
+            "aussi",
+            "si"
+          ],
+          "answer": "aussi",
+          "tr": "Este estudio es tan grande como el otro."
+        },
+        {
+          "type": "gap",
+          "sentence": "C'est la ligne la ___ rapide. (menos)",
+          "answer": "moins",
+          "tr": "Es la línea menos rápida."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo contrario.",
+          "source": "C'est le plus cher.",
+          "answer": "C'est le moins cher.",
+          "tr": "Es el más barato."
+        },
+        {
+          "type": "translate",
+          "prompt": "Es la calle más larga del barrio.",
+          "answer": "C'est la rue la plus longue du quartier.",
+          "accept": [
+            "C'est la plus longue rue du quartier."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "C'est de mieux en mieux.",
+          "tr": "Cada vez va mejor."
+        },
+        {
+          "type": "order",
+          "answer": "C'est le quartier le plus calme de la ville",
+          "tr": "Es el barrio más tranquilo de la ciudad."
+        },
+        {
+          "type": "listen",
+          "answer": "Voici la meilleure boulangerie du coin.",
+          "tr": "Esta es la mejor panadería de la zona."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Une colocation à Nantes",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué buscan?",
+          "options": [
+            "Una habitación más grande",
+            "Un cocinero",
+            "Una cuarta persona para el piso",
+            "Un piso para tres"
+          ],
+          "answer": "Una cuarta persona para el piso"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué es barata la habitación?",
+          "options": [
+            "Porque no tiene ventana",
+            "Porque está en la planta baja",
+            "Porque es la más pequeña",
+            "Porque no hay balcón"
+          ],
+          "answer": "Porque es la más pequeña"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué está prohibido?",
+          "options": [
+            "Usar el balcón",
+            "Fumar dentro",
+            "Cocinar los domingos",
+            "Tener visitas"
+          ],
+          "answer": "Fumar dentro"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué hacen los domingos?",
+          "options": [
+            "Enseñan el piso",
+            "Cocinan juntos",
+            "Salen a cenar",
+            "Limpian la casa"
+          ],
+          "answer": "Cocinan juntos"
+        },
+        {
+          "type": "gap",
+          "sentence": "Les visites se ___ samedi. (faire, futuro)",
+          "answer": "feront",
+          "tr": "Las visitas se harán el sábado."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Charges comprises» indica que en los 380 euros…",
+          "options": [
+            "se paga por semana",
+            "van incluidos los gastos",
+            "no entra la luz",
+            "falta la fianza"
+          ],
+          "answer": "van incluidos los gastos"
+        }
+      ],
+      "passage": "Colocation à Nantes, quartier Chantenay. Nous sommes trois (Awa, Tom et Léna) et nous cherchons une quatrième personne pour le 1er février. L'appartement est au deuxième étage, sans ascenseur, mais avec un grand balcon. La chambre est la plus petite, donc la moins chère : 380 euros, charges comprises. Chez nous, il y a peu de règles : il faut faire la vaisselle le soir et il est interdit de fumer à l'intérieur. Le dimanche, on cuisine ensemble. Vous aurez votre propre étagère dans le frigo ! Les visites se feront samedi à partir de 14 heures."
+    }
+  ]
+}

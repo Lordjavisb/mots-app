@@ -1,0 +1,703 @@
+{
+  "id": "pt-a1-u4",
+  "lang": "pt",
+  "level": "A1",
+  "title": "Saúde, datas e convites",
+  "description": "El cuerpo, el calendario, obligaciones e invitaciones.",
+  "region": "Aveiro",
+  "theme": "cote",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Dói-me a cabeça",
+      "focus": "El cuerpo y cómo te sientes",
+      "intro": "Doer funciona como en español: dói-me a cabeça, doem-me os pés. También ter dores de: tenho dores de cabeça. Las sensaciones usan estar com o ter: estou com fome, tenho frio, estou com sono. Constipado significa resfriado.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a cabeça",
+              "la cabeza"
+            ],
+            [
+              "as costas",
+              "la espalda"
+            ],
+            [
+              "a garganta",
+              "la garganta"
+            ],
+            [
+              "a barriga",
+              "la barriga"
+            ],
+            [
+              "o joelho",
+              "la rodilla"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___-me a garganta.",
+          "options": [
+            "Doem",
+            "Doi",
+            "Dói",
+            "Dor"
+          ],
+          "answer": "Dói",
+          "tr": "Me duele la garganta."
+        },
+        {
+          "type": "gap",
+          "sentence": "___-me os pés.",
+          "options": [
+            "Dores",
+            "Doem",
+            "Dói",
+            "Doêm"
+          ],
+          "answer": "Doem",
+          "tr": "Me duelen los pies.",
+          "explain": "Plural: doem."
+        },
+        {
+          "type": "gap",
+          "sentence": "Estou ___ fome.",
+          "options": [
+            "em",
+            "de",
+            "com",
+            "-"
+          ],
+          "answer": "com",
+          "tr": "Tengo hambre.",
+          "explain": "Estar com + sensación."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Estou constipado» quiere decir…",
+          "options": [
+            "estoy enfadado",
+            "estoy resfriado",
+            "estoy cansado",
+            "estoy estreñido"
+          ],
+          "answer": "estoy resfriado"
+        },
+        {
+          "type": "gap",
+          "sentence": "Tenho ___ de cabeça desde ontem. (dolores)",
+          "answer": "dores",
+          "tr": "Tengo dolor de cabeza desde ayer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Tengo sed.",
+          "answer": "Tenho sede.",
+          "accept": [
+            "Estou com sede."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Onde é que lhe dói?",
+          "tr": "¿Dónde le duele?"
+        },
+        {
+          "type": "order",
+          "answer": "Tenho dores de cabeça desde ontem",
+          "tr": "Tengo dolor de cabeza desde ayer."
+        },
+        {
+          "type": "listen",
+          "answer": "Estou com fome.",
+          "tr": "Tengo hambre."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "O calendário",
+      "focus": "Días, meses y fechas",
+      "intro": "Los días laborables son números: segunda-feira (lunes), terça, quarta, quinta, sexta-feira; sábado y domingo. Las fechas: dia 3 de março, no dia 25. Meses con em: em agosto. Costumbre: ao sábado, às segundas; un día concreto: no sábado, na segunda.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "segunda-feira",
+              "lunes"
+            ],
+            [
+              "terça-feira",
+              "martes"
+            ],
+            [
+              "quarta-feira",
+              "miércoles"
+            ],
+            [
+              "quinta-feira",
+              "jueves"
+            ],
+            [
+              "sexta-feira",
+              "viernes"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Hoje é terça, amanhã é ___.",
+          "options": [
+            "quarta",
+            "quinta",
+            "sexta",
+            "segunda"
+          ],
+          "answer": "quarta",
+          "tr": "Hoy es martes, mañana es miércoles."
+        },
+        {
+          "type": "gap",
+          "sentence": "Faço anos ___ dia 3 de março.",
+          "options": [
+            "de",
+            "no",
+            "em",
+            "ao"
+          ],
+          "answer": "no",
+          "tr": "Cumplo años el 3 de marzo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Vamos de férias ___ agosto.",
+          "options": [
+            "a",
+            "ao",
+            "no",
+            "em"
+          ],
+          "answer": "em",
+          "tr": "Nos vamos de vacaciones en agosto."
+        },
+        {
+          "type": "gap",
+          "sentence": "O mercado é à ___-feira. (viernes)",
+          "answer": "sexta",
+          "tr": "El mercado es los viernes."
+        },
+        {
+          "type": "order",
+          "answer": "O museu está fechado à segunda-feira",
+          "tr": "El museo cierra los lunes."
+        },
+        {
+          "type": "translate",
+          "prompt": "Mi hermana llega el jueves.",
+          "answer": "A minha irmã chega na quinta-feira.",
+          "accept": [
+            "A minha irmã chega na quinta."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Que dia é hoje?",
+          "tr": "¿Qué día es hoy?"
+        },
+        {
+          "type": "order",
+          "answer": "O mercado é à sexta-feira",
+          "tr": "El mercado es los viernes."
+        },
+        {
+          "type": "listen",
+          "answer": "Vamos de férias em agosto.",
+          "tr": "Nos vamos de vacaciones en agosto."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Tenho de, posso, quero",
+      "focus": "Obligación, permiso y deseo",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Ter de + infinitivo = tener que: tenho de ir. Poder: posso, podes, pode, podemos, podem. Querer: quero, queres, quer, queremos, querem. Saber: sei, sabes, sabe. É preciso + infinitivo = hay que. Entre poder o querer y el infinitivo no va preposición.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "tenho de",
+              "tengo que"
+            ],
+            [
+              "posso",
+              "puedo"
+            ],
+            [
+              "quero",
+              "quiero"
+            ],
+            [
+              "sei",
+              "sé"
+            ],
+            [
+              "é preciso",
+              "hay que"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ de trabalhar amanhã.",
+          "options": [
+            "Tenho",
+            "Tem que",
+            "Hei",
+            "Devo"
+          ],
+          "answer": "Tenho",
+          "tr": "Tengo que trabajar mañana."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eu não ___ ir, estou doente.",
+          "options": [
+            "puedo",
+            "posso",
+            "pode",
+            "podo"
+          ],
+          "answer": "posso",
+          "tr": "No puedo ir, estoy enfermo."
+        },
+        {
+          "type": "gap",
+          "sentence": "O que é que ela ___ beber?",
+          "options": [
+            "quer",
+            "queres",
+            "quero",
+            "quere"
+          ],
+          "answer": "quer",
+          "tr": "¿Qué quiere beber?"
+        },
+        {
+          "type": "gap",
+          "sentence": "Nós ___ de sair às oito. (ter)",
+          "answer": "temos",
+          "tr": "Tenemos que salir a las ocho."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eu não ___ onde está a chave. (saber)",
+          "answer": "sei",
+          "tr": "No sé dónde está la llave."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Puedo abrir la ventana?",
+          "answer": "Posso abrir a janela?"
+        },
+        {
+          "type": "listen",
+          "answer": "É preciso comprar pão.",
+          "tr": "Hay que comprar pan."
+        },
+        {
+          "type": "order",
+          "answer": "Nós temos de sair às oito",
+          "tr": "Tenemos que salir a las ocho."
+        },
+        {
+          "type": "listen",
+          "answer": "Eu não posso ir, estou doente.",
+          "tr": "No puedo ir, estoy enfermo."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Já não, ainda não",
+      "focus": "Decir que no con matices",
+      "intro": "Não va delante del verbo. Já não = ya no; ainda não = todavía no; nunca y também não no necesitan otra negación si van delante: nunca bebo café. Para contestar que sí se repite el verbo: Tens fome? Tenho.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "___ moro aqui: mudei de casa.",
+          "options": [
+            "Ainda",
+            "Ainda não",
+            "Já não",
+            "Não já"
+          ],
+          "answer": "Já não",
+          "tr": "Ya no vivo aquí: me he mudado."
+        },
+        {
+          "type": "gap",
+          "sentence": "O comboio ___ chegou. Temos de esperar.",
+          "options": [
+            "ainda não",
+            "já",
+            "não ainda",
+            "já não"
+          ],
+          "answer": "ainda não",
+          "tr": "El tren todavía no ha llegado. Tenemos que esperar."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eu ___ não gosto de alho.",
+          "options": [
+            "ainda que",
+            "também",
+            "tampouco",
+            "nada"
+          ],
+          "answer": "também",
+          "tr": "A mí tampoco me gusta el ajo."
+        },
+        {
+          "type": "choice",
+          "prompt": "—Tens carro? —…",
+          "options": [
+            "Sim, carro.",
+            "Tenho.",
+            "Sou.",
+            "Há."
+          ],
+          "answer": "Tenho.",
+          "explain": "En portugués se responde repitiendo el verbo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eu ___ bebo café à noite. (nunca)",
+          "answer": "nunca",
+          "tr": "Nunca bebo café por la noche."
+        },
+        {
+          "type": "order",
+          "answer": "Ainda não sei o que vou fazer",
+          "tr": "Todavía no sé qué voy a hacer."
+        },
+        {
+          "type": "translate",
+          "prompt": "Ya no trabajo allí.",
+          "answer": "Já não trabalho lá.",
+          "accept": [
+            "Já não trabalho ali.",
+            "Já não trabalho aí."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Também não tenho tempo.",
+          "tr": "Tampoco tengo tiempo."
+        },
+        {
+          "type": "listen",
+          "answer": "Já não moro aqui: mudei de casa.",
+          "tr": "Ya no vivo aquí: me he mudado."
+        },
+        {
+          "type": "listen",
+          "answer": "Eu também não gosto de alho.",
+          "tr": "A mí tampoco me gusta el ajo."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Ontem",
+      "focus": "Primer pasado",
+      "tags": [
+        "perfeito",
+        "conj"
+      ],
+      "intro": "Falar: falei, falaste, falou, falámos, falaram. Comer: comi, comeste, comeu, comemos, comeram. Irregulares: fui (ser e ir), fiz (hacer), tive (tener), estive (estar). Equivale tanto a «hablé» como a «he hablado».",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "falei",
+              "hablé"
+            ],
+            [
+              "comeu",
+              "comió"
+            ],
+            [
+              "fui",
+              "fui"
+            ],
+            [
+              "fiz",
+              "hice"
+            ],
+            [
+              "tive",
+              "tuve"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Ontem ___ um filme muito bom.",
+          "options": [
+            "vi",
+            "ver",
+            "vim",
+            "veio"
+          ],
+          "answer": "vi",
+          "tr": "Ayer vi una película muy buena."
+        },
+        {
+          "type": "gap",
+          "sentence": "Nós ___ no restaurante.",
+          "options": [
+            "jantaram",
+            "jantou",
+            "jantaste",
+            "jantámos"
+          ],
+          "answer": "jantámos",
+          "tr": "Cenamos en el restaurante.",
+          "explain": "En Portugal, -ámos con acento marca el pasado."
+        },
+        {
+          "type": "gap",
+          "sentence": "O que é que tu ___ no sábado?",
+          "options": [
+            "fez",
+            "fazeste",
+            "fizeste",
+            "fizestes"
+          ],
+          "answer": "fizeste",
+          "tr": "¿Qué hiciste el sábado?"
+        },
+        {
+          "type": "gap",
+          "sentence": "Ela ___ o comboio das sete. (apanhar)",
+          "answer": "apanhou",
+          "tr": "Cogió el tren de las siete."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eu ___ à praia de manhã. (ir)",
+          "answer": "fui",
+          "tr": "Fui a la playa por la mañana."
+        },
+        {
+          "type": "translate",
+          "prompt": "Ayer trabajé en casa.",
+          "answer": "Ontem trabalhei em casa.",
+          "accept": [
+            "Trabalhei em casa ontem."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Dormiste bem?",
+          "tr": "¿Has dormido bien?"
+        },
+        {
+          "type": "order",
+          "answer": "Ontem vi um filme muito bom",
+          "tr": "Ayer vi una película muy buena."
+        },
+        {
+          "type": "listen",
+          "answer": "Nós jantámos no restaurante.",
+          "tr": "Cenamos en el restaurante."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Vamos?",
+      "focus": "Invitar, aceptar y rechazar",
+      "intro": "Invitar: queres vir comigo?, apetece-te ir ao cinema? Aceptar: com todo o gosto, boa ideia, combinado. Rechazar: desculpa, não posso, fica para a próxima. A gente = nosotros en la lengua hablada, con verbo en singular: a gente vai.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "com todo o gosto",
+              "con mucho gusto"
+            ],
+            [
+              "boa ideia",
+              "buena idea"
+            ],
+            [
+              "combinado",
+              "quedamos así"
+            ],
+            [
+              "fica para a próxima",
+              "otra vez será"
+            ],
+            [
+              "até logo",
+              "hasta luego"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___-te ir ao cinema?",
+          "options": [
+            "Queres",
+            "Apetece",
+            "Gosta",
+            "Apetecem"
+          ],
+          "answer": "Apetece",
+          "tr": "¿Te apetece ir al cine?"
+        },
+        {
+          "type": "gap",
+          "sentence": "A gente ___ à praia amanhã.",
+          "options": [
+            "vou",
+            "vai",
+            "vão",
+            "vamos"
+          ],
+          "answer": "vai",
+          "tr": "Vamos a la playa mañana.",
+          "explain": "A gente lleva verbo en singular."
+        },
+        {
+          "type": "choice",
+          "prompt": "Te invitan y no puedes. ¿Qué dices?",
+          "options": [
+            "Desculpa, já tenho planos",
+            "Boa ideia, combinado",
+            "De nada, até já",
+            "Com todo o gosto, até logo"
+          ],
+          "answer": "Desculpa, já tenho planos"
+        },
+        {
+          "type": "gap",
+          "sentence": "Queres vir ___? (conmigo)",
+          "answer": "comigo",
+          "tr": "¿Quieres venir conmigo?"
+        },
+        {
+          "type": "order",
+          "answer": "Queres jantar em minha casa no sábado",
+          "tr": "¿Quieres cenar en mi casa el sábado?"
+        },
+        {
+          "type": "translate",
+          "prompt": "De acuerdo, hasta mañana.",
+          "answer": "Está bem, até amanhã.",
+          "accept": [
+            "De acordo, até amanhã.",
+            "Combinado, até amanhã."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Passo por tua casa às oito.",
+          "tr": "Paso por tu casa a las ocho."
+        },
+        {
+          "type": "order",
+          "answer": "A gente vai à praia amanhã",
+          "tr": "Vamos a la playa mañana."
+        },
+        {
+          "type": "listen",
+          "answer": "Queres vir comigo?",
+          "tr": "¿Quieres venir conmigo?"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: Uma mensagem da Inês",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el mensaje con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Por qué escribe Inês?",
+          "options": [
+            "Para decir que no puede ir a la fiesta",
+            "Para invitar a Hugo a su casa",
+            "Para felicitarlo",
+            "Para pedir un médico"
+          ],
+          "answer": "Para decir que no puede ir a la fiesta"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Dónde se resfrió?",
+          "options": [
+            "En la fiesta",
+            "En el trabajo",
+            "En la playa",
+            "En el cine"
+          ],
+          "answer": "En la playa"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué le ha dicho el médico?",
+          "options": [
+            "Que no hable",
+            "Que vuelva el sábado",
+            "Que beba mucha agua",
+            "Que se quede en cama tres días"
+          ],
+          "answer": "Que se quede en cama tres días"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué propone para el 20?",
+          "options": [
+            "Cenar juntos",
+            "Hacer otra fiesta",
+            "Ir a la playa",
+            "Ir al cine"
+          ],
+          "answer": "Ir al cine"
+        },
+        {
+          "type": "gap",
+          "sentence": "___-me a garganta.",
+          "answer": "Dói",
+          "tr": "Me duele la garganta."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué le pide a Hugo?",
+          "options": [
+            "Una medicina",
+            "Una foto",
+            "Dinero",
+            "Un trozo de tarta"
+          ],
+          "answer": "Un trozo de tarta"
+        }
+      ],
+      "passage": "Olá, Hugo! Não posso ir à tua festa no sábado. Ontem apanhei frio na praia e hoje dói-me a garganta e tenho febre. O médico disse: «Tem de ficar na cama três dias.» Que semana má! Mas estou livre no dia 20 de dezembro. Vamos ao cinema? Há um filme novo com o teu ator preferido. Diz olá a toda a gente e guarda-me uma fatia de bolo! Beijinhos, Inês"
+    }
+  ]
+}

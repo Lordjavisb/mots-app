@@ -1,0 +1,887 @@
+{
+  "id": "ar-a1-u3",
+  "lang": "ar",
+  "level": "A1",
+  "title": "La gente y sus cosas",
+  "description": "Profesiones, colores, ropa, casa y compras.",
+  "region": "Rabat",
+  "theme": "cote",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "¿En qué trabajas?",
+      "focus": "Las profesiones",
+      "tags": [
+        "jumla-ismiyya"
+      ],
+      "intro": "Para decir la profesión basta la frase sin verbo: أَنا مُهَنْدِسٌ (soy ingeniero). El femenino añade ة: مُهَنْدِسَةٌ. Para preguntar: ماذا تَعْمَلُ؟ a un hombre, ماذا تَعْمَلينَ؟ a una mujer. El lugar, con في: في مُسْتَشْفى, en un hospital.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "طَبيبٌ",
+              "médico"
+            ],
+            [
+              "مُهَنْدِسٌ",
+              "ingeniero"
+            ],
+            [
+              "مُمَرِّضَةٌ",
+              "enfermera"
+            ],
+            [
+              "طَبّاخٌ",
+              "cocinero"
+            ],
+            [
+              "سائِقٌ",
+              "conductor"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "أُخْتي ___.",
+          "options": [
+            "مُهَنْدِسٌ",
+            "مُهَنْدِسونَ",
+            "المُهَنْدِسُ",
+            "مُهَنْدِسَةٌ"
+          ],
+          "answer": "مُهَنْدِسَةٌ",
+          "tr": "Mi hermana es ingeniera.",
+          "explain": "أُخْت es femenino."
+        },
+        {
+          "type": "gap",
+          "sentence": "الطَّبيبُ في ___.",
+          "options": [
+            "المَدْرَسَةِ",
+            "المَطْعَمِ",
+            "المُسْتَشْفى",
+            "المَطْبَخِ"
+          ],
+          "answer": "المُسْتَشْفى",
+          "tr": "El médico está en el hospital."
+        },
+        {
+          "type": "choice",
+          "prompt": "Le preguntas a una mujer en qué trabaja. ¿Qué dices?",
+          "options": [
+            "ماذا تَعْمَلينَ؟",
+            "ماذا أَعْمَلُ؟",
+            "ماذا تَعْمَلُ؟",
+            "أَيْنَ أَنْتَ؟"
+          ],
+          "answer": "ماذا تَعْمَلينَ؟"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "أَبي سائِقُ تاكْسي.",
+          "options": [
+            "Mi padre es taxista.",
+            "Mi padre busca un taxi.",
+            "El taxi es de mi padre.",
+            "Mi padre coge un taxi."
+          ],
+          "answer": "Mi padre es taxista."
+        },
+        {
+          "type": "order",
+          "answer": "أَنا طَبّاخٌ في مَطْعَمٍ صَغيرٍ",
+          "tr": "Soy cocinero en un restaurante pequeño."
+        },
+        {
+          "type": "listen",
+          "answer": "هِيَ مُمَرِّضَةٌ",
+          "options": [
+            "هُوَ مُمَرِّضٌ",
+            "هِيَ مُهَنْدِسَةٌ",
+            "هِيَ طَبيبَةٌ",
+            "هِيَ مُمَرِّضَةٌ"
+          ],
+          "tr": "Es enfermera."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «conductor»?",
+          "options": [
+            "طَبيبٌ",
+            "سائِقٌ",
+            "طَبّاخٌ",
+            "مُهَنْدِسٌ"
+          ],
+          "answer": "سائِقٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «cocinero»?",
+          "options": [
+            "سائِقٌ",
+            "مُمَرِّضَةٌ",
+            "طَبّاخٌ",
+            "مُهَنْدِسٌ"
+          ],
+          "answer": "طَبّاخٌ"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Los colores",
+      "focus": "Un patrón especial",
+      "tags": [
+        "sifa"
+      ],
+      "intro": "Los colores básicos siguen el patrón أَفْعَل en masculino y فَعْلاء en femenino: أَحْمَر, حَمْراء (rojo, roja); أَبْيَض, بَيْضاء (blanco, blanca); أَسْوَد, سَوْداء (negro, negra). No llevan tanwīn. Otros se forman con ـيّ: بُنّيّ (marrón), de بُنّ, café en grano.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "أَحْمَر",
+              "rojo"
+            ],
+            [
+              "أَخْضَر",
+              "verde"
+            ],
+            [
+              "أَزْرَق",
+              "azul"
+            ],
+            [
+              "أَبْيَض",
+              "blanco"
+            ],
+            [
+              "أَسْوَد",
+              "negro"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "سَيّارَةٌ ___",
+          "options": [
+            "أَحْمَرُ",
+            "حُمْرٌ",
+            "حَمْراءُ",
+            "الأَحْمَرُ"
+          ],
+          "answer": "حَمْراءُ",
+          "tr": "un coche rojo",
+          "explain": "سَيّارَة es femenino: حَمْراء."
+        },
+        {
+          "type": "gap",
+          "sentence": "بابٌ ___",
+          "options": [
+            "زُرْقٌ",
+            "الزَّرْقاءُ",
+            "زَرْقاءُ",
+            "أَزْرَقُ"
+          ],
+          "answer": "أَزْرَقُ",
+          "tr": "una puerta azul",
+          "explain": "باب es masculino."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es el femenino de «أَبْيَض»?",
+          "options": [
+            "بيض",
+            "بَيْضاء",
+            "بَيْضَة",
+            "أَبْيَضَة"
+          ],
+          "answer": "بَيْضاء",
+          "explain": "بَيْضَة, con ة, es «un huevo»."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué dos colores tiene la bandera de Marruecos?",
+          "options": [
+            "الأَزْرَق وَالأَبْيَض",
+            "الأَبْيَض وَالأَخْضَر",
+            "الأَحْمَر وَالأَخْضَر",
+            "الأَسْوَد وَالأَحْمَر"
+          ],
+          "answer": "الأَحْمَر وَالأَخْضَر"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "القِطَّةُ سَوْداءُ.",
+          "options": [
+            "La gata negra",
+            "La gata es blanca.",
+            "El gato es rojo.",
+            "La gata es negra."
+          ],
+          "answer": "La gata es negra."
+        },
+        {
+          "type": "order",
+          "answer": "عِنْدي سَيّارَةٌ بَيْضاءُ",
+          "tr": "Tengo un coche blanco."
+        },
+        {
+          "type": "listen",
+          "answer": "بابٌ أَخْضَرُ",
+          "options": [
+            "بابٌ أَخْضَرُ",
+            "سَيّارَةٌ خَضْراءُ",
+            "بابٌ أَحْمَرُ",
+            "بابٌ أَزْرَقُ"
+          ],
+          "tr": "una puerta verde"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «rojo»?",
+          "options": [
+            "أَبْيَض",
+            "أَحْمَر",
+            "أَزْرَق",
+            "أَسْوَد"
+          ],
+          "answer": "أَحْمَر"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «blanco»?",
+          "options": [
+            "أَزْرَق",
+            "أَخْضَر",
+            "أَحْمَر",
+            "أَبْيَض"
+          ],
+          "answer": "أَبْيَض"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "La casa",
+      "focus": "Habitaciones y muebles",
+      "tags": [
+        "jumla-ismiyya"
+      ],
+      "intro": "La casa: بَيْت o دار; el piso: شَقَّة. Habitación: غُرْفَة, plural غُرَف. La idafa une dos nombres sin «de»: غُرْفَةُ النَّوْمِ (el dormitorio), بابُ البَيْتِ (la puerta de la casa). En la idafa, solo el segundo puede llevar artículo.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "غُرْفَةٌ",
+              "habitación"
+            ],
+            [
+              "مَطْبَخٌ",
+              "cocina"
+            ],
+            [
+              "نافِذَةٌ",
+              "ventana"
+            ],
+            [
+              "سَريرٌ",
+              "cama"
+            ],
+            [
+              "كُرْسِيٌّ",
+              "silla"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ البَيْتِ مَفْتوحٌ.",
+          "options": [
+            "البابُ",
+            "أَبْوابٌ",
+            "بابُ",
+            "بابًا"
+          ],
+          "answer": "بابُ",
+          "tr": "La puerta de la casa está abierta.",
+          "explain": "El primer término de la idafa no lleva artículo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué es «غُرْفَةُ النَّوْمِ»?",
+          "options": [
+            "El salón",
+            "El dormitorio",
+            "El baño",
+            "La cocina"
+          ],
+          "answer": "El dormitorio"
+        },
+        {
+          "type": "gap",
+          "sentence": "في الغُرْفَةِ ___ وَكُرْسِيٌّ.",
+          "options": [
+            "سَريرٌ",
+            "مَطارٌ",
+            "بَحْرٌ",
+            "شارِعٌ"
+          ],
+          "answer": "سَريرٌ",
+          "tr": "En la habitación hay una cama y una silla."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "الشَّقَّةُ صَغيرَةٌ، لكِنَّها جَميلَةٌ.",
+          "options": [
+            "El piso es grande y bonito.",
+            "El piso es bonito, pero viejo.",
+            "La casa es pequeña y fea.",
+            "El piso es pequeño, pero bonito."
+          ],
+          "answer": "El piso es pequeño, pero bonito."
+        },
+        {
+          "type": "order",
+          "answer": "القِطَّةُ تَحْتَ السَّريرِ",
+          "tr": "La gata está debajo de la cama."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se dice «la cocina de la casa»?",
+          "options": [
+            "المَطْبَخُ بَيْتِ",
+            "مَطْبَخُ البَيْتِ",
+            "بَيْتُ المَطْبَخِ",
+            "المَطْبَخُ البَيْتِ"
+          ],
+          "answer": "مَطْبَخُ البَيْتِ"
+        },
+        {
+          "type": "listen",
+          "answer": "النّافِذَةُ مَفْتوحَةٌ",
+          "options": [
+            "النّافِذَةُ كَبيرَةٌ",
+            "الغُرْفَةُ صَغيرَةٌ",
+            "البابُ مَفْتوحٌ",
+            "النّافِذَةُ مَفْتوحَةٌ"
+          ],
+          "tr": "La ventana está abierta."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «cocina»?",
+          "options": [
+            "نافِذَةٌ",
+            "سَريرٌ",
+            "مَطْبَخٌ",
+            "كُرْسِيٌّ"
+          ],
+          "answer": "مَطْبَخٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «silla»?",
+          "options": [
+            "غُرْفَةٌ",
+            "مَطْبَخٌ",
+            "نافِذَةٌ",
+            "كُرْسِيٌّ"
+          ],
+          "answer": "كُرْسِيٌّ"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "La ropa",
+      "focus": "Qué llevas y de qué talla",
+      "tags": [
+        "sifa"
+      ],
+      "intro": "قَميص (camisa), بَنْطَلون (pantalón), فُسْتان (vestido), حِذاء (zapatos, en singular), مِعْطَف (abrigo). Para lo que llevas: أَلْبَسُ, «llevo puesto». Para la talla o el tamaño: هذا كَبيرٌ عَلَيَّ, «me queda grande».",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "قَميصٌ",
+              "camisa"
+            ],
+            [
+              "بَنْطَلونٌ",
+              "pantalón"
+            ],
+            [
+              "فُسْتانٌ",
+              "vestido"
+            ],
+            [
+              "حِذاءٌ",
+              "zapatos"
+            ],
+            [
+              "مِعْطَفٌ",
+              "abrigo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ قَميصًا أَبْيَضَ.",
+          "options": [
+            "أَسْكُنُ",
+            "أَلْبَسُ",
+            "آكُلُ",
+            "أَشْرَبُ"
+          ],
+          "answer": "أَلْبَسُ",
+          "tr": "Llevo una camisa blanca."
+        },
+        {
+          "type": "gap",
+          "sentence": "هذا ___ جَميلٌ.",
+          "options": [
+            "فُسْتانًا",
+            "فُسْتاني",
+            "الفَساتينُ",
+            "الفُسْتانُ"
+          ],
+          "answer": "الفُسْتانُ",
+          "tr": "Este vestido es bonito.",
+          "explain": "هذا + nombre con artículo = «este…»."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "الحِذاءُ صَغيرٌ عَلَيَّ.",
+          "options": [
+            "Mis zapatos son nuevos.",
+            "Me gustan los zapatos.",
+            "Los zapatos son pequeños y negros.",
+            "Los zapatos me quedan pequeños."
+          ],
+          "answer": "Los zapatos me quedan pequeños."
+        },
+        {
+          "type": "choice",
+          "prompt": "Hace frío. ¿Qué te pones?",
+          "options": [
+            "مِعْطَف",
+            "كُرْسِيّ",
+            "فُسْتان",
+            "نافِذَة"
+          ],
+          "answer": "مِعْطَف"
+        },
+        {
+          "type": "order",
+          "answer": "أُريدُ قَميصًا أَزْرَقَ مِنْ فَضْلِكَ",
+          "tr": "Quiero una camisa azul, por favor."
+        },
+        {
+          "type": "choice",
+          "prompt": "«حِذاء» en árabe es…",
+          "options": [
+            "femenino",
+            "un verbo",
+            "singular, aunque sean dos zapatos",
+            "plural"
+          ],
+          "answer": "singular, aunque sean dos zapatos"
+        },
+        {
+          "type": "listen",
+          "answer": "هذا المِعْطَفُ جَديدٌ",
+          "options": [
+            "هذا المِعْطَفُ جَديدٌ",
+            "هذِهِ السَّيّارَةُ جَديدَةٌ",
+            "هذا القَميصُ جَديدٌ",
+            "هذا المِعْطَفُ قَديمٌ"
+          ],
+          "tr": "Este abrigo es nuevo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «zapatos»?",
+          "options": [
+            "مِعْطَفٌ",
+            "قَميصٌ",
+            "حِذاءٌ",
+            "بَنْطَلونٌ"
+          ],
+          "answer": "حِذاءٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «abrigo»?",
+          "options": [
+            "فُسْتانٌ",
+            "حِذاءٌ",
+            "مِعْطَفٌ",
+            "بَنْطَلونٌ"
+          ],
+          "answer": "مِعْطَفٌ"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "¿Cuánto cuesta?",
+      "focus": "Comprar y regatear",
+      "tags": [
+        "a3dad",
+        "mudari3"
+      ],
+      "intro": "بِكَمْ هذا؟ es «¿cuánto cuesta esto?». غالٍ (caro), رَخيصٌ (barato). En Marruecos se paga en دِرْهَم. Para pedir rebaja: هذا غالٍ جِدًّا!, «¡es carísimo!». Para cerrar: آخُذُهُ, «me lo llevo». مُمْكِن…؟ = ¿es posible…?",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "بِكَمْ هذا؟",
+              "¿Cuánto cuesta esto?"
+            ],
+            [
+              "غالٍ",
+              "caro"
+            ],
+            [
+              "رَخيصٌ",
+              "barato"
+            ],
+            [
+              "آخُذُهُ",
+              "me lo llevo"
+            ],
+            [
+              "مُمْكِنٌ",
+              "posible"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ هذا القَميصُ؟",
+          "options": [
+            "أَيْنَ",
+            "بِكَمْ",
+            "مَنْ",
+            "مَتى"
+          ],
+          "answer": "بِكَمْ",
+          "tr": "¿Cuánto cuesta esta camisa?"
+        },
+        {
+          "type": "gap",
+          "sentence": "هذا ___ جِدًّا!",
+          "options": [
+            "رَخيصَةٌ",
+            "دِرْهَمٌ",
+            "بِكَمْ",
+            "غالٍ"
+          ],
+          "answer": "غالٍ",
+          "tr": "¡Esto es muy caro!"
+        },
+        {
+          "type": "choice",
+          "prompt": "El vendedor dice: «عِشْرونَ دِرْهَمًا». ¿Cuánto pide?",
+          "options": [
+            "12 dírhams",
+            "2 dírhams",
+            "20 dírhams",
+            "200 dírhams"
+          ],
+          "answer": "20 dírhams"
+        },
+        {
+          "type": "choice",
+          "prompt": "Te convence el precio. ¿Qué dices?",
+          "options": [
+            "غالٍ جِدًّا",
+            "لا أُريدُ",
+            "آخُذُهُ",
+            "أَيْنَ السّوقُ؟"
+          ],
+          "answer": "آخُذُهُ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "هذا رَخيصٌ وَجَميلٌ.",
+          "options": [
+            "¿Es barato?",
+            "Esto es barato y bonito.",
+            "Esto es barato, pero feo.",
+            "Esto es caro y bonito."
+          ],
+          "answer": "Esto es barato y bonito."
+        },
+        {
+          "type": "order",
+          "answer": "هذا القَميصُ بِخَمْسينَ دِرْهَمًا",
+          "tr": "Esta camisa cuesta cincuenta dírhams."
+        },
+        {
+          "type": "listen",
+          "answer": "بِكَمْ هذا؟",
+          "options": [
+            "ما هذا؟",
+            "مَنْ هذا؟",
+            "بِكَمْ هذا؟",
+            "أَيْنَ هذا؟"
+          ],
+          "tr": "¿Cuánto cuesta esto?"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «posible»?",
+          "options": [
+            "بِكَمْ هذا؟",
+            "غالٍ",
+            "مُمْكِنٌ",
+            "رَخيصٌ"
+          ],
+          "answer": "مُمْكِنٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «me lo llevo»?",
+          "options": [
+            "آخُذُهُ",
+            "غالٍ",
+            "مُمْكِنٌ",
+            "رَخيصٌ"
+          ],
+          "answer": "آخُذُهُ"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Tengo",
+      "focus": "عِنْدي, مَعي, لي",
+      "tags": [
+        "jumla-ismiyya"
+      ],
+      "intro": "El árabe no tiene verbo «tener»: usa عِنْدَ + posesivo: عِنْدي (tengo), عِنْدَكَ, عِنْدَكِ, عِنْدَهُ, عِنْدَها, عِنْدَنا. مَعي = llevo conmigo. لي = tengo, para familia y relaciones. En negativo: لَيْسَ عِنْدي.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "عِنْدي",
+              "tengo"
+            ],
+            [
+              "عِنْدَكَ",
+              "tienes (un hombre)"
+            ],
+            [
+              "عِنْدَها",
+              "ella tiene"
+            ],
+            [
+              "عِنْدَنا",
+              "tenemos"
+            ],
+            [
+              "لَيْسَ عِنْدي",
+              "no tengo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ أَخَوانِ وَأُخْتٌ. (yo)",
+          "options": [
+            "مِنْ",
+            "لي",
+            "في",
+            "هُوَ"
+          ],
+          "answer": "لي",
+          "tr": "Tengo dos hermanos y una hermana."
+        },
+        {
+          "type": "gap",
+          "sentence": "لَيْسَ ___ وَقْتٌ. (nosotros)",
+          "options": [
+            "عِنْدَها",
+            "عِنْدي",
+            "عِنْدَهُمْ",
+            "عِنْدَنا"
+          ],
+          "answer": "عِنْدَنا",
+          "tr": "No tenemos tiempo."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "هَلْ مَعَكَ قَلَمٌ؟",
+          "options": [
+            "¿Llevas un bolígrafo?",
+            "¿Quieres un bolígrafo?",
+            "¿Es tuyo el bolígrafo?",
+            "¿Dónde está el bolígrafo?"
+          ],
+          "answer": "¿Llevas un bolígrafo?"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se dice «Ella tiene un coche»?",
+          "options": [
+            "عِنْدَهُ سَيّارَةٌ",
+            "هِيَ سَيّارَةٌ",
+            "عِنْدَها سَيّارَةٌ",
+            "سَيّارَتُها"
+          ],
+          "answer": "عِنْدَها سَيّارَةٌ"
+        },
+        {
+          "type": "order",
+          "answer": "عِنْدي مَوْعِدٌ مَعَ الطَّبيبِ",
+          "tr": "Tengo cita con el médico."
+        },
+        {
+          "type": "choice",
+          "prompt": "Literalmente, «عِنْدي» es…",
+          "options": [
+            "«mío»",
+            "«yo soy»",
+            "«yo tengo»",
+            "«junto a mí»"
+          ],
+          "answer": "«junto a mí»"
+        },
+        {
+          "type": "listen",
+          "answer": "عِنْدَها قِطَّةٌ",
+          "options": [
+            "عِنْدَها قِطَّةٌ",
+            "عِنْدَها سَيّارَةٌ",
+            "عِنْدَهُ قِطَّةٌ",
+            "عِنْدي قِطَّةٌ"
+          ],
+          "tr": "Ella tiene una gata."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «no tengo»?",
+          "options": [
+            "عِنْدَنا",
+            "عِنْدَكَ",
+            "لَيْسَ عِنْدي",
+            "عِنْدي"
+          ],
+          "answer": "لَيْسَ عِنْدي"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «tenemos»?",
+          "options": [
+            "عِنْدَكَ",
+            "عِنْدَنا",
+            "عِنْدَها",
+            "لَيْسَ عِنْدي"
+          ],
+          "answer": "عِنْدَنا"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: la calle de Hind",
+      "focus": "Lectura y comprensión",
+      "intro": "Hind vive en Rabat y habla de su calle. Palabras nuevas: الشّارِعُ (la calle), دُكّانٌ (tienda), البَحْرُ (el mar). Lee el texto con calma. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿A qué se dedica Hind?",
+          "options": [
+            "Es cocinera",
+            "Es enfermera",
+            "Es médica",
+            "Es estudiante"
+          ],
+          "answer": "Es enfermera"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿De qué color es la puerta?",
+          "options": [
+            "Verde",
+            "Azul",
+            "Blanca",
+            "Roja"
+          ],
+          "answer": "Azul"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Quién es Omar?",
+          "options": [
+            "El dueño de la tienda",
+            "El cocinero del restaurante",
+            "Un médico",
+            "Su hermano"
+          ],
+          "answer": "El dueño de la tienda"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué no le hace falta coche?",
+          "options": [
+            "Porque el hospital está cerca",
+            "Porque va en taxi",
+            "Porque Omar la lleva",
+            "Porque no trabaja"
+          ],
+          "answer": "Porque el hospital está cerca"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «simpático».",
+          "answer": "لَطيفٌ"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «blancas».",
+          "answer": "بَيْضاءُ"
+        }
+      ],
+      "lines": [
+        [
+          "اِسْمي هِنْدٌ، وَأَنا مُمَرِّضَةٌ في الرِّباطِ.",
+          "ismī Hindun, wa-anā mumarriḍatun fī r-Ribāṭi."
+        ],
+        [
+          "عِنْدي شَقَّةٌ صَغيرَةٌ قَريبَةٌ مِنَ البَحْرِ.",
+          "ʿindī shaqqatun ṣaghīratun qarībatun mina l-baḥri."
+        ],
+        [
+          "بابُ البَيْتِ أَزْرَقُ، وَالنَّوافِذُ بَيْضاءُ.",
+          "bābu l-bayti azraqu, wa-n-nawāfidhu bayḍāʾu."
+        ],
+        [
+          "في الشّارِعِ دُكّانٌ وَمَطْعَمٌ.",
+          "fī sh-shāriʿi dukkānun wa-maṭʿamun."
+        ],
+        [
+          "صاحِبُ الدُّكّانِ رَجُلٌ لَطيفٌ، اِسْمُهُ عُمَرُ.",
+          "ṣāḥibu d-dukkāni rajulun laṭīfun, ismuhu ʿUmaru."
+        ],
+        [
+          "لَيْسَ عِنْدي سَيّارَةٌ، لكِنَّ المُسْتَشْفى قَريبٌ.",
+          "laysa ʿindī sayyāratun, lākinna l-mustashfā qarībun."
+        ]
+      ]
+    }
+  ]
+}

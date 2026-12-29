@@ -4,7 +4,8 @@
   "district": "brotteaux",
   "role": "detective",
   "title": "La vente du jeudi",
-  "premise": "El jueves a las 14:00, el Hôtel des ventes de los Brotteaux subasta joyas, relojes y cuadros. El experto de la venta es Laurent Delorme, anticuario respetado de la rue Tronchet. En el catálogo, el lote 47 es el reloj robado a René Faure, y el 52 podría ser el anillo de Mme Ravel, que murió dos días después del robo en su casa. La policía necesita pruebas de que Delorme sabía lo que vendía. Germaine Faure y Lucas Ravel, el nieto, contratan juntos a la Agence Morel. Quedan tres días.",
+  "premise": "Jeudi à 14 heures, l'Hôtel des ventes des Brotteaux met aux enchères des bijoux, des montres et des tableaux. L'expert de la vente est Laurent Delorme, un antiquaire respecté de la rue Tronchet. Dans le catalogue, le lot 47 est la montre volée à René Faure, et le lot 52 pourrait être la bague de Mme Ravel, qui est morte deux jours après le vol. La police a besoin de prouver que Delorme savait ce qu'il vendait. Germaine Faure et Lucas Ravel, le petit-fils, engagent ensemble l'Agence Morel. Il reste trois jours.",
+  "premiseEs": "El jueves a las 14:00, el Hôtel des ventes de los Brotteaux subasta joyas, relojes y cuadros. El experto de la venta es Laurent Delorme, anticuario respetado de la rue Tronchet. En el catálogo, el lote 47 es el reloj robado a René Faure, y el 52 podría ser el anillo de Mme Ravel, que murió dos días después del robo en su casa. La policía necesita pruebas de que Delorme sabía lo que vendía. Germaine Faure y Lucas Ravel, el nieto, contratan juntos a la Agence Morel. Quedan tres días.",
   "grammarTags": [
     "passe-compose",
     "imparfait",
@@ -135,11 +136,13 @@
       "id": "s1",
       "chapter": {
         "title": "Jour 1 · Lundi",
-        "text": "Tres días antes de la subasta."
+        "text": "Trois jours avant la vente.",
+        "textEs": "Tres días antes de la subasta."
       },
       "place": "Agence Morel, quai de Serbie",
       "kind": "dialogue",
-      "intro": "La capitana Roche ha venido a la agencia, cosa rara. No se quita el abrigo.",
+      "intro": "La capitaine Roche est venue à l'agence, ce qui est rare. Elle n'enlève pas son manteau.",
+      "introEs": "La capitana Roche ha venido a la agencia, cosa rara. No se quita el abrigo.",
       "lines": [
         {
           "who": "nadia",
@@ -177,7 +180,8 @@
       "id": "s2",
       "place": "Agence Morel",
       "kind": "document",
-      "intro": "Simone ha conseguido el catálogo completo de la subasta. Lo hojeas con Lucas Ravel al teléfono.",
+      "intro": "Simone a obtenu le catalogue complet de la vente. Tu le feuillettes avec Lucas Ravel au téléphone.",
+      "introEs": "Simone ha conseguido el catálogo completo de la subasta. Lo hojeas con Lucas Ravel al teléfono.",
       "doc": {
         "type": "Catalogue de la vente du jeudi (extraits)",
         "text": "Lot 47 — Montre de gousset en or, gravée « R. F. 1961 ». Provenance : collection particulière lyonnaise.\nLot 52 — Bague en or, monture ancienne, gravée à l'intérieur « J & M 1958 ». Provenance : succession.\nLots 60 à 64 — Alliances et bagues en or, à l'unité. Provenance : successions diverses.\nExpert de la vente : M. Laurent Delorme."
@@ -220,7 +224,8 @@
       "id": "s3",
       "place": "Galerie Delorme, 8 rue Tronchet",
       "kind": "dialogue",
-      "intro": "Moqueta gruesa, vitrinas iluminadas, olor a cera. Laurent Delorme, traje de tres piezas, te recibe como a un cliente. Le has dicho que buscas un regalo.",
+      "intro": "De la moquette épaisse, des vitrines éclairées, une odeur de cire. Laurent Delorme, en costume trois pièces, te reçoit comme un client. Tu lui as dit que tu cherchais un cadeau.",
+      "introEs": "Moqueta gruesa, vitrinas iluminadas, olor a cera. Laurent Delorme, traje de tres piezas, te recibe como a un cliente. Le has dicho que buscas un regalo.",
       "lines": [
         {
           "who": "delorme",
@@ -277,7 +282,8 @@
       "id": "s4",
       "place": "Chez toi, lundi, 23 h 50",
       "kind": "task",
-      "intro": "Casi medianoche. Un número oculto te deja un mensaje de voz. Una mujer, en voz muy baja. Se oye una televisión de fondo.",
+      "intro": "Presque minuit. Un numéro masqué te laisse un message vocal. Une femme, à voix très basse. On entend une télévision derrière elle.",
+      "introEs": "Casi medianoche. Un número oculto te deja un mensaje de voz. Una mujer, en voz muy baja. Se oye una televisión de fondo.",
       "voicemail": {
         "who": "sandrine",
         "time": "Lundi, 23 h 50",
@@ -304,11 +310,13 @@
       "id": "s5",
       "chapter": {
         "title": "Jour 2 · Mardi",
-        "text": "Seis de la mañana."
+        "text": "Six heures du matin.",
+        "textEs": "Seis de la mañana."
       },
       "place": "Devant la résidence Les Glycines",
       "kind": "dialogue",
-      "intro": "Todavía es de noche. Sandrine Bayle fuma delante de la puerta, con la bata blanca bajo el abrigo. Tiene treinta años y aspecto de no haber dormido en meses.",
+      "intro": "Il fait encore nuit. Sandrine Bayle fume devant la porte, sa blouse blanche sous son manteau. Elle a trente ans et l'air de ne pas avoir dormi depuis des mois.",
+      "introEs": "Todavía es de noche. Sandrine Bayle fuma delante de la puerta, con la bata blanca bajo el abrigo. Tiene treinta años y aspecto de no haber dormido en meses.",
       "lines": [
         {
           "who": "sandrine",
@@ -362,11 +370,13 @@
       "id": "s6",
       "chapter": {
         "title": "Jour 3 · Mercredi",
-        "text": "Exposición pública antes de la subasta."
+        "text": "Exposition publique avant la vente.",
+        "textEs": "Exposición pública antes de la subasta."
       },
       "place": "Galerie Delorme, l'arrière-boutique",
       "kind": "document",
-      "intro": "La víspera de una subasta, los lotes se exponen al público. La galería está llena de compradores. Delorme atiende a una pareja de suizos y la puerta de la trastienda se ha quedado entreabierta. Tienes cinco minutos.",
+      "intro": "La veille d'une vente, le public peut voir les lots. La galerie est pleine d'acheteurs. Delorme s'occupe d'un couple de Suisses et la porte de l'arrière-boutique est restée entrouverte. Tu as cinq minutes.",
+      "introEs": "La víspera de una subasta, los lotes se exponen al público. La galería está llena de compradores. Delorme atiende a una pareja de suizos y la puerta de la trastienda se ha quedado entreabierta. Tienes cinco minutos.",
       "doc": {
         "type": "Registre de L. Delorme (photographié)",
         "text": "14/10 Gauthier, Brotteaux — argenterie — Mercier — 600 €.\n05/11 Ravel — bague J & M — Mercier — 400 €. La vieille était là. Problème réglé.\n18/11 Glycines (Sandrine) — 3 alliances — 300 €.\n27/11 Faure — montre gravée 1961 — Mercier — 350 €.\n31/03 — 14 rue Pasteur, caves — stockage.\nGenève — violon Ferrand — commission 10 % — annulé (Lenoir arrêté)."
@@ -599,7 +609,8 @@
       "id": "s6b",
       "place": "Galerie Delorme, l'arrière-boutique",
       "kind": "task",
-      "intro": "Oyes pasos. Antes de salir, miras una vez más el pósit del espejo y lo apuntas de memoria.",
+      "intro": "Tu entends des pas. Avant de sortir, tu regardes encore une fois le post-it du miroir et tu le retiens par cœur.",
+      "introEs": "Oyes pasos. Antes de salir, miras una vez más el pósit del espejo y lo apuntas de memoria.",
       "gate": {
         "type": "gap",
         "prompt": "Completa el pósit tal como lo recuerdas.",
@@ -627,7 +638,8 @@
       "id": "s7",
       "place": "Commissariat de la Guillotière, 19 h",
       "kind": "dialogue",
-      "intro": "Le enseñas las fotos a la capitana Roche. Las mira mucho tiempo, sobre todo la segunda línea.",
+      "intro": "Tu montres les photos à la capitaine Roche. Elle les regarde longtemps, surtout la deuxième ligne.",
+      "introEs": "Le enseñas las fotos a la capitana Roche. Las mira mucho tiempo, sobre todo la segunda línea.",
       "lines": [
         {
           "who": "nadia",
@@ -665,11 +677,13 @@
       "id": "s8",
       "chapter": {
         "title": "Jour 4 · Jeudi",
-        "text": "14:00. Hôtel des ventes des Brotteaux."
+        "text": "14 h. Hôtel des ventes des Brotteaux.",
+        "textEs": "14:00. Hôtel des ventes des Brotteaux."
       },
       "place": "Hôtel des ventes des Brotteaux",
       "kind": "dialogue",
-      "intro": "Sala llena, sillas de terciopelo, paletas numeradas. Germaine y Lucas Ravel están en la tercera fila, muy rectos. Delorme, de pie junto al commissaire-priseur, presenta cada lote antes de la puja con voz suave. Cuando ve a Lucas, deja de sonreír.",
+      "intro": "Une salle pleine, des chaises en velours, des panneaux numérotés. Germaine et Lucas Ravel sont au troisième rang, très droits. Delorme, debout près du commissaire-priseur, présente chaque lot d'une voix douce. Quand il voit Lucas, il arrête de sourire.",
+      "introEs": "Sala llena, sillas de terciopelo, paletas numeradas. Germaine y Lucas Ravel están en la tercera fila, muy rectos. Delorme, de pie junto al commissaire-priseur, presenta cada lote antes de la puja con voz suave. Cuando ve a Lucas, deja de sonreír.",
       "lines": [
         {
           "who": "delorme",
@@ -727,7 +741,8 @@
       "id": "s9",
       "place": "Agence Morel, jeudi soir",
       "kind": "task",
-      "intro": "La policía ha registrado la galería durante tres horas. Simone mira la palabra que lleva meses en la pizarra, «Expert ?», y dibuja debajo cuatro casillas.",
+      "intro": "La police a fouillé la galerie pendant trois heures. Simone regarde le mot qui est au tableau depuis des mois, « Expert ? », et dessine quatre cases dessous.",
+      "introEs": "La policía ha registrado la galería durante tres horas. Simone mira la palabra que lleva meses en la pizarra, «Expert ?», y dibuja debajo cuatro casillas.",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
@@ -783,7 +798,8 @@
       "id": "s9p",
       "place": "Agence Morel, jeudi soir",
       "kind": "task",
-      "intro": "Simone subraya la última casilla. «C'est la question de la capitaine depuis lundi. Prouve-le».",
+      "intro": "Simone souligne la dernière case. « C'est la question de la capitaine depuis lundi. Prouve-le. »",
+      "introEs": "Simone subraya la última casilla. «C'est la question de la capitaine depuis lundi. Prouve-le».",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -814,7 +830,8 @@
       "id": "s10",
       "place": "Agence Morel, jeudi soir",
       "kind": "task",
-      "intro": "En el informe hay que contar lo que dijo Delorme en la subasta. En estilo indirecto.",
+      "intro": "Dans le rapport, il faut raconter ce que Delorme a dit pendant la vente. Au discours indirect.",
+      "introEs": "En el informe hay que contar lo que dijo Delorme en la subasta. En estilo indirecto.",
       "doc": {
         "type": "Tes notes",
         "text": "Laurent Delorme : « Il doit y avoir une erreur. »"
@@ -841,7 +858,8 @@
       "id": "s11",
       "place": "Agence Morel, 22 h",
       "kind": "task",
-      "intro": "Empiezas el informe por la entradilla: lo esencial, en orden.",
+      "intro": "Tu commences le rapport par le chapeau : l'essentiel, dans l'ordre.",
+      "introEs": "Empiezas el informe por la entradilla: lo esencial, en orden.",
       "gate": {
         "type": "order",
         "kicker": "Redacción",
@@ -911,7 +929,8 @@
       "id": "s12",
       "place": "Agence Morel, 22 h 30",
       "kind": "article",
-      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerán Germaine, Lucas Ravel y, seguramente, el juez.",
+      "intro": "Il manque la conclusion, et il faut décider ce qui entre dans le rapport. Germaine et Lucas Ravel le liront et, sans doute, le juge aussi.",
+      "introEs": "Falta la conclusión y decidir qué entra en el informe. Lo leerán Germaine, Lucas Ravel y, seguramente, el juez.",
       "headline": {
         "answer": "Le registre de Laurent Delorme prouve qu'il savait",
         "tiles": [

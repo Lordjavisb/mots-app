@@ -1,0 +1,742 @@
+{
+  "id": "fr-a1-u3",
+  "lang": "fr",
+  "level": "A1",
+  "title": "El barrio y la gente",
+  "description": "Profesiones, tiendas, preguntas y posesivos.",
+  "region": "Toulouse",
+  "theme": "ville",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Les métiers",
+      "focus": "Decir a qué te dedicas",
+      "intro": "Con las profesiones no se usa artículo: je suis infirmier, elle est avocate. Con c'est, en cambio, sí: c'est un avocat. Muchas forman el femenino con -euse (vendeur, vendeuse), -trice (acteur, actrice) o -ière (infirmier, infirmière). Las nacionalidades siguen al nombre y concuerdan: une amie espagnole.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "boulanger",
+              "panadero"
+            ],
+            [
+              "infirmière",
+              "enfermera"
+            ],
+            [
+              "avocat",
+              "abogado"
+            ],
+            [
+              "vendeuse",
+              "dependienta"
+            ],
+            [
+              "facteur",
+              "cartero"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Mon père ___ facteur.",
+          "options": [
+            "est",
+            "est un",
+            "a",
+            "c'est"
+          ],
+          "answer": "est",
+          "tr": "Mi padre es cartero.",
+          "explain": "Tras être, la profesión va sin artículo."
+        },
+        {
+          "type": "gap",
+          "sentence": "C'est ___ bonne avocate.",
+          "options": [
+            "un",
+            "une",
+            "-",
+            "la"
+          ],
+          "answer": "une",
+          "tr": "Es una buena abogada.",
+          "explain": "Con c'est sí hace falta artículo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Paul est vendeur et sa sœur est ___.",
+          "options": [
+            "vendrice",
+            "vendeuse",
+            "vendeure",
+            "vendeur"
+          ],
+          "answer": "vendeuse",
+          "tr": "Paul es dependiente y su hermana es dependienta.",
+          "explain": "-eur suele pasar a -euse."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle travaille dans un hôpital : elle est ___. (enfermera)",
+          "answer": "infirmière",
+          "tr": "Trabaja en un hospital: es enfermera.",
+          "explain": "-ier pasa a -ière."
+        },
+        {
+          "type": "order",
+          "answer": "Je travaille dans une boulangerie près de chez moi",
+          "tr": "Trabajo en una panadería cerca de mi casa."
+        },
+        {
+          "type": "translate",
+          "prompt": "Es una amiga española.",
+          "answer": "C'est une amie espagnole.",
+          "explain": "Con artículo y con c'est, no «elle est une amie»."
+        },
+        {
+          "type": "listen",
+          "answer": "Il est professeur de musique.",
+          "tr": "Es profesor de música."
+        },
+        {
+          "type": "order",
+          "answer": "Mon père est facteur",
+          "tr": "Mi padre es cartero."
+        },
+        {
+          "type": "listen",
+          "answer": "Elle travaille dans un hôpital : elle est infirmière.",
+          "tr": "Trabaja en un hospital: es enfermera."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Mon quartier",
+      "focus": "Hay, no hay y dónde está",
+      "tags": [
+        "lieux",
+        "prepositions"
+      ],
+      "intro": "Il y a sirve para singular y plural: il y a une banque, il y a deux cafés. En negativo, el artículo pasa a de: il n'y a pas de cinéma. Para situar: à côté de, en face de, entre, derrière, devant. De se une al artículo: à côté du parc, en face des halles.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "à côté de",
+              "al lado de"
+            ],
+            [
+              "en face de",
+              "enfrente de"
+            ],
+            [
+              "derrière",
+              "detrás de"
+            ],
+            [
+              "entre",
+              "entre"
+            ],
+            [
+              "au bout de",
+              "al final de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "La poste est à côté ___ cinéma.",
+          "options": [
+            "du",
+            "de la",
+            "de le",
+            "au"
+          ],
+          "answer": "du",
+          "tr": "Correos está al lado del cine.",
+          "explain": "de + le = du."
+        },
+        {
+          "type": "gap",
+          "sentence": "Dans ma rue, il n'y a pas ___ pharmacie.",
+          "options": [
+            "la",
+            "des",
+            "de",
+            "une"
+          ],
+          "answer": "de",
+          "tr": "En mi calle no hay farmacia.",
+          "explain": "Tras la negación, une pasa a de."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il y a un banc ___ l'école.",
+          "options": [
+            "devant",
+            "avant",
+            "en face",
+            "à côté"
+          ],
+          "answer": "devant",
+          "tr": "Hay un banco delante de la escuela.",
+          "explain": "Devant es de lugar; avant, de tiempo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Le café est en face ___ musée. (de + le)",
+          "answer": "du",
+          "tr": "El café está enfrente del museo."
+        },
+        {
+          "type": "order",
+          "answer": "Il y a une librairie entre la banque et le café",
+          "tr": "Hay una librería entre el banco y el café."
+        },
+        {
+          "type": "translate",
+          "prompt": "No hay metro en mi barrio.",
+          "answer": "Il n'y a pas de métro dans mon quartier.",
+          "accept": [
+            "Dans mon quartier, il n'y a pas de métro."
+          ],
+          "explain": "Pas de, sin artículo."
+        },
+        {
+          "type": "listen",
+          "answer": "La boulangerie est au bout de la rue.",
+          "tr": "La panadería está al final de la calle."
+        },
+        {
+          "type": "order",
+          "answer": "La poste est à côté du cinéma",
+          "tr": "Correos está al lado del cine."
+        },
+        {
+          "type": "listen",
+          "answer": "Dans ma rue, il n'y a pas de pharmacie.",
+          "tr": "En mi calle no hay farmacia."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Au marché",
+      "focus": "Cantidades y precios",
+      "intro": "Cantidad indeterminada: du pain, de la salade, de l'eau, des pommes. Cantidad exacta: solo de: un kilo de tomates, une bouteille d'eau, beaucoup de fruits. Para el precio: ça fait combien ?, c'est combien le kilo ?",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "un kilo de",
+              "un kilo de"
+            ],
+            [
+              "une bouteille de",
+              "una botella de"
+            ],
+            [
+              "une tranche de",
+              "una loncha de"
+            ],
+            [
+              "un peu de",
+              "un poco de"
+            ],
+            [
+              "une boîte de",
+              "una caja de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Je voudrais un kilo ___ pommes, s'il vous plaît.",
+          "options": [
+            "des",
+            "de",
+            "les",
+            "du"
+          ],
+          "answer": "de",
+          "tr": "Querría un kilo de manzanas, por favor.",
+          "explain": "Tras una cantidad, solo de."
+        },
+        {
+          "type": "gap",
+          "sentence": "Vous avez ___ fromage de chèvre ?",
+          "options": [
+            "de",
+            "un",
+            "le",
+            "du"
+          ],
+          "answer": "du",
+          "tr": "¿Tiene queso de cabra?",
+          "explain": "Cantidad sin precisar, masculino: du."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il y a beaucoup ___ monde ce matin.",
+          "options": [
+            "de",
+            "des",
+            "du",
+            "le"
+          ],
+          "answer": "de",
+          "tr": "Hay mucha gente esta mañana."
+        },
+        {
+          "type": "gap",
+          "sentence": "Deux tranches ___ jambon, merci.",
+          "answer": "de",
+          "tr": "Dos lonchas de jamón, gracias."
+        },
+        {
+          "type": "order",
+          "answer": "Ça fait combien pour les trois tomates",
+          "tr": "¿Cuánto es por los tres tomates?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Querría una botella de agua.",
+          "answer": "Je voudrais une bouteille d'eau.",
+          "explain": "De se apostrofa ante vocal."
+        },
+        {
+          "type": "listen",
+          "answer": "C'est combien, le kilo de cerises ?",
+          "tr": "¿A cuánto está el kilo de cerezas?"
+        },
+        {
+          "type": "order",
+          "answer": "Je voudrais un kilo de pommes, s'il vous plaît",
+          "tr": "Querría un kilo de manzanas, por favor."
+        },
+        {
+          "type": "listen",
+          "answer": "Vous avez du fromage de chèvre ?",
+          "tr": "¿Tiene queso de cabra?"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Finir, attendre, choisir",
+      "focus": "Verbos en -ir y -re",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Finir, choisir, remplir: je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent. Attendre, vendre, descendre: j'attends, tu attends, il attend, nous attendons, vous attendez, ils attendent. En la tercera persona, il attend no lleva -t final.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "finir",
+              "terminar"
+            ],
+            [
+              "choisir",
+              "elegir"
+            ],
+            [
+              "attendre",
+              "esperar"
+            ],
+            [
+              "vendre",
+              "vender"
+            ],
+            [
+              "descendre",
+              "bajar"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Nous ___ le travail à six heures.",
+          "options": [
+            "finissons",
+            "finons",
+            "finissez",
+            "finissent"
+          ],
+          "answer": "finissons",
+          "tr": "Terminamos el trabajo a las seis.",
+          "explain": "El grupo en -ir lleva -iss- en plural."
+        },
+        {
+          "type": "gap",
+          "sentence": "Elle ___ le bus depuis dix minutes.",
+          "options": [
+            "attende",
+            "attends",
+            "attend",
+            "attendt"
+          ],
+          "answer": "attend",
+          "tr": "Espera el autobús desde hace diez minutos.",
+          "explain": "Il o elle attend, sin terminación."
+        },
+        {
+          "type": "gap",
+          "sentence": "Qu'est-ce que vous ___ comme dessert ?",
+          "options": [
+            "choisez",
+            "choisissent",
+            "choisis",
+            "choisissez"
+          ],
+          "answer": "choisissez",
+          "tr": "¿Qué elige de postre?"
+        },
+        {
+          "type": "gap",
+          "sentence": "Ils ___ des fleurs sur la place. (vendre)",
+          "answer": "vendent",
+          "tr": "Venden flores en la plaza."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu ___ quoi ce soir, le film ou le concert ? (choisir)",
+          "answer": "choisis",
+          "tr": "¿Qué eliges esta noche, la película o el concierto?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Bajo en la próxima parada.",
+          "answer": "Je descends au prochain arrêt.",
+          "accept": [
+            "Je descends à la prochaine station."
+          ],
+          "explain": "Descendre: je descends."
+        },
+        {
+          "type": "listen",
+          "answer": "Vous attendez quelqu'un ?",
+          "tr": "¿Espera a alguien?"
+        },
+        {
+          "type": "order",
+          "answer": "Qu'est-ce que vous choisissez comme dessert",
+          "tr": "¿Qué elige de postre?"
+        },
+        {
+          "type": "listen",
+          "answer": "Nous finissons le travail à six heures.",
+          "tr": "Terminamos el trabajo a las seis."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Poser des questions",
+      "focus": "Dónde, cuándo, cuánto, por qué",
+      "tags": [
+        "questions"
+      ],
+      "intro": "Hay tres maneras de preguntar: la voz sube (tu habites où ?), est-ce que (où est-ce que tu habites ?) o inversión, más formal (où habites-tu ?). Palabras: où, quand, comment, combien, pourquoi. Quel concuerda: quel âge, quelle heure, quels jours.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "où",
+              "dónde"
+            ],
+            [
+              "quand",
+              "cuándo"
+            ],
+            [
+              "combien",
+              "cuánto"
+            ],
+            [
+              "pourquoi",
+              "por qué"
+            ],
+            [
+              "comment",
+              "cómo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ est-ce que tu vas au travail ? En vélo.",
+          "options": [
+            "Comment",
+            "Pourquoi",
+            "Où",
+            "Quand"
+          ],
+          "answer": "Comment",
+          "tr": "¿Cómo vas al trabajo? En bici.",
+          "explain": "La respuesta da la manera."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ est votre adresse ?",
+          "options": [
+            "Qu'est-ce que",
+            "Quel",
+            "Quels",
+            "Quelle"
+          ],
+          "answer": "Quelle",
+          "tr": "¿Cuál es su dirección?",
+          "explain": "Adresse es femenino."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ tu étudies le français ? Parce que j'habite à Toulouse.",
+          "options": [
+            "Combien est-ce que",
+            "Quand est-ce que",
+            "Où est-ce que",
+            "Pourquoi est-ce que"
+          ],
+          "answer": "Pourquoi est-ce que",
+          "tr": "¿Por qué estudias francés? Porque vivo en Toulouse."
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu as ___ frères ? Deux. (cuántos)",
+          "answer": "combien de",
+          "tr": "¿Cuántos hermanos tienes? Dos.",
+          "explain": "Combien de + nombre."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Haz la misma pregunta con «est-ce que».",
+          "source": "Tu habites où ?",
+          "answer": "Où est-ce que tu habites ?",
+          "tr": "¿Dónde vives?",
+          "explain": "Interrogativo + est-ce que + orden normal."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Cuándo empieza la clase?",
+          "answer": "Quand est-ce que le cours commence ?",
+          "accept": [
+            "Le cours commence quand ?",
+            "Quand commence le cours ?",
+            "À quelle heure commence le cours ?"
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Pourquoi est-ce que tu ris ?",
+          "tr": "¿Por qué te ríes?"
+        },
+        {
+          "type": "listen",
+          "answer": "Quelle est votre adresse ?",
+          "tr": "¿Cuál es su dirección?"
+        },
+        {
+          "type": "listen",
+          "answer": "Tu as combien de frères ? Deux.",
+          "tr": "¿Cuántos hermanos tienes? Dos."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Mon, ton, son",
+      "focus": "Los posesivos",
+      "tags": [
+        "art"
+      ],
+      "intro": "El posesivo concuerda con lo poseído: mon frère, ma sœur, mes parents. Ante vocal, el femenino toma la forma masculina: mon amie, ton école. Son, sa, ses valen para «de él» y «de ella»: su contexto lo aclara. Notre, votre, leur; en plural, nos, vos, leurs.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "mon",
+              "mi (masculino)"
+            ],
+            [
+              "ma",
+              "mi (femenino)"
+            ],
+            [
+              "mes",
+              "mis"
+            ],
+            [
+              "leur",
+              "su (de ellos)"
+            ],
+            [
+              "vos",
+              "vuestros"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Je cherche ___ clés.",
+          "options": [
+            "mon",
+            "ma",
+            "mes",
+            "leur"
+          ],
+          "answer": "mes",
+          "tr": "Busco mis llaves."
+        },
+        {
+          "type": "gap",
+          "sentence": "C'est ___ amie Claire.",
+          "options": [
+            "m'",
+            "mon",
+            "mes",
+            "ma"
+          ],
+          "answer": "mon",
+          "tr": "Es mi amiga Claire.",
+          "explain": "Ante vocal, mon también en femenino."
+        },
+        {
+          "type": "gap",
+          "sentence": "Lucie adore ___ chien.",
+          "options": [
+            "sa",
+            "ses",
+            "leur",
+            "son"
+          ],
+          "answer": "son",
+          "tr": "Lucie adora a su perro.",
+          "explain": "Son concuerda con chien, no con Lucie."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les Martin vendent ___ maison.",
+          "options": [
+            "leur",
+            "sa",
+            "leurs",
+            "son"
+          ],
+          "answer": "leur",
+          "tr": "Los Martin venden su casa.",
+          "explain": "Una sola casa de varias personas: leur."
+        },
+        {
+          "type": "gap",
+          "sentence": "Marc parle avec ___ mère.",
+          "answer": "sa",
+          "tr": "Marc habla con su madre."
+        },
+        {
+          "type": "translate",
+          "prompt": "Mis padres viven con su gato.",
+          "answer": "Mes parents vivent avec leur chat.",
+          "accept": [
+            "Mes parents habitent avec leur chat."
+          ],
+          "explain": "Varios poseedores: leur."
+        },
+        {
+          "type": "listen",
+          "answer": "Votre fille est dans ma classe.",
+          "tr": "Su hija está en mi clase."
+        },
+        {
+          "type": "order",
+          "answer": "Marc parle avec sa mère",
+          "tr": "Marc habla con su madre."
+        },
+        {
+          "type": "listen",
+          "answer": "Lucie adore son chien.",
+          "tr": "Lucie adora a su perro."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : La rue des Tilleuls",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿A qué se dedica Farid?",
+          "options": [
+            "Es farmacéutico",
+            "Es panadero",
+            "Es peluquero",
+            "Es camarero"
+          ],
+          "answer": "Es peluquero",
+          "explain": "Coiffeur = peluquero."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿A qué hora termina?",
+          "options": [
+            "A mediodía",
+            "A las siete",
+            "A las seis",
+            "A las diez"
+          ],
+          "answer": "A las siete"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Quién es Mme Roux?",
+          "options": [
+            "La panadera",
+            "Su madre",
+            "Una clienta",
+            "La farmacéutica"
+          ],
+          "answer": "La panadera"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué falta en el barrio?",
+          "options": [
+            "Una farmacia",
+            "Una panadería",
+            "Un café",
+            "Un cine"
+          ],
+          "answer": "Un cine"
+        },
+        {
+          "type": "gap",
+          "sentence": "Il achète un kilo ___ pommes.",
+          "answer": "de",
+          "tr": "Compra un kilo de manzanas."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué está contento?",
+          "options": [
+            "Porque vive con su madre",
+            "Porque gana mucho",
+            "Porque trabaja poco",
+            "Porque conoce a todo el mundo"
+          ],
+          "answer": "Porque conoce a todo el mundo"
+        }
+      ],
+      "passage": "Farid habite rue des Tilleuls, à Toulouse. C'est une petite rue, mais il y a tout : une boulangerie, une pharmacie et un café. Farid est coiffeur. Il commence à dix heures et il finit à sept heures. Le matin, il attend ses clients devant son salon et il parle avec Mme Roux, la boulangère. Le samedi, il achète un kilo de pommes au marché pour sa mère. Il n'y a pas de cinéma dans le quartier, mais Farid est content : « Ici, je connais tout le monde. »"
+    }
+  ]
+}

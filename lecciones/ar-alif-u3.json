@@ -1,0 +1,923 @@
+{
+  "id": "ar-alif-u3",
+  "lang": "ar",
+  "level": "Alif",
+  "title": "Leer palabras de verdad",
+  "description": "Cómo se unen las letras, sonidos difíciles y palabras que ya puedes leer.",
+  "region": "Marrakech",
+  "theme": "medina",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Las cuatro formas",
+      "focus": "Una letra, según dónde caiga",
+      "intro": "Casi todas las letras cambian un poco según vayan al principio (كـ), en medio (ـكـ), al final (ـك) o sueltas (ك). Seis no se unen a la siguiente: ا د ذ ر ز و. Tras ellas, la palabra se corta y la letra que sigue empieza de nuevo: دَار, وَرْد.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "كـ",
+              "kāf, al principio"
+            ],
+            [
+              "ـكـ",
+              "kāf, en medio"
+            ],
+            [
+              "ـك",
+              "kāf, al final"
+            ],
+            [
+              "عـ",
+              "ʿayn, al principio"
+            ],
+            [
+              "ـعـ",
+              "ʿayn, en medio"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra corta la palabra porque no se une a la siguiente?",
+          "options": [
+            "م",
+            "س",
+            "ر",
+            "ب"
+          ],
+          "answer": "ر",
+          "explain": "Son seis: ا د ذ ر ز و."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra es ـهـ?",
+          "options": [
+            "mīm, en medio",
+            "ʿayn, en medio",
+            "hāʾ, al final",
+            "hāʾ, en medio"
+          ],
+          "answer": "hāʾ, en medio"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se escriben unidas ب + ي + ت?",
+          "options": [
+            "يبت",
+            "بيت",
+            "تيب",
+            "بتي"
+          ],
+          "answer": "بيت"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿En cuántos trozos separados se escribe دَار?",
+          "options": [
+            "Uno",
+            "Tres",
+            "Dos",
+            "Cuatro"
+          ],
+          "answer": "Tres",
+          "explain": "Ni د ni ا se unen a la letra siguiente."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "وَرْد",
+          "options": [
+            "rawd",
+            "wadr",
+            "warad",
+            "ward"
+          ],
+          "answer": "ward",
+          "tr": "rosas"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "دَار",
+          "options": [
+            "rād",
+            "dawr",
+            "dār",
+            "dar"
+          ],
+          "answer": "dār",
+          "tr": "casa"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "كَلْب",
+          "options": [
+            "qalb",
+            "kalab",
+            "kalb",
+            "balk"
+          ],
+          "answer": "kalb",
+          "tr": "perro"
+        },
+        {
+          "type": "listen",
+          "answer": "كِتَاب",
+          "options": [
+            "كَتَبَ",
+            "كَاتِب",
+            "مَكْتَب",
+            "كِتَاب"
+          ],
+          "tr": "libro"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «kāf, en medio»?",
+          "options": [
+            "ـكـ",
+            "ـعـ",
+            "عـ",
+            "كـ"
+          ],
+          "answer": "ـكـ"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Sonidos que se parecen",
+      "focus": "Emparejar para distinguir",
+      "intro": "Cambiar una consonante cambia la palabra: قَلْب (qalb, corazón) y كَلْب (kalb, perro). La ق se pronuncia muy atrás; la ك, como en «casa». Las enfáticas ص ض ط ظ oscurecen la vocal que las rodea. Compara también ح, un soplo desde la garganta, con ه, una h suave.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "قَلْب",
+              "corazón"
+            ],
+            [
+              "كَلْب",
+              "perro"
+            ],
+            [
+              "سَيْف",
+              "espada"
+            ],
+            [
+              "صَيْف",
+              "verano"
+            ],
+            [
+              "تِين",
+              "higos"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál empieza por la letra enfática?",
+          "options": [
+            "زَيْت",
+            "سَيْف",
+            "صَيْف",
+            "شَاي"
+          ],
+          "answer": "صَيْف"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál significa «barro»? Suena ṭīn.",
+          "options": [
+            "تِين",
+            "طِين",
+            "بَيْن",
+            "دِين"
+          ],
+          "answer": "طِين",
+          "explain": "ط es enfática; con ت, tīn son higos."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "قَلْب",
+          "options": [
+            "qalb",
+            "kalb",
+            "kabl",
+            "qabl"
+          ],
+          "answer": "qalb",
+          "tr": "corazón"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "حَارّ",
+          "options": [
+            "ḥārr",
+            "khārr",
+            "hār",
+            "jārr"
+          ],
+          "answer": "ḥārr",
+          "tr": "caliente"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "طِين",
+          "options": [
+            "ẓīn",
+            "tīn",
+            "dīn",
+            "ṭīn"
+          ],
+          "answer": "ṭīn",
+          "tr": "barro"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra es el soplo fuerte de garganta en «ḥubb» (amor)?",
+          "options": [
+            "ه",
+            "ح",
+            "خ",
+            "ج"
+          ],
+          "answer": "ح"
+        },
+        {
+          "type": "listen",
+          "answer": "صَيْف",
+          "options": [
+            "صَيْف",
+            "ضَيْف",
+            "صَفّ",
+            "سَيْف"
+          ],
+          "tr": "verano"
+        },
+        {
+          "type": "listen",
+          "answer": "كَلْب",
+          "options": [
+            "قَلْب",
+            "كَلْب",
+            "كَبِير",
+            "قَلَم"
+          ],
+          "tr": "perro"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «espada»?",
+          "options": [
+            "تِين",
+            "كَلْب",
+            "قَلْب",
+            "سَيْف"
+          ],
+          "answer": "سَيْف"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Alif maqṣūra y alif madda",
+      "focus": "ى y آ",
+      "intro": "La ى final parece una yāʾ sin puntos, pero se lee ā: عَلَى (ʿalā, sobre), إِلَى (ilā, hacia). La آ es hamza más ā larga: آن (ān), القُرْآن. Y لا (lā, no) es lām + alif en un solo dibujo.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "عَلَى",
+              "sobre"
+            ],
+            [
+              "إِلَى",
+              "hacia"
+            ],
+            [
+              "لا",
+              "no"
+            ],
+            [
+              "الآن",
+              "ahora"
+            ],
+            [
+              "مُسْتَشْفَى",
+              "hospital"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo suena la ى final de «عَلَى»?",
+          "options": [
+            "ī",
+            "y",
+            "no suena",
+            "ā"
+          ],
+          "answer": "ā"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué dos letras forman «لا»?",
+          "options": [
+            "lām y alif",
+            "kāf y alif",
+            "lām y nūn",
+            "alif y alif"
+          ],
+          "answer": "lām y alif"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "عَلَى",
+          "options": [
+            "ʿalī",
+            "alā",
+            "ʿilā",
+            "ʿalā"
+          ],
+          "answer": "ʿalā",
+          "tr": "sobre"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "آسِف",
+          "options": [
+            "āsaf",
+            "āsif",
+            "asīf",
+            "asif"
+          ],
+          "answer": "āsif",
+          "tr": "lo siento"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "الآن",
+          "options": [
+            "al-an",
+            "lān",
+            "al-ān",
+            "al-īn"
+          ],
+          "answer": "al-ān",
+          "tr": "ahora"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "لا، شُكْرًا.",
+          "options": [
+            "No, gracias.",
+            "Lo siento.",
+            "Sí, gracias.",
+            "Ahora, gracias."
+          ],
+          "answer": "No, gracias."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿En qué se distinguen ي y ى al final de palabra?",
+          "options": [
+            "ى no lleva y suena ā",
+            "ى lleva dos puntos y suena ī",
+            "son la misma letra",
+            "ninguna de las dos suena",
+            "ي lleva dos puntos y suena ī"
+          ],
+          "answer": "ي lleva dos puntos y suena ī"
+        },
+        {
+          "type": "listen",
+          "answer": "إِلَى",
+          "options": [
+            "لا",
+            "عَلَى",
+            "إِلَى",
+            "أَبِي"
+          ],
+          "tr": "hacia"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «ahora»?",
+          "options": [
+            "الآن",
+            "إِلَى",
+            "عَلَى",
+            "لا"
+          ],
+          "answer": "الآن"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Leer sin vocales",
+      "focus": "Adivinar por la forma y el contexto",
+      "intro": "Los carteles y los periódicos no llevan vocales cortas: se reconoce la palabra por su silueta. مكتب es maktab (oficina); مكتبة, maktaba (biblioteca, librería). Ayudan la ة final, el artículo الـ y las vocales largas, que sí se escriben. Con el tiempo se lee la palabra entera, no letra a letra.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "مكتب",
+              "oficina"
+            ],
+            [
+              "مكتبة",
+              "biblioteca"
+            ],
+            [
+              "مدرسة",
+              "escuela"
+            ],
+            [
+              "مطعم",
+              "restaurante"
+            ],
+            [
+              "مطار",
+              "aeropuerto"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "Ves un cartel: «مطعم». ¿Qué hay dentro?",
+          "options": [
+            "Comida",
+            "Libros",
+            "Medicinas",
+            "Aviones"
+          ],
+          "answer": "Comida"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué cartel buscas para coger un avión?",
+          "options": [
+            "مطعم",
+            "متحف",
+            "مكتبة",
+            "مطار"
+          ],
+          "answer": "مطار"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué se escribe siempre, aunque no se pongan vocales?",
+          "options": [
+            "El sukūn",
+            "Las vocales largas",
+            "La fatḥa",
+            "La kasra"
+          ],
+          "answer": "Las vocales largas"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "مدرسة",
+          "options": [
+            "mudarris",
+            "madrasa",
+            "mudarrisa",
+            "madāris"
+          ],
+          "answer": "madrasa",
+          "tr": "escuela"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "باب",
+          "options": [
+            "abb",
+            "bab",
+            "bāb",
+            "bāba"
+          ],
+          "answer": "bāb",
+          "tr": "puerta"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es femenino por su forma?",
+          "options": [
+            "مكتبة",
+            "باب",
+            "مطار",
+            "مكتب"
+          ],
+          "answer": "مكتبة",
+          "explain": "La ة final."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué palabra lleva artículo?",
+          "options": [
+            "الباب",
+            "بيت",
+            "أب",
+            "باب"
+          ],
+          "answer": "الباب"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «oficina»?",
+          "options": [
+            "مطار",
+            "مكتبة",
+            "مكتب",
+            "مطعم"
+          ],
+          "answer": "مكتب"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «escuela»?",
+          "options": [
+            "مدرسة",
+            "مكتب",
+            "مكتبة",
+            "مطعم"
+          ],
+          "answer": "مدرسة"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Palabras que viajan",
+      "focus": "Lo que ya conoces",
+      "intro": "Muchas palabras te sonarán: سُكَّر (azúcar), قَهْوَة (café), لَيْمُون (limón), بَنْك (banco), تِلِفُون. El árabe no tiene p ni v: las adapta como b o f: بِيتْزَا (pizza), بَاص (autobús). Los nombres propios se leen igual: مَدْرِيد.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "سُكَّر",
+              "azúcar"
+            ],
+            [
+              "لَيْمُون",
+              "limón"
+            ],
+            [
+              "بَنْك",
+              "banco"
+            ],
+            [
+              "بِيتْزَا",
+              "pizza"
+            ],
+            [
+              "تَاكْسِي",
+              "taxi"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué letra se usa para la p extranjera?",
+          "options": [
+            "ب",
+            "ت",
+            "ف",
+            "ق"
+          ],
+          "answer": "ب"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "مَدْرِيد",
+          "options": [
+            "Mudrid",
+            "Mārid",
+            "Madrīd",
+            "Madīr"
+          ],
+          "answer": "Madrīd",
+          "tr": "Madrid"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "قَهْوَة",
+          "options": [
+            "ghahwa",
+            "qahūa",
+            "kahwa",
+            "qahwa"
+          ],
+          "answer": "qahwa",
+          "tr": "café"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se lee?",
+          "sentence": "زَيْت",
+          "options": [
+            "bayt",
+            "zayd",
+            "zīt",
+            "zayt"
+          ],
+          "answer": "zayt",
+          "tr": "aceite"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "شَاي بِالسُّكَّر",
+          "options": [
+            "té con azúcar",
+            "té sin azúcar",
+            "café con azúcar",
+            "té con limón"
+          ],
+          "answer": "té con azúcar"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es «España»?",
+          "options": [
+            "أَلْمَانْيَا",
+            "مِصْر",
+            "إِسْبَانْيَا",
+            "إِيطَالْيَا"
+          ],
+          "answer": "إِسْبَانْيَا"
+        },
+        {
+          "type": "listen",
+          "answer": "لَيْمُون",
+          "options": [
+            "بَنْك",
+            "لَيْمُون",
+            "سُكَّر",
+            "لَيْل"
+          ],
+          "tr": "limón"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «azúcar»?",
+          "options": [
+            "لَيْمُون",
+            "بَنْك",
+            "بِيتْزَا",
+            "سُكَّر"
+          ],
+          "answer": "سُكَّر"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «limón»?",
+          "options": [
+            "تَاكْسِي",
+            "بَنْك",
+            "لَيْمُون",
+            "سُكَّر"
+          ],
+          "answer": "لَيْمُون"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Los números",
+      "focus": "Del 0 al 9 en cifras árabes orientales",
+      "tags": [
+        "a3dad"
+      ],
+      "intro": "En Oriente Próximo las cifras se escriben ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. En Marruecos se usan las nuestras. Ojo: ٥ es cinco, no cero; el cero es un punto, ٠; ٦ es seis, aunque parezca un siete. Las cifras se leen de izquierda a derecha, al revés que el texto: ٢٠٢٦ es 2026.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "١",
+              "1"
+            ],
+            [
+              "٣",
+              "3"
+            ],
+            [
+              "٥",
+              "5"
+            ],
+            [
+              "٦",
+              "6"
+            ],
+            [
+              "٨",
+              "8"
+            ]
+          ]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué número es ٧?",
+          "options": [
+            "1",
+            "7",
+            "6",
+            "8"
+          ],
+          "answer": "7"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué número es ٥?",
+          "options": [
+            "0",
+            "5",
+            "6",
+            "4"
+          ],
+          "answer": "5"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se escribe el cero?",
+          "options": [
+            "٥",
+            "١",
+            "٩",
+            "٠"
+          ],
+          "answer": "٠"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué número es ٢٤?",
+          "options": [
+            "34",
+            "23",
+            "42",
+            "24"
+          ],
+          "answer": "24",
+          "explain": "Las cifras van de izquierda a derecha."
+        },
+        {
+          "type": "choice",
+          "prompt": "Un billete pone ٦٠. ¿Cuánto vale?",
+          "options": [
+            "60",
+            "50",
+            "65",
+            "70"
+          ],
+          "answer": "60"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué año es ٢٠٢٦?",
+          "options": [
+            "6202",
+            "2062",
+            "2026",
+            "2027"
+          ],
+          "answer": "2026"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿En qué país verás normalmente 1, 2, 3 en lugar de ١ ٢ ٣?",
+          "options": [
+            "Marruecos",
+            "Jordania",
+            "Egipto",
+            "Arabia Saudí"
+          ],
+          "answer": "Marruecos"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «1»?",
+          "options": [
+            "٣",
+            "٦",
+            "١",
+            "٥"
+          ],
+          "answer": "١"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «8»?",
+          "options": [
+            "٨",
+            "٣",
+            "١",
+            "٦"
+          ],
+          "answer": "٨"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: los puestos de la plaza",
+      "focus": "Lectura y comprensión",
+      "intro": "Paseas por la plaza de Marrakech y lees los carteles de los puestos. Lee el texto con calma. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo. Si tienes activada la lectura en alfabeto latino, la verás bajo cada frase.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cómo es el té?",
+          "options": [
+            "Sin azúcar",
+            "Con limón",
+            "Frío",
+            "Con azúcar"
+          ],
+          "answer": "Con azúcar"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué fruta hay además de limones?",
+          "options": [
+            "Uvas",
+            "Dátiles",
+            "Higos",
+            "Naranjas"
+          ],
+          "answer": "Higos",
+          "explain": "تِين: higos."
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «el restaurante».",
+          "answer": "المَطْعَمُ"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «aquí».",
+          "answer": "هُنا"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo rechazas algo con educación?",
+          "options": [
+            "نَعَم",
+            "هُنا",
+            "لا، شُكْرًا",
+            "مَرْحَبًا"
+          ],
+          "answer": "لا، شُكْرًا"
+        },
+        {
+          "type": "choice",
+          "prompt": "En «بِالسُّكَّرِ», ¿se oye la l del artículo?",
+          "options": [
+            "Solo al final de la frase",
+            "Sí, porque س es lunar",
+            "No, porque س es solar",
+            "Sí, siempre"
+          ],
+          "answer": "No, porque س es solar"
+        }
+      ],
+      "lines": [
+        [
+          "شَايٌ بِالسُّكَّرِ.",
+          "shāyun bi-s-sukkari."
+        ],
+        [
+          "لَيْمُونٌ وَتِينٌ.",
+          "laymūnun wa-tīnun."
+        ],
+        [
+          "المَطْعَمُ هُنا.",
+          "al-maṭʿamu hunā."
+        ],
+        [
+          "لا، شُكْرًا!",
+          "lā, shukran!"
+        ]
+      ]
+    }
+  ]
+}

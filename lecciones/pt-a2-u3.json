@@ -1,0 +1,709 @@
+{
+  "id": "pt-a2-u3",
+  "lang": "pt",
+  "level": "A2",
+  "title": "Casa e cidade",
+  "description": "Alquilar, orientarse, normas y planes de futuro.",
+  "region": "Braga",
+  "theme": "ville",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Alugar um apartamento",
+      "focus": "Vocabulario y condiciones",
+      "intro": "Arrendar o alugar uma casa; el alquiler, a renda; el dueño, o senhorio; el inquilino, o inquilino. Un T2 es un piso de dos dormitorios. Rés do chão = planta baja; primeiro andar = primer piso. Mobilado = amueblado; despesas incluídas = gastos incluidos.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "a renda",
+              "el alquiler"
+            ],
+            [
+              "o senhorio",
+              "el casero"
+            ],
+            [
+              "o elevador",
+              "el ascensor"
+            ],
+            [
+              "mobilado",
+              "amueblado"
+            ],
+            [
+              "o rés do chão",
+              "la planta baja"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "A ___ é de 650 euros por mês.",
+          "options": [
+            "renda",
+            "senhoria",
+            "andar",
+            "aluga"
+          ],
+          "answer": "renda",
+          "tr": "El alquiler es de 650 euros al mes."
+        },
+        {
+          "type": "gap",
+          "sentence": "O apartamento fica no terceiro ___.",
+          "options": [
+            "elevador",
+            "andar",
+            "chão",
+            "piso do"
+          ],
+          "answer": "andar",
+          "tr": "El piso está en la tercera planta."
+        },
+        {
+          "type": "choice",
+          "prompt": "Un «T2» es un piso con…",
+          "options": [
+            "dos baños",
+            "dos plantas",
+            "dos dormitorios",
+            "dos ventanas"
+          ],
+          "answer": "dos dormitorios"
+        },
+        {
+          "type": "gap",
+          "sentence": "Procuro um estúdio ___: não tenho móveis. (amueblado)",
+          "answer": "mobilado",
+          "tr": "Busco un estudio amueblado: no tengo muebles."
+        },
+        {
+          "type": "order",
+          "answer": "Posso visitar o apartamento amanhã de manhã",
+          "tr": "¿Puedo visitar el piso mañana por la mañana?"
+        },
+        {
+          "type": "translate",
+          "prompt": "El casero vive en la planta baja.",
+          "answer": "O senhorio mora no rés do chão.",
+          "accept": [
+            "O senhorio vive no rés do chão."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "As despesas estão incluídas?",
+          "tr": "¿Los gastos están incluidos?"
+        },
+        {
+          "type": "order",
+          "answer": "O apartamento fica no terceiro andar",
+          "tr": "El piso está en la tercera planta."
+        },
+        {
+          "type": "listen",
+          "answer": "A renda é de 650 euros por mês.",
+          "tr": "El alquiler es de 650 euros al mes."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Vire à esquerda",
+      "focus": "Dar indicaciones",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Imperativo de tu: igual que la tercera persona del presente: vira!, segue!, vai! Con usted: vire, siga, vá. En negativo, siempre la forma del conjuntivo: não vires, não vire. Indicaciones: sempre em frente, à esquerda, à direita, até ao cruzamento, atravesse.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "sempre em frente",
+              "todo recto"
+            ],
+            [
+              "à esquina",
+              "en la esquina"
+            ],
+            [
+              "atravessar",
+              "cruzar"
+            ],
+            [
+              "o cruzamento",
+              "el cruce"
+            ],
+            [
+              "os semáforos",
+              "los semáforos"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ sempre em frente até à ponte. (o senhor)",
+          "options": [
+            "Sigas",
+            "Seguir",
+            "Siga",
+            "Segue"
+          ],
+          "answer": "Siga",
+          "tr": "Siga todo recto hasta el puente."
+        },
+        {
+          "type": "gap",
+          "sentence": "Rita, ___ a primeira rua à direita.",
+          "options": [
+            "vira na",
+            "virar na",
+            "vires na",
+            "viras na"
+          ],
+          "answer": "vira na",
+          "tr": "Rita, gira en la primera calle a la derecha."
+        },
+        {
+          "type": "gap",
+          "sentence": "Não ___ a rua aqui, é perigoso! (tu)",
+          "options": [
+            "atravessa",
+            "atravesses",
+            "atravessar",
+            "atravessas"
+          ],
+          "answer": "atravesses",
+          "tr": "¡No cruces la calle aquí, es peligroso!",
+          "explain": "Negativo de tu: forma en -es."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ o mapa, estamos aqui! (ver, tu)",
+          "answer": "Vê",
+          "tr": "¡Mira el mapa, estamos aquí!"
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Pásalo a imperativo (usted).",
+          "source": "Tem de virar nos semáforos.",
+          "answer": "Vire nos semáforos.",
+          "tr": "Gire en el semáforo."
+        },
+        {
+          "type": "translate",
+          "prompt": "Gira a la izquierda en el cruce. (tú)",
+          "answer": "Vira à esquerda no cruzamento.",
+          "accept": [
+            "No cruzamento, vira à esquerda."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Fica a dez minutos a pé.",
+          "tr": "Está a diez minutos andando."
+        },
+        {
+          "type": "order",
+          "answer": "Não atravesses a rua aqui, é perigoso",
+          "tr": "¡No cruces la calle aquí, es peligroso!"
+        },
+        {
+          "type": "listen",
+          "answer": "Vê o mapa, estamos aqui!",
+          "tr": "¡Mira el mapa, estamos aquí!"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "É proibido estacionar",
+      "focus": "Normas y permisos",
+      "intro": "É proibido + infinitivo; é obrigatório; é permitido. Não se pode = no se puede. Precisar de = necesitar: preciso de ajuda. Dever = deber: deves descansar. Escusas de + infinitivo = no hace falta que: escusas de vir.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "proibido",
+              "prohibido"
+            ],
+            [
+              "obrigatório",
+              "obligatorio"
+            ],
+            [
+              "permitido",
+              "permitido"
+            ],
+            [
+              "precisar de",
+              "necesitar"
+            ],
+            [
+              "a multa",
+              "la multa"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "É ___ fumar aqui.",
+          "options": [
+            "proibido",
+            "proíbe",
+            "proibido de",
+            "proibida"
+          ],
+          "answer": "proibido",
+          "tr": "Está prohibido fumar aquí."
+        },
+        {
+          "type": "gap",
+          "sentence": "Preciso ___ tua ajuda.",
+          "options": [
+            "de",
+            "a",
+            "na",
+            "da"
+          ],
+          "answer": "da",
+          "tr": "Necesito tu ayuda.",
+          "explain": "Precisar de + a tua ajuda."
+        },
+        {
+          "type": "gap",
+          "sentence": "Não ___ pode entrar sem bilhete.",
+          "options": [
+            "se",
+            "há",
+            "lhe",
+            "é"
+          ],
+          "answer": "se",
+          "tr": "No se puede entrar sin billete."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Escusas de vir» quiere decir…",
+          "options": [
+            "no hace falta que vengas",
+            "no puedes venir",
+            "tienes que venir",
+            "te disculpas por venir"
+          ],
+          "answer": "no hace falta que vengas"
+        },
+        {
+          "type": "gap",
+          "sentence": "Tu ___ descansar mais. (dever)",
+          "answer": "deves",
+          "tr": "Debes descansar más."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con «é proibido».",
+          "source": "Não se pode estacionar aqui.",
+          "answer": "É proibido estacionar aqui.",
+          "tr": "Está prohibido aparcar aquí."
+        },
+        {
+          "type": "order",
+          "answer": "Não é preciso pagar para visitar a igreja",
+          "tr": "No hace falta pagar para visitar la iglesia."
+        },
+        {
+          "type": "listen",
+          "answer": "O capacete é obrigatório.",
+          "tr": "El casco es obligatorio."
+        },
+        {
+          "type": "order",
+          "answer": "Preciso da tua ajuda",
+          "tr": "Necesito tu ayuda."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Amanhã vou…",
+      "focus": "Hablar del futuro",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Lo habitual: ir + infinitivo, sin preposición: vou viajar. Con marca de tiempo basta el presente: amanhã vou ao médico. El futuro simple (viajarei, viajará) es más formal o expresa duda: será verdade? Irregulares: farei, direi, trarei.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "vou fazer",
+              "voy a hacer"
+            ],
+            [
+              "farei",
+              "haré"
+            ],
+            [
+              "direi",
+              "diré"
+            ],
+            [
+              "para a semana",
+              "la semana que viene"
+            ],
+            [
+              "daqui a pouco",
+              "dentro de un rato"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Amanhã ___ chover.",
+          "options": [
+            "vai a",
+            "ir",
+            "vai",
+            "vá"
+          ],
+          "answer": "vai",
+          "tr": "Mañana va a llover.",
+          "explain": "Sin preposición entre ir e infinitivo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Nós ___ mudar de casa em maio.",
+          "options": [
+            "iremos a",
+            "vamos a",
+            "vão",
+            "vamos"
+          ],
+          "answer": "vamos",
+          "tr": "Vamos a mudarnos en mayo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Quem ___ a esta hora?",
+          "options": [
+            "é que será-se",
+            "será",
+            "vai ser-se",
+            "serei"
+          ],
+          "answer": "será",
+          "tr": "¿Quién será a estas horas?",
+          "explain": "Futuro de duda."
+        },
+        {
+          "type": "gap",
+          "sentence": "Os resultados ___ publicados na segunda. (ser, futuro simple)",
+          "answer": "serão",
+          "tr": "Los resultados se publicarán el lunes."
+        },
+        {
+          "type": "gap",
+          "sentence": "Prometo que te ___ a verdade. (dizer, futuro)",
+          "answer": "direi",
+          "tr": "Prometo que te diré la verdad."
+        },
+        {
+          "type": "translate",
+          "prompt": "La semana que viene voy a pintar la cocina.",
+          "answer": "Para a semana vou pintar a cozinha.",
+          "accept": [
+            "Vou pintar a cozinha para a semana.",
+            "Na próxima semana vou pintar a cozinha.",
+            "Na semana que vem vou pintar a cozinha."
+          ]
+        },
+        {
+          "type": "order",
+          "answer": "Daqui a dois anos vamos comprar uma casa",
+          "tr": "Dentro de dos años vamos a comprar una casa."
+        },
+        {
+          "type": "listen",
+          "answer": "Logo se vê.",
+          "tr": "Ya se verá."
+        },
+        {
+          "type": "order",
+          "answer": "Prometo que te direi a verdade",
+          "tr": "Prometo que te diré la verdad."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Vejo-o, compro-a",
+      "focus": "Los pronombres o, a, os, as",
+      "tags": [
+        "pronomes"
+      ],
+      "intro": "En Portugal el pronombre va detrás con guion: vejo-o, compro-as. Tras -r, -s, -z, la consonante cae: vou comprá-lo, vemo-lo. Tras nasal: compram-no. Pasa delante con não, que, já, também o interrogativos: não o vejo.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Conheces a Rita? Sim, ___ bem.",
+          "options": [
+            "conheço-a",
+            "a conheço",
+            "conheço-la",
+            "conheço ela"
+          ],
+          "answer": "conheço-a",
+          "tr": "¿Conoces a Rita? Sí, la conozco bien."
+        },
+        {
+          "type": "gap",
+          "sentence": "O livro? Não ___ encontro.",
+          "options": [
+            "lhe",
+            "-o",
+            "lo",
+            "o"
+          ],
+          "answer": "o",
+          "tr": "¿El libro? No lo encuentro.",
+          "explain": "Con não, el pronombre va delante."
+        },
+        {
+          "type": "gap",
+          "sentence": "As chaves? Vou ___.",
+          "options": [
+            "procura-las",
+            "as procurar",
+            "procurá-las",
+            "procurar-as"
+          ],
+          "answer": "procurá-las",
+          "tr": "¿Las llaves? Voy a buscarlas."
+        },
+        {
+          "type": "gap",
+          "sentence": "O pão? Eles compram-___ na padaria.",
+          "answer": "no",
+          "tr": "¿El pan? Lo compran en la panadería.",
+          "explain": "Tras nasal, -no."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye «o jornal» por un pronombre.",
+          "source": "Leio o jornal.",
+          "answer": "Leio-o.",
+          "tr": "Lo leo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Sustituye «a porta» por un pronombre.",
+          "source": "Podes fechar a porta?",
+          "answer": "Podes fechá-la?",
+          "tr": "¿Puedes cerrarla?"
+        },
+        {
+          "type": "translate",
+          "prompt": "No la conozco.",
+          "answer": "Não a conheço.",
+          "accept": [
+            "Eu não a conheço."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Já os vi ontem.",
+          "tr": "Ya los vi ayer."
+        },
+        {
+          "type": "listen",
+          "answer": "Conheces a Rita? Sim, conheço-a bem.",
+          "tr": "¿Conoces a Rita? Sí, la conozco bien."
+        },
+        {
+          "type": "listen",
+          "answer": "As chaves? Vou procurá-las.",
+          "tr": "¿Las llaves? Voy a buscarlas."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "O bairro mais bonito",
+      "focus": "Superlativos",
+      "intro": "O mais + adjetivo + de: a cidade mais antiga do país. Irregulares: melhor, pior, maior, menor. Tan… como: tão alto como. Superlativo absoluto en -íssimo: caríssimo, baratíssimo; ótimo y péssimo. Cada vez mais = cada vez más.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "melhor",
+              "mejor"
+            ],
+            [
+              "pior",
+              "peor"
+            ],
+            [
+              "maior",
+              "mayor"
+            ],
+            [
+              "ótimo",
+              "buenísimo"
+            ],
+            [
+              "baratíssimo",
+              "baratísimo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "É o bairro ___ calmo da cidade.",
+          "options": [
+            "o mais",
+            "mais que",
+            "muito mais que",
+            "mais"
+          ],
+          "answer": "mais",
+          "tr": "Es el barrio más tranquilo de la ciudad."
+        },
+        {
+          "type": "gap",
+          "sentence": "Esta é a ___ padaria de Braga.",
+          "options": [
+            "melhor",
+            "boa mais",
+            "mais boa",
+            "mais bem"
+          ],
+          "answer": "melhor",
+          "tr": "Esta es la mejor panadería de Braga."
+        },
+        {
+          "type": "gap",
+          "sentence": "Este quarto é ___ grande como o outro.",
+          "options": [
+            "tal",
+            "tanto",
+            "tão",
+            "mais"
+          ],
+          "answer": "tão",
+          "tr": "Esta habitación es tan grande como la otra."
+        },
+        {
+          "type": "gap",
+          "sentence": "O teu carro é ___ do que o meu. (más grande)",
+          "answer": "maior",
+          "tr": "Tu coche es más grande que el mío."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo contrario.",
+          "source": "É o mais caro.",
+          "answer": "É o mais barato.",
+          "tr": "Es el más barato."
+        },
+        {
+          "type": "translate",
+          "prompt": "Es la calle más larga del barrio.",
+          "answer": "É a rua mais comprida do bairro.",
+          "accept": [
+            "É a rua mais longa do bairro."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Está cada vez mais frio.",
+          "tr": "Hace cada vez más frío."
+        },
+        {
+          "type": "order",
+          "answer": "Este quarto é tão grande como o outro",
+          "tr": "Esta habitación es tan grande como la otra."
+        },
+        {
+          "type": "listen",
+          "answer": "Esta é a melhor padaria de Braga.",
+          "tr": "Esta es la mejor panadería de Braga."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: Um quarto em Braga",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Qué buscan?",
+          "options": [
+            "Un piso para tres",
+            "Un cocinero",
+            "Una cuarta persona para el piso",
+            "Una habitación más grande"
+          ],
+          "answer": "Una cuarta persona para el piso"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué es barata la habitación?",
+          "options": [
+            "Porque está en la planta baja",
+            "Porque no hay balcón",
+            "Porque no tiene ventana",
+            "Porque es la más pequeña"
+          ],
+          "answer": "Porque es la más pequeña"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué está prohibido?",
+          "options": [
+            "Fumar dentro",
+            "Usar el balcón",
+            "Tener visitas",
+            "Cocinar los domingos"
+          ],
+          "answer": "Fumar dentro"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué hacen los domingos?",
+          "options": [
+            "Limpian la casa",
+            "Enseñan el piso",
+            "Cocinan juntos",
+            "Salen a cenar"
+          ],
+          "answer": "Cocinan juntos"
+        },
+        {
+          "type": "gap",
+          "sentence": "É ___ lavar a loiça à noite. (hay que)",
+          "answer": "preciso",
+          "tr": "Hay que fregar los platos por la noche."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Lavar a loiça» es…",
+          "options": [
+            "fregar los platos",
+            "lavar la ropa",
+            "limpiar el suelo",
+            "fregar la escalera"
+          ],
+          "answer": "fregar los platos"
+        }
+      ],
+      "passage": "Quarto para alugar em Braga, perto da universidade. Somos três (a Marta, o Tomé e a Yara) e procuramos uma quarta pessoa a partir de 1 de fevereiro. O apartamento fica no segundo andar, sem elevador, mas tem uma varanda enorme. O quarto é o mais pequeno e, por isso, o mais barato: 280 euros, com despesas incluídas. As regras são poucas: é preciso lavar a loiça à noite e é proibido fumar dentro de casa. Ao domingo cozinhamos todos juntos. Quem quiser ver o quarto pode aparecer no sábado, depois das duas da tarde."
+    }
+  ]
+}

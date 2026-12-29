@@ -1,0 +1,901 @@
+{
+  "id": "ar-a2-u3",
+  "lang": "ar",
+  "level": "A2",
+  "title": "De compras y de viaje",
+  "description": "Mercado, transporte, hotel y comparaciones.",
+  "region": "Wadi Musa",
+  "theme": "desierto",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Quiero un kilo de…",
+      "focus": "Cantidades en el mercado",
+      "tags": [
+        "a3dad"
+      ],
+      "intro": "كيلو طَماطِم (un kilo de tomates), نِصْفُ كيلو (medio kilo), زُجاجَةُ ماءٍ (una botella de agua), كوبُ شايٍ (un vaso de té). La cantidad y el producto forman una idafa. كَمْ + singular en acusativo: كَمْ كيلو تُريدُ؟ أَكْثَر = más; أَقَلّ = menos; يَكْفي = basta.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "نِصْفُ كيلو",
+              "medio kilo"
+            ],
+            [
+              "زُجاجَةُ ماءٍ",
+              "una botella de agua"
+            ],
+            [
+              "كوبُ شايٍ",
+              "un vaso de té"
+            ],
+            [
+              "قَليلٌ مِنْ",
+              "un poco de"
+            ],
+            [
+              "كَثيرٌ مِنْ",
+              "mucho de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "أَعْطِني ___ كيلو مِنَ التُّفّاحِ.",
+          "options": [
+            "كوبَ",
+            "قَليلًا",
+            "زُجاجَةَ",
+            "نِصْفَ"
+          ],
+          "answer": "نِصْفَ",
+          "tr": "Deme medio kilo de manzanas."
+        },
+        {
+          "type": "gap",
+          "sentence": "أُريدُ ___ ماءٍ كَبيرَةً.",
+          "options": [
+            "نِصْفَ",
+            "رَغيفَ",
+            "كيلو",
+            "زُجاجَةَ"
+          ],
+          "answer": "زُجاجَةَ",
+          "tr": "Quiero una botella de agua grande."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ كيلو تُريدُ؟",
+          "options": [
+            "أَيَّ",
+            "بِكَمْ",
+            "كَمْ",
+            "كَيْفَ"
+          ],
+          "answer": "كَمْ",
+          "tr": "¿Cuántos kilos quiere?"
+        },
+        {
+          "type": "choice",
+          "prompt": "El frutero te sigue llenando la bolsa. ¿Qué dices para que pare?",
+          "options": [
+            "أَكْثَر، مِنْ فَضْلِكَ",
+            "بِكَمْ هذا؟",
+            "أَيْنَ السّوقُ؟",
+            "يَكْفي، شُكْرًا"
+          ],
+          "answer": "يَكْفي، شُكْرًا"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "أُريدُ قَليلًا مِنَ السُّكَّرِ.",
+          "options": [
+            "Quiero un poco de azúcar.",
+            "Queda poco azúcar.",
+            "Quiero mucho azúcar.",
+            "No quiero azúcar."
+          ],
+          "answer": "Quiero un poco de azúcar."
+        },
+        {
+          "type": "order",
+          "answer": "كيلو البُرْتُقالِ بِدينارٍ واحِدٍ",
+          "tr": "El kilo de naranjas cuesta un dinar."
+        },
+        {
+          "type": "listen",
+          "answer": "كوبُ شايٍ مِنْ فَضْلِكَ",
+          "options": [
+            "كوبُ شايٍ مِنْ فَضْلِكَ",
+            "زُجاجَةُ ماءٍ مِنْ فَضْلِكَ",
+            "كوبُ قَهْوَةٍ مِنْ فَضْلِكَ",
+            "كيلو تَمْرٍ مِنْ فَضْلِكَ"
+          ],
+          "tr": "Un vaso de té, por favor."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «un poco de»?",
+          "options": [
+            "نِصْفُ كيلو",
+            "زُجاجَةُ ماءٍ",
+            "قَليلٌ مِنْ",
+            "كوبُ شايٍ"
+          ],
+          "answer": "قَليلٌ مِنْ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «un vaso de té»?",
+          "options": [
+            "كوبُ شايٍ",
+            "نِصْفُ كيلو",
+            "زُجاجَةُ ماءٍ",
+            "قَليلٌ مِنْ"
+          ],
+          "answer": "كوبُ شايٍ"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "En el hotel",
+      "focus": "Reservar y pedir",
+      "tags": [
+        "mudari3"
+      ],
+      "intro": "حَجَزْتُ غُرْفَةً (he reservado una habitación), لِشَخْصَيْنِ (para dos personas), لِلَيْلَتَيْنِ (para dos noches), مِفْتاحٌ (llave), جَوازُ السَّفَرِ (pasaporte). Para pedir con cortesía: هَلْ يُمْكِنُ أَنْ…؟ o لَوْ سَمَحْتَ (a un hombre), لَوْ سَمَحْتِ (a una mujer).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "مِفْتاحٌ",
+              "llave"
+            ],
+            [
+              "جَوازُ السَّفَرِ",
+              "pasaporte"
+            ],
+            [
+              "حَجْزٌ",
+              "reserva"
+            ],
+            [
+              "لِشَخْصَيْنِ",
+              "para dos personas"
+            ],
+            [
+              "الطّابَقُ الأَوَّلُ",
+              "el primer piso"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ غُرْفَةً لِشَخْصَيْنِ.",
+          "options": [
+            "نِمْتُ",
+            "شَرِبْتُ",
+            "كَتَبْتُ",
+            "حَجَزْتُ"
+          ],
+          "answer": "حَجَزْتُ",
+          "tr": "He reservado una habitación para dos personas."
+        },
+        {
+          "type": "gap",
+          "sentence": "أَيْنَ ___ الغُرْفَةِ؟",
+          "options": [
+            "المِفْتاحِ",
+            "مِفْتاحًا",
+            "المِفْتاحُ",
+            "مِفْتاحُ"
+          ],
+          "answer": "مِفْتاحُ",
+          "tr": "¿Dónde está la llave de la habitación?",
+          "explain": "Primer término de idafa: sin artículo."
+        },
+        {
+          "type": "choice",
+          "prompt": "Llamas la atención de una recepcionista. ¿Qué dices?",
+          "options": [
+            "لَوْ سَمَحْتُ",
+            "لَوْ سَمَحْتِ",
+            "لَوْ سَمَحْتَ",
+            "سَمَحَتْ"
+          ],
+          "answer": "لَوْ سَمَحْتِ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "الماءُ السّاخِنُ لا يَعْمَلُ.",
+          "options": [
+            "No quiero agua caliente.",
+            "El agua está muy caliente.",
+            "No funciona el agua caliente.",
+            "El agua no es potable."
+          ],
+          "answer": "No funciona el agua caliente."
+        },
+        {
+          "type": "order",
+          "answer": "أُريدُ غُرْفَةً لِلَيْلَتَيْنِ لَوْ سَمَحْتَ",
+          "tr": "Quiero una habitación para dos noches, por favor."
+        },
+        {
+          "type": "choice",
+          "prompt": "«في الطّابَقِ الثّالِثِ» indica que está…",
+          "options": [
+            "a tres minutos",
+            "en la planta baja",
+            "en la tercera planta",
+            "en la habitación tres"
+          ],
+          "answer": "en la tercera planta"
+        },
+        {
+          "type": "listen",
+          "answer": "هَلْ عِنْدَكُمْ غُرْفَةٌ لِشَخْصَيْنِ؟",
+          "options": [
+            "هَلْ عِنْدَكُمْ غُرْفَةٌ لِشَخْصٍ؟",
+            "هَلْ عِنْدَكُمْ غُرْفَةٌ لِشَخْصَيْنِ؟",
+            "هَلِ الغُرْفَةُ كَبيرَةٌ؟",
+            "أَيْنَ الغُرْفَةُ؟"
+          ],
+          "tr": "¿Tienen una habitación para dos?"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «para dos personas»?",
+          "options": [
+            "لِشَخْصَيْنِ",
+            "مِفْتاحٌ",
+            "حَجْزٌ",
+            "الطّابَقُ الأَوَّلُ"
+          ],
+          "answer": "لِشَخْصَيْنِ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «llave»?",
+          "options": [
+            "حَجْزٌ",
+            "جَوازُ السَّفَرِ",
+            "لِشَخْصَيْنِ",
+            "مِفْتاحٌ"
+          ],
+          "answer": "مِفْتاحٌ"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Gire a la derecha",
+      "focus": "Indicaciones",
+      "tags": [
+        "huruf-jarr"
+      ],
+      "intro": "عَلى اليَمينِ (a la derecha), عَلى اليَسارِ (a la izquierda), إِلى الأَمامِ (recto). Imperativos útiles: اِذْهَبْ (ve), خُذْ (toma, coge), اُدْخُلْ (entra), قِفْ (para). A una mujer se añade ي: اِذْهَبي, خُذي. بِجانِبِ = al lado de; أَمامَ = delante de; خَلْفَ = detrás de.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "عَلى اليَمينِ",
+              "a la derecha"
+            ],
+            [
+              "عَلى اليَسارِ",
+              "a la izquierda"
+            ],
+            [
+              "أَمامَ",
+              "delante de"
+            ],
+            [
+              "خَلْفَ",
+              "detrás de"
+            ],
+            [
+              "بِجانِبِ",
+              "al lado de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ إِلى الأَمامِ ثُمَّ عَلى اليَسارِ. (a un hombre)",
+          "options": [
+            "اِذْهَبْ",
+            "ذَهَبَ",
+            "اِذْهَبي",
+            "يَذْهَبُ"
+          ],
+          "answer": "اِذْهَبْ",
+          "tr": "Ve recto y luego a la izquierda."
+        },
+        {
+          "type": "gap",
+          "sentence": "يا مَرْيَمُ، ___ الشّارِعَ الأَوَّلَ.",
+          "options": [
+            "خُذْ",
+            "أَخَذَتْ",
+            "تَأْخُذُ",
+            "خُذي"
+          ],
+          "answer": "خُذي",
+          "tr": "Maryam, coge la primera calle.",
+          "explain": "A una mujer, con ي."
+        },
+        {
+          "type": "gap",
+          "sentence": "المَتْحَفُ ___ المَسْجِدِ. (al lado de)",
+          "options": [
+            "خَلْفَ",
+            "تَحْتَ",
+            "بِجانِبِ",
+            "أَمامَ"
+          ],
+          "answer": "بِجانِبِ",
+          "tr": "El museo está al lado de la mezquita."
+        },
+        {
+          "type": "choice",
+          "prompt": "El taxista te pregunta dónde parar. ¿Qué le dices?",
+          "options": [
+            "اُدْخُلْ",
+            "خُذْ هذا",
+            "اِذْهَبي",
+            "قِفْ هُنا"
+          ],
+          "answer": "قِفْ هُنا"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "الفُنْدُقُ خَلْفَ المَحَطَّةِ.",
+          "options": [
+            "La estación está lejos del hotel.",
+            "El hotel está detrás de la estación.",
+            "El hotel y la estación",
+            "El hotel está delante de la estación."
+          ],
+          "answer": "El hotel está detrás de la estación."
+        },
+        {
+          "type": "order",
+          "answer": "هَلِ المَحَطَّةُ بَعيدَةٌ مِنْ هُنا",
+          "tr": "¿Está lejos de aquí la estación?"
+        },
+        {
+          "type": "listen",
+          "answer": "عَلى اليَمينِ",
+          "options": [
+            "عَلى اليَمينِ",
+            "مِنَ اليَمينِ",
+            "إِلى الأَمامِ",
+            "عَلى اليَسارِ"
+          ],
+          "tr": "a la derecha"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «a la derecha»?",
+          "options": [
+            "أَمامَ",
+            "عَلى اليَمينِ",
+            "عَلى اليَسارِ",
+            "خَلْفَ"
+          ],
+          "answer": "عَلى اليَمينِ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «al lado de»?",
+          "options": [
+            "أَمامَ",
+            "عَلى اليَسارِ",
+            "بِجانِبِ",
+            "خَلْفَ"
+          ],
+          "answer": "بِجانِبِ"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Está prohibido, hay que",
+      "focus": "Normas",
+      "tags": [
+        "nafy"
+      ],
+      "intro": "يَجِبُ أَنْ + presente = hay que, tener que: يَجِبُ أَنْ نَذْهَبَ. مَمْنوعٌ = prohibido: مَمْنوعٌ التَّدْخينُ. مَسْموحٌ = permitido. لا يُمْكِنُ = no se puede. Tras أَنْ el verbo pierde la ـُ final y toma ـَ: أَذْهَبُ, أَنْ أَذْهَبَ.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "يَجِبُ أَنْ",
+              "hay que"
+            ],
+            [
+              "مَمْنوعٌ",
+              "prohibido"
+            ],
+            [
+              "مَسْموحٌ",
+              "permitido"
+            ],
+            [
+              "ضَرورِيٌّ",
+              "necesario"
+            ],
+            [
+              "لا يُمْكِنُ",
+              "no se puede"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "يَجِبُ ___ أَعْمَلَ غَدًا.",
+          "options": [
+            "لِأَنَّ",
+            "أَنْ",
+            "إِلى",
+            "أَنَّ"
+          ],
+          "answer": "أَنْ",
+          "tr": "Tengo que trabajar mañana."
+        },
+        {
+          "type": "gap",
+          "sentence": "يَجِبُ أَنْ ___ الآنَ. (nosotros)",
+          "options": [
+            "نَذْهَبَ",
+            "نَذْهَبونَ",
+            "نَذْهَبُ",
+            "ذَهَبْنا"
+          ],
+          "answer": "نَذْهَبَ",
+          "tr": "Tenemos que irnos ahora.",
+          "explain": "Tras أَنْ, la terminación es ـَ."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ التَّدْخينُ هُنا.",
+          "options": [
+            "يَجِبُ",
+            "لا",
+            "مَسْموحٌ",
+            "مَمْنوعٌ"
+          ],
+          "answer": "مَمْنوعٌ",
+          "tr": "Prohibido fumar aquí."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "التَّصْويرُ مَسْموحٌ.",
+          "options": [
+            "Se permite hacer fotos.",
+            "Las fotos son caras.",
+            "Está prohibido hacer fotos.",
+            "Hay que hacer fotos."
+          ],
+          "answer": "Se permite hacer fotos."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es correcta para «Tienes que beber agua»?",
+          "options": [
+            "يَجِبُ شَرِبْتَ الماءَ",
+            "يَجِبُ أَنْ تَشْرَبَ الماءَ",
+            "يَجِبُ أَنْ تَشْرَبُ الماءَ",
+            "يَجِبُ تَشْرَبُ الماءَ"
+          ],
+          "answer": "يَجِبُ أَنْ تَشْرَبَ الماءَ"
+        },
+        {
+          "type": "order",
+          "answer": "لا يُمْكِنُ أَنْ نَدْخُلَ بِدونِ تَذْكِرَةٍ",
+          "tr": "No podemos entrar sin entrada."
+        },
+        {
+          "type": "listen",
+          "answer": "يَجِبُ أَنْ أَنامَ",
+          "options": [
+            "أُريدُ أَنْ أَنامَ",
+            "لا يُمْكِنُ أَنْ أَنامَ",
+            "يَجِبُ أَنْ تَنامَ",
+            "يَجِبُ أَنْ أَنامَ"
+          ],
+          "tr": "Tengo que dormir."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «prohibido»?",
+          "options": [
+            "مَمْنوعٌ",
+            "مَسْموحٌ",
+            "ضَرورِيٌّ",
+            "يَجِبُ أَنْ"
+          ],
+          "answer": "مَمْنوعٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «necesario»?",
+          "options": [
+            "ضَرورِيٌّ",
+            "يَجِبُ أَنْ",
+            "مَمْنوعٌ",
+            "لا يُمْكِنُ"
+          ],
+          "answer": "ضَرورِيٌّ"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Alguien, algo, nadie",
+      "focus": "Palabras para hablar en general",
+      "tags": [
+        "nafy"
+      ],
+      "intro": "أَحَدٌ con negación = nadie: لا أَحَدَ في البَيْتِ. شَيْءٌ = algo, cosa: لا أُريدُ شَيْئًا. كُلُّ + singular indefinido = cada, todo: كُلَّ يَوْمٍ; con plural definido = todos: كُلُّ النّاسِ. بَعْضُ = algunos: بَعْضُ النّاسِ.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "شَيْءٌ",
+              "algo, una cosa"
+            ],
+            [
+              "لا أَحَدَ",
+              "nadie"
+            ],
+            [
+              "كُلَّ يَوْمٍ",
+              "cada día"
+            ],
+            [
+              "كُلُّ النّاسِ",
+              "todo el mundo"
+            ],
+            [
+              "بَعْضُ النّاسِ",
+              "algunas personas"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "لا ___ في الشّارِعِ.",
+          "options": [
+            "شَيْئًا",
+            "أَحَدَ",
+            "كُلَّ",
+            "بَعْضَ"
+          ],
+          "answer": "أَحَدَ",
+          "tr": "No hay nadie en la calle."
+        },
+        {
+          "type": "gap",
+          "sentence": "لا أُريدُ ___، شُكْرًا.",
+          "options": [
+            "كُلًّا",
+            "شَيْئًا",
+            "بَعْضَ",
+            "أَحَدًا في"
+          ],
+          "answer": "شَيْئًا",
+          "tr": "No quiero nada, gracias."
+        },
+        {
+          "type": "gap",
+          "sentence": "أَشْرَبُ القَهْوَةَ ___ يَوْمٍ.",
+          "options": [
+            "بَعْضَ",
+            "كُلَّ",
+            "جَميعَ",
+            "أَحَدَ"
+          ],
+          "answer": "كُلَّ",
+          "tr": "Bebo café cada día."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué diferencia hay? «كُلُّ يَوْمٍ» y «كُلُّ اليَوْمِ»",
+          "options": [
+            "todo el día / cada día",
+            "cada día / todo el día",
+            "son iguales",
+            "ayer / hoy"
+          ],
+          "answer": "cada día / todo el día"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "بَعْضُ الطُّلّابِ لا يَأْكُلونَ اللَّحْمَ.",
+          "options": [
+            "Todos los estudiantes comen carne.",
+            "Ningún estudiante come carne.",
+            "Los estudiantes no tienen carne.",
+            "Algunos estudiantes no comen carne."
+          ],
+          "answer": "Algunos estudiantes no comen carne."
+        },
+        {
+          "type": "order",
+          "answer": "كُلُّ النّاسِ يَعْرِفونَ هذا المَطْعَمَ",
+          "tr": "Todo el mundo conoce este restaurante."
+        },
+        {
+          "type": "listen",
+          "answer": "لا أَحَدَ في البَيْتِ",
+          "options": [
+            "أَحَدٌ في البَيْتِ؟",
+            "لا شَيْءَ في البَيْتِ",
+            "لا أَحَدَ في البَيْتِ",
+            "كُلُّ النّاسِ في البَيْتِ"
+          ],
+          "tr": "No hay nadie en casa."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «cada día»?",
+          "options": [
+            "لا أَحَدَ",
+            "بَعْضُ النّاسِ",
+            "كُلَّ يَوْمٍ",
+            "شَيْءٌ"
+          ],
+          "answer": "كُلَّ يَوْمٍ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «algunas personas»?",
+          "options": [
+            "كُلَّ يَوْمٍ",
+            "بَعْضُ النّاسِ",
+            "شَيْءٌ",
+            "كُلُّ النّاسِ"
+          ],
+          "answer": "بَعْضُ النّاسِ"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Quiero, puedo, me gusta + أَنْ",
+      "focus": "Encadenar verbos",
+      "tags": [
+        "mudari3"
+      ],
+      "intro": "Dos verbos seguidos se unen con أَنْ: أُريدُ أَنْ أُسافِرَ (quiero viajar), أَسْتَطيعُ أَنْ أُساعِدَكَ (puedo ayudarte). También puede ir el nombre de la acción: أُريدُ السَّفَرَ. Si cambia la persona, cambia el prefijo: أُريدُ أَنْ تُساعِدَني (quiero que me ayudes).",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "أُريدُ أَنْ أُسافِرَ",
+              "quiero viajar"
+            ],
+            [
+              "أُريدُ أَنْ تُسافِرَ",
+              "quiero que viajes"
+            ],
+            [
+              "أَسْتَطيعُ أَنْ أُساعِدَكَ",
+              "puedo ayudarte"
+            ],
+            [
+              "أُحِبُّ أَنْ أَطْبُخَ",
+              "me gusta cocinar"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "أُريدُ أَنْ ___ إِلى الأُرْدُنِّ. (yo)",
+          "options": [
+            "سافَرْتُ",
+            "يُسافِرَ",
+            "أُسافِرُ",
+            "أُسافِرَ"
+          ],
+          "answer": "أُسافِرَ",
+          "tr": "Quiero viajar a Jordania."
+        },
+        {
+          "type": "gap",
+          "sentence": "أُريدُ أَنْ ___. (que me ayudes)",
+          "options": [
+            "ساعَدَني",
+            "تُساعِدَني",
+            "أُساعِدَكَ",
+            "يُساعِدونَ"
+          ],
+          "answer": "تُساعِدَني",
+          "tr": "Quiero que me ayudes."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué significa?",
+          "sentence": "لا أَسْتَطيعُ أَنْ أَنامَ.",
+          "options": [
+            "No puedo dormir.",
+            "No quiero dormir.",
+            "No duermo nunca.",
+            "No me dejan dormir."
+          ],
+          "answer": "No puedo dormir."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál significa lo mismo que «أُريدُ أَنْ أُسافِرَ»?",
+          "options": [
+            "أُريدُ السَّفَرَ",
+            "لا أُسافِرُ",
+            "أُحِبُّ البَيْتَ",
+            "سافَرْتُ"
+          ],
+          "answer": "أُريدُ السَّفَرَ"
+        },
+        {
+          "type": "order",
+          "answer": "هَلْ تَسْتَطيعُ أَنْ تَقْرَأَ هذِهِ الكَلِمَةَ",
+          "tr": "¿Puedes leer esta palabra?"
+        },
+        {
+          "type": "gap",
+          "sentence": "نُحِبُّ أَنْ ___ في الصَّحْراءِ. (dormir, nosotros)",
+          "options": [
+            "أَنامَ",
+            "تَنامَ",
+            "نَنامَ",
+            "نامَ"
+          ],
+          "answer": "نَنامَ",
+          "tr": "Nos gusta dormir en el desierto."
+        },
+        {
+          "type": "listen",
+          "answer": "أُريدُ أَنْ أُسافِرَ",
+          "options": [
+            "أُريدُ أَنْ تُسافِرَ",
+            "لا أُريدُ أَنْ أُسافِرَ",
+            "أُريدُ أَنْ أُسافِرَ",
+            "أُريدُ أَنْ أُساعِدَ"
+          ],
+          "tr": "Quiero viajar."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «me gusta cocinar»?",
+          "options": [
+            "أُحِبُّ أَنْ أَطْبُخَ",
+            "أَسْتَطيعُ أَنْ أُساعِدَكَ",
+            "أُريدُ أَنْ أُسافِرَ",
+            "أُريدُ أَنْ تُسافِرَ"
+          ],
+          "answer": "أُحِبُّ أَنْ أَطْبُخَ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál corresponde a «quiero que viajes»?",
+          "options": [
+            "أُريدُ أَنْ تُسافِرَ",
+            "أُريدُ أَنْ أُسافِرَ",
+            "أَسْتَطيعُ أَنْ أُساعِدَكَ",
+            "أُحِبُّ أَنْ أَطْبُخَ"
+          ],
+          "answer": "أُريدُ أَنْ تُسافِرَ"
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lectura: un anuncio en Wadi Musa",
+      "focus": "Lectura y comprensión",
+      "intro": "Tres amigos buscan a alguien para compartir casa cerca de Petra. Palabras nuevas: نَبْحَثُ عَنْ (buscamos), الإيجارُ (el alquiler), نَغْسِلَ الأَطْباقَ (fregar los platos), مَعًا (juntos). Lee el texto con calma. Lo tienes en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Cuántas personas viven ya en la casa?",
+          "options": [
+            "Dos",
+            "Siete",
+            "Cuatro",
+            "Tres"
+          ],
+          "answer": "Tres"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Dónde está la casa?",
+          "options": [
+            "Detrás del mercado",
+            "Dentro de Petra",
+            "Al lado de la estación",
+            "Delante del mercado"
+          ],
+          "answer": "Detrás del mercado"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuánto cuesta el alquiler?",
+          "options": [
+            "17 dinares",
+            "700 dinares",
+            "40 dinares",
+            "70 dinares"
+          ],
+          "answer": "70 dinares"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué hay que hacer cada tarde?",
+          "options": [
+            "Cocinar",
+            "Fregar los platos",
+            "Sacar la basura",
+            "Limpiar la casa"
+          ],
+          "answer": "Fregar los platos"
+        },
+        {
+          "type": "spot",
+          "prompt": "Toca en el texto la palabra que significa «prohibido».",
+          "answer": "مَمْنوعٌ"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué hacen los viernes?",
+          "options": [
+            "Cocinan juntos",
+            "Van al mercado",
+            "Descansan",
+            "Reciben visitas"
+          ],
+          "answer": "Cocinan juntos"
+        }
+      ],
+      "lines": [
+        [
+          "نَحْنُ ثَلاثَةُ أَصْدِقاءَ، وَنَبْحَثُ عَنْ شَخْصٍ رابِعٍ.",
+          "naḥnu thalāthatu aṣdiqāʾa, wa-nabḥathu ʿan shakhṣin rābiʿin."
+        ],
+        [
+          "البَيْتُ في وادي موسى، خَلْفَ السّوقِ.",
+          "al-baytu fī Wādī Mūsā, khalfa s-sūqi."
+        ],
+        [
+          "الغُرْفَةُ صَغيرَةٌ، لكِنَّ الإيجارَ رَخيصٌ: سَبْعونَ دينارًا.",
+          "al-ghurfatu ṣaghīratun, lākinna l-ījāra rakhīṣun: sabʿūna dīnāran."
+        ],
+        [
+          "يَجِبُ أَنْ نَغْسِلَ الأَطْباقَ كُلَّ مَساءٍ.",
+          "yajibu an naghsila l-aṭbāqa kulla masāʾin."
+        ],
+        [
+          "التَّدْخينُ مَمْنوعٌ في البَيْتِ.",
+          "at-tadkhīnu mamnūʿun fī l-bayti."
+        ],
+        [
+          "يَوْمَ الجُمُعَةِ نُحِبُّ أَنْ نَطْبُخَ مَعًا.",
+          "yawma l-jumuʿati nuḥibbu an naṭbukha maʿan."
+        ]
+      ]
+    }
+  ]
+}

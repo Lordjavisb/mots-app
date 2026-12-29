@@ -5,7 +5,8 @@
   "district": "chiado",
   "role": "detective",
   "title": "O hóspede do quarto 23",
-  "premise": "Tus reportajes han llamado la atención de Amélia Valadares, que dirige un despacho de detectives encima de una sastrería. Sin dejar la Gazeta, empiezas a trabajar para ella. Primer encargo: en un hotel del Chiado ha muerto Edmund Hale, coleccionista inglés de mapas antiguos. El médico ha firmado «paro cardíaco». La aseguradora no lo ve tan claro, y paga por una segunda opinión.",
+  "premise": "As tuas reportagens chamaram a atenção de Amélia Valadares, que dirige um escritório de detetives por cima de uma alfaiataria. Sem deixares a Gazeta, começas a trabalhar para ela. Primeiro caso: num hotel do Chiado morreu Edmund Hale, um colecionador inglês de mapas antigos. O médico escreveu «paragem cardíaca». A seguradora não tem tanta certeza e paga por uma segunda opinião.",
+  "premiseEs": "Tus reportajes han llamado la atención de Amélia Valadares, que dirige un despacho de detectives encima de una sastrería. Sin dejar la Gazeta, empiezas a trabajar para ella. Primer encargo: en un hotel del Chiado ha muerto Edmund Hale, coleccionista inglés de mapas antiguos. El médico ha firmado «paro cardíaco». La aseguradora no lo ve tan claro, y paga por una segunda opinión.",
   "grammarTags": [
     "perguntas",
     "perfeito",
@@ -76,10 +77,12 @@
       "place": "Escritório Valadares",
       "kind": "dialogue",
       "art": "lx-agencia",
-      "intro": "Lunes, 9:15. Tres despachos con suelo que cruje y una placa de latón en la puerta. Amélia no te ofrece asiento: te ofrece un expediente.",
+      "intro": "Segunda-feira, 9h15. Três salas com um chão que range e uma placa de latão na porta. A Amélia não te oferece uma cadeira: oferece-te um processo.",
+      "introEs": "Lunes, 9:15. Tres despachos con suelo que cruje y una placa de latón en la puerta. Amélia no te ofrece asiento: te ofrece un expediente.",
       "chapter": {
         "title": "Dia 1 · Segunda-feira",
-        "text": "Tu primer día en el despacho."
+        "text": "O teu primeiro dia no escritório.",
+        "textEs": "Tu primer día en el despacho."
       },
       "lines": [
         {
@@ -122,7 +125,8 @@
       "place": "Hotel no Chiado, quarto 23",
       "kind": "dialogue",
       "art": "lx-hotel-quarto",
-      "intro": "Ha anochecido cuando os dejan pasar: la habitación sigue precintada. Íris abre con su tarjeta y se queda en el umbral, sin entrar.",
+      "intro": "Já é de noite quando vos deixam entrar: o quarto continua selado. A Íris abre com o cartão dela e fica à porta, sem entrar.",
+      "introEs": "Ha anochecido cuando os dejan pasar: la habitación sigue precintada. Íris abre con su tarjeta y se queda en el umbral, sin entrar.",
       "lines": [
         {
           "who": "iris",
@@ -325,7 +329,8 @@
       "place": "Laboratório",
       "kind": "document",
       "art": "lx-agencia",
-      "intro": "Amélia tiene una amiga en un laboratorio privado. El análisis llega antes que el café.",
+      "intro": "A Amélia tem uma amiga num laboratório privado. A análise chega antes do café.",
+      "introEs": "Amélia tiene una amiga en un laboratorio privado. El análisis llega antes que el café.",
       "doc": {
         "type": "Relatório de análise",
         "text": "Amostra: comprimidos da caixa do senhor E. Hale.\nAspeto: brancos e lisos (os originais têm um «5» gravado).\nComposição: açúcar e amido. Nenhum medicamento.\nConclusão: alguém substituiu os comprimidos.\nNota: pelo número de comprimidos em falta, o doente terá passado pelo menos três dias sem tratamento."
@@ -364,7 +369,8 @@
       "place": "Bar do hotel",
       "kind": "dialogue",
       "art": "lx-hotel-bar",
-      "intro": "Laura Penn lleva guantes finos y habla un portugués impecable, aprendido con discos. No ha llorado, y lo dice ella misma.",
+      "intro": "Laura Penn usa luvas finas e fala um português impecável, aprendido com discos. Não chorou, e é ela que o diz.",
+      "introEs": "Laura Penn lleva guantes finos y habla un portugués impecable, aprendido con discos. No ha llorado, y lo dice ella misma.",
       "lines": [
         {
           "who": "laura",
@@ -425,10 +431,12 @@
       "place": "Escritório Valadares",
       "kind": "document",
       "art": "lx-agencia",
-      "intro": "El hotel ha mandado el registro de tarjetas. Amélia lo pone al lado de la declaración de Laura Penn.",
+      "intro": "O hotel mandou o registo dos cartões. A Amélia põe-no ao lado da declaração de Laura Penn.",
+      "introEs": "El hotel ha mandado el registro de tarjetas. Amélia lo pone al lado de la declaración de Laura Penn.",
       "chapter": {
         "title": "Dia 2 · Terça-feira",
-        "text": "Dos papeles que no dicen lo mismo."
+        "text": "Dois papéis que não dizem o mesmo.",
+        "textEs": "Dos papeles que no dicen lo mismo."
       },
       "doc": {
         "type": "Declaração de Laura Penn (excerto)",
@@ -463,7 +471,8 @@
       "place": "Livraria antiquária",
       "kind": "dialogue",
       "art": "lx-livraria",
-      "intro": "Una librería estrecha en una calle en cuesta. Gustavo Telles baja de una escalera con un atlas en brazos y un traje oscuro bien cortado.",
+      "intro": "Uma livraria estreita numa rua a subir. Gustavo Telles desce de um escadote com um atlas nos braços e um fato escuro bem cortado.",
+      "introEs": "Una librería estrecha en una calle en cuesta. Gustavo Telles baja de una escalera con un atlas en brazos y un traje oscuro bien cortado.",
       "lines": [
         {
           "who": "gustavo",
@@ -524,7 +533,8 @@
       "place": "A tua casa, 23 h 05",
       "kind": "task",
       "art": "lx-noite",
-      "intro": "Un mensaje de voz de Laura Penn. Al fondo se oye el ascensor del hotel.",
+      "intro": "Uma mensagem de voz de Laura Penn. Ao fundo ouve-se o elevador do hotel.",
+      "introEs": "Un mensaje de voz de Laura Penn. Al fondo se oye el ascensor del hotel.",
       "voicemail": {
         "who": "laura",
         "time": "Terça-feira, 22 h 58",
@@ -552,10 +562,12 @@
       "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
-      "intro": "Amélia limpia la pizarra con la manga. «Quatro perguntas. Se falhares uma, prendem a pessoa errada.»",
+      "intro": "A Amélia limpa o quadro com a manga. «Quatro perguntas. Se falhares uma, prendem a pessoa errada.»",
+      "introEs": "Amélia limpia la pizarra con la manga. «Quatro perguntas. Se falhares uma, prendem a pessoa errada.»",
       "chapter": {
         "title": "Dia 3 · Quarta-feira",
-        "text": "Las piezas, sobre la mesa."
+        "text": "As peças, em cima da mesa.",
+        "textEs": "Las piezas, sobre la mesa."
       },
       "gate": {
         "type": "board",
@@ -612,7 +624,8 @@
       "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
-      "intro": "«Bonito», dice Amélia. «Agora prova-mo.»",
+      "intro": "«Bonito», diz a Amélia. «Agora prova-mo.»",
+      "introEs": "«Bonito», dice Amélia. «Agora prova-mo.»",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -643,7 +656,8 @@
       "place": "Livraria antiquária",
       "kind": "dialogue",
       "art": "lx-livraria",
-      "intro": "Es la hora de cerrar. Gustavo te ve entrar y echa el pestillo él mismo, por dentro. El tubo de mapas está detrás del mostrador.",
+      "intro": "É hora de fechar. Gustavo vê-te entrar e é ele próprio que tranca a porta, por dentro. O tubo dos mapas está atrás do balcão.",
+      "introEs": "Es la hora de cerrar. Gustavo te ve entrar y echa el pestillo él mismo, por dentro. El tubo de mapas está detrás del mostrador.",
       "lines": [
         {
           "who": "gustavo",
@@ -696,7 +710,8 @@
       "place": "Escritório Valadares, 20 h",
       "kind": "task",
       "art": "lx-agencia",
-      "intro": "El informe. Empiezas por lo esencial, en orden.",
+      "intro": "O relatório. Começas pelo essencial, por ordem.",
+      "introEs": "El informe. Empiezas por lo esencial, en orden.",
       "gate": {
         "type": "order",
         "kicker": "Redacción",
@@ -723,7 +738,8 @@
       "place": "Escritório Valadares",
       "kind": "task",
       "art": "lx-agencia",
-      "intro": "Y la cita, en estilo indirecto.",
+      "intro": "E a citação, em discurso indireto.",
+      "introEs": "Y la cita, en estilo indirecto.",
       "doc": {
         "type": "Os teus apontamentos",
         "text": "Laura Penn: «O senhor Hale sabia que o mapa era falso e ia contar tudo.»"
@@ -797,7 +813,8 @@
       "place": "Escritório Valadares, 21 h",
       "kind": "article",
       "art": "lx-agencia",
-      "intro": "El informe lo leerán la aseguradora y la policía. Decide qué entra.",
+      "intro": "O relatório vai ser lido pela seguradora e pela polícia. Decide o que entra.",
+      "introEs": "El informe lo leerán la aseguradora y la policía. Decide qué entra.",
       "headline": {
         "answer": "Os comprimidos do hóspede foram trocados três dias antes",
         "tiles": [

@@ -4,7 +4,8 @@
   "district": "guillotiere",
   "role": "detective",
   "title": "Les locataires de la rue Pasteur",
-  "premise": "Los inquilinos de un edificio de la rue Pasteur, en la Guillotière, llevan tres semanas sin calefacción. El administrador habla de una avería sin arreglo y ofrece dinero a quien se vaya. La asociación de inquilinos no se lo cree y contrata a la Agence Morel: quiere saber si la avería es real antes de ir a los tribunales. Simone te encarga el caso.",
+  "premise": "Depuis trois semaines, les locataires d'un immeuble de la rue Pasteur, à la Guillotière, vivent sans chauffage. Le gérant parle d'une panne impossible à réparer et propose de l'argent à ceux qui partent. L'association des locataires n'y croit pas et engage l'Agence Morel : elle veut savoir si la panne est réelle avant d'aller au tribunal. Simone te confie l'affaire.",
+  "premiseEs": "Los inquilinos de un edificio de la rue Pasteur, en la Guillotière, llevan tres semanas sin calefacción. El administrador habla de una avería sin arreglo y ofrece dinero a quien se vaya. La asociación de inquilinos no se lo cree y contrata a la Agence Morel: quiere saber si la avería es real antes de ir a los tribunales. Simone te encarga el caso.",
   "grammarTags": [
     "discours-indirect",
     "subjonctif",
@@ -154,11 +155,13 @@
       "id": "s1",
       "chapter": {
         "title": "Jour 1 · Jeudi",
-        "text": "La asociación ha convocado a los vecinos."
+        "text": "L'association a réuni les voisins.",
+        "textEs": "La asociación ha convocado a los vecinos."
       },
       "place": "Local de l'association, rue Pasteur",
       "kind": "dialogue",
-      "intro": "Jueves, 19:00. Una docena de vecinos con abrigo dentro del local. Aïcha modera; tú escuchas desde el fondo con tu cuaderno.",
+      "intro": "Jeudi, 19 h. Une douzaine de voisins, le manteau sur le dos, dans le local. Aïcha dirige la réunion ; toi, tu écoutes au fond avec ton carnet.",
+      "introEs": "Jueves, 19:00. Una docena de vecinos con abrigo dentro del local. Aïcha modera; tú escuchas desde el fondo con tu cuaderno.",
       "lines": [
         {
           "who": "aicha",
@@ -222,7 +225,8 @@
       "id": "s1b",
       "place": "Local de l'association",
       "kind": "task",
-      "intro": "Al acabar la reunión, Aïcha se sienta contigo. Quiere que el encargo quede claro.",
+      "intro": "Après la réunion, Aïcha s'assoit avec toi. Elle veut que la mission soit claire.",
+      "introEs": "Al acabar la reunión, Aïcha se sienta contigo. Quiere que el encargo quede claro.",
       "lines": [
         {
           "who": "aicha",
@@ -252,7 +256,8 @@
       "id": "s2",
       "place": "Hall de l'immeuble",
       "kind": "document",
-      "intro": "En el portal, junto a los buzones, hay una carta pegada con cinta adhesiva. Echa un vistazo antes de leerla.",
+      "intro": "Dans l'entrée, à côté des boîtes aux lettres, une lettre est collée avec du ruban adhésif. Jette un coup d'œil autour avant de la lire.",
+      "introEs": "En el portal, junto a los buzones, hay una carta pegada con cinta adhesiva. Echa un vistazo antes de leerla.",
       "doc": {
         "type": "Lettre aux locataires",
         "text": "Chers locataires,\nSuite à la panne de la chaudière collective, dont la réparation nécessite une pièce introuvable, nous envisageons des travaux de rénovation globale de l'immeuble. Les locataires qui le souhaitent peuvent bénéficier d'une aide au relogement.\nNous vous remercions de votre compréhension.\nLe gérant, pour le compte de la SCI Pasteur Patrimoine"
@@ -428,11 +433,13 @@
       "id": "s3",
       "chapter": {
         "title": "Jour 2 · Vendredi",
-        "text": "En la agencia, con la hoja de Mme Nguyen."
+        "text": "À l'agence, avec la feuille de Mme Nguyen.",
+        "textEs": "En la agencia, con la hoja de Mme Nguyen."
       },
       "place": "Agence Morel, quai de Serbie",
       "kind": "document",
-      "intro": "Simone ha pedido al registro mercantil los estatutos de la sociedad propietaria. Al lado, pones la hoja que se le cayó al administrador.",
+      "intro": "Simone a demandé au registre du commerce les statuts de la société propriétaire. À côté, tu poses la feuille que le gérant a laissée tomber.",
+      "introEs": "Simone ha pedido al registro mercantil los estatutos de la sociedad propietaria. Al lado, pones la hoja que se le cayó al administrador.",
       "doc": {
         "type": "Statuts de la SCI Pasteur Patrimoine (extrait)",
         "text": "SCI Pasteur Patrimoine — Lyon 7e.\nObjet : acquisition et gestion d'immeubles.\nGérant : Thierry Vautrin.\nPatrimoine : un immeuble, 14 rue Pasteur, onze logements et caves."
@@ -472,7 +479,8 @@
       "id": "s4",
       "place": "Au téléphone",
       "kind": "dialogue",
-      "intro": "Llamas al administrador para oír su versión. Responde con frases medidas.",
+      "intro": "Tu appelles le gérant pour entendre sa version. Il pèse chacun de ses mots.",
+      "introEs": "Llamas al administrador para oír su versión. Responde con frases medidas.",
       "lines": [
         {
           "who": "vautrin",
@@ -506,7 +514,8 @@
       "id": "s5",
       "place": "Commissariat de la Guillotière",
       "kind": "dialogue",
-      "intro": "Simone conoce a la capitana Roche desde hace años. Le preguntas, sin muchas esperanzas, por un tal Laurent relacionado con inmuebles.",
+      "intro": "Simone connaît la capitaine Roche depuis des années. Tu lui parles, sans trop d'espoir, d'un certain Laurent qui travaille dans l'immobilier.",
+      "introEs": "Simone conoce a la capitana Roche desde hace años. Le preguntas, sin muchas esperanzas, por un tal Laurent relacionado con inmuebles.",
       "lines": [
         {
           "who": "nadia",
@@ -549,7 +558,8 @@
       "id": "s6",
       "place": "Chez toi, vendredi, 19 h 10",
       "kind": "task",
-      "intro": "Al final de la tarde, el técnico de Chauffage Rhône Services responde a la llamada de Simone con un mensaje de voz. Escúchalo con atención.",
+      "intro": "En fin d'après-midi, le technicien de Chauffage Rhône Services répond à l'appel de Simone par un message vocal. Écoute-le bien.",
+      "introEs": "Al final de la tarde, el técnico de Chauffage Rhône Services responde a la llamada de Simone con un mensaje de voz. Escúchalo con atención.",
       "voicemail": {
         "who": "petit",
         "time": "Vendredi, 19 h 10",
@@ -580,11 +590,13 @@
       "id": "s7",
       "chapter": {
         "title": "Jour 3 · Samedi",
-        "text": "Falta un testigo."
+        "text": "Il manque un témoin.",
+        "textEs": "Falta un testigo."
       },
       "place": "Rue Pasteur, troisième étage",
       "kind": "task",
-      "intro": "Colette Brun, de 78 años, no fue a la reunión. Su ventana da al patio, justo encima de la puerta del sótano. Abre con la cadena puesta y te mira con desconfianza.",
+      "intro": "Colette Brun, 78 ans, n'est pas venue à la réunion. Sa fenêtre donne sur la cour, juste au-dessus de la porte de la cave. Elle ouvre sans enlever la chaîne et te regarde avec méfiance.",
+      "introEs": "Colette Brun, de 78 años, no fue a la reunión. Su ventana da al patio, justo encima de la puerta del sótano. Abre con la cadena puesta y te mira con desconfianza.",
       "gate": {
         "type": "choice",
         "prompt": "Comment est-ce que tu commences ?",
@@ -608,7 +620,8 @@
       "id": "s7b",
       "place": "Chez Colette Brun",
       "kind": "dialogue",
-      "intro": "Un piso lleno de libros, con una manta sobre cada sillón. Colette, antigua profesora de francés, te ofrece té.",
+      "intro": "Un appartement plein de livres, avec une couverture sur chaque fauteuil. Colette, ancienne professeure de français, t'offre un thé.",
+      "introEs": "Un piso lleno de libros, con una manta sobre cada sillón. Colette, antigua profesora de francés, te ofrece té.",
       "lines": [
         {
           "who": "colette",
@@ -666,7 +679,8 @@
       "id": "s8",
       "place": "Agence Morel, samedi soir",
       "kind": "task",
-      "intro": "Simone borra la pizarra. «On met tout à plat avant d'écrire une seule ligne».",
+      "intro": "Simone efface le tableau. « On met tout à plat avant d'écrire une seule ligne. »",
+      "introEs": "Simone borra la pizarra. «On met tout à plat avant d'écrire une seule ligne».",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
@@ -722,7 +736,8 @@
       "id": "s8p",
       "place": "Agence Morel, samedi soir",
       "kind": "task",
-      "intro": "Simone señala la primera casilla. «Provoquée, d'accord. Mais devant un juge, il faut le prouver».",
+      "intro": "Simone montre la première case. « Provoquée, d'accord. Mais devant un juge, il faut le prouver. »",
+      "introEs": "Simone señala la primera casilla. «Provoquée, d'accord. Mais devant un juge, il faut le prouver».",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -801,7 +816,8 @@
       "id": "s9",
       "place": "Agence Morel, dimanche",
       "kind": "article",
-      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerá la asociación y, seguramente, su abogada y el juez.",
+      "intro": "Il manque la conclusion, et il faut décider ce qui entre dans le rapport. L'association le lira et, sans doute, son avocate et le juge aussi.",
+      "introEs": "Falta la conclusión y decidir qué entra en el informe. Lo leerá la asociación y, seguramente, su abogada y el juez.",
       "headline": {
         "answer": "La panne de la rue Pasteur a été provoquée",
         "tiles": [

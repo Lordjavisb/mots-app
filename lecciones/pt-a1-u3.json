@@ -1,0 +1,718 @@
+{
+  "id": "pt-a1-u3",
+  "lang": "pt",
+  "level": "A1",
+  "title": "O bairro e as pessoas",
+  "description": "Profesiones, tiendas, preguntas y posesivos.",
+  "region": "Setúbal",
+  "theme": "mer",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "As profissões",
+      "focus": "Decir a qué te dedicas",
+      "intro": "Con ser, la profesión va sin artículo: sou enfermeira, ele é padeiro. Femeninos: -or, -ora (professora); -eiro, -eira (cozinheira); -ista no cambia (o dentista, a dentista). Trabajar en: trabalho num hospital, numa escola. Num = em + um.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "padeiro",
+              "panadero"
+            ],
+            [
+              "enfermeira",
+              "enfermera"
+            ],
+            [
+              "carteiro",
+              "cartero"
+            ],
+            [
+              "advogada",
+              "abogada"
+            ],
+            [
+              "bombeiro",
+              "bombero"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "O meu pai ___ carteiro.",
+          "options": [
+            "é um o",
+            "tem",
+            "está",
+            "é"
+          ],
+          "answer": "é",
+          "tr": "Mi padre es cartero.",
+          "explain": "La profesión, con ser y sin artículo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Ela trabalha ___ hospital.",
+          "options": [
+            "em um o",
+            "no um",
+            "numa",
+            "num"
+          ],
+          "answer": "num",
+          "tr": "Ella trabaja en un hospital.",
+          "explain": "em + um = num."
+        },
+        {
+          "type": "gap",
+          "sentence": "O Rui é cozinheiro e a irmã também é ___.",
+          "options": [
+            "cozinheiro",
+            "cozinha",
+            "cozinhar",
+            "cozinheira"
+          ],
+          "answer": "cozinheira",
+          "tr": "Rui es cocinero y su hermana también es cocinera."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eu ___ numa escola perto daqui. (trabalhar)",
+          "answer": "trabalho",
+          "tr": "Trabajo en una escuela cerca de aquí."
+        },
+        {
+          "type": "order",
+          "answer": "A minha vizinha é dentista em Setúbal",
+          "tr": "Mi vecina es dentista en Setúbal."
+        },
+        {
+          "type": "translate",
+          "prompt": "Soy profesora de música.",
+          "answer": "Sou professora de música.",
+          "accept": [
+            "Eu sou professora de música."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "O que é que faz?",
+          "tr": "¿A qué se dedica?"
+        },
+        {
+          "type": "order",
+          "answer": "O meu pai é carteiro",
+          "tr": "Mi padre es cartero."
+        },
+        {
+          "type": "listen",
+          "answer": "Eu trabalho numa escola perto daqui.",
+          "tr": "Trabajo en una escuela cerca de aquí."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "O meu bairro",
+      "focus": "Hay, no hay y dónde está",
+      "intro": "Há vale para singular y plural: há um café, há dois bancos. Para situar: ao lado de, em frente de, atrás de, entre, perto de, longe de. De se une al artículo: ao lado do banco, em frente da igreja. Ficar sirve para lugares fijos: o museu fica ali.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "ao lado de",
+              "al lado de"
+            ],
+            [
+              "atrás de",
+              "detrás de"
+            ],
+            [
+              "perto de",
+              "cerca de"
+            ],
+            [
+              "longe de",
+              "lejos de"
+            ],
+            [
+              "em frente de",
+              "enfrente de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Na minha rua ___ dois cafés.",
+          "options": [
+            "têm",
+            "hão",
+            "são",
+            "há"
+          ],
+          "answer": "há",
+          "tr": "En mi calle hay dos cafés.",
+          "explain": "Há no cambia en plural."
+        },
+        {
+          "type": "gap",
+          "sentence": "A farmácia fica ao lado ___ banco.",
+          "options": [
+            "da",
+            "ao",
+            "de o",
+            "do"
+          ],
+          "answer": "do",
+          "tr": "La farmacia está al lado del banco.",
+          "explain": "de + o = do."
+        },
+        {
+          "type": "gap",
+          "sentence": "Onde ___ a estação?",
+          "options": [
+            "há",
+            "tem",
+            "vai",
+            "fica"
+          ],
+          "answer": "fica",
+          "tr": "¿Dónde está la estación?",
+          "explain": "Lugares fijos: ficar."
+        },
+        {
+          "type": "gap",
+          "sentence": "O mercado é perto ___ praia. (de + a)",
+          "answer": "da",
+          "tr": "El mercado está cerca de la playa."
+        },
+        {
+          "type": "order",
+          "answer": "Há uma padaria entre o banco e a igreja",
+          "tr": "Hay una panadería entre el banco y la iglesia."
+        },
+        {
+          "type": "translate",
+          "prompt": "No hay metro en mi barrio.",
+          "answer": "Não há metro no meu bairro.",
+          "accept": [
+            "No meu bairro não há metro."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "O correio fica atrás da câmara municipal.",
+          "tr": "Correos está detrás del ayuntamiento."
+        },
+        {
+          "type": "order",
+          "answer": "Na minha rua há dois cafés",
+          "tr": "En mi calle hay dos cafés."
+        },
+        {
+          "type": "listen",
+          "answer": "O mercado é perto da praia.",
+          "tr": "El mercado está cerca de la playa."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "No mercado",
+      "focus": "Cantidades y precios",
+      "intro": "Para pedir: queria um quilo de laranjas, meia dúzia de ovos, uma garrafa de água. Preguntar el precio: quanto custa?, quanto é tudo? El plural de quilo es quilos; meio quilo = medio kilo. Mais alguma coisa? = ¿algo más?",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "um quilo de",
+              "un kilo de"
+            ],
+            [
+              "meio quilo",
+              "medio kilo"
+            ],
+            [
+              "uma garrafa de",
+              "una botella de"
+            ],
+            [
+              "um pacote de",
+              "un paquete de"
+            ],
+            [
+              "uma dúzia de",
+              "una docena de"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ um quilo de sardinhas, por favor.",
+          "options": [
+            "Querei",
+            "Gosto",
+            "Quero-me",
+            "Queria"
+          ],
+          "answer": "Queria",
+          "tr": "Quería un kilo de sardinas, por favor.",
+          "explain": "Queria es la forma cortés."
+        },
+        {
+          "type": "gap",
+          "sentence": "Queria meia ___ de ovos.",
+          "options": [
+            "dúzia",
+            "quilo",
+            "docena",
+            "garrafa"
+          ],
+          "answer": "dúzia",
+          "tr": "Quería media docena de huevos."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ custam os morangos?",
+          "options": [
+            "Quantos",
+            "Quanto",
+            "Quanta",
+            "Qual"
+          ],
+          "answer": "Quanto",
+          "tr": "¿Cuánto cuestan las fresas?",
+          "explain": "Con el precio, quanto invariable."
+        },
+        {
+          "type": "gap",
+          "sentence": "Uma garrafa ___ água, se faz favor.",
+          "answer": "de",
+          "tr": "Una botella de agua, por favor."
+        },
+        {
+          "type": "order",
+          "answer": "Quanto é tudo se faz favor",
+          "tr": "¿Cuánto es todo, por favor?"
+        },
+        {
+          "type": "translate",
+          "prompt": "Quería medio kilo de queso.",
+          "answer": "Queria meio quilo de queijo."
+        },
+        {
+          "type": "listen",
+          "answer": "Mais alguma coisa?",
+          "tr": "¿Algo más?"
+        },
+        {
+          "type": "order",
+          "answer": "Queria meia dúzia de ovos",
+          "tr": "Quería media docena de huevos."
+        },
+        {
+          "type": "listen",
+          "answer": "Queria um quilo de sardinhas, por favor.",
+          "tr": "Quería un kilo de sardinas, por favor."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Vender, abrir, pedir",
+      "focus": "Verbos en -er y -ir",
+      "tags": [
+        "conj"
+      ],
+      "intro": "Vender: vendo, vendes, vende, vendemos, vendem. Abrir: abro, abres, abre, abrimos, abrem. Algunos cambian la vocal o la consonante en eu: pedir, peço; ouvir, ouço; dormir, durmo; perder, perco. Vocês lleva la misma forma que eles.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "vender",
+              "vender"
+            ],
+            [
+              "abrir",
+              "abrir"
+            ],
+            [
+              "pedir",
+              "pedir"
+            ],
+            [
+              "ouvir",
+              "oír"
+            ],
+            [
+              "perder",
+              "perder"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "A loja ___ às dez horas.",
+          "options": [
+            "abra",
+            "abre",
+            "abri",
+            "abrem"
+          ],
+          "answer": "abre",
+          "tr": "La tienda abre a las diez."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eu ___ sempre um café.",
+          "options": [
+            "pedo",
+            "pede",
+            "peço",
+            "pido"
+          ],
+          "answer": "peço",
+          "tr": "Siempre pido un café.",
+          "explain": "Pedir: eu peço."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eles ___ peixe fresco.",
+          "options": [
+            "vende",
+            "vendem",
+            "vendam",
+            "venden"
+          ],
+          "answer": "vendem",
+          "tr": "Venden pescado fresco.",
+          "explain": "Tercera del plural en -em."
+        },
+        {
+          "type": "gap",
+          "sentence": "Eu ___ mal quando está calor. (dormir)",
+          "answer": "durmo",
+          "tr": "Duermo mal cuando hace calor."
+        },
+        {
+          "type": "gap",
+          "sentence": "Nós ___ o autocarro todos os dias! (perder)",
+          "answer": "perdemos",
+          "tr": "¡Perdemos el autobús todos los días!"
+        },
+        {
+          "type": "translate",
+          "prompt": "Oigo música por la noche.",
+          "answer": "Ouço música à noite.",
+          "accept": [
+            "Eu ouço música à noite.",
+            "À noite ouço música."
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Vocês abrem ao domingo?",
+          "tr": "¿Abren los domingos?"
+        },
+        {
+          "type": "order",
+          "answer": "Nós perdemos o autocarro todos os dias",
+          "tr": "¡Perdemos el autobús todos los días!"
+        },
+        {
+          "type": "listen",
+          "answer": "Eu durmo mal quando está calor.",
+          "tr": "Duermo mal cuando hace calor."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Fazer perguntas",
+      "focus": "Dónde, cuándo, cuánto, por qué",
+      "intro": "Onde, quando, como, quanto, quem, porquê. Es que refuerza la pregunta: onde é que moras? En Portugal, la pregunta con por qué se escribe porque é que…?; la respuesta, porque…; y sola, porquê? Qual, quais: qual é a tua morada?",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "onde",
+              "dónde"
+            ],
+            [
+              "quando",
+              "cuándo"
+            ],
+            [
+              "quem",
+              "quién"
+            ],
+            [
+              "quanto",
+              "cuánto"
+            ],
+            [
+              "como",
+              "cómo"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "___ é a tua morada?",
+          "options": [
+            "Que",
+            "Onde",
+            "O qual",
+            "Qual"
+          ],
+          "answer": "Qual",
+          "tr": "¿Cuál es tu dirección?"
+        },
+        {
+          "type": "gap",
+          "sentence": "___ é que chega o comboio? Às nove.",
+          "options": [
+            "Como",
+            "Onde",
+            "Quando",
+            "Quem"
+          ],
+          "answer": "Quando",
+          "tr": "¿Cuándo llega el tren? A las nueve."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ é que estás triste?",
+          "options": [
+            "Porque",
+            "Porquê",
+            "Pois",
+            "Quem"
+          ],
+          "answer": "Porque",
+          "tr": "¿Por qué estás triste?",
+          "explain": "Al principio, porque é que; aislado, porquê."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ é aquela senhora? É a minha tia.",
+          "answer": "Quem",
+          "tr": "¿Quién es aquella señora? Es mi tía."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Haz la misma pregunta con «é que».",
+          "source": "Onde moras?",
+          "answer": "Onde é que moras?",
+          "tr": "¿Dónde vives?"
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Cuántos hermanos tienes?",
+          "answer": "Quantos irmãos tens?",
+          "accept": [
+            "Quantos irmãos é que tens?",
+            "Quantos irmãos tem?"
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Como é que se diz isto em português?",
+          "tr": "¿Cómo se dice esto en portugués?"
+        },
+        {
+          "type": "order",
+          "answer": "Porque é que estás triste",
+          "tr": "¿Por qué estás triste?"
+        },
+        {
+          "type": "listen",
+          "answer": "Qual é a tua morada?",
+          "tr": "¿Cuál es tu dirección?"
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "O meu, a tua, o dele",
+      "focus": "Los posesivos",
+      "intro": "En Portugal el posesivo lleva artículo: o meu carro, a tua mãe, os nossos filhos. Seu, sua valen para «de usted». Para «de él, de ella» se prefiere dele, dela detrás del nombre: o carro dele, a casa deles. Tras ser puede faltar el artículo: é meu.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "o meu",
+              "mi (masculino)"
+            ],
+            [
+              "a tua",
+              "tu (femenino)"
+            ],
+            [
+              "os nossos",
+              "nuestros"
+            ],
+            [
+              "dela",
+              "de ella"
+            ],
+            [
+              "deles",
+              "de ellos"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Esta é ___ irmã.",
+          "options": [
+            "o minha",
+            "a meu",
+            "a minha",
+            "minha a"
+          ],
+          "answer": "a minha",
+          "tr": "Esta es mi hermana.",
+          "explain": "Artículo + posesivo."
+        },
+        {
+          "type": "gap",
+          "sentence": "O João adora a mãe ___.",
+          "options": [
+            "dele",
+            "deles",
+            "dela",
+            "seu"
+          ],
+          "answer": "dele",
+          "tr": "João adora a su madre.",
+          "explain": "De él: dele."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ pais moram em Évora.",
+          "options": [
+            "Meus os",
+            "O meu",
+            "Os meus",
+            "As minhas"
+          ],
+          "answer": "Os meus",
+          "tr": "Mis padres viven en Évora."
+        },
+        {
+          "type": "gap",
+          "sentence": "A Ana vendeu o carro ___. (de ella)",
+          "answer": "dela",
+          "tr": "Ana vendió su coche."
+        },
+        {
+          "type": "order",
+          "answer": "Os nossos vizinhos têm dois gatos pretos",
+          "tr": "Nuestros vecinos tienen dos gatos negros."
+        },
+        {
+          "type": "translate",
+          "prompt": "¿Dónde está tu casa?",
+          "answer": "Onde é a tua casa?",
+          "accept": [
+            "Onde fica a tua casa?",
+            "Onde é que é a tua casa?",
+            "Onde é que fica a tua casa?"
+          ]
+        },
+        {
+          "type": "listen",
+          "answer": "Este lugar é seu?",
+          "tr": "¿Este sitio es suyo?"
+        },
+        {
+          "type": "order",
+          "answer": "Os meus pais moram em Évora",
+          "tr": "Mis padres viven en Évora."
+        },
+        {
+          "type": "listen",
+          "answer": "O João adora a mãe dele.",
+          "tr": "João adora a su madre."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Leitura: A Rua do Sal",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿A qué se dedica Samuel?",
+          "options": [
+            "Es camarero",
+            "Es barbero",
+            "Es panadero",
+            "Es pescador"
+          ],
+          "answer": "Es barbero"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿A qué hora cierra?",
+          "options": [
+            "A las siete",
+            "A mediodía",
+            "A las diez",
+            "A las seis"
+          ],
+          "answer": "A las siete"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Quién es Dona Rosa?",
+          "options": [
+            "La panadera",
+            "Su madre",
+            "La farmacéutica",
+            "Una clienta"
+          ],
+          "answer": "La panadera"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué falta en el barrio?",
+          "options": [
+            "Una panadería",
+            "Un café",
+            "Un cine",
+            "Una farmacia"
+          ],
+          "answer": "Un cine"
+        },
+        {
+          "type": "gap",
+          "sentence": "Compra sardinhas para a mãe ___. (de él)",
+          "answer": "dele",
+          "tr": "Compra sardinas para su madre."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Por qué le gusta vivir allí?",
+          "options": [
+            "Porque está en la playa",
+            "Porque es barato",
+            "Porque conoce a todo el mundo",
+            "Porque trabaja poco"
+          ],
+          "answer": "Porque conoce a todo el mundo"
+        }
+      ],
+      "passage": "O Samuel mora na Rua do Sal, em Setúbal. É uma rua pequena, mas há de tudo: uma padaria, uma farmácia e um café. O Samuel é barbeiro. Abre a loja às dez e fecha às sete. De manhã, espera os clientes à porta e fala com a Dona Rosa, a padeira. Ao sábado, compra um quilo de sardinhas no mercado para a mãe dele. Não há cinema no bairro, mas o Samuel gosta de morar ali: «Aqui conheço toda a gente.»"
+    }
+  ]
+}

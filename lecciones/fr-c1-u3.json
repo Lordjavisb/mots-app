@@ -1,0 +1,670 @@
+{
+  "id": "fr-c1-u3",
+  "lang": "fr",
+  "level": "C1",
+  "title": "Ideas y poder",
+  "description": "Sintetizar, matizar y leer entre líneas.",
+  "region": "Versailles",
+  "theme": "village",
+  "lessons": [
+    {
+      "id": "l1",
+      "title": "Faire la synthèse",
+      "focus": "Reunir varias fuentes",
+      "tags": [
+        "argumentation"
+      ],
+      "intro": "Una síntesis no añade opinión: confronta documentos. Si l'un soutient que…, l'autre nuance; les deux auteurs s'accordent sur; à l'inverse; force est de constater que; il en ressort que. Se evita citar largo y se reformula. En somme cierra; en fait contradice.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "s'accorder sur",
+              "coincidir en"
+            ],
+            [
+              "à l'inverse",
+              "por el contrario"
+            ],
+            [
+              "en somme",
+              "en suma"
+            ],
+            [
+              "nuancer",
+              "matizar"
+            ],
+            [
+              "il en ressort que",
+              "se desprende que"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "Les trois rapports s'accordent ___ un point : l'urgence.",
+          "options": [
+            "de",
+            "en",
+            "à",
+            "sur"
+          ],
+          "answer": "sur",
+          "tr": "Los tres informes coinciden en un punto: la urgencia."
+        },
+        {
+          "type": "gap",
+          "sentence": "___ est de constater que les promesses n'ont pas été tenues.",
+          "options": [
+            "Forcé",
+            "Besoin",
+            "Obligé",
+            "Force"
+          ],
+          "answer": "Force",
+          "tr": "Hay que reconocer que las promesas no se han cumplido."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué conector cierra una síntesis?",
+          "options": [
+            "Au fait",
+            "En fait",
+            "En somme",
+            "D'ailleurs"
+          ],
+          "answer": "En somme",
+          "explain": "En fait corrige; au fait cambia de tema."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il en ___ que la réforme a creusé les écarts. (ressortir)",
+          "answer": "ressort",
+          "tr": "Se desprende que la reforma ha aumentado las diferencias."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une las dos posturas con «si…, …».",
+          "source": "L'un défend la loi. L'autre la critique.",
+          "answer": "Si l'un défend la loi, l'autre la critique.",
+          "tr": "Mientras uno defiende la ley, el otro la critica.",
+          "explain": "Este si no es condicional: opone."
+        },
+        {
+          "type": "order",
+          "answer": "Loin de se contredire ces deux analyses se complètent",
+          "tr": "Lejos de contradecirse, estos dos análisis se complementan."
+        },
+        {
+          "type": "listen",
+          "answer": "Reste à savoir qui en paiera le prix.",
+          "tr": "Queda por saber quién pagará el precio."
+        },
+        {
+          "type": "listen",
+          "answer": "Il en ressort que la réforme a creusé les écarts.",
+          "tr": "Se desprende que la reforma ha aumentado las diferencias."
+        },
+        {
+          "type": "listen",
+          "answer": "Les trois rapports s'accordent sur un point : l'urgence.",
+          "tr": "Los tres informes coinciden en un punto: la urgencia."
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "La presse et ses métaphores",
+      "focus": "Imágenes del lenguaje político",
+      "tags": [
+        "nuance"
+      ],
+      "intro": "La prensa piensa en imágenes: un bras de fer (pulso), une levée de boucliers (protesta general), jeter de l'huile sur le feu, un cheval de bataille (tema favorito), noyer le poisson (marear la perdiz), une peau de chagrin (algo que mengua), tirer la sonnette d'alarme.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "un bras de fer",
+              "un pulso"
+            ],
+            [
+              "une levée de boucliers",
+              "una protesta generalizada"
+            ],
+            [
+              "noyer le poisson",
+              "marear la perdiz"
+            ],
+            [
+              "un cheval de bataille",
+              "un caballo de batalla"
+            ],
+            [
+              "tirer la sonnette d'alarme",
+              "dar la voz de alarma"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "La réforme a provoqué une levée de ___.",
+          "options": [
+            "poissons",
+            "sonnettes",
+            "boucliers",
+            "chevaux"
+          ],
+          "answer": "boucliers",
+          "tr": "La reforma ha provocado una protesta general."
+        },
+        {
+          "type": "gap",
+          "sentence": "Interrogé trois fois, le ministre a noyé le ___.",
+          "options": [
+            "bateau",
+            "poisson",
+            "feu",
+            "fer"
+          ],
+          "answer": "poisson",
+          "tr": "Preguntado tres veces, el ministro mareó la perdiz."
+        },
+        {
+          "type": "gap",
+          "sentence": "Le budget de la culture se réduit comme peau de ___.",
+          "options": [
+            "douleur",
+            "lapin",
+            "chien",
+            "chagrin"
+          ],
+          "answer": "chagrin",
+          "tr": "El presupuesto de cultura mengua sin parar.",
+          "explain": "Alude a una novela de Balzac."
+        },
+        {
+          "type": "gap",
+          "sentence": "Sa déclaration a jeté de l'huile sur le ___.",
+          "answer": "feu",
+          "tr": "Su declaración echó leña al fuego."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Un bras de fer s'est engagé entre l'État et la région» habla de…",
+          "options": [
+            "una alianza",
+            "una guerra armada",
+            "una obra pública",
+            "una prueba de fuerza"
+          ],
+          "answer": "una prueba de fuerza"
+        },
+        {
+          "type": "order",
+          "answer": "Les magistrats tirent la sonnette d'alarme depuis des mois",
+          "tr": "Los jueces llevan meses dando la voz de alarma."
+        },
+        {
+          "type": "listen",
+          "answer": "Il a retourné sa veste au dernier moment.",
+          "tr": "Cambió de chaqueta en el último momento."
+        },
+        {
+          "type": "order",
+          "answer": "Interrogé trois fois, le ministre a noyé le poisson",
+          "tr": "Preguntado tres veces, el ministro mareó la perdiz."
+        },
+        {
+          "type": "order",
+          "answer": "Sa déclaration a jeté de l'huile sur le feu",
+          "tr": "Su declaración echó leña al fuego."
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "title": "Moduler son propos",
+      "focus": "Graduar la certeza",
+      "tags": [
+        "nuance"
+      ],
+      "intro": "De menos a más certeza: il se peut que (subj.), il est probable que (ind.), il ne fait aucun doute que (ind.). Devoir y pouvoir modulan: il a dû se tromper = debe de haberse equivocado; il aurait pu = habría podido. Vraisemblablement, à en croire, tout porte à croire que, pour autant que je sache (subj.).",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Il se peut que je me ___.",
+          "options": [
+            "trompe",
+            "trompais",
+            "suis trompé",
+            "tromperai"
+          ],
+          "answer": "trompe",
+          "tr": "Puede que me equivoque."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il est probable que le vote ___ reporté.",
+          "options": [
+            "fût",
+            "sera",
+            "ait été",
+            "soit"
+          ],
+          "answer": "sera",
+          "tr": "Es probable que se aplace la votación.",
+          "explain": "Probable lleva indicativo; peu probable, subjuntivo."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il n'est pas là : il ___ oublier.",
+          "options": [
+            "doit",
+            "a dû",
+            "avait à",
+            "devra"
+          ],
+          "answer": "a dû",
+          "tr": "No está: se le habrá olvidado."
+        },
+        {
+          "type": "gap",
+          "sentence": "À en ___ les sondages, rien n'est joué. (croire)",
+          "answer": "croire",
+          "tr": "Según las encuestas, nada está decidido."
+        },
+        {
+          "type": "gap",
+          "sentence": "Pour autant que je ___, il n'a rien signé. (savoir)",
+          "answer": "sache",
+          "tr": "Que yo sepa, no ha firmado nada."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Atenúa con «il se peut que».",
+          "source": "Elle est au courant.",
+          "answer": "Il se peut qu'elle soit au courant.",
+          "tr": "Puede que esté al corriente."
+        },
+        {
+          "type": "order",
+          "answer": "Tout porte à croire que la décision était prise d'avance",
+          "tr": "Todo hace pensar que la decisión estaba tomada de antemano."
+        },
+        {
+          "type": "listen",
+          "answer": "Il aurait pu nous prévenir.",
+          "tr": "Podría habernos avisado."
+        },
+        {
+          "type": "order",
+          "answer": "Il se peut que je me trompe",
+          "tr": "Puede que me equivoque."
+        },
+        {
+          "type": "listen",
+          "answer": "Pour autant que je sache, il n'a rien signé.",
+          "tr": "Que yo sepa, no ha firmado nada."
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "title": "Du verbe au nom",
+      "focus": "Nominalizar para condensar",
+      "tags": [
+        "registre"
+      ],
+      "intro": "Condensar es convertir verbos en nombres: on a fermé l'usine, la fermeture de l'usine. Sufijos: -tion, -ment, -age, -ure. Algunos no son evidentes: élire, l'élection; croître, la croissance; accroître, l'accroissement; échouer, l'échec; refuser, le refus; vouloir, la volonté.",
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            [
+              "l'échec",
+              "el fracaso"
+            ],
+            [
+              "la croissance",
+              "el crecimiento"
+            ],
+            [
+              "le refus",
+              "la negativa"
+            ],
+            [
+              "l'essor",
+              "el auge"
+            ],
+            [
+              "le retrait",
+              "la retirada"
+            ]
+          ]
+        },
+        {
+          "type": "gap",
+          "sentence": "L'___ des négociations a surpris Bruxelles.",
+          "options": [
+            "échouement",
+            "échouage",
+            "échoue",
+            "échec"
+          ],
+          "answer": "échec",
+          "tr": "El fracaso de las negociaciones sorprendió a Bruselas."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les syndicats exigent le ___ du texte.",
+          "options": [
+            "retraite",
+            "retrait",
+            "retirement",
+            "retirage"
+          ],
+          "answer": "retrait",
+          "tr": "Los sindicatos exigen la retirada del texto."
+        },
+        {
+          "type": "gap",
+          "sentence": "La ___ de l'usine laisse trois cents familles sans revenu. (fermer)",
+          "answer": "fermeture",
+          "tr": "El cierre de la fábrica deja a trescientas familias sin ingresos."
+        },
+        {
+          "type": "gap",
+          "sentence": "Le ___ du ministre était prévisible. (refuser)",
+          "answer": "refus",
+          "tr": "La negativa del ministro era previsible."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Transforma en un solo grupo nominal.",
+          "source": "Le prix du blé augmente.",
+          "answer": "L'augmentation du prix du blé.",
+          "accept": [
+            "La hausse du prix du blé.",
+            "L'augmentation du prix du blé",
+            "La hausse du prix du blé"
+          ],
+          "tr": "La subida del precio del trigo."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Transforma en un solo grupo nominal.",
+          "source": "Le président a été élu.",
+          "answer": "L'élection du président.",
+          "accept": [
+            "L'élection du président"
+          ],
+          "tr": "La elección del presidente."
+        },
+        {
+          "type": "listen",
+          "answer": "La mise en œuvre du plan prendra des années.",
+          "tr": "La puesta en marcha del plan llevará años."
+        },
+        {
+          "type": "order",
+          "answer": "L'échec des négociations a surpris Bruxelles",
+          "tr": "El fracaso de las negociaciones sorprendió a Bruselas."
+        },
+        {
+          "type": "listen",
+          "answer": "Le refus du ministre était prévisible.",
+          "tr": "La negativa del ministro era previsible."
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "title": "Éviter les répétitions",
+      "focus": "Reanudar sin repetir",
+      "intro": "Un texto cuidado retoma con ce dernier, celui-ci, cette dernière; con un nombre que resume (cette mesure, ce constat, un tel choix); o con ce qui, ce que. Le premier… le second. Ledit y susdit solo en textos jurídicos. Atención: ce dernier remite al último nombrado.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "Le maire a reçu le préfet ; ___ a promis des renforts.",
+          "options": [
+            "lui-ci",
+            "ledit",
+            "ce dernier",
+            "le même"
+          ],
+          "answer": "ce dernier",
+          "tr": "El alcalde recibió al prefecto; este último prometió refuerzos."
+        },
+        {
+          "type": "gap",
+          "sentence": "Les loyers montent, ___ inquiète les étudiants.",
+          "options": [
+            "ce que",
+            "ce qui",
+            "lequel",
+            "qui"
+          ],
+          "answer": "ce qui",
+          "tr": "Los alquileres suben, lo cual preocupa a los estudiantes."
+        },
+        {
+          "type": "gap",
+          "sentence": "L'État vend ses forêts. ___ décision est contestée.",
+          "options": [
+            "Cette",
+            "Telle",
+            "Ce",
+            "Cet"
+          ],
+          "answer": "Cette",
+          "tr": "El Estado vende sus bosques. Esta decisión es polémica."
+        },
+        {
+          "type": "gap",
+          "sentence": "Il a tout nié, ___ que personne n'a cru.",
+          "answer": "ce",
+          "tr": "Lo negó todo, cosa que nadie creyó."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Paul a vu Marc avec son frère ; celui-ci souriait.» ¿Quién sonreía, en principio?",
+          "options": [
+            "Los tres",
+            "Marc",
+            "El hermano, el último nombrado",
+            "Paul"
+          ],
+          "answer": "El hermano, el último nombrado"
+        },
+        {
+          "type": "order",
+          "answer": "Un tel choix ne saurait être fait à la légère",
+          "tr": "Una elección así no puede hacerse a la ligera."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Une con «ce que».",
+          "source": "Il a démissionné. Je regrette cela.",
+          "answer": "Il a démissionné, ce que je regrette.",
+          "tr": "Ha dimitido, cosa que lamento."
+        },
+        {
+          "type": "order",
+          "answer": "Les loyers montent, ce qui inquiète les étudiants",
+          "tr": "Los alquileres suben, lo cual preocupa a los estudiantes."
+        },
+        {
+          "type": "listen",
+          "answer": "Il a tout nié, ce que personne n'a cru.",
+          "tr": "Lo negó todo, cosa que nadie creyó."
+        },
+        {
+          "type": "listen",
+          "answer": "L'État vend ses forêts. Cette décision est contestée.",
+          "tr": "El Estado vende sus bosques. Esta decisión es polémica."
+        }
+      ]
+    },
+    {
+      "id": "l6",
+      "title": "Dire le contraire",
+      "focus": "Ironía, lítotes y eufemismo",
+      "tags": [
+        "euphemismes",
+        "nuance"
+      ],
+      "intro": "La litote dice menos para sugerir más: ce n'est pas mal = está muy bien. El eufemismo suaviza: remercier un salarié = despedirlo; un plan social = despidos. La ironía dice lo contrario: « Bravo, belle réussite ! ». La antífrasis se detecta por el contexto, no por la gramática.",
+      "exercises": [
+        {
+          "type": "gap",
+          "sentence": "On l'a ___ après vingt ans de service. (eufemismo de despedir)",
+          "options": [
+            "remercié",
+            "félicité",
+            "salué",
+            "promu"
+          ],
+          "answer": "remercié",
+          "tr": "Lo despidieron tras veinte años de servicio."
+        },
+        {
+          "type": "choice",
+          "prompt": "«Il n'est pas très courageux» suele querer decir…",
+          "options": [
+            "que trabaja mucho",
+            "que es un cobarde",
+            "que es valiente",
+            "que está enfermo"
+          ],
+          "answer": "que es un cobarde"
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cuál es un eufemismo?",
+          "options": [
+            "Un plan social",
+            "Un licenciement",
+            "Une grève",
+            "Un salaire"
+          ],
+          "answer": "Un plan social"
+        },
+        {
+          "type": "choice",
+          "prompt": "Un crítico escribe: «Trois heures de dialogues sur l'impôt : quel suspense !» Está siendo…",
+          "options": [
+            "entusiasta",
+            "irónico",
+            "neutro",
+            "literal"
+          ],
+          "answer": "irónico"
+        },
+        {
+          "type": "gap",
+          "sentence": "« Ce n'est pas ___ », dit-il pour ne pas avouer qu'il adorait.",
+          "answer": "mal",
+          "tr": "«No está mal», dijo para no admitir que le encantaba."
+        },
+        {
+          "type": "reformulate",
+          "prompt": "Di lo mismo con una lítotes.",
+          "source": "C'est difficile.",
+          "answer": "Ce n'est pas facile.",
+          "accept": [
+            "Ce n'est pas simple."
+          ],
+          "tr": "No es fácil."
+        },
+        {
+          "type": "order",
+          "answer": "Le défunt n'était pas homme à payer ses dettes",
+          "tr": "El difunto no era de los que pagaban sus deudas."
+        },
+        {
+          "type": "listen",
+          "answer": "Vous n'êtes pas sans savoir que le contrat expire demain.",
+          "tr": "No ignora usted que el contrato vence mañana.",
+          "explain": "Doble negación: «usted sabe muy bien»."
+        },
+        {
+          "type": "order",
+          "answer": "On l'a remercié après vingt ans de service",
+          "tr": "Lo despidieron tras veinte años de servicio."
+        }
+      ]
+    },
+    {
+      "id": "lec",
+      "title": "Lecture : Le silence de Versailles",
+      "focus": "Lectura y comprensión",
+      "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo.",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "D'où venait la force de la formule du roi ?",
+          "options": [
+            "Du ton sur lequel il la disait",
+            "De sa traduction en latin",
+            "Du fait qu'elle n'engageait à rien",
+            "Du fait que c'était un ordre"
+          ],
+          "answer": "Du fait qu'elle n'engageait à rien"
+        },
+        {
+          "type": "choice",
+          "prompt": "Que reproche l'auteur aux dirigeants actuels ?",
+          "options": [
+            "D'imiter le roi en tout",
+            "De parler pour ne rien dire",
+            "De vivre dans des palais",
+            "De ne jamais parler"
+          ],
+          "answer": "De parler pour ne rien dire"
+        },
+        {
+          "type": "choice",
+          "prompt": "L'auteur défend-il la monarchie absolue ?",
+          "options": [
+            "Oui, sans la moindre réserve",
+            "Non, il précise que ce n'est pas un modèle",
+            "Oui, pour son efficacité",
+            "Il n'en dit rien"
+          ],
+          "answer": "Non, il précise que ce n'est pas un modèle"
+        },
+        {
+          "type": "choice",
+          "prompt": "« Si peu démocratique qu'il fût » équivaut à…",
+          "options": [
+            "bien qu'il fût peu démocratique",
+            "s'il avait été démocratique",
+            "pour être plus démocratique",
+            "parce qu'il était peu démocratique"
+          ],
+          "answer": "bien qu'il fût peu démocratique"
+        },
+        {
+          "type": "gap",
+          "sentence": "Il se peut que cette nostalgie ___ absurde. (être)",
+          "answer": "soit",
+          "tr": "Puede que esta nostalgia sea absurda."
+        },
+        {
+          "type": "choice",
+          "prompt": "Qu'a perdu le pouvoir, selon le texte ?",
+          "options": [
+            "Ses palais",
+            "Son argent",
+            "Ses ambassadeurs",
+            "L'attention de ceux qui l'écoutent"
+          ],
+          "answer": "L'attention de ceux qui l'écoutent"
+        }
+      ],
+      "passage": "On raconte que Louis XIV, las d'entendre les ambassadeurs noyer le poisson, répondait invariablement : « Je verrai. » La formule n'engageait à rien, ce qui en faisait toute la force. Nos dirigeants, eux, promettent. Force est de constater que le silence du roi, si peu démocratique qu'il fût, avait au moins une vertu : il ne décevait personne. Il se peut que cette nostalgie soit absurde ; gouverner sans rendre de comptes n'a rien d'un modèle. Mais à force de parler pour ne rien dire, le pouvoir a perdu ce que Versailles possédait encore : l'attention de ceux qui l'écoutent."
+    }
+  ]
+}

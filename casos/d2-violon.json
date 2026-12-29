@@ -4,7 +4,8 @@
   "district": "fourviere",
   "role": "detective",
   "title": "Le violon de Fourvière",
-  "premise": "Acabas de entrar a trabajar en la Agence Morel, una pequeña agencia de detectives del quai de Serbie que dirige Simone Morel. Primer encargo: Les Nuits de Fourvière, el festival de verano de Lyon, celebra sus conciertos en el teatro romano de la colina. El domingo por la noche, durante el concierto, alguien se llevó de su camerino el violín italiano de la solista Clara Ferrand, valorado en dos millones de euros. La cerradura está intacta. El miércoles Clara debe volver a tocar, y el festival encarga a la agencia un informe discreto. Tienes tres días, y alrededor de Clara todo el mundo parece tener algo que esconder.",
+  "premise": "Tu viens de commencer à travailler à l'Agence Morel, une petite agence de détectives du quai de Serbie dirigée par Simone Morel. Première mission : Les Nuits de Fourvière, le festival d'été de Lyon, donne ses concerts dans le théâtre romain de la colline. Dimanche soir, pendant le concert, quelqu'un a pris dans sa loge le violon italien de la soliste Clara Ferrand, qui vaut deux millions d'euros. La serrure est intacte. Mercredi, Clara doit jouer de nouveau, et le festival demande à l'agence un rapport discret. Tu as trois jours et, autour de Clara, tout le monde semble avoir quelque chose à cacher.",
+  "premiseEs": "Acabas de entrar a trabajar en la Agence Morel, una pequeña agencia de detectives del quai de Serbie que dirige Simone Morel. Primer encargo: Les Nuits de Fourvière, el festival de verano de Lyon, celebra sus conciertos en el teatro romano de la colina. El domingo por la noche, durante el concierto, alguien se llevó de su camerino el violín italiano de la solista Clara Ferrand, valorado en dos millones de euros. La cerradura está intacta. El miércoles Clara debe volver a tocar, y el festival encarga a la agencia un informe discreto. Tienes tres días, y alrededor de Clara todo el mundo parece tener algo que esconder.",
   "grammarTags": [
     "questions",
     "passe-compose",
@@ -163,11 +164,13 @@
       "id": "s1",
       "chapter": {
         "title": "Jour 1 · Lundi",
-        "text": "El día después del concierto."
+        "text": "Le lendemain du concert.",
+        "textEs": "El día después del concierto."
       },
       "place": "Agence Morel, quai de Serbie",
       "kind": "dialogue",
-      "intro": "Lunes, 9:15. Tu primer día en la Agence Morel. Simone deja el periódico sobre tu mesa: en portada, una foto del teatro romano iluminado.",
+      "intro": "Lundi, 9 h 15. Ton premier jour à l'Agence Morel. Simone pose le journal sur ta table : à la une, une photo du théâtre romain illuminé.",
+      "introEs": "Lunes, 9:15. Tu primer día en la Agence Morel. Simone deja el periódico sobre tu mesa: en portada, una foto del teatro romano iluminado.",
       "lines": [
         {
           "who": "simone",
@@ -209,7 +212,8 @@
       "id": "s2",
       "place": "Théâtre antique, loge n° 3",
       "kind": "dialogue",
-      "intro": "Detrás de las gradas de piedra, un pasillo de camerinos prefabricados. Clara Ferrand te espera con el estuche vacío sobre las rodillas.",
+      "intro": "Derrière les gradins de pierre, un couloir de loges préfabriquées. Clara Ferrand t'attend, l'étui vide sur les genoux.",
+      "introEs": "Detrás de las gradas de piedra, un pasillo de camerinos prefabricados. Clara Ferrand te espera con el estuche vacío sobre las rodillas.",
       "lines": [
         {
           "who": "clara",
@@ -411,7 +415,8 @@
       "id": "s3",
       "place": "Théâtre antique, bureau de la régie",
       "kind": "document",
-      "intro": "El regidor, Antoine Mazet, te deja fotografiar su cuaderno de la noche del domingo. Escribe con letra apretada y anota la hora de todo.",
+      "intro": "Le régisseur, Antoine Mazet, te laisse photographier son cahier de dimanche soir. Il écrit petit et il note l'heure de tout.",
+      "introEs": "El regidor, Antoine Mazet, te deja fotografiar su cuaderno de la noche del domingo. Escribe con letra apretada y anota la hora de todo.",
       "doc": {
         "type": "Cahier de régie, dimanche",
         "text": "20 h 30 : ouverture des portes au public.\n21 h 00 : début du concert. Mme Ferrand en scène.\n21 h 30 : entracte (20 min). Mme Ferrand retourne en loge 3.\n21 h 50 : deuxième partie, orchestre seul.\n22 h 00 : je cherche le gardien à l'entrée des artistes, personne. — A. M.\n23 h 05 : Mme Ferrand signale le vol. Ma clé de la loge 3 est toujours dans mon tiroir."
@@ -452,7 +457,8 @@
       "id": "s4",
       "place": "Entrée des artistes",
       "kind": "dialogue",
-      "intro": "Una garita junto a la verja trasera del teatro. Paul Riva, el vigilante, se levanta al verte llegar. Habla deprisa, sin mirarte mucho.",
+      "intro": "Une petite loge à côté de la grille, derrière le théâtre. Paul Riva, le gardien, se lève quand il te voit arriver. Il parle vite, sans trop te regarder.",
+      "introEs": "Una garita junto a la verja trasera del teatro. Paul Riva, el vigilante, se levanta al verte llegar. Habla deprisa, sin mirarte mucho.",
       "lines": [
         {
           "who": "paul",
@@ -516,7 +522,8 @@
       "id": "s5",
       "place": "Coulisses, la tente de l'orchestre",
       "kind": "dialogue",
-      "intro": "Bajo una carpa blanca, los músicos afinan. Julien Ardent guarda su violín y te sonríe sin alegría.",
+      "intro": "Sous une tente blanche, les musiciens accordent leurs instruments. Julien Ardent range son violon et te sourit sans joie.",
+      "introEs": "Bajo una carpa blanca, los músicos afinan. Julien Ardent guarda su violín y te sonríe sin alegría.",
       "lines": [
         {
           "who": "julien",
@@ -573,7 +580,8 @@
       "id": "s6",
       "place": "Chez toi, lundi, 23 h 12",
       "kind": "task",
-      "intro": "Ya en casa, el móvil vibra: un mensaje de voz de Clara Ferrand. No hay transcripción; tendrás que escucharlo.",
+      "intro": "Le soir, chez toi, ton téléphone vibre : un message vocal de Clara Ferrand. Il n'y a pas de transcription ; il faudra l'écouter.",
+      "introEs": "Ya en casa, el móvil vibra: un mensaje de voz de Clara Ferrand. No hay transcripción; tendrás que escucharlo.",
       "voicemail": {
         "who": "clara",
         "time": "Lundi, 23 h 12",
@@ -604,11 +612,13 @@
       "id": "s7",
       "chapter": {
         "title": "Jour 2 · Mardi",
-        "text": "Simone ha conseguido dos papeles de la policía."
+        "text": "Simone a obtenu deux documents de la police.",
+        "textEs": "Simone ha conseguido dos papeles de la policía."
       },
       "place": "Agence Morel, 9 h",
       "kind": "document",
-      "intro": "Sobre la mesa, la declaración del vigilante y el registro de la máquina de acreditaciones de la entrada de artistas.",
+      "intro": "Sur la table, la déclaration du gardien et le registre de la machine à badges de l'entrée des artistes.",
+      "introEs": "Sobre la mesa, la declaración del vigilante y el registro de la máquina de acreditaciones de la entrada de artistas.",
       "doc": {
         "type": "Déposition de Paul Riva, gardien (extrait)",
         "text": "Je m'appelle Paul Riva. Je suis gardien pour le festival depuis trois ans. Dimanche, je suis arrivé à vingt heures. Je n'ai pas quitté l'entrée des artistes entre vingt et une heures et vingt-trois heures. Je n'ai vu entrer personne de suspect."
@@ -642,7 +652,8 @@
       "id": "s8",
       "place": "Entrée des artistes, 11 h",
       "kind": "dialogue",
-      "intro": "Vuelves a la garita con una copia del registro. Paul la reconoce desde lejos.",
+      "intro": "Tu retournes à la loge du gardien avec une copie du registre. Paul la reconnaît de loin.",
+      "introEs": "Vuelves a la garita con una copia del registro. Paul la reconoce desde lejos.",
       "lines": [
         {
           "who": "paul",
@@ -698,7 +709,8 @@
       "id": "s9",
       "place": "Atelier Garnier, rue du Bœuf (Vieux Lyon)",
       "kind": "dialogue",
-      "intro": "Simone ha llamado a todos los lutieres de Lyon. Uno, en la rue du Bœuf, recibió ayer un violín italiano «para tasar». El taller huele a barniz y a madera.",
+      "intro": "Simone a appelé tous les luthiers de Lyon. L'un d'eux, rue du Bœuf, a reçu hier un violon italien « à expertiser ». L'atelier sent le vernis et le bois.",
+      "introEs": "Simone ha llamado a todos los lutieres de Lyon. Uno, en la rue du Bœuf, recibió ayer un violín italiano «para tasar». El taller huele a barniz y a madera.",
       "lines": [
         {
           "who": "garnier",
@@ -767,7 +779,8 @@
       "id": "s10",
       "place": "Agence Morel, mardi soir",
       "kind": "task",
-      "intro": "Simone borra la pizarra y dibuja cuatro casillas. «Avant d'appeler la police, on met tout à plat. Une erreur, et on accuse un innocent».",
+      "intro": "Simone efface le tableau et dessine quatre cases. « Avant d'appeler la police, on met tout à plat. Une erreur, et on accuse un innocent. »",
+      "introEs": "Simone borra la pizarra y dibuja cuatro casillas. «Avant d'appeler la police, on met tout à plat. Une erreur, et on accuse un innocent».",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
@@ -824,7 +837,8 @@
       "place": "Agence Morel, mardi soir",
       "kind": "task",
       "art": "agence",
-      "intro": "Simone señala la tercera casilla del tablero. «D'accord pour la clé. Mais il faut le prouver avec ce qu'on a.»",
+      "intro": "Simone montre la troisième case du tableau. « D'accord pour la clé. Mais il faut le prouver avec ce qu'on a. »",
+      "introEs": "Simone señala la tercera casilla del tablero. «D'accord pour la clé. Mais il faut le prouver avec ce qu'on a.»",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -854,11 +868,13 @@
       "id": "s11",
       "chapter": {
         "title": "Jour 3 · Mercredi",
-        "text": "El día del concierto."
+        "text": "Le jour du concert.",
+        "textEs": "El día del concierto."
       },
       "place": "Atelier Garnier, 10 h",
       "kind": "dialogue",
-      "intro": "Esperas detrás de la cortina del taller. A las diez en punto suena la campanilla de la puerta.",
+      "intro": "Tu attends derrière le rideau de l'atelier. À dix heures pile, la clochette de la porte sonne.",
+      "introEs": "Esperas detrás de la cortina del taller. A las diez en punto suena la campanilla de la puerta.",
       "lines": [
         {
           "who": "garnier",
@@ -920,7 +936,8 @@
       "id": "s12",
       "place": "Théâtre antique, 17 h",
       "kind": "dialogue",
-      "intro": "Clara prueba el violín en el escenario vacío. Las gradas de piedra todavía guardan el calor de la tarde.",
+      "intro": "Clara essaie le violon sur la scène vide. Les gradins de pierre gardent encore la chaleur de l'après-midi.",
+      "introEs": "Clara prueba el violín en el escenario vacío. Las gradas de piedra todavía guardan el calor de la tarde.",
       "lines": [
         {
           "who": "clara",
@@ -959,7 +976,8 @@
       "id": "s13",
       "place": "Agence Morel, 19 h",
       "kind": "task",
-      "intro": "Simone quiere el informe antes del concierto. Empiezas por la entradilla: dos o tres frases que cuenten lo esencial en orden.",
+      "intro": "Simone veut le rapport avant le concert. Tu commences par le chapeau : deux ou trois phrases qui racontent l'essentiel dans l'ordre.",
+      "introEs": "Simone quiere el informe antes del concierto. Empiezas por la entradilla: dos o tres frases que cuenten lo esencial en orden.",
       "gate": {
         "type": "order",
         "kicker": "Redacción",
@@ -986,7 +1004,8 @@
       "id": "s14",
       "place": "Agence Morel, 19 h 20",
       "kind": "task",
-      "intro": "Ahora la cita. En un informe no se copia lo que dijo Hugo en directo: se pasa a estilo indirecto.",
+      "intro": "Maintenant, la citation. Dans un rapport, on ne recopie pas ce qu'a dit Hugo mot pour mot : on passe au discours indirect.",
+      "introEs": "Ahora la cita. En un informe no se copia lo que dijo Hugo en directo: se pasa a estilo indirecto.",
       "doc": {
         "type": "Tes notes",
         "text": "Hugo Lenoir : « Un homme de Genève voulait ce violon. »"
@@ -1055,7 +1074,8 @@
       "id": "s15",
       "place": "Agence Morel, 19 h 40",
       "kind": "article",
-      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la dirección del festival y, seguramente, la policía.",
+      "intro": "Il manque la conclusion, et il faut décider ce qui entre dans le rapport. La direction du festival le lira et, sans doute, la police aussi.",
+      "introEs": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la dirección del festival y, seguramente, la policía.",
       "headline": {
         "answer": "Le violon de Clara Ferrand a été retrouvé chez un luthier",
         "tiles": [
