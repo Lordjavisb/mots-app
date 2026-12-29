@@ -1,1007 +1,1039 @@
 {
- "id": "ar-d3-daraj",
- "lang": "ar",
- "level": "B1",
- "district": "ashrafiyeh",
- "role": "detective",
- "title": "الدَّرَجُ الأَخيرُ",
- "premise": "Al amanecer, los vecinos de la Ashrafiyeh encuentran muerto a Abu Nabil, un sastre jubilado, al pie de una de las largas escaleras del barrio. La policía lo da por un accidente. Rami, un inspector retirado que lee tus artículos, no se lo cree: Abu Nabil nunca salía de noche. Es tu primer caso fuera del periódico: a partir de hoy, Rami y tú investigáis juntos.",
- "grammarTags": [
-  "kana-mudari3",
-  "muthanna",
-  "mawsul",
-  "shart"
- ],
- "start": "s1",
- "compose": [
-  "s9"
- ],
- "helper": "Rami",
- "labels": {
-  "kicker": "تَقْريرٌ لِلضّابِطِ المُتَقاعِدِ رامي",
-  "headline": "Conclusión del informe",
-  "facts": "¿Qué pones en el informe para la policía?",
-  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
-  "button": "Entregar el informe",
-  "done": "Entregado",
-  "published": "Tu informe"
- },
- "characters": {
-  "rami": {
-   "name": "رامي",
-   "role": "Inspector retirado",
-   "register": "tu",
-   "voice": {
-    "rate": 0.8,
-    "pitch": 0.8,
-    "voice": 1
-   }
-  },
-  "ummhasan": {
-   "name": "أُمُّ حَسَنٍ",
-   "role": "Vecina de Abu Nabil",
-   "register": "vous",
-   "voice": {
-    "rate": 0.8,
-    "pitch": 1.05,
-    "voice": 0
-   }
-  },
-  "karim": {
-   "name": "عِمادٌ",
-   "role": "Sobrino de Abu Nabil",
-   "register": "vous",
-   "voice": {
-    "rate": 1.0,
-    "pitch": 0.95,
-    "voice": 1
-   }
-  },
-  "mahmud": {
-   "name": "مَحْمودٌ",
-   "role": "Tendero de la esquina",
-   "register": "tu",
-   "voice": {
-    "rate": 0.9,
-    "pitch": 0.9,
-    "voice": 1
-   }
-  }
- },
- "clues": {
-  "saqata": {
-   "fr": "الشُّرْطَةُ تَقولُ إِنَّ أَبا نَبيلٍ سَقَطَ عَلى الدَّرَجِ.",
-   "es": "La policía dice que Abu Nabil se cayó por la escalera."
-  },
-  "layl": {
-   "fr": "كانَ أَبو نَبيلٍ لا يَخْرُجُ في اللَّيْلِ أَبَدًا.",
-   "es": "Abu Nabil no salía nunca de noche."
-  },
-  "sawtan": {
-   "fr": "سَمِعَتْ أُمُّ حَسَنٍ رَجُلَيْنِ يَتَشاجَرانِ في بَيْتِهِ لَيْلًا.",
-   "es": "Umm Hasan oyó a dos hombres discutiendo en su casa por la noche."
-  },
-  "wasiyya": {
-   "fr": "غَيَّرَ أَبو نَبيلٍ وَصِيَّتَهُ أَمْسِ: البَيْتُ لِمَدْرَسَةِ الحَيِّ، لا لِعِمادٍ.",
-   "es": "Abu Nabil cambió ayer el testamento: la casa, para la escuela del barrio, no para Imad."
-  },
-  "bayti": {
-   "fr": "عِمادٌ يَقولُ إِنَّهُ كانَ في بَيْتِهِ طولَ اللَّيْلِ.",
-   "es": "Imad dice que pasó toda la noche en su casa."
-  },
-  "dukkan": {
-   "fr": "في السّاعَةِ الحادِيَةَ عَشْرَةَ اشْتَرى عِمادٌ سَجائِرَ قُرْبَ بَيْتِ عَمِّهِ.",
-   "es": "A las once, Imad compró tabaco cerca de casa de su tío."
-  },
-  "risala": {
-   "fr": "كَتَبَ عِمادٌ لِعَمِّهِ: «إِذا لَمْ تُساعِدْني اللَّيْلَةَ، سَيَقْتُلونَني. أَنا قادِمٌ.»",
-   "es": "Imad escribió a su tío: «Si no me ayudas esta noche, me matarán. Voy para allá.»"
-  },
-  "iitiraf": {
-   "fr": "عِمادٌ: «كُنْتُ هُناكَ… لٰكِنَّني لَمْ أَدْفَعْهُ.»",
-   "es": "Imad: «Estuve allí… pero no lo empujé.»"
-  },
-  "darna": {
-   "fr": "وَقَّعَ عِمادٌ لِشَرِكَةِ «دارِنا» وَرَقَةً: إِذا صارَ بَيْتُ عَمِّهِ لَهُ، يَبيعُهُ لَها.",
-   "es": "Imad firmó un papel para la inmobiliaria Darna: si la casa de su tío pasaba a ser suya, se la vendería."
-  }
- },
- "scenes": [
-  {
-   "id": "s1",
-   "place": "مَقْهى الحَيِّ · una mesa del fondo",
-   "kind": "dialogue",
-   "art": "maqha-hayy",
-   "intro": "Siete de la mañana. Rami remueve el café sin beberlo.",
-   "lines": [
-    {
-     "who": "rami",
-     "fr": "وَجَدَ الجيرانُ أَبا نَبيلٍ مَيِّتًا في أَسْفَلِ الدَّرَجِ، قَبْلَ الفَجْرِ."
-    },
-    {
-     "who": "rami",
-     "fr": "الشُّرْطَةُ تَقولُ إِنَّهُ سَقَطَ. حادِثٌ، وَانْتَهى الأَمْرُ."
-    },
-    {
-     "who": "rami",
-     "fr": "عاشَ وَحْدَهُ بَعْدَ مَوْتِ ابْنِهِ نَبيلٍ."
-    },
-    {
-     "who": "rami",
-     "fr": "لٰكِنَّني عَرَفْتُهُ ثَلاثينَ سَنَةً. ساعِدْني."
-    }
-   ],
-   "gate": {
-    "prompt": "ماذا تَقولُ الشُّرْطَةُ؟",
-    "answer": "إِنَّهُ سَقَطَ عَلى الدَّرَجِ",
-    "options": [
-     "إِنَّهُ سَقَطَ عَلى الدَّرَجِ",
-     "إِنَّهُ كانَ مَريضًا",
-     "إِنَّ أَحَدًا قَتَلَهُ"
-    ],
-    "hint": "Escucha la segunda frase de Rami.",
-    "explain": "«الشُّرْطَةُ تَقولُ إِنَّهُ سَقَطَ»: la policía dice que se cayó. Tras قالَ / يَقولُ va إِنَّ, no أَنَّ. Rami no está de acuerdo, pero eso aún no está demostrado.",
-    "tags": [
-     "comprehension"
-    ],
-    "onFail": "Rami lo repite, seco: «سَقَطَ. هٰذا ما يَقولونَ».",
-    "clue": "saqata",
-    "type": "choice",
-    "next": "s2"
-   }
-  },
-  {
-   "id": "s2",
-   "place": "الأَشْرَفِيَّةُ · el rellano de Abu Nabil",
-   "kind": "dialogue",
-   "art": "daraj-bayt",
-   "intro": "Umm Hasan, la vecina de enfrente, entreabre la puerta. Mira a los dos lados de la escalera antes de hablar.",
-   "lines": [
-    {
-     "who": "ummhasan",
-     "fr": "كانَ أَبو نَبيلٍ لا يَخْرُجُ في اللَّيْلِ أَبَدًا. كانَ لا يَرى جَيِّدًا في الظَّلامِ."
-    },
-    {
-     "who": "ummhasan",
-     "fr": "وَأَمْسِ، بَعْدَ السّاعَةِ الحادِيَةَ عَشْرَةَ بِقَليلٍ، سَمِعْتُ رَجُلَيْنِ يَتَشاجَرانِ في بَيْتِهِ."
-    },
-    {
-     "who": "ummhasan",
-     "fr": "لٰكِنْ لا تَذْكُرِ اسْمي لِأَحَدٍ. أَنا أَسْكُنُ وَحْدي."
-    }
-   ],
-   "gate": {
-    "prompt": "Completa tus notas.",
-    "sentence": "كانَ أَبو نَبيلٍ ___ في اللَّيْلِ أَبَدًا.",
-    "answer": "لا يَخْرُجُ",
-    "options": [
-     "لا يَخْرُجُ",
-     "لَمْ يَخْرُجْ",
-     "لَنْ يَخْرُجَ",
-     "لَيْسَ خَرَجَ"
-    ],
-    "tr": "Abu Nabil no salía nunca de noche.",
-    "hint": "Es una costumbre del pasado: كانَ + presente.",
-    "explain": "كانَ + لا + presente: lo que no se hacía nunca. لَمْ يَخْرُجْ sería «no salió» (una vez).",
-    "tags": [
-     "kana-mudari3"
-    ],
-    "fiche": "ar-kana-presente",
-    "onFail": "Umm Hasan: «أَبَدًا… كانَ لا يَخْرُجُ».",
-    "clue": "layl",
-    "type": "gap",
-    "next": "s3"
-   }
-  },
-  {
-   "id": "s3",
-   "place": "الأَشْرَفِيَّةُ · casa de Abu Nabil",
-   "kind": "document",
-   "art": "bayt-khayyat-v",
-   "intro": "Rami consigue la llave. En la mesa del salón, entre carretes de hilo, hay un sobre del notario abierto.",
-   "doc": {
-    "type": "مَكْتَبُ الكاتِبِ العَدْلِ — عَمّانُ",
-    "text": "وَصِيَّةٌ جَديدَةٌ\nالتّاريخُ: ١٤/١١\nيَتْرُكُ السَّيِّدُ سَعيدٌ الحَلَبِيُّ (أَبو نَبيلٍ) بَيْتَهُ في الأَشْرَفِيَّةِ لِمَدْرَسَةِ الحَيِّ.\nلا يَتْرُكُ شَيْئًا لِابْنِ أَخيهِ عِمادٍ.\nهٰذِهِ الوَصِيَّةُ تُلْغي الوَصِيَّةَ الَّتي كُتِبَتْ سَنَةَ ٢٠١٩."
-   },
-   "gate": {
-    "prompt": "لِمَنْ تَرَكَ أَبو نَبيلٍ بَيْتَهُ؟",
-    "answer": "لِمَدْرَسَةِ الحَيِّ",
-    "options": [
-     "لِمَدْرَسَةِ الحَيِّ",
-     "لِابْنِ أَخيهِ عِمادٍ",
-     "لِجارَتِهِ أُمِّ حَسَنٍ"
-    ],
-    "hint": "Lee la tercera línea.",
-    "explain": "La casa va a la escuela del barrio, y a Imad no le deja nada. Y el testamento es del mismo día de su muerte. الَّتي (la que) se refiere a الوَصِيَّة, femenino.",
-    "tags": [
-     "comprehension",
-     "mawsul"
-    ],
-    "onFail": "Rami pone el dedo en la línea: «لِمَدْرَسَةِ الحَيِّ».",
-    "clue": "wasiyya",
-    "type": "choice",
-    "next": "s4"
-   },
-   "search": {
-    "ratio": 0.8,
-    "spots": [
-     {
-      "id": "zarf",
-      "x": 32,
-      "y": 53,
-      "w": 12,
-      "h": 7,
-      "word": [
-       "الظَّرْفُ",
-       "el sobre"
-      ],
-      "acts": [
-       {
-        "v": "اِقْرَأْ",
-        "es": "Leer",
-        "fr": "ظَرْفٌ مِنَ الكاتِبِ العَدْلِ.",
-        "tr": "Un sobre del notario.",
-        "key": true
-       }
-      ]
-     },
-     {
-      "id": "makina",
-      "x": 42,
-      "y": 42,
-      "w": 20,
-      "h": 14,
-      "word": [
-       "ماكينَةُ الخِياطَةِ",
-       "la máquina de coser"
-      ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "ماكينَةُ خِياطَةٍ قَديمَةٌ.",
-        "tr": "Una máquina de coser antigua."
-       }
-      ]
-     },
-     {
-      "id": "bakarat",
-      "x": 58,
-      "y": 50,
-      "w": 12,
-      "h": 8,
-      "word": [
-       "بَكَراتُ الخَيْطِ",
-       "los carretes de hilo"
-      ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "خُيوطٌ بِأَلْوانٍ كَثيرَةٍ.",
-        "tr": "Hilos de muchos colores."
-       }
-      ]
-     },
-     {
-      "id": "manikan",
-      "x": 6,
-      "y": 26,
-      "w": 19,
-      "h": 66,
-      "word": [
-       "المانِكانُ",
-       "el maniquí"
-      ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "مانِكانٌ عَلَيْهِ شَريطُ قِياسٍ.",
-        "tr": "Un maniquí con una cinta métrica."
-       }
-      ]
-     },
-     {
-      "id": "miqass",
-      "x": 61,
-      "y": 34,
-      "w": 9,
-      "h": 14,
-      "word": [
-       "المِقَصُّ",
-       "las tijeras"
-      ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "مِقَصٌّ كَبيرٌ عَلى الحائِطِ.",
-        "tr": "Unas tijeras grandes en la pared."
-       }
-      ]
-     },
-     {
-      "id": "salla",
-      "x": 20,
-      "y": 73,
-      "w": 16,
-      "h": 13,
-      "word": [
-       "السَّلَّةُ",
-       "la cesta"
-      ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "قِطَعُ قُماشٍ صَغيرَةٌ.",
-        "tr": "Trozos pequeños de tela."
-       }
-      ]
-     },
-     {
-      "id": "nafidha",
-      "x": 27,
-      "y": 8,
-      "w": 27,
-      "h": 40,
-      "word": [
-       "النّافِذَةُ",
-       "la ventana"
-      ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "النّافِذَةُ مُغْلَقَةٌ.",
-        "tr": "La ventana está cerrada."
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "s4",
-   "place": "الأَشْرَفِيَّةُ · la escalera",
-   "kind": "dialogue",
-   "art": "daraj-bayt",
-   "intro": "Imad, el sobrino, sube la escalera fumando. Tiene ojeras y una herida reciente en la mano.",
-   "lines": [
-    {
-     "who": "karim",
-     "fr": "أَنا عِمادٌ، ابْنُ أَخيهِ. عَمّي كانَ رَجُلًا طَيِّبًا."
-    },
-    {
-     "who": "karim",
-     "fr": "وَصِيَّةٌ؟ لا أَعْرِفُ شَيْئًا عَنْ أَيِّ وَصِيَّةٍ."
-    }
-   ],
-   "gate": {
-    "prompt": "Pregúntale dónde estaba ayer a las once.",
-    "tiles": [
-     "أَيْنَ",
-     "كُنْتَ",
-     "أَمْسِ",
-     "في",
-     "السّاعَةِ",
-     "الحادِيَةَ",
-     "عَشْرَةَ",
-     "؟",
-     "مَتى",
-     "كانَ"
-    ],
-    "answer": "أَيْنَ كُنْتَ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ؟",
-    "accept": [
-     "أَيْنَ كُنْتَ في السّاعَةِ الحادِيَةَ عَشْرَةَ أَمْسِ؟"
-    ],
-    "reply": {
-     "who": "karim",
-     "fr": "في بَيْتي، طولَ اللَّيْلِ. كُنْتُ نائِمًا. هَلِ انْتَهَيْتَ؟"
-    },
-    "wrong": [
-     {
-      "match": "مَتى كُنْتَ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ؟",
-      "fr": "مَتى؟… سُؤالُكَ غَريبٌ."
-     }
-    ],
-    "confused": "ماذا؟ لا أَفْهَمُ ما تُريدُ.",
-    "hint": "Pregunta por el lugar: «أَيْنَ» y el verbo كانَ con «tú».",
-    "explain": "«أَيْنَ كُنْتَ…؟»: ¿dónde estabas? كُنْتَ es كانَ con «tú» (masculino). La hora: في السّاعَةِ الحادِيَةَ عَشْرَةَ, a las once.",
-    "tags": [
-     "asila",
-     "kana"
-    ],
-    "onFail": "Rami pregunta por ti: «أَيْنَ كُنْتَ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ؟»",
-    "clue": "bayti",
-    "type": "ask",
-    "next": "s5"
-   }
-  },
-  {
-   "id": "s5",
-   "place": "الأَشْرَفِيَّةُ · la tienda de la esquina",
-   "kind": "dialogue",
-   "art": "dukkan",
-   "intro": "Al pie de la escalera, Mahmud sube la persiana de su tienda. Ha visto llegar a la policía de madrugada.",
-   "lines": [
-    {
-     "who": "mahmud",
-     "fr": "عِمادٌ؟ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ اشْتَرى سَجائِرَ مِنْ عِنْدي."
-    },
-    {
-     "who": "mahmud",
-     "fr": "كانَ غاضِبًا، وَكانَتْ يَداهُ تَرْتَجِفانِ."
-    },
-    {
-     "who": "mahmud",
-     "fr": "ثُمَّ صَعِدَ الدَّرَجَ، نَحْوَ بَيْتِ عَمِّهِ."
-    }
-   ],
-   "gate": {
-    "prompt": "Completa tus notas.",
-    "sentence": "كانَتْ يَدا عِمادٍ ___.",
-    "answer": "تَرْتَجِفانِ",
-    "options": [
-     "تَرْتَجِفانِ",
-     "تَرْتَجِفُ",
-     "يَرْتَجِفونَ",
-     "تَرْتَجِفْنَ"
-    ],
-    "tr": "A Imad le temblaban las dos manos.",
-    "hint": "Son dos manos: dual.",
-    "explain": "يَدانِ (dos manos) es dual y femenino: el verbo va en dual, تَرْتَجِفانِ. En iḍāfa la ن cae: يَدا عِمادٍ.",
-    "tags": [
-     "muthanna",
-     "kana-mudari3"
-    ],
-    "fiche": "ar-dual",
-    "onFail": "Mahmud imita el temblor: «يَداهُ… تَرْتَجِفانِ».",
-    "clue": "dukkan",
-    "type": "gap",
-    "next": "s6"
-   }
-  },
-  {
-   "id": "s6",
-   "place": "الأَشْرَفِيَّةُ · casa de Abu Nabil",
-   "kind": "document",
-   "art": "bayt-khayyat",
-   "intro": "El móvil de Abu Nabil está en el suelo, junto a la puerta. Rami lo enciende con un pañuelo. Hay un mensaje de anoche.",
-   "doc": {
-    "type": "رِسالَةٌ عَلى الهاتِفِ — مِنْ: عِمادٍ — ٢٢:٤٠",
-    "text": "يا عَمّي، إِذا لَمْ تُساعِدْني اللَّيْلَةَ، سَيَقْتُلونَني.\nالرِّجالُ الَّذينَ أَدينُ لَهُمْ بِالمالِ لا يَنْتَظِرونَ.\nأَنا قادِمٌ."
-   },
-   "gate": {
-    "prompt": "ماذا كَتَبَ عِمادٌ لِعَمِّهِ؟",
-    "answer": "أَنَّهُ قادِمٌ لِأَنَّهُ يَحْتاجُ إِلى المالِ",
-    "options": [
-     "أَنَّهُ قادِمٌ لِأَنَّهُ يَحْتاجُ إِلى المالِ",
-     "أَنَّهُ نائِمٌ في بَيْتِهِ",
-     "أَنَّهُ سَيُسافِرُ غَدًا"
-    ],
-    "hint": "Mira la última línea del mensaje.",
-    "explain": "«أَنا قادِمٌ»: voy para allá. Y debe dinero a hombres que no esperan. Esto choca con lo que Imad te ha dicho. إِذا لَمْ + apocopado: si no… Tras كَتَبَ va أَنَّ; solo قالَ lleva إِنَّ.",
-    "tags": [
-     "shart",
-     "mawsul"
-    ],
-    "onFail": "Rami lee en voz alta: «أَنا… قادِمٌ».",
-    "clue": "risala",
-    "type": "choice",
-    "next": "s7"
-   }
-  },
-  {
-   "id": "s7",
-   "place": "مَقْهى الحَيِّ",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "Rami: «Imad dice que durmió en casa. ¿Qué pistas demuestran que miente?»",
-   "gate": {
-    "prompt": "¿Qué pistas lo demuestran?",
-    "claim": "عِمادٌ كَذَبَ: كانَ عِنْدَ عَمِّهِ تِلْكَ اللَّيْلَةَ.",
-    "answer": [
-     "dukkan",
-     "risala"
-    ],
-    "options": [
-     "saqata",
-     "dukkan",
-     "wasiyya",
-     "risala"
-    ],
-    "hint": "Una pista lo sitúa en la escalera; otra dice que iba hacia allí.",
-    "explain": "A las once compró tabaco al pie de la escalera y subió hacia casa de su tío, y a las 22:40 le escribió «voy para allá». El testamento explica por qué tenía prisa, pero no dónde estaba.",
-    "onFail": "Rami: «¿Quién lo vio? ¿Y qué escribió él mismo?»",
-    "tags": [
-     "deduction"
-    ],
-    "type": "proof",
-    "next": "s8"
-   }
-  },
-  {
-   "id": "s8",
-   "place": "الأَشْرَفِيَّةُ · la escalera",
-   "kind": "dialogue",
-   "art": "daraj-bayt",
-   "intro": "Vuelves a la escalera con Rami. Imad está sentado en un escalón, con la cara entre las manos. Le enseñáis el mensaje.",
-   "lines": [
-    {
-     "who": "karim",
-     "fr": "نَعَمْ… ذَهَبْتُ إِلَيْهِ. كُنْتُ أَحْتاجُ إِلى المالِ."
-    },
-    {
-     "who": "karim",
-     "fr": "أَخَذْتُ مالًا مِنْ شَرِكَةِ «دارِنا»، وَوَقَّعْتُ لَهُمْ وَرَقَةً: إِذا صارَ البَيْتُ لي، أَبيعُهُ لَهُمْ."
-    },
-    {
-     "who": "karim",
-     "fr": "قالَ لي إِنَّهُ غَيَّرَ الوَصِيَّةَ. تَشاجَرْنا في البَيْتِ، ثُمَّ خَرَجَ وَرائي إِلى الدَّرَجِ."
-    },
-    {
-     "who": "karim",
-     "fr": "لٰكِنَّني لَمْ أَدْفَعْهُ! سَقَطَ… وَهَرَبْتُ. أُقْسِمُ لَكَ."
-    }
-   ],
-   "gate": {
-    "prompt": "ماذا يَقولُ عِمادٌ الآنَ؟",
-    "answer": "إِنَّهُ كانَ هُناكَ، لٰكِنَّهُ لَمْ يَدْفَعْ عَمَّهُ",
-    "options": [
-     "إِنَّهُ كانَ هُناكَ، لٰكِنَّهُ لَمْ يَدْفَعْ عَمَّهُ",
-     "إِنَّهُ كانَ في بَيْتِهِ",
-     "إِنَّ أُمَّ حَسَنٍ دَفَعَتْ عَمَّهُ"
-    ],
-    "hint": "Escucha la última frase.",
-    "explain": "Ahora reconoce que estuvo allí y que discutieron, pero niega haberlo empujado. Eso ya no lo podemos comprobar: es su palabra. لَمْ أَدْفَعْهُ: no lo empujé.",
-    "tags": [
-     "comprehension",
-     "nafy-lam"
-    ],
-    "onFail": "Imad repite, llorando: «لَمْ أَدْفَعْهُ…».",
-    "clue": "darna",
-    "type": "choice",
-    "next": "s9"
-   }
-  },
-  {
-   "id": "s9",
-   "place": "مَقْهى الحَيِّ",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "Rami te pasa una hoja en blanco: el informe lo firmarás tú.",
-   "gate": {
-    "kicker": "Informe",
-    "prompt": "Ordena la primera frase del informe.",
-    "answer": "كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ",
-    "hint": "Empieza por كانَ, luego quién y dónde.",
-    "explain": "«كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ»: Imad estaba en casa de su tío la noche de su muerte. Es lo que está demostrado; el empujón, no.",
-    "tags": [
-     "kana"
-    ],
-    "onFail": "Rami ordena: «كانَ عِمادٌ… في بَيْتِ عَمِّهِ… لَيْلَةَ مَوْتِهِ».",
-    "type": "order",
-    "next": "s10",
-    "clue": "iitiraf",
-    "accept": [
-     "كانَ عِمادٌ لَيْلَةَ مَوْتِهِ في بَيْتِ عَمِّهِ"
-    ]
-   }
-  },
-  {
-   "id": "s10",
-   "place": "مَقْهى الحَيِّ",
-   "kind": "article",
-   "art": "maqha-hayy",
-   "intro": "Rami llevará el informe a sus antiguos compañeros esta misma tarde.",
-   "headline": {
-    "answer": "عِمادٌ كَذَبَ بِشَأْنِ لَيْلَةِ مَوْتِ عَمِّهِ",
-    "tiles": [
-     "عِمادٌ",
-     "كَذَبَ",
-     "بِشَأْنِ",
-     "لَيْلَةِ",
-     "مَوْتِ",
-     "عَمِّهِ"
-    ],
-    "accept": [
-     "كَذَبَ عِمادٌ بِشَأْنِ لَيْلَةِ مَوْتِ عَمِّهِ"
-    ]
-   },
-   "facts": [
-    {
-     "id": "f1",
-     "fr": "كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ، وَكَذَبَ.",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f2",
-     "fr": "غَيَّرَ أَبو نَبيلٍ وَصِيَّتَهُ يَوْمَ مَوْتِهِ.",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f3",
-     "fr": "عِمادٌ يَحْتاجُ إِلى المالِ وَيَخافُ مِنْ رِجالٍ يُطالِبونَهُ.",
-     "verified": true
-    },
-    {
-     "id": "f4",
-     "fr": "أُمُّ حَسَنٍ سَمِعَتْ رَجُلَيْنِ يَتَشاجَرانِ في بَيْتِهِ.",
-     "verified": true,
-     "sensitive": true
-    },
-    {
-     "id": "f5",
-     "fr": "عِمادٌ دَفَعَ عَمَّهُ عَلى الدَّرَجِ.",
-     "verified": false
-    }
-   ],
-   "next": "end"
-  }
- ],
- "ending": {
-  "base": "La policía reabre el caso. Imad pasa dos días en comisaría; la casa de Abu Nabil, con sus carretes de hilo, queda precintada hasta que el testamento se cumpla. En el bolsillo de Imad aparece un papel firmado con el membrete de una inmobiliaria del barrio: «Darna».",
-  "discreet": "Nadie sabe quién oyó la discusión. Umm Hasan te deja en la puerta una bolsa de maamoul, sin nota. Rami: «هٰذا هُوَ العَمَلُ… أَنْ تَحْمِيَ مَنْ يَتَكَلَّمُ».",
-  "indiscreet": "El informe nombraba a Umm Hasan. Esa noche alguien rompe la bombilla de su rellano. Al día siguiente se va a casa de su hija, en Zarqa, y no vuelve.",
-  "rumour": "Además, el informe afirmaba que Imad empujó a su tío. No estaba demostrado. Su abogado lo usa para desacreditar todo lo demás, y la acusación se viene abajo.",
-  "ifClue": {}
- },
- "rewards": {
-  "tutoiement": [
-   "rami"
+  "id": "ar-d3-daraj",
+  "lang": "ar",
+  "level": "B1",
+  "district": "ashrafiyeh",
+  "role": "detective",
+  "title": "الدَّرَجُ الأَخيرُ",
+  "premise": "Al amanecer, los vecinos de la Ashrafiyeh encuentran muerto a Abu Nabil, un sastre jubilado, al pie de una de las largas escaleras del barrio. La policía lo da por un accidente. Rami, un inspector retirado que lee tus artículos, no se lo cree: Abu Nabil nunca salía de noche. Es tu primer caso fuera del periódico: a partir de hoy, Rami y tú investigáis juntos.",
+  "grammarTags": [
+    "kana-mudari3",
+    "muthanna",
+    "mawsul",
+    "shart"
   ],
-  "unlocks": [],
-  "vocab": [
-   [
-    "دَرَجٌ",
-    "escalera"
-   ],
-   [
-    "مَيِّتٌ",
-    "muerto"
-   ],
-   [
-    "حادِثٌ",
-    "accidente"
-   ],
-   [
-    "وَصِيَّةٌ",
-    "testamento"
-   ],
-   [
-    "الكاتِبُ العَدْلُ",
-    "el notario"
-   ],
-   [
-    "ابْنُ أَخيهِ",
-    "su sobrino"
-   ],
-   [
-    "تَشاجَرَ",
-    "discutir, pelearse"
-   ],
-   [
-    "اِرْتَجَفَ",
-    "temblar"
-   ],
-   [
-    "كَذَبَ",
-    "mentir"
-   ],
-   [
-    "دَفَعَ",
-    "empujar; pagar"
-   ],
-   [
-    "هَرَبَ",
-    "huir"
-   ]
+  "start": "s1",
+  "compose": [
+    "s9"
+  ],
+  "helper": "Rami",
+  "labels": {
+    "kicker": "تَقْريرٌ لِلضّابِطِ المُتَقاعِدِ رامي",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué pones en el informe para la policía?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
+  },
+  "characters": {
+    "rami": {
+      "name": "رامي",
+      "role": "Inspector retirado",
+      "register": "tu",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.8,
+        "voice": 1
+      }
+    },
+    "ummhasan": {
+      "name": "أُمُّ حَسَنٍ",
+      "role": "Vecina de Abu Nabil",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 1.05,
+        "voice": 0
+      }
+    },
+    "karim": {
+      "name": "عِمادٌ",
+      "role": "Sobrino de Abu Nabil",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 1
+      }
+    },
+    "mahmud": {
+      "name": "مَحْمودٌ",
+      "role": "Tendero de la esquina",
+      "register": "tu",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    }
+  },
+  "clues": {
+    "saqata": {
+      "fr": "الشُّرْطَةُ تَقولُ إِنَّ أَبا نَبيلٍ سَقَطَ عَلى الدَّرَجِ.",
+      "es": "La policía dice que Abu Nabil se cayó por la escalera."
+    },
+    "layl": {
+      "fr": "كانَ أَبو نَبيلٍ لا يَخْرُجُ في اللَّيْلِ أَبَدًا.",
+      "es": "Abu Nabil no salía nunca de noche."
+    },
+    "sawtan": {
+      "fr": "سَمِعَتْ أُمُّ حَسَنٍ رَجُلَيْنِ يَتَشاجَرانِ في بَيْتِهِ لَيْلًا.",
+      "es": "Umm Hasan oyó a dos hombres discutiendo en su casa por la noche."
+    },
+    "wasiyya": {
+      "fr": "غَيَّرَ أَبو نَبيلٍ وَصِيَّتَهُ أَمْسِ: البَيْتُ لِمَدْرَسَةِ الحَيِّ، لا لِعِمادٍ.",
+      "es": "Abu Nabil cambió ayer el testamento: la casa, para la escuela del barrio, no para Imad."
+    },
+    "bayti": {
+      "fr": "عِمادٌ يَقولُ إِنَّهُ كانَ في بَيْتِهِ طولَ اللَّيْلِ.",
+      "es": "Imad dice que pasó toda la noche en su casa."
+    },
+    "dukkan": {
+      "fr": "في السّاعَةِ الحادِيَةَ عَشْرَةَ اشْتَرى عِمادٌ سَجائِرَ قُرْبَ بَيْتِ عَمِّهِ.",
+      "es": "A las once, Imad compró tabaco cerca de casa de su tío."
+    },
+    "risala": {
+      "fr": "كَتَبَ عِمادٌ لِعَمِّهِ: «إِذا لَمْ تُساعِدْني اللَّيْلَةَ، سَيَقْتُلونَني. أَنا قادِمٌ.»",
+      "es": "Imad escribió a su tío: «Si no me ayudas esta noche, me matarán. Voy para allá.»"
+    },
+    "iitiraf": {
+      "fr": "عِمادٌ: «كُنْتُ هُناكَ… لٰكِنَّني لَمْ أَدْفَعْهُ.»",
+      "es": "Imad: «Estuve allí… pero no lo empujé.»"
+    },
+    "darna": {
+      "fr": "وَقَّعَ عِمادٌ لِشَرِكَةِ «دارِنا» وَرَقَةً: إِذا صارَ بَيْتُ عَمِّهِ لَهُ، يَبيعُهُ لَها.",
+      "es": "Imad firmó un papel para la inmobiliaria Darna: si la casa de su tío pasaba a ser suya, se la vendería."
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "مَقْهى الحَيِّ · una mesa del fondo",
+      "kind": "dialogue",
+      "art": "maqha-hayy",
+      "intro": "Siete de la mañana. Rami remueve el café sin beberlo.",
+      "lines": [
+        {
+          "who": "rami",
+          "fr": "وَجَدَ الجيرانُ أَبا نَبيلٍ مَيِّتًا في أَسْفَلِ الدَّرَجِ، قَبْلَ الفَجْرِ."
+        },
+        {
+          "who": "rami",
+          "fr": "الشُّرْطَةُ تَقولُ إِنَّهُ سَقَطَ. حادِثٌ، وَانْتَهى الأَمْرُ."
+        },
+        {
+          "who": "rami",
+          "fr": "عاشَ وَحْدَهُ بَعْدَ مَوْتِ ابْنِهِ نَبيلٍ."
+        },
+        {
+          "who": "rami",
+          "fr": "لٰكِنَّني عَرَفْتُهُ ثَلاثينَ سَنَةً. ساعِدْني."
+        }
+      ],
+      "gate": {
+        "prompt": "ماذا تَقولُ الشُّرْطَةُ؟",
+        "answer": "إِنَّهُ سَقَطَ عَلى الدَّرَجِ",
+        "options": [
+          "إِنَّهُ سَقَطَ عَلى الدَّرَجِ",
+          "إِنَّهُ كانَ مَريضًا",
+          "إِنَّ أَحَدًا قَتَلَهُ"
+        ],
+        "hint": "Escucha la segunda frase de Rami.",
+        "explain": "«الشُّرْطَةُ تَقولُ إِنَّهُ سَقَطَ»: la policía dice que se cayó. Tras قالَ / يَقولُ va إِنَّ, no أَنَّ. Rami no está de acuerdo, pero eso aún no está demostrado.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Rami lo repite, seco: «سَقَطَ. هٰذا ما يَقولونَ».",
+        "clue": "saqata",
+        "type": "choice",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "الأَشْرَفِيَّةُ · el rellano de Abu Nabil",
+      "kind": "dialogue",
+      "art": "daraj-bayt",
+      "intro": "Umm Hasan, la vecina de enfrente, entreabre la puerta. Mira a los dos lados de la escalera antes de hablar.",
+      "lines": [
+        {
+          "who": "ummhasan",
+          "fr": "كانَ أَبو نَبيلٍ لا يَخْرُجُ في اللَّيْلِ أَبَدًا. كانَ لا يَرى جَيِّدًا في الظَّلامِ."
+        },
+        {
+          "who": "ummhasan",
+          "fr": "وَأَمْسِ، بَعْدَ السّاعَةِ الحادِيَةَ عَشْرَةَ بِقَليلٍ، سَمِعْتُ رَجُلَيْنِ يَتَشاجَرانِ في بَيْتِهِ."
+        },
+        {
+          "who": "ummhasan",
+          "fr": "لٰكِنْ لا تَذْكُرِ اسْمي لِأَحَدٍ. أَنا أَسْكُنُ وَحْدي."
+        }
+      ],
+      "gate": {
+        "prompt": "Completa tus notas.",
+        "sentence": "كانَ أَبو نَبيلٍ ___ في اللَّيْلِ أَبَدًا.",
+        "answer": "لا يَخْرُجُ",
+        "options": [
+          "لا يَخْرُجُ",
+          "لَمْ يَخْرُجْ",
+          "لَنْ يَخْرُجَ",
+          "لَيْسَ خَرَجَ"
+        ],
+        "tr": "Abu Nabil no salía nunca de noche.",
+        "hint": "Es una costumbre del pasado: كانَ + presente.",
+        "explain": "كانَ + لا + presente: lo que no se hacía nunca. لَمْ يَخْرُجْ sería «no salió» (una vez).",
+        "tags": [
+          "kana-mudari3"
+        ],
+        "fiche": "ar-kana-presente",
+        "onFail": "Umm Hasan: «أَبَدًا… كانَ لا يَخْرُجُ».",
+        "clue": "layl",
+        "type": "gap",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "الأَشْرَفِيَّةُ · casa de Abu Nabil",
+      "kind": "document",
+      "art": "bayt-khayyat-v",
+      "intro": "Rami consigue la llave. En la mesa del salón, entre carretes de hilo, hay un sobre del notario abierto.",
+      "doc": {
+        "type": "مَكْتَبُ الكاتِبِ العَدْلِ — عَمّانُ",
+        "text": "وَصِيَّةٌ جَديدَةٌ\nالتّاريخُ: ١٤/١١\nيَتْرُكُ السَّيِّدُ سَعيدٌ الحَلَبِيُّ (أَبو نَبيلٍ) بَيْتَهُ في الأَشْرَفِيَّةِ لِمَدْرَسَةِ الحَيِّ.\nلا يَتْرُكُ شَيْئًا لِابْنِ أَخيهِ عِمادٍ.\nهٰذِهِ الوَصِيَّةُ تُلْغي الوَصِيَّةَ الَّتي كُتِبَتْ سَنَةَ ٢٠١٩."
+      },
+      "gate": {
+        "prompt": "لِمَنْ تَرَكَ أَبو نَبيلٍ بَيْتَهُ؟",
+        "answer": "لِمَدْرَسَةِ الحَيِّ",
+        "options": [
+          "لِمَدْرَسَةِ الحَيِّ",
+          "لِابْنِ أَخيهِ عِمادٍ",
+          "لِجارَتِهِ أُمِّ حَسَنٍ"
+        ],
+        "hint": "Lee la tercera línea.",
+        "explain": "La casa va a la escuela del barrio, y a Imad no le deja nada. Y el testamento es del mismo día de su muerte. الَّتي (la que) se refiere a الوَصِيَّة, femenino.",
+        "tags": [
+          "comprehension",
+          "mawsul"
+        ],
+        "onFail": "Rami pone el dedo en la línea: «لِمَدْرَسَةِ الحَيِّ».",
+        "clue": "wasiyya",
+        "type": "choice",
+        "next": "s4"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "zarf",
+            "x": 32,
+            "y": 53,
+            "w": 12,
+            "h": 7,
+            "word": [
+              "الظَّرْفُ",
+              "el sobre"
+            ],
+            "acts": [
+              {
+                "v": "اِقْرَأْ",
+                "es": "Leer",
+                "fr": "ظَرْفٌ مِنَ الكاتِبِ العَدْلِ.",
+                "tr": "Un sobre del notario.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "makina",
+            "x": 42,
+            "y": 42,
+            "w": 20,
+            "h": 14,
+            "word": [
+              "ماكينَةُ الخِياطَةِ",
+              "la máquina de coser"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "ماكينَةُ خِياطَةٍ قَديمَةٌ.",
+                "tr": "Una máquina de coser antigua."
+              }
+            ]
+          },
+          {
+            "id": "bakarat",
+            "x": 58,
+            "y": 50,
+            "w": 12,
+            "h": 8,
+            "word": [
+              "بَكَراتُ الخَيْطِ",
+              "los carretes de hilo"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "خُيوطٌ بِأَلْوانٍ كَثيرَةٍ.",
+                "tr": "Hilos de muchos colores."
+              }
+            ]
+          },
+          {
+            "id": "manikan",
+            "x": 6,
+            "y": 26,
+            "w": 19,
+            "h": 66,
+            "word": [
+              "المانِكانُ",
+              "el maniquí"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "مانِكانٌ عَلَيْهِ شَريطُ قِياسٍ.",
+                "tr": "Un maniquí con una cinta métrica."
+              }
+            ]
+          },
+          {
+            "id": "miqass",
+            "x": 61,
+            "y": 34,
+            "w": 9,
+            "h": 14,
+            "word": [
+              "المِقَصُّ",
+              "las tijeras"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "مِقَصٌّ كَبيرٌ عَلى الحائِطِ.",
+                "tr": "Unas tijeras grandes en la pared."
+              }
+            ]
+          },
+          {
+            "id": "salla",
+            "x": 20,
+            "y": 73,
+            "w": 16,
+            "h": 13,
+            "word": [
+              "السَّلَّةُ",
+              "la cesta"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "قِطَعُ قُماشٍ صَغيرَةٌ.",
+                "tr": "Trozos pequeños de tela."
+              }
+            ]
+          },
+          {
+            "id": "nafidha",
+            "x": 27,
+            "y": 8,
+            "w": 27,
+            "h": 40,
+            "word": [
+              "النّافِذَةُ",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "النّافِذَةُ مُغْلَقَةٌ.",
+                "tr": "La ventana está cerrada."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "place": "الأَشْرَفِيَّةُ · la escalera",
+      "kind": "dialogue",
+      "art": "daraj-bayt",
+      "intro": "Imad, el sobrino, sube la escalera fumando. Tiene ojeras y una herida reciente en la mano.",
+      "lines": [
+        {
+          "who": "karim",
+          "fr": "أَنا عِمادٌ، ابْنُ أَخيهِ. عَمّي كانَ رَجُلًا طَيِّبًا."
+        },
+        {
+          "who": "karim",
+          "fr": "وَصِيَّةٌ؟ لا أَعْرِفُ شَيْئًا عَنْ أَيِّ وَصِيَّةٍ."
+        }
+      ],
+      "gate": {
+        "prompt": "Pregúntale dónde estaba ayer a las once.",
+        "tiles": [
+          "أَيْنَ",
+          "كُنْتَ",
+          "أَمْسِ",
+          "في",
+          "السّاعَةِ",
+          "الحادِيَةَ",
+          "عَشْرَةَ",
+          "؟",
+          "مَتى",
+          "كانَ"
+        ],
+        "answer": "أَيْنَ كُنْتَ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ؟",
+        "accept": [
+          "أَيْنَ كُنْتَ في السّاعَةِ الحادِيَةَ عَشْرَةَ أَمْسِ؟"
+        ],
+        "reply": {
+          "who": "karim",
+          "fr": "في بَيْتي، طولَ اللَّيْلِ. كُنْتُ نائِمًا. هَلِ انْتَهَيْتَ؟"
+        },
+        "wrong": [
+          {
+            "match": "مَتى كُنْتَ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ؟",
+            "fr": "مَتى؟… سُؤالُكَ غَريبٌ."
+          }
+        ],
+        "confused": "ماذا؟ لا أَفْهَمُ ما تُريدُ.",
+        "hint": "Pregunta por el lugar: «أَيْنَ» y el verbo كانَ con «tú».",
+        "explain": "«أَيْنَ كُنْتَ…؟»: ¿dónde estabas? كُنْتَ es كانَ con «tú» (masculino). La hora: في السّاعَةِ الحادِيَةَ عَشْرَةَ, a las once.",
+        "tags": [
+          "asila",
+          "kana"
+        ],
+        "onFail": "Rami pregunta por ti: «أَيْنَ كُنْتَ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ؟»",
+        "clue": "bayti",
+        "type": "ask",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "الأَشْرَفِيَّةُ · la tienda de la esquina",
+      "kind": "dialogue",
+      "art": "dukkan",
+      "intro": "Al pie de la escalera, Mahmud sube la persiana de su tienda. Ha visto llegar a la policía de madrugada.",
+      "lines": [
+        {
+          "who": "mahmud",
+          "fr": "عِمادٌ؟ أَمْسِ في السّاعَةِ الحادِيَةَ عَشْرَةَ اشْتَرى سَجائِرَ مِنْ عِنْدي."
+        },
+        {
+          "who": "mahmud",
+          "fr": "كانَ غاضِبًا، وَكانَتْ يَداهُ تَرْتَجِفانِ."
+        },
+        {
+          "who": "mahmud",
+          "fr": "ثُمَّ صَعِدَ الدَّرَجَ، نَحْوَ بَيْتِ عَمِّهِ."
+        }
+      ],
+      "gate": {
+        "prompt": "Completa tus notas con el verbo ارتجف (temblar), en presente.",
+        "sentence": "كانَتْ يَدا عِمادٍ ___.",
+        "answer": "تَرْتَجِفانِ",
+        "tr": "A Imad le temblaban las dos manos.",
+        "hint": "Son dos manos: dual.",
+        "explain": "يَدانِ (dos manos) es dual y femenino: el verbo va en dual, تَرْتَجِفانِ. En iḍāfa la ن cae: يَدا عِمادٍ.",
+        "tags": [
+          "muthanna",
+          "kana-mudari3"
+        ],
+        "fiche": "ar-dual",
+        "onFail": "Mahmud imita el temblor: «يَداهُ… تَرْتَجِفانِ».",
+        "clue": "dukkan",
+        "type": "gap",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "الأَشْرَفِيَّةُ · casa de Abu Nabil",
+      "kind": "document",
+      "art": "bayt-khayyat",
+      "intro": "El móvil de Abu Nabil está en el suelo, junto a la puerta. Rami lo enciende con un pañuelo. Hay un mensaje de anoche.",
+      "doc": {
+        "type": "رِسالَةٌ عَلى الهاتِفِ — مِنْ: عِمادٍ — ٢٢:٤٠",
+        "text": "يا عَمّي، إِذا لَمْ تُساعِدْني اللَّيْلَةَ، سَيَقْتُلونَني.\nالرِّجالُ الَّذينَ أَدينُ لَهُمْ بِالمالِ لا يَنْتَظِرونَ.\nأَنا قادِمٌ."
+      },
+      "gate": {
+        "prompt": "ماذا كَتَبَ عِمادٌ لِعَمِّهِ؟",
+        "answer": "أَنَّهُ قادِمٌ لِأَنَّهُ يَحْتاجُ إِلى المالِ",
+        "options": [
+          "أَنَّهُ قادِمٌ لِأَنَّهُ يَحْتاجُ إِلى المالِ",
+          "أَنَّهُ نائِمٌ في بَيْتِهِ",
+          "أَنَّهُ سَيُسافِرُ غَدًا"
+        ],
+        "hint": "Mira la última línea del mensaje.",
+        "explain": "«أَنا قادِمٌ»: voy para allá. Y debe dinero a hombres que no esperan. Esto choca con lo que Imad te ha dicho. إِذا لَمْ + apocopado: si no… Tras كَتَبَ va أَنَّ; solo قالَ lleva إِنَّ.",
+        "tags": [
+          "shart",
+          "mawsul"
+        ],
+        "onFail": "Rami lee en voz alta: «أَنا… قادِمٌ».",
+        "clue": "risala",
+        "type": "choice",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "مَقْهى الحَيِّ",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "Rami: «Imad dice que durmió en casa. ¿Qué pistas demuestran que miente?»",
+      "gate": {
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "عِمادٌ كَذَبَ: كانَ عِنْدَ عَمِّهِ تِلْكَ اللَّيْلَةَ.",
+        "answer": [
+          "dukkan",
+          "risala"
+        ],
+        "options": [
+          "saqata",
+          "dukkan",
+          "wasiyya",
+          "risala"
+        ],
+        "hint": "Una pista lo sitúa en la escalera; otra dice que iba hacia allí.",
+        "explain": "A las once compró tabaco al pie de la escalera y subió hacia casa de su tío, y a las 22:40 le escribió «voy para allá». El testamento explica por qué tenía prisa, pero no dónde estaba.",
+        "onFail": "Rami: «¿Quién lo vio? ¿Y qué escribió él mismo?»",
+        "tags": [
+          "deduction"
+        ],
+        "type": "proof",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "الأَشْرَفِيَّةُ · la escalera",
+      "kind": "dialogue",
+      "art": "daraj-bayt",
+      "intro": "Vuelves a la escalera con Rami. Imad está sentado en un escalón, con la cara entre las manos. Le enseñáis el mensaje.",
+      "lines": [
+        {
+          "who": "karim",
+          "fr": "نَعَمْ… ذَهَبْتُ إِلَيْهِ. كُنْتُ أَحْتاجُ إِلى المالِ."
+        },
+        {
+          "who": "karim",
+          "fr": "أَخَذْتُ مالًا مِنْ شَرِكَةِ «دارِنا»، وَوَقَّعْتُ لَهُمْ وَرَقَةً: إِذا صارَ البَيْتُ لي، أَبيعُهُ لَهُمْ."
+        },
+        {
+          "who": "karim",
+          "fr": "قالَ لي إِنَّهُ غَيَّرَ الوَصِيَّةَ. تَشاجَرْنا في البَيْتِ، ثُمَّ خَرَجَ وَرائي إِلى الدَّرَجِ."
+        },
+        {
+          "who": "karim",
+          "fr": "لٰكِنَّني لَمْ أَدْفَعْهُ! سَقَطَ… وَهَرَبْتُ. أُقْسِمُ لَكَ."
+        }
+      ],
+      "gate": {
+        "prompt": "ماذا يَقولُ عِمادٌ الآنَ؟",
+        "answer": "إِنَّهُ كانَ هُناكَ، لٰكِنَّهُ لَمْ يَدْفَعْ عَمَّهُ",
+        "options": [
+          "إِنَّهُ كانَ هُناكَ، لٰكِنَّهُ لَمْ يَدْفَعْ عَمَّهُ",
+          "إِنَّهُ كانَ في بَيْتِهِ",
+          "إِنَّ أُمَّ حَسَنٍ دَفَعَتْ عَمَّهُ"
+        ],
+        "hint": "Escucha la última frase.",
+        "explain": "Ahora reconoce que estuvo allí y que discutieron, pero niega haberlo empujado. Eso ya no lo podemos comprobar: es su palabra. لَمْ أَدْفَعْهُ: no lo empujé.",
+        "tags": [
+          "comprehension",
+          "nafy-lam"
+        ],
+        "onFail": "Imad repite, llorando: «لَمْ أَدْفَعْهُ…».",
+        "clue": "darna",
+        "type": "choice",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "مَقْهى الحَيِّ",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "Rami te pasa una hoja en blanco: el informe lo firmarás tú.",
+      "gate": {
+        "kicker": "Informe",
+        "prompt": "Ordena la primera frase del informe.",
+        "answer": "كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ",
+        "hint": "Empieza por كانَ, luego quién y dónde.",
+        "explain": "«كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ»: Imad estaba en casa de su tío la noche de su muerte. Es lo que está demostrado; el empujón, no.",
+        "tags": [
+          "kana"
+        ],
+        "onFail": "Rami ordena: «كانَ عِمادٌ… في بَيْتِ عَمِّهِ… لَيْلَةَ مَوْتِهِ».",
+        "type": "order",
+        "next": "w",
+        "clue": "iitiraf",
+        "accept": [
+          "كانَ عِمادٌ لَيْلَةَ مَوْتِهِ في بَيْتِ عَمِّهِ"
+        ]
+      }
+    },
+    {
+      "id": "w",
+      "place": "مَقْهى الحَيِّ",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "gate": {
+        "type": "write",
+        "prompt": "Rami quiere tu conclusión sobre Imad en una frase o dos.",
+        "ideas": [
+          {
+            "es": "de quién hablas",
+            "any": [
+              "عماد"
+            ]
+          },
+          {
+            "es": "dónde estaba esa noche",
+            "any": [
+              "بيت",
+              "عند عمه"
+            ]
+          },
+          {
+            "es": "qué hizo después",
+            "any": [
+              "كذب",
+              "يكذب"
+            ]
+          }
+        ],
+        "answer": "كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ، لكِنَّهُ كَذَبَ.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "مَقْهى الحَيِّ",
+      "kind": "article",
+      "art": "maqha-hayy",
+      "intro": "Rami llevará el informe a sus antiguos compañeros esta misma tarde.",
+      "headline": {
+        "answer": "عِمادٌ كَذَبَ بِشَأْنِ لَيْلَةِ مَوْتِ عَمِّهِ",
+        "tiles": [
+          "عِمادٌ",
+          "كَذَبَ",
+          "بِشَأْنِ",
+          "لَيْلَةِ",
+          "مَوْتِ",
+          "عَمِّهِ"
+        ],
+        "accept": [
+          "كَذَبَ عِمادٌ بِشَأْنِ لَيْلَةِ مَوْتِ عَمِّهِ"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "كانَ عِمادٌ في بَيْتِ عَمِّهِ لَيْلَةَ مَوْتِهِ، وَكَذَبَ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "غَيَّرَ أَبو نَبيلٍ وَصِيَّتَهُ يَوْمَ مَوْتِهِ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "عِمادٌ يَحْتاجُ إِلى المالِ وَيَخافُ مِنْ رِجالٍ يُطالِبونَهُ.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "أُمُّ حَسَنٍ سَمِعَتْ رَجُلَيْنِ يَتَشاجَرانِ في بَيْتِهِ.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "عِمادٌ دَفَعَ عَمَّهُ عَلى الدَّرَجِ.",
+          "verified": false
+        }
+      ],
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "La policía reabre el caso. Imad pasa dos días en comisaría; la casa de Abu Nabil, con sus carretes de hilo, queda precintada hasta que el testamento se cumpla. En el bolsillo de Imad aparece un papel firmado con el membrete de una inmobiliaria del barrio: «Darna».",
+    "discreet": "Nadie sabe quién oyó la discusión. Umm Hasan te deja en la puerta una bolsa de maamoul, sin nota. Rami: «هٰذا هُوَ العَمَلُ… أَنْ تَحْمِيَ مَنْ يَتَكَلَّمُ».",
+    "indiscreet": "El informe nombraba a Umm Hasan. Esa noche alguien rompe la bombilla de su rellano. Al día siguiente se va a casa de su hija, en Zarqa, y no vuelve.",
+    "rumour": "Además, el informe afirmaba que Imad empujó a su tío. No estaba demostrado. Su abogado lo usa para desacreditar todo lo demás, y la acusación se viene abajo.",
+    "ifClue": {}
+  },
+  "rewards": {
+    "tutoiement": [
+      "rami"
+    ],
+    "unlocks": [],
+    "vocab": [
+      [
+        "دَرَجٌ",
+        "escalera"
+      ],
+      [
+        "مَيِّتٌ",
+        "muerto"
+      ],
+      [
+        "حادِثٌ",
+        "accidente"
+      ],
+      [
+        "وَصِيَّةٌ",
+        "testamento"
+      ],
+      [
+        "الكاتِبُ العَدْلُ",
+        "el notario"
+      ],
+      [
+        "ابْنُ أَخيهِ",
+        "su sobrino"
+      ],
+      [
+        "تَشاجَرَ",
+        "discutir, pelearse"
+      ],
+      [
+        "اِرْتَجَفَ",
+        "temblar"
+      ],
+      [
+        "كَذَبَ",
+        "mentir"
+      ],
+      [
+        "دَفَعَ",
+        "empujar; pagar"
+      ],
+      [
+        "هَرَبَ",
+        "huir"
+      ]
+    ]
+  },
+  "glossary": [
+    [
+      "الدرج",
+      "la escalera (دَرَج); también «el cajón» (دُرْج)",
+      "دَرَج"
+    ],
+    [
+      "الأخير",
+      "el último",
+      "أَخير"
+    ],
+    [
+      "ميتا",
+      "muerto",
+      "مَيِّت"
+    ],
+    [
+      "أسفل",
+      "la parte de abajo",
+      "أَسْفَل"
+    ],
+    [
+      "الفجر",
+      "el amanecer",
+      "فَجْر"
+    ],
+    [
+      "سقط",
+      "se cayó",
+      "سَقَطَ"
+    ],
+    [
+      "حادث",
+      "accidente",
+      "حادِث"
+    ],
+    [
+      "انتهى",
+      "se acabó",
+      "اِنْتَهى"
+    ],
+    [
+      "الأمر",
+      "el asunto",
+      "أَمْر"
+    ],
+    [
+      "الظلام",
+      "la oscuridad",
+      "ظَلام"
+    ],
+    [
+      "منتصف",
+      "mitad",
+      "مُنْتَصَف"
+    ],
+    [
+      "يتشاجران",
+      "discuten (los dos)",
+      "تَشاجَرَ"
+    ],
+    [
+      "تشاجرنا",
+      "discutimos",
+      "تَشاجَرَ"
+    ],
+    [
+      "تذكر",
+      "menciones",
+      "ذَكَرَ"
+    ],
+    [
+      "وصية",
+      "testamento",
+      "وَصِيَّة"
+    ],
+    [
+      "الوصية",
+      "el testamento",
+      "وَصِيَّة"
+    ],
+    [
+      "وصيته",
+      "su testamento",
+      "وَصِيَّة"
+    ],
+    [
+      "الكاتب العدل",
+      "el notario",
+      "الكاتِب العَدْل"
+    ],
+    [
+      "العدل",
+      "(notario)",
+      "عَدْل"
+    ],
+    [
+      "يترك",
+      "deja",
+      "تَرَكَ"
+    ],
+    [
+      "ترك",
+      "dejó",
+      "تَرَكَ"
+    ],
+    [
+      "تلغي",
+      "anula",
+      "أَلْغى"
+    ],
+    [
+      "كتبت",
+      "fue escrita",
+      "كَتَبَ"
+    ],
+    [
+      "طيبا",
+      "bueno",
+      "طَيِّب"
+    ],
+    [
+      "نائما",
+      "dormido",
+      "نائِم"
+    ],
+    [
+      "سجائر",
+      "cigarrillos",
+      "سيجارَة"
+    ],
+    [
+      "غاضبا",
+      "enfadado",
+      "غاضِب"
+    ],
+    [
+      "يداه",
+      "sus manos",
+      "يَد"
+    ],
+    [
+      "يدا",
+      "las manos de",
+      "يَد"
+    ],
+    [
+      "ترتجفان",
+      "tiemblan (las dos)",
+      "اِرْتَجَفَ"
+    ],
+    [
+      "صعد",
+      "subió",
+      "صَعِدَ"
+    ],
+    [
+      "نحو",
+      "hacia",
+      "نَحْوَ"
+    ],
+    [
+      "سيقتلونني",
+      "me matarán",
+      "قَتَلَ"
+    ],
+    [
+      "قادم",
+      "voy, vengo",
+      "قادِم"
+    ],
+    [
+      "أدين",
+      "debo (dinero)",
+      "دانَ"
+    ],
+    [
+      "كذب",
+      "mintió (كَذَبَ); mentira (كَذِب)",
+      "كَذَبَ"
+    ],
+    [
+      "أدفعه",
+      "(no) lo empujé",
+      "دَفَعَ"
+    ],
+    [
+      "دفع",
+      "empujó",
+      "دَفَعَ"
+    ],
+    [
+      "هربت",
+      "huí",
+      "هَرَبَ"
+    ],
+    [
+      "أقسم",
+      "lo juro",
+      "أَقْسَمَ"
+    ],
+    [
+      "موته",
+      "su muerte",
+      "مَوْت"
+    ],
+    [
+      "يطالبونه",
+      "le reclaman (dinero)",
+      "طالَبَ"
+    ],
+    [
+      "الشرطة",
+      "la policía",
+      "شُرْطَة"
+    ],
+    [
+      "شركة",
+      "empresa",
+      "شَرِكَة"
+    ],
+    [
+      "دارنا",
+      "Darna (nombre de una inmobiliaria: «nuestra casa»)",
+      "دارِنا"
+    ],
+    [
+      "وقعت",
+      "firmé / firmó ella (وَقَّعَ); se cayó (وَقَعَتْ)",
+      "وَقَّعَ"
+    ],
+    [
+      "ورقة",
+      "un papel",
+      "وَرَقَة"
+    ],
+    [
+      "صار",
+      "pasó a ser",
+      "صارَ"
+    ],
+    [
+      "أبيعه",
+      "la vendo",
+      "باعَ"
+    ],
+    [
+      "أخذت",
+      "cogí",
+      "أَخَذَ"
+    ],
+    [
+      "مالا",
+      "dinero",
+      "مال"
+    ],
+    [
+      "الحي",
+      "el barrio",
+      "حَيّ"
+    ],
+    [
+      "حي",
+      "barrio",
+      "حَيّ"
+    ],
+    [
+      "يخرج",
+      "salía",
+      "خَرَجَ"
+    ],
+    [
+      "أبدا",
+      "nunca",
+      "أَبَدًا"
+    ],
+    [
+      "ورائي",
+      "detrás de mí",
+      "وَراءَ"
+    ],
+    [
+      "بشأن",
+      "sobre, acerca de",
+      "شَأْن"
+    ],
+    [
+      "الضابط",
+      "el oficial",
+      "ضابِط"
+    ],
+    [
+      "المتقاعد",
+      "retirado",
+      "مُتَقاعِد"
+    ],
+    [
+      "بقليل",
+      "poco (después)",
+      "قَليل"
+    ]
   ]
- },
- "glossary": [
-  [
-   "الدرج",
-   "la escalera (دَرَج); también «el cajón» (دُرْج)",
-   "دَرَج"
-  ],
-  [
-   "الأخير",
-   "el último",
-   "أَخير"
-  ],
-  [
-   "ميتا",
-   "muerto",
-   "مَيِّت"
-  ],
-  [
-   "أسفل",
-   "la parte de abajo",
-   "أَسْفَل"
-  ],
-  [
-   "الفجر",
-   "el amanecer",
-   "فَجْر"
-  ],
-  [
-   "سقط",
-   "se cayó",
-   "سَقَطَ"
-  ],
-  [
-   "حادث",
-   "accidente",
-   "حادِث"
-  ],
-  [
-   "انتهى",
-   "se acabó",
-   "اِنْتَهى"
-  ],
-  [
-   "الأمر",
-   "el asunto",
-   "أَمْر"
-  ],
-  [
-   "الظلام",
-   "la oscuridad",
-   "ظَلام"
-  ],
-  [
-   "منتصف",
-   "mitad",
-   "مُنْتَصَف"
-  ],
-  [
-   "يتشاجران",
-   "discuten (los dos)",
-   "تَشاجَرَ"
-  ],
-  [
-   "تشاجرنا",
-   "discutimos",
-   "تَشاجَرَ"
-  ],
-  [
-   "تذكر",
-   "menciones",
-   "ذَكَرَ"
-  ],
-  [
-   "وصية",
-   "testamento",
-   "وَصِيَّة"
-  ],
-  [
-   "الوصية",
-   "el testamento",
-   "وَصِيَّة"
-  ],
-  [
-   "وصيته",
-   "su testamento",
-   "وَصِيَّة"
-  ],
-  [
-   "الكاتب العدل",
-   "el notario",
-   "الكاتِب العَدْل"
-  ],
-  [
-   "العدل",
-   "(notario)",
-   "عَدْل"
-  ],
-  [
-   "يترك",
-   "deja",
-   "تَرَكَ"
-  ],
-  [
-   "ترك",
-   "dejó",
-   "تَرَكَ"
-  ],
-  [
-   "تلغي",
-   "anula",
-   "أَلْغى"
-  ],
-  [
-   "كتبت",
-   "fue escrita",
-   "كَتَبَ"
-  ],
-  [
-   "طيبا",
-   "bueno",
-   "طَيِّب"
-  ],
-  [
-   "نائما",
-   "dormido",
-   "نائِم"
-  ],
-  [
-   "سجائر",
-   "cigarrillos",
-   "سيجارَة"
-  ],
-  [
-   "غاضبا",
-   "enfadado",
-   "غاضِب"
-  ],
-  [
-   "يداه",
-   "sus manos",
-   "يَد"
-  ],
-  [
-   "يدا",
-   "las manos de",
-   "يَد"
-  ],
-  [
-   "ترتجفان",
-   "tiemblan (las dos)",
-   "اِرْتَجَفَ"
-  ],
-  [
-   "صعد",
-   "subió",
-   "صَعِدَ"
-  ],
-  [
-   "نحو",
-   "hacia",
-   "نَحْوَ"
-  ],
-  [
-   "سيقتلونني",
-   "me matarán",
-   "قَتَلَ"
-  ],
-  [
-   "قادم",
-   "voy, vengo",
-   "قادِم"
-  ],
-  [
-   "أدين",
-   "debo (dinero)",
-   "دانَ"
-  ],
-  [
-   "كذب",
-   "mintió (كَذَبَ); mentira (كَذِب)",
-   "كَذَبَ"
-  ],
-  [
-   "أدفعه",
-   "(no) lo empujé",
-   "دَفَعَ"
-  ],
-  [
-   "دفع",
-   "empujó",
-   "دَفَعَ"
-  ],
-  [
-   "هربت",
-   "huí",
-   "هَرَبَ"
-  ],
-  [
-   "أقسم",
-   "lo juro",
-   "أَقْسَمَ"
-  ],
-  [
-   "موته",
-   "su muerte",
-   "مَوْت"
-  ],
-  [
-   "يطالبونه",
-   "le reclaman (dinero)",
-   "طالَبَ"
-  ],
-  [
-   "الشرطة",
-   "la policía",
-   "شُرْطَة"
-  ],
-  [
-   "شركة",
-   "empresa",
-   "شَرِكَة"
-  ],
-  [
-   "دارنا",
-   "Darna (nombre de una inmobiliaria: «nuestra casa»)",
-   "دارِنا"
-  ],
-  [
-   "وقعت",
-   "firmé / firmó ella (وَقَّعَ); se cayó (وَقَعَتْ)",
-   "وَقَّعَ"
-  ],
-  [
-   "ورقة",
-   "un papel",
-   "وَرَقَة"
-  ],
-  [
-   "صار",
-   "pasó a ser",
-   "صارَ"
-  ],
-  [
-   "أبيعه",
-   "la vendo",
-   "باعَ"
-  ],
-  [
-   "أخذت",
-   "cogí",
-   "أَخَذَ"
-  ],
-  [
-   "مالا",
-   "dinero",
-   "مال"
-  ],
-  [
-   "الحي",
-   "el barrio",
-   "حَيّ"
-  ],
-  [
-   "حي",
-   "barrio",
-   "حَيّ"
-  ],
-  [
-   "يخرج",
-   "salía",
-   "خَرَجَ"
-  ],
-  [
-   "أبدا",
-   "nunca",
-   "أَبَدًا"
-  ],
-  [
-   "ورائي",
-   "detrás de mí",
-   "وَراءَ"
-  ],
-  [
-   "بشأن",
-   "sobre, acerca de",
-   "شَأْن"
-  ],
-  [
-   "الضابط",
-   "el oficial",
-   "ضابِط"
-  ],
-  [
-   "المتقاعد",
-   "retirado",
-   "مُتَقاعِد"
-  ],
-  [
-   "بقليل",
-   "poco (después)",
-   "قَليل"
-  ]
- ]
 }

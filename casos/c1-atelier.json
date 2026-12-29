@@ -125,7 +125,8 @@
       },
       "place": "Agence Morel, quai de Serbie",
       "kind": "dialogue",
-      "intro": "La comisaria Bastide ha venido sola, sin uniforme. Deja el abrigo puesto, como quien no quiere quedarse.",
+      "intro": "La commissaire Bastide est venue seule, en civil. Elle garde son manteau, comme quelqu'un qui ne compte pas rester.",
+      "introEs": "La comisaria Bastide ha venido sola, sin uniforme. Deja el abrigo puesto, como quien no quiere quedarse.",
       "lines": [
         {
           "who": "bastide",
@@ -165,7 +166,8 @@
       "id": "s2",
       "place": "Atelier Vidal, rue Juiverie",
       "kind": "dialogue",
-      "intro": "Un taller renacentista con vigas a la vista. Prensas antiguas, frascos de tinta etiquetados a mano, olor a cola de conejo. Étienne Vidal, chaleco de lana y gafas de concha, te recibe con la amabilidad de un profesor ante alguien con futuro. Le has contado tu historia: una abuela fallecida, un testamento «incompleto», unos primos codiciosos.",
+      "intro": "Un atelier Renaissance aux poutres apparentes. Presses anciennes, flacons d'encre étiquetés à la main, odeur de colle de peau. Étienne Vidal, gilet de laine et lunettes d'écaille, t'accueille avec l'amabilité d'un professeur devant un élève prometteur. Tu lui as raconté ton histoire : une grand-mère décédée, un testament « incomplet », des cousins avides.",
+      "introEs": "Un taller renacentista con vigas a la vista. Prensas antiguas, frascos de tinta etiquetados a mano, olor a cola de conejo. Étienne Vidal, chaleco de lana y gafas de concha, te recibe con la amabilidad de un profesor ante alguien con futuro. Le has contado tu historia: una abuela fallecida, un testamento «incompleto», unos primos codiciosos.",
       "lines": [
         {
           "who": "vidal",
@@ -405,7 +407,8 @@
       "id": "s3",
       "place": "Atelier Vidal",
       "kind": "document",
-      "intro": "Antes de irte, Vidal escribe un presupuesto a pluma, en papel con membrete.",
+      "intro": "Avant ton départ, Vidal rédige un devis à la plume, sur papier à en-tête.",
+      "introEs": "Antes de irte, Vidal escribe un presupuesto a pluma, en papel con membrete.",
       "doc": {
         "type": "Devis — É. Vidal, expertise et restauration de documents anciens",
         "text": "Objet : restauration de mémoire familiale.\nReconstitution d'un document manuscrit d'après des exemples fournis par le client.\nVieillissement du support et de l'encre, conforme à l'époque.\nDélai : dix jours.\nMontant : 15 000 €, en espèces, moitié à la commande.\nAucune facture ne sera émise."
@@ -436,7 +439,8 @@
       "id": "s4",
       "place": "Chez toi, dans la nuit de lundi à mardi",
       "kind": "task",
-      "intro": "Medianoche. Un mensaje de voz de un número que no tienes guardado. Reconoces la voz a la segunda palabra.",
+      "intro": "Minuit. Un message vocal d'un numéro que tu n'as pas enregistré. Tu reconnais la voix au deuxième mot.",
+      "introEs": "Medianoche. Un mensaje de voz de un número que no tienes guardado. Reconoces la voz a la segunda palabra.",
       "voicemail": {
         "who": "vidal",
         "time": "Mardi, 0 h 02",
@@ -467,7 +471,8 @@
       },
       "place": "Atelier Vidal, rue Juiverie, 19 h 20",
       "kind": "dialogue",
-      "intro": "Le llevas tres cartas auténticas de la madre de Simone, que las ha prestado a regañadientes. Vidal las examina con lupa. Mientras busca papel en un cajón, ves dentro hojas y más hojas cubiertas de la misma firma, repetida cien veces: «L. Achard». Debajo, otra: «H. Dubreuil».",
+      "intro": "Tu lui apportes trois lettres authentiques de la mère de Simone, qui les a prêtées à contrecœur. Vidal les examine à la loupe. Pendant qu'il cherche du papier dans un tiroir, tu y aperçois des feuilles et des feuilles couvertes de la même signature, répétée cent fois : « L. Achard ». En dessous, une autre : « H. Dubreuil ».",
+      "introEs": "Le llevas tres cartas auténticas de la madre de Simone, que las ha prestado a regañadientes. Vidal las examina con lupa. Mientras busca papel en un cajón, ves dentro hojas y más hojas cubiertas de la misma firma, repetida cien veces: «L. Achard». Debajo, otra: «H. Dubreuil».",
       "lines": [
         {
           "who": "vidal",
@@ -519,7 +524,8 @@
       "id": "s6",
       "place": "Fondation Valmont, Confluence, 21 h",
       "kind": "document",
-      "intro": "Con lo que le has contado y el presupuesto, la comisaria Bastide ha abierto una investigación por falsedad, estafa y receptación en banda organizada, y el juez de las libertades ha autorizado intervenir el teléfono de Vidal. A las 20:52, desde su coche, delante de la fundación, Vidal llama a Claire Valmont. Desde una furgoneta, lees la transcripción en directo.",
+      "intro": "Avec ton récit et le devis, la commissaire Bastide a ouvert une enquête pour faux, escroquerie et recel en bande organisée, et le juge des libertés a autorisé la mise sur écoute de Vidal. À 20 h 52, depuis sa voiture, devant la fondation, Vidal appelle Claire Valmont. Dans une camionnette, tu lis la transcription en direct.",
+      "introEs": "Con lo que le has contado y el presupuesto, la comisaria Bastide ha abierto una investigación por falsedad, estafa y receptación en banda organizada, y el juez de las libertades ha autorizado intervenir el teléfono de Vidal. A las 20:52, desde su coche, delante de la fundación, Vidal llama a Claire Valmont. Desde una furgoneta, lees la transcripción en directo.",
       "doc": {
         "type": "Interception téléphonique, ligne d'É. Vidal, 20 h 52",
         "text": "VALMONT : Vous avez l'acte ?\nVIDAL : Je suis en bas. Acte de servitude, 1921, terrain de Gerland. Papier d'époque, encre vieillie. Les notaires n'y verront que du feu.\nVALMONT : Gardez-le. Vous le remettrez vous-même au notaire lundi ; je ne veux pas de ce papier ici.\nVALMONT : Et cette personne de l'agence, qui pose des questions partout ?\nVIDAL : Elle m'a commandé un testament. Les curieux finissent toujours par devenir des clients.\nVALMONT : Et la petite des Archives ? Vous m'aviez juré que personne ne poserait de questions.\nVIDAL : Elle n'en posera plus. Je n'aime pas que l'on revienne sur ce sujet, Claire."
@@ -550,7 +556,8 @@
       "id": "s7",
       "place": "Devant la Fondation Valmont, 21 h 40",
       "kind": "dialogue",
-      "intro": "Vidal sale del coche con la cartera bajo el brazo. Dos agentes le cortan el paso. Dentro de la cartera, el acta de 1921, todavía con olor a tinta. Te ve detrás de la comisaria y sonríe, sin sorpresa. Antes de que Bastide le notifique nada, te habla a ti.",
+      "intro": "Vidal sort de la voiture, sa serviette sous le bras. Deux agents lui barrent le passage. Dans la serviette, l'acte de 1921, qui sent encore l'encre. Il t'aperçoit derrière la commissaire et sourit, sans surprise. Avant que Bastide ne lui notifie quoi que ce soit, c'est à toi qu'il parle.",
+      "introEs": "Vidal sale del coche con la cartera bajo el brazo. Dos agentes le cortan el paso. Dentro de la cartera, el acta de 1921, todavía con olor a tinta. Te ve detrás de la comisaria y sonríe, sin sorpresa. Antes de que Bastide le notifique nada, te habla a ti.",
       "lines": [
         {
           "who": "vidal",
@@ -615,7 +622,8 @@
       },
       "place": "Agence Morel, 10 h",
       "kind": "task",
-      "intro": "Simone despeja la pizarra, que llevaba semanas llena de flechas, y dibuja cuatro casillas.",
+      "intro": "Simone dégage le tableau, couvert de flèches depuis des semaines, et dessine quatre cases.",
+      "introEs": "Simone despeja la pizarra, que llevaba semanas llena de flechas, y dibuja cuatro casillas.",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
@@ -671,7 +679,8 @@
       "id": "s8p",
       "place": "Agence Morel, 10 h 30",
       "kind": "task",
-      "intro": "Simone subraya la segunda casilla. «Vidal tombera. Mais Valmont dira qu'elle ne savait rien. Prouve le contraire».",
+      "intro": "Simone souligne la deuxième case. « Vidal tombera. Mais Valmont dira qu'elle ne savait rien. Prouve le contraire. »",
+      "introEs": "Simone subraya la segunda casilla. «Vidal tombera. Mais Valmont dira qu'elle ne savait rien. Prouve le contraire».",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -702,7 +711,8 @@
       "id": "s9",
       "place": "Agence Morel, 11 h",
       "kind": "task",
-      "intro": "En el informe hay que recoger lo que dijo Vidal al ser detenido. En estilo indirecto.",
+      "intro": "Le rapport doit reprendre ce que Vidal a dit au moment de son arrestation. Au discours indirect.",
+      "introEs": "En el informe hay que recoger lo que dijo Vidal al ser detenido. En estilo indirecto.",
       "doc": {
         "type": "Tes notes",
         "text": "Étienne Vidal : « Je suis parti à onze heures moins cinq. Elle était vivante. »"
@@ -713,12 +723,6 @@
         "prompt": "Pasa la frase de Vidal a estilo indirecto.",
         "sentence": "Étienne Vidal a affirmé qu'il ___ parti à onze heures moins cinq et que Camille était vivante.",
         "answer": "était",
-        "options": [
-          "était",
-          "est",
-          "serait",
-          "soit"
-        ],
         "tr": "Étienne Vidal afirmó que se había ido a las once menos cinco y que Camille estaba viva.",
         "hint": "El passé composé de la cita retrocede a pluscuamperfecto.",
         "explain": "«Je suis parti» → «il a affirmé qu'il était parti»: el auxiliar «être» pasa a imperfecto para formar el pluscuamperfecto. «Était vivante» se mantiene.",
@@ -735,7 +739,8 @@
       "id": "s10",
       "place": "Agence Morel, 11 h 30",
       "kind": "task",
-      "intro": "Empiezas el informe por la entradilla.",
+      "intro": "Tu commences le rapport par l'introduction.",
+      "introEs": "Empiezas el informe por la entradilla.",
       "gate": {
         "type": "order",
         "kicker": "Redacción",
@@ -753,15 +758,58 @@
           "connecteurs"
         ],
         "onFail": "Simone reordena las tiras: «L'arrestation, les faux, la nuit du 12 mars… et la limite de ce qu'il a dit».",
-        "next": "s11"
+        "next": "w"
       },
       "art": "agence"
+    },
+    {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Último párrafo del informe: qué hacía Vidal, para quién y qué admite.",
+        "ideas": [
+          {
+            "es": "a qué se dedicaba",
+            "any": [
+              "faux",
+              "faussaire",
+              "falsifi"
+            ]
+          },
+          {
+            "es": "para quién trabajaba",
+            "any": [
+              "Valmont",
+              "fondation"
+            ]
+          },
+          {
+            "es": "qué reconoce sobre Camille",
+            "any": [
+              "Camille&reconnaît",
+              "Camille&admet",
+              "Camille&avoue",
+              "Camille&avec"
+            ]
+          }
+        ],
+        "answer": "Vidal fabriquait des faux pour la Fondation Valmont. Bien qu'il nie avoir poussé Camille, il reconnaît avoir été avec elle le soir de sa mort.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s11"
+      }
     },
     {
       "id": "s11",
       "place": "Agence Morel, midi",
       "kind": "article",
-      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la comisaria, el juez y, probablemente, los abogados de Vidal y de Valmont.",
+      "intro": "Il manque la conclusion, et le choix de ce qu'on y met. Le rapport sera lu par la commissaire, par le juge et sans doute par les avocats de Vidal et de Valmont.",
+      "introEs": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la comisaria, el juez y, probablemente, los abogados de Vidal y de Valmont.",
       "headline": {
         "answer": "Le faussaire de la rue Juiverie pris en flagrant délit",
         "tiles": [

@@ -1,921 +1,973 @@
 {
- "id": "ar-d4-suwar",
- "lang": "ar",
- "level": "B2",
- "district": "shmeisani",
- "role": "detective",
- "title": "صور يوم الأربعاء",
- "premise": "Hiba, una mujer de buena familia de Shmeisani, recibe cada jueves un sobre sin firma: fotos de su marido con otra mujer y una petición de diez mil dinares. No quiere ir a la policía. Rami te pide que averigües quién está detrás.",
- "grammarTags": [
-  "kana-akhawat",
-  "inna",
-  "majhul",
-  "mawsul"
- ],
- "start": "s1",
- "compose": [
-  "s9"
- ],
- "helper": "Rami",
- "labels": {
-  "kicker": "تقرير لهبة",
-  "headline": "Conclusión del informe",
-  "facts": "¿Qué pones en el informe?",
-  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
-  "button": "Entregar el informe",
-  "done": "Entregado",
-  "published": "Tu informe"
- },
- "characters": {
-  "rami": {
-   "name": "رامي",
-   "role": "Inspector retirado",
-   "register": "tu",
-   "voice": {
-    "rate": 0.8,
-    "pitch": 0.8,
-    "voice": 1
-   }
+  "id": "ar-d4-suwar",
+  "lang": "ar",
+  "level": "B2",
+  "district": "shmeisani",
+  "role": "detective",
+  "title": "صور يوم الأربعاء",
+  "premise": "Hiba, una mujer de buena familia de Shmeisani, recibe cada jueves un sobre sin firma: fotos de su marido con otra mujer y una petición de diez mil dinares. No quiere ir a la policía. Rami te pide que averigües quién está detrás.",
+  "grammarTags": [
+    "kana-akhawat",
+    "inna",
+    "majhul",
+    "mawsul"
+  ],
+  "start": "s1",
+  "compose": [
+    "s9"
+  ],
+  "helper": "Rami",
+  "labels": {
+    "kicker": "تقرير لهبة",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué pones en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
   },
-  "hiba": {
-   "name": "هبة",
-   "role": "La clienta",
-   "register": "vous",
-   "voice": {
-    "rate": 0.85,
-    "pitch": 1.05,
-    "voice": 0
-   }
-  },
-  "tariq": {
-   "name": "باسل",
-   "role": "Recepcionista de noche",
-   "register": "tu",
-   "voice": {
-    "rate": 1.0,
-    "pitch": 1.0,
-    "voice": 1
-   }
-  },
-  "adel": {
-   "name": "عادل",
-   "role": "Exchófer del marido",
-   "register": "vous",
-   "voice": {
-    "rate": 0.9,
-    "pitch": 0.85,
-    "voice": 1
-   }
-  }
- },
- "clues": {
-  "ibtizaz": {
-   "fr": "صاحب الرسائل يطلب عشرة آلاف دينار، وإلا أرسل الصور إلى الصحف.",
-   "es": "El autor de las cartas pide diez mil dinares o enviará las fotos a la prensa."
-  },
-  "khamis": {
-   "fr": "تصل الرسائل كل خميس في ظرف أبيض.",
-   "es": "Las cartas llegan cada jueves en un sobre blanco."
-  },
-  "nafidha": {
-   "fr": "التقطت الصور يوم الأربعاء ليلا من نافذة عالية مقابل مقهى فندق النخيل.",
-   "es": "Las fotos se hicieron un miércoles por la noche desde una ventana alta frente al café del hotel Al Najil."
-  },
-  "ghurfa": {
-   "fr": "الغرفة ٥١٢ تطل على المقهى، ويحجزها كل أربعاء رجل اسمه الحقيقي عادل.",
-   "es": "La habitación 512 da al café; cada miércoles la reserva un hombre que en realidad se llama Adel."
-  },
-  "saiq": {
-   "fr": "عادل كان سائق زوج هبة، وطرد قبل ثلاثة أشهر لأنه سرق.",
-   "es": "Adel era el chófer del marido de Hiba y lo despidieron hace tres meses por robar."
-  },
-  "kamira": {
-   "fr": "ظل عادل واقفا أمام نافذة الغرفة ٥١٢ ساعتين، ومعه كاميرا موجهة إلى المقهى.",
-   "es": "Adel pasó dos horas de pie ante la ventana de la 512, con una cámara apuntando al café."
-  },
-  "tahdid": {
-   "fr": "عادل: «إذا ذهبتم إلى الشرطة، أرسلت الصور إلى الجميع.»",
-   "es": "Adel: «Si vais a la policía, mando las fotos a todo el mundo.»"
-  },
-  "jawazat": {
-   "fr": "عادل: طُردتُ لأنني فتحت حقيبة في سيارة زوج هبة، وفيها عشرات الجوازات.",
-   "es": "Adel: «Me despidieron por abrir una bolsa en el coche del marido de Hiba, llena de pasaportes ajenos»."
-  }
- },
- "scenes": [
-  {
-   "id": "s1",
-   "place": "مقهى الحي",
-   "kind": "dialogue",
-   "art": "maqha-hayy",
-   "intro": "Rami ha pedido dos cafés y no ha tocado el suyo.",
-   "lines": [
-    {
-     "who": "rami",
-     "fr": "اتصلت بي سيدة اسمها هبة. تصلها منذ شهر رسائل بلا توقيع، فيها صور لزوجها مع امرأة أخرى."
+  "characters": {
+    "rami": {
+      "name": "رامي",
+      "role": "Inspector retirado",
+      "register": "tu",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.8,
+        "voice": 1
+      }
     },
-    {
-     "who": "rami",
-     "fr": "صاحب الرسائل يطلب عشرة آلاف دينار، وإلا أرسل الصور إلى الصحف."
+    "hiba": {
+      "name": "هبة",
+      "role": "La clienta",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 1.05,
+        "voice": 0
+      }
     },
-    {
-     "who": "rami",
-     "fr": "لا تريد الشرطة. تريدنا نحن."
+    "tariq": {
+      "name": "باسل",
+      "role": "Recepcionista de noche",
+      "register": "tu",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "voice": 1
+      }
+    },
+    "adel": {
+      "name": "عادل",
+      "role": "Exchófer del marido",
+      "register": "vous",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.85,
+        "voice": 1
+      }
     }
-   ],
-   "gate": {
-    "prompt": "ماذا يطلب صاحب الرسائل؟",
-    "answer": "عشرة آلاف دينار",
-    "options": [
-     "عشرة آلاف دينار",
-     "أن تترك هبة زوجها",
-     "أن تبيع بيتها"
-    ],
-    "hint": "Escucha la segunda frase.",
-    "explain": "«عشرة آلاف دينار»: diez mil dinares. Con آلاف (plural de ألف) el nombre va en genitivo singular. وإلا: si no, de lo contrario.",
-    "tags": [
-     "comprehension",
-     "a3dad"
-    ],
-    "onFail": "Rami lo repite despacio: «عشرة… آلاف… دينار».",
-    "clue": "ibtizaz",
-    "type": "choice",
-    "next": "s2"
-   }
   },
-  {
-   "id": "s2",
-   "place": "بيت هبة · el salón",
-   "kind": "dialogue",
-   "art": "bayt-hiba",
-   "intro": "Hiba te recibe en un salón donde todo está en su sitio. No llora; fuma junto a la ventana.",
-   "lines": [
-    {
-     "who": "hiba",
-     "fr": "لا يهمني ما يفعله زوجي. ما يهمني هو ابني."
+  "clues": {
+    "ibtizaz": {
+      "fr": "صاحب الرسائل يطلب عشرة آلاف دينار، وإلا أرسل الصور إلى الصحف.",
+      "es": "El autor de las cartas pide diez mil dinares o enviará las fotos a la prensa."
     },
-    {
-     "who": "hiba",
-     "fr": "تصل الرسائل كل خميس، في ظرف أبيض، دائما في الصباح."
+    "khamis": {
+      "fr": "تصل الرسائل كل خميس في ظرف أبيض.",
+      "es": "Las cartas llegan cada jueves en un sobre blanco."
     },
-    {
-     "who": "hiba",
-     "fr": "زوجي لا يعرف شيئا عن الرسائل، ولا أريده أن يعرف."
+    "nafidha": {
+      "fr": "التقطت الصور يوم الأربعاء ليلا من نافذة عالية مقابل مقهى فندق النخيل.",
+      "es": "Las fotos se hicieron un miércoles por la noche desde una ventana alta frente al café del hotel Al Najil."
+    },
+    "ghurfa": {
+      "fr": "الغرفة ٥١٢ تطل على المقهى، ويحجزها كل أربعاء رجل اسمه الحقيقي عادل.",
+      "es": "La habitación 512 da al café; cada miércoles la reserva un hombre que en realidad se llama Adel."
+    },
+    "saiq": {
+      "fr": "عادل كان سائق زوج هبة، وطرد قبل ثلاثة أشهر لأنه سرق.",
+      "es": "Adel era el chófer del marido de Hiba y lo despidieron hace tres meses por robar."
+    },
+    "kamira": {
+      "fr": "ظل عادل واقفا أمام نافذة الغرفة ٥١٢ ساعتين، ومعه كاميرا موجهة إلى المقهى.",
+      "es": "Adel pasó dos horas de pie ante la ventana de la 512, con una cámara apuntando al café."
+    },
+    "tahdid": {
+      "fr": "عادل: «إذا ذهبتم إلى الشرطة، أرسلت الصور إلى الجميع.»",
+      "es": "Adel: «Si vais a la policía, mando las fotos a todo el mundo.»"
+    },
+    "jawazat": {
+      "fr": "عادل: طُردتُ لأنني فتحت حقيبة في سيارة زوج هبة، وفيها عشرات الجوازات.",
+      "es": "Adel: «Me despidieron por abrir una bolsa en el coche del marido de Hiba, llena de pasaportes ajenos»."
     }
-   ],
-   "gate": {
-    "prompt": "Completa tus notas.",
-    "sentence": "تقول هبة إنَّ ___ لا يعرف شيئا عن الرسائل.",
-    "answer": "زوجَها",
-    "options": [
-     "زوجَها",
-     "زوجُها",
-     "زوجِها",
-     "زوجٌ"
-    ],
-    "tr": "Hiba dice que su marido no sabe nada de las cartas.",
-    "hint": "Tras إِنَّ, el sujeto va en acusativo.",
-    "explain": "إِنَّ pone el sujeto en acusativo: زوجَها. El predicado (لا يعرف…) no cambia.",
-    "tags": [
-     "inna"
-    ],
-    "fiche": "ar-inna",
-    "onFail": "Hiba apaga el cigarrillo: «زوجي… لا يعرف».",
-    "clue": "khamis",
-    "type": "gap",
-    "next": "s3"
-   }
   },
-  {
-   "id": "s3",
-   "place": "بيت هبة · el salón",
-   "kind": "document",
-   "art": "bayt-hiba-v",
-   "intro": "Hiba deja sobre la mesa el último sobre y una de las fotos.",
-   "doc": {
-    "type": "الظرف والصورة",
-    "text": "على ظهر الظرف، مطبوع: «فندق النخيل — الشميساني»\nفي زاوية الصورة: ١١/٣ — ٢٢:١٥ (يوم أربعاء)\nالصورة ملتقطة من فوق، من نافذة عالية مقابل مقهى الفندق."
-   },
-   "gate": {
-    "prompt": "من أين التقطت الصورة؟",
-    "answer": "من نافذة عالية مقابل مقهى الفندق",
-    "options": [
-     "من نافذة عالية مقابل مقهى الفندق",
-     "من سيارة في الشارع",
-     "من داخل المقهى"
-    ],
-    "hint": "Lee la última línea.",
-    "explain": "«ملتقطة من فوق، من نافذة عالية»: tomada desde arriba. ملتقطة es participio pasivo de اِلْتَقَطَ (forma VIII). El sobre, además, es del propio hotel.",
-    "tags": [
-     "majhul"
-    ],
-    "onFail": "Rami gira la foto: «من فوق… من نافذة».",
-    "clue": "nafidha",
-    "type": "choice",
-    "next": "s4"
-   },
-   "search": {
-    "ratio": 0.8,
-    "spots": [
-     {
-      "id": "sura",
-      "x": 47,
-      "y": 64,
-      "w": 12,
-      "h": 7,
-      "word": [
-       "الصّورَةُ",
-       "la foto"
+  "scenes": [
+    {
+      "id": "s1",
+      "place": "مقهى الحي",
+      "kind": "dialogue",
+      "art": "maqha-hayy",
+      "intro": "طلب رامي فنجاني قهوة، ولم يلمس فنجانه.",
+      "introEs": "Rami ha pedido dos cafés y no ha tocado el suyo.",
+      "lines": [
+        {
+          "who": "rami",
+          "fr": "اتصلت بي سيدة اسمها هبة. تصلها منذ شهر رسائل بلا توقيع، فيها صور لزوجها مع امرأة أخرى."
+        },
+        {
+          "who": "rami",
+          "fr": "صاحب الرسائل يطلب عشرة آلاف دينار، وإلا أرسل الصور إلى الصحف."
+        },
+        {
+          "who": "rami",
+          "fr": "لا تريد الشرطة. تريدنا نحن."
+        }
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "صورَةٌ مِنْ فَوْقُ: رَجُلٌ وَامْرَأَةٌ في مَقْهًى. في الزّاوِيَةِ تاريخٌ وَساعَةٌ.",
-        "tr": "Una foto tomada desde arriba: un hombre y una mujer en un café. En la esquina, la fecha y la hora.",
-        "key": true
-       }
-      ]
-     },
-     {
-      "id": "zarf",
-      "x": 40,
-      "y": 59,
-      "w": 13,
-      "h": 7,
-      "word": [
-       "الظَّرْفُ",
-       "el sobre"
+      "gate": {
+        "prompt": "ماذا يطلب صاحب الرسائل؟",
+        "answer": "عشرة آلاف دينار",
+        "options": [
+          "عشرة آلاف دينار",
+          "أن تترك هبة زوجها",
+          "أن تبيع بيتها"
+        ],
+        "hint": "Escucha la segunda frase.",
+        "explain": "«عشرة آلاف دينار»: diez mil dinares. Con آلاف (plural de ألف) el nombre va en genitivo singular. وإلا: si no, de lo contrario.",
+        "tags": [
+          "comprehension",
+          "a3dad"
+        ],
+        "onFail": "Rami lo repite despacio: «عشرة… آلاف… دينار».",
+        "clue": "ibtizaz",
+        "type": "choice",
+        "next": "s2"
+      }
+    },
+    {
+      "id": "s2",
+      "place": "بيت هبة · el salón",
+      "kind": "dialogue",
+      "art": "bayt-hiba",
+      "intro": "تستقبلك هبة في صالون كل شيء فيه في مكانه. لا تبكي، بل تدخن قرب النافذة.",
+      "introEs": "Hiba te recibe en un salón donde todo está en su sitio. No llora; fuma junto a la ventana.",
+      "lines": [
+        {
+          "who": "hiba",
+          "fr": "لا يهمني ما يفعله زوجي. ما يهمني هو ابني."
+        },
+        {
+          "who": "hiba",
+          "fr": "تصل الرسائل كل خميس، في ظرف أبيض، دائما في الصباح."
+        },
+        {
+          "who": "hiba",
+          "fr": "زوجي لا يعرف شيئا عن الرسائل، ولا أريده أن يعرف."
+        }
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "ظَرْفٌ مَفْتوحٌ، بِلا اسْمٍ.",
-        "tr": "Un sobre abierto, sin nombre."
-       }
-      ]
-     },
-     {
-      "id": "minfada",
-      "x": 61,
-      "y": 63,
-      "w": 10,
-      "h": 8,
-      "word": [
-       "المِنْفَضَةُ",
-       "el cenicero"
+      "gate": {
+        "prompt": "Completa tus notas.",
+        "sentence": "تقول هبة إنَّ ___ لا يعرف شيئا عن الرسائل.",
+        "answer": "زوجَها",
+        "options": [
+          "زوجَها",
+          "زوجُها",
+          "زوجِها",
+          "زوجٌ"
+        ],
+        "tr": "Hiba dice que su marido no sabe nada de las cartas.",
+        "hint": "Tras إِنَّ, el sujeto va en acusativo.",
+        "explain": "إِنَّ pone el sujeto en acusativo: زوجَها. El predicado (لا يعرف…) no cambia.",
+        "tags": [
+          "inna"
+        ],
+        "fiche": "ar-inna",
+        "onFail": "Hiba apaga el cigarrillo: «زوجي… لا يعرف».",
+        "clue": "khamis",
+        "type": "gap",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "بيت هبة · el salón",
+      "kind": "document",
+      "art": "bayt-hiba-v",
+      "intro": "تضع هبة على الطاولة آخر ظرف وإحدى الصور.",
+      "introEs": "Hiba deja sobre la mesa el último sobre y una de las fotos.",
+      "doc": {
+        "type": "الظرف والصورة",
+        "text": "على ظهر الظرف، مطبوع: «فندق النخيل — الشميساني»\nفي زاوية الصورة: ١١/٣ — ٢٢:١٥ (يوم أربعاء)\nالصورة ملتقطة من فوق، من نافذة عالية مقابل مقهى الفندق."
+      },
+      "gate": {
+        "prompt": "من أين التقطت الصورة؟",
+        "answer": "من نافذة عالية مقابل مقهى الفندق",
+        "options": [
+          "من نافذة عالية مقابل مقهى الفندق",
+          "من سيارة في الشارع",
+          "من داخل المقهى"
+        ],
+        "hint": "Lee la última línea.",
+        "explain": "«ملتقطة من فوق، من نافذة عالية»: tomada desde arriba. ملتقطة es participio pasivo de اِلْتَقَطَ (forma VIII). El sobre, además, es del propio hotel.",
+        "tags": [
+          "majhul"
+        ],
+        "onFail": "Rami gira la foto: «من فوق… من نافذة».",
+        "clue": "nafidha",
+        "type": "choice",
+        "next": "s4"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "sura",
+            "x": 47,
+            "y": 64,
+            "w": 12,
+            "h": 7,
+            "word": [
+              "الصّورَةُ",
+              "la foto"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "صورَةٌ مِنْ فَوْقُ: رَجُلٌ وَامْرَأَةٌ في مَقْهًى. في الزّاوِيَةِ تاريخٌ وَساعَةٌ.",
+                "tr": "Una foto tomada desde arriba: un hombre y una mujer en un café. En la esquina, la fecha y la hora.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "zarf",
+            "x": 40,
+            "y": 59,
+            "w": 13,
+            "h": 7,
+            "word": [
+              "الظَّرْفُ",
+              "el sobre"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "ظَرْفٌ مَفْتوحٌ، بِلا اسْمٍ.",
+                "tr": "Un sobre abierto, sin nombre."
+              }
+            ]
+          },
+          {
+            "id": "minfada",
+            "x": 61,
+            "y": 63,
+            "w": 10,
+            "h": 8,
+            "word": [
+              "المِنْفَضَةُ",
+              "el cenicero"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "سيجارَةٌ ما زالَتْ مُشْتَعِلَةً.",
+                "tr": "Un cigarrillo todavía encendido."
+              }
+            ]
+          },
+          {
+            "id": "maktaba",
+            "x": 5,
+            "y": 9,
+            "w": 30,
+            "h": 50,
+            "word": [
+              "المَكْتَبَةُ",
+              "la estantería"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "كُتُبٌ مُرَتَّبَةٌ بِعِنايَةٍ.",
+                "tr": "Libros ordenados con cuidado."
+              }
+            ]
+          },
+          {
+            "id": "hatif",
+            "x": 37,
+            "y": 42,
+            "w": 9,
+            "h": 7,
+            "word": [
+              "الهاتِفُ",
+              "el teléfono"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "هاتِفٌ قَديمٌ.",
+                "tr": "Un teléfono antiguo."
+              }
+            ]
+          },
+          {
+            "id": "nafidha",
+            "x": 56,
+            "y": 4,
+            "w": 44,
+            "h": 44,
+            "word": [
+              "النّافِذَةُ",
+              "la ventana"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "النّافِذَةُ تُطِلُّ عَلى عَمّانَ.",
+                "tr": "La ventana da a Amán."
+              }
+            ]
+          },
+          {
+            "id": "nabta",
+            "x": 81,
+            "y": 38,
+            "w": 19,
+            "h": 33,
+            "word": [
+              "النَّبْتَةُ",
+              "la planta"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "نَبْتَةٌ كَبيرَةٌ.",
+                "tr": "Una planta grande."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "place": "فندق النخيل · la recepción",
+      "kind": "dialogue",
+      "art": "nakhil",
+      "intro": "منتصف الليل في فندق النخيل. يتردد باسل، موظف الاستقبال الليلي، قبل أن يفتح السجل.",
+      "introEs": "Medianoche en el hotel Al Najil. Basel, el recepcionista de noche, se lo piensa antes de abrir el registro.",
+      "lines": [
+        {
+          "who": "tariq",
+          "fr": "الغرفة ٥١٢ تطل على المقهى مباشرة."
+        },
+        {
+          "who": "tariq",
+          "fr": "يحجزها الرجل نفسه كل أربعاء منذ شهرين. يدفع نقدا، ويطلب ألا يزعجه أحد."
+        }
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "سيجارَةٌ ما زالَتْ مُشْتَعِلَةً.",
-        "tr": "Un cigarrillo todavía encendido."
-       }
-      ]
-     },
-     {
-      "id": "maktaba",
-      "x": 5,
-      "y": 9,
-      "w": 30,
-      "h": 50,
-      "word": [
-       "المَكْتَبَةُ",
-       "la estantería"
+      "gate": {
+        "prompt": "Pregúntale a nombre de quién reserva la habitación.",
+        "tiles": [
+          "بأي",
+          "اسم",
+          "يحجز",
+          "الغرفة",
+          "؟",
+          "متى",
+          "لماذا"
+        ],
+        "answer": "بأي اسم يحجز الغرفة؟",
+        "accept": [],
+        "reply": {
+          "who": "tariq",
+          "fr": "باسم وليد سالم. لا يعطينا هويته، ويترك لي عشرة دنانير كل مرة. لكن… رأيت بطاقته مرة حين سقطت محفظته. اسمه الحقيقي عادل."
+        },
+        "wrong": [
+          {
+            "match": "متى يحجز الغرفة؟",
+            "fr": "قلت لك: كل أربعاء."
+          }
+        ],
+        "confused": "عفوا؟",
+        "hint": "«¿Con qué nombre…?»: بأي اسم.",
+        "explain": "«بأي اسم يحجز الغرفة؟»: ¿a nombre de quién reserva? بِـ + أيّ + nombre en genitivo.",
+        "tags": [
+          "asila"
+        ],
+        "onFail": "Basel baja la voz: «وليد سالم… لكن اسمه عادل.»",
+        "clue": "ghurfa",
+        "type": "ask",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "بيت هبة",
+      "kind": "dialogue",
+      "art": "telephone",
+      "intro": "مكالمة مع هبة. تسمع الاسم، ثم يأتي صمت طويل.",
+      "introEs": "Llamas a Hiba y le dices el nombre. Hay un silencio largo.",
+      "lines": [
+        {
+          "who": "hiba",
+          "fr": "عادل؟ كان سائق زوجي ثماني سنوات."
+        },
+        {
+          "who": "hiba",
+          "fr": "طرده زوجي قبل ثلاثة أشهر لأنه سرق من السيارة. أصبح يكرهنا كلنا."
+        }
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "كُتُبٌ مُرَتَّبَةٌ بِعِنايَةٍ.",
-        "tr": "Libros ordenados con cuidado."
-       }
-      ]
-     },
-     {
-      "id": "hatif",
-      "x": 37,
-      "y": 42,
-      "w": 9,
-      "h": 7,
-      "word": [
-       "الهاتِفُ",
-       "el teléfono"
+      "gate": {
+        "prompt": "لماذا طُرد عادل؟",
+        "answer": "لأنه سرق من السيارة",
+        "options": [
+          "لأنه سرق من السيارة",
+          "لأنه تأخر كثيرا",
+          "لأنه كان مريضا"
+        ],
+        "hint": "«…لأنه سرق».",
+        "explain": "Lo despidieron por robar del coche. طُرِدَ es pasiva de طَرَدَ. Y أصبح يكرهنا: «ha acabado odiándonos», أَصْبَحَ + presente.",
+        "tags": [
+          "majhul",
+          "kana-akhawat"
+        ],
+        "onFail": "Hiba: «سرق… من السيارة.»",
+        "clue": "saiq",
+        "type": "choice",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "فندق النخيل · السطح المقابل",
+      "kind": "dialogue",
+      "art": "nakhil-mamarr",
+      "intro": "الأربعاء التالي، الساعة العاشرة. من السطح المقابل يمكن رؤية نافذة الغرفة ٥١٢: هناك رجل قرب النافذة.",
+      "introEs": "El miércoles siguiente, a las diez, Rami y tú vigiláis desde la azotea de enfrente: junto a la ventana de la 512 hay un hombre.",
+      "lines": [
+        {
+          "who": "rami",
+          "fr": "لم يتحرك منذ ساعتين."
+        },
+        {
+          "who": "rami",
+          "fr": "معه كاميرا بعدسة طويلة، موجهة إلى المقهى."
+        }
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "هاتِفٌ قَديمٌ.",
-        "tr": "Un teléfono antiguo."
-       }
-      ]
-     },
-     {
-      "id": "nafidha",
-      "x": 56,
-      "y": 4,
-      "w": 44,
-      "h": 44,
-      "word": [
-       "النّافِذَةُ",
-       "la ventana"
+      "gate": {
+        "prompt": "Completa tus notas.",
+        "sentence": "ظل عادل ___ أمام النافذة ساعتين.",
+        "answer": "واقفًا",
+        "options": [
+          "واقفًا",
+          "واقفٌ",
+          "الواقفُ",
+          "واقفةً"
+        ],
+        "tr": "Adel se quedó de pie ante la ventana dos horas.",
+        "hint": "ظَلَّ es hermana de كانَ.",
+        "explain": "ظَلَّ pone el atributo en acusativo e indefinido: واقفًا, en masculino como عادل.",
+        "tags": [
+          "kana-akhawat"
+        ],
+        "fiche": "ar-kana-hermanas",
+        "onFail": "Rami susurra: «واقفًا… لم يتحرك.»",
+        "clue": "kamira",
+        "type": "gap",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "فندق النخيل · السطح المقابل",
+      "kind": "task",
+      "art": "nakhil-mamarr",
+      "intro": "يقول رامي: «قبل أن نعبر الشارع ونطرق ذلك الباب، أي أدلة تثبت أنه هو؟»",
+      "introEs": "Rami: «Antes de cruzar y llamar a esa puerta, dime qué pistas demuestran que es él.»",
+      "gate": {
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "عادل هو الذي يبتز هبة.",
+        "answer": [
+          "nafidha",
+          "kamira"
+        ],
+        "options": [
+          "ibtizaz",
+          "saiq",
+          "nafidha",
+          "kamira"
+        ],
+        "hint": "Desde dónde se hicieron las fotos, y quién está en ese sitio con una cámara.",
+        "explain": "Las fotos se hicieron desde una ventana alta frente al café, y Adel pasa los miércoles ante la ventana de la 512 con una cámara apuntando al café. Que le despidieran explica el porqué, pero no demuestra nada.",
+        "onFail": "Rami: «¿Desde dónde se hicieron las fotos? ¿Y quién está allí ahora?»",
+        "tags": [
+          "deduction"
+        ],
+        "type": "proof",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "فندق النخيل · habitación 512",
+      "kind": "dialogue",
+      "art": "ghurfa",
+      "intro": "لا يحاول عادل الهرب. يجلس على السرير والكاميرا على ركبتيه.",
+      "introEs": "Adel no intenta huir. Se sienta en la cama, con la cámara en las rodillas.",
+      "lines": [
+        {
+          "who": "adel",
+          "fr": "نعم، أنا. زوجها رجل كذاب، وطردني بلا حق."
+        },
+        {
+          "who": "adel",
+          "fr": "طردني لأنني فتحت حقيبة في صندوق سيارته. كان فيها جوازات سفر، عشرات، وليست جوازاته."
+        },
+        {
+          "who": "adel",
+          "fr": "لم أرد أن أوذي أحدا. كنت أريد مالي فقط."
+        },
+        {
+          "who": "adel",
+          "fr": "وإذا ذهبتم إلى الشرطة، أرسلت الصور إلى الجميع."
+        }
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "النّافِذَةُ تُطِلُّ عَلى عَمّانَ.",
-        "tr": "La ventana da a Amán."
-       }
-      ]
-     },
-     {
-      "id": "nabta",
-      "x": 81,
-      "y": 38,
-      "w": 19,
-      "h": 33,
-      "word": [
-       "النَّبْتَةُ",
-       "la planta"
+      "gate": {
+        "prompt": "بماذا يهدد عادل؟",
+        "answer": "بأن يرسل الصور إلى الجميع",
+        "options": [
+          "بأن يرسل الصور إلى الجميع",
+          "بأن يؤذي ابن هبة",
+          "بأن يسافر إلى الخليج"
+        ],
+        "hint": "Escucha la última frase.",
+        "explain": "إذا + pasado, y la respuesta también en pasado (أرسلتُ): «si vais a la policía, mando las fotos a todo el mundo». El pasado en las dos partes es normal en las condicionales con إذا.",
+        "tags": [
+          "shart"
+        ],
+        "onFail": "Adel lo repite, sin mirarte: «أرسلت الصور إلى الجميع.»",
+        "clue": "tahdid",
+        "type": "choice",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "مقهى الحي",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "في المقهى من جديد. هذه المرة، كتابة التقرير عليك.",
+      "introEs": "De vuelta en el café, Rami te deja escribir el informe.",
+      "gate": {
+        "kicker": "Informe",
+        "prompt": "Ordena la primera frase del informe.",
+        "answer": "عادل هو الذي يرسل الرسائل إلى هبة",
+        "hint": "Quién, هو الذي, y qué hace.",
+        "explain": "«عادل هو الذي يرسل الرسائل»: Adel es quien envía las cartas. هو الذي subraya la identidad: él y no otro.",
+        "tags": [
+          "mawsul"
+        ],
+        "onFail": "Rami: «عادل… هو الذي… يرسل الرسائل… إلى هبة».",
+        "type": "order",
+        "next": "w",
+        "clue": "jawazat"
+      }
+    },
+    {
+      "id": "w",
+      "place": "مقهى الحي",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "gate": {
+        "type": "write",
+        "prompt": "Explica a Hiba quién la chantajeaba y desde dónde.",
+        "ideas": [
+          {
+            "es": "quién era",
+            "any": [
+              "عادل",
+              "سائق"
+            ]
+          },
+          {
+            "es": "qué hacía",
+            "any": [
+              "صور",
+              "رسائل",
+              "رسالة",
+              "ابتز"
+            ]
+          },
+          {
+            "es": "desde dónde",
+            "any": [
+              "فندق",
+              "غرف",
+              "512"
+            ]
+          }
+        ],
+        "answer": "عادل، السائق السابق، هو الذي يرسل الرسائل. كان يلتقط الصور من غرفة في الفندق كل أربعاء.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "مقهى الحي",
+      "kind": "article",
+      "art": "maqha-hayy",
+      "intro": "سيحمل رامي التقرير إلى زميل قديم يعرف كيف يحفظ السر.",
+      "introEs": "Rami llevará el informe a un antiguo compañero que sabrá ser discreto.",
+      "headline": {
+        "answer": "السائق السابق وراء رسائل الابتزاز",
+        "accept": [],
+        "tiles": [
+          "السائق",
+          "السابق",
+          "وراء",
+          "رسائل",
+          "الابتزاز"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "عادل، السائق السابق، هو الذي يرسل الرسائل.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "التقطت الصور من الغرفة ٥١٢ التي يحجزها عادل كل أربعاء باسم مستعار.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "قالت هبة إن عادل طُرد قبل ثلاثة أشهر لأنه سرق.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "زوج هبة يلتقي امرأة أخرى في الفندق كل أربعاء.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "زوج هبة دفع لعادل ليبتز زوجته.",
+          "verified": false
+        }
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "نَبْتَةٌ كَبيرَةٌ.",
-        "tr": "Una planta grande."
-       }
+      "next": "end"
+    }
+  ],
+  "ending": {
+    "base": "Detienen a Adel el jueves al amanecer, en el portal de Hiba, con un sobre blanco en la mano. Las fotos aparecen en una tarjeta de memoria en su chaqueta. En la tarjeta hay además otras fotos que nadie esperaba: el maletero abierto de un coche, lleno de pasaportes ajenos.",
+    "discreet": "Las fotos no salen de la comisaría. Hiba te manda un mensaje de una sola línea: «شكرا. الباقي شأني» (gracias; lo demás es asunto mío).",
+    "indiscreet": "El informe hablaba de los miércoles del marido. Un agente se lo cuenta a un periodista, y la historia aparece en una web de cotilleos. Hiba no vuelve a contestar a Rami.",
+    "rumour": "Además, el informe acusaba al marido de haber pagado a Adel. No era verdad. El abogado de Adel lo usa en el juicio, y la acusación pierde fuerza.",
+    "ifClue": {}
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "ابتزاز / يبتز",
+        "chantaje / chantajear"
+      ],
+      [
+        "ظرف",
+        "sobre"
+      ],
+      [
+        "توقيع",
+        "firma"
+      ],
+      [
+        "ملتقطة",
+        "tomada (una foto)"
+      ],
+      [
+        "تطل على",
+        "da a, tiene vistas a"
+      ],
+      [
+        "يحجز",
+        "reserva"
+      ],
+      [
+        "محفظة",
+        "cartera"
+      ],
+      [
+        "طرد",
+        "despedir"
+      ],
+      [
+        "عدسة",
+        "objetivo, lente"
+      ],
+      [
+        "هدد / تهديد",
+        "amenazar / amenaza"
       ]
-     }
     ]
-   }
   },
-  {
-   "id": "s4",
-   "place": "فندق النخيل · la recepción",
-   "kind": "dialogue",
-   "art": "nakhil",
-   "intro": "Medianoche en el hotel Al Najil. Basel, el recepcionista de noche, se lo piensa antes de abrir el registro.",
-   "lines": [
-    {
-     "who": "tariq",
-     "fr": "الغرفة ٥١٢ تطل على المقهى مباشرة."
-    },
-    {
-     "who": "tariq",
-     "fr": "يحجزها الرجل نفسه كل أربعاء منذ شهرين. يدفع نقدا، ويطلب ألا يزعجه أحد."
-    }
-   ],
-   "gate": {
-    "prompt": "Pregúntale a nombre de quién reserva la habitación.",
-    "tiles": [
-     "بأي",
-     "اسم",
-     "يحجز",
-     "الغرفة",
-     "؟",
-     "متى",
-     "لماذا"
+  "glossary": [
+    [
+      "صور",
+      "fotos",
+      "صورَة"
     ],
-    "answer": "بأي اسم يحجز الغرفة؟",
-    "accept": [],
-    "reply": {
-     "who": "tariq",
-     "fr": "باسم وليد سالم. لا يعطينا هويته، ويترك لي عشرة دنانير كل مرة. لكن… رأيت بطاقته مرة حين سقطت محفظته. اسمه الحقيقي عادل."
-    },
-    "wrong": [
-     {
-      "match": "متى يحجز الغرفة؟",
-      "fr": "قلت لك: كل أربعاء."
-     }
+    [
+      "الصور",
+      "las fotos",
+      "صورَة"
     ],
-    "confused": "عفوا؟",
-    "hint": "«¿Con qué nombre…?»: بأي اسم.",
-    "explain": "«بأي اسم يحجز الغرفة؟»: ¿a nombre de quién reserva? بِـ + أيّ + nombre en genitivo.",
-    "tags": [
-     "asila"
+    [
+      "الأربعاء",
+      "el miércoles",
+      "الأَرْبِعاء"
     ],
-    "onFail": "Basel baja la voz: «وليد سالم… لكن اسمه عادل.»",
-    "clue": "ghurfa",
-    "type": "ask",
-    "next": "s5"
-   }
-  },
-  {
-   "id": "s5",
-   "place": "بيت هبة",
-   "kind": "dialogue",
-   "art": "telephone",
-   "intro": "Llamas a Hiba y le dices el nombre. Hay un silencio largo.",
-   "lines": [
-    {
-     "who": "hiba",
-     "fr": "عادل؟ كان سائق زوجي ثماني سنوات."
-    },
-    {
-     "who": "hiba",
-     "fr": "طرده زوجي قبل ثلاثة أشهر لأنه سرق من السيارة. أصبح يكرهنا كلنا."
-    }
-   ],
-   "gate": {
-    "prompt": "لماذا طُرد عادل؟",
-    "answer": "لأنه سرق من السيارة",
-    "options": [
-     "لأنه سرق من السيارة",
-     "لأنه تأخر كثيرا",
-     "لأنه كان مريضا"
+    [
+      "أربعاء",
+      "miércoles",
+      "الأَرْبِعاء"
     ],
-    "hint": "«…لأنه سرق».",
-    "explain": "Lo despidieron por robar del coche. طُرِدَ es pasiva de طَرَدَ. Y أصبح يكرهنا: «ha acabado odiándonos», أَصْبَحَ + presente.",
-    "tags": [
-     "majhul",
-     "kana-akhawat"
+    [
+      "توقيع",
+      "firma",
+      "تَوْقيع"
     ],
-    "onFail": "Hiba: «سرق… من السيارة.»",
-    "clue": "saiq",
-    "type": "choice",
-    "next": "s6"
-   }
-  },
-  {
-   "id": "s6",
-   "place": "فندق النخيل · السطح المقابل",
-   "kind": "dialogue",
-   "art": "nakhil-mamarr",
-   "intro": "El miércoles siguiente, a las diez, Rami y tú vigiláis desde la azotea de enfrente: junto a la ventana de la 512 hay un hombre.",
-   "lines": [
-    {
-     "who": "rami",
-     "fr": "لم يتحرك منذ ساعتين."
-    },
-    {
-     "who": "rami",
-     "fr": "معه كاميرا بعدسة طويلة، موجهة إلى المقهى."
-    }
-   ],
-   "gate": {
-    "prompt": "Completa tus notas.",
-    "sentence": "ظل عادل ___ أمام النافذة ساعتين.",
-    "answer": "واقفًا",
-    "options": [
-     "واقفًا",
-     "واقفٌ",
-     "الواقفُ",
-     "واقفةً"
+    [
+      "وإلا",
+      "si no, de lo contrario",
+      "وَإِلّا"
     ],
-    "tr": "Adel se quedó de pie ante la ventana dos horas.",
-    "hint": "ظَلَّ es hermana de كانَ.",
-    "explain": "ظَلَّ pone el atributo en acusativo e indefinido: واقفًا, en masculino como عادل.",
-    "tags": [
-     "kana-akhawat"
+    [
+      "الصحف",
+      "los periódicos",
+      "صَحيفَة"
     ],
-    "fiche": "ar-kana-hermanas",
-    "onFail": "Rami susurra: «واقفًا… لم يتحرك.»",
-    "clue": "kamira",
-    "type": "gap",
-    "next": "s7"
-   }
-  },
-  {
-   "id": "s7",
-   "place": "فندق النخيل · السطح المقابل",
-   "kind": "task",
-   "art": "nakhil-mamarr",
-   "intro": "Rami: «Antes de cruzar y llamar a esa puerta, dime qué pistas demuestran que es él.»",
-   "gate": {
-    "prompt": "¿Qué pistas lo demuestran?",
-    "claim": "عادل هو الذي يبتز هبة.",
-    "answer": [
-     "nafidha",
-     "kamira"
+    [
+      "يهمني",
+      "me importa",
+      "هَمَّ"
     ],
-    "options": [
-     "ibtizaz",
-     "saiq",
-     "nafidha",
-     "kamira"
+    [
+      "ظرف",
+      "sobre",
+      "ظَرْف"
     ],
-    "hint": "Desde dónde se hicieron las fotos, y quién está en ese sitio con una cámara.",
-    "explain": "Las fotos se hicieron desde una ventana alta frente al café, y Adel pasa los miércoles ante la ventana de la 512 con una cámara apuntando al café. Que le despidieran explica el porqué, pero no demuestra nada.",
-    "onFail": "Rami: «¿Desde dónde se hicieron las fotos? ¿Y quién está allí ahora?»",
-    "tags": [
-     "deduction"
+    [
+      "الظرف",
+      "el sobre",
+      "ظَرْف"
     ],
-    "type": "proof",
-    "next": "s8"
-   }
-  },
-  {
-   "id": "s8",
-   "place": "فندق النخيل · habitación 512",
-   "kind": "dialogue",
-   "art": "ghurfa",
-   "intro": "Adel no intenta huir. Se sienta en la cama, con la cámara en las rodillas.",
-   "lines": [
-    {
-     "who": "adel",
-     "fr": "نعم، أنا. زوجها رجل كذاب، وطردني بلا حق."
-    },
-    {
-     "who": "adel",
-     "fr": "طردني لأنني فتحت حقيبة في صندوق سيارته. كان فيها جوازات سفر، عشرات، وليست جوازاته."
-    },
-    {
-     "who": "adel",
-     "fr": "لم أرد أن أوذي أحدا. كنت أريد مالي فقط."
-    },
-    {
-     "who": "adel",
-     "fr": "وإذا ذهبتم إلى الشرطة، أرسلت الصور إلى الجميع."
-    }
-   ],
-   "gate": {
-    "prompt": "بماذا يهدد عادل؟",
-    "answer": "بأن يرسل الصور إلى الجميع",
-    "options": [
-     "بأن يرسل الصور إلى الجميع",
-     "بأن يؤذي ابن هبة",
-     "بأن يسافر إلى الخليج"
+    [
+      "مطبوع",
+      "impreso",
+      "مَطْبوع"
     ],
-    "hint": "Escucha la última frase.",
-    "explain": "إذا + pasado, y la respuesta también en pasado (أرسلتُ): «si vais a la policía, mando las fotos a todo el mundo». El pasado en las dos partes es normal en las condicionales con إذا.",
-    "tags": [
-     "shart"
+    [
+      "النخيل",
+      "las palmeras",
+      "نَخْل"
     ],
-    "onFail": "Adel lo repite, sin mirarte: «أرسلت الصور إلى الجميع.»",
-    "clue": "tahdid",
-    "type": "choice",
-    "next": "s9"
-   }
-  },
-  {
-   "id": "s9",
-   "place": "مقهى الحي",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "De vuelta en el café, Rami te deja escribir el informe.",
-   "gate": {
-    "kicker": "Informe",
-    "prompt": "Ordena la primera frase del informe.",
-    "answer": "عادل هو الذي يرسل الرسائل إلى هبة",
-    "hint": "Quién, هو الذي, y qué hace.",
-    "explain": "«عادل هو الذي يرسل الرسائل»: Adel es quien envía las cartas. هو الذي subraya la identidad: él y no otro.",
-    "tags": [
-     "mawsul"
+    [
+      "زاوية",
+      "esquina",
+      "زاوِيَة"
     ],
-    "onFail": "Rami: «عادل… هو الذي… يرسل الرسائل… إلى هبة».",
-    "type": "order",
-    "next": "s10",
-    "clue": "jawazat"
-   }
-  },
-  {
-   "id": "s10",
-   "place": "مقهى الحي",
-   "kind": "article",
-   "art": "maqha-hayy",
-   "intro": "Rami llevará el informe a un antiguo compañero que sabrá ser discreto.",
-   "headline": {
-    "answer": "السائق السابق وراء رسائل الابتزاز",
-    "accept": [],
-    "tiles": [
-     "السائق",
-     "السابق",
-     "وراء",
-     "رسائل",
-     "الابتزاز"
+    [
+      "ملتقطة",
+      "tomada",
+      "اِلْتَقَطَ"
+    ],
+    [
+      "التقطت",
+      "fue tomada",
+      "اِلْتَقَطَ"
+    ],
+    [
+      "مقابل",
+      "frente a; a cambio de",
+      "مُقابِل"
+    ],
+    [
+      "تطل",
+      "da a",
+      "أَطَلَّ"
+    ],
+    [
+      "مباشرة",
+      "directamente",
+      "مُباشَرَة"
+    ],
+    [
+      "يحجزها",
+      "la reserva",
+      "حَجَزَ"
+    ],
+    [
+      "يحجز",
+      "reserva",
+      "حَجَزَ"
+    ],
+    [
+      "يزعجه",
+      "le moleste",
+      "أَزْعَجَ"
+    ],
+    [
+      "بطاقته",
+      "su carné",
+      "بِطاقَة"
+    ],
+    [
+      "محفظته",
+      "su cartera",
+      "مِحْفَظَة"
+    ],
+    [
+      "سائق",
+      "chófer",
+      "سائِق"
+    ],
+    [
+      "طرده",
+      "lo despidió",
+      "طَرَدَ"
+    ],
+    [
+      "طرد",
+      "fue despedido",
+      "طَرَدَ"
+    ],
+    [
+      "يكرهنا",
+      "nos odia",
+      "كَرِهَ"
+    ],
+    [
+      "يتحرك",
+      "se mueve",
+      "تَحَرَّكَ"
+    ],
+    [
+      "بعدسة",
+      "con un objetivo",
+      "عَدَسَة"
+    ],
+    [
+      "موجهة",
+      "apuntando",
+      "وَجَّهَ"
+    ],
+    [
+      "واقفا",
+      "de pie",
+      "واقِف"
+    ],
+    [
+      "يبتز",
+      "chantajea",
+      "اِبْتَزَّ"
+    ],
+    [
+      "الابتزاز",
+      "el chantaje",
+      "اِبْتِزاز"
+    ],
+    [
+      "كذاب",
+      "mentiroso",
+      "كَذّاب"
+    ],
+    [
+      "أوذي",
+      "hacer daño",
+      "آذى"
+    ],
+    [
+      "يهدد",
+      "amenaza",
+      "هَدَّدَ"
+    ],
+    [
+      "السابق",
+      "el antiguo, ex",
+      "سابِق"
+    ],
+    [
+      "وراء",
+      "detrás de",
+      "وَراءَ"
+    ],
+    [
+      "مزور",
+      "falso",
+      "مُزَوَّر"
+    ],
+    [
+      "نقدا",
+      "en efectivo",
+      "نَقْدًا"
+    ],
+    [
+      "بلا حق",
+      "sin motivo, injustamente",
+      "حَقّ"
+    ],
+    [
+      "مستعار",
+      "falso (nombre), alias",
+      "مُسْتَعار"
+    ],
+    [
+      "هويته",
+      "su documento de identidad",
+      "هُوِيَّة"
+    ],
+    [
+      "دنانير",
+      "dinares",
+      "دينار"
+    ],
+    [
+      "صندوق",
+      "maletero",
+      "صُنْدوق"
+    ],
+    [
+      "جوازات",
+      "pasaportes",
+      "جَواز"
+    ],
+    [
+      "عشرات",
+      "decenas",
+      "عَشَرات"
+    ],
+    [
+      "حقيبة",
+      "bolsa, maleta",
+      "حَقيبَة"
     ]
-   },
-   "facts": [
-    {
-     "id": "f1",
-     "fr": "عادل، السائق السابق، هو الذي يرسل الرسائل.",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f2",
-     "fr": "التقطت الصور من الغرفة ٥١٢ التي يحجزها عادل كل أربعاء باسم مستعار.",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f3",
-     "fr": "قالت هبة إن عادل طُرد قبل ثلاثة أشهر لأنه سرق.",
-     "verified": true
-    },
-    {
-     "id": "f4",
-     "fr": "زوج هبة يلتقي امرأة أخرى في الفندق كل أربعاء.",
-     "verified": true,
-     "sensitive": true
-    },
-    {
-     "id": "f5",
-     "fr": "زوج هبة دفع لعادل ليبتز زوجته.",
-     "verified": false
-    }
-   ],
-   "next": "end"
-  }
- ],
- "ending": {
-  "base": "Detienen a Adel el jueves al amanecer, en el portal de Hiba, con un sobre blanco en la mano. Las fotos aparecen en una tarjeta de memoria en su chaqueta. En la tarjeta hay además otras fotos que nadie esperaba: el maletero abierto de un coche, lleno de pasaportes ajenos.",
-  "discreet": "Las fotos no salen de la comisaría. Hiba te manda un mensaje de una sola línea: «شكرا. الباقي شأني» (gracias; lo demás es asunto mío).",
-  "indiscreet": "El informe hablaba de los miércoles del marido. Un agente se lo cuenta a un periodista, y la historia aparece en una web de cotilleos. Hiba no vuelve a contestar a Rami.",
-  "rumour": "Además, el informe acusaba al marido de haber pagado a Adel. No era verdad. El abogado de Adel lo usa en el juicio, y la acusación pierde fuerza.",
-  "ifClue": {}
- },
- "rewards": {
-  "tutoiement": [],
-  "unlocks": [],
-  "vocab": [
-   [
-    "ابتزاز / يبتز",
-    "chantaje / chantajear"
-   ],
-   [
-    "ظرف",
-    "sobre"
-   ],
-   [
-    "توقيع",
-    "firma"
-   ],
-   [
-    "ملتقطة",
-    "tomada (una foto)"
-   ],
-   [
-    "تطل على",
-    "da a, tiene vistas a"
-   ],
-   [
-    "يحجز",
-    "reserva"
-   ],
-   [
-    "محفظة",
-    "cartera"
-   ],
-   [
-    "طرد",
-    "despedir"
-   ],
-   [
-    "عدسة",
-    "objetivo, lente"
-   ],
-   [
-    "هدد / تهديد",
-    "amenazar / amenaza"
-   ]
   ]
- },
- "glossary": [
-  [
-   "صور",
-   "fotos",
-   "صورَة"
-  ],
-  [
-   "الصور",
-   "las fotos",
-   "صورَة"
-  ],
-  [
-   "الأربعاء",
-   "el miércoles",
-   "الأَرْبِعاء"
-  ],
-  [
-   "أربعاء",
-   "miércoles",
-   "الأَرْبِعاء"
-  ],
-  [
-   "توقيع",
-   "firma",
-   "تَوْقيع"
-  ],
-  [
-   "وإلا",
-   "si no, de lo contrario",
-   "وَإِلّا"
-  ],
-  [
-   "الصحف",
-   "los periódicos",
-   "صَحيفَة"
-  ],
-  [
-   "يهمني",
-   "me importa",
-   "هَمَّ"
-  ],
-  [
-   "ظرف",
-   "sobre",
-   "ظَرْف"
-  ],
-  [
-   "الظرف",
-   "el sobre",
-   "ظَرْف"
-  ],
-  [
-   "مطبوع",
-   "impreso",
-   "مَطْبوع"
-  ],
-  [
-   "النخيل",
-   "las palmeras",
-   "نَخْل"
-  ],
-  [
-   "زاوية",
-   "esquina",
-   "زاوِيَة"
-  ],
-  [
-   "ملتقطة",
-   "tomada",
-   "اِلْتَقَطَ"
-  ],
-  [
-   "التقطت",
-   "fue tomada",
-   "اِلْتَقَطَ"
-  ],
-  [
-   "مقابل",
-   "frente a; a cambio de",
-   "مُقابِل"
-  ],
-  [
-   "تطل",
-   "da a",
-   "أَطَلَّ"
-  ],
-  [
-   "مباشرة",
-   "directamente",
-   "مُباشَرَة"
-  ],
-  [
-   "يحجزها",
-   "la reserva",
-   "حَجَزَ"
-  ],
-  [
-   "يحجز",
-   "reserva",
-   "حَجَزَ"
-  ],
-  [
-   "يزعجه",
-   "le moleste",
-   "أَزْعَجَ"
-  ],
-  [
-   "بطاقته",
-   "su carné",
-   "بِطاقَة"
-  ],
-  [
-   "محفظته",
-   "su cartera",
-   "مِحْفَظَة"
-  ],
-  [
-   "سائق",
-   "chófer",
-   "سائِق"
-  ],
-  [
-   "طرده",
-   "lo despidió",
-   "طَرَدَ"
-  ],
-  [
-   "طرد",
-   "fue despedido",
-   "طَرَدَ"
-  ],
-  [
-   "يكرهنا",
-   "nos odia",
-   "كَرِهَ"
-  ],
-  [
-   "يتحرك",
-   "se mueve",
-   "تَحَرَّكَ"
-  ],
-  [
-   "بعدسة",
-   "con un objetivo",
-   "عَدَسَة"
-  ],
-  [
-   "موجهة",
-   "apuntando",
-   "وَجَّهَ"
-  ],
-  [
-   "واقفا",
-   "de pie",
-   "واقِف"
-  ],
-  [
-   "يبتز",
-   "chantajea",
-   "اِبْتَزَّ"
-  ],
-  [
-   "الابتزاز",
-   "el chantaje",
-   "اِبْتِزاز"
-  ],
-  [
-   "كذاب",
-   "mentiroso",
-   "كَذّاب"
-  ],
-  [
-   "أوذي",
-   "hacer daño",
-   "آذى"
-  ],
-  [
-   "يهدد",
-   "amenaza",
-   "هَدَّدَ"
-  ],
-  [
-   "السابق",
-   "el antiguo, ex",
-   "سابِق"
-  ],
-  [
-   "وراء",
-   "detrás de",
-   "وَراءَ"
-  ],
-  [
-   "مزور",
-   "falso",
-   "مُزَوَّر"
-  ],
-  [
-   "نقدا",
-   "en efectivo",
-   "نَقْدًا"
-  ],
-  [
-   "بلا حق",
-   "sin motivo, injustamente",
-   "حَقّ"
-  ],
-  [
-   "مستعار",
-   "falso (nombre), alias",
-   "مُسْتَعار"
-  ],
-  [
-   "هويته",
-   "su documento de identidad",
-   "هُوِيَّة"
-  ],
-  [
-   "دنانير",
-   "dinares",
-   "دينار"
-  ],
-  [
-   "صندوق",
-   "maletero",
-   "صُنْدوق"
-  ],
-  [
-   "جوازات",
-   "pasaportes",
-   "جَواز"
-  ],
-  [
-   "عشرات",
-   "decenas",
-   "عَشَرات"
-  ],
-  [
-   "حقيبة",
-   "bolsa, maleta",
-   "حَقيبَة"
-  ]
- ]
 }

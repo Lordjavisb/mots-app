@@ -558,11 +558,57 @@
           "discurso-indireto"
         ],
         "kicker": "Redacción",
-        "options": [
-          "tinha",
-          "tenha",
-          "teria tido",
-          "tivesse"
+        "next": "w",
+        "accept": [
+          "possuía",
+          "tem"
+        ]
+      }
+    },
+    {
+      "id": "w",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "gate": {
+        "type": "write",
+        "prompt": "Amélia quiere oírlo con tus palabras. ¿Se ahogó Álvaro Reis?",
+        "ideas": [
+          {
+            "es": "cómo está",
+            "any": [
+              "vivo",
+              "não morreu",
+              "não se afogou"
+            ]
+          },
+          {
+            "es": "qué lo demuestra",
+            "any": [
+              "saíram",
+              "quarenta e uma",
+              "41",
+              "contador",
+              "passageiros",
+              "pessoas"
+            ]
+          },
+          {
+            "es": "por qué se escondió",
+            "any": [
+              "document",
+              "provas",
+              "leiloeira",
+              "certificad",
+              "medo",
+              "azulejos"
+            ]
+          }
+        ],
+        "answer": "O Álvaro Reis está vivo. Do barco saíram tantas pessoas como as que entraram, e ele escondeu-se porque tem documentos sobre a leiloeira.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
         ],
         "next": "s10"
       }

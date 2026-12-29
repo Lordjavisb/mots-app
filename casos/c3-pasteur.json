@@ -745,9 +745,57 @@
         "tags": [
           "deduction"
         ],
-        "next": "s9"
+        "next": "w"
       },
       "art": "agence"
+    },
+    {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Un vecino de la calle Pasteur te pregunta si la avería fue casualidad. Contéstale.",
+        "ideas": [
+          {
+            "es": "que no fue casualidad",
+            "any": [
+              "provoqu",
+              "volontaire",
+              "exprès",
+              "sabot",
+              "démont",
+              "pas un accident",
+              "pas un hasard"
+            ]
+          },
+          {
+            "es": "quién está detrás",
+            "any": [
+              "gérant"
+            ]
+          },
+          {
+            "es": "qué buscaba",
+            "any": [
+              "vide",
+              "partir",
+              "partent",
+              "parte",
+              "parti",
+              "quitt",
+              "départ"
+            ]
+          }
+        ],
+        "answer": "Non, la panne a été provoquée : le gérant a fait démonter la vanne parce qu'il voulait un immeuble vide.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s9"
+      }
     },
     {
       "id": "s9",

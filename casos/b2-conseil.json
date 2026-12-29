@@ -131,7 +131,8 @@
       },
       "place": "Agence Morel, quai de Serbie",
       "kind": "dialogue",
-      "intro": "Anne-Sophie Garnier deja el abrigo en una silla y no se sienta. Simone ha preparado café para tres; nadie lo toca.",
+      "intro": "Anne-Sophie Garnier pose son manteau sur une chaise et reste debout. Simone a préparé du café pour trois ; personne n'y touche.",
+      "introEs": "Anne-Sophie Garnier deja el abrigo en una silla y no se sienta. Simone ha preparado café para tres; nadie lo toca.",
       "lines": [
         {
           "who": "anne",
@@ -171,7 +172,8 @@
       "id": "s2",
       "place": "Agence Morel, 14 h",
       "kind": "document",
-      "intro": "La pequeña empresa de transporte de Marchetti ha quebrado. El administrador concursal, un viejo amigo de Simone, le deja copiar tres facturas.",
+      "intro": "La petite entreprise de transport de Marchetti a fait faillite. Le liquidateur, un vieil ami de Simone, la laisse copier trois factures.",
+      "introEs": "La pequeña empresa de transporte de Marchetti ha quebrado. El administrador concursal, un viejo amigo de Simone, le deja copiar tres facturas.",
       "doc": {
         "type": "Factures de Rhône Prestige Transport (gérant : F. Marchetti)",
         "text": "12 février — Client : Saône Horizon, direction de la communication. Transport de personnes. 380 €. Bon pour accord : Bertrand Lacombe.\n3 mars — Client : Saône Horizon, direction de la communication. Transport de personnes. 420 €. Bon pour accord : Bertrand Lacombe.\n8 avril — Client : Saône Horizon, direction de la communication. Mission spéciale. 2 000 €. Bon pour accord : Bertrand Lacombe."
@@ -202,7 +204,8 @@
       "id": "s3",
       "place": "Siège de Saône Horizon, Confluence",
       "kind": "dialogue",
-      "intro": "Lacombe ha aceptado recibirte «por cortesía hacia Mme Dubreuil». Despacho acristalado, vistas a los dos ríos, una orquídea blanca sobre la mesa.",
+      "intro": "Lacombe a accepté de te recevoir « par courtoisie envers Mme Dubreuil ». Bureau vitré, vue sur les deux fleuves, une orchidée blanche sur la table.",
+      "introEs": "Lacombe ha aceptado recibirte «por cortesía hacia Mme Dubreuil». Despacho acristalado, vistas a los dos ríos, una orquídea blanca sobre la mesa.",
       "lines": [
         {
           "who": "lacombe",
@@ -262,7 +265,8 @@
       "id": "s3b",
       "place": "Siège de Saône Horizon, l'ascenseur",
       "kind": "task",
-      "intro": "En el ascensor, repasas la conversación. Una frase te ha helado la sangre.",
+      "intro": "Dans l'ascenseur, tu repasses la conversation. Une phrase t'a glacé le sang.",
+      "introEs": "En el ascensor, repasas la conversación. Una frase te ha helado la sangre.",
       "gate": {
         "type": "choice",
         "prompt": "¿Qué frase de Lacombe le delata?",
@@ -288,7 +292,8 @@
       "id": "s4",
       "place": "Chez toi, mercredi, 23 h 30",
       "kind": "task",
-      "intro": "Un mensaje de voz desde un número de la policía. Es Bruno, desde el piso donde lo protegen. Habla bajo, con la tele de fondo.",
+      "intro": "Un message vocal depuis un numéro de la police. C'est Bruno, dans l'appartement où on le protège. Il parle bas, la télé en fond.",
+      "introEs": "Un mensaje de voz desde un número de la policía. Es Bruno, desde el piso donde lo protegen. Habla bajo, con la tele de fondo.",
       "voicemail": {
         "who": "bruno",
         "time": "Mercredi, 23 h 30",
@@ -319,7 +324,8 @@
       },
       "place": "Parking, niveau -3, 7 h",
       "kind": "document",
-      "intro": "El teniente Aubry ha hecho cortar el candado del box de Fred. Te deja mirar desde la puerta, sin entrar. Detrás de los neumáticos han encontrado un móvil viejo envuelto en una bolsa de congelados. Aubry te enseña la conversación con un contacto llamado solo «B.».",
+      "intro": "Le lieutenant Aubry a fait couper le cadenas du box de Fred. Il te laisse regarder depuis la porte, sans entrer. Derrière les pneus, on a trouvé un vieux téléphone dans un sac de congélation. Aubry te montre la conversation avec un contact nommé simplement « B. ».",
+      "introEs": "El teniente Aubry ha hecho cortar el candado del box de Fred. Te deja mirar desde la puerta, sin entrar. Detrás de los neumáticos han encontrado un móvil viejo envuelto en una bolsa de congelados. Aubry te enseña la conversación con un contacto llamado solo «B.».",
       "doc": {
         "type": "Messages du téléphone de F. Marchetti (contact enregistré sous « B »)",
         "text": "06/04 B : Casier 118. Une enveloppe kraft. Le vigile la récupère cette nuit.\n06/04 Fred : Et après ?\n06/04 B : Après, plus de vigile.\n02/05 Fred : Le vigile a disparu. Il sait tout. Je veux le double, sinon je parle.\n02/05 B : Ce soir, Vénissieux. Je n'en dirai pas plus."
@@ -487,7 +493,8 @@
       "id": "s6",
       "place": "Hôtel de police, 16 h",
       "kind": "document",
-      "intro": "Con el número de «B.», el juez ha autorizado pedir sus registros a la compañía telefónica. Aubry pone dos hojas sobre la mesa. Anne-Sophie ha traído una tercera: el registro de llamadas entrantes de la línea de Odile, que el operador ha entregado a petición del juez.",
+      "intro": "À partir du numéro de « B. », le juge a autorisé la demande de relevés à l'opérateur. Aubry pose deux feuilles sur la table. Anne-Sophie en a apporté une troisième : les appels reçus sur la ligne d'Odile, que l'opérateur a remis à la demande du juge.",
+      "introEs": "Con el número de «B.», el juez ha autorizado pedir sus registros a la compañía telefónica. Aubry pone dos hojas sobre la mesa. Anne-Sophie ha traído una tercera: el registro de llamadas entrantes de la línea de Odile, que el operador ha entregado a petición del juez.",
       "doc": {
         "type": "Relevé des appels entrants, ligne fixe de Mme Dubreuil (extrait)",
         "text": "Appels entrants, nuit du 18 au 19 avril : 3 h 02, 3 h 04, 3 h 05, 3 h 07, 3 h 10. Numéro : 06 41 27 88 03.\nNuit du 25 au 26 avril : 3 h 01, 3 h 03, 3 h 06, 3 h 09. Même numéro."
@@ -534,7 +541,8 @@
       },
       "place": "Hôtel de Ville, salle du conseil",
       "kind": "dialogue",
-      "intro": "Bajo las lámparas de araña, el pleno discute el punto 14: el permiso de demolición. Lacombe está en primera fila del público, con una carpeta azul. En la tribuna, Odile, con su abrigo de los domingos. El teniente Aubry entra por la puerta lateral con dos agentes.",
+      "intro": "Sous les lustres, le conseil discute du point 14 : le permis de démolir. Lacombe est au premier rang du public, un dossier bleu sur les genoux. À la tribune, Odile, dans son manteau du dimanche. Le lieutenant Aubry entre par la porte latérale avec deux agents.",
+      "introEs": "Bajo las lámparas de araña, el pleno discute el punto 14: el permiso de demolición. Lacombe está en primera fila del público, con una carpeta azul. En la tribuna, Odile, con su abrigo de los domingos. El teniente Aubry entra por la puerta lateral con dos agentes.",
       "lines": [
         {
           "who": "aubry",
@@ -589,7 +597,8 @@
       "id": "s8",
       "place": "Agence Morel, vendredi, 23 h",
       "kind": "task",
-      "intro": "El pleno ha aplazado la votación «hasta nueva orden». Simone borra la pizarra, que llevaba semanas llena, y dibuja cuatro casillas.",
+      "intro": "Le conseil a reporté le vote « jusqu'à nouvel ordre ». Simone efface le tableau, plein depuis des semaines, et dessine quatre cases.",
+      "introEs": "El pleno ha aplazado la votación «hasta nueva orden». Simone borra la pizarra, que llevaba semanas llena, y dibuja cuatro casillas.",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero de deducción.",
@@ -645,7 +654,8 @@
       "id": "s8p",
       "place": "Agence Morel, vendredi, 23 h 20",
       "kind": "task",
-      "intro": "Simone subraya la última casilla. «C'était la question de Maître Garnier. Prouve-le».",
+      "intro": "Simone souligne la dernière case. « C'était la question de Maître Garnier. Prouve-le. »",
+      "introEs": "Simone subraya la última casilla. «C'était la question de Maître Garnier. Prouve-le».",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -676,7 +686,8 @@
       "id": "s9",
       "place": "Agence Morel, vendredi, 23 h 40",
       "kind": "task",
-      "intro": "En el informe hay que contar lo que dijo Lacombe al ser detenido. En estilo indirecto.",
+      "intro": "Dans le rapport, il faut raconter ce que Lacombe a dit au moment de son arrestation. Au discours indirect.",
+      "introEs": "En el informe hay que contar lo que dijo Lacombe al ser detenido. En estilo indirecto.",
       "doc": {
         "type": "Tes notes",
         "text": "Bertrand Lacombe : « Je ne me salis jamais les mains. »"
@@ -687,12 +698,6 @@
         "prompt": "Pasa la frase de Lacombe a estilo indirecto.",
         "sentence": "Bertrand Lacombe a déclaré qu'il ne se ___ jamais les mains.",
         "answer": "salissait",
-        "options": [
-          "salissait",
-          "salit",
-          "salirait",
-          "salisse"
-        ],
         "tr": "Bertrand Lacombe declaró que nunca se manchaba las manos.",
         "hint": "Con un verbo introductor en pasado, el presente pasa a imperfecto.",
         "explain": "«Je ne me salis jamais» → «il a déclaré qu'il ne se salissait jamais». Imperfecto de «salir», segundo grupo: «salissait».",
@@ -709,7 +714,8 @@
       "id": "s10",
       "place": "Agence Morel, minuit",
       "kind": "task",
-      "intro": "Empiezas el informe por la entradilla.",
+      "intro": "Tu commences le rapport par l'introduction.",
+      "introEs": "Empiezas el informe por la entradilla.",
       "gate": {
         "type": "order",
         "kicker": "Redacción",
@@ -728,15 +734,59 @@
           "subjonctif"
         ],
         "onFail": "Simone reordena las tiras: «D'abord la concession. Ensuite, ce qu'il faisait».",
-        "next": "s11"
+        "next": "w"
       },
       "art": "agence"
+    },
+    {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Resume para el juez el papel de Lacombe.",
+        "ideas": [
+          {
+            "es": "quién dirigía",
+            "any": [
+              "Lacombe"
+            ]
+          },
+          {
+            "es": "la prueba del dinero",
+            "any": [
+              "pay",
+              "paie",
+              "argent",
+              "factur",
+              "vers"
+            ]
+          },
+          {
+            "es": "la prueba del teléfono",
+            "any": [
+              "téléphon",
+              "appel",
+              "SMS",
+              "numéro"
+            ]
+          }
+        ],
+        "answer": "C'est Bertrand Lacombe qui dirigeait tout : il payait Marchetti et lui donnait ses ordres depuis un téléphone anonyme.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s11"
+      }
     },
     {
       "id": "s11",
       "place": "Agence Morel, minuit et demi",
       "kind": "article",
-      "intro": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la abogada, la policía y un juez.",
+      "intro": "Il manque la conclusion, et le choix de ce qu'on y met. L'avocate, la police et un juge liront le rapport.",
+      "introEs": "Falta la conclusión y decidir qué entra en el informe. Lo leerán la abogada, la policía y un juez.",
       "headline": {
         "answer": "Le téléphone « B. » mène à Bertrand Lacombe",
         "tiles": [

@@ -997,12 +997,6 @@
         "prompt": "Pasa la frase de Hugo a estilo indirecto.",
         "sentence": "Hugo Lenoir a affirmé qu'un homme de Genève ___ ce violon.",
         "answer": "voulait",
-        "options": [
-          "voulait",
-          "veut",
-          "voudra",
-          "a voulu"
-        ],
         "tr": "Hugo Lenoir afirmó que un hombre de Ginebra quería ese violín.",
         "hint": "El verbo introductor está en pasado («a affirmé»).",
         "explain": "Con un verbo introductor en pasado («a affirmé»), el imperfecto de la cita se mantiene: «voulait».",
@@ -1011,9 +1005,51 @@
           "imparfait"
         ],
         "onFail": "Simone subraya «a affirmé»: «Passé devant, passé derrière».",
-        "next": "s15"
+        "next": "w"
       },
       "art": "agence"
+    },
+    {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Clara quiere saber qué pasó con su violín. Contéstale.",
+        "ideas": [
+          {
+            "es": "quién lo cogió",
+            "any": [
+              "Hugo",
+              "agent",
+              "Lenoir"
+            ]
+          },
+          {
+            "es": "dónde estaba",
+            "any": [
+              "luthier",
+              "Garnier"
+            ]
+          },
+          {
+            "es": "qué quería hacer con él",
+            "any": [
+              "vendre",
+              "vente",
+              "vendu",
+              "copie"
+            ]
+          }
+        ],
+        "answer": "C'est Hugo, votre agent, qui a pris le violon. Il l'a laissé chez un luthier parce qu'il voulait le vendre à Genève.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s15"
+      }
     },
     {
       "id": "s15",

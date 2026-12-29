@@ -798,9 +798,52 @@
         "tags": [
           "deduction"
         ],
-        "next": "s11"
+        "next": "w"
       },
       "art": "agence"
+    },
+    {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Explícale a Mme Faure cómo la eligieron los ladrones.",
+        "ideas": [
+          {
+            "es": "quién hacía las visitas",
+            "any": [
+              "Mercier",
+              "Yann"
+            ]
+          },
+          {
+            "es": "con qué excusa",
+            "any": [
+              "estimation",
+              "expert",
+              "gratuit"
+            ]
+          },
+          {
+            "es": "para qué servían",
+            "any": [
+              "chois",
+              "victime",
+              "voler",
+              "volé",
+              "repér"
+            ]
+          }
+        ],
+        "answer": "Yann Mercier proposait des estimations gratuites, mais elles étaient fausses : il choisissait ainsi ses victimes avant de les voler.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s11"
+      }
     },
     {
       "id": "s11",

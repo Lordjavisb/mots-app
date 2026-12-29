@@ -809,13 +809,54 @@
           "discurso-indireto",
           "mais-que-perfeito"
         ],
-        "options": [
-          "tinha fechado",
-          "fechasse",
-          "fecharia",
-          "feche"
-        ],
         "kicker": "Redacción",
+        "next": "w",
+        "accept": [
+          "fechara",
+          "havia fechado"
+        ]
+      }
+    },
+    {
+      "id": "w",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "gate": {
+        "type": "write",
+        "prompt": "Rafael te pregunta cómo murió su hermana. Díselo con claridad.",
+        "ideas": [
+          {
+            "es": "que no fue un accidente",
+            "any": [
+              "não&acidente",
+              "matou",
+              "matar",
+              "assassin",
+              "de propósito"
+            ]
+          },
+          {
+            "es": "quién fue",
+            "any": [
+              "Sequeira",
+              "professor"
+            ]
+          },
+          {
+            "es": "qué hizo",
+            "any": [
+              "janela",
+              "extrator",
+              "cunha"
+            ]
+          }
+        ],
+        "answer": "A Rute não morreu por acidente. O professor Sequeira prendeu a janela por fora e desligou o extrator.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
         "next": "s14"
       }
     },

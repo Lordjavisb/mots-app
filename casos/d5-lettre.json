@@ -139,7 +139,8 @@
       "id": "s1",
       "place": "Étude de Maître Perrin, rue de la République",
       "kind": "dialogue",
-      "intro": "Un despacho con olor a cera y a papel viejo. El notario coloca la carta en una funda de plástico, como si quemara.",
+      "intro": "Une étude qui sent la cire et le vieux papier. Le notaire glisse la lettre dans une pochette en plastique, comme si elle brûlait.",
+      "introEs": "Un despacho con olor a cera y a papel viejo. El notario coloca la carta en una funda de plástico, como si quemara.",
       "lines": [
         {
           "who": "perrin",
@@ -177,7 +178,8 @@
       "id": "s2",
       "place": "Étude de Maître Perrin",
       "kind": "document",
-      "intro": "Lees la carta. Está escrita a máquina, con la firma de Lucien a pluma.",
+      "intro": "Tu lis la lettre. Elle est tapée à la machine et signée à la plume du nom de Lucien.",
+      "introEs": "Lees la carta. Está escrita a máquina, con la firma de Lucien a pluma.",
       "doc": {
         "type": "Lettre attribuée à Lucien Achard",
         "text": "Lyon, le 12 mars 2025\nMon cher Grégoire,\nJe me fais vieux, et l'atelier me pèse. Depuis que Marthe a pris sa retraite, je n'ai plus le coeur à composer seul.\nSi M. Valmont maintient son offre, j'accepte de lui vendre le bâtiment. Je te charge de conclure à ma place, le moment venu.\nTon oncle qui t'embrasse,\nLucien"
@@ -219,7 +221,8 @@
       "id": "s3",
       "place": "Atelier Achard, rue de Gerland",
       "kind": "dialogue",
-      "intro": "La nave está helada. Inès Achard te enseña las cajas de tipos, los cajones etiquetados a mano, la vieja Olivetti sobre un banco de trabajo.",
+      "intro": "La halle est glaciale. Inès Achard te montre les casses, les tiroirs étiquetés à la main, la vieille Olivetti posée sur un établi.",
+      "introEs": "La nave está helada. Inès Achard te enseña las cajas de tipos, los cajones etiquetados a mano, la vieja Olivetti sobre un banco de trabajo.",
       "lines": [
         {
           "who": "ines",
@@ -411,7 +414,8 @@
       "place": "Atelier Achard, rue de Gerland",
       "kind": "task",
       "art": "typo",
-      "intro": "Inès saca de un cajón cuatro trozos de una carta manuscrita. «La dernière lettre qu'il m'a écrite, en janvier. Je l'ai tant pliée et dépliée qu'elle a fini en morceaux. Je ne l'ai montrée à personne : ce n'est pas une preuve, c'est mon oncle.»",
+      "intro": "Inès sort d'un tiroir quatre morceaux d'une lettre manuscrite. « La dernière lettre qu'il m'a écrite, en janvier. Je l'ai tant pliée et dépliée qu'elle a fini en morceaux. Je ne l'ai montrée à personne : ce n'est pas une preuve, c'est mon oncle. »",
+      "introEs": "Inès saca de un cajón cuatro trozos de una carta manuscrita. «La dernière lettre qu'il m'a écrite, en janvier. Je l'ai tant pliée et dépliée qu'elle a fini en morceaux. Je ne l'ai montrée à personne : ce n'est pas une preuve, c'est mon oncle.»",
       "gate": {
         "type": "order",
         "torn": true,
@@ -437,7 +441,8 @@
       "id": "s4",
       "place": "Croix-Rousse, chez Marthe Billon",
       "kind": "dialogue",
-      "intro": "Marthe trabajó treinta años con Lucien. Sirve el té en tazas desparejadas y te enseña una tarjeta enmarcada sobre el aparador.",
+      "intro": "Marthe a travaillé trente ans avec Lucien. Elle sert le thé dans des tasses dépareillées et te montre une carte encadrée sur le buffet.",
+      "introEs": "Marthe trabajó treinta años con Lucien. Sirve el té en tazas desparejadas y te enseña una tarjeta enmarcada sobre el aparador.",
       "lines": [
         {
           "who": "marthe",
@@ -510,7 +515,8 @@
       "id": "s5",
       "place": "Chez Marthe Billon",
       "kind": "document",
-      "intro": "Comparas la carta con la tarjeta de despedida.",
+      "intro": "Tu compares la lettre avec la carte de départ à la retraite.",
+      "introEs": "Comparas la carta con la tarjeta de despedida.",
       "doc": {
         "type": "Lettre attribuée à Lucien (extrait)",
         "text": "Lyon, le 12 mars 2025. Je me fais vieux, et l'atelier me pèse. Depuis que Marthe a pris sa retraite, je n'ai plus le coeur à composer seul. Si M. Valmont maintient son offre, j'accepte de lui vendre le bâtiment."
@@ -544,7 +550,8 @@
       "id": "s6",
       "place": "Bureaux de Valmont Immobilier, Confluence",
       "kind": "dialogue",
-      "intro": "Una oficina de cristal sobre la Saona. Claire Valmont, directora de proyectos e hija del fundador, te recibe con una sonrisa de quince segundos exactos.",
+      "intro": "Un bureau de verre au-dessus de la Saône. Claire Valmont, directrice des projets et fille du fondateur, t'accueille avec un sourire de quinze secondes exactement.",
+      "introEs": "Una oficina de cristal sobre la Saona. Claire Valmont, directora de proyectos e hija del fundador, te recibe con una sonrisa de quince segundos exactos.",
       "lines": [
         {
           "who": "valmont",
@@ -598,7 +605,8 @@
       "id": "s7",
       "place": "Chez toi, le soir",
       "kind": "task",
-      "intro": "Una antigua empleada de Valmont ha enviado a Simone una captura de la agenda de Claire Valmont de febrero. Simone te deja un mensaje de voz.",
+      "intro": "Une ancienne employée de Valmont a envoyé à Simone une capture de l'agenda de Claire Valmont pour le mois de février. Simone te laisse un message vocal.",
+      "introEs": "Una antigua empleada de Valmont ha enviado a Simone una captura de la agenda de Claire Valmont de febrero. Simone te deja un mensaje de voz.",
       "voicemail": {
         "who": "simone",
         "label": "Messagerie · 1 nouveau message",
@@ -629,7 +637,8 @@
       "id": "s8",
       "place": "Agence Morel, mercredi",
       "kind": "task",
-      "intro": "La brasserie conserva sus reservas: «Valmont, 2 couverts (avec M. Achard), 4 février, 13 h». Simone despeja la pizarra.",
+      "intro": "La brasserie a gardé ses réservations : « Valmont, 2 couverts (avec M. Achard), 4 février, 13 h ». Simone dégage le tableau.",
+      "introEs": "La brasserie conserva sus reservas: «Valmont, 2 couverts (avec M. Achard), 4 février, 13 h». Simone despeja la pizarra.",
       "gate": {
         "type": "board",
         "prompt": "Completa el tablero antes de la reunión con el notario.",
@@ -686,7 +695,8 @@
       "place": "Agence Morel, mercredi",
       "kind": "task",
       "art": "agence",
-      "intro": "Simone quiere el argumento central del informe. «Une seule chose compte pour le notaire : la date est-elle possible ?»",
+      "intro": "Simone veut l'argument central du rapport. « Une seule chose compte pour le notaire : la date est-elle possible ? »",
+      "introEs": "Simone quiere el argumento central del informe. «Une seule chose compte pour le notaire : la date est-elle possible ?»",
       "gate": {
         "type": "proof",
         "prompt": "¿Qué pistas lo demuestran?",
@@ -716,7 +726,8 @@
       "id": "s9",
       "place": "Étude de Maître Perrin",
       "kind": "dialogue",
-      "intro": "El notario ha convocado a Grégoire. Le pones delante la tarjeta de Marthe y la reserva de la brasserie.",
+      "intro": "Le notaire a convoqué Grégoire. Tu poses devant lui la carte de Marthe et la réservation de la brasserie.",
+      "introEs": "El notario ha convocado a Grégoire. Le pones delante la tarjeta de Marthe y la reserva de la brasserie.",
       "lines": [
         {
           "who": "gregoire",
@@ -773,7 +784,8 @@
       "id": "s10",
       "place": "Agence Morel",
       "kind": "task",
-      "intro": "Redactas la nota para Maître Perrin. Primero, el párrafo central.",
+      "intro": "Tu rédiges la note pour Maître Perrin. D'abord, le paragraphe central.",
+      "introEs": "Redactas la nota para Maître Perrin. Primero, el párrafo central.",
       "gate": {
         "type": "order",
         "kicker": "Redacción",
@@ -801,7 +813,8 @@
       "id": "s11",
       "place": "Agence Morel",
       "kind": "task",
-      "intro": "La declaración de Grégoire, en estilo indirecto.",
+      "intro": "La déclaration de Grégoire, au discours indirect.",
+      "introEs": "La declaración de Grégoire, en estilo indirecto.",
       "doc": {
         "type": "Tes notes",
         "text": "Grégoire Achard : « J'ai écrit ce qu'il aurait dû écrire. »"
@@ -812,12 +825,6 @@
         "prompt": "Pasa la cita a estilo indirecto.",
         "sentence": "M. Grégoire Achard a déclaré qu'il avait écrit ce que son oncle ___ dû écrire.",
         "answer": "aurait",
-        "options": [
-          "aurait",
-          "avait",
-          "ait",
-          "aura"
-        ],
         "tr": "El Sr. Grégoire Achard declaró que había escrito lo que su tío tendría que haber escrito.",
         "hint": "El condicional pasado de la cita no cambia en estilo indirecto.",
         "explain": "En estilo indirecto en pasado, el passé composé pasa a pluscuamperfecto («avait écrit»), pero el condicional pasado se mantiene («aurait dû»). La forma literaria «eût dû» (condicional pasado, segunda forma) también sería correcta, pero no encaja en una nota notarial actual.",
@@ -826,16 +833,58 @@
           "conditionnel-passe"
         ],
         "onFail": "Simone tacha «avait»: «Le conditionnel passé ne bouge pas».",
-        "next": "s12",
+        "next": "w",
         "fiche": "discours-rapporte"
       },
       "art": "agence"
     },
     {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Explica al notario por qué la carta no puede ser auténtica y quién la escribió.",
+        "ideas": [
+          {
+            "es": "qué falla en la fecha",
+            "any": [
+              "septembre",
+              "retraite",
+              "postérieur",
+              "anachron"
+            ]
+          },
+          {
+            "es": "quién la escribió",
+            "any": [
+              "Grégoire",
+              "neveu"
+            ]
+          },
+          {
+            "es": "cuándo la escribió de verdad",
+            "any": [
+              "après",
+              "postérieur"
+            ]
+          }
+        ],
+        "answer": "La lettre ne peut pas dater de mars 2025, puisqu'elle évoque un départ à la retraite survenu en septembre. Grégoire Achard a d'ailleurs reconnu l'avoir rédigée après la mort de son oncle.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s12"
+      }
+    },
+    {
       "id": "s12",
       "place": "Agence Morel",
       "kind": "article",
-      "intro": "Falta la conclusión y decidir qué entra. La nota la leerán el notario y los dos herederos.",
+      "intro": "Il manque la conclusion, et le choix de ce qu'on y met. La note sera lue par le notaire et par les deux héritiers.",
+      "introEs": "Falta la conclusión y decidir qué entra. La nota la leerán el notario y los dos herederos.",
       "headline": {
         "answer": "La lettre attribuée à Lucien Achard a été rédigée après sa mort",
         "tiles": [

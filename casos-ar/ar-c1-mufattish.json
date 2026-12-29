@@ -1,1013 +1,1066 @@
 {
- "id": "ar-c1-mufattish",
- "lang": "ar",
- "level": "C1",
- "district": "abdoun",
- "role": "detective",
- "title": "المفتش",
- "premise": "Samer Jalil, el inspector de Aguas que firmó el permiso, lleva una semana de baja. Esta mañana ha llamado a Rami desde un número que no es el suyo: quiere hablar, pero no en el ministerio ni en su casa. Tiene miedo de acabar como Odeh.",
- "grammarTags": [
-  "mawsul",
-  "sifa",
-  "istithna",
-  "majhul"
- ],
- "start": "s1",
- "compose": [
-  "s9"
- ],
- "helper": "Rami",
- "labels": {
-  "kicker": "تقرير للنيابة العامة",
-  "headline": "Conclusión del informe",
-  "facts": "¿Qué pones en el informe?",
-  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
-  "button": "Entregar el informe",
-  "done": "Entregado",
-  "published": "Tu informe"
- },
- "characters": {
-  "rami": {
-   "name": "رامي",
-   "role": "Inspector retirado",
-   "register": "tu",
-   "voice": {
-    "rate": 0.8,
-    "pitch": 0.8,
-    "voice": 1
-   }
+  "id": "ar-c1-mufattish",
+  "lang": "ar",
+  "level": "C1",
+  "district": "abdoun",
+  "role": "detective",
+  "title": "المفتش",
+  "premise": "Samer Jalil, el inspector de Aguas que firmó el permiso, lleva una semana de baja. Esta mañana ha llamado a Rami desde un número que no es el suyo: quiere hablar, pero no en el ministerio ni en su casa. Tiene miedo de acabar como Odeh.",
+  "grammarTags": [
+    "mawsul",
+    "sifa",
+    "istithna",
+    "majhul"
+  ],
+  "start": "s1",
+  "compose": [
+    "s9"
+  ],
+  "helper": "Rami",
+  "labels": {
+    "kicker": "تقرير للنيابة العامة",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué pones en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
   },
-  "samer": {
-   "name": "سامر خليل",
-   "role": "Inspector del Ministerio de Agua",
-   "register": "vous",
-   "voice": {
-    "rate": 1.0,
-    "pitch": 0.9,
-    "voice": 1
-   }
-  },
-  "nadia": {
-   "name": "نادية الصيرفي",
-   "role": "La viuda de Hisham",
-   "register": "vous",
-   "voice": {
-    "rate": 0.85,
-    "pitch": 0.95,
-    "voice": 0
-   }
-  },
-  "fawwaz": {
-   "name": "فواز العطار",
-   "role": "Dueño de Al Yanbu",
-   "register": "vous",
-   "voice": {
-    "rate": 0.85,
-    "pitch": 0.85,
-    "voice": 1
-   }
-  }
- },
- "clues": {
-  "khawf": {
-   "fr": "سامر خليل يريد أن يتكلم، لكنه يخاف أن ينتهي مثل عودة.",
-   "es": "Samer Jalil quiere hablar, pero teme acabar como Odeh."
-  },
-  "shaia_kidhb": {
-   "fr": "سامر: «شائعة ابن عم وزير؟ نحن نشرناها».",
-   "es": "Samer: «¿El rumor del primo del ministro? Lo difundimos nosotros»."
-  },
-  "zuruf": {
-   "fr": "دفتر سامر: ظرف كل خميس من «ف. ع.»، ويوم ١٩ تشرين الثاني: «لا تذهب إلى المزرعة هذا الأسبوع».",
-   "es": "La libreta de Samer: un sobre cada jueves de «F. A.» y, el 19 de noviembre, «no vayas a la finca esta semana»."
-  },
-  "hisham": {
-   "fr": "نادية: قبل موت هشام بيومين قال فواز: «سيغير رأيه، أو سيغيره له قلبه».",
-   "es": "Nadia: dos días antes de morir Hisham, Fawwaz dijo: «Cambiará de opinión, o su corazón se la cambiará»."
-  },
-  "saa": {
-   "fr": "في خزان الصهريج ٤٤-٧٧٢١ ساعة عودة، متوقفة عند الواحدة وأربعين دقيقة.",
-   "es": "Dentro de la cisterna 44-7721 está el reloj de Odeh, parado a la 1:40."
-  },
-  "tasjil": {
-   "fr": "فواز في التسجيل: «عودة رأى ما لم يكن ينبغي له أن يراه».",
-   "es": "Fawwaz, en la grabación: «Odeh vio lo que no debía ver»."
-  }
- },
- "scenes": [
-  {
-   "id": "s1",
-   "place": "مقهى الحي",
-   "kind": "dialogue",
-   "art": "maqha-hayy",
-   "intro": "Rami deja sobre la mesa un móvil que no es el suyo: se lo ha prestado el camarero.",
-   "lines": [
-    {
-     "who": "rami",
-     "fr": "سامر خليل، المفتش، اتصل بي هذا الصباح من رقم ليس رقمه."
+  "characters": {
+    "rami": {
+      "name": "رامي",
+      "role": "Inspector retirado",
+      "register": "tu",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.8,
+        "voice": 1
+      }
     },
-    {
-     "who": "rami",
-     "fr": "يريد أن يتكلم، لكن ليس في الوزارة، ولا في بيته."
+    "samer": {
+      "name": "سامر خليل",
+      "role": "Inspector del Ministerio de Agua",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.9,
+        "voice": 1
+      }
     },
-    {
-     "who": "rami",
-     "fr": "قال لي: لا أريد أن أنتهي مثل عودة."
+    "nadia": {
+      "name": "نادية الصيرفي",
+      "role": "La viuda de Hisham",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 0.95,
+        "voice": 0
+      }
+    },
+    "fawwaz": {
+      "name": "فواز العطار",
+      "role": "Dueño de Al Yanbu",
+      "register": "vous",
+      "voice": {
+        "rate": 0.85,
+        "pitch": 0.85,
+        "voice": 1
+      }
     }
-   ],
-   "gate": {
-    "prompt": "لماذا لا يريد سامر أن يتكلم في الوزارة أو في بيته؟",
-    "answer": "لأنه يخاف أن ينتهي مثل عودة",
-    "options": [
-     "لأنه يخاف أن ينتهي مثل عودة",
-     "لأنه مريض",
-     "لأنه مسافر"
-    ],
-    "hint": "Escucha la última frase.",
-    "explain": "«لا أريد أن أنتهي مثل عودة»: no quiero acabar como Odeh. El hombre que firmó el permiso tiene miedo de quien se lo dictó.",
-    "tags": [
-     "comprehension"
-    ],
-    "onFail": "Rami: «قال: مثل عودة. هكذا بالضبط».",
-    "clue": "khawf",
-    "type": "choice",
-    "next": "s2"
-   }
   },
-  {
-   "id": "s2",
-   "place": "مقهى في العبدلي",
-   "kind": "dialogue",
-   "art": "qahwa-hadith",
-   "intro": "Samer ha elegido un café de un centro comercial, a la hora en que hay más ruido. No se quita el abrigo ni toca el café.",
-   "lines": [
-    {
-     "who": "samer",
-     "fr": "أخذت مالا، نعم. كل خميس ظرف. لكنني لم أقتل أحدا."
+  "clues": {
+    "khawf": {
+      "fr": "سامر خليل يريد أن يتكلم، لكنه يخاف أن ينتهي مثل عودة.",
+      "es": "Samer Jalil quiere hablar, pero teme acabar como Odeh."
     },
-    {
-     "who": "samer",
-     "fr": "التصريح كتبته بيدي، لكن فواز أملاه علي كلمة كلمة."
+    "shaia_kidhb": {
+      "fr": "سامر: «شائعة ابن عم وزير؟ نحن نشرناها».",
+      "es": "Samer: «¿El rumor del primo del ministro? Lo difundimos nosotros»."
     },
-    {
-     "who": "samer",
-     "fr": "وتلك الشائعة عن ابن عم وزير؟ نحن نشرناها. لا أحد يقترب من شركة يحميها وزير."
+    "zuruf": {
+      "fr": "دفتر سامر: ظرف كل خميس من «ف. ع.»، ويوم ١٩ تشرين الثاني: «لا تذهب إلى المزرعة هذا الأسبوع».",
+      "es": "La libreta de Samer: un sobre cada jueves de «F. A.» y, el 19 de noviembre, «no vayas a la finca esta semana»."
+    },
+    "hisham": {
+      "fr": "نادية: قبل موت هشام بيومين قال فواز: «سيغير رأيه، أو سيغيره له قلبه».",
+      "es": "Nadia: dos días antes de morir Hisham, Fawwaz dijo: «Cambiará de opinión, o su corazón se la cambiará»."
+    },
+    "saa": {
+      "fr": "في خزان الصهريج ٤٤-٧٧٢١ ساعة عودة، متوقفة عند الواحدة وأربعين دقيقة.",
+      "es": "Dentro de la cisterna 44-7721 está el reloj de Odeh, parado a la 1:40."
+    },
+    "tasjil": {
+      "fr": "فواز في التسجيل: «عودة رأى ما لم يكن ينبغي له أن يراه».",
+      "es": "Fawwaz, en la grabación: «Odeh vio lo que no debía ver»."
     }
-   ],
-   "gate": {
-    "prompt": "Completa tus notas.",
-    "sentence": "لا أحد يقترب من شركة ___ وزير.",
-    "answer": "يحميها",
-    "options": [
-     "يحميها",
-     "تحميها",
-     "يحميه",
-     "التي يحميها"
-    ],
-    "tr": "Nadie se acerca a una empresa a la que protege un ministro.",
-    "hint": "Una frase que describe a un nombre indefinido necesita un pronombre que remita a él.",
-    "explain": "Con un antecedente indefinido (شركة) no se usa الذي/التي: la frase se pega al nombre, pero lleva un pronombre que remite a él: يحميها, «la protege». تحميها concordaría con una protectora; يحميه remitiría a algo masculino; y التي يحميها sobra: tras un antecedente indefinido no se pone relativo.",
-    "tags": [
-     "mawsul",
-     "sifa"
-    ],
-    "onFail": "Samer, casi sin voz: «شركة يحميها وزير… هكذا فكرنا».",
-    "clue": "shaia_kidhb",
-    "type": "gap",
-    "next": "s3"
-   }
   },
-  {
-   "id": "s3",
-   "place": "مقهى في العبدلي",
-   "kind": "document",
-   "art": "qahwa-hadith",
-   "intro": "Samer saca una libreta de anillas y la deja abierta sobre la mesa, sin soltarla del todo.",
-   "doc": {
-    "type": "دفتر سامر",
-    "text": "الخميس ٥ تشرين الثاني — ٢٠٠٠ دينار — ف. ع.\nالخميس ١٢ تشرين الثاني — ٢٠٠٠ دينار — ف. ع.\nالخميس ١٩ تشرين الثاني — ٥٠٠٠ دينار — ف. ع. («لا تذهب إلى المزرعة هذا الأسبوع»)"
-   },
-   "gate": {
-    "prompt": "من هو «ف. ع.» على الأرجح؟",
-    "answer": "فواز العطار، صاحب الينبوع",
-    "options": [
-     "فواز العطار، صاحب الينبوع",
-     "المفتش نفسه",
-     "عودة"
-    ],
-    "hint": "¿Quién le dictó el permiso?",
-    "explain": "«ف. ع.»: Fawwaz al-Attar. Y el 19 de noviembre, la noche en que murió Odeh, el sobre fue más gordo y llegó con un consejo: no vayas a la finca esta semana.",
-    "tags": [
-     "comprehension"
-    ],
-    "onFail": "Samer pone el dedo en la última línea y no dice nada.",
-    "clue": "zuruf",
-    "type": "choice",
-    "next": "s4"
-   }
-  },
-  {
-   "id": "s4",
-   "place": "عبدون · la biblioteca de Hisham",
-   "kind": "dialogue",
-   "art": "maktaba",
-   "intro": "Nadia al-Sayrafi os recibe en la biblioteca vacía de Hisham. Se han llevado hasta las estanterías; quedan las marcas en la pared.",
-   "lines": [
+  "scenes": [
     {
-     "who": "nadia",
-     "fr": "أجرت المزرعة لأنني كنت أحتاج إلى المال. لم يقل لي أحد إن الماء يذهب إلى مدارس."
+      "id": "s1",
+      "place": "مقهى الحي",
+      "kind": "dialogue",
+      "art": "maqha-hayy",
+      "intro": "يضع رامي على الطاولة هاتفا ليس هاتفه: لقد أعاره إياه النادل.",
+      "introEs": "Rami deja sobre la mesa un móvil que no es el suyo: se lo ha prestado el camarero.",
+      "lines": [
+        {
+          "who": "rami",
+          "fr": "سامر خليل، المفتش، اتصل بي هذا الصباح من رقم ليس رقمه."
+        },
+        {
+          "who": "rami",
+          "fr": "يريد أن يتكلم، لكن ليس في الوزارة، ولا في بيته."
+        },
+        {
+          "who": "rami",
+          "fr": "قال لي: لا أريد أن أنتهي مثل عودة."
+        }
+      ],
+      "gate": {
+        "prompt": "لماذا لا يريد سامر أن يتكلم في الوزارة أو في بيته؟",
+        "answer": "لأنه يخاف أن ينتهي مثل عودة",
+        "options": [
+          "لأنه يخاف أن ينتهي مثل عودة",
+          "لأنه مريض",
+          "لأنه مسافر"
+        ],
+        "hint": "Escucha la última frase.",
+        "explain": "«لا أريد أن أنتهي مثل عودة»: no quiero acabar como Odeh. El hombre que firmó el permiso tiene miedo de quien se lo dictó.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Rami: «قال: مثل عودة. هكذا بالضبط».",
+        "clue": "khawf",
+        "type": "choice",
+        "next": "s2"
+      }
     },
     {
-     "who": "nadia",
-     "fr": "وفواز العطار هو الذي اشترى المخطوط أيضا. هو الرجل الذي كان معي يوم أخرجت المخطوط من الخزانة."
+      "id": "s2",
+      "place": "مقهى في العبدلي",
+      "kind": "dialogue",
+      "art": "qahwa-hadith",
+      "intro": "اختار سامر مقهى في مركز تجاري، في أكثر الساعات ضجيجا. لا يخلع معطفه ولا يلمس قهوته.",
+      "introEs": "Samer ha elegido un café de un centro comercial, a la hora en que hay más ruido. No se quita el abrigo ni toca el café.",
+      "lines": [
+        {
+          "who": "samer",
+          "fr": "أخذت مالا، نعم. كل خميس ظرف. لكنني لم أقتل أحدا."
+        },
+        {
+          "who": "samer",
+          "fr": "التصريح كتبته بيدي، لكن فواز أملاه علي كلمة كلمة."
+        },
+        {
+          "who": "samer",
+          "fr": "وتلك الشائعة عن ابن عم وزير؟ نحن نشرناها. لا أحد يقترب من شركة يحميها وزير."
+        }
+      ],
+      "gate": {
+        "prompt": "Completa tus notas: «una empresa a la que protege un ministro». Verbo: حمى.",
+        "sentence": "لا أحد يقترب من شركة ___ وزير.",
+        "answer": "يحميها",
+        "tr": "Nadie se acerca a una empresa a la que protege un ministro.",
+        "hint": "Una frase que describe a un nombre indefinido necesita un pronombre que remita a él.",
+        "explain": "Con un antecedente indefinido (شركة) no se usa الذي/التي: la frase se pega al nombre, pero lleva un pronombre que remite a él: يحميها, «la protege». تحميها concordaría con una protectora; يحميه remitiría a algo masculino; y التي يحميها sobra: tras un antecedente indefinido no se pone relativo.",
+        "tags": [
+          "mawsul",
+          "sifa"
+        ],
+        "onFail": "Samer, casi sin voz: «شركة يحميها وزير… هكذا فكرنا».",
+        "clue": "shaia_kidhb",
+        "type": "gap",
+        "next": "s3"
+      }
     },
     {
-     "who": "nadia",
-     "fr": "قبل موت هشام بيومين، قال لي فواز: هشام عنيد. سيغير رأيه، أو…"
+      "id": "s3",
+      "place": "مقهى في العبدلي",
+      "kind": "document",
+      "art": "qahwa-hadith",
+      "intro": "يخرج سامر دفترا صغيرا ويتركه مفتوحا على الطاولة، دون أن يرفع يده عنه تماما.",
+      "introEs": "Samer saca una libreta de anillas y la deja abierta sobre la mesa, sin soltarla del todo.",
+      "doc": {
+        "type": "دفتر سامر",
+        "text": "الخميس ٥ تشرين الثاني — ٢٠٠٠ دينار — ف. ع.\nالخميس ١٢ تشرين الثاني — ٢٠٠٠ دينار — ف. ع.\nالخميس ١٩ تشرين الثاني — ٥٠٠٠ دينار — ف. ع. («لا تذهب إلى المزرعة هذا الأسبوع»)"
+      },
+      "gate": {
+        "prompt": "من هو «ف. ع.» على الأرجح؟",
+        "answer": "فواز العطار، صاحب الينبوع",
+        "options": [
+          "فواز العطار، صاحب الينبوع",
+          "المفتش نفسه",
+          "عودة"
+        ],
+        "hint": "¿Quién le dictó el permiso?",
+        "explain": "«ف. ع.»: Fawwaz al-Attar. Y el 19 de noviembre, la noche en que murió Odeh, el sobre fue más gordo y llegó con un consejo: no vayas a la finca esta semana.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Samer pone el dedo en la última línea y no dice nada.",
+        "clue": "zuruf",
+        "type": "choice",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "عبدون · la biblioteca de Hisham",
+      "kind": "dialogue",
+      "art": "maktaba",
+      "intro": "تستقبلكما نادية الصيرفي في مكتبة هشام الفارغة. أخذوا حتى الرفوف، ولم تبق إلا آثارها على الجدار.",
+      "introEs": "Nadia al-Sayrafi os recibe en la biblioteca vacía de Hisham. Se han llevado hasta las estanterías; quedan las marcas en la pared.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "أجرت المزرعة لأنني كنت أحتاج إلى المال. لم يقل لي أحد إن الماء يذهب إلى مدارس."
+        },
+        {
+          "who": "nadia",
+          "fr": "وفواز العطار هو الذي اشترى المخطوط أيضا. هو الرجل الذي كان معي يوم أخرجت المخطوط من الخزانة."
+        },
+        {
+          "who": "nadia",
+          "fr": "قبل موت هشام بيومين، قال لي فواز: هشام عنيد. سيغير رأيه، أو…"
+        }
+      ],
+      "gate": {
+        "prompt": "Pregúntale qué más dijo Fawwaz.",
+        "tiles": [
+          "وماذا",
+          "ماذا",
+          "قال",
+          "أيضا",
+          "؟",
+          "لماذا",
+          "متى"
+        ],
+        "answer": "وماذا قال أيضا؟",
+        "accept": [
+          "ماذا قال أيضا؟"
+        ],
+        "reply": {
+          "who": "nadia",
+          "fr": "«…أو سيغيره له قلبه». بعد يومين مات هشام في مكتبته. والطبيب قال: القلب."
+        },
+        "wrong": [
+          {
+            "match": "متى قال أيضا؟",
+            "fr": "قبل موته بيومين. قلت لك."
+          }
+        ],
+        "confused": "لا أفهم سؤالك.",
+        "hint": "«¿Y qué más…?»: و + ماذا + verbo + أيضا.",
+        "explain": "«وماذا قال أيضا؟»: ¿y qué más dijo? أيضا, al final, es «también, además». La respuesta hiela: «o su corazón se la cambiará». Dos días después, Hisham murió de un infarto.",
+        "tags": [
+          "asila"
+        ],
+        "onFail": "Rami pregunta por ti: «وماذا قال أيضا؟»",
+        "clue": "hisham",
+        "type": "ask",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "ساحة شركة الينبوع",
+      "kind": "document",
+      "art": "saha-v",
+      "intro": "يدخل فراس، زميل رامي القديم، ساحة الينبوع ليلا ومعه أمر من المدعي العام. يسمح لكما بالمشاهدة من خلف الشريط. يفتح فني غطاء الصهريج ٤٤-٧٧٢١.",
+      "introEs": "Con una orden del fiscal, Firas, un antiguo compañero de Rami, entra de noche en el patio de Al Yanbu. Os deja mirar detrás de la cinta. Un técnico abre la escotilla de la cisterna 44-7721.",
+      "doc": {
+        "type": "محضر تفتيش — ساحة شركة الينبوع",
+        "text": "الصهريج ٤٤-٧٧٢١: غسل من الداخل بالضغط.\nعالقة بين فواصل الخزان: ساعة يد رجالية، متوقفة عند ١:٤٠.\nعلى ظهر الساعة: «إلى عودة، من زوجته — ١٩٩٩»."
+      },
+      "gate": {
+        "prompt": "ماذا وجد في قاع الخزان؟",
+        "answer": "ساعة عودة",
+        "options": [
+          "ساعة عودة",
+          "هاتف عودة",
+          "مفتاح المزرعة"
+        ],
+        "hint": "Lee la segunda y la tercera línea.",
+        "explain": "Lavaron la cisterna a presión, pero el reloj quedó atrapado entre los tabiques del tanque: parado a la 1:40, con la dedicatoria de su mujer. Odeh se ahogó dentro de ese tanque. غُسل es pasiva: «fue lavado».",
+        "tags": [
+          "majhul"
+        ],
+        "fiche": "ar-pasiva",
+        "onFail": "Firas levanta la bolsa de pruebas a la luz: «إلى عودة… من زوجته».",
+        "clue": "saa",
+        "type": "choice",
+        "next": "s6"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "fatha",
+            "x": 69,
+            "y": 44,
+            "w": 14,
+            "h": 9,
+            "word": [
+              "فتحة الخزان",
+              "la escotilla"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "فتحة الخزان مفتوحة. في الداخل رائحة كلور قوية، والجدران تلمع من الماء.",
+                "tr": "La escotilla está abierta. Dentro huele fuerte a cloro y las paredes brillan de agua.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "daftar",
+            "x": 9,
+            "y": 60,
+            "w": 14,
+            "h": 20,
+            "word": [
+              "دفتر الصهاريج",
+              "el registro de cisternas"
+            ],
+            "acts": [
+              {
+                "v": "اِقْرَأْ",
+                "es": "Leer",
+                "fr": "دفتر الخروج: الصهريج ٤٤ «في الصيانة» منذ صباح ٢٠ تشرين الثاني، بعد ساعات من موت عودة.",
+                "tr": "El registro de salidas: la cisterna 44, «en mantenimiento» desde la mañana del 20 de noviembre, horas después de la muerte de Odeh.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "baramil",
+            "x": 42,
+            "y": 52,
+            "w": 13,
+            "h": 27,
+            "word": [
+              "براميل الكلور",
+              "los bidones de cloro"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "براميل كلور مكدسة، أكثر مما تحتاجه أي شركة ماء نظيف.",
+                "tr": "Bidones de cloro amontonados: más de los que necesita cualquier empresa de agua limpia."
+              }
+            ]
+          },
+          {
+            "id": "kharita",
+            "x": 4,
+            "y": 31,
+            "w": 34,
+            "h": 32,
+            "word": [
+              "الخريطة",
+              "el mapa"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "خريطة الأغوار على الحائط، وعليها أربع عشرة نقطة حمراء: أربع عشرة بئرا.",
+                "tr": "Un mapa del valle del Jordán en la pared, con catorce puntos rojos: catorce pozos."
+              }
+            ]
+          },
+          {
+            "id": "kamira",
+            "x": 22,
+            "y": 4,
+            "w": 27,
+            "h": 16,
+            "word": [
+              "الكاميرا",
+              "la cámara"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "كاميرا مراقبة فوق الباب. سلكها مقطوع منذ أسابيع.",
+                "tr": "Una cámara de vigilancia sobre la puerta. Tiene el cable cortado desde hace semanas."
+              }
+            ]
+          },
+          {
+            "id": "khurtum",
+            "x": 13,
+            "y": 81,
+            "w": 40,
+            "h": 16,
+            "word": [
+              "خرطوم الضغط",
+              "la manguera a presión"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "خرطوم ماء بالضغط، ما زال مبللا. أحدهم غسل شيئا هنا قبل ساعات.",
+                "tr": "Una manguera a presión, todavía mojada. Alguien ha lavado algo aquí hace unas horas."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "place": "شاحنة صغيرة، على بعد شارعين",
+      "kind": "document",
+      "art": "shahina",
+      "intro": "يوافق سامر على لقاء فواز وعلى صدره ميكروفون. لدى فراس إذن من المدعي العام. تستمعان من سيارة مغلقة على بعد شارعين.",
+      "introEs": "Samer acepta verse con Fawwaz con un micrófono pegado al pecho. Firas tiene la autorización del fiscal. Escucháis desde una furgoneta, a dos calles.",
+      "doc": {
+        "type": "تسجيل — بإذن المدعي العام",
+        "text": "فواز: لماذا جئت؟ قلت لك: لا هاتف ولا زيارات.\nسامر: الشرطة وجدت الساعة في الصهريج.\nفواز: عودة رأى ما لم يكن ينبغي له أن يراه. الماء ماء، والرجال يغرقون.\nسامر: والمدارس؟\nفواز: المدارس تشرب ما نبيعها إياه."
+      },
+      "gate": {
+        "prompt": "ماذا يقصد فواز بقوله «الرجال يغرقون»؟",
+        "answer": "أنه يعرف كيف مات عودة، ولا يهمه ذلك",
+        "options": [
+          "أنه يعرف كيف مات عودة، ولا يهمه ذلك",
+          "أن الأغوار مكان خطير للسباحة",
+          "أن عودة كان سكران"
+        ],
+        "hint": "Fíjate en la frase de antes: «عودة رأى ما لم يكن ينبغي له أن يراه».",
+        "explain": "«عودة رأى ما لم يكن ينبغي له أن يراه»: Odeh vio lo que no debía ver. ما aquí es relativo: «lo que». Y «الرجال يغرقون», los hombres se ahogan, es una confesión dicha como un refrán.",
+        "tags": [
+          "comprehension",
+          "mawsul"
+        ],
+        "onFail": "Firas rebobina: «رأى ما لا يجب أن يراه…»",
+        "clue": "tasjil",
+        "type": "choice",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "مكاتب شركة الينبوع",
+      "kind": "dialogue",
+      "art": "yanbu",
+      "intro": "عند الفجر، يدخل فراس وأربعة من رجال الشرطة مكاتب الينبوع. فواز في مكتبه وقد لبس سترته، كأنه ينتظركم.",
+      "introEs": "Al amanecer, Firas y cuatro agentes entran en las oficinas de Al Yanbu. Fawwaz está en su despacho con la chaqueta puesta, como si os esperara.",
+      "lines": [
+        {
+          "who": "fawwaz",
+          "fr": "سجلتموني؟ تسجيل بلا أمر قضائي لا قيمة له."
+        },
+        {
+          "who": "fawwaz",
+          "fr": "معكم الإذن؟ إذن اتصلوا بمحاميّ. لن أتكلم إلا أمامه."
+        },
+        {
+          "who": "fawwaz",
+          "fr": "وعودة؟ عودة اختار أن ينظر."
+        }
+      ],
+      "gate": {
+        "prompt": "ماذا يقول فواز في النهاية عن عودة؟",
+        "answer": "إن عودة اختار أن ينظر",
+        "options": [
+          "إن عودة اختار أن ينظر",
+          "إن عودة كان سكران",
+          "إنه لا يعرف عودة"
+        ],
+        "hint": "Escucha la última frase.",
+        "explain": "«عودة اختار أن ينظر»: Odeh eligió mirar. Ya no dice que bebía: dice que se lo buscó. Y «لن أتكلم إلا أمامه», solo hablaré delante de él: لن … إلا es «solo», en futuro.",
+        "tags": [
+          "istithna"
+        ],
+        "fiche": "ar-excepcion",
+        "onFail": "Fawwaz, mientras le esposan: «اختار أن ينظر».",
+        "type": "choice",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "مقهى الحي",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "يقول رامي: «تريد المدعية العامة دليلين لا أكثر: أن فواز كان يشتري المفتش، وأنه كان يعرف كيف مات عودة.»",
+      "introEs": "Rami: «La fiscal quiere dos pruebas. Dos. Que Fawwaz compraba al inspector y que sabía cómo murió Odeh.»",
+      "gate": {
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "كان فواز العطار يدفع للمفتش ليصمت، وكان يعرف كيف مات عودة.",
+        "answer": [
+          "zuruf",
+          "tasjil"
+        ],
+        "options": [
+          "shaia_kidhb",
+          "zuruf",
+          "hisham",
+          "tasjil"
+        ],
+        "hint": "Una pista es de papel; la otra, de voz.",
+        "explain": "La libreta de Samer prueba los sobres semanales de «ف. ع.» y el aviso de la noche de Odeh; la grabación prueba que Fawwaz sabía cómo murió. Lo de Hisham inquieta, pero es la palabra de Nadia sobre una frase.",
+        "onFail": "Rami: «¿Qué apuntaba Samer cada jueves? ¿Y qué dijo Fawwaz con el micrófono delante?»",
+        "tags": [
+          "deduction"
+        ],
+        "type": "proof",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "مقهى الحي",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "يناولك رامي الورقة الأخيرة: «البداية لك، والتوقيع تحتها لي.»",
+      "introEs": "Rami te pasa la última hoja de la temporada. «Tú empiezas. Yo firmo debajo.»",
+      "gate": {
+        "kicker": "Informe",
+        "prompt": "Ordena la primera frase del informe.",
+        "answer": "تبين أن فواز العطار كان يدفع للمفتش كل خميس",
+        "hint": "تبيّن أنّ + كان + presente.",
+        "explain": "«تبيّن أنّ فواز العطار كان يدفع للمفتش كل خميس»: ha quedado establecido que Fawwaz al-Attar pagaba al inspector cada jueves. تبيّن أنّ es la fórmula de los informes; كان + presente expresa la costumbre.",
+        "tags": [
+          "kana-mudari3",
+          "inna"
+        ],
+        "fiche": "ar-kana-presente",
+        "onFail": "Rami ordena: «تبين أن… فواز العطار… كان يدفع… للمفتش كل خميس».",
+        "type": "order",
+        "next": "w"
+      }
+    },
+    {
+      "id": "w",
+      "place": "مقهى الحي",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "gate": {
+        "type": "write",
+        "prompt": "Cierra la temporada: a quién pagaba Fawwaz y qué sabía.",
+        "ideas": [
+          {
+            "es": "quién pagaba",
+            "any": [
+              "فواز",
+              "عطار"
+            ]
+          },
+          {
+            "es": "a quién",
+            "any": [
+              "مفتش",
+              "سامر"
+            ]
+          },
+          {
+            "es": "qué le daba",
+            "any": [
+              "ظرف",
+              "مال",
+              "دفع",
+              "يدفع",
+              "رشو"
+            ]
+          },
+          {
+            "es": "de qué muerte sabía",
+            "any": [
+              "عوده",
+              "عودة"
+            ]
+          }
+        ],
+        "answer": "كان فواز العطار يدفع المال للمفتش كل خميس. ويدل التسجيل على أنه كان يعرف كيف مات عودة.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "مقهى الحي",
+      "kind": "article",
+      "art": "maqha-hayy",
+      "intro": "سيحمل فراس التقرير إلى المدعية العامة قبل التاسعة.",
+      "introEs": "Firas llevará el informe a la fiscal antes de las nueve.",
+      "headline": {
+        "answer": "فواز العطار دفع ثمن صمت المفتش",
+        "tiles": [
+          "فواز",
+          "العطار",
+          "دفع",
+          "ثمن",
+          "صمت",
+          "المفتش"
+        ],
+        "accept": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "دفع فواز العطار للمفتش سامر خليل ظرفا كل خميس.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "قال فواز في التسجيل: «عودة رأى ما لم يكن ينبغي له أن يراه».",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "وجدت ساعة عودة في خزان الصهريج ٤٤-٧٧٢١.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "سامر خليل هو الذي لبس الميكروفون.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "شركة الينبوع يملكها ابن عم وزير.",
+          "verified": false
+        }
+      ],
+      "next": "end"
     }
-   ],
-   "gate": {
-    "prompt": "Pregúntale qué más dijo Fawwaz.",
-    "tiles": [
-     "وماذا",
-     "ماذا",
-     "قال",
-     "أيضا",
-     "؟",
-     "لماذا",
-     "متى"
-    ],
-    "answer": "وماذا قال أيضا؟",
-    "accept": [
-     "ماذا قال أيضا؟"
-    ],
-    "reply": {
-     "who": "nadia",
-     "fr": "«…أو سيغيره له قلبه». بعد يومين مات هشام في مكتبته. والطبيب قال: القلب."
-    },
-    "wrong": [
-     {
-      "match": "متى قال أيضا؟",
-      "fr": "قبل موته بيومين. قلت لك."
-     }
-    ],
-    "confused": "لا أفهم سؤالك.",
-    "hint": "«¿Y qué más…?»: و + ماذا + verbo + أيضا.",
-    "explain": "«وماذا قال أيضا؟»: ¿y qué más dijo? أيضا, al final, es «también, además». La respuesta hiela: «o su corazón se la cambiará». Dos días después, Hisham murió de un infarto.",
-    "tags": [
-     "asila"
-    ],
-    "onFail": "Rami pregunta por ti: «وماذا قال أيضا؟»",
-    "clue": "hisham",
-    "type": "ask",
-    "next": "s5"
-   }
+  ],
+  "ending": {
+    "base": "Fawwaz al-Attar sale esposado de las oficinas de Al Yanbu, entre sus cisternas azules. En un mes, el ministerio precinta los catorce pozos del mapa. Samer Jalil declara contra él; lo juzgan por cohecho, con la pena rebajada por colaborar, y pierde su puesto. El juicio por la muerte de Odeh empieza en primavera; Umm Ali se sienta en primera fila, mirando la bolsa de pruebas donde está el reloj de su marido.",
+    "discreet": "Nadie sabe quién llevaba el micrófono. Samer se muda a Irbid con su familia. A Rami le llega un mensaje sin firma: «شكرا لأنكم لم تذكروا اسمي».",
+    "indiscreet": "El informe decía que Samer llevaba el micrófono. Esa noche alguien le raya el coche de arriba abajo con una sola palabra. Se niega a declarar en el juicio, y la acusación pierde a su testigo principal.",
+    "rumour": "Además, el informe decía que Al Yanbu era del primo del ministro: el rumor que el propio Fawwaz había hecho circular. Su abogado lo usa para ridiculizar el informe entero, y el ministerio exige una rectificación pública.",
+    "ifClue": {}
   },
-  {
-   "id": "s5",
-   "place": "ساحة شركة الينبوع",
-   "kind": "document",
-   "art": "saha-v",
-   "intro": "Con una orden del fiscal, Firas, un antiguo compañero de Rami, entra de noche en el patio de Al Yanbu. Os deja mirar detrás de la cinta. Un técnico abre la escotilla de la cisterna 44-7721.",
-   "doc": {
-    "type": "محضر تفتيش — ساحة شركة الينبوع",
-    "text": "الصهريج ٤٤-٧٧٢١: غسل من الداخل بالضغط.\nعالقة بين فواصل الخزان: ساعة يد رجالية، متوقفة عند ١:٤٠.\nعلى ظهر الساعة: «إلى عودة، من زوجته — ١٩٩٩»."
-   },
-   "gate": {
-    "prompt": "ماذا وجد في قاع الخزان؟",
-    "answer": "ساعة عودة",
-    "options": [
-     "ساعة عودة",
-     "هاتف عودة",
-     "مفتاح المزرعة"
-    ],
-    "hint": "Lee la segunda y la tercera línea.",
-    "explain": "Lavaron la cisterna a presión, pero el reloj quedó atrapado entre los tabiques del tanque: parado a la 1:40, con la dedicatoria de su mujer. Odeh se ahogó dentro de ese tanque. غُسل es pasiva: «fue lavado».",
-    "tags": [
-     "majhul"
-    ],
-    "fiche": "ar-pasiva",
-    "onFail": "Firas levanta la bolsa de pruebas a la luz: «إلى عودة… من زوجته».",
-    "clue": "saa",
-    "type": "choice",
-    "next": "s6"
-   },
-   "search": {
-    "ratio": 0.8,
-    "spots": [
-     {
-      "id": "fatha",
-      "x": 69,
-      "y": 44,
-      "w": 14,
-      "h": 9,
-      "word": [
-       "فتحة الخزان",
-       "la escotilla"
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "مفتش",
+        "inspector"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "فتحة الخزان مفتوحة. في الداخل رائحة كلور قوية، والجدران تلمع من الماء.",
-        "tr": "La escotilla está abierta. Dentro huele fuerte a cloro y las paredes brillan de agua.",
-        "key": true
-       }
-      ]
-     },
-     {
-      "id": "daftar",
-      "x": 9,
-      "y": 60,
-      "w": 14,
-      "h": 20,
-      "word": [
-       "دفتر الصهاريج",
-       "el registro de cisternas"
+      [
+        "رشوة",
+        "soborno"
       ],
-      "acts": [
-       {
-        "v": "اِقْرَأْ",
-        "es": "Leer",
-        "fr": "دفتر الخروج: الصهريج ٤٤ «في الصيانة» منذ صباح ٢٠ تشرين الثاني، بعد ساعات من موت عودة.",
-        "tr": "El registro de salidas: la cisterna 44, «en mantenimiento» desde la mañana del 20 de noviembre, horas después de la muerte de Odeh.",
-        "key": true
-       }
-      ]
-     },
-     {
-      "id": "baramil",
-      "x": 42,
-      "y": 52,
-      "w": 13,
-      "h": 27,
-      "word": [
-       "براميل الكلور",
-       "los bidones de cloro"
+      [
+        "أملى",
+        "dictar"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "براميل كلور مكدسة، أكثر مما تحتاجه أي شركة ماء نظيف.",
-        "tr": "Bidones de cloro amontonados: más de los que necesita cualquier empresa de agua limpia."
-       }
-      ]
-     },
-     {
-      "id": "kharita",
-      "x": 4,
-      "y": 31,
-      "w": 34,
-      "h": 32,
-      "word": [
-       "الخريطة",
-       "el mapa"
+      [
+        "شائعة",
+        "rumor"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "خريطة الأغوار على الحائط، وعليها أربع عشرة نقطة حمراء: أربع عشرة بئرا.",
-        "tr": "Un mapa del valle del Jordán en la pared, con catorce puntos rojos: catorce pozos."
-       }
-      ]
-     },
-     {
-      "id": "kamira",
-      "x": 22,
-      "y": 4,
-      "w": 27,
-      "h": 16,
-      "word": [
-       "الكاميرا",
-       "la cámara"
+      [
+        "عالق",
+        "atrapado"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "كاميرا مراقبة فوق الباب. سلكها مقطوع منذ أسابيع.",
-        "tr": "Una cámara de vigilancia sobre la puerta. Tiene el cable cortado desde hace semanas."
-       }
-      ]
-     },
-     {
-      "id": "khurtum",
-      "x": 13,
-      "y": 81,
-      "w": 40,
-      "h": 16,
-      "word": [
-       "خرطوم الضغط",
-       "la manguera a presión"
+      [
+        "خزان",
+        "depósito"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "خرطوم ماء بالضغط، ما زال مبللا. أحدهم غسل شيئا هنا قبل ساعات.",
-        "tr": "Una manguera a presión, todavía mojada. Alguien ha lavado algo aquí hace unas horas."
-       }
+      [
+        "تسجيل",
+        "grabación"
+      ],
+      [
+        "المدعي العام",
+        "el fiscal"
+      ],
+      [
+        "أمر قضائي",
+        "orden judicial"
+      ],
+      [
+        "لا قيمة له",
+        "no tiene valor"
       ]
-     }
     ]
-   }
   },
-  {
-   "id": "s6",
-   "place": "شاحنة صغيرة، على بعد شارعين",
-   "kind": "document",
-   "art": "shahina",
-   "intro": "Samer acepta verse con Fawwaz con un micrófono pegado al pecho. Firas tiene la autorización del fiscal. Escucháis desde una furgoneta, a dos calles.",
-   "doc": {
-    "type": "تسجيل — بإذن المدعي العام",
-    "text": "فواز: لماذا جئت؟ قلت لك: لا هاتف ولا زيارات.\nسامر: الشرطة وجدت الساعة في الصهريج.\nفواز: عودة رأى ما لم يكن ينبغي له أن يراه. الماء ماء، والرجال يغرقون.\nسامر: والمدارس؟\nفواز: المدارس تشرب ما نبيعها إياه."
-   },
-   "gate": {
-    "prompt": "ماذا يقصد فواز بقوله «الرجال يغرقون»؟",
-    "answer": "أنه يعرف كيف مات عودة، ولا يهمه ذلك",
-    "options": [
-     "أنه يعرف كيف مات عودة، ولا يهمه ذلك",
-     "أن الأغوار مكان خطير للسباحة",
-     "أن عودة كان سكران"
+  "glossary": [
+    [
+      "المفتش",
+      "el inspector",
+      "مُفَتِّش"
     ],
-    "hint": "Fíjate en la frase de antes: «عودة رأى ما لم يكن ينبغي له أن يراه».",
-    "explain": "«عودة رأى ما لم يكن ينبغي له أن يراه»: Odeh vio lo que no debía ver. ما aquí es relativo: «lo que». Y «الرجال يغرقون», los hombres se ahogan, es una confesión dicha como un refrán.",
-    "tags": [
-     "comprehension",
-     "mawsul"
+    [
+      "أنتهي",
+      "acabar",
+      "اِنْتَهى"
     ],
-    "onFail": "Firas rebobina: «رأى ما لا يجب أن يراه…»",
-    "clue": "tasjil",
-    "type": "choice",
-    "next": "s7"
-   }
-  },
-  {
-   "id": "s7",
-   "place": "مكاتب شركة الينبوع",
-   "kind": "dialogue",
-   "art": "yanbu",
-   "intro": "Al amanecer, Firas y cuatro agentes entran en las oficinas de Al Yanbu. Fawwaz está en su despacho con la chaqueta puesta, como si os esperara.",
-   "lines": [
-    {
-     "who": "fawwaz",
-     "fr": "سجلتموني؟ تسجيل بلا أمر قضائي لا قيمة له."
-    },
-    {
-     "who": "fawwaz",
-     "fr": "معكم الإذن؟ إذن اتصلوا بمحاميّ. لن أتكلم إلا أمامه."
-    },
-    {
-     "who": "fawwaz",
-     "fr": "وعودة؟ عودة اختار أن ينظر."
-    }
-   ],
-   "gate": {
-    "prompt": "ماذا يقول فواز في النهاية عن عودة؟",
-    "answer": "إن عودة اختار أن ينظر",
-    "options": [
-     "إن عودة اختار أن ينظر",
-     "إن عودة كان سكران",
-     "إنه لا يعرف عودة"
+    [
+      "ينتهي",
+      "acabe",
+      "اِنْتَهى"
     ],
-    "hint": "Escucha la última frase.",
-    "explain": "«عودة اختار أن ينظر»: Odeh eligió mirar. Ya no dice que bebía: dice que se lo buscó. Y «لن أتكلم إلا أمامه», solo hablaré delante de él: لن … إلا es «solo», en futuro.",
-    "tags": [
-     "istithna"
+    [
+      "يخاف",
+      "teme",
+      "خافَ"
     ],
-    "fiche": "ar-excepcion",
-    "onFail": "Fawwaz, mientras le esposan: «اختار أن ينظر».",
-    "type": "choice",
-    "next": "s8"
-   }
-  },
-  {
-   "id": "s8",
-   "place": "مقهى الحي",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "Rami: «La fiscal quiere dos pruebas. Dos. Que Fawwaz compraba al inspector y que sabía cómo murió Odeh.»",
-   "gate": {
-    "prompt": "¿Qué pistas lo demuestran?",
-    "claim": "كان فواز العطار يدفع للمفتش ليصمت، وكان يعرف كيف مات عودة.",
-    "answer": [
-     "zuruf",
-     "tasjil"
+    [
+      "مسافر",
+      "de viaje",
+      "مُسافِر"
     ],
-    "options": [
-     "shaia_kidhb",
-     "zuruf",
-     "hisham",
-     "tasjil"
+    [
+      "العبدلي",
+      "Al Abdali (barrio de Amán)",
+      "العَبْدَلي"
     ],
-    "hint": "Una pista es de papel; la otra, de voz.",
-    "explain": "La libreta de Samer prueba los sobres semanales de «ف. ع.» y el aviso de la noche de Odeh; la grabación prueba que Fawwaz sabía cómo murió. Lo de Hisham inquieta, pero es la palabra de Nadia sobre una frase.",
-    "onFail": "Rami: «¿Qué apuntaba Samer cada jueves? ¿Y qué dijo Fawwaz con el micrófono delante?»",
-    "tags": [
-     "deduction"
+    [
+      "أملاه",
+      "me lo dictó",
+      "أَمْلى"
     ],
-    "type": "proof",
-    "next": "s9"
-   }
-  },
-  {
-   "id": "s9",
-   "place": "مقهى الحي",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "Rami te pasa la última hoja de la temporada. «Tú empiezas. Yo firmo debajo.»",
-   "gate": {
-    "kicker": "Informe",
-    "prompt": "Ordena la primera frase del informe.",
-    "answer": "تبين أن فواز العطار كان يدفع للمفتش كل خميس",
-    "hint": "تبيّن أنّ + كان + presente.",
-    "explain": "«تبيّن أنّ فواز العطار كان يدفع للمفتش كل خميس»: ha quedado establecido que Fawwaz al-Attar pagaba al inspector cada jueves. تبيّن أنّ es la fórmula de los informes; كان + presente expresa la costumbre.",
-    "tags": [
-     "kana-mudari3",
-     "inna"
+    [
+      "الشائعة",
+      "el rumor",
+      "شائِعَة"
     ],
-    "fiche": "ar-kana-presente",
-    "onFail": "Rami ordena: «تبين أن… فواز العطار… كان يدفع… للمفتش كل خميس».",
-    "type": "order",
-    "next": "s10"
-   }
-  },
-  {
-   "id": "s10",
-   "place": "مقهى الحي",
-   "kind": "article",
-   "art": "maqha-hayy",
-   "intro": "Firas llevará el informe a la fiscal antes de las nueve.",
-   "headline": {
-    "answer": "فواز العطار دفع ثمن صمت المفتش",
-    "tiles": [
-     "فواز",
-     "العطار",
-     "دفع",
-     "ثمن",
-     "صمت",
-     "المفتش"
+    [
+      "شائعة",
+      "rumor",
+      "شائِعَة"
     ],
-    "accept": []
-   },
-   "facts": [
-    {
-     "id": "f1",
-     "fr": "دفع فواز العطار للمفتش سامر خليل ظرفا كل خميس.",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f2",
-     "fr": "قال فواز في التسجيل: «عودة رأى ما لم يكن ينبغي له أن يراه».",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f3",
-     "fr": "وجدت ساعة عودة في خزان الصهريج ٤٤-٧٧٢١.",
-     "verified": true
-    },
-    {
-     "id": "f4",
-     "fr": "سامر خليل هو الذي لبس الميكروفون.",
-     "verified": true,
-     "sensitive": true
-    },
-    {
-     "id": "f5",
-     "fr": "شركة الينبوع يملكها ابن عم وزير.",
-     "verified": false
-    }
-   ],
-   "next": "end"
-  }
- ],
- "ending": {
-  "base": "Fawwaz al-Attar sale esposado de las oficinas de Al Yanbu, entre sus cisternas azules. En un mes, el ministerio precinta los catorce pozos del mapa. Samer Jalil declara contra él; lo juzgan por cohecho, con la pena rebajada por colaborar, y pierde su puesto. El juicio por la muerte de Odeh empieza en primavera; Umm Ali se sienta en primera fila, mirando la bolsa de pruebas donde está el reloj de su marido.",
-  "discreet": "Nadie sabe quién llevaba el micrófono. Samer se muda a Irbid con su familia. A Rami le llega un mensaje sin firma: «شكرا لأنكم لم تذكروا اسمي».",
-  "indiscreet": "El informe decía que Samer llevaba el micrófono. Esa noche alguien le raya el coche de arriba abajo con una sola palabra. Se niega a declarar en el juicio, y la acusación pierde a su testigo principal.",
-  "rumour": "Además, el informe decía que Al Yanbu era del primo del ministro: el rumor que el propio Fawwaz había hecho circular. Su abogado lo usa para ridiculizar el informe entero, y el ministerio exige una rectificación pública.",
-  "ifClue": {}
- },
- "rewards": {
-  "tutoiement": [],
-  "unlocks": [],
-  "vocab": [
-   [
-    "مفتش",
-    "inspector"
-   ],
-   [
-    "رشوة",
-    "soborno"
-   ],
-   [
-    "أملى",
-    "dictar"
-   ],
-   [
-    "شائعة",
-    "rumor"
-   ],
-   [
-    "عالق",
-    "atrapado"
-   ],
-   [
-    "خزان",
-    "depósito"
-   ],
-   [
-    "تسجيل",
-    "grabación"
-   ],
-   [
-    "المدعي العام",
-    "el fiscal"
-   ],
-   [
-    "أمر قضائي",
-    "orden judicial"
-   ],
-   [
-    "لا قيمة له",
-    "no tiene valor"
-   ]
+    [
+      "نشرناها",
+      "lo difundimos",
+      "نَشَرَ"
+    ],
+    [
+      "يقترب",
+      "se acerca",
+      "اِقْتَرَبَ"
+    ],
+    [
+      "يحميها",
+      "la protege",
+      "حَمى"
+    ],
+    [
+      "تحميها",
+      "la protege (ella)",
+      "حَمى"
+    ],
+    [
+      "يحميه",
+      "lo protege",
+      "حَمى"
+    ],
+    [
+      "التي",
+      "que (fem.)",
+      "الَّتي"
+    ],
+    [
+      "ظرف",
+      "sobre",
+      "ظَرْف"
+    ],
+    [
+      "الأرجح",
+      "lo más probable",
+      "أَرْجَح"
+    ],
+    [
+      "عنيد",
+      "testarudo",
+      "عَنيد"
+    ],
+    [
+      "سيغير",
+      "cambiará",
+      "غَيَّرَ"
+    ],
+    [
+      "رأيه",
+      "su opinión",
+      "رَأْي"
+    ],
+    [
+      "سيغيره",
+      "se la cambiará",
+      "غَيَّرَ"
+    ],
+    [
+      "قلبه",
+      "su corazón",
+      "قَلْب"
+    ],
+    [
+      "ساحة",
+      "patio",
+      "ساحَة"
+    ],
+    [
+      "تفتيش",
+      "registro",
+      "تَفْتيش"
+    ],
+    [
+      "غسل",
+      "fue lavado",
+      "غَسَلَ"
+    ],
+    [
+      "بالضغط",
+      "a presión",
+      "ضَغْط"
+    ],
+    [
+      "قاع",
+      "fondo",
+      "قاع"
+    ],
+    [
+      "الخزان",
+      "el depósito",
+      "خَزّان"
+    ],
+    [
+      "خزان",
+      "depósito",
+      "خَزّان"
+    ],
+    [
+      "رجالية",
+      "de hombre",
+      "رِجالِيّ"
+    ],
+    [
+      "متوقفة",
+      "parado",
+      "مُتَوَقِّف"
+    ],
+    [
+      "ظهر",
+      "dorso",
+      "ظَهْر"
+    ],
+    [
+      "فتحة",
+      "escotilla, abertura",
+      "فَتْحَة"
+    ],
+    [
+      "تلمع",
+      "brillan",
+      "لَمَعَ"
+    ],
+    [
+      "الصيانة",
+      "el mantenimiento",
+      "صِيانَة"
+    ],
+    [
+      "مكدسة",
+      "amontonados",
+      "مُكَدَّس"
+    ],
+    [
+      "خريطة",
+      "mapa",
+      "خَريطَة"
+    ],
+    [
+      "نقطة",
+      "punto",
+      "نُقْطَة"
+    ],
+    [
+      "مراقبة",
+      "vigilancia",
+      "مُراقَبَة"
+    ],
+    [
+      "خرطوم",
+      "manguera",
+      "خُرْطوم"
+    ],
+    [
+      "مبللا",
+      "mojado",
+      "مُبَلَّل"
+    ],
+    [
+      "تسجيل",
+      "grabación",
+      "تَسْجيل"
+    ],
+    [
+      "بإذن",
+      "con autorización",
+      "إِذْن"
+    ],
+    [
+      "قاضي",
+      "juez",
+      "قاضٍ"
+    ],
+    [
+      "قاض",
+      "juez",
+      "قاضٍ"
+    ],
+    [
+      "التحقيق",
+      "la instrucción",
+      "تَحْقيق"
+    ],
+    [
+      "زيارات",
+      "visitas",
+      "زِيارَة"
+    ],
+    [
+      "يجب",
+      "debe",
+      "وَجَبَ"
+    ],
+    [
+      "يغرقون",
+      "se ahogan",
+      "غَرِقَ"
+    ],
+    [
+      "تشرب",
+      "beben",
+      "شَرِبَ"
+    ],
+    [
+      "يقصد",
+      "quiere decir",
+      "قَصَدَ"
+    ],
+    [
+      "يهمه",
+      "le importa",
+      "هَمَّ"
+    ],
+    [
+      "للسباحة",
+      "para nadar",
+      "سِباحَة"
+    ],
+    [
+      "سجلتموني",
+      "¿me habéis grabado?",
+      "سَجَّلَ"
+    ],
+    [
+      "قيمة",
+      "valor",
+      "قيمَة"
+    ],
+    [
+      "بمحاميّ",
+      "a mi abogado",
+      "مُحامٍ"
+    ],
+    [
+      "أمامه",
+      "delante de él",
+      "أَمامَ"
+    ],
+    [
+      "إذن",
+      "entonces / permiso",
+      "إِذَنْ"
+    ],
+    [
+      "أمر",
+      "orden",
+      "أَمْر"
+    ],
+    [
+      "قضائي",
+      "judicial",
+      "قَضائِيّ"
+    ],
+    [
+      "المدعي",
+      "el fiscal (con العام)",
+      "مُدَّعٍ"
+    ],
+    [
+      "عالقة",
+      "atrapado",
+      "عالِق"
+    ],
+    [
+      "فواصل",
+      "tabiques",
+      "فاصِل"
+    ],
+    [
+      "زوجته",
+      "su mujer",
+      "زَوْجَة"
+    ],
+    [
+      "ينبغي",
+      "debería",
+      "اِنْبَغى"
+    ],
+    [
+      "نبيعها",
+      "le vendemos",
+      "باعَ"
+    ],
+    [
+      "إياه",
+      "(lo)",
+      "إِيّا"
+    ],
+    [
+      "تبين",
+      "ha quedado claro",
+      "تَبَيَّنَ"
+    ],
+    [
+      "تشرين",
+      "noviembre (con الثاني, en el Levante)",
+      "تِشْرين"
+    ],
+    [
+      "اختار",
+      "eligió",
+      "اِخْتارَ"
+    ],
+    [
+      "ليصمت",
+      "para que callara",
+      "صَمَتَ"
+    ],
+    [
+      "صمت",
+      "silencio",
+      "صَمْت"
+    ],
+    [
+      "الميكروفون",
+      "el micrófono",
+      "ميكْروفون"
+    ],
+    [
+      "لبس",
+      "llevó puesto",
+      "لَبِسَ"
+    ]
   ]
- },
- "glossary": [
-  [
-   "المفتش",
-   "el inspector",
-   "مُفَتِّش"
-  ],
-  [
-   "أنتهي",
-   "acabar",
-   "اِنْتَهى"
-  ],
-  [
-   "ينتهي",
-   "acabe",
-   "اِنْتَهى"
-  ],
-  [
-   "يخاف",
-   "teme",
-   "خافَ"
-  ],
-  [
-   "مسافر",
-   "de viaje",
-   "مُسافِر"
-  ],
-  [
-   "العبدلي",
-   "Al Abdali (barrio de Amán)",
-   "العَبْدَلي"
-  ],
-  [
-   "أملاه",
-   "me lo dictó",
-   "أَمْلى"
-  ],
-  [
-   "الشائعة",
-   "el rumor",
-   "شائِعَة"
-  ],
-  [
-   "شائعة",
-   "rumor",
-   "شائِعَة"
-  ],
-  [
-   "نشرناها",
-   "lo difundimos",
-   "نَشَرَ"
-  ],
-  [
-   "يقترب",
-   "se acerca",
-   "اِقْتَرَبَ"
-  ],
-  [
-   "يحميها",
-   "la protege",
-   "حَمى"
-  ],
-  [
-   "تحميها",
-   "la protege (ella)",
-   "حَمى"
-  ],
-  [
-   "يحميه",
-   "lo protege",
-   "حَمى"
-  ],
-  [
-   "التي",
-   "que (fem.)",
-   "الَّتي"
-  ],
-  [
-   "ظرف",
-   "sobre",
-   "ظَرْف"
-  ],
-  [
-   "الأرجح",
-   "lo más probable",
-   "أَرْجَح"
-  ],
-  [
-   "عنيد",
-   "testarudo",
-   "عَنيد"
-  ],
-  [
-   "سيغير",
-   "cambiará",
-   "غَيَّرَ"
-  ],
-  [
-   "رأيه",
-   "su opinión",
-   "رَأْي"
-  ],
-  [
-   "سيغيره",
-   "se la cambiará",
-   "غَيَّرَ"
-  ],
-  [
-   "قلبه",
-   "su corazón",
-   "قَلْب"
-  ],
-  [
-   "ساحة",
-   "patio",
-   "ساحَة"
-  ],
-  [
-   "تفتيش",
-   "registro",
-   "تَفْتيش"
-  ],
-  [
-   "غسل",
-   "fue lavado",
-   "غَسَلَ"
-  ],
-  [
-   "بالضغط",
-   "a presión",
-   "ضَغْط"
-  ],
-  [
-   "قاع",
-   "fondo",
-   "قاع"
-  ],
-  [
-   "الخزان",
-   "el depósito",
-   "خَزّان"
-  ],
-  [
-   "خزان",
-   "depósito",
-   "خَزّان"
-  ],
-  [
-   "رجالية",
-   "de hombre",
-   "رِجالِيّ"
-  ],
-  [
-   "متوقفة",
-   "parado",
-   "مُتَوَقِّف"
-  ],
-  [
-   "ظهر",
-   "dorso",
-   "ظَهْر"
-  ],
-  [
-   "فتحة",
-   "escotilla, abertura",
-   "فَتْحَة"
-  ],
-  [
-   "تلمع",
-   "brillan",
-   "لَمَعَ"
-  ],
-  [
-   "الصيانة",
-   "el mantenimiento",
-   "صِيانَة"
-  ],
-  [
-   "مكدسة",
-   "amontonados",
-   "مُكَدَّس"
-  ],
-  [
-   "خريطة",
-   "mapa",
-   "خَريطَة"
-  ],
-  [
-   "نقطة",
-   "punto",
-   "نُقْطَة"
-  ],
-  [
-   "مراقبة",
-   "vigilancia",
-   "مُراقَبَة"
-  ],
-  [
-   "خرطوم",
-   "manguera",
-   "خُرْطوم"
-  ],
-  [
-   "مبللا",
-   "mojado",
-   "مُبَلَّل"
-  ],
-  [
-   "تسجيل",
-   "grabación",
-   "تَسْجيل"
-  ],
-  [
-   "بإذن",
-   "con autorización",
-   "إِذْن"
-  ],
-  [
-   "قاضي",
-   "juez",
-   "قاضٍ"
-  ],
-  [
-   "قاض",
-   "juez",
-   "قاضٍ"
-  ],
-  [
-   "التحقيق",
-   "la instrucción",
-   "تَحْقيق"
-  ],
-  [
-   "زيارات",
-   "visitas",
-   "زِيارَة"
-  ],
-  [
-   "يجب",
-   "debe",
-   "وَجَبَ"
-  ],
-  [
-   "يغرقون",
-   "se ahogan",
-   "غَرِقَ"
-  ],
-  [
-   "تشرب",
-   "beben",
-   "شَرِبَ"
-  ],
-  [
-   "يقصد",
-   "quiere decir",
-   "قَصَدَ"
-  ],
-  [
-   "يهمه",
-   "le importa",
-   "هَمَّ"
-  ],
-  [
-   "للسباحة",
-   "para nadar",
-   "سِباحَة"
-  ],
-  [
-   "سجلتموني",
-   "¿me habéis grabado?",
-   "سَجَّلَ"
-  ],
-  [
-   "قيمة",
-   "valor",
-   "قيمَة"
-  ],
-  [
-   "بمحاميّ",
-   "a mi abogado",
-   "مُحامٍ"
-  ],
-  [
-   "أمامه",
-   "delante de él",
-   "أَمامَ"
-  ],
-  [
-   "إذن",
-   "entonces / permiso",
-   "إِذَنْ"
-  ],
-  [
-   "أمر",
-   "orden",
-   "أَمْر"
-  ],
-  [
-   "قضائي",
-   "judicial",
-   "قَضائِيّ"
-  ],
-  [
-   "المدعي",
-   "el fiscal (con العام)",
-   "مُدَّعٍ"
-  ],
-  [
-   "عالقة",
-   "atrapado",
-   "عالِق"
-  ],
-  [
-   "فواصل",
-   "tabiques",
-   "فاصِل"
-  ],
-  [
-   "زوجته",
-   "su mujer",
-   "زَوْجَة"
-  ],
-  [
-   "ينبغي",
-   "debería",
-   "اِنْبَغى"
-  ],
-  [
-   "نبيعها",
-   "le vendemos",
-   "باعَ"
-  ],
-  [
-   "إياه",
-   "(lo)",
-   "إِيّا"
-  ],
-  [
-   "تبين",
-   "ha quedado claro",
-   "تَبَيَّنَ"
-  ],
-  [
-   "تشرين",
-   "noviembre (con الثاني, en el Levante)",
-   "تِشْرين"
-  ],
-  [
-   "اختار",
-   "eligió",
-   "اِخْتارَ"
-  ],
-  [
-   "ليصمت",
-   "para que callara",
-   "صَمَتَ"
-  ],
-  [
-   "صمت",
-   "silencio",
-   "صَمْت"
-  ],
-  [
-   "الميكروفون",
-   "el micrófono",
-   "ميكْروفون"
-  ],
-  [
-   "لبس",
-   "llevó puesto",
-   "لَبِسَ"
-  ]
- ]
 }

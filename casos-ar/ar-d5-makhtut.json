@@ -1,948 +1,991 @@
 {
- "id": "ar-d5-makhtut",
- "lang": "ar",
- "level": "C1",
- "district": "abdoun",
- "role": "detective",
- "title": "أرملة جامع المخطوطات",
- "premise": "Hisham al-Sayrafi, coleccionista de manuscritos, murió hace dos semanas de un infarto en su biblioteca de Abdoun. Diez días después, su viuda denunció el robo de un manuscrito andalusí y reclamó al seguro cuatrocientos mil dinares. El perito de la aseguradora, amigo de Rami, no quiere pagar antes de entender.",
- "grammarTags": [
-  "istithna",
-  "kada",
-  "hal",
-  "tawkid"
- ],
- "start": "s1",
- "compose": [
-  "s9"
- ],
- "helper": "Rami",
- "labels": {
-  "kicker": "تقرير لشركة التأمين",
-  "headline": "Conclusión del informe",
-  "facts": "¿Qué pones en el informe?",
-  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
-  "button": "Entregar el informe",
-  "done": "Entregado",
-  "published": "Tu informe"
- },
- "characters": {
-  "rami": {
-   "name": "رامي",
-   "role": "Inspector retirado",
-   "register": "tu",
-   "voice": {
-    "rate": 0.8,
-    "pitch": 0.8,
-    "voice": 1
-   }
+  "id": "ar-d5-makhtut",
+  "lang": "ar",
+  "level": "C1",
+  "district": "abdoun",
+  "role": "detective",
+  "title": "أرملة جامع المخطوطات",
+  "premise": "Hisham al-Sayrafi, coleccionista de manuscritos, murió hace dos semanas de un infarto en su biblioteca de Abdoun. Diez días después, su viuda denunció el robo de un manuscrito andalusí y reclamó al seguro cuatrocientos mil dinares. El perito de la aseguradora, amigo de Rami, no quiere pagar antes de entender.",
+  "grammarTags": [
+    "istithna",
+    "kada",
+    "hal",
+    "tawkid"
+  ],
+  "start": "s1",
+  "compose": [
+    "s9"
+  ],
+  "helper": "Rami",
+  "labels": {
+    "kicker": "تقرير لشركة التأمين",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué pones en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a quien te lo pidió.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
   },
-  "nadia": {
-   "name": "نادية الصيرفي",
-   "role": "La viuda",
-   "register": "vous",
-   "voice": {
-    "rate": 0.8,
-    "pitch": 1.0,
-    "voice": 0
-   }
-  },
-  "salma": {
-   "name": "سلمى",
-   "role": "Ama de llaves",
-   "register": "tu",
-   "voice": {
-    "rate": 0.9,
-    "pitch": 1.1,
-    "voice": 0
-   }
-  },
-  "farid": {
-   "name": "فريد",
-   "role": "Anticuario",
-   "register": "vous",
-   "voice": {
-    "rate": 0.8,
-    "pitch": 0.85,
-    "voice": 1
-   }
-  }
- },
- "clues": {
-  "tamin": {
-   "fr": "بعد موت هشام بعشرة أيام، أبلغت أرملته عن سرقة المخطوط وطالبت التأمين بأربعمئة ألف دينار.",
-   "es": "Diez días después de la muerte de Hisham, su viuda denunció el robo y reclamó al seguro 400 000 dinares."
-  },
-  "lakasr": {
-   "fr": "لم تجد الشرطة أثرا لأي كسر.",
-   "es": "La policía no encontró rastro de que se forzara nada."
-  },
-  "salma": {
-   "fr": "قبل موت هشام بشهر، رأت سلمى نادية تخرج المخطوط من الخزانة مع رجل غريب.",
-   "es": "Un mes antes de la muerte de Hisham, Salma vio a Nadia sacar el manuscrito del armario con un desconocido."
-  },
-  "nuskha": {
-   "fr": "فريد صنع نسخة من المخطوط هذا الصيف.",
-   "es": "Farid hizo una copia del manuscrito este verano."
-  },
-  "daftar": {
-   "fr": "دفتر فريد: نسخة طبق الأصل للزبونة «ن. ص.» مقابل ثلاثة آلاف دينار نقدا.",
-   "es": "Libro de Farid: una copia idéntica para la clienta «N. S.», 3000 dinares en efectivo."
-  },
-  "hisham": {
-   "fr": "كتب هشام قبل موته بيوم: المخطوط الذي في الخزانة ليس إلا نسخة.",
-   "es": "Hisham escribió el día antes de morir: el manuscrito del armario no es más que una copia."
-  },
-  "iitiraf": {
-   "fr": "نادية: «بعناه. وما سرق لم يكن إلا النسخة. لكنني لم أقتله.»",
-   "es": "Nadia: «Lo vendimos. Lo robado no era más que la copia. Pero yo no lo maté.»"
-  },
-  "mazraa": {
-   "fr": "رفض هشام ثلاث مرات أن يؤجر مزرعة الأغوار لشركة مياه. بعد موته أجرتها نادية.",
-   "es": "Hisham se negó tres veces a alquilar la finca del valle del Jordán a una empresa de agua. Tras su muerte, Nadia se la alquiló."
-  }
- },
- "scenes": [
-  {
-   "id": "s1",
-   "place": "مقهى الحي",
-   "kind": "dialogue",
-   "art": "maqha-hayy",
-   "intro": "Cae la tarde sobre Amán. Rami ha traído un informe de la aseguradora y lo deja abierto entre las tazas.",
-   "lines": [
-    {
-     "who": "rami",
-     "fr": "مات هشام الصيرفي قبل أسبوعين بنوبة قلبية، وهو جالس في مكتبته. لم يشك أحد في شيء."
+  "characters": {
+    "rami": {
+      "name": "رامي",
+      "role": "Inspector retirado",
+      "register": "tu",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.8,
+        "voice": 1
+      }
     },
-    {
-     "who": "rami",
-     "fr": "وبعد موته بعشرة أيام، أبلغت أرملته عن سرقة مخطوط أندلسي نادر، وطالبت شركة التأمين بأربعمئة ألف دينار."
+    "nadia": {
+      "name": "نادية الصيرفي",
+      "role": "La viuda",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 1.0,
+        "voice": 0
+      }
     },
-    {
-     "who": "rami",
-     "fr": "المحقق في الشركة صديقي. لا يريد أن يدفع قبل أن يفهم."
+    "salma": {
+      "name": "سلمى",
+      "role": "Ama de llaves",
+      "register": "tu",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 1.1,
+        "voice": 0
+      }
+    },
+    "farid": {
+      "name": "فريد",
+      "role": "Anticuario",
+      "register": "vous",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.85,
+        "voice": 1
+      }
     }
-   ],
-   "gate": {
-    "prompt": "متى أبلغت الأرملة عن السرقة؟",
-    "answer": "بعد موت زوجها بعشرة أيام",
-    "options": [
-     "بعد موت زوجها بعشرة أيام",
-     "قبل موته بأسبوع",
-     "يوم موته"
-    ],
-    "hint": "Escucha la segunda frase.",
-    "explain": "«بعد موته بعشرة أيام»: diez días después de su muerte. بِـ + cantidad expresa la distancia en el tiempo. Y وهو جالس es un ḥāl en forma de frase: mientras estaba sentado.",
-    "tags": [
-     "comprehension",
-     "hal"
-    ],
-    "onFail": "Rami da golpecitos en el informe: «بعد موته… بعشرة أيام».",
-    "clue": "tamin",
-    "type": "choice",
-    "next": "s2"
-   }
   },
-  {
-   "id": "s2",
-   "place": "عبدون · la biblioteca de Hisham",
-   "kind": "dialogue",
-   "art": "maktaba",
-   "intro": "Nadia al-Sayrafi os recibe de luto, impecable. La vitrina del manuscrito está vacía y limpia, sin un cristal roto.",
-   "lines": [
-    {
-     "who": "nadia",
-     "fr": "لم يكن هشام يحب أحدا كما كان يحب كتبه."
+  "clues": {
+    "tamin": {
+      "fr": "بعد موت هشام بعشرة أيام، أبلغت أرملته عن سرقة المخطوط وطالبت التأمين بأربعمئة ألف دينار.",
+      "es": "Diez días después de la muerte de Hisham, su viuda denunció el robo y reclamó al seguro 400 000 dinares."
     },
-    {
-     "who": "nadia",
-     "fr": "سرقوا المخطوط ليلة السبت، ولم يأخذوا شيئا سواه."
+    "lakasr": {
+      "fr": "لم تجد الشرطة أثرا لأي كسر.",
+      "es": "La policía no encontró rastro de que se forzara nada."
     },
-    {
-     "who": "nadia",
-     "fr": "والغريب أن الشرطة لم تجد أثرا لأي كسر، وكأن اللص كان يملك المفتاح."
+    "salma": {
+      "fr": "قبل موت هشام بشهر، رأت سلمى نادية تخرج المخطوط من الخزانة مع رجل غريب.",
+      "es": "Un mes antes de la muerte de Hisham, Salma vio a Nadia sacar el manuscrito del armario con un desconocido."
+    },
+    "nuskha": {
+      "fr": "فريد صنع نسخة من المخطوط هذا الصيف.",
+      "es": "Farid hizo una copia del manuscrito este verano."
+    },
+    "daftar": {
+      "fr": "دفتر فريد: نسخة طبق الأصل للزبونة «ن. ص.» مقابل ثلاثة آلاف دينار نقدا.",
+      "es": "Libro de Farid: una copia idéntica para la clienta «N. S.», 3000 dinares en efectivo."
+    },
+    "hisham": {
+      "fr": "كتب هشام قبل موته بيوم: المخطوط الذي في الخزانة ليس إلا نسخة.",
+      "es": "Hisham escribió el día antes de morir: el manuscrito del armario no es más que una copia."
+    },
+    "iitiraf": {
+      "fr": "نادية: «بعناه. وما سرق لم يكن إلا النسخة. لكنني لم أقتله.»",
+      "es": "Nadia: «Lo vendimos. Lo robado no era más que la copia. Pero yo no lo maté.»"
+    },
+    "mazraa": {
+      "fr": "رفض هشام ثلاث مرات أن يؤجر مزرعة الأغوار لشركة مياه. بعد موته أجرتها نادية.",
+      "es": "Hisham se negó tres veces a alquilar la finca del valle del Jordán a una empresa de agua. Tras su muerte, Nadia se la alquiló."
     }
-   ],
-   "gate": {
-    "prompt": "ماذا لاحظت الشرطة؟",
-    "answer": "لم تجد أثرا لأي كسر",
-    "options": [
-     "لم تجد أثرا لأي كسر",
-     "وجدت النافذة مكسورة",
-     "وجدت بصمات اللص"
-    ],
-    "hint": "Escucha la última frase.",
-    "explain": "Nada forzado: como si el ladrón tuviera la llave. Lo dice la propia Nadia, con كَأَنَّ (como si). Y سواه: aparte de él, la excepción con سِوى.",
-    "tags": [
-     "istithna",
-     "inna"
-    ],
-    "fiche": "ar-excepcion",
-    "onFail": "Nadia mira la vitrina intacta: «لا كسر… لا شيء».",
-    "clue": "lakasr",
-    "type": "choice",
-    "next": "s3"
-   }
   },
-  {
-   "id": "s3",
-   "place": "عبدون · la cocina",
-   "kind": "dialogue",
-   "art": "matbakh-abdoun",
-   "intro": "En la cocina, Salma, el ama de llaves, frota una cacerola que ya está limpia. Habla sin levantar la vista.",
-   "lines": [
+  "scenes": [
     {
-     "who": "salma",
-     "fr": "كنت أنظف المكتبة كل يوم، عشر سنوات."
+      "id": "s1",
+      "place": "مقهى الحي",
+      "kind": "dialogue",
+      "art": "maqha-hayy",
+      "intro": "يحل المساء على عمان. أحضر رامي تقريرا من شركة التأمين، وتركه مفتوحا بين الفناجين.",
+      "introEs": "Cae la tarde sobre Amán. Rami ha traído un informe de la aseguradora y lo deja abierto entre las tazas.",
+      "lines": [
+        {
+          "who": "rami",
+          "fr": "مات هشام الصيرفي قبل أسبوعين بنوبة قلبية، وهو جالس في مكتبته. لم يشك أحد في شيء."
+        },
+        {
+          "who": "rami",
+          "fr": "وبعد موته بعشرة أيام، أبلغت أرملته عن سرقة مخطوط أندلسي نادر، وطالبت شركة التأمين بأربعمئة ألف دينار."
+        },
+        {
+          "who": "rami",
+          "fr": "المحقق في الشركة صديقي. لا يريد أن يدفع قبل أن يفهم."
+        }
+      ],
+      "gate": {
+        "prompt": "متى أبلغت الأرملة عن السرقة؟",
+        "answer": "بعد موت زوجها بعشرة أيام",
+        "options": [
+          "بعد موت زوجها بعشرة أيام",
+          "قبل موته بأسبوع",
+          "يوم موته"
+        ],
+        "hint": "Escucha la segunda frase.",
+        "explain": "«بعد موته بعشرة أيام»: diez días después de su muerte. بِـ + cantidad expresa la distancia en el tiempo. Y وهو جالس es un ḥāl en forma de frase: mientras estaba sentado.",
+        "tags": [
+          "comprehension",
+          "hal"
+        ],
+        "onFail": "Rami da golpecitos en el informe: «بعد موته… بعشرة أيام».",
+        "clue": "tamin",
+        "type": "choice",
+        "next": "s2"
+      }
     },
     {
-     "who": "salma",
-     "fr": "قبل موت السيد بشهر، رأيت السيدة تخرج المخطوط من الخزانة، ومعها رجل لا أعرفه. ما إن رأتني حتى أغلقت الباب."
+      "id": "s2",
+      "place": "عبدون · la biblioteca de Hisham",
+      "kind": "dialogue",
+      "art": "maktaba",
+      "intro": "تستقبلكما نادية الصيرفي بثياب الحداد، في غاية الأناقة. خزانة المخطوط فارغة ونظيفة، ولا أثر لزجاج مكسور.",
+      "introEs": "Nadia al-Sayrafi os recibe de luto, impecable. La vitrina del manuscrito está vacía y limpia, sin un cristal roto.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "لم يكن هشام يحب أحدا كما كان يحب كتبه."
+        },
+        {
+          "who": "nadia",
+          "fr": "سرقوا المخطوط ليلة السبت، ولم يأخذوا شيئا سواه."
+        },
+        {
+          "who": "nadia",
+          "fr": "والغريب أن الشرطة لم تجد أثرا لأي كسر، وكأن اللص كان يملك المفتاح."
+        }
+      ],
+      "gate": {
+        "prompt": "ماذا لاحظت الشرطة؟",
+        "answer": "لم تجد أثرا لأي كسر",
+        "options": [
+          "لم تجد أثرا لأي كسر",
+          "وجدت النافذة مكسورة",
+          "وجدت بصمات اللص"
+        ],
+        "hint": "Escucha la última frase.",
+        "explain": "Nada forzado: como si el ladrón tuviera la llave. Lo dice la propia Nadia, con كَأَنَّ (como si). Y سواه: aparte de él, la excepción con سِوى.",
+        "tags": [
+          "istithna",
+          "inna"
+        ],
+        "fiche": "ar-excepcion",
+        "onFail": "Nadia mira la vitrina intacta: «لا كسر… لا شيء».",
+        "clue": "lakasr",
+        "type": "choice",
+        "next": "s3"
+      }
     },
     {
-     "who": "salma",
-     "fr": "لا تخبرها أني قلت لك شيئا… سأفقد عملي، وأنا وحدي مع ثلاثة أولاد."
+      "id": "s3",
+      "place": "عبدون · la cocina",
+      "kind": "dialogue",
+      "art": "matbakh-abdoun",
+      "intro": "في المطبخ، تفرك سلمى، مدبرة المنزل، قدرا نظيفة أصلا. تتكلم دون أن ترفع عينيها.",
+      "introEs": "En la cocina, Salma, el ama de llaves, frota una cacerola que ya está limpia. Habla sin levantar la vista.",
+      "lines": [
+        {
+          "who": "salma",
+          "fr": "كنت أنظف المكتبة كل يوم، عشر سنوات."
+        },
+        {
+          "who": "salma",
+          "fr": "قبل موت السيد بشهر، رأيت السيدة تخرج المخطوط من الخزانة، ومعها رجل لا أعرفه. ما إن رأتني حتى أغلقت الباب."
+        },
+        {
+          "who": "salma",
+          "fr": "لا تخبرها أني قلت لك شيئا… سأفقد عملي، وأنا وحدي مع ثلاثة أولاد."
+        }
+      ],
+      "gate": {
+        "prompt": "ماذا رأت سلمى قبل موت السيد بشهر؟",
+        "answer": "السيدة تخرج المخطوط مع رجل غريب",
+        "options": [
+          "السيدة تخرج المخطوط مع رجل غريب",
+          "السيد هشام يبيع المخطوط",
+          "لصا يدخل في الليل"
+        ],
+        "hint": "Escucha la segunda frase.",
+        "explain": "Vio a Nadia sacar el manuscrito con un desconocido, un mes antes de la muerte. ما إن… حتى: en cuanto la vio, cerró la puerta.",
+        "tags": [
+          "kada"
+        ],
+        "fiche": "ar-kada",
+        "onFail": "Salma, casi en un susurro: «السيدة… والمخطوط… ورجل».",
+        "clue": "salma",
+        "type": "choice",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "جبل عمان · tienda de antigüedades",
+      "kind": "dialogue",
+      "art": "tuhaf",
+      "intro": "يستقبلكما فريد، تاجر التحف، بين صناديق الكتب القديمة والخرائط المؤطرة. على يديه بقع من حبر بني.",
+      "introEs": "Farid, el anticuario, os recibe entre cajas de libros viejos y mapas enmarcados. Tiene las manos manchadas de tinta marrón.",
+      "lines": [
+        {
+          "who": "farid",
+          "fr": "هشام؟ كان صديقي، رحمه الله. أعرف المخطوط جيدا."
+        },
+        {
+          "who": "farid",
+          "fr": "لا، لم أره منذ سنوات. لماذا تسألون؟"
+        }
+      ],
+      "gate": {
+        "prompt": "Pregúntale si ha hecho una copia del manuscrito.",
+        "tiles": [
+          "هل",
+          "صنعت",
+          "نسخة",
+          "من",
+          "المخطوط",
+          "؟",
+          "متى",
+          "لماذا"
+        ],
+        "answer": "هل صنعت نسخة من المخطوط؟",
+        "accept": [],
+        "reply": {
+          "who": "farid",
+          "fr": "نسخة؟… نعم، هذا الصيف، بطلب من زبون. لا أذكر اسمه. صنع النسخ ليس جريمة."
+        },
+        "wrong": [
+          {
+            "match": "لماذا صنعت نسخة من المخطوط؟",
+            "fr": "من قال إنني صنعت شيئا؟"
+          }
+        ],
+        "confused": "لا أفهم سؤالك.",
+        "hint": "Pregunta de sí o no: هل + verbo en pasado.",
+        "explain": "«هل صنعت نسخة من المخطوط؟»: ¿ha hecho usted una copia? Farid lo reconoce… y luego dice no recordar el nombre del cliente.",
+        "tags": [
+          "asila"
+        ],
+        "onFail": "Rami pregunta por ti: «هل صنعت نسخة من المخطوط؟»",
+        "clue": "nuskha",
+        "type": "ask",
+        "next": "s5"
+      }
+    },
+    {
+      "id": "s5",
+      "place": "جبل عمان · el mostrador",
+      "kind": "document",
+      "art": "tuhaf",
+      "intro": "بينما ينشغل فريد بزبون، يفتح رامي دفتر الطلبات الموضوع على المنضدة.",
+      "introEs": "Mientras Farid atiende a un cliente, Rami abre el libro de encargos que hay en el mostrador.",
+      "doc": {
+        "type": "دفتر الطلبات",
+        "text": "١٤ آب: نسخة طبق الأصل — مخطوط أندلسي، ورق قديم، حبر بني.\nالزبونة: ن. ص.\nالثمن: ثلاثة آلاف دينار، دفعت نقدا.\nملاحظة: التسليم في عبدون، ليلا."
+      },
+      "gate": {
+        "prompt": "من هي «ن. ص.» على الأرجح؟",
+        "answer": "نادية الصيرفي",
+        "options": [
+          "نادية الصيرفي",
+          "سلمى",
+          "شركة التأمين"
+        ],
+        "hint": "Las iniciales, y el lugar de entrega.",
+        "explain": "N. S., entrega en Abdoun, de noche: todo apunta a Nadia al-Sayrafi. Y Farid dijo «un cliente» (زبون): el libro dice «una clienta» (زبونة).",
+        "tags": [
+          "deduction"
+        ],
+        "onFail": "Rami tapa todo salvo las iniciales: «ن. ص.… في عبدون».",
+        "clue": "daftar",
+        "type": "choice",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "عبدون · el escritorio de Hisham",
+      "kind": "document",
+      "art": "maktaba-v",
+      "intro": "تسمح لكما سلمى بدخول المكتب بعد خروج نادية. في الدرج رسالة لم ترسل.",
+      "introEs": "Salma os deja entrar en el despacho cuando Nadia sale. En el cajón hay una carta sin enviar.",
+      "doc": {
+        "type": "رسالة لم ترسل — إلى المحامي",
+        "text": "عزيزي المحامي،\nلقد اكتشفت اليوم أن المخطوط الذي في الخزانة ليس إلا نسخة. لم أكد أصدق عيني.\nأرجو أن تأتي غدا صباحا؛ لا أريد أن أتكلم في الهاتف، ولا أن يسمعني أحد في البيت.\nوجاءني اليوم، للمرة الثالثة، رجل من شركة مياه يريد أن يستأجر مزرعة الأغوار. قلت له للمرة الثالثة: لا.\nهشام — ٢٨ آب"
+      },
+      "gate": {
+        "prompt": "Completa tus notas con el verbo كاد («estar a punto de»).",
+        "sentence": "لم ___ هشام يصدق عينيه.",
+        "answer": "يكد",
+        "tr": "Hisham apenas podía creer lo que veía.",
+        "hint": "«Casi no»: كادَ en negativo.",
+        "explain": "لم يكد + presente: apenas, casi no. يكد es el apocopado de يكاد. La carta es del 28 de agosto: Hisham murió al día siguiente. Tras لم va el apocopado (يكد), no يكاد ni el pasado كاد; y el sujeto es masculino (هشام), no تكد.",
+        "tags": [
+          "kada"
+        ],
+        "fiche": "ar-kada",
+        "onFail": "Rami lee en voz alta: «لم أكد… أصدق».",
+        "clue": "hisham",
+        "type": "gap",
+        "next": "s7"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "durj",
+            "x": 42,
+            "y": 64,
+            "w": 20,
+            "h": 6,
+            "word": [
+              "الدُّرْجُ",
+              "el cajón"
+            ],
+            "acts": [
+              {
+                "v": "اِفْتَحْهُ",
+                "es": "Abrirlo",
+                "fr": "في الدُّرْجِ رِسالَةٌ لَمْ تُرْسَلْ.",
+                "tr": "En el cajón hay una carta sin enviar.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "adasa",
+            "x": 42,
+            "y": 58,
+            "w": 12,
+            "h": 5,
+            "word": [
+              "العَدَسَةُ",
+              "la lupa"
+            ],
+            "acts": [
+              {
+                "v": "خُذْ",
+                "es": "Coger",
+                "fr": "عَدَسَةٌ مُكَبِّرَةٌ ثَقيلَةٌ.",
+                "tr": "Una lupa pesada."
+              }
+            ]
+          },
+          {
+            "id": "awraq",
+            "x": 24,
+            "y": 59,
+            "w": 18,
+            "h": 9,
+            "word": [
+              "الأَوْراقُ",
+              "los papeles"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "أَوْراقٌ عَنِ المَخْطوطاتِ.",
+                "tr": "Papeles sobre manuscritos."
+              }
+            ]
+          },
+          {
+            "id": "khizana",
+            "x": 64,
+            "y": 23,
+            "w": 31,
+            "h": 45,
+            "word": [
+              "الخِزانَةُ الزُّجاجِيَّةُ",
+              "la vitrina"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "الخِزانَةُ فارِغَةٌ وَنَظيفَةٌ. لا زُجاجَ مَكْسورٌ.",
+                "tr": "La vitrina está vacía y limpia. No hay cristales rotos."
+              }
+            ]
+          },
+          {
+            "id": "kura",
+            "x": 46,
+            "y": 40,
+            "w": 17,
+            "h": 20,
+            "word": [
+              "الكُرَةُ الأَرْضِيَّةُ",
+              "el globo terráqueo"
+            ],
+            "acts": [
+              {
+                "v": "أَدِرْها",
+                "es": "Girarlo",
+                "fr": "الكُرَةُ تَدورُ بِبُطْءٍ.",
+                "tr": "El globo gira despacio."
+              }
+            ]
+          },
+          {
+            "id": "misbah",
+            "x": 16,
+            "y": 38,
+            "w": 10,
+            "h": 11,
+            "word": [
+              "المِصْباحُ",
+              "la lámpara"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "المِصْباحُ مُضاءٌ.",
+                "tr": "La lámpara está encendida."
+              }
+            ]
+          },
+          {
+            "id": "kutub",
+            "x": 0,
+            "y": 2,
+            "w": 55,
+            "h": 36,
+            "word": [
+              "الكُتُبُ",
+              "los libros"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "كُتُبٌ قَديمَةٌ جِدًّا.",
+                "tr": "Libros muy antiguos."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "place": "مقهى الحي",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "يقول رامي: «سرقة ليلة السبت… ما الذي سرق في الحقيقة؟ أريد دليلين.»",
+      "introEs": "Rami: «El robo de la noche del sábado… ¿qué se robó en realidad? Demuéstramelo con dos pistas.»",
+      "gate": {
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "المخطوط الأصلي لم يسرق ليلة السبت: قبل موت هشام لم يكن في الخزانة إلا نسخة، ولم يسرق إلا النسخة.",
+        "answer": [
+          "daftar",
+          "hisham"
+        ],
+        "options": [
+          "lakasr",
+          "daftar",
+          "hisham",
+          "tamin"
+        ],
+        "hint": "Quién encargó una copia, y qué descubrió Hisham antes de morir.",
+        "explain": "Nadia encargó una copia idéntica en agosto, y Hisham descubrió el 28 que en el armario solo quedaba una copia. El original ya no estaba antes del «robo». Que no hubiera nada forzado lo hace sospechoso, pero no lo demuestra.",
+        "onFail": "Rami: «¿Qué dice el libro de Farid? ¿Y qué escribió Hisham?»",
+        "tags": [
+          "deduction"
+        ],
+        "type": "proof",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "عبدون · la biblioteca",
+      "kind": "dialogue",
+      "art": "maktaba",
+      "intro": "تستمع نادية دون أن تقاطع أحدا، ثم تصب لنفسها كأس ماء على مهل.",
+      "introEs": "Nadia escucha sin interrumpir. Luego se sirve un vaso de agua, despacio.",
+      "lines": [
+        {
+          "who": "nadia",
+          "fr": "عشرون سنة وأنا أعيش مع رجل لا يرى إلا الورق."
+        },
+        {
+          "who": "nadia",
+          "fr": "نعم، بعناه، أنا وفريد. وما سرق ليلة السبت لم يكن إلا النسخة."
+        },
+        {
+          "who": "nadia",
+          "fr": "وبعد موته أجرت مزرعة الأغوار لشركة مياه. المزرعة باسمي وباسمه. هو كان يرفض، وأنا كنت أحتاج إلى المال."
+        },
+        {
+          "who": "nadia",
+          "fr": "لكنني لم أقتله. قلبه هو الذي قتله. وأنتم لا تستطيعون أن تثبتوا غير ذلك."
+        }
+      ],
+      "gate": {
+        "prompt": "بماذا تعترف نادية؟",
+        "answer": "ببيع المخطوط الأصلي، وتنكر أنها قتلت زوجها",
+        "options": [
+          "ببيع المخطوط الأصلي، وتنكر أنها قتلت زوجها",
+          "بقتل زوجها",
+          "بأن فريد سرق المخطوط وحده"
+        ],
+        "hint": "Escucha las dos últimas frases.",
+        "explain": "Reconoce la venta y que lo «robado» era la copia; niega la muerte, y tiene razón en algo: eso no está demostrado. لم يكن إلا النسخة: no era más que la copia.",
+        "tags": [
+          "istithna"
+        ],
+        "onFail": "Nadia repite, fría: «بعناه… لكنني لم أقتله».",
+        "clue": "iitiraf",
+        "type": "choice",
+        "next": "s9"
+      },
+      "highlights": []
+    },
+    {
+      "id": "s9",
+      "place": "مقهى الحي",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "ينتظر الخبير التقرير هذه الليلة.",
+      "introEs": "El perito espera el informe esta noche.",
+      "gate": {
+        "kicker": "Informe",
+        "prompt": "Ordena la primera frase del informe.",
+        "answer": "لم يسرق ليلة السبت إلا نسخة المخطوط",
+        "hint": "Negación, verbo en pasiva, cuándo, y la excepción al final.",
+        "explain": "«لم يسرق ليلة السبت إلا نسخة المخطوط»: la noche del sábado solo se robó la copia. لم… إلا: solo; يُسْرَقْ es pasiva.",
+        "tags": [
+          "istithna",
+          "majhul"
+        ],
+        "onFail": "Rami ordena: «لم يسرق… ليلة السبت… إلا… نسخة المخطوط».",
+        "type": "order",
+        "next": "w"
+      }
+    },
+    {
+      "id": "w",
+      "place": "مقهى الحي",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "gate": {
+        "type": "write",
+        "prompt": "Explica a la aseguradora qué robaron en realidad.",
+        "ideas": [
+          {
+            "es": "qué robaron",
+            "any": [
+              "نسخ"
+            ]
+          },
+          {
+            "es": "quién la hizo o la encargó",
+            "any": [
+              "فريد",
+              "نادي"
+            ]
+          },
+          {
+            "es": "qué pasó con el original",
+            "any": [
+              "بيع",
+              "باع",
+              "يباع"
+            ]
+          }
+        ],
+        "answer": "ما سرق ليلة السبت كان نسخة صنعها فريد بطلب من نادية، لأن المخطوط الأصلي بيع قبل موت هشام.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "مقهى الحي",
+      "kind": "article",
+      "art": "maqha-hayy",
+      "intro": "سيوقع رامي معك.",
+      "introEs": "Rami firmará contigo.",
+      "headline": {
+        "answer": "التأمين لا يدفع ثمن نسخة",
+        "accept": [],
+        "tiles": [
+          "التأمين",
+          "لا",
+          "يدفع",
+          "ثمن",
+          "نسخة"
+        ]
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "بيع المخطوط الأصلي قبل موت هشام الصيرفي.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "ما سرق ليلة السبت كان نسخة صنعها فريد بطلب من نادية.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "دفعت نادية لفريد ثلاثة آلاف دينار نقدا ثمن النسخة.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "رأت سلمى نادية تخرج المخطوط من الخزانة مع رجل غريب.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "نادية قتلت زوجها.",
+          "verified": false
+        }
+      ],
+      "next": "end"
     }
-   ],
-   "gate": {
-    "prompt": "ماذا رأت سلمى قبل موت السيد بشهر؟",
-    "answer": "السيدة تخرج المخطوط مع رجل غريب",
-    "options": [
-     "السيدة تخرج المخطوط مع رجل غريب",
-     "السيد هشام يبيع المخطوط",
-     "لصا يدخل في الليل"
-    ],
-    "hint": "Escucha la segunda frase.",
-    "explain": "Vio a Nadia sacar el manuscrito con un desconocido, un mes antes de la muerte. ما إن… حتى: en cuanto la vio, cerró la puerta.",
-    "tags": [
-     "kada"
-    ],
-    "fiche": "ar-kada",
-    "onFail": "Salma, casi en un susurro: «السيدة… والمخطوط… ورجل».",
-    "clue": "salma",
-    "type": "choice",
-    "next": "s4"
-   }
+  ],
+  "ending": {
+    "base": "La aseguradora rechaza la reclamación y lo pone en manos de la fiscalía. Al salir, Rami ve en la mesa de Nadia un contrato recién firmado: la finca del valle del Jordán, a nombre de los dos, alquilada a una empresa de agua llamada Al Yanbu. Meses después, el manuscrito original aparece en una subasta de Londres, con un nuevo propietario y una historia inventada.",
+    "discreet": "Nadie sabe quién habló. Salma sigue limpiando la biblioteca vacía hasta que se vende la casa; luego Rami le encuentra trabajo en casa de una prima.",
+    "indiscreet": "El informe nombraba a Salma. Nadia la despide esa misma tarde, sin pagarle el mes. Rami pasa una semana buscándole trabajo, sin decirte nada.",
+    "rumour": "Además, el informe acusaba a Nadia de haber matado a su marido. El médico que firmó el certificado de defunción confirma el infarto, y su abogado usa tu error para pedir que se anule todo lo demás.",
+    "ifClue": {}
   },
-  {
-   "id": "s4",
-   "place": "جبل عمان · tienda de antigüedades",
-   "kind": "dialogue",
-   "art": "tuhaf",
-   "intro": "Farid, el anticuario, os recibe entre cajas de libros viejos y mapas enmarcados. Tiene las manos manchadas de tinta marrón.",
-   "lines": [
-    {
-     "who": "farid",
-     "fr": "هشام؟ كان صديقي، رحمه الله. أعرف المخطوط جيدا."
-    },
-    {
-     "who": "farid",
-     "fr": "لا، لم أره منذ سنوات. لماذا تسألون؟"
-    }
-   ],
-   "gate": {
-    "prompt": "Pregúntale si ha hecho una copia del manuscrito.",
-    "tiles": [
-     "هل",
-     "صنعت",
-     "نسخة",
-     "من",
-     "المخطوط",
-     "؟",
-     "متى",
-     "لماذا"
-    ],
-    "answer": "هل صنعت نسخة من المخطوط؟",
-    "accept": [],
-    "reply": {
-     "who": "farid",
-     "fr": "نسخة؟… نعم، هذا الصيف، بطلب من زبون. لا أذكر اسمه. صنع النسخ ليس جريمة."
-    },
-    "wrong": [
-     {
-      "match": "لماذا صنعت نسخة من المخطوط؟",
-      "fr": "من قال إنني صنعت شيئا؟"
-     }
-    ],
-    "confused": "لا أفهم سؤالك.",
-    "hint": "Pregunta de sí o no: هل + verbo en pasado.",
-    "explain": "«هل صنعت نسخة من المخطوط؟»: ¿ha hecho usted una copia? Farid lo reconoce… y luego dice no recordar el nombre del cliente.",
-    "tags": [
-     "asila"
-    ],
-    "onFail": "Rami pregunta por ti: «هل صنعت نسخة من المخطوط؟»",
-    "clue": "nuskha",
-    "type": "ask",
-    "next": "s5"
-   }
-  },
-  {
-   "id": "s5",
-   "place": "جبل عمان · el mostrador",
-   "kind": "document",
-   "art": "tuhaf",
-   "intro": "Mientras Farid atiende a un cliente, Rami abre el libro de encargos que hay en el mostrador.",
-   "doc": {
-    "type": "دفتر الطلبات",
-    "text": "١٤ آب: نسخة طبق الأصل — مخطوط أندلسي، ورق قديم، حبر بني.\nالزبونة: ن. ص.\nالثمن: ثلاثة آلاف دينار، دفعت نقدا.\nملاحظة: التسليم في عبدون، ليلا."
-   },
-   "gate": {
-    "prompt": "من هي «ن. ص.» على الأرجح؟",
-    "answer": "نادية الصيرفي",
-    "options": [
-     "نادية الصيرفي",
-     "سلمى",
-     "شركة التأمين"
-    ],
-    "hint": "Las iniciales, y el lugar de entrega.",
-    "explain": "N. S., entrega en Abdoun, de noche: todo apunta a Nadia al-Sayrafi. Y Farid dijo «un cliente» (زبون): el libro dice «una clienta» (زبونة).",
-    "tags": [
-     "deduction"
-    ],
-    "onFail": "Rami tapa todo salvo las iniciales: «ن. ص.… في عبدون».",
-    "clue": "daftar",
-    "type": "choice",
-    "next": "s6"
-   }
-  },
-  {
-   "id": "s6",
-   "place": "عبدون · el escritorio de Hisham",
-   "kind": "document",
-   "art": "maktaba-v",
-   "intro": "Salma os deja entrar en el despacho cuando Nadia sale. En el cajón hay una carta sin enviar.",
-   "doc": {
-    "type": "رسالة لم ترسل — إلى المحامي",
-    "text": "عزيزي المحامي،\nلقد اكتشفت اليوم أن المخطوط الذي في الخزانة ليس إلا نسخة. لم أكد أصدق عيني.\nأرجو أن تأتي غدا صباحا؛ لا أريد أن أتكلم في الهاتف، ولا أن يسمعني أحد في البيت.\nوجاءني اليوم، للمرة الثالثة، رجل من شركة مياه يريد أن يستأجر مزرعة الأغوار. قلت له للمرة الثالثة: لا.\nهشام — ٢٨ آب"
-   },
-   "gate": {
-    "prompt": "Completa tus notas.",
-    "sentence": "لم ___ هشام يصدق عينيه.",
-    "answer": "يكد",
-    "options": [
-     "يكد",
-     "يكاد",
-     "كاد",
-     "تكد"
-    ],
-    "tr": "Hisham apenas podía creer lo que veía.",
-    "hint": "«Casi no»: كادَ en negativo.",
-    "explain": "لم يكد + presente: apenas, casi no. يكد es el apocopado de يكاد. La carta es del 28 de agosto: Hisham murió al día siguiente. Tras لم va el apocopado (يكد), no يكاد ni el pasado كاد; y el sujeto es masculino (هشام), no تكد.",
-    "tags": [
-     "kada"
-    ],
-    "fiche": "ar-kada",
-    "onFail": "Rami lee en voz alta: «لم أكد… أصدق».",
-    "clue": "hisham",
-    "type": "gap",
-    "next": "s7"
-   },
-   "search": {
-    "ratio": 0.8,
-    "spots": [
-     {
-      "id": "durj",
-      "x": 42,
-      "y": 64,
-      "w": 20,
-      "h": 6,
-      "word": [
-       "الدُّرْجُ",
-       "el cajón"
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "أرملة",
+        "viuda"
       ],
-      "acts": [
-       {
-        "v": "اِفْتَحْهُ",
-        "es": "Abrirlo",
-        "fr": "في الدُّرْجِ رِسالَةٌ لَمْ تُرْسَلْ.",
-        "tr": "En el cajón hay una carta sin enviar.",
-        "key": true
-       }
-      ]
-     },
-     {
-      "id": "adasa",
-      "x": 42,
-      "y": 58,
-      "w": 12,
-      "h": 5,
-      "word": [
-       "العَدَسَةُ",
-       "la lupa"
+      [
+        "جامع مخطوطات",
+        "coleccionista de manuscritos"
       ],
-      "acts": [
-       {
-        "v": "خُذْ",
-        "es": "Coger",
-        "fr": "عَدَسَةٌ مُكَبِّرَةٌ ثَقيلَةٌ.",
-        "tr": "Una lupa pesada."
-       }
-      ]
-     },
-     {
-      "id": "awraq",
-      "x": 24,
-      "y": 59,
-      "w": 18,
-      "h": 9,
-      "word": [
-       "الأَوْراقُ",
-       "los papeles"
+      [
+        "مخطوط",
+        "manuscrito"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "أَوْراقٌ عَنِ المَخْطوطاتِ.",
-        "tr": "Papeles sobre manuscritos."
-       }
-      ]
-     },
-     {
-      "id": "khizana",
-      "x": 64,
-      "y": 23,
-      "w": 31,
-      "h": 45,
-      "word": [
-       "الخِزانَةُ الزُّجاجِيَّةُ",
-       "la vitrina"
+      [
+        "نوبة قلبية",
+        "infarto"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "الخِزانَةُ فارِغَةٌ وَنَظيفَةٌ. لا زُجاجَ مَكْسورٌ.",
-        "tr": "La vitrina está vacía y limpia. No hay cristales rotos."
-       }
-      ]
-     },
-     {
-      "id": "kura",
-      "x": 46,
-      "y": 40,
-      "w": 17,
-      "h": 20,
-      "word": [
-       "الكُرَةُ الأَرْضِيَّةُ",
-       "el globo terráqueo"
+      [
+        "أبلغ عن",
+        "denunciar"
       ],
-      "acts": [
-       {
-        "v": "أَدِرْها",
-        "es": "Girarlo",
-        "fr": "الكُرَةُ تَدورُ بِبُطْءٍ.",
-        "tr": "El globo gira despacio."
-       }
-      ]
-     },
-     {
-      "id": "misbah",
-      "x": 16,
-      "y": 38,
-      "w": 10,
-      "h": 11,
-      "word": [
-       "المِصْباحُ",
-       "la lámpara"
+      [
+        "التأمين",
+        "el seguro"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "المِصْباحُ مُضاءٌ.",
-        "tr": "La lámpara está encendida."
-       }
-      ]
-     },
-     {
-      "id": "kutub",
-      "x": 0,
-      "y": 2,
-      "w": 55,
-      "h": 36,
-      "word": [
-       "الكُتُبُ",
-       "los libros"
+      [
+        "خزانة",
+        "armario, vitrina"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "كُتُبٌ قَديمَةٌ جِدًّا.",
-        "tr": "Libros muy antiguos."
-       }
+      [
+        "نسخة طبق الأصل",
+        "copia idéntica"
+      ],
+      [
+        "زبون / زبونة",
+        "cliente / clienta"
+      ],
+      [
+        "أثر",
+        "huella, rastro"
+      ],
+      [
+        "اعترف / أنكر",
+        "confesar / negar"
       ]
-     }
     ]
-   }
   },
-  {
-   "id": "s7",
-   "place": "مقهى الحي",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "Rami: «El robo de la noche del sábado… ¿qué se robó en realidad? Demuéstramelo con dos pistas.»",
-   "gate": {
-    "prompt": "¿Qué pistas lo demuestran?",
-    "claim": "المخطوط الأصلي لم يسرق ليلة السبت: قبل موت هشام لم يكن في الخزانة إلا نسخة، ولم يسرق إلا النسخة.",
-    "answer": [
-     "daftar",
-     "hisham"
+  "glossary": [
+    [
+      "أرملة",
+      "viuda",
+      "أَرْمَلَة"
     ],
-    "options": [
-     "lakasr",
-     "daftar",
-     "hisham",
-     "tamin"
+    [
+      "أرملته",
+      "su viuda",
+      "أَرْمَلَة"
     ],
-    "hint": "Quién encargó una copia, y qué descubrió Hisham antes de morir.",
-    "explain": "Nadia encargó una copia idéntica en agosto, y Hisham descubrió el 28 que en el armario solo quedaba una copia. El original ya no estaba antes del «robo». Que no hubiera nada forzado lo hace sospechoso, pero no lo demuestra.",
-    "onFail": "Rami: «¿Qué dice el libro de Farid? ¿Y qué escribió Hisham?»",
-    "tags": [
-     "deduction"
+    [
+      "الجامع",
+      "el coleccionista",
+      "جامِع"
     ],
-    "type": "proof",
-    "next": "s8"
-   }
-  },
-  {
-   "id": "s8",
-   "place": "عبدون · la biblioteca",
-   "kind": "dialogue",
-   "art": "maktaba",
-   "intro": "Nadia escucha sin interrumpir. Luego se sirve un vaso de agua, despacio.",
-   "lines": [
-    {
-     "who": "nadia",
-     "fr": "عشرون سنة وأنا أعيش مع رجل لا يرى إلا الورق."
-    },
-    {
-     "who": "nadia",
-     "fr": "نعم، بعناه، أنا وفريد. وما سرق ليلة السبت لم يكن إلا النسخة."
-    },
-    {
-     "who": "nadia",
-     "fr": "وبعد موته أجرت مزرعة الأغوار لشركة مياه. المزرعة باسمي وباسمه. هو كان يرفض، وأنا كنت أحتاج إلى المال."
-    },
-    {
-     "who": "nadia",
-     "fr": "لكنني لم أقتله. قلبه هو الذي قتله. وأنتم لا تستطيعون أن تثبتوا غير ذلك."
-    }
-   ],
-   "gate": {
-    "prompt": "بماذا تعترف نادية؟",
-    "answer": "ببيع المخطوط الأصلي، وتنكر أنها قتلت زوجها",
-    "options": [
-     "ببيع المخطوط الأصلي، وتنكر أنها قتلت زوجها",
-     "بقتل زوجها",
-     "بأن فريد سرق المخطوط وحده"
+    [
+      "بنوبة",
+      "de un ataque",
+      "نَوْبَة"
     ],
-    "hint": "Escucha las dos últimas frases.",
-    "explain": "Reconoce la venta y que lo «robado» era la copia; niega la muerte, y tiene razón en algo: eso no está demostrado. لم يكن إلا النسخة: no era más que la copia.",
-    "tags": [
-     "istithna"
+    [
+      "قلبية",
+      "cardíaco",
+      "قَلْبِيّ"
     ],
-    "onFail": "Nadia repite, fría: «بعناه… لكنني لم أقتله».",
-    "clue": "iitiraf",
-    "type": "choice",
-    "next": "s9"
-   },
-   "highlights": []
-  },
-  {
-   "id": "s9",
-   "place": "مقهى الحي",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "El perito espera el informe esta noche.",
-   "gate": {
-    "kicker": "Informe",
-    "prompt": "Ordena la primera frase del informe.",
-    "answer": "لم يسرق ليلة السبت إلا نسخة المخطوط",
-    "hint": "Negación, verbo en pasiva, cuándo, y la excepción al final.",
-    "explain": "«لم يسرق ليلة السبت إلا نسخة المخطوط»: la noche del sábado solo se robó la copia. لم… إلا: solo; يُسْرَقْ es pasiva.",
-    "tags": [
-     "istithna",
-     "majhul"
+    [
+      "جالس",
+      "sentado",
+      "جالِس"
     ],
-    "onFail": "Rami ordena: «لم يسرق… ليلة السبت… إلا… نسخة المخطوط».",
-    "type": "order",
-    "next": "s10"
-   }
-  },
-  {
-   "id": "s10",
-   "place": "مقهى الحي",
-   "kind": "article",
-   "art": "maqha-hayy",
-   "intro": "Rami firmará contigo.",
-   "headline": {
-    "answer": "التأمين لا يدفع ثمن نسخة",
-    "accept": [],
-    "tiles": [
-     "التأمين",
-     "لا",
-     "يدفع",
-     "ثمن",
-     "نسخة"
+    [
+      "يشك",
+      "sospecha",
+      "شَكَّ"
+    ],
+    [
+      "أبلغت",
+      "denunció",
+      "أَبْلَغَ"
+    ],
+    [
+      "مخطوط",
+      "manuscrito",
+      "مَخْطوط"
+    ],
+    [
+      "المخطوط",
+      "el manuscrito",
+      "مَخْطوط"
+    ],
+    [
+      "أندلسي",
+      "andalusí",
+      "أَنْدَلُسِيّ"
+    ],
+    [
+      "نادر",
+      "raro",
+      "نادِر"
+    ],
+    [
+      "طالبت",
+      "reclamó",
+      "طالَبَ"
+    ],
+    [
+      "التأمين",
+      "el seguro",
+      "تَأْمين"
+    ],
+    [
+      "المحقق",
+      "el investigador",
+      "مُحَقِّق"
+    ],
+    [
+      "سواه",
+      "aparte de él",
+      "سِوى"
+    ],
+    [
+      "أثرا",
+      "rastro",
+      "أَثَر"
+    ],
+    [
+      "كسر",
+      "rotura",
+      "كَسْر"
+    ],
+    [
+      "وكأن",
+      "como si",
+      "كَأَنَّ"
+    ],
+    [
+      "اللص",
+      "el ladrón",
+      "لِصّ"
+    ],
+    [
+      "يملك",
+      "tiene, posee",
+      "مَلَكَ"
+    ],
+    [
+      "الخزانة",
+      "el armario",
+      "خِزانَة"
+    ],
+    [
+      "سأفقد",
+      "perderé",
+      "فَقَدَ"
+    ],
+    [
+      "رحمه الله",
+      "que en paz descanse",
+      "رَحِمَ"
+    ],
+    [
+      "نسخة",
+      "copia",
+      "نُسْخَة"
+    ],
+    [
+      "النسخة",
+      "la copia",
+      "نُسْخَة"
+    ],
+    [
+      "زبون",
+      "cliente",
+      "زَبون"
+    ],
+    [
+      "الزبونة",
+      "la clienta",
+      "زَبونَة"
+    ],
+    [
+      "جريمة",
+      "delito",
+      "جَريمَة"
+    ],
+    [
+      "طبق الأصل",
+      "idéntica al original",
+      "طِبْق"
+    ],
+    [
+      "حبر",
+      "tinta",
+      "حِبْر"
+    ],
+    [
+      "التسليم",
+      "la entrega",
+      "تَسْليم"
+    ],
+    [
+      "اكتشفت",
+      "descubrí",
+      "اِكْتَشَفَ"
+    ],
+    [
+      "أكد",
+      "casi (no)",
+      "كادَ"
+    ],
+    [
+      "يكد",
+      "casi (no)",
+      "كادَ"
+    ],
+    [
+      "أصدق",
+      "creer",
+      "صَدَّقَ"
+    ],
+    [
+      "عينيه",
+      "sus ojos",
+      "عَيْن"
+    ],
+    [
+      "بعناه",
+      "lo vendimos",
+      "باعَ"
+    ],
+    [
+      "بيع",
+      "fue vendido",
+      "باعَ"
+    ],
+    [
+      "تثبتوا",
+      "demostrar",
+      "أَثْبَتَ"
+    ],
+    [
+      "تنكر",
+      "niega",
+      "أَنْكَرَ"
+    ],
+    [
+      "يسرق",
+      "es robado",
+      "سَرَقَ"
+    ],
+    [
+      "سرق",
+      "fue robado",
+      "سَرَقَ"
+    ],
+    [
+      "يستأجر",
+      "alquilar (tomar en alquiler)",
+      "اِسْتَأْجَرَ"
+    ],
+    [
+      "مزرعة",
+      "finca",
+      "مَزْرَعَة"
+    ],
+    [
+      "الأغوار",
+      "el valle del Jordán",
+      "الأَغْوار"
+    ],
+    [
+      "للمرة",
+      "por vez",
+      "مَرَّة"
+    ],
+    [
+      "الثالثة",
+      "tercera",
+      "ثالِث"
+    ],
+    [
+      "أجرت",
+      "alquiló / alquilé (dar en alquiler)",
+      "أَجَّرَ"
+    ],
+    [
+      "أجرتها",
+      "la alquiló",
+      "أَجَّرَ"
+    ],
+    [
+      "باسمي",
+      "a mi nombre",
+      "اِسْم"
+    ],
+    [
+      "وباسمه",
+      "y a su nombre",
+      "اِسْم"
+    ],
+    [
+      "يرفض",
+      "se negaba",
+      "رَفَضَ"
     ]
-   },
-   "facts": [
-    {
-     "id": "f1",
-     "fr": "بيع المخطوط الأصلي قبل موت هشام الصيرفي.",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f2",
-     "fr": "ما سرق ليلة السبت كان نسخة صنعها فريد بطلب من نادية.",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f3",
-     "fr": "دفعت نادية لفريد ثلاثة آلاف دينار نقدا ثمن النسخة.",
-     "verified": true
-    },
-    {
-     "id": "f4",
-     "fr": "رأت سلمى نادية تخرج المخطوط من الخزانة مع رجل غريب.",
-     "verified": true,
-     "sensitive": true
-    },
-    {
-     "id": "f5",
-     "fr": "نادية قتلت زوجها.",
-     "verified": false
-    }
-   ],
-   "next": "end"
-  }
- ],
- "ending": {
-  "base": "La aseguradora rechaza la reclamación y lo pone en manos de la fiscalía. Al salir, Rami ve en la mesa de Nadia un contrato recién firmado: la finca del valle del Jordán, a nombre de los dos, alquilada a una empresa de agua llamada Al Yanbu. Meses después, el manuscrito original aparece en una subasta de Londres, con un nuevo propietario y una historia inventada.",
-  "discreet": "Nadie sabe quién habló. Salma sigue limpiando la biblioteca vacía hasta que se vende la casa; luego Rami le encuentra trabajo en casa de una prima.",
-  "indiscreet": "El informe nombraba a Salma. Nadia la despide esa misma tarde, sin pagarle el mes. Rami pasa una semana buscándole trabajo, sin decirte nada.",
-  "rumour": "Además, el informe acusaba a Nadia de haber matado a su marido. El médico que firmó el certificado de defunción confirma el infarto, y su abogado usa tu error para pedir que se anule todo lo demás.",
-  "ifClue": {}
- },
- "rewards": {
-  "tutoiement": [],
-  "unlocks": [],
-  "vocab": [
-   [
-    "أرملة",
-    "viuda"
-   ],
-   [
-    "جامع مخطوطات",
-    "coleccionista de manuscritos"
-   ],
-   [
-    "مخطوط",
-    "manuscrito"
-   ],
-   [
-    "نوبة قلبية",
-    "infarto"
-   ],
-   [
-    "أبلغ عن",
-    "denunciar"
-   ],
-   [
-    "التأمين",
-    "el seguro"
-   ],
-   [
-    "خزانة",
-    "armario, vitrina"
-   ],
-   [
-    "نسخة طبق الأصل",
-    "copia idéntica"
-   ],
-   [
-    "زبون / زبونة",
-    "cliente / clienta"
-   ],
-   [
-    "أثر",
-    "huella, rastro"
-   ],
-   [
-    "اعترف / أنكر",
-    "confesar / negar"
-   ]
   ]
- },
- "glossary": [
-  [
-   "أرملة",
-   "viuda",
-   "أَرْمَلَة"
-  ],
-  [
-   "أرملته",
-   "su viuda",
-   "أَرْمَلَة"
-  ],
-  [
-   "الجامع",
-   "el coleccionista",
-   "جامِع"
-  ],
-  [
-   "بنوبة",
-   "de un ataque",
-   "نَوْبَة"
-  ],
-  [
-   "قلبية",
-   "cardíaco",
-   "قَلْبِيّ"
-  ],
-  [
-   "جالس",
-   "sentado",
-   "جالِس"
-  ],
-  [
-   "يشك",
-   "sospecha",
-   "شَكَّ"
-  ],
-  [
-   "أبلغت",
-   "denunció",
-   "أَبْلَغَ"
-  ],
-  [
-   "مخطوط",
-   "manuscrito",
-   "مَخْطوط"
-  ],
-  [
-   "المخطوط",
-   "el manuscrito",
-   "مَخْطوط"
-  ],
-  [
-   "أندلسي",
-   "andalusí",
-   "أَنْدَلُسِيّ"
-  ],
-  [
-   "نادر",
-   "raro",
-   "نادِر"
-  ],
-  [
-   "طالبت",
-   "reclamó",
-   "طالَبَ"
-  ],
-  [
-   "التأمين",
-   "el seguro",
-   "تَأْمين"
-  ],
-  [
-   "المحقق",
-   "el investigador",
-   "مُحَقِّق"
-  ],
-  [
-   "سواه",
-   "aparte de él",
-   "سِوى"
-  ],
-  [
-   "أثرا",
-   "rastro",
-   "أَثَر"
-  ],
-  [
-   "كسر",
-   "rotura",
-   "كَسْر"
-  ],
-  [
-   "وكأن",
-   "como si",
-   "كَأَنَّ"
-  ],
-  [
-   "اللص",
-   "el ladrón",
-   "لِصّ"
-  ],
-  [
-   "يملك",
-   "tiene, posee",
-   "مَلَكَ"
-  ],
-  [
-   "الخزانة",
-   "el armario",
-   "خِزانَة"
-  ],
-  [
-   "سأفقد",
-   "perderé",
-   "فَقَدَ"
-  ],
-  [
-   "رحمه الله",
-   "que en paz descanse",
-   "رَحِمَ"
-  ],
-  [
-   "نسخة",
-   "copia",
-   "نُسْخَة"
-  ],
-  [
-   "النسخة",
-   "la copia",
-   "نُسْخَة"
-  ],
-  [
-   "زبون",
-   "cliente",
-   "زَبون"
-  ],
-  [
-   "الزبونة",
-   "la clienta",
-   "زَبونَة"
-  ],
-  [
-   "جريمة",
-   "delito",
-   "جَريمَة"
-  ],
-  [
-   "طبق الأصل",
-   "idéntica al original",
-   "طِبْق"
-  ],
-  [
-   "حبر",
-   "tinta",
-   "حِبْر"
-  ],
-  [
-   "التسليم",
-   "la entrega",
-   "تَسْليم"
-  ],
-  [
-   "اكتشفت",
-   "descubrí",
-   "اِكْتَشَفَ"
-  ],
-  [
-   "أكد",
-   "casi (no)",
-   "كادَ"
-  ],
-  [
-   "يكد",
-   "casi (no)",
-   "كادَ"
-  ],
-  [
-   "أصدق",
-   "creer",
-   "صَدَّقَ"
-  ],
-  [
-   "عينيه",
-   "sus ojos",
-   "عَيْن"
-  ],
-  [
-   "بعناه",
-   "lo vendimos",
-   "باعَ"
-  ],
-  [
-   "بيع",
-   "fue vendido",
-   "باعَ"
-  ],
-  [
-   "تثبتوا",
-   "demostrar",
-   "أَثْبَتَ"
-  ],
-  [
-   "تنكر",
-   "niega",
-   "أَنْكَرَ"
-  ],
-  [
-   "يسرق",
-   "es robado",
-   "سَرَقَ"
-  ],
-  [
-   "سرق",
-   "fue robado",
-   "سَرَقَ"
-  ],
-  [
-   "يستأجر",
-   "alquilar (tomar en alquiler)",
-   "اِسْتَأْجَرَ"
-  ],
-  [
-   "مزرعة",
-   "finca",
-   "مَزْرَعَة"
-  ],
-  [
-   "الأغوار",
-   "el valle del Jordán",
-   "الأَغْوار"
-  ],
-  [
-   "للمرة",
-   "por vez",
-   "مَرَّة"
-  ],
-  [
-   "الثالثة",
-   "tercera",
-   "ثالِث"
-  ],
-  [
-   "أجرت",
-   "alquiló / alquilé (dar en alquiler)",
-   "أَجَّرَ"
-  ],
-  [
-   "أجرتها",
-   "la alquiló",
-   "أَجَّرَ"
-  ],
-  [
-   "باسمي",
-   "a mi nombre",
-   "اِسْم"
-  ],
-  [
-   "وباسمه",
-   "y a su nombre",
-   "اِسْم"
-  ],
-  [
-   "يرفض",
-   "se negaba",
-   "رَفَضَ"
-  ]
- ]
 }

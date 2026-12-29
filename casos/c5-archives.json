@@ -69,7 +69,8 @@
       "id": "s1",
       "place": "Agence Morel, quai de Serbie",
       "kind": "document",
-      "intro": "Jueves, 9:00. Anne-Sophie Garnier deja una carta sobre la mesa de Simone. Membrete de un bufete de la Presqu'île.",
+      "intro": "Jeudi, 9 h. Anne-Sophie Garnier dépose une lettre sur la table de Simone. En-tête d'un cabinet de la Presqu'île.",
+      "introEs": "Jueves, 9:00. Anne-Sophie Garnier deja una carta sobre la mesa de Simone. Membrete de un bufete de la Presqu'île.",
       "doc": {
         "type": "Mise en demeure adressée à Mme Odile Dubreuil",
         "text": "Madame,\nVous affirmez publiquement que notre cliente, la société Saône Horizon, aurait obtenu la modification d'un rapport d'expertise. De telles allégations, qui ne reposent sur aucun document authentique, portent gravement atteinte à sa réputation.\nNous vous mettons en demeure de cesser ces déclarations sous huit jours, faute de quoi notre cliente se réserve le droit d'engager toute action utile, notamment pour diffamation.\nVeuillez agréer, Madame, l'expression de nos salutations distinguées."
@@ -148,13 +149,15 @@
         "next": "s3"
       },
       "art": "agence",
-      "intro": "Anne-Sophie se quita las gafas y te explica lo que necesita."
+      "intro": "Anne-Sophie retire ses lunettes et t'explique ce dont elle a besoin.",
+      "introEs": "Anne-Sophie se quita las gafas y te explica lo que necesita."
     },
     {
       "id": "s3",
       "place": "Archives municipales",
       "kind": "dialogue",
-      "intro": "Un edificio de piedra junto al Saona. Gilles Morand, archivero, te recibe entre estanterías metálicas. Habla como escribe: con frases largas y un punto de ironía. Le das el número de depósito de Henri.",
+      "intro": "Un bâtiment de pierre au bord de la Saône. Gilles Morand, archiviste, te reçoit entre des rayonnages métalliques. Il parle comme il écrit : en longues phrases, avec une pointe d'ironie. Tu lui donnes le numéro de dépôt d'Henri.",
+      "introEs": "Un edificio de piedra junto al Saona. Gilles Morand, archivero, te recibe entre estanterías metálicas. Habla como escribe: con frases largas y un punto de ironía. Le das el número de depósito de Henri.",
       "lines": [
         {
           "who": "morand",
@@ -194,7 +197,8 @@
       "id": "s4",
       "place": "Archives municipales, salle de lecture",
       "kind": "document",
-      "intro": "Antes de traer la caja, Morand te tiende la ficha histórica de los talleres.",
+      "intro": "Avant d'apporter la boîte, Morand te tend la fiche historique des ateliers.",
+      "introEs": "Antes de traer la caja, Morand te tiende la ficha histórica de los talleres.",
       "doc": {
         "type": "Notice historique — Ateliers de la rue d'Austerlitz",
         "text": "Les ateliers furent construits en 1824, lorsque les canuts, chassés de la ville basse, s'installèrent sur les pentes de la Croix-Rousse. Leurs plafonds, d'une hauteur inhabituelle, accueillirent les métiers Jacquard. Les canuts y travaillèrent jusqu'en 1930, date à laquelle le dernier métier cessa de battre. Le bâtiment, longtemps oublié, ne fit l'objet d'aucune protection."
@@ -222,7 +226,8 @@
       "id": "s5",
       "place": "Archives municipales, salle de lecture",
       "kind": "document",
-      "intro": "Morand vuelve con una caja gris y unos guantes de algodón. La abres. Dentro no hay un original firmado. Hay dos.",
+      "intro": "Morand revient avec une boîte grise et des gants de coton. Tu l'ouvres. À l'intérieur, il n'y a pas un original signé. Il y en a deux.",
+      "introEs": "Morand vuelve con una caja gris y unos guantes de algodón. La abres. Dentro no hay un original firmado. Hay dos.",
       "doc": {
         "type": "Registre des dépôts — n° 2019-114",
         "text": "Objet : rapport d'expertise « Ateliers d'Austerlitz », version signée, 31 pages.\nDéposé par : H. Dubreuil, le 2 avril 2019. Tampon des Archives municipales.\nDemande de classement « non communicable » (service Patrimoine, 20 juin 2019) : refusée.\nConsultation : É. Vidal, chercheur, 9 mars 2021.\nReconditionnement du dossier : C. Rivière, 10 mars 2021."
@@ -412,8 +417,9 @@
       "id": "s6",
       "place": "Archives municipales",
       "kind": "document",
-      "intro": "Despegas el sobre del fondo de la caja. Dentro, una carta escrita a mano, fechada el 10 de marzo de 2021.",
-      "introNoClue": "Al levantar los dos informes, ves un sobre pegado al fondo de la caja. Dentro, una carta escrita a mano, fechada el 10 de marzo de 2021.",
+      "intro": "Tu décolles l'enveloppe du fond de la boîte. Dedans, une lettre écrite à la main, datée du 10 mars 2021.",
+      "introEs": "Despegas el sobre del fondo de la caja. Dentro, una carta escrita a mano, fechada el 10 de marzo de 2021.",
+      "introNoClue": "En soulevant les deux rapports, tu vois une enveloppe collée au fond de la boîte. Dedans, une lettre écrite à la main, datée du 10 mars 2021.",
       "needsClue": "vidal",
       "doc": {
         "type": "Lettre de Camille Rivière, 10 mars 2021",
@@ -444,13 +450,15 @@
         "next": "s7",
         "clue": "lettre-camille"
       },
-      "art": "archives"
+      "art": "archives",
+      "introNoClueEs": "Al levantar los dos informes, ves un sobre pegado al fondo de la caja. Dentro, una carta escrita a mano, fechada el 10 de marzo de 2021."
     },
     {
       "id": "s7",
       "place": "Esplanade de Fourvière, dimanche",
       "kind": "dialogue",
-      "intro": "Domingo, 10:00. Toda Lyon a vuestros pies. Martine Rivière ha elegido el sitio: aquí venía con su hija de pequeña. No ha traído flores. Lleva en el bolso, impresa, la foto de la carta de Camille que le enviaste anoche.",
+      "intro": "Dimanche, 10 h. Tout Lyon à vos pieds. Martine Rivière a choisi l'endroit : elle y venait avec sa fille quand celle-ci était petite. Elle n'a pas apporté de fleurs. Dans son sac, imprimée, la photo de la lettre de Camille que tu lui as envoyée hier soir.",
+      "introEs": "Domingo, 10:00. Toda Lyon a vuestros pies. Martine Rivière ha elegido el sitio: aquí venía con su hija de pequeña. No ha traído flores. Lleva en el bolso, impresa, la foto de la carta de Camille que le enviaste anoche.",
       "lines": [
         {
           "who": "martine",
@@ -509,7 +517,8 @@
       "id": "s8",
       "place": "Hôtel de Ville, couloir du service Patrimoine",
       "kind": "dialogue",
-      "intro": "Lunes. Pascal Gilet, que pidió en 2019 que el expediente no se pudiera consultar, te recibe de pie, en el pasillo del ayuntamiento. Le enseñas una foto de los dos ejemplares.",
+      "intro": "Lundi. Pascal Gilet, qui avait demandé en 2019 que le dossier ne soit pas communiqué, te reçoit debout, dans un couloir de la mairie. Tu lui montres une photo des deux exemplaires.",
+      "introEs": "Lunes. Pascal Gilet, que pidió en 2019 que el expediente no se pudiera consultar, te recibe de pie, en el pasillo del ayuntamiento. Le enseñas una foto de los dos ejemplares.",
       "lines": [
         {
           "who": "gilet",
@@ -535,15 +544,57 @@
           "discours-rapporte"
         ],
         "onFail": "Simone relee tu frase y la tacha: «Il n'a rien reconnu. Et il t'a reçu. Cite-le, exactement».",
-        "next": "s9"
+        "next": "w"
       },
       "art": "couloir"
+    },
+    {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Contesta al bufete de Saône Horizon: qué hay en la caja y cómo llegó lo que sobra.",
+        "ideas": [
+          {
+            "es": "que existe el original",
+            "any": [
+              "original",
+              "authentique"
+            ]
+          },
+          {
+            "es": "qué más había",
+            "any": [
+              "faux",
+              "copie",
+              "second",
+              "deux exemplaires",
+              "falsifi"
+            ]
+          },
+          {
+            "es": "después de qué visita apareció",
+            "any": [
+              "Vidal"
+            ]
+          }
+        ],
+        "answer": "L'original signé, qui conclut à la protection des ateliers, se trouve bien dans la boîte. Un faux a toutefois été glissé à côté, selon toute vraisemblance lors de la consultation de M. Vidal, en mars 2021.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s9"
+      }
     },
     {
       "id": "s9",
       "place": "Agence Morel, lundi soir",
       "kind": "article",
-      "intro": "El plazo del requerimiento vence el jueves. Anne-Sophie lee por encima de tu hombro. Esta vez tienes el original. Y algo más.",
+      "intro": "Le délai de la mise en demeure expire jeudi. Anne-Sophie lit par-dessus ton épaule. Cette fois, tu as l'original. Et autre chose encore.",
+      "introEs": "El plazo del requerimiento vence el jueves. Anne-Sophie lee por encima de tu hombro. Esta vez tienes el original. Y algo más.",
       "headline": {
         "answer": "L'original du rapport Dubreuil retrouvé, à côté d'un faux",
         "tiles": [

@@ -249,6 +249,12 @@ html[data-lang=ar] #view-cases{--accent:#2E6B4F;--accent-soft:#E2EEE7}
 html[data-lang=pt] #view-cases{--accent:#8F4A12;--accent-soft:#F4EAD9}
 .case-top .sub{font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
 .d-empty{margin:8px 0 0 52px}
+.case-intro-l{font-size:16.5px!important;color:var(--ink)!important}.case-intro-l[lang="ar"]{font:400 21px/1.7 'Amiri',serif!important;font-style:normal!important}
+.intro-es{margin:6px 0 0;font-size:14px;color:var(--muted)}.intro-es summary{display:inline-flex;align-items:center;min-height:36px;cursor:pointer;color:var(--accent);font-weight:500;list-style:none}.intro-es summary::-webkit-details-marker{display:none}.intro-es p{margin:2px 0 6px;line-height:1.5}
+.wr-lead{margin:10px 0 4px}.wr-ideas{list-style:none;margin:0 0 6px;padding:0;font-size:15px;line-height:1.5}.wr-ideas li{padding:2px 0}.wr-ideas .ok{color:#2F6B3C}.wr-ideas .ko{color:var(--accent);font-weight:600}
+textarea.wr-area{height:auto;min-height:120px;padding:12px 14px;line-height:1.5;resize:vertical}textarea.wr-area[lang="ar"]{font:400 22px/1.7 'Amiri',serif}
+.wr-words{display:flex;flex-wrap:wrap;gap:6px}.wr-words button{min-height:40px;padding:0 12px;border:1px solid var(--chip-line);border-radius:10px;background:var(--surface);font:500 16px 'Archivo',sans-serif;color:var(--ink)}.wr-words button[lang="ar"]{font:400 20px 'Amiri',serif}
+.ar-keys{margin-top:8px}.ar-keys>div{display:flex;gap:4px;margin-bottom:4px}.ar-keys button{flex:1;min-width:0;height:44px;padding:0;border:1px solid var(--chip-line);border-radius:8px;background:var(--surface);font:400 20px 'Amiri',serif;color:var(--ink)}.ar-keys .wide{flex:4;font:500 14px 'Archivo',sans-serif}
 .case-intro{font-size:15px;line-height:1.5;color:var(--muted);font-style:italic;margin:6px 0 0}
 .case-tip{margin-top:10px}
 .doc{background:#FFFFFF}
@@ -4720,7 +4726,7 @@ function gateInit(g) {
   if (g.type === 'proof') { st.pf = []; st.pfOrder = shuffle([...g.options]); }
   return st;
 }
-const GATE_KICKER = { ask: 'Interrogatorio', spot: 'Contradicción', board: 'Deducción', proof: 'Pruebas' };
+const GATE_KICKER = { ask: 'Interrogatorio', spot: 'Contradicción', board: 'Deducción', proof: 'Pruebas', write: 'Redacción' };
 const GAME_KICKER = { sopa: 'Sopa de letras', cifra: 'Mensaje cifrado' };
 const askNorm = t => fold(String(t)).replace(/\s+([?!.,؟،])/g, '$1').replace(/\s+/g, ' ').trim();
 /* Frases de un documento para la prueba de contradicción: se conservan los saltos de línea */
@@ -4797,10 +4803,12 @@ function gateHtml(g) {
       else if (checked && o === st.choice) cls += ' wrong';
       return `<button type="button" class="${cls}" data-copt="${i}" aria-pressed="${st.choice === o}" ${cla()} ${checked ? 'disabled' : ''}>${esc(o)}</button>`;
     }).join('')}</div>`;
+  } else if (g.type === 'write') {
+    html += writeHtml(g, st, checked);
   } else {
     html += `<form data-form="case" autocomplete="off"><label class="lbl" for="cin">Tu respuesta</label>
       <input id="cin" class="l-input" type="text" ${cla()} autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(st.typed)}" ${checked ? 'disabled' : ''}>
-      ${checked ? '' : `<div class="acc" role="group" aria-label="Letras con tilde">${accentsOf(cl() === 'ar' ? 'fr' : cl()).map(c => `<button type="button" data-cacc="${c}" aria-label="Insertar ${c}">${c}</button>`).join('')}</div>`}</form>`;
+      ${checked ? '' : cl() === 'ar' ? (st.keys ? arKeysHtml() : '<button type="button" class="btn-link" data-cact="wr-keys">No tengo teclado árabe</button>') : `<div class="acc" role="group" aria-label="Letras con tilde">${accentsOf(cl()).map(c => `<button type="button" data-cacc="${c}" aria-label="Insertar ${c}">${c}</button>`).join('')}</div>`}</form>`;
   }
   if (checked && g.type === 'ask') html += askReplyHtml(g, st);
   const thc = ficheForTags(g.tags, cl(), (curCase() || {}).level, g.fiche);
@@ -4815,8 +4823,9 @@ function gateHtml(g) {
   } else {
     const ok = st.result === 'ok' || st.result === 'accents';
     const cav = typeof avatarSvg === 'function' && avLoad() ? `<span class="fb-av" aria-hidden="true">${avatarSvg(avCur(), ok ? 'ok' : 'ko', 36, ok ? 'hop' : 'shake')}</span>` : '';
-    html += `<div class="fb ${ok ? 'ok' : 'ko'}${cav ? ' with-av' : ''}" role="status">${cav}<strong>${ok ? (st.result === 'accents' ? 'Bien, pero revisa los acentos.' : 'Lo has entendido.') : 'No era eso.'}</strong>`;
-    if (g.type === 'board') { if (!ok) html += `<div class="ans">${g.slots.map(sl => `${esc(sl.label)} <span ${cla()}>${esc(sl.answer)}</span>`).join('<br>')}</div>`; }
+    html += `<div class="fb ${ok ? 'ok' : 'ko'}${cav ? ' with-av' : ''}" role="status">${cav}<strong>${ok ? (st.result === 'accents' ? 'Bien, pero revisa los acentos.' : g.type === 'write' ? 'Están todas las ideas.' : 'Lo has entendido.') : g.type === 'write' ? 'Así podría decirse.' : 'No era eso.'}</strong>`;
+    if (g.type === 'write') html += writeModelHtml(g);
+    else if (g.type === 'board') { if (!ok) html += `<div class="ans">${g.slots.map(sl => `${esc(sl.label)} <span ${cla()}>${esc(sl.answer)}</span>`).join('<br>')}</div>`; }
     else if (g.type === 'spot') { if (!ok) html += `<div class="ans">La frase era: «<span ${cla()}>${esc(g.answer)}</span>»</div>`; }
     else if (g.type === 'game') { /* el propio juego muestra la solución */ }
     else if (g.type === 'proof') { if (!ok) html += `<div class="ans">Las pistas eran: ${g.answer.map(id => `«<span ${cla()}>${esc((curCase().clues[id] || {}).fr || id)}</span>»`).join(' y ')}</div>`; }
@@ -4848,7 +4857,14 @@ function askReplyLine(g, st) {
 function checkGate() {
   const sc = curScene(), g = sc && sc.gate, st = C.gate;
   if (!g || !st || st.result !== null) return;
-  if (g.type === 'spot') {
+  if (g.type === 'write') {
+    const inp = $('#cin'), v = inp ? inp.value : st.typed;
+    if (!v.trim()) { if (inp) inp.focus(); return; }
+    const done = writeCheck(g, st, v);
+    if (!done && !st.give) { renderCases(); const fb = $('#caseBox .fb.warn[role=status]'); if (fb) fb.scrollIntoView({ block: 'center' }); return; }
+    if (!done) st.result = 'ko';
+    setCaseProg(C.cur, p => { p.written = { ...(p.written || {}), [sc.id]: { text: v.trim(), ok: done } }; return p; });
+  } else if (g.type === 'spot') {
     if (st.pick === null) return;
     st.result = spotList(sc, g)[st.pick] === g.answer.trim() ? 'ok' : 'ko';
   } else if (g.type === 'proof') {
@@ -4874,7 +4890,7 @@ function checkGate() {
     const v = inp ? inp.value : '';
     if (!v.trim()) { if (inp) inp.focus(); return; }
     st.typed = v;
-    st.result = grade(v, { answer: g.answer, accept: g.accept || [], _id: 'case/' + C.cur + '/' + sc.id });
+    st.result = cl() === 'ar' ? ([g.answer, ...(g.accept || [])].some(a => wrNorm(a) === wrNorm(v)) ? 'ok' : 'ko') : grade(v, { answer: g.answer, accept: g.accept || [], _id: 'case/' + C.cur + '/' + sc.id });
   }
   if (st.result === 'ko') {
     const given = g.type === 'proof' ? st.pf.map(id => (curCase().clues[id] || {}).fr || id).join(' / ') : g.type === 'ask' ? askBuilt(st) : g.type === 'spot' ? spotList(sc, g)[st.pick] : g.type === 'board' ? g.slots.map((sl, i) => st.picks[i]).join(' / ')
@@ -4894,7 +4910,7 @@ function checkGate() {
 }
 /* Una puerta fallada entra en el repaso espaciado de Mots como un ejercicio más, con su texto de contexto */
 function caseExercise(sc, g) {
-  if (['spot', 'board', 'game', 'proof'].includes(g.type)) return null;
+  if (['spot', 'board', 'game', 'proof', 'write'].includes(g.type)) return null;
   if (g.type === 'ask') {
     const id = cl() + '-caso/' + C.cur + '/' + sc.id;
     const ex = { type: 'order', answer: g.answer, prompt: g.prompt + ' (construye la pregunta)' };
@@ -5298,16 +5314,18 @@ function searchAct(sc, id, i) {
 }
 function sceneHtml(sc) {
   const c = curCase(), p = curProg();
-  const intro = sc.needsClue && !hasClue(sc.needsClue) && sc.introNoClue ? sc.introNoClue : sc.intro;
+  const noClue = sc.needsClue && !hasClue(sc.needsClue) && sc.introNoClue;
+  const intro = noClue ? sc.introNoClue : sc.intro, introEs = noClue ? sc.introNoClueEs : sc.introEs;
+  const introHtml = !intro ? '' : introEs ? `<p class="case-intro case-intro-l" ${cla()}>${tapText(intro)}</p><details class="intro-es"><summary>Ver en castellano</summary><p>${esc(introEs)}</p></details>` : `<p class="case-intro">${esc(intro)}</p>`;
   if (sc.gate && !C.gate) C.gate = gateInit(sc.gate);
   let html = sc.chapter ? `<div class="chapter"><p class="ch-title" ${cla()}>${esc(sc.chapter.title)}</p>${sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
   let art = sc.art || (c.art && c.art[sc.place]);
   if (!artReady(art)) art = null;
   const sr = sc.search && art && sc.search.spots.every(x => x.w) ? searchState(sc) : null;
-  if (sr) html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}` + searchArtHtml(sc, art, sr) + (C.srchFull === sc.id ? srvHtml(sc, art, sr) : '');
+  if (sr) html += `<p class="kicker">${esc(sc.place || '')}</p>${introHtml}` + searchArtHtml(sc, art, sr) + (C.srchFull === sc.id ? srvHtml(sc, art, sr) : '');
   else {
     if (art) html += `<figure class="scene-art"><img src="${esc(artSrc(art))}" alt="" decoding="async" onerror="this.parentNode.remove()"></figure>`;
-    html += `<p class="kicker">${esc(sc.place || '')}</p>${intro ? `<p class="case-intro">${esc(intro)}</p>` : ''}`;
+    html += `<p class="kicker">${esc(sc.place || '')}</p>${introHtml}`;
   }
   if (sr) {
     html += searchPanelHtml(sc, sr);
@@ -5555,6 +5573,7 @@ function renderCases() {
         ${parts.map(t => `<p class="lesson-intro">${esc(t)}</p>`).join('')}
         ${(c.rewards.tutoiement || []).map(w => o.rumour ? `<p class="sub">${esc((c.characters[w] || {}).name || w)} sigue tratándote de usted: ${c.role === 'detective' ? 'un rumor en el informe' : 'un rumor publicado'} pesa.</p>` : `<p class="sub">✓ ${esc((c.characters[w] || {}).name || w)} ya te trata de tú.</p>`).join('')}
         ${c.compose ? `<div class="published"><p class="kicker" style="margin-top:0">${esc((c.labels || {}).published || 'La nota publicada')}</p><p class="pub-head" ${cla()}>${esc(o.headline || '')}</p>${c.compose.map(k => { const g = (c.scenes.find(x => x.id === k) || {}).gate; if (!g) return ''; const t = g.type === 'order' && g.tiles ? g.tiles.join(' ') : g.sentence ? g.sentence.replace(/_{3,}/, g.answer) : g.answer; return `<p class="pub-body" ${cla()}>${tapWords(t)}</p>`; }).join('')}</div>` : ''}
+        ${Object.values(p.written || {}).filter(w => w.ok).map(w => `<div class="published"><p class="kicker" style="margin-top:0">Escrito por ti</p><p class="pub-body" ${cla()}>${tapWords(w.text)}</p></div>`).join('')}
         ${(p.mistakes || []).length ? `<p class="kicker">Para repasar</p><ul class="review-list">${p.mistakes.map(m => `<li><span ${cla()}>${m.sentence ? blankify(m.sentence, m.answer) : esc(m.prompt) + ' → <strong>' + esc(m.answer) + '</strong>'}</span>${m.given ? `<div class="sub">Tu respuesta: <span ${cla()}>${esc(m.given)}</span></div>` : ''}${m.explain ? `<div class="sub">${esc(m.explain)}</div>` : ''}</li>`).join('')}</ul>` : ''}
       </article>
       ${page ? `<article class="card notebook"><p class="kicker" style="margin-top:0">${esc((ui().notebook || {}).title || 'El cuaderno de Mireille')}</p><p class="lesson-intro">${esc(page.intro)}</p><p class="nb-page" ${cla()}>${tapWords(page.text)}</p></article>` : ''}
@@ -5651,7 +5670,7 @@ $('#caseBox').addEventListener('click', e => {
     const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? inp.value.length;
     inp.value = inp.value.slice(0, s) + t.dataset.cacc + inp.value.slice(en);
     C.gate.typed = inp.value;
-    inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+    inp.focus({ preventScroll: true }); const at = s + t.dataset.cacc.length; inp.setSelectionRange(at, at);
     return;
   }
   if (t.dataset.ap !== undefined) { setCaseProg(C.cur, p => { p.article.built.push(+t.dataset.ap); return p; }); renderCases(); return; }
@@ -5683,6 +5702,18 @@ $('#caseBox').addEventListener('click', e => {
       showToast(`Has gastado ${HINT_COST} fichas. Te quedan ${fichas(cl())}.`, null, null, 2400);
     }
     C.gate.hint = true; renderCases();
+  }
+  else if (act === 'wr-help' || act === 'wr-keys' || act === 'wr-give' || act === 'wr-del') {
+    const inp = $('#cin'), st = C.gate;
+    if (!inp || !st) return;
+    if (act === 'wr-del') {
+      const a = inp.selectionStart, b = inp.selectionEnd, from = a === b ? Math.max(0, a - 1) : a;
+      inp.value = inp.value.slice(0, from) + inp.value.slice(b); st.typed = inp.value; inp.setSelectionRange(from, from); return;
+    }
+    st.typed = inp.value;
+    if (act === 'wr-give') { st.give = true; checkGate(); if (st.result === null) { st.result = 'ko'; renderCases(); } return; }
+    st[act === 'wr-help' ? 'help' : 'keys'] = true; renderCases();
+    const el = $('#cin'); if (el && act === 'wr-help') el.focus({ preventScroll: true });
   }
   else if (act === 'check') checkGate();
   else if (act === 'next') afterGate();
@@ -5870,6 +5901,7 @@ async function restoreHere(h) {
 <script src="dicar.js"></script>
 <script src="gramar.js"></script>
 <script src="grampt.js"></script>
+<script src="redactar.js"></script>
 <script src="avatar.js"></script>
 </body>
 </html>

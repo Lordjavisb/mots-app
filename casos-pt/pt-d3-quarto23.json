@@ -741,11 +741,53 @@
           "discurso-indireto"
         ],
         "kicker": "Redacción",
-        "options": [
-          "ia",
-          "vai",
-          "irá",
-          "fosse"
+        "next": "w"
+      }
+    },
+    {
+      "id": "w",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "gate": {
+        "type": "write",
+        "prompt": "Explica a la policía qué hizo Gustavo y por qué.",
+        "ideas": [
+          {
+            "es": "quién lo hizo",
+            "any": [
+              "Gustavo",
+              "Telles"
+            ]
+          },
+          {
+            "es": "qué hizo",
+            "any": [
+              "troc",
+              "substitu",
+              "mud"
+            ]
+          },
+          {
+            "es": "con qué",
+            "any": [
+              "comprimid",
+              "medicament",
+              "remédio"
+            ]
+          },
+          {
+            "es": "por qué",
+            "any": [
+              "mapa",
+              "falso"
+            ]
+          }
+        ],
+        "answer": "O Gustavo trocou os comprimidos do senhor Hale durante o jantar, porque não queria que se soubesse que o mapa era falso.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
         ],
         "next": "s12"
       }

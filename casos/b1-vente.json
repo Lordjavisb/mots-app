@@ -825,12 +825,6 @@
         "prompt": "Pasa la frase de Delorme a estilo indirecto.",
         "sentence": "Laurent Delorme a affirmé qu'il ___ y avoir une erreur.",
         "answer": "devait",
-        "options": [
-          "devait",
-          "doit",
-          "devra",
-          "a dû"
-        ],
         "tr": "Laurent Delorme afirmó que tenía que haber un error.",
         "hint": "El verbo introductor está en pasado («a affirmé»).",
         "explain": "Con un verbo introductor en pasado, el presente de la cita pasa a imperfecto: «il doit» → «il devait».",
@@ -867,9 +861,51 @@
           "relatifs"
         ],
         "onFail": "Simone reordena las tiras: «D'abord ce qu'il a fait. Ensuite, ce qui le prouve».",
-        "next": "s12"
+        "next": "w"
       },
       "art": "agence"
+    },
+    {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Resume para la policía por qué Delorme no puede decir que no sabía nada.",
+        "ideas": [
+          {
+            "es": "que lo sabía",
+            "any": [
+              "savait",
+              "sait",
+              "connaissait",
+              "au courant"
+            ]
+          },
+          {
+            "es": "qué objetos vendía",
+            "any": [
+              "volé",
+              "vol&objet",
+              "vol&bijou",
+              "morts"
+            ]
+          },
+          {
+            "es": "qué lo demuestra",
+            "any": [
+              "registre"
+            ]
+          }
+        ],
+        "answer": "Laurent Delorme savait que les objets étaient volés, parce qu'il notait leur origine dans son registre.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s12"
+      }
     },
     {
       "id": "s12",

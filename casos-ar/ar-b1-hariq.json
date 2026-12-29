@@ -1,1213 +1,1252 @@
 {
- "id": "ar-b1-hariq",
- "lang": "ar",
- "level": "B1",
- "district": "ashrafiyeh",
- "role": "detective",
- "title": "الحَريقُ",
- "premise": "A las dos de la madrugada arde el cine Las Estrellas. Dentro dormía Mazen, el chico que ayudaba a Salim a preparar la biblioteca. Está en el hospital, con quemaduras graves. La policía habla de un cable viejo. Rami no ha dormido.",
- "grammarTags": [
-  "kana-mudari3",
-  "kana-akhawat",
-  "majhul",
-  "muthanna"
- ],
- "start": "s1",
- "compose": [
-  "s10"
- ],
- "helper": "Rami",
- "labels": {
-  "kicker": "تَقْريرٌ لِلنِّيابَةِ",
-  "headline": "Conclusión del informe",
-  "facts": "¿Qué pones en el informe?",
-  "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a tus fuentes.",
-  "button": "Entregar el informe",
-  "done": "Entregado",
-  "published": "Tu informe"
- },
- "characters": {
-  "rami": {
-   "name": "رامي",
-   "role": "Inspector retirado",
-   "register": "tu",
-   "voice": {
-    "rate": 0.8,
-    "pitch": 0.8,
-    "voice": 1
-   }
+  "id": "ar-b1-hariq",
+  "lang": "ar",
+  "level": "B1",
+  "district": "ashrafiyeh",
+  "role": "detective",
+  "title": "الحَريقُ",
+  "premise": "A las dos de la madrugada arde el cine Las Estrellas. Dentro dormía Mazen, el chico que ayudaba a Salim a preparar la biblioteca. Está en el hospital, con quemaduras graves. La policía habla de un cable viejo. Rami no ha dormido.",
+  "grammarTags": [
+    "kana-mudari3",
+    "kana-akhawat",
+    "majhul",
+    "muthanna"
+  ],
+  "start": "s1",
+  "compose": [
+    "s10"
+  ],
+  "helper": "Rami",
+  "labels": {
+    "kicker": "تَقْريرٌ لِلنِّيابَةِ",
+    "headline": "Conclusión del informe",
+    "facts": "¿Qué pones en el informe?",
+    "factsHelp": "Toca para incluir o quitar. Solo lo demostrado, y protege a tus fuentes.",
+    "button": "Entregar el informe",
+    "done": "Entregado",
+    "published": "Tu informe"
   },
-  "ummmazen": {
-   "name": "أُمُّ مازِنٍ",
-   "role": "Madre de Mazen",
-   "register": "vous",
-   "voice": {
-    "rate": 0.75,
-    "pitch": 1.05,
-    "voice": 0
-   }
-  },
-  "salim": {
-   "name": "سَليمٌ الخوري",
-   "role": "Dueño del cine",
-   "register": "vous",
-   "voice": {
-    "rate": 0.75,
-    "pitch": 0.85,
-    "voice": 1
-   }
-  },
-  "mahmud": {
-   "name": "مَحْمودٌ",
-   "role": "Tendero de la esquina",
-   "register": "tu",
-   "voice": {
-    "rate": 0.9,
-    "pitch": 0.9,
-    "voice": 1
-   }
-  },
-  "imad": {
-   "name": "عِمادٌ",
-   "role": "Sobrino de Abu Nabil",
-   "register": "vous",
-   "voice": {
-    "rate": 1.0,
-    "pitch": 0.95,
-    "voice": 1
-   }
-  }
- },
- "clues": {
-  "kahraba": {
-   "fr": "الشُّرْطَةُ تَقولُ إِنَّ الحَريقَ بَدَأَ مِنْ سِلْكٍ كَهْرَبائِيٍّ قَديمٍ.",
-   "es": "La policía dice que el incendio empezó por un cable viejo."
-  },
-  "sayyara": {
-   "fr": "رَأى مازِنٌ سَيّارَةً سَوْداءَ أَمامَ السّينَما ثَلاثَ لَيالٍ.",
-   "es": "Mazen vio un coche negro delante del cine tres noches."
-  },
-  "banzin": {
-   "fr": "بَدَأَتِ النّارُ في مَكانَيْنِ، وَفيهِما آثارُ بَنْزينٍ.",
-   "es": "El fuego empezó en dos sitios, y en los dos había restos de gasolina."
-  },
-  "nafidha": {
-   "fr": "البابُ كانَ مُقْفَلًا، لٰكِنَّ النّافِذَةَ الخَلْفِيَّةَ كُسِرَتْ.",
-   "es": "La puerta estaba cerrada con llave, pero la ventana de atrás estaba rota."
-  },
-  "kamira": {
-   "fr": "في السّاعَةِ الثّانِيَةِ صَوَّرَتْ كاميرا الدُّكّانِ رَجُلًا يَصْعَدُ إِلى السّينَما بِغالونٍ، وَيَنْزِلُ بِدونِهِ.",
-   "es": "A las dos, la cámara de la tienda grabó a un hombre que subía hacia el cine con un bidón y bajaba sin él."
-  },
-  "imad": {
-   "fr": "عَرَفَ مَحْمودٌ الرَّجُلَ: عِمادٌ، ابْنُ أَخي أَبي نَبيلٍ.",
-   "es": "Mahmud reconoció al hombre: Imad, el sobrino de Abu Nabil."
-  },
-  "dayn": {
-   "fr": "عِمادٌ: «صَبْري قالَ لي: أَحْرِقِ السّينَما، وَنَنْسى دَيْنَكَ.»",
-   "es": "Imad: «Sabri me dijo: quema el cine y olvidamos tu deuda.»"
-  },
-  "mukalama": {
-   "fr": "صَبْري في الهاتِفِ: «قُلْتُ لَكَ إِنَّ السّينَما فارِغَةٌ… دَيْنُكَ انْتَهى.»",
-   "es": "Sabri, al teléfono: «Te dije que el cine estaba vacío… Tu deuda está saldada.»"
-  }
- },
- "scenes": [
-  {
-   "id": "s1",
-   "place": "الأَشْرَفِيَّةُ · delante del cine",
-   "kind": "dialogue",
-   "art": "sinama-hariq",
-   "intro": "Seis de la mañana. Todavía sale humo por la puerta metálica del cine. Rami está de pie en la acera, sin abrigo.",
-   "lines": [
-    {
-     "who": "rami",
-     "fr": "اِحْتَرَقَتِ السّينَما في اللَّيْلِ. كانَ مازِنٌ نائِمًا فيها."
+  "characters": {
+    "rami": {
+      "name": "رامي",
+      "role": "Inspector retirado",
+      "register": "tu",
+      "voice": {
+        "rate": 0.8,
+        "pitch": 0.8,
+        "voice": 1
+      }
     },
-    {
-     "who": "rami",
-     "fr": "هُوَ في المُسْتَشْفى الآنَ. حُروقُهُ خَطيرَةٌ."
+    "ummmazen": {
+      "name": "أُمُّ مازِنٍ",
+      "role": "Madre de Mazen",
+      "register": "vous",
+      "voice": {
+        "rate": 0.75,
+        "pitch": 1.05,
+        "voice": 0
+      }
     },
-    {
-     "who": "rami",
-     "fr": "الشُّرْطَةُ تَقولُ: سِلْكٌ كَهْرَبائِيٌّ قَديمٌ. حادِثٌ آخَرُ في هٰذا الحَيِّ."
+    "salim": {
+      "name": "سَليمٌ الخوري",
+      "role": "Dueño del cine",
+      "register": "vous",
+      "voice": {
+        "rate": 0.75,
+        "pitch": 0.85,
+        "voice": 1
+      }
+    },
+    "mahmud": {
+      "name": "مَحْمودٌ",
+      "role": "Tendero de la esquina",
+      "register": "tu",
+      "voice": {
+        "rate": 0.9,
+        "pitch": 0.9,
+        "voice": 1
+      }
+    },
+    "imad": {
+      "name": "عِمادٌ",
+      "role": "Sobrino de Abu Nabil",
+      "register": "vous",
+      "voice": {
+        "rate": 1.0,
+        "pitch": 0.95,
+        "voice": 1
+      }
     }
-   ],
-   "gate": {
-    "prompt": "ماذا تَقولُ الشُّرْطَةُ عَنِ الحَريقِ؟",
-    "answer": "إِنَّهُ بَدَأَ مِنْ سِلْكٍ كَهْرَبائِيٍّ قَديمٍ",
-    "options": [
-     "إِنَّهُ بَدَأَ مِنْ سِلْكٍ كَهْرَبائِيٍّ قَديمٍ",
-     "إِنَّ أَحَدًا أَشْعَلَهُ",
-     "إِنَّ مازِنًا أَشْعَلَهُ"
-    ],
-    "hint": "Escucha la última frase de Rami.",
-    "explain": "سِلْكٌ كَهْرَبائِيٌّ قَديمٌ: un cable eléctrico viejo. Y Rami añade «حادِثٌ آخَرُ»: otro «accidente» en el barrio, como la escalera de Abu Nabil.",
-    "tags": [
-     "comprehension"
-    ],
-    "onFail": "Rami escupe las palabras: «سِلْكٌ قَديمٌ… حادِثٌ.»",
-    "clue": "kahraba",
-    "type": "choice",
-    "next": "s2"
-   }
   },
-  {
-   "id": "s2",
-   "place": "مُسْتَشْفى البَشيرِ · el pasillo",
-   "kind": "dialogue",
-   "art": "mustashfa",
-   "intro": "Pasillo de quemados del hospital Al Bashir. Umm Mazen no se ha quitado la bata de casa.",
-   "lines": [
-    {
-     "who": "ummmazen",
-     "fr": "كانَ مازِنٌ يُرَتِّبُ الكُتُبَ لِلْمَكْتَبَةِ الجَديدَةِ. كانَ يَنامُ هُناكَ أَحْيانًا، حَتّى يَحْرُسَ الكُتُبَ."
+  "clues": {
+    "kahraba": {
+      "fr": "الشُّرْطَةُ تَقولُ إِنَّ الحَريقَ بَدَأَ مِنْ سِلْكٍ كَهْرَبائِيٍّ قَديمٍ.",
+      "es": "La policía dice que el incendio empezó por un cable viejo."
     },
-    {
-     "who": "ummmazen",
-     "fr": "قالَ لي إِنَّهُ رَأى سَيّارَةً سَوْداءَ أَمامَ السّينَما ثَلاثَ لَيالٍ."
+    "sayyara": {
+      "fr": "رَأى مازِنٌ سَيّارَةً سَوْداءَ أَمامَ السّينَما ثَلاثَ لَيالٍ.",
+      "es": "Mazen vio un coche negro delante del cine tres noches."
     },
-    {
-     "who": "ummmazen",
-     "fr": "الطَّبيبُ يَقولُ إِنَّهُ قَدْ لا يَسْتَطيعُ أَنْ يُحَرِّكَ يَدَيْهِ كَما كانَ."
+    "banzin": {
+      "fr": "بَدَأَتِ النّارُ في مَكانَيْنِ، وَفيهِما آثارُ بَنْزينٍ.",
+      "es": "El fuego empezó en dos sitios, y en los dos había restos de gasolina."
+    },
+    "nafidha": {
+      "fr": "البابُ كانَ مُقْفَلًا، لٰكِنَّ النّافِذَةَ الخَلْفِيَّةَ كُسِرَتْ.",
+      "es": "La puerta estaba cerrada con llave, pero la ventana de atrás estaba rota."
+    },
+    "kamira": {
+      "fr": "في السّاعَةِ الثّانِيَةِ صَوَّرَتْ كاميرا الدُّكّانِ رَجُلًا يَصْعَدُ إِلى السّينَما بِغالونٍ، وَيَنْزِلُ بِدونِهِ.",
+      "es": "A las dos, la cámara de la tienda grabó a un hombre que subía hacia el cine con un bidón y bajaba sin él."
+    },
+    "imad": {
+      "fr": "عَرَفَ مَحْمودٌ الرَّجُلَ: عِمادٌ، ابْنُ أَخي أَبي نَبيلٍ.",
+      "es": "Mahmud reconoció al hombre: Imad, el sobrino de Abu Nabil."
+    },
+    "dayn": {
+      "fr": "عِمادٌ: «صَبْري قالَ لي: أَحْرِقِ السّينَما، وَنَنْسى دَيْنَكَ.»",
+      "es": "Imad: «Sabri me dijo: quema el cine y olvidamos tu deuda.»"
+    },
+    "mukalama": {
+      "fr": "صَبْري في الهاتِفِ: «قُلْتُ لَكَ إِنَّ السّينَما فارِغَةٌ… دَيْنُكَ انْتَهى.»",
+      "es": "Sabri, al teléfono: «Te dije que el cine estaba vacío… Tu deuda está saldada.»"
     }
-   ],
-   "gate": {
-    "prompt": "Completa tus notas.",
-    "sentence": "كانَ مازِنٌ ___ في السّينَما أَحْيانًا.",
-    "answer": "يَنامُ",
-    "options": [
-     "يَنامُ",
-     "نامَ",
-     "يَنامَ",
-     "سَيَنامُ"
-    ],
-    "tr": "Mazen dormía a veces en el cine.",
-    "hint": "Es una costumbre del pasado: كانَ + presente.",
-    "explain": "كانَ + presente (يَنامُ) expresa lo que se hacía a menudo: «solía dormir». نامَ sería «durmió», una sola vez.",
-    "tags": [
-     "kana-mudari3"
-    ],
-    "fiche": "ar-kana-presente",
-    "onFail": "Umm Mazen: «كانَ يَنامُ هُناكَ… أَحْيانًا».",
-    "clue": "sayyara",
-    "type": "gap",
-    "next": "s3"
-   }
   },
-  {
-   "id": "s3",
-   "place": "الأَشْرَفِيَّةُ · delante del cine",
-   "kind": "document",
-   "art": "sinama-hariq",
-   "intro": "Rami consigue una copia del informe de Defensa Civil. Lo lee dos veces antes de dártelo.",
-   "doc": {
-    "type": "الدِّفاعُ المَدَنِيُّ — تَقْريرُ حَريقٍ",
-    "text": "المَكانُ: سينَما النُّجومِ، الأَشْرَفِيَّةُ\nالسّاعَةُ: ٢:٢٠ لَيْلًا\nبَدَأَتِ النّارُ في مَكانَيْنِ: عِنْدَ البابِ، وَتَحْتَ دَرَجِ الصّالَةِ.\nوُجِدَتْ آثارُ بَنْزينٍ في المَكانَيْنِ.\nلَمْ يوجَدْ أَيُّ خَلَلٍ في أَسْلاكِ الكَهْرَباءِ."
-   },
-   "gate": {
-    "prompt": "ماذا وُجِدَ في مَكانَيِ الحَريقِ؟",
-    "answer": "آثارُ بَنْزينٍ",
-    "options": [
-     "آثارُ بَنْزينٍ",
-     "سِلْكٌ كَهْرَبائِيٌّ قَديمٌ",
-     "سيجارَةٌ"
-    ],
-    "hint": "Lee la cuarta línea.",
-    "explain": "وُجِدَتْ آثارُ بَنْزينٍ: se encontraron restos de gasolina. Un fuego que empieza en dos sitios a la vez, y con gasolina, no es un cable. مَكانَيِ es el dual en construcción: مَكانَيْنِ pierde la ن.",
-    "tags": [
-     "majhul",
-     "muthanna"
-    ],
-    "fiche": "ar-dual",
-    "onFail": "Rami subraya: «آثارُ بَنْزينٍ… في المَكانَيْنِ».",
-    "clue": "banzin",
-    "type": "choice",
-    "next": "s4"
-   }
-  },
-  {
-   "id": "s4",
-   "place": "سينَما النُّجومِ · la sala",
-   "kind": "dialogue",
-   "art": "sinama-hariq-v",
-   "intro": "Dentro huele a plástico quemado. Rami levanta la cinta de la policía para que paséis. Salim está sentado en una de las pocas butacas que no han ardido, con la llave del cine en la mano.",
-   "lines": [
+  "scenes": [
     {
-     "who": "salim",
-     "fr": "بَنى أَبي هٰذِهِ السّينَما سَنَةَ ١٩٦٠."
+      "id": "s1",
+      "place": "الأَشْرَفِيَّةُ · delante del cine",
+      "kind": "dialogue",
+      "art": "sinama-hariq",
+      "intro": "Seis de la mañana. Todavía sale humo por la puerta metálica del cine. Rami está de pie en la acera, sin abrigo.",
+      "lines": [
+        {
+          "who": "rami",
+          "fr": "اِحْتَرَقَتِ السّينَما في اللَّيْلِ. كانَ مازِنٌ نائِمًا فيها."
+        },
+        {
+          "who": "rami",
+          "fr": "هُوَ في المُسْتَشْفى الآنَ. حُروقُهُ خَطيرَةٌ."
+        },
+        {
+          "who": "rami",
+          "fr": "الشُّرْطَةُ تَقولُ: سِلْكٌ كَهْرَبائِيٌّ قَديمٌ. حادِثٌ آخَرُ في هٰذا الحَيِّ."
+        }
+      ],
+      "gate": {
+        "prompt": "ماذا تَقولُ الشُّرْطَةُ عَنِ الحَريقِ؟",
+        "answer": "إِنَّهُ بَدَأَ مِنْ سِلْكٍ كَهْرَبائِيٍّ قَديمٍ",
+        "options": [
+          "إِنَّهُ بَدَأَ مِنْ سِلْكٍ كَهْرَبائِيٍّ قَديمٍ",
+          "إِنَّ أَحَدًا أَشْعَلَهُ",
+          "إِنَّ مازِنًا أَشْعَلَهُ"
+        ],
+        "hint": "Escucha la última frase de Rami.",
+        "explain": "سِلْكٌ كَهْرَبائِيٌّ قَديمٌ: un cable eléctrico viejo. Y Rami añade «حادِثٌ آخَرُ»: otro «accidente» en el barrio, como la escalera de Abu Nabil.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Rami escupe las palabras: «سِلْكٌ قَديمٌ… حادِثٌ.»",
+        "clue": "kahraba",
+        "type": "choice",
+        "next": "s2"
+      }
     },
     {
-     "who": "salim",
-     "fr": "رَفَضْتُ أَنْ أَبيعَها، فَأَحْرَقوها. وَمازِنٌ… مازِنٌ هُوَ الَّذي دَفَعَ الثَّمَنَ."
+      "id": "s2",
+      "place": "مُسْتَشْفى البَشيرِ · el pasillo",
+      "kind": "dialogue",
+      "art": "mustashfa",
+      "intro": "Pasillo de quemados del hospital Al Bashir. Umm Mazen no se ha quitado la bata de casa.",
+      "lines": [
+        {
+          "who": "ummmazen",
+          "fr": "كانَ مازِنٌ يُرَتِّبُ الكُتُبَ لِلْمَكْتَبَةِ الجَديدَةِ. كانَ يَنامُ هُناكَ أَحْيانًا، حَتّى يَحْرُسَ الكُتُبَ."
+        },
+        {
+          "who": "ummmazen",
+          "fr": "قالَ لي إِنَّهُ رَأى سَيّارَةً سَوْداءَ أَمامَ السّينَما ثَلاثَ لَيالٍ."
+        },
+        {
+          "who": "ummmazen",
+          "fr": "الطَّبيبُ يَقولُ إِنَّهُ قَدْ لا يَسْتَطيعُ أَنْ يُحَرِّكَ يَدَيْهِ كَما كانَ."
+        }
+      ],
+      "gate": {
+        "prompt": "Completa tus notas.",
+        "sentence": "كانَ مازِنٌ ___ في السّينَما أَحْيانًا.",
+        "answer": "يَنامُ",
+        "options": [
+          "يَنامُ",
+          "نامَ",
+          "يَنامَ",
+          "سَيَنامُ"
+        ],
+        "tr": "Mazen dormía a veces en el cine.",
+        "hint": "Es una costumbre del pasado: كانَ + presente.",
+        "explain": "كانَ + presente (يَنامُ) expresa lo que se hacía a menudo: «solía dormir». نامَ sería «durmió», una sola vez.",
+        "tags": [
+          "kana-mudari3"
+        ],
+        "fiche": "ar-kana-presente",
+        "onFail": "Umm Mazen: «كانَ يَنامُ هُناكَ… أَحْيانًا».",
+        "clue": "sayyara",
+        "type": "gap",
+        "next": "s3"
+      }
+    },
+    {
+      "id": "s3",
+      "place": "الأَشْرَفِيَّةُ · delante del cine",
+      "kind": "document",
+      "art": "sinama-hariq",
+      "intro": "Rami consigue una copia del informe de Defensa Civil. Lo lee dos veces antes de dártelo.",
+      "doc": {
+        "type": "الدِّفاعُ المَدَنِيُّ — تَقْريرُ حَريقٍ",
+        "text": "المَكانُ: سينَما النُّجومِ، الأَشْرَفِيَّةُ\nالسّاعَةُ: ٢:٢٠ لَيْلًا\nبَدَأَتِ النّارُ في مَكانَيْنِ: عِنْدَ البابِ، وَتَحْتَ دَرَجِ الصّالَةِ.\nوُجِدَتْ آثارُ بَنْزينٍ في المَكانَيْنِ.\nلَمْ يوجَدْ أَيُّ خَلَلٍ في أَسْلاكِ الكَهْرَباءِ."
+      },
+      "gate": {
+        "prompt": "ماذا وُجِدَ في مَكانَيِ الحَريقِ؟",
+        "answer": "آثارُ بَنْزينٍ",
+        "options": [
+          "آثارُ بَنْزينٍ",
+          "سِلْكٌ كَهْرَبائِيٌّ قَديمٌ",
+          "سيجارَةٌ"
+        ],
+        "hint": "Lee la cuarta línea.",
+        "explain": "وُجِدَتْ آثارُ بَنْزينٍ: se encontraron restos de gasolina. Un fuego que empieza en dos sitios a la vez, y con gasolina, no es un cable. مَكانَيِ es el dual en construcción: مَكانَيْنِ pierde la ن.",
+        "tags": [
+          "majhul",
+          "muthanna"
+        ],
+        "fiche": "ar-dual",
+        "onFail": "Rami subraya: «آثارُ بَنْزينٍ… في المَكانَيْنِ».",
+        "clue": "banzin",
+        "type": "choice",
+        "next": "s4"
+      }
+    },
+    {
+      "id": "s4",
+      "place": "سينَما النُّجومِ · la sala",
+      "kind": "dialogue",
+      "art": "sinama-hariq-v",
+      "intro": "Dentro huele a plástico quemado. Rami levanta la cinta de la policía para que paséis. Salim está sentado en una de las pocas butacas que no han ardido, con la llave del cine en la mano.",
+      "lines": [
+        {
+          "who": "salim",
+          "fr": "بَنى أَبي هٰذِهِ السّينَما سَنَةَ ١٩٦٠."
+        },
+        {
+          "who": "salim",
+          "fr": "رَفَضْتُ أَنْ أَبيعَها، فَأَحْرَقوها. وَمازِنٌ… مازِنٌ هُوَ الَّذي دَفَعَ الثَّمَنَ."
+        }
+      ],
+      "gate": {
+        "prompt": "Pregúntale quién tenía llave del cine.",
+        "tiles": [
+          "مَنْ",
+          "كانَ",
+          "عِنْدَهُ",
+          "مِفْتاحُ",
+          "السّينَما",
+          "؟",
+          "أَيْنَ",
+          "لِماذا"
+        ],
+        "answer": "مَنْ كانَ عِنْدَهُ مِفْتاحُ السّينَما؟",
+        "accept": [
+          "مَنْ عِنْدَهُ مِفْتاحُ السّينَما؟"
+        ],
+        "reply": {
+          "who": "salim",
+          "fr": "أَنا وَمازِنٌ فَقَطْ. وَالبابُ كانَ مُقْفَلًا. لٰكِنِ انْظُرْ إِلى النّافِذَةِ الخَلْفِيَّةِ."
+        },
+        "wrong": [
+          {
+            "match": "لِماذا كانَ عِنْدَهُ مِفْتاحُ السّينَما؟",
+            "fr": "مازِنٌ؟ لِأَنَّهُ كانَ يُساعِدُني. كانَ مِثْلَ ابْني."
+          }
+        ],
+        "confused": "ماذا؟ لَمْ أَفْهَمْ.",
+        "hint": "مَنْ + كانَ + عِنْدَهُ: ¿quién tenía…?",
+        "explain": "«مَنْ كانَ عِنْدَهُ مِفْتاحُ…؟»: ¿quién tenía la llave? En árabe, «tener» se dice con عِنْدَ: literalmente, «¿junto a quién estaba la llave?».",
+        "tags": [
+          "asila",
+          "kana"
+        ],
+        "onFail": "Rami pregunta por ti: «مَنْ كانَ عِنْدَهُ مِفْتاحُ السّينَما؟»",
+        "clue": "nafidha",
+        "type": "ask",
+        "next": "s5"
+      },
+      "search": {
+        "ratio": 0.8,
+        "spots": [
+          {
+            "id": "nafidha",
+            "x": 11,
+            "y": 7,
+            "w": 32,
+            "h": 17,
+            "word": [
+              "النّافِذَةُ الخَلْفِيَّةُ",
+              "la ventana de atrás"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "زُجاجُ النّافِذَةِ عَلى الأَرْضِ، في الدّاخِلِ. كُسِرَتْ مِنَ الخارِجِ.",
+                "tr": "Los cristales de la ventana están en el suelo, dentro. La rompieron desde fuera.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "kis",
+            "x": 35,
+            "y": 72,
+            "w": 30,
+            "h": 15,
+            "word": [
+              "كيسُ النَّوْمِ",
+              "el saco de dormir"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "كيسُ نَوْمٍ مُحْتَرِقٌ بَيْنَ صَناديقِ الكُتُبِ. هُنا كانَ مازِنٌ نائِمًا.",
+                "tr": "Un saco de dormir quemado entre las cajas de libros. Aquí dormía Mazen.",
+                "key": true
+              }
+            ]
+          },
+          {
+            "id": "kutub",
+            "x": 0,
+            "y": 67,
+            "w": 34,
+            "h": 28,
+            "word": [
+              "صَناديقُ الكُتُبِ",
+              "las cajas de libros"
+            ],
+            "acts": [
+              {
+                "v": "اِقْرَأْ",
+                "es": "Leer",
+                "fr": "عَلى صُنْدوقٍ، بِخَطِّ مازِنٍ: «كُتُبُ الأَطْفالِ». الصُّنْدوقُ أَسْوَدُ مِنَ الدُّخانِ.",
+                "tr": "En una caja, con la letra de Mazen: «Libros infantiles». La caja está negra de humo."
+              }
+            ]
+          },
+          {
+            "id": "maqaid",
+            "x": 44,
+            "y": 46,
+            "w": 30,
+            "h": 22,
+            "word": [
+              "المَقاعِدُ",
+              "las butacas"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "مَقاعِدُ حَمْراءُ صارَتْ سَوْداءَ. صَفٌّ واحِدٌ فَقَطْ لَمْ يَحْتَرِقْ.",
+                "tr": "Butacas rojas que se han vuelto negras. Solo una fila no ha ardido."
+              }
+            ]
+          },
+          {
+            "id": "bab",
+            "x": 77,
+            "y": 28,
+            "w": 21,
+            "h": 42,
+            "word": [
+              "البابُ",
+              "la puerta"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "القُفْلُ كانَ مُغْلَقًا مِنَ الدّاخِلِ، وَرِجالُ الدِّفاعِ المَدَنِيِّ كَسَروا البابَ لِيُخْرِجوا مازِنًا. الفاعِلُ لَمْ يَدْخُلْ مِنْ هُنا.",
+                "tr": "El cerrojo estaba echado por dentro; los de Defensa Civil reventaron la puerta para sacar a Mazen. Quien lo hizo no entró por aquí."
+              }
+            ]
+          },
+          {
+            "id": "ulba",
+            "x": 37,
+            "y": 89,
+            "w": 10,
+            "h": 7,
+            "word": [
+              "عُلْبَةُ السَّجائِرِ",
+              "el paquete de tabaco"
+            ],
+            "acts": [
+              {
+                "v": "اُنْظُرْ",
+                "es": "Mirar",
+                "fr": "عُلْبَةُ سَجائِرَ فارِغَةٌ تَحْتَ النّافِذَةِ، مِنَ النَّوْعِ الَّذي يَبيعُهُ مَحْمودٌ.",
+                "tr": "Un paquete de tabaco vacío bajo la ventana, de la marca que vende Mahmud."
+              }
+            ]
+          },
+          {
+            "id": "lawha",
+            "x": 19,
+            "y": 40,
+            "w": 24,
+            "h": 25,
+            "word": [
+              "اللَّوْحَةُ",
+              "el letrero"
+            ],
+            "acts": [
+              {
+                "v": "اِقْرَأْ",
+                "es": "Leer",
+                "fr": "لَوْحَةٌ مَكْتوبٌ عَلَيْها: «مَكْتَبَةُ أَبي سَليمٍ — قَريبًا». نِصْفُها مُحْتَرِقٌ.",
+                "tr": "Un letrero que dice: «Biblioteca Abu Salim — muy pronto». La mitad está quemada."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "place": "الأَشْرَفِيَّةُ · la tienda de la esquina",
+      "kind": "document",
+      "art": "dukkan",
+      "intro": "Mahmud tiene una cámara encima de la puerta desde que le robaron. Te enseña la grabación en su móvil, con el volumen apagado.",
+      "doc": {
+        "type": "كاميرا الدُّكّانِ",
+        "text": "٠٢:٠٥ — رَجُلٌ يَصْعَدُ الدَّرَجَ نَحْوَ السّينَما.\nيَحْمِلُ غالونًا أَحْمَرَ.\nيَلْبَسُ كَنْزَةً رَمادِيَّةً، وَعَلى يَدِهِ اليُسْرى ضِمادٌ.\n٠٢:٢٥ — الرَّجُلُ نَفْسُهُ يَنْزِلُ الدَّرَجَ رَكْضًا، بِلا غالونٍ."
+      },
+      "gate": {
+        "prompt": "ماذا كانَ يَحْمِلُ الرَّجُلُ؟",
+        "answer": "غالونًا أَحْمَرَ",
+        "options": [
+          "غالونًا أَحْمَرَ",
+          "صُنْدوقَ كُتُبٍ",
+          "حَقيبَةً سَوْداءَ"
+        ],
+        "hint": "Lee la segunda línea.",
+        "explain": "يَحْمِلُ غالونًا: lleva un bidón. A las 2:25 baja corriendo sin él. Fíjate también en la venda de la mano izquierda.",
+        "tags": [
+          "comprehension"
+        ],
+        "onFail": "Mahmud detiene la imagen: «غالونٌ… أَحْمَرُ».",
+        "clue": "kamira",
+        "type": "choice",
+        "next": "s6"
+      }
+    },
+    {
+      "id": "s6",
+      "place": "الأَشْرَفِيَّةُ · la tienda de la esquina",
+      "kind": "dialogue",
+      "art": "dukkan",
+      "intro": "Mahmud se queda mucho rato mirando la imagen congelada.",
+      "lines": [
+        {
+          "who": "mahmud",
+          "fr": "أَعْرِفُ هٰذِهِ المِشْيَةَ. هٰذا عِمادٌ، ابْنُ أَخي أَبي نَبيلٍ."
+        },
+        {
+          "who": "mahmud",
+          "fr": "بَعْدَ مَوْتِ عَمِّهِ صارَ يَشْرَبُ، وَيَنامُ عَلى الدَّرَجِ."
+        },
+        {
+          "who": "mahmud",
+          "fr": "وَيَدُهُ… جَرَحَها في تِلْكَ اللَّيْلَةِ، لَيْلَةَ مَوْتِ أَبي نَبيلٍ. الجُرْحُ لَمْ يُشْفَ."
+        }
+      ],
+      "gate": {
+        "prompt": "Completa tus notas.",
+        "sentence": "بَعْدَ مَوْتِ عَمِّهِ ___ عِمادٌ يَشْرَبُ.",
+        "answer": "صارَ",
+        "options": [
+          "صارَ",
+          "كانوا",
+          "لَيْسَ",
+          "ما زالَ"
+        ],
+        "tr": "Después de la muerte de su tío, Imad empezó a beber.",
+        "hint": "Un cambio: «pasó a, se volvió».",
+        "explain": "صارَ + presente: «empezó a, se puso a». Es una de las hermanas de كانَ e indica un cambio. ما زالَ sería «seguía».",
+        "tags": [
+          "kana-akhawat"
+        ],
+        "fiche": "ar-kana-hermanas",
+        "onFail": "Mahmud: «صارَ يَشْرَبُ. كُلَّ لَيْلَةٍ».",
+        "clue": "imad",
+        "type": "gap",
+        "next": "s7"
+      }
+    },
+    {
+      "id": "s7",
+      "place": "الأَشْرَفِيَّةُ · la escalera",
+      "kind": "dialogue",
+      "art": "daraj-bayt",
+      "intro": "Encontráis a Imad en la escalera de su tío, sentado en el mismo escalón que la última vez. Huele a gasolina y a alcohol.",
+      "lines": [
+        {
+          "who": "imad",
+          "fr": "ما كانَ يَجِبُ أَنْ يَكونَ أَحَدٌ في الدّاخِلِ! قالوا لي إِنَّها فارِغَةٌ في اللَّيْلِ."
+        },
+        {
+          "who": "imad",
+          "fr": "صَبْري قالَ: أَحْرِقِ السّينَما، وَنَنْسى دَيْنَكَ. خَمْسَةَ عَشَرَ أَلْفَ دينارٍ."
+        },
+        {
+          "who": "imad",
+          "fr": "لٰكِنْ لَنْ يُصَدِّقَني أَحَدٌ. لا يوجَدُ شَيْءٌ مَكْتوبٌ."
+        }
+      ],
+      "gate": {
+        "prompt": "ماذا وَعَدَ صَبْري عِمادًا؟",
+        "answer": "أَنْ يَنْسى دَيْنَهُ",
+        "options": [
+          "أَنْ يَنْسى دَيْنَهُ",
+          "أَنْ يُعْطِيَهُ بَيْتًا",
+          "أَنْ يُساعِدَ مازِنًا"
+        ],
+        "hint": "Escucha la segunda frase.",
+        "explain": "«أَحْرِقِ السّينَما، وَنَنْسى دَيْنَكَ»: quema el cine y nos olvidamos de tu deuda. La وَ une una orden y una promesa: el sentido es de condición, aunque no haya إِذا (sin وَ, el árabe pondría el segundo verbo en apocopado: أَحْرِقِ السّينَما نَنْسَ دَيْنَكَ). Pero, como dice Imad, no hay nada por escrito.",
+        "tags": [
+          "comprehension",
+          "shart"
+        ],
+        "onFail": "Imad lo repite, con la cabeza entre las manos: «وَنَنْسى دَيْنَكَ…».",
+        "clue": "dayn",
+        "type": "choice",
+        "next": "s8"
+      }
+    },
+    {
+      "id": "s8",
+      "place": "مَقْهى الحَيِّ",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "Rami: «Lo que dice Imad es su palabra contra la de Sabri. Antes de nada: ¿qué pistas prueban que el incendio fue provocado?»",
+      "gate": {
+        "prompt": "¿Qué pistas lo demuestran?",
+        "claim": "الحَريقُ لَمْ يَكُنْ حادِثًا: رَجُلٌ أَشْعَلَهُ بِالبَنْزينِ.",
+        "answer": [
+          "banzin",
+          "kamira"
+        ],
+        "options": [
+          "kahraba",
+          "banzin",
+          "kamira",
+          "dayn"
+        ],
+        "hint": "Una pista habla del fuego; otra, de quién subió la escalera.",
+        "explain": "La gasolina en dos sitios descarta el cable viejo, y la cámara muestra a un hombre que sube con un bidón y baja corriendo sin él. Quién es ese hombre lo dice Mahmud, y lo de la deuda lo dice Imad: son testimonios, no pruebas.",
+        "onFail": "Rami: «¿Qué encontraron los bomberos? ¿Y qué grabó la cámara?»",
+        "tags": [
+          "deduction"
+        ],
+        "type": "proof",
+        "next": "s9"
+      }
+    },
+    {
+      "id": "s9",
+      "place": "مَرْكَزُ أَمْنِ الأَشْرَفِيَّةِ",
+      "kind": "document",
+      "art": "telephone",
+      "intro": "Imad acepta llamar a Sabri desde comisaría. El teniente Qudah, antiguo compañero de Rami, escucha con unos auriculares; tú lees la transcripción en la pantalla.",
+      "doc": {
+        "type": "مُكالَمَةٌ مُسَجَّلَةٌ — بِإِذْنِ النِّيابَةِ",
+        "text": "عِمادٌ: مازِنٌ في المُسْتَشْفى. أَنا خائِفٌ.\nصَبْري: قُلْتُ لَكَ إِنَّ السّينَما فارِغَةٌ في اللَّيْلِ. كانَ يَجِبُ أَنْ تَنْظُرَ.\nعِمادٌ: وَدَيْني؟\nصَبْري: دَيْنُكَ انْتَهى. لا تَتَّصِلْ بي مَرَّةً ثانِيَةً."
+      },
+      "gate": {
+        "prompt": "ماذا يُثْبِتُ هٰذا الكَلامُ؟",
+        "answer": "أَنَّ صَبْري كانَ يَعْرِفُ بِالحَريقِ قَبْلَ أَنْ يَحْدُثَ",
+        "options": [
+          "أَنَّ صَبْري كانَ يَعْرِفُ بِالحَريقِ قَبْلَ أَنْ يَحْدُثَ",
+          "أَنَّ عِمادًا كَذَبَ عَلى صَبْري",
+          "أَنَّ مازِنًا كانَ يَعْرِفُ صَبْري"
+        ],
+        "hint": "Fíjate en «قُلْتُ لَكَ» y en «دَيْنُكَ انْتَهى».",
+        "explain": "«قُلْتُ لَكَ إِنَّ السّينَما فارِغَةٌ»: Sabri ya le había hablado del cine antes del fuego, y «دَيْنُكَ انْتَهى» es el pago. Ahora sí hay algo grabado.",
+        "tags": [
+          "comprehension",
+          "inna"
+        ],
+        "onFail": "El teniente rebobina: «قُلْتُ لَكَ… دَيْنُكَ انْتَهى».",
+        "clue": "mukalama",
+        "type": "choice",
+        "next": "s10"
+      }
+    },
+    {
+      "id": "s10",
+      "place": "مَقْهى الحَيِّ",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "intro": "Rami escribe la fecha arriba de la hoja y te la pasa.",
+      "gate": {
+        "kicker": "Informe",
+        "prompt": "Ordena la primera frase del informe.",
+        "answer": "أَحْرَقَ عِمادٌ السّينَما بِأَمْرٍ مِنْ صَبْري",
+        "accept": [
+          "عِمادٌ أَحْرَقَ السّينَما بِأَمْرٍ مِنْ صَبْري"
+        ],
+        "hint": "Verbo, quién, qué y por orden de quién.",
+        "explain": "«أَحْرَقَ عِمادٌ السّينَما بِأَمْرٍ مِنْ صَبْري»: Imad quemó el cine por orden de Sabri. La frase verbal empieza por el verbo, أَحْرَقَ.",
+        "tags": [
+          "jumla-fi3liyya"
+        ],
+        "onFail": "Rami ordena: «أَحْرَقَ… عِمادٌ… السّينَما… بِأَمْرٍ… مِنْ صَبْري».",
+        "type": "order",
+        "next": "w"
+      }
+    },
+    {
+      "id": "w",
+      "place": "مَقْهى الحَيِّ",
+      "kind": "task",
+      "art": "maqha-hayy",
+      "gate": {
+        "type": "write",
+        "prompt": "Resume quién quemó el cine y por orden de quién.",
+        "ideas": [
+          {
+            "es": "quién lo hizo",
+            "any": [
+              "عماد"
+            ]
+          },
+          {
+            "es": "qué hizo",
+            "any": [
+              "حرق",
+              "حريق",
+              "نار"
+            ]
+          },
+          {
+            "es": "quién lo ordenó",
+            "any": [
+              "صبري",
+              "دباغ"
+            ]
+          }
+        ],
+        "answer": "أَحْرَقَ عِمادٌ السّينَما لِأَنَّ صَبْري الدَّبّاغَ أَمَرَهُ بِذلِكَ.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s11"
+      }
+    },
+    {
+      "id": "s11",
+      "place": "مَقْهى الحَيِّ",
+      "kind": "article",
+      "art": "maqha-hayy",
+      "intro": "El teniente Qudah llevará el informe a la fiscalía antes de mediodía.",
+      "headline": {
+        "answer": "الحَريقُ لَمْ يَكُنْ حادِثًا",
+        "tiles": [
+          "الحَريقُ",
+          "لَمْ",
+          "يَكُنْ",
+          "حادِثًا"
+        ],
+        "accept": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "fr": "بَدَأَتِ النّارُ في مَكانَيْنِ، وَوُجِدَتْ فيهِما آثارُ بَنْزينٍ.",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f2",
+          "fr": "قالَ صَبْري الدَّبّاغُ لِعِمادٍ في الهاتِفِ: «دَيْنُكَ انْتَهى».",
+          "verified": true,
+          "required": true
+        },
+        {
+          "id": "f3",
+          "fr": "صَوَّرَتْ كاميرا في الحَيِّ عِمادًا يَحْمِلُ غالونًا في السّاعَةِ الثّانِيَةِ.",
+          "verified": true
+        },
+        {
+          "id": "f4",
+          "fr": "مَحْمودٌ هُوَ الَّذي عَرَفَ عِمادًا في الصّورَةِ.",
+          "verified": true,
+          "sensitive": true
+        },
+        {
+          "id": "f5",
+          "fr": "أَرادَ صَبْري أَنْ يَقْتُلَ مازِنًا.",
+          "verified": false
+        }
+      ],
+      "next": "end"
     }
-   ],
-   "gate": {
-    "prompt": "Pregúntale quién tenía llave del cine.",
-    "tiles": [
-     "مَنْ",
-     "كانَ",
-     "عِنْدَهُ",
-     "مِفْتاحُ",
-     "السّينَما",
-     "؟",
-     "أَيْنَ",
-     "لِماذا"
-    ],
-    "answer": "مَنْ كانَ عِنْدَهُ مِفْتاحُ السّينَما؟",
-    "accept": [
-     "مَنْ عِنْدَهُ مِفْتاحُ السّينَما؟"
-    ],
-    "reply": {
-     "who": "salim",
-     "fr": "أَنا وَمازِنٌ فَقَطْ. وَالبابُ كانَ مُقْفَلًا. لٰكِنِ انْظُرْ إِلى النّافِذَةِ الخَلْفِيَّةِ."
-    },
-    "wrong": [
-     {
-      "match": "لِماذا كانَ عِنْدَهُ مِفْتاحُ السّينَما؟",
-      "fr": "مازِنٌ؟ لِأَنَّهُ كانَ يُساعِدُني. كانَ مِثْلَ ابْني."
-     }
-    ],
-    "confused": "ماذا؟ لَمْ أَفْهَمْ.",
-    "hint": "مَنْ + كانَ + عِنْدَهُ: ¿quién tenía…?",
-    "explain": "«مَنْ كانَ عِنْدَهُ مِفْتاحُ…؟»: ¿quién tenía la llave? En árabe, «tener» se dice con عِنْدَ: literalmente, «¿junto a quién estaba la llave?».",
-    "tags": [
-     "asila",
-     "kana"
-    ],
-    "onFail": "Rami pregunta por ti: «مَنْ كانَ عِنْدَهُ مِفْتاحُ السّينَما؟»",
-    "clue": "nafidha",
-    "type": "ask",
-    "next": "s5"
-   },
-   "search": {
-    "ratio": 0.8,
-    "spots": [
-     {
-      "id": "nafidha",
-      "x": 11,
-      "y": 7,
-      "w": 32,
-      "h": 17,
-      "word": [
-       "النّافِذَةُ الخَلْفِيَّةُ",
-       "la ventana de atrás"
+  ],
+  "ending": {
+    "base": "Detienen a Sabri al-Dabbagh en su oficina, delante de un plano de la Ashrafiyeh con once casas marcadas en rojo; la del cine ya estaba tachada. Imad también entra en prisión. Mazen sale del hospital un mes después, con las manos vendadas. Salim le da la primera llave de la biblioteca, que abrirá en un local prestado. Cuando le enseñan las fotos de Darna, Mazen reconoce el coche negro de las tres noches: es el de Fares.",
+    "discreet": "Nadie sabe de dónde salió la grabación. Mahmud sigue bajando la persiana a las once, como siempre, y ahora deja una silla fuera para que Umm Yusuf descanse a mitad de la escalera.",
+    "indiscreet": "El informe nombraba a Mahmud. Los abogados de Darna piden la grabación original y lo citan tres veces a declarar. Al final cierra la tienda: «لا أُريدُ مَشاكِلَ».",
+    "rumour": "Además, el informe decía que Sabri quería matar a Mazen. No hay ninguna prueba de eso. El juez lo descarta, y la defensa lo usa para pintar a Rami como un viejo policía con ganas de venganza.",
+    "ifClue": {}
+  },
+  "rewards": {
+    "tutoiement": [],
+    "unlocks": [],
+    "vocab": [
+      [
+        "حَريقٌ",
+        "incendio"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "زُجاجُ النّافِذَةِ عَلى الأَرْضِ، في الدّاخِلِ. كُسِرَتْ مِنَ الخارِجِ.",
-        "tr": "Los cristales de la ventana están en el suelo, dentro. La rompieron desde fuera.",
-        "key": true
-       }
-      ]
-     },
-     {
-      "id": "kis",
-      "x": 35,
-      "y": 72,
-      "w": 30,
-      "h": 15,
-      "word": [
-       "كيسُ النَّوْمِ",
-       "el saco de dormir"
+      [
+        "اِحْتَرَقَ",
+        "arder"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "كيسُ نَوْمٍ مُحْتَرِقٌ بَيْنَ صَناديقِ الكُتُبِ. هُنا كانَ مازِنٌ نائِمًا.",
-        "tr": "Un saco de dormir quemado entre las cajas de libros. Aquí dormía Mazen.",
-        "key": true
-       }
-      ]
-     },
-     {
-      "id": "kutub",
-      "x": 0,
-      "y": 67,
-      "w": 34,
-      "h": 28,
-      "word": [
-       "صَناديقُ الكُتُبِ",
-       "las cajas de libros"
+      [
+        "أَحْرَقَ",
+        "quemar"
       ],
-      "acts": [
-       {
-        "v": "اِقْرَأْ",
-        "es": "Leer",
-        "fr": "عَلى صُنْدوقٍ، بِخَطِّ مازِنٍ: «كُتُبُ الأَطْفالِ». الصُّنْدوقُ أَسْوَدُ مِنَ الدُّخانِ.",
-        "tr": "En una caja, con la letra de Mazen: «Libros infantiles». La caja está negra de humo."
-       }
-      ]
-     },
-     {
-      "id": "maqaid",
-      "x": 44,
-      "y": 46,
-      "w": 30,
-      "h": 22,
-      "word": [
-       "المَقاعِدُ",
-       "las butacas"
+      [
+        "بَنْزينٌ",
+        "gasolina"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "مَقاعِدُ حَمْراءُ صارَتْ سَوْداءَ. صَفٌّ واحِدٌ فَقَطْ لَمْ يَحْتَرِقْ.",
-        "tr": "Butacas rojas que se han vuelto negras. Solo una fila no ha ardido."
-       }
-      ]
-     },
-     {
-      "id": "bab",
-      "x": 77,
-      "y": 28,
-      "w": 21,
-      "h": 42,
-      "word": [
-       "البابُ",
-       "la puerta"
+      [
+        "غالونٌ",
+        "bidón"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "القُفْلُ كانَ مُغْلَقًا مِنَ الدّاخِلِ، وَرِجالُ الدِّفاعِ المَدَنِيِّ كَسَروا البابَ لِيُخْرِجوا مازِنًا. الفاعِلُ لَمْ يَدْخُلْ مِنْ هُنا.",
-        "tr": "El cerrojo estaba echado por dentro; los de Defensa Civil reventaron la puerta para sacar a Mazen. Quien lo hizo no entró por aquí."
-       }
-      ]
-     },
-     {
-      "id": "ulba",
-      "x": 37,
-      "y": 89,
-      "w": 10,
-      "h": 7,
-      "word": [
-       "عُلْبَةُ السَّجائِرِ",
-       "el paquete de tabaco"
+      [
+        "الدِّفاعُ المَدَنِيُّ",
+        "Defensa Civil (bomberos)"
       ],
-      "acts": [
-       {
-        "v": "اُنْظُرْ",
-        "es": "Mirar",
-        "fr": "عُلْبَةُ سَجائِرَ فارِغَةٌ تَحْتَ النّافِذَةِ، مِنَ النَّوْعِ الَّذي يَبيعُهُ مَحْمودٌ.",
-        "tr": "Un paquete de tabaco vacío bajo la ventana, de la marca que vende Mahmud."
-       }
-      ]
-     },
-     {
-      "id": "lawha",
-      "x": 19,
-      "y": 40,
-      "w": 24,
-      "h": 25,
-      "word": [
-       "اللَّوْحَةُ",
-       "el letrero"
+      [
+        "دَيْنٌ",
+        "deuda"
       ],
-      "acts": [
-       {
-        "v": "اِقْرَأْ",
-        "es": "Leer",
-        "fr": "لَوْحَةٌ مَكْتوبٌ عَلَيْها: «مَكْتَبَةُ أَبي سَليمٍ — قَريبًا». نِصْفُها مُحْتَرِقٌ.",
-        "tr": "Un letrero que dice: «Biblioteca Abu Salim — muy pronto». La mitad está quemada."
-       }
+      [
+        "سِلْكٌ",
+        "cable"
+      ],
+      [
+        "صارَ يَفْعَلُ",
+        "empezar a hacer"
       ]
-     }
     ]
-   }
   },
-  {
-   "id": "s5",
-   "place": "الأَشْرَفِيَّةُ · la tienda de la esquina",
-   "kind": "document",
-   "art": "dukkan",
-   "intro": "Mahmud tiene una cámara encima de la puerta desde que le robaron. Te enseña la grabación en su móvil, con el volumen apagado.",
-   "doc": {
-    "type": "كاميرا الدُّكّانِ",
-    "text": "٠٢:٠٥ — رَجُلٌ يَصْعَدُ الدَّرَجَ نَحْوَ السّينَما.\nيَحْمِلُ غالونًا أَحْمَرَ.\nيَلْبَسُ كَنْزَةً رَمادِيَّةً، وَعَلى يَدِهِ اليُسْرى ضِمادٌ.\n٠٢:٢٥ — الرَّجُلُ نَفْسُهُ يَنْزِلُ الدَّرَجَ رَكْضًا، بِلا غالونٍ."
-   },
-   "gate": {
-    "prompt": "ماذا كانَ يَحْمِلُ الرَّجُلُ؟",
-    "answer": "غالونًا أَحْمَرَ",
-    "options": [
-     "غالونًا أَحْمَرَ",
-     "صُنْدوقَ كُتُبٍ",
-     "حَقيبَةً سَوْداءَ"
+  "glossary": [
+    [
+      "الحريق",
+      "el incendio",
+      "حَريق"
     ],
-    "hint": "Lee la segunda línea.",
-    "explain": "يَحْمِلُ غالونًا: lleva un bidón. A las 2:25 baja corriendo sin él. Fíjate también en la venda de la mano izquierda.",
-    "tags": [
-     "comprehension"
+    [
+      "كهربائي",
+      "eléctrico",
+      "كَهْرَبائِيّ"
     ],
-    "onFail": "Mahmud detiene la imagen: «غالونٌ… أَحْمَرُ».",
-    "clue": "kamira",
-    "type": "choice",
-    "next": "s6"
-   }
-  },
-  {
-   "id": "s6",
-   "place": "الأَشْرَفِيَّةُ · la tienda de la esquina",
-   "kind": "dialogue",
-   "art": "dukkan",
-   "intro": "Mahmud se queda mucho rato mirando la imagen congelada.",
-   "lines": [
-    {
-     "who": "mahmud",
-     "fr": "أَعْرِفُ هٰذِهِ المِشْيَةَ. هٰذا عِمادٌ، ابْنُ أَخي أَبي نَبيلٍ."
-    },
-    {
-     "who": "mahmud",
-     "fr": "بَعْدَ مَوْتِ عَمِّهِ صارَ يَشْرَبُ، وَيَنامُ عَلى الدَّرَجِ."
-    },
-    {
-     "who": "mahmud",
-     "fr": "وَيَدُهُ… جَرَحَها في تِلْكَ اللَّيْلَةِ، لَيْلَةَ مَوْتِ أَبي نَبيلٍ. الجُرْحُ لَمْ يُشْفَ."
-    }
-   ],
-   "gate": {
-    "prompt": "Completa tus notas.",
-    "sentence": "بَعْدَ مَوْتِ عَمِّهِ ___ عِمادٌ يَشْرَبُ.",
-    "answer": "صارَ",
-    "options": [
-     "صارَ",
-     "كانوا",
-     "لَيْسَ",
-     "ما زالَ"
+    [
+      "يحرس",
+      "vigilar",
+      "حَرَسَ"
     ],
-    "tr": "Después de la muerte de su tío, Imad empezó a beber.",
-    "hint": "Un cambio: «pasó a, se volvió».",
-    "explain": "صارَ + presente: «empezó a, se puso a». Es una de las hermanas de كانَ e indica un cambio. ما زالَ sería «seguía».",
-    "tags": [
-     "kana-akhawat"
+    [
+      "القفل",
+      "el cerrojo",
+      "قُفْل"
     ],
-    "fiche": "ar-kana-hermanas",
-    "onFail": "Mahmud: «صارَ يَشْرَبُ. كُلَّ لَيْلَةٍ».",
-    "clue": "imad",
-    "type": "gap",
-    "next": "s7"
-   }
-  },
-  {
-   "id": "s7",
-   "place": "الأَشْرَفِيَّةُ · la escalera",
-   "kind": "dialogue",
-   "art": "daraj-bayt",
-   "intro": "Encontráis a Imad en la escalera de su tío, sentado en el mismo escalón que la última vez. Huele a gasolina y a alcohol.",
-   "lines": [
-    {
-     "who": "imad",
-     "fr": "ما كانَ يَجِبُ أَنْ يَكونَ أَحَدٌ في الدّاخِلِ! قالوا لي إِنَّها فارِغَةٌ في اللَّيْلِ."
-    },
-    {
-     "who": "imad",
-     "fr": "صَبْري قالَ: أَحْرِقِ السّينَما، وَنَنْسى دَيْنَكَ. خَمْسَةَ عَشَرَ أَلْفَ دينارٍ."
-    },
-    {
-     "who": "imad",
-     "fr": "لٰكِنْ لَنْ يُصَدِّقَني أَحَدٌ. لا يوجَدُ شَيْءٌ مَكْتوبٌ."
-    }
-   ],
-   "gate": {
-    "prompt": "ماذا وَعَدَ صَبْري عِمادًا؟",
-    "answer": "أَنْ يَنْسى دَيْنَهُ",
-    "options": [
-     "أَنْ يَنْسى دَيْنَهُ",
-     "أَنْ يُعْطِيَهُ بَيْتًا",
-     "أَنْ يُساعِدَ مازِنًا"
+    [
+      "مغلقا",
+      "cerrado",
+      "مُغْلَق"
     ],
-    "hint": "Escucha la segunda frase.",
-    "explain": "«أَحْرِقِ السّينَما، وَنَنْسى دَيْنَكَ»: quema el cine y nos olvidamos de tu deuda. La وَ une una orden y una promesa: el sentido es de condición, aunque no haya إِذا (sin وَ, el árabe pondría el segundo verbo en apocopado: أَحْرِقِ السّينَما نَنْسَ دَيْنَكَ). Pero, como dice Imad, no hay nada por escrito.",
-    "tags": [
-     "comprehension",
-     "shart"
+    [
+      "كسروا",
+      "rompieron",
+      "كَسَرَ"
     ],
-    "onFail": "Imad lo repite, con la cabeza entre las manos: «وَنَنْسى دَيْنَكَ…».",
-    "clue": "dayn",
-    "type": "choice",
-    "next": "s8"
-   }
-  },
-  {
-   "id": "s8",
-   "place": "مَقْهى الحَيِّ",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "Rami: «Lo que dice Imad es su palabra contra la de Sabri. Antes de nada: ¿qué pistas prueban que el incendio fue provocado?»",
-   "gate": {
-    "prompt": "¿Qué pistas lo demuestran?",
-    "claim": "الحَريقُ لَمْ يَكُنْ حادِثًا: رَجُلٌ أَشْعَلَهُ بِالبَنْزينِ.",
-    "answer": [
-     "banzin",
-     "kamira"
+    [
+      "ليخرجوا",
+      "para sacar",
+      "أَخْرَجَ"
     ],
-    "options": [
-     "kahraba",
-     "banzin",
-     "kamira",
-     "dayn"
+    [
+      "الفاعل",
+      "el autor",
+      "فاعِل"
     ],
-    "hint": "Una pista habla del fuego; otra, de quién subió la escalera.",
-    "explain": "La gasolina en dos sitios descarta el cable viejo, y la cámara muestra a un hombre que sube con un bidón y baja corriendo sin él. Quién es ese hombre lo dice Mahmud, y lo de la deuda lo dice Imad: son testimonios, no pruebas.",
-    "onFail": "Rami: «¿Qué encontraron los bomberos? ¿Y qué grabó la cámara?»",
-    "tags": [
-     "deduction"
+    [
+      "الحي",
+      "el barrio",
+      "حَيّ"
     ],
-    "type": "proof",
-    "next": "s9"
-   }
-  },
-  {
-   "id": "s9",
-   "place": "مَرْكَزُ أَمْنِ الأَشْرَفِيَّةِ",
-   "kind": "document",
-   "art": "telephone",
-   "intro": "Imad acepta llamar a Sabri desde comisaría. El teniente Qudah, antiguo compañero de Rami, escucha con unos auriculares; tú lees la transcripción en la pantalla.",
-   "doc": {
-    "type": "مُكالَمَةٌ مُسَجَّلَةٌ — بِإِذْنِ النِّيابَةِ",
-    "text": "عِمادٌ: مازِنٌ في المُسْتَشْفى. أَنا خائِفٌ.\nصَبْري: قُلْتُ لَكَ إِنَّ السّينَما فارِغَةٌ في اللَّيْلِ. كانَ يَجِبُ أَنْ تَنْظُرَ.\nعِمادٌ: وَدَيْني؟\nصَبْري: دَيْنُكَ انْتَهى. لا تَتَّصِلْ بي مَرَّةً ثانِيَةً."
-   },
-   "gate": {
-    "prompt": "ماذا يُثْبِتُ هٰذا الكَلامُ؟",
-    "answer": "أَنَّ صَبْري كانَ يَعْرِفُ بِالحَريقِ قَبْلَ أَنْ يَحْدُثَ",
-    "options": [
-     "أَنَّ صَبْري كانَ يَعْرِفُ بِالحَريقِ قَبْلَ أَنْ يَحْدُثَ",
-     "أَنَّ عِمادًا كَذَبَ عَلى صَبْري",
-     "أَنَّ مازِنًا كانَ يَعْرِفُ صَبْري"
+    [
+      "ينام",
+      "duerme",
+      "نامَ"
     ],
-    "hint": "Fíjate en «قُلْتُ لَكَ» y en «دَيْنُكَ انْتَهى».",
-    "explain": "«قُلْتُ لَكَ إِنَّ السّينَما فارِغَةٌ»: Sabri ya le había hablado del cine antes del fuego, y «دَيْنُكَ انْتَهى» es el pago. Ahora sí hay algo grabado.",
-    "tags": [
-     "comprehension",
-     "inna"
+    [
+      "أحمر",
+      "rojo",
+      "أَحْمَر"
     ],
-    "onFail": "El teniente rebobina: «قُلْتُ لَكَ… دَيْنُكَ انْتَهى».",
-    "clue": "mukalama",
-    "type": "choice",
-    "next": "s10"
-   }
-  },
-  {
-   "id": "s10",
-   "place": "مَقْهى الحَيِّ",
-   "kind": "task",
-   "art": "maqha-hayy",
-   "intro": "Rami escribe la fecha arriba de la hoja y te la pasa.",
-   "gate": {
-    "kicker": "Informe",
-    "prompt": "Ordena la primera frase del informe.",
-    "answer": "أَحْرَقَ عِمادٌ السّينَما بِأَمْرٍ مِنْ صَبْري",
-    "accept": [
-     "عِمادٌ أَحْرَقَ السّينَما بِأَمْرٍ مِنْ صَبْري"
+    [
+      "حادثا",
+      "un accidente",
+      "حادِث"
     ],
-    "hint": "Verbo, quién, qué y por orden de quién.",
-    "explain": "«أَحْرَقَ عِمادٌ السّينَما بِأَمْرٍ مِنْ صَبْري»: Imad quemó el cine por orden de Sabri. La frase verbal empieza por el verbo, أَحْرَقَ.",
-    "tags": [
-     "jumla-fi3liyya"
+    [
+      "يصعد",
+      "sube",
+      "صَعِدَ"
     ],
-    "onFail": "Rami ordena: «أَحْرَقَ… عِمادٌ… السّينَما… بِأَمْرٍ… مِنْ صَبْري».",
-    "type": "order",
-    "next": "s11"
-   }
-  },
-  {
-   "id": "s11",
-   "place": "مَقْهى الحَيِّ",
-   "kind": "article",
-   "art": "maqha-hayy",
-   "intro": "El teniente Qudah llevará el informe a la fiscalía antes de mediodía.",
-   "headline": {
-    "answer": "الحَريقُ لَمْ يَكُنْ حادِثًا",
-    "tiles": [
-     "الحَريقُ",
-     "لَمْ",
-     "يَكُنْ",
-     "حادِثًا"
+    [
+      "الداخل",
+      "dentro",
+      "داخِل"
     ],
-    "accept": []
-   },
-   "facts": [
-    {
-     "id": "f1",
-     "fr": "بَدَأَتِ النّارُ في مَكانَيْنِ، وَوُجِدَتْ فيهِما آثارُ بَنْزينٍ.",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f2",
-     "fr": "قالَ صَبْري الدَّبّاغُ لِعِمادٍ في الهاتِفِ: «دَيْنُكَ انْتَهى».",
-     "verified": true,
-     "required": true
-    },
-    {
-     "id": "f3",
-     "fr": "صَوَّرَتْ كاميرا في الحَيِّ عِمادًا يَحْمِلُ غالونًا في السّاعَةِ الثّانِيَةِ.",
-     "verified": true
-    },
-    {
-     "id": "f4",
-     "fr": "مَحْمودٌ هُوَ الَّذي عَرَفَ عِمادًا في الصّورَةِ.",
-     "verified": true,
-     "sensitive": true
-    },
-    {
-     "id": "f5",
-     "fr": "أَرادَ صَبْري أَنْ يَقْتُلَ مازِنًا.",
-     "verified": false
-    }
-   ],
-   "next": "end"
-  }
- ],
- "ending": {
-  "base": "Detienen a Sabri al-Dabbagh en su oficina, delante de un plano de la Ashrafiyeh con once casas marcadas en rojo; la del cine ya estaba tachada. Imad también entra en prisión. Mazen sale del hospital un mes después, con las manos vendadas. Salim le da la primera llave de la biblioteca, que abrirá en un local prestado. Cuando le enseñan las fotos de Darna, Mazen reconoce el coche negro de las tres noches: es el de Fares.",
-  "discreet": "Nadie sabe de dónde salió la grabación. Mahmud sigue bajando la persiana a las once, como siempre, y ahora deja una silla fuera para que Umm Yusuf descanse a mitad de la escalera.",
-  "indiscreet": "El informe nombraba a Mahmud. Los abogados de Darna piden la grabación original y lo citan tres veces a declarar. Al final cierra la tienda: «لا أُريدُ مَشاكِلَ».",
-  "rumour": "Además, el informe decía que Sabri quería matar a Mazen. No hay ninguna prueba de eso. El juez lo descarta, y la defensa lo usa para pintar a Rami como un viejo policía con ganas de venganza.",
-  "ifClue": {}
- },
- "rewards": {
-  "tutoiement": [],
-  "unlocks": [],
-  "vocab": [
-   [
-    "حَريقٌ",
-    "incendio"
-   ],
-   [
-    "اِحْتَرَقَ",
-    "arder"
-   ],
-   [
-    "أَحْرَقَ",
-    "quemar"
-   ],
-   [
-    "بَنْزينٌ",
-    "gasolina"
-   ],
-   [
-    "غالونٌ",
-    "bidón"
-   ],
-   [
-    "الدِّفاعُ المَدَنِيُّ",
-    "Defensa Civil (bomberos)"
-   ],
-   [
-    "دَيْنٌ",
-    "deuda"
-   ],
-   [
-    "سِلْكٌ",
-    "cable"
-   ],
-   [
-    "صارَ يَفْعَلُ",
-    "empezar a hacer"
-   ]
+    [
+      "زال",
+      "(ما زال) sigue",
+      "زالَ"
+    ],
+    [
+      "مركز",
+      "centro",
+      "مَرْكَز"
+    ],
+    [
+      "أمن",
+      "seguridad (مركز أمن: comisaría)",
+      "أَمْن"
+    ],
+    [
+      "احترقت",
+      "ardió",
+      "اِحْتَرَقَ"
+    ],
+    [
+      "نائما",
+      "dormido",
+      "نائِم"
+    ],
+    [
+      "حروقه",
+      "sus quemaduras",
+      "حَرْق"
+    ],
+    [
+      "خطيرة",
+      "graves",
+      "خَطير"
+    ],
+    [
+      "سلك",
+      "cable",
+      "سِلْك"
+    ],
+    [
+      "أسلاك",
+      "cables",
+      "سِلْك"
+    ],
+    [
+      "كهرباء",
+      "electricidad",
+      "كَهْرَباء"
+    ],
+    [
+      "الكهرباء",
+      "la electricidad",
+      "كَهْرَباء"
+    ],
+    [
+      "آخر",
+      "otro",
+      "آخَر"
+    ],
+    [
+      "أشعله",
+      "lo prendió",
+      "أَشْعَلَ"
+    ],
+    [
+      "يرتب",
+      "ordenaba",
+      "رَتَّبَ"
+    ],
+    [
+      "أحيانا",
+      "a veces",
+      "أَحْيانًا"
+    ],
+    [
+      "يتعب",
+      "se canse",
+      "تَعِبَ"
+    ],
+    [
+      "سيارة",
+      "coche",
+      "سَيّارَة"
+    ],
+    [
+      "سوداء",
+      "negra",
+      "أَسْوَد"
+    ],
+    [
+      "ليال",
+      "noches",
+      "لَيْلَة"
+    ],
+    [
+      "يحرك",
+      "mover",
+      "حَرَّكَ"
+    ],
+    [
+      "يديه",
+      "sus manos",
+      "يَد"
+    ],
+    [
+      "الدفاع",
+      "la defensa",
+      "دِفاع"
+    ],
+    [
+      "المدني",
+      "civil",
+      "مَدَنِيّ"
+    ],
+    [
+      "بدأت",
+      "empezó",
+      "بَدَأَ"
+    ],
+    [
+      "النار",
+      "el fuego",
+      "نار"
+    ],
+    [
+      "مكانين",
+      "dos sitios",
+      "مَكان"
+    ],
+    [
+      "المكانين",
+      "los dos sitios",
+      "مَكان"
+    ],
+    [
+      "مكاني",
+      "los dos sitios de",
+      "مَكان"
+    ],
+    [
+      "الصالة",
+      "la sala",
+      "صالَة"
+    ],
+    [
+      "وجدت",
+      "se encontraron",
+      "وَجَدَ"
+    ],
+    [
+      "آثار",
+      "restos, huellas",
+      "أَثَر"
+    ],
+    [
+      "بنزين",
+      "gasolina",
+      "بَنْزين"
+    ],
+    [
+      "يوجد",
+      "se encontró, hay",
+      "وَجَدَ"
+    ],
+    [
+      "خلل",
+      "avería",
+      "خَلَل"
+    ],
+    [
+      "بنى",
+      "construyó",
+      "بَنى"
+    ],
+    [
+      "فأحرقوها",
+      "y lo quemaron",
+      "أَحْرَقَ"
+    ],
+    [
+      "أحرق",
+      "quemó",
+      "أَحْرَقَ"
+    ],
+    [
+      "عنده",
+      "tenía",
+      "عِنْدَ"
+    ],
+    [
+      "مقفلا",
+      "cerrado con llave",
+      "مُقْفَل"
+    ],
+    [
+      "الخلفية",
+      "trasera",
+      "خَلْفِيّ"
+    ],
+    [
+      "زجاج",
+      "cristal",
+      "زُجاج"
+    ],
+    [
+      "كسرت",
+      "se rompió",
+      "كَسَرَ"
+    ],
+    [
+      "كيس",
+      "saco",
+      "كيس"
+    ],
+    [
+      "نوم",
+      "dormir",
+      "نَوْم"
+    ],
+    [
+      "محترق",
+      "quemado",
+      "مُحْتَرِق"
+    ],
+    [
+      "صناديق",
+      "cajas",
+      "صُنْدوق"
+    ],
+    [
+      "بخط",
+      "con la letra de",
+      "خَطّ"
+    ],
+    [
+      "مقاعد",
+      "butacas",
+      "مَقْعَد"
+    ],
+    [
+      "المعدني",
+      "metálico",
+      "مَعْدِنِيّ"
+    ],
+    [
+      "علبة",
+      "paquete, caja",
+      "عُلْبَة"
+    ],
+    [
+      "سجائر",
+      "cigarrillos",
+      "سيجارَة"
+    ],
+    [
+      "لوحة",
+      "letrero",
+      "لَوْحَة"
+    ],
+    [
+      "يحمل",
+      "lleva",
+      "حَمَلَ"
+    ],
+    [
+      "غالونا",
+      "un bidón",
+      "غالون"
+    ],
+    [
+      "غالون",
+      "bidón",
+      "غالون"
+    ],
+    [
+      "كنزة",
+      "jersey",
+      "كَنْزَة"
+    ],
+    [
+      "رمادية",
+      "gris",
+      "رَمادِيّ"
+    ],
+    [
+      "اليسرى",
+      "izquierda",
+      "أَيْسَر"
+    ],
+    [
+      "ضماد",
+      "venda",
+      "ضِماد"
+    ],
+    [
+      "ينزل",
+      "baja",
+      "نَزَلَ"
+    ],
+    [
+      "ركضا",
+      "corriendo",
+      "رَكَضَ"
+    ],
+    [
+      "المشية",
+      "la forma de andar",
+      "مِشْيَة"
+    ],
+    [
+      "يشرب",
+      "bebe",
+      "شَرِبَ"
+    ],
+    [
+      "جرحها",
+      "se la hirió",
+      "جَرَحَ"
+    ],
+    [
+      "يجب",
+      "debía",
+      "وَجَبَ"
+    ],
+    [
+      "فارغة",
+      "vacío",
+      "فارِغ"
+    ],
+    [
+      "دينك",
+      "tu deuda",
+      "دَيْن"
+    ],
+    [
+      "ديني",
+      "mi deuda",
+      "دَيْن"
+    ],
+    [
+      "ننسى",
+      "olvidamos",
+      "نَسِيَ"
+    ],
+    [
+      "يصدقني",
+      "me creerá",
+      "صَدَّقَ"
+    ],
+    [
+      "مكتوب",
+      "escrito",
+      "مَكْتوب"
+    ],
+    [
+      "وعد",
+      "prometió",
+      "وَعَدَ"
+    ],
+    [
+      "مكالمة",
+      "llamada",
+      "مُكالَمَة"
+    ],
+    [
+      "مسجلة",
+      "grabada",
+      "مُسَجَّل"
+    ],
+    [
+      "بإذن",
+      "con autorización",
+      "إِذْن"
+    ],
+    [
+      "النيابة",
+      "la fiscalía",
+      "نِيابَة"
+    ],
+    [
+      "خائف",
+      "asustado",
+      "خائِف"
+    ],
+    [
+      "تتصل",
+      "llames",
+      "اِتَّصَلَ"
+    ],
+    [
+      "يثبت",
+      "demuestra",
+      "أَثْبَتَ"
+    ],
+    [
+      "يحدث",
+      "ocurra",
+      "حَدَثَ"
+    ],
+    [
+      "بأمر",
+      "por orden",
+      "أَمْر"
+    ],
+    [
+      "صورت",
+      "grabó",
+      "صَوَّرَ"
+    ],
+    [
+      "كاميرا",
+      "cámara",
+      "كاميرا"
+    ],
+    [
+      "الدكان",
+      "la tienda",
+      "دُكّان"
+    ],
+    [
+      "يقتل",
+      "matar",
+      "قَتَلَ"
+    ]
   ]
- },
- "glossary": [
-  [
-   "الحريق",
-   "el incendio",
-   "حَريق"
-  ],
-  [
-   "كهربائي",
-   "eléctrico",
-   "كَهْرَبائِيّ"
-  ],
-  [
-   "يحرس",
-   "vigilar",
-   "حَرَسَ"
-  ],
-  [
-   "القفل",
-   "el cerrojo",
-   "قُفْل"
-  ],
-  [
-   "مغلقا",
-   "cerrado",
-   "مُغْلَق"
-  ],
-  [
-   "كسروا",
-   "rompieron",
-   "كَسَرَ"
-  ],
-  [
-   "ليخرجوا",
-   "para sacar",
-   "أَخْرَجَ"
-  ],
-  [
-   "الفاعل",
-   "el autor",
-   "فاعِل"
-  ],
-  [
-   "الحي",
-   "el barrio",
-   "حَيّ"
-  ],
-  [
-   "ينام",
-   "duerme",
-   "نامَ"
-  ],
-  [
-   "أحمر",
-   "rojo",
-   "أَحْمَر"
-  ],
-  [
-   "حادثا",
-   "un accidente",
-   "حادِث"
-  ],
-  [
-   "يصعد",
-   "sube",
-   "صَعِدَ"
-  ],
-  [
-   "الداخل",
-   "dentro",
-   "داخِل"
-  ],
-  [
-   "زال",
-   "(ما زال) sigue",
-   "زالَ"
-  ],
-  [
-   "مركز",
-   "centro",
-   "مَرْكَز"
-  ],
-  [
-   "أمن",
-   "seguridad (مركز أمن: comisaría)",
-   "أَمْن"
-  ],
-  [
-   "احترقت",
-   "ardió",
-   "اِحْتَرَقَ"
-  ],
-  [
-   "نائما",
-   "dormido",
-   "نائِم"
-  ],
-  [
-   "حروقه",
-   "sus quemaduras",
-   "حَرْق"
-  ],
-  [
-   "خطيرة",
-   "graves",
-   "خَطير"
-  ],
-  [
-   "سلك",
-   "cable",
-   "سِلْك"
-  ],
-  [
-   "أسلاك",
-   "cables",
-   "سِلْك"
-  ],
-  [
-   "كهرباء",
-   "electricidad",
-   "كَهْرَباء"
-  ],
-  [
-   "الكهرباء",
-   "la electricidad",
-   "كَهْرَباء"
-  ],
-  [
-   "آخر",
-   "otro",
-   "آخَر"
-  ],
-  [
-   "أشعله",
-   "lo prendió",
-   "أَشْعَلَ"
-  ],
-  [
-   "يرتب",
-   "ordenaba",
-   "رَتَّبَ"
-  ],
-  [
-   "أحيانا",
-   "a veces",
-   "أَحْيانًا"
-  ],
-  [
-   "يتعب",
-   "se canse",
-   "تَعِبَ"
-  ],
-  [
-   "سيارة",
-   "coche",
-   "سَيّارَة"
-  ],
-  [
-   "سوداء",
-   "negra",
-   "أَسْوَد"
-  ],
-  [
-   "ليال",
-   "noches",
-   "لَيْلَة"
-  ],
-  [
-   "يحرك",
-   "mover",
-   "حَرَّكَ"
-  ],
-  [
-   "يديه",
-   "sus manos",
-   "يَد"
-  ],
-  [
-   "الدفاع",
-   "la defensa",
-   "دِفاع"
-  ],
-  [
-   "المدني",
-   "civil",
-   "مَدَنِيّ"
-  ],
-  [
-   "بدأت",
-   "empezó",
-   "بَدَأَ"
-  ],
-  [
-   "النار",
-   "el fuego",
-   "نار"
-  ],
-  [
-   "مكانين",
-   "dos sitios",
-   "مَكان"
-  ],
-  [
-   "المكانين",
-   "los dos sitios",
-   "مَكان"
-  ],
-  [
-   "مكاني",
-   "los dos sitios de",
-   "مَكان"
-  ],
-  [
-   "الصالة",
-   "la sala",
-   "صالَة"
-  ],
-  [
-   "وجدت",
-   "se encontraron",
-   "وَجَدَ"
-  ],
-  [
-   "آثار",
-   "restos, huellas",
-   "أَثَر"
-  ],
-  [
-   "بنزين",
-   "gasolina",
-   "بَنْزين"
-  ],
-  [
-   "يوجد",
-   "se encontró, hay",
-   "وَجَدَ"
-  ],
-  [
-   "خلل",
-   "avería",
-   "خَلَل"
-  ],
-  [
-   "بنى",
-   "construyó",
-   "بَنى"
-  ],
-  [
-   "فأحرقوها",
-   "y lo quemaron",
-   "أَحْرَقَ"
-  ],
-  [
-   "أحرق",
-   "quemó",
-   "أَحْرَقَ"
-  ],
-  [
-   "عنده",
-   "tenía",
-   "عِنْدَ"
-  ],
-  [
-   "مقفلا",
-   "cerrado con llave",
-   "مُقْفَل"
-  ],
-  [
-   "الخلفية",
-   "trasera",
-   "خَلْفِيّ"
-  ],
-  [
-   "زجاج",
-   "cristal",
-   "زُجاج"
-  ],
-  [
-   "كسرت",
-   "se rompió",
-   "كَسَرَ"
-  ],
-  [
-   "كيس",
-   "saco",
-   "كيس"
-  ],
-  [
-   "نوم",
-   "dormir",
-   "نَوْم"
-  ],
-  [
-   "محترق",
-   "quemado",
-   "مُحْتَرِق"
-  ],
-  [
-   "صناديق",
-   "cajas",
-   "صُنْدوق"
-  ],
-  [
-   "بخط",
-   "con la letra de",
-   "خَطّ"
-  ],
-  [
-   "مقاعد",
-   "butacas",
-   "مَقْعَد"
-  ],
-  [
-   "المعدني",
-   "metálico",
-   "مَعْدِنِيّ"
-  ],
-  [
-   "علبة",
-   "paquete, caja",
-   "عُلْبَة"
-  ],
-  [
-   "سجائر",
-   "cigarrillos",
-   "سيجارَة"
-  ],
-  [
-   "لوحة",
-   "letrero",
-   "لَوْحَة"
-  ],
-  [
-   "يحمل",
-   "lleva",
-   "حَمَلَ"
-  ],
-  [
-   "غالونا",
-   "un bidón",
-   "غالون"
-  ],
-  [
-   "غالون",
-   "bidón",
-   "غالون"
-  ],
-  [
-   "كنزة",
-   "jersey",
-   "كَنْزَة"
-  ],
-  [
-   "رمادية",
-   "gris",
-   "رَمادِيّ"
-  ],
-  [
-   "اليسرى",
-   "izquierda",
-   "أَيْسَر"
-  ],
-  [
-   "ضماد",
-   "venda",
-   "ضِماد"
-  ],
-  [
-   "ينزل",
-   "baja",
-   "نَزَلَ"
-  ],
-  [
-   "ركضا",
-   "corriendo",
-   "رَكَضَ"
-  ],
-  [
-   "المشية",
-   "la forma de andar",
-   "مِشْيَة"
-  ],
-  [
-   "يشرب",
-   "bebe",
-   "شَرِبَ"
-  ],
-  [
-   "جرحها",
-   "se la hirió",
-   "جَرَحَ"
-  ],
-  [
-   "يجب",
-   "debía",
-   "وَجَبَ"
-  ],
-  [
-   "فارغة",
-   "vacío",
-   "فارِغ"
-  ],
-  [
-   "دينك",
-   "tu deuda",
-   "دَيْن"
-  ],
-  [
-   "ديني",
-   "mi deuda",
-   "دَيْن"
-  ],
-  [
-   "ننسى",
-   "olvidamos",
-   "نَسِيَ"
-  ],
-  [
-   "يصدقني",
-   "me creerá",
-   "صَدَّقَ"
-  ],
-  [
-   "مكتوب",
-   "escrito",
-   "مَكْتوب"
-  ],
-  [
-   "وعد",
-   "prometió",
-   "وَعَدَ"
-  ],
-  [
-   "مكالمة",
-   "llamada",
-   "مُكالَمَة"
-  ],
-  [
-   "مسجلة",
-   "grabada",
-   "مُسَجَّل"
-  ],
-  [
-   "بإذن",
-   "con autorización",
-   "إِذْن"
-  ],
-  [
-   "النيابة",
-   "la fiscalía",
-   "نِيابَة"
-  ],
-  [
-   "خائف",
-   "asustado",
-   "خائِف"
-  ],
-  [
-   "تتصل",
-   "llames",
-   "اِتَّصَلَ"
-  ],
-  [
-   "يثبت",
-   "demuestra",
-   "أَثْبَتَ"
-  ],
-  [
-   "يحدث",
-   "ocurra",
-   "حَدَثَ"
-  ],
-  [
-   "بأمر",
-   "por orden",
-   "أَمْر"
-  ],
-  [
-   "صورت",
-   "grabó",
-   "صَوَّرَ"
-  ],
-  [
-   "كاميرا",
-   "cámara",
-   "كاميرا"
-  ],
-  [
-   "الدكان",
-   "la tienda",
-   "دُكّان"
-  ],
-  [
-   "يقتل",
-   "matar",
-   "قَتَلَ"
-  ]
- ]
 }

@@ -769,13 +769,54 @@
           "discurso-indireto",
           "mais-que-perfeito"
         ],
-        "options": [
-          "tinha pintado",
-          "pintaria",
-          "pinte",
-          "pintasse"
-        ],
         "kicker": "Redacción",
+        "next": "w",
+        "accept": [
+          "havia pintado",
+          "pintara"
+        ]
+      }
+    },
+    {
+      "id": "w",
+      "place": "Escritório Valadares",
+      "kind": "task",
+      "art": "lx-agencia",
+      "gate": {
+        "type": "write",
+        "prompt": "Fábio te pregunta si su tía está perdiendo la cabeza. Contéstale.",
+        "ideas": [
+          {
+            "es": "qué es el retrato",
+            "any": [
+              "cópia",
+              "falso",
+              "não é o original",
+              "não é o verdadeiro"
+            ]
+          },
+          {
+            "es": "en qué se nota",
+            "any": [
+              "andorinha",
+              "nome",
+              "lápis",
+              "ave"
+            ]
+          },
+          {
+            "es": "qué pasó con el original",
+            "any": [
+              "vend",
+              "leilão"
+            ]
+          }
+        ],
+        "answer": "A sua tia tem razão: o retrato é uma cópia. No original não havia nenhuma andorinha, e alguém o vendeu em leilão.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
         "next": "s13"
       }
     },

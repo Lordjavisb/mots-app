@@ -63,7 +63,8 @@
       },
       "place": "Chez Odile Dubreuil, Croix-Rousse",
       "kind": "dialogue",
-      "intro": "Un piso lleno de libros, con una manta en cada sillón. Odile ha cerrado con dos vueltas de llave detrás de ti. En la mesa baja, una caja de cartón atada con cuerda.",
+      "intro": "Un appartement rempli de livres, un plaid sur chaque fauteuil. Odile a fermé à double tour derrière toi. Sur la table basse, un carton ficelé.",
+      "introEs": "Un piso lleno de libros, con una manta en cada sillón. Odile ha cerrado con dos vueltas de llave detrás de ti. En la mesa baja, una caja de cartón atada con cuerda.",
       "lines": [
         {
           "who": "odile",
@@ -119,7 +120,8 @@
       "id": "s1",
       "place": "Siège de Saône Horizon, Confluence",
       "kind": "document",
-      "intro": "Martes, 10:00. Saône Horizon presenta el proyecto en su sede. Entras con el público, como si fueras del barrio. En cada silla, una carpeta con el comunicado de prensa.",
+      "intro": "Mardi, 10 h. Saône Horizon présente le projet à son siège. Tu entres avec le public, comme si tu habitais le quartier. Sur chaque chaise, un dossier avec le communiqué de presse.",
+      "introEs": "Martes, 10:00. Saône Horizon presenta el proyecto en su sede. Entras con el público, como si fueras del barrio. En cada silla, una carpeta con el comunicado de prensa.",
       "doc": {
         "type": "Communiqué de presse",
         "text": "Saône Horizon dévoile « Les Ateliers de la Soie », un projet de valorisation du patrimoine de la Croix-Rousse.\nLes anciens ateliers de canuts de la rue d'Austerlitz, dont l'état a été jugé irrécupérable par une expertise indépendante en 2019, laisseront place à 48 logements haut de gamme. La mémoire du lieu sera préservée grâce à une fresque retraçant l'histoire de la soie.\nLe permis de démolir sera soumis au conseil municipal le mois prochain."
@@ -162,7 +164,8 @@
       "id": "s2",
       "place": "Conférence de presse",
       "kind": "dialogue",
-      "intro": "Bertrand Lacombe toma la palabra. Habla sin pausas, sonríe mucho, no pronuncia nunca la palabra «démolir» y cierra cada respuesta con la misma frase.",
+      "intro": "Bertrand Lacombe prend la parole. Il parle sans pause, sourit beaucoup, ne prononce jamais le mot « démolir » et termine chaque réponse par la même phrase.",
+      "introEs": "Bertrand Lacombe toma la palabra. Habla sin pausas, sonríe mucho, no pronuncia nunca la palabra «démolir» y cierra cada respuesta con la misma frase.",
       "lines": [
         {
           "who": "lacombe",
@@ -221,8 +224,9 @@
       "id": "s3",
       "place": "Maison du projet, Confluence",
       "kind": "document",
-      "intro": "En la Maison du projet, el informe publicado está en un atril para consulta pública. Fotografías la página 12, la de las conclusiones.",
-      "introNoClue": "Los informes de los grandes proyectos se exponen en la Maison du projet del barrio. Allí está, en un atril. Fotografías la página 12.",
+      "intro": "À la Maison du projet, le rapport publié est posé sur un pupitre, en consultation libre. Tu photographies la page 12, celle des conclusions.",
+      "introEs": "En la Maison du projet, el informe publicado está en un atril para consulta pública. Fotografías la página 12, la de las conclusiones.",
+      "introNoClue": "Les rapports des grands projets sont exposés à la Maison du projet du quartier. Il est là, sur un pupitre. Tu photographies la page 12.",
       "needsClue": "maison-projet",
       "doc": {
         "type": "Rapport publié — juin 2019, p. 12",
@@ -355,13 +359,15 @@
             ]
           }
         ]
-      }
+      },
+      "introNoClueEs": "Los informes de los grandes proyectos se exponen en la Maison du projet del barrio. Allí está, en un atril. Fotografías la página 12."
     },
     {
       "id": "s4",
       "place": "Chez Odile Dubreuil",
       "kind": "document",
-      "intro": "Vuelves a casa de Odile. Desata la caja de la mesa baja y saca el borrador original de Henri. Tiene la misma estructura, página a página. Buscas la 12.",
+      "intro": "Retour chez Odile. Elle dénoue la ficelle du carton et sort le brouillon original d'Henri. La structure est la même, page par page. Tu cherches la 12.",
+      "introEs": "Vuelves a casa de Odile. Desata la caja de la mesa baja y saca el borrador original de Henri. Tiene la misma estructura, página a página. Buscas la 12.",
       "doc": {
         "type": "Brouillon d'Henri Dubreuil — mars 2019, p. 12",
         "text": "Les charpentes présentent des désordres localisés, concentrés sur deux travées. Bien que des travaux soient nécessaires, une restauration est envisageable à un coût raisonnable, à condition d'intervenir avant l'hiver 2020.\nAvis : favorable à l'inscription des ateliers au titre des monuments historiques.\nH. D."
@@ -396,7 +402,8 @@
       "id": "s5",
       "place": "Chez Odile Dubreuil",
       "kind": "document",
-      "intro": "Al fondo de la caja, grapada al borrador, hay una copia de una carta de Henri. Odile no la había vuelto a leer desde 2019.",
+      "intro": "Au fond du carton, agrafée au brouillon, il y a la copie d'une lettre d'Henri. Odile ne l'avait pas relue depuis 2019.",
+      "introEs": "Al fondo de la caja, grapada al borrador, hay una copia de una carta de Henri. Odile no la había vuelto a leer desde 2019.",
       "doc": {
         "type": "Lettre d'Henri Dubreuil — 3 juillet 2019",
         "text": "Monsieur Gilet,\nJe constate que les conclusions de mon rapport sur les ateliers de la rue d'Austerlitz ont été modifiées avant sa publication, sans que j'en aie été informé. La version diffusée le 17 juin ne correspond pas au document que je vous ai remis le 2 avril. Je vous demande de rétablir le texte original et de m'indiquer qui a procédé à ces modifications.\nH. Dubreuil\nCopie : Archives municipales (dépôt du 2 avril)"
@@ -437,7 +444,8 @@
       "id": "s6",
       "place": "Agence Morel, quai de Serbie",
       "kind": "document",
-      "intro": "Simone encuentra a Gilet en el organigrama municipal de 2019 y, de paso, en la agenda pública de la Dirección de Urbanismo, que el ayuntamiento publica en datos abiertos.",
+      "intro": "Simone retrouve Gilet dans l'organigramme de la mairie de 2019 et, au passage, dans l'agenda public de la direction de l'Urbanisme, que la ville publie en accès libre.",
+      "introEs": "Simone encuentra a Gilet en el organigrama municipal de 2019 y, de paso, en la agenda pública de la Dirección de Urbanismo, que el ayuntamiento publica en datos abiertos.",
       "doc": {
         "type": "Agenda de la Direction de l'urbanisme — extrait (données ouvertes)",
         "text": "Pascal Gilet, chef du service Patrimoine bâti.\n12 juin 2019 — Comité technique, quartier de la Part-Dieu.\n14 juin 2019 — Réunion P. Gilet / Saône Horizon (projet Croix-Rousse).\n17 juin 2019 — Publication du rapport d'expertise « Ateliers d'Austerlitz »."
@@ -477,7 +485,8 @@
       "id": "s7",
       "place": "Cabinet de Maître Garnier, Presqu'île",
       "kind": "dialogue",
-      "intro": "Anne-Sophie Garnier, la abogada de Odile, lee tus documentos sin prisa. Antes de empezar, te dice algo que no esperabas.",
+      "intro": "Anne-Sophie Garnier, l'avocate d'Odile, lit tes documents sans se presser. Avant de commencer, elle te dit quelque chose d'inattendu.",
+      "introEs": "Anne-Sophie Garnier, la abogada de Odile, lee tus documentos sin prisa. Antes de empezar, te dice algo que no esperabas.",
       "lines": [
         {
           "who": "anne",
@@ -507,16 +516,72 @@
           "conditionnel"
         ],
         "onFail": "Anne-Sophie tacha tu frase con un trazo limpio: «Ça, c'est une accusation. Pas un rapport. Conditionnel, et source».",
-        "next": "s8",
+        "next": "w",
         "fiche": "conditionnel-info"
       },
       "art": "bureau"
     },
     {
+      "id": "w",
+      "place": "Agence Morel",
+      "kind": "task",
+      "art": "agence",
+      "gate": {
+        "type": "write",
+        "prompt": "Explica a un periodista qué ocurrió con el informe Dubreuil, sin afirmar más de lo que puedes probar.",
+        "ideas": [
+          {
+            "es": "que hay dos versiones",
+            "any": [
+              "brouillon",
+              "deux versions",
+              "contraire",
+              "opposé",
+              "différen"
+            ]
+          },
+          {
+            "es": "qué se cambió",
+            "any": [
+              "modifi",
+              "chang",
+              "conclusion",
+              "falsifi"
+            ]
+          },
+          {
+            "es": "que él no lo autorizó",
+            "any": [
+              "sans son accord",
+              "sans&accord",
+              "sans&autoris",
+              "pas&accord",
+              "pas&autoris"
+            ]
+          },
+          {
+            "es": "quién lo dice",
+            "any": [
+              "selon",
+              "lettre",
+              "d après"
+            ]
+          }
+        ],
+        "answer": "Le rapport publié dit le contraire du brouillon de l'expert. Selon sa lettre, ses conclusions auraient été modifiées sans son accord.",
+        "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+        "tags": [
+          "redaccion"
+        ],
+        "next": "s8"
+      }
+    },
+    {
       "id": "s8",
       "place": "Agence Morel, mercredi, 19 h",
       "kind": "article",
-      "intro": "Gilet no contesta; Saône Horizon remite a su comunicado. Redactas el informe con lo que puedes sostener ante un juez.",
+      "intro": "Gilet ne répond pas ; Saône Horizon renvoie à son communiqué. Tu rédiges le rapport avec ce que tu peux soutenir devant un juge.",
+      "introEs": "Gilet no contesta; Saône Horizon remite a su comunicado. Redactas el informe con lo que puedes sostener ante un juez.",
       "headline": {
         "answer": "Ateliers de la Soie : deux versions d'un même rapport",
         "tiles": [
