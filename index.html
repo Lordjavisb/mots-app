@@ -1235,7 +1235,7 @@ body[data-gm]{--ground:#DDE1D9}
   </section>
 
   <section id="view-list" class="hidden" aria-label="Mi vocabulario">
-    <h2 style="margin-top:16px">Vocabulario</h2>
+    <h2 style="margin-top:16px">Mis palabras</h2>
     <div class="seg list-seg" role="group" aria-label="Idioma del vocabulario">
       <button type="button" data-lang="fr" aria-pressed="true" lang="fr">Français <small class="seg-n" id="libNfr"></small></button>
       <button type="button" data-lang="ar" class="ar" aria-pressed="false" dir="ltr"><span lang="ar" dir="rtl">العربية</span><small class="seg-n" id="libNar"></small></button>
@@ -1317,7 +1317,7 @@ body[data-gm]{--ground:#DDE1D9}
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Elige un idioma</b><p>Cada uno tiene su ciudad y su despacho. Puedes llevar varios a la vez.</p></div></li>
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span><div><b>Fórmate</b><p>Lecciones de pocos minutos, desde cero hasta C1. En árabe se empieza por el alfabeto. Además tienes práctica de gramática, juegos de vocabulario y teoría.</p></div></li>
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><div><b>Investiga</b><p>Cada barrio del plano guarda casos. Hasta A2 trabajas como periodista; desde B1, como detective. Registra lugares, habla con testigos y anota pistas. En francés, cada nivel desde B1 es una temporada: cuatro casos con una trama de fondo que se juegan en orden. Se abren con 3 estrellas en las lecciones del nivel o con la prueba de acceso.</p></div></li>
-    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><div><b>Guarda palabras</b><p>Las que quieras recordar van a tu vocabulario, que te dice cada día cuáles toca repasar.</p></div></li>
+    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><div><b>Guarda palabras</b><p>Las que quieras recordar van a la libreta «Mis palabras», que te dice cada día cuáles toca repasar.</p></div></li>
   </ol>
   <h3 class="ab-h">Trucos</h3>
   <ul class="ab-tips">
@@ -1790,7 +1790,7 @@ function saveWordHtml(term, gloss) {
   const has = x => S.saved[dl()].has(keyOf(x, gloss));
   const key = hasAr(term) && !has(term) && has(arPlain(term)) ? arPlain(term) : term;
   const on = has(key);
-  return `<button type="button" class="save-word" data-term="${esc(key)}" data-gloss="${esc(gloss)}" aria-pressed="${on}" aria-label="${on ? 'Quitar de mi vocabulario' : 'Guardar en mi vocabulario'}: ${esc(key)}, ${esc(gloss)}">${on ? '✓ Guardada' : '+ Guardar'}</button>`;
+  return `<button type="button" class="save-word" data-term="${esc(key)}" data-gloss="${esc(gloss)}" aria-pressed="${on}" aria-label="${on ? 'Quitar de Mis palabras' : 'Guardar en Mis palabras'}: ${esc(key)}, ${esc(gloss)}">${on ? '✓ Guardada' : '+ Guardar'}</button>`;
 }
 /* Cabecera de un resultado: sentido, palabra con su pronunciación y botón de guardar */
 function headHtml({ kicker, term, lang, sub, gloss, go }) {
@@ -2210,7 +2210,7 @@ function renderNav() {
     box.innerHTML = ['lessons', 'practice', 'games', 'teoria'].map(v => navBtn(v, ui().study[v], `data-nav="${v}"`, cur === v)).join('');
   } else box.innerHTML = '';
   const mav = $('#modeAv'); if (mav && typeof avBtnHtml === 'function' && !mav.firstChild) mav.innerHTML = avBtnHtml(46);
-  $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Vocabulario' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
+  $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mis palabras' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
   document.querySelectorAll('[data-title]').forEach(h => {
     const k = h.dataset.title;
     const t = k === 'cases' ? ui().inv[C.tab] : ui().study[k];
@@ -2870,7 +2870,7 @@ $('#wordList').addEventListener('click', async e => {
   S.saved[lang].delete(id);
   updateCount();
   renderList();
-  if (rec) showToast(`«${rec.term}» quitada de tu vocabulario.`, 'Deshacer', async () => { await dbPut(store, rec); S.saved[lang].add(rec.id); updateCount(); if (S.view === 'list') renderList(); }, 4000);
+  if (rec) showToast(`«${rec.term}» quitada de Mis palabras.`, 'Deshacer', async () => { await dbPut(store, rec); S.saved[lang].add(rec.id); updateCount(); if (S.view === 'list') renderList(); }, 4000);
 });
 $('#libSum').addEventListener('click', e => {
   const b = e.target.closest('[data-libact]'); if (!b) return;
@@ -5291,7 +5291,7 @@ function searchPanelHtml(sc, sr) {
         return done ? `<div class="srch-res"><p class="srch-v" ${cla()}>${esc(a.v)}</p><p ${cla()}>${tapText(a.fr)}</p><p class="sub">${esc(a.tr)}</p></div>`
           : `<button type="button" class="srch-act" data-srch-act="${esc(sp.id)}:${i}"><span ${cla()}>${esc(a.v)}</span><small>${esc(a.es)}</small></button>`;
       }).join('')}</div>
-      <button type="button" class="srch-save${saved ? ' on' : ''}" data-srch-save="${esc(sp.id)}">${saved ? '✓ En tu vocabulario' : '+ Guardar en vocabulario'}</button>
+      <button type="button" class="srch-save${saved ? ' on' : ''}" data-srch-save="${esc(sp.id)}">${saved ? '✓ En Mis palabras' : '+ Guardar en Mis palabras'}</button>
     </article>`;
   }
   return html;
