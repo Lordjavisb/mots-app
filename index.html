@@ -415,8 +415,8 @@ html,body{overflow-x:clip;overscroll-behavior-y:contain}
 .node{transition:transform .12s}
 .node:not(.locked):active{transform:translate(-50%,-46%)}
 .node.done:active{box-shadow:0 1px 0 #1F3363}
-.node.locked{box-shadow:inset 0 -4px 0 rgba(30,27,23,.06)}
-.node.boss.locked{color:#B5AC9B}
+.node.locked{box-shadow:none;filter:drop-shadow(0 2px 2px rgba(74,60,40,.22))}
+.node.boss.locked{color:#8E8370}
 .node.unlocked{animation:unlock .6s ease-out,pulse 2.2s ease-out .6s infinite}
 @keyframes unlock{0%{transform:translate(-50%,-50%) scale(.6)}60%{transform:translate(-50%,-50%) scale(1.15)}100%{transform:translate(-50%,-50%) scale(1)}}
 .sheet-scrim{position:fixed;inset:0;background:rgba(30,27,23,.28);z-index:6}
@@ -434,12 +434,16 @@ html,body{overflow-x:clip;overscroll-behavior-y:contain}
 @keyframes fall{0%{opacity:1;top:-12px}100%{opacity:0;top:110%;margin-left:-20px}}
 .road-base{fill:none;stroke:var(--seg);stroke-width:16;stroke-linecap:round}
 .road-dash{fill:none;stroke:var(--surface);stroke-width:2;stroke-dasharray:5 9;stroke-linecap:round}
-.road-done{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;opacity:.8}
+.road-done{fill:none;stroke:var(--accent);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:9 10;opacity:.85}
+.zonas{position:absolute;top:0;bottom:0;left:50%;width:100vw;max-width:520px;transform:translateX(-50%);overflow:hidden}
+.zona{position:absolute;left:50%;width:520px;margin-left:-260px;background-size:520px auto;background-repeat:repeat-y;pointer-events:none;-webkit-mask:url(art/borde.webp) top/520px 48px no-repeat,linear-gradient(#000 0 0) 0 47px/100% 100% no-repeat;mask:url(art/borde.webp) top/520px 48px no-repeat,linear-gradient(#000 0 0) 0 47px/100% 100% no-repeat}
+.zona.fin{-webkit-mask:url(art/borde.webp) top/520px 48px no-repeat,linear-gradient(#000 0 0) 0 47px/100% calc(100% - 107px) no-repeat,linear-gradient(#000,transparent) bottom/100% 61px no-repeat;mask:url(art/borde.webp) top/520px 48px no-repeat,linear-gradient(#000 0 0) 0 47px/100% calc(100% - 107px) no-repeat,linear-gradient(#000,transparent) bottom/100% 61px no-repeat}
+.camino{position:absolute;left:-20px;width:360px;height:auto;max-width:none;pointer-events:none}
 .deco{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}.deco img{display:block;max-width:78px;max-height:78px}
 .node{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;font:600 22px 'Newsreader',Georgia,serif;cursor:pointer;padding:0}
 .node.done{background:var(--accent);color:#fff;box-shadow:0 4px 0 #1F3363}
 .node.current{background:var(--surface);color:var(--accent);animation:pulse 2.2s ease-out infinite}
-.node.locked{background:var(--seg);color:#A39A89;cursor:not-allowed}
+.node.locked{background:url(art/piedra.webp) center/68px 68px no-repeat;color:#8E8370;cursor:not-allowed}.node.boss.locked{background:url(art/losa.webp) center/84px 84px no-repeat}
 .node.boss{width:80px;height:80px;border-radius:8px}
 .node.boss.done{background:#C9952B;box-shadow:0 4px 0 #8C6516}
 .node-lbl{position:absolute;width:128px;transform:translateY(-50%);font-size:12px;line-height:1.3;color:var(--muted);pointer-events:none}
@@ -3942,17 +3946,17 @@ const ICON = {
 };
 /* Paisajes: cada unidad es una etapa del viaje por Francia con su color de fondo, su hito y su decorado */
 const THEMES = {
-  ville:    { bg: '#EFE6D6', decos: ['tree', 'lamp', 'cafe', 'house'] },
-  cote:     { bg: '#E2EBEC', decos: ['lighthouse', 'waves', 'rocks', 'boat'] },
-  montagne: { bg: '#E5EAE2', decos: ['pine', 'chalet', 'peak', 'tree'] },
-  lavande:  { bg: '#ECE6F0', decos: ['lavender', 'olive', 'sun', 'house'] },
-  mer:      { bg: '#E0E9F0', decos: ['boat', 'waves', 'olive', 'rocks'] },
-  vignes:   { bg: '#EEE3DF', decos: ['vines', 'barrel', 'house', 'tree'] },
-  village:  { bg: '#F0E6D6', decos: ['timber', 'tree', 'stork', 'bush'] },
-  medina:   { bg: '#F1E3D3', decos: ['lantern', 'arch', 'palm', 'bush'] },
-  desierto: { bg: '#F3E4CC', decos: ['dune', 'camel', 'palm', 'sun'] },
-  llano:    { bg: '#F3EAD2', decos: ['olive', 'sun', 'house', 'tree'] },
-  nilo:     { bg: '#E3EAE6', decos: ['palm', 'boat', 'camel', 'dune'] }
+  ville:    { decos: ['tree', 'lamp', 'cafe', 'house'] },
+  cote:     { decos: ['lighthouse', 'waves', 'rocks', 'boat'] },
+  montagne: { decos: ['pine', 'chalet', 'peak', 'tree'] },
+  lavande:  { decos: ['lavender', 'olive', 'sun', 'house'] },
+  mer:      { decos: ['boat', 'waves', 'olive', 'rocks'] },
+  vignes:   { decos: ['vines', 'barrel', 'house', 'tree'] },
+  village:  { decos: ['timber', 'tree', 'stork', 'bush'] },
+  medina:   { decos: ['lantern', 'arch', 'palm', 'bush'] },
+  desierto: { decos: ['dune', 'camel', 'palm', 'sun'] },
+  llano:    { decos: ['olive', 'sun', 'house', 'tree'] },
+  nilo:     { decos: ['palm', 'boat', 'camel', 'dune'] }
 };
 /* Cada lugar tiene su acuarela (art/lugar-…), ya teñida con el color de su zona, y cada tema sus adornos (art/deco-…) */
 const placeSrc = u => 'art/lugar-' + (u.region || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-') + '.webp';
@@ -3999,7 +4003,7 @@ function mapModel() {
       y += it.boss ? 150 : 128;
       n++;
     });
-    zones.push({ top: zoneTop, bottom: y - 20, bg: th.bg });
+    zones.push({ top: zoneTop, bottom: y - 20, name: THEMES[u.theme] ? u.theme : 'ville' });
   });
   const cur = nodes.findIndex(it => it.state === 'current');
   const finish = { y: y + 40, done: nodes.length > 0 && cur < 0 };
@@ -4014,10 +4018,12 @@ function roadPath(pts) {
   }
   return d;
 }
-/* Franja de color con bordes ondulados para cada etapa */
-function zonePath(z) {
-  const x0 = -60, x1 = MAP_W + 60, w = 8;
-  return `M${x0} ${z.top + w} C${x0 + 110} ${z.top - w} ${x1 - 160} ${z.top + 2 * w} ${x1} ${z.top} L${x1} ${z.bottom} C${x1 - 120} ${z.bottom + 2 * w} ${x0 + 140} ${z.bottom - w} ${x0} ${z.bottom + w} Z`;
+/* El camino está pintado en tres piezas (salida, tramo entre controles y llegada) con el trazado de roadPath:
+   sirven mientras cada unidad tenga ocho paradas; si no, se dibuja el camino liso */
+function paintedRoad(m) {
+  if (!m.nodes.length || m.nodes.length % 8 || m.nodes.length !== m.banners.length * 8) return '';
+  const y = k => m.nodes[8 * k + 7].y, im = (n, top) => `<img class="camino" src="art/camino-${n}.webp" style="top:${top}px" alt="" decoding="sync" fetchpriority="high">`;
+  return im('a', 20) + m.banners.slice(1).map((b, k) => im('b', y(k))).join('') + im('c', y(m.banners.length - 1));
 }
 function starsHtml(k) {
   return `<span class="stars" aria-label="${k} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= k ? '' : 'off'}">★</span>`).join('')}</span>`;
@@ -4076,7 +4082,8 @@ function mapHtml(m, head = '') {
       ${ICON.repeat}<span class="rev-txt"><b>Repaso de errores</b><small>${due ? `${due} ${due === 1 ? 'ejercicio pendiente' : 'ejercicios pendientes'} hoy` : `Nada pendiente hoy · ${queued} en la cola`}</small></span>
       ${due ? '<span class="rev-go">Empezar</span>' : ''}
     </button>` : '';
-  const zones = m.zones.map(z => `<path d="${zonePath(z)}" fill="${z.bg}"/>`).join('');
+  const zones = m.zones.map((z, i) => `<div class="zona${i === m.zones.length - 1 ? ' fin' : ''}" style="top:${z.top - 14}px;height:${z.bottom - z.top + 44}px;background-image:url(art/fondo-${z.name}.webp)"></div>`).join('');
+  const painted = paintedRoad(m);
   const decos = m.decos.map(d => `<div class="deco" style="left:${d.x}px;top:${d.y}px"><img src="art/deco-${d.name}.webp" alt="" loading="lazy" decoding="async"></div>`).join('');
   const banners = m.banners.map(b => `<img class="place" src="${placeSrc(b.u)}" style="top:${b.top}px;height:${PLACE_H}px" alt="" decoding="async"${b.num > 1 ? ' loading="lazy"' : ''}><div class="banner${b.done ? ' done' : ''}" style="top:${b.y}px">
       <div class="b-txt"><p class="kicker">${UI().stage} ${b.num} · ${esc(b.u.region || '')}</p><h3 class="u-title">${esc(b.u.title)}</h3>
@@ -4107,8 +4114,8 @@ function mapHtml(m, head = '') {
       <div><p class="kicker" style="margin:0">${UI().end}</p><strong>${m.finish.done ? `Nivel ${esc(lv.id)} completado` : `Fin del nivel ${esc(lv.id)}`}</strong></div>
     </div>` : '';
   return head + lvlProg + review + `<div class="map" style="height:${m.height}px">
-      <svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
-        ${zones}<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/><path class="road-done" d="${done}"/>
+      <div class="zonas">${zones}</div>${painted}<svg class="road" width="${MAP_W}" height="${m.height}" viewBox="0 0 ${MAP_W} ${m.height}" aria-hidden="true">
+        ${painted ? '' : `<path class="road-edge" d="${all}"/><path class="road-base" d="${all}"/><path class="road-dash" d="${all}"/>`}<path class="road-done" d="${done}"/>
       </svg>${decos}${depart}${banners}${nodes}${pin}${finish}
     </div>
     <div class="sheet-scrim hidden" data-act="sheet-close"></div>
