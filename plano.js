@@ -1,51 +1,53 @@
 /* Plano dinámico de los casos: franja plegada en la pestaña Plan que se abre a pantalla completa.
    Coordenadas en píxeles de la imagen (1449 × 2576). Para una ciudad nueva: imagen art/plano-x.webp y una entrada aquí. */
-const PLANO_W = 1449, PLANO_H = 2576;
+/* Cada plano tiene su tamaño (w, h); sin él, el de los primeros planos */
+const planoDef = () => PLANOS[(typeof C !== 'undefined' && C.index && C.index.map) || 'lyon'] || PLANOS.lyon;
+const PLANO_W0 = 1449, PLANO_H0 = 2576, PW = () => planoDef().w || PLANO_W0, PH = () => planoDef().h || PLANO_H0;
 const PLANOS = {
-  lyon: { img: 'art/plano-lyon.2.webp', name: 'Lyon', cart: [215, 2395], z: {
-    'croix-rousse': { p: [580, 530], l: 'Croix-Rousse', a: [250,280,500,180,800,250,960,450,960,620,900,1000,650,950,450,930,300,900,220,700] },
-    'tete-dor': { p: [1220, 560], l: "Tête d'Or", a: [1000,450,1150,350,1400,320,1420,800,1300,780,960,750,960,620] },
-    'brotteaux': { p: [1150, 930], l: 'Brotteaux', a: [960,750,1300,780,1380,900,1380,1080,920,1100,930,900] },
-    'part-dieu': { p: [1180, 1250], l: 'Part-Dieu', a: [920,1100,1380,1080,1420,1500,1150,1450,880,1450,900,1300] },
-    'guillotiere': { p: [1080, 1680], l: 'Guillotière', a: [880,1450,1150,1450,1380,1550,1380,1950,1050,2000,900,1900,700,1800,780,1650] },
-    'presquile': { p: [730, 1400], l: "Presqu'île", a: [660,1000,900,1000,900,1300,860,1500,760,1650,640,1720,560,1640,620,1450,650,1250] },
-    'vieux-lyon': { p: [480, 1460], l: 'Vieux Lyon', a: [430,1050,620,1030,650,1250,610,1450,520,1640,420,1620,400,1400,420,1200] },
-    'fourviere': { p: [170, 1130], l: 'Fourvière', a: [50,1000,300,980,430,1050,420,1200,400,1400,420,1620,300,1550,100,1450,30,1200] },
-    'confluence': { p: [450, 1880], l: 'Confluence', a: [300,1650,520,1640,640,1720,600,1900,540,2100,420,2250,330,2150,300,1900] },
-    'gerland': { p: [760, 2260], l: 'Gerland', a: [620,1950,900,1900,1000,2050,1000,2500,600,2500,480,2350,540,2100] }
+  lyon: { img: 'art/plano-lyon.3.webp', w: 2178, h: 3862, cartK: 1.45, name: 'Lyon', cart: [352, 3613], z: {
+    'croix-rousse': { p: [944, 1176], l: 'Croix-Rousse', a: [614,926,864,826,1164,896,1324,1096,1324,1266,1264,1646,1014,1596,814,1576,664,1546,584,1346] },
+    'tete-dor': { p: [1584, 1206], l: "Tête d'Or", a: [1364,1096,1514,996,1764,966,1784,1446,1664,1426,1324,1396,1324,1266] },
+    'brotteaux': { p: [1514, 1576], l: 'Brotteaux', a: [1324,1396,1664,1426,1744,1546,1744,1726,1284,1746,1294,1546] },
+    'part-dieu': { p: [1544, 1896], l: 'Part-Dieu', a: [1284,1746,1744,1726,1784,2146,1514,2096,1244,2096,1264,1946] },
+    'guillotiere': { p: [1444, 2326], l: 'Guillotière', a: [1244,2096,1514,2096,1744,2196,1744,2596,1414,2646,1264,2546,1064,2446,1144,2296] },
+    'presquile': { p: [1094, 2046], l: "Presqu'île", a: [1024,1646,1264,1646,1264,1946,1224,2146,1124,2296,1004,2366,924,2286,984,2096,1014,1896] },
+    'vieux-lyon': { p: [844, 2106], l: 'Vieux Lyon', a: [794,1696,984,1676,1014,1896,974,2096,884,2286,784,2266,764,2046,784,1846] },
+    'fourviere': { p: [534, 1776], l: 'Fourvière', a: [414,1647,664,1626,794,1696,784,1846,764,2046,784,2266,664,2196,464,2097,394,1847] },
+    'confluence': { p: [814, 2526], l: 'Confluence', a: [664,2296,884,2286,1004,2366,964,2546,904,2746,785,2896,694,2796,664,2546] },
+    'gerland': { p: [1125, 2906], l: 'Gerland', a: [984,2596,1264,2546,1364,2696,1365,3146,965,3146,845,2996,904,2746] }
   } },
-  amman: { img: 'art/plano-amman.2.webp', name: 'عمّان', cart: [215, 2405], cartLat: 'Amman', z: {
-    'luweibdeh': { p: [430, 760], a: [180,520,380,420,600,480,640,650,600,900,560,1080,400,1100,230,1000,150,750] },
-    'qalaa': { p: [800, 930], a: [640,560,850,520,980,600,1000,900,950,1100,800,1150,620,1100,600,900,640,650] },
-    'wasat': { p: [860, 1380], a: [620,1100,800,1150,950,1100,1000,900,1050,1200,1100,1450,1000,1500,900,1650,760,1800,640,1750,580,1550,600,1300] },
-    'ashrafiyeh': { p: [1160, 1750], l: 'الأشرفية', a: [1000,1450,1200,1350,1400,1400,1420,1900,1250,2000,1050,1950,950,1750,900,1650] },
-    'shmeisani': { p: [720, 380], l: 'الشميساني', a: [350,250,650,180,950,250,980,450,850,520,600,480,380,420] },
-    'abdoun': { p: [720, 2120], l: 'عبدون', a: [450,1950,520,1750,640,1750,760,1800,900,1650,1050,1950,1000,2350,700,2550,450,2450,400,2200] },
-    'jabal-amman': { p: [330, 1460], a: [30,1150,400,1100,560,1080,620,1100,600,1300,580,1550,520,1750,450,1950,250,2050,80,1950,30,1500] }
+  amman: { img: 'art/plano-amman.3.webp', w: 2177, h: 3859, cartK: 1.45, name: 'عمّان', cart: [382, 3626], cartLat: 'Amman', z: {
+    'luweibdeh': { p: [795, 1402], a: [545,1162,745,1062,965,1122,1005,1292,965,1542,925,1722,765,1742,595,1642,515,1392] },
+    'qalaa': { p: [1165, 1572], a: [1005,1202,1215,1162,1345,1242,1365,1543,1315,1742,1164,1792,985,1742,965,1542,1005,1292] },
+    'wasat': { p: [1224, 2022], a: [985,1742,1164,1792,1315,1742,1365,1543,1414,1843,1464,2093,1364,2143,1264,2292,1124,2442,1004,2392,944,2192,964,1942] },
+    'ashrafiyeh': { p: [1524, 2393], l: 'الأشرفية', a: [1364,2093,1564,1993,1764,2043,1784,2543,1614,2643,1414,2593,1314,2392,1264,2292] },
+    'shmeisani': { p: [1085, 1022], l: 'الشميساني', a: [715,892,1015,822,1315,892,1345,1092,1215,1162,965,1122,745,1062] },
+    'abdoun': { p: [1084, 2762], l: 'عبدون', a: [814,2592,884,2392,1004,2392,1124,2442,1264,2292,1414,2593,1364,2993,1064,3192,814,3092,764,2842] },
+    'jabal-amman': { p: [694, 2102], a: [394,1792,765,1742,925,1722,985,1742,964,1942,944,2192,884,2392,814,2592,614,2692,444,2592,394,2142] }
   } },
-  lisboa: { img: 'art/plano-lisboa.2.webp', name: 'Lisboa', cart: [215, 2405], z: {
-    'oriente': { p: [1125, 450], l: 'Oriente', a: [915,240,1060,190,1230,190,1330,300,1330,590,1150,600,1000,580,900,480] },
-    'marvila': { p: [1150, 890], a: [970,640,1180,690,1310,750,1280,950,1210,1110,1060,1080,1030,900,980,780] },
-    'graca': { p: [985, 1250], l: 'Graça', a: [880,1130,1010,1150,1130,1250,1060,1400,900,1385,870,1250] },
-    'mouraria': { p: [735, 1400], a: [640,1360,800,1330,880,1400,865,1520,790,1560,700,1530,620,1450] },
-    'alfama': { p: [955, 1530], a: [885,1400,1065,1405,1040,1500,960,1610,910,1690,830,1650,895,1600,875,1510] },
-    'chiado': { p: [480, 1600], a: [380,1470,560,1480,575,1600,590,1710,540,1780,440,1790,390,1700,360,1590] },
-    'baixa': { p: [700, 1650], a: [580,1560,700,1560,815,1570,835,1650,880,1720,760,1800,700,1810,610,1720,590,1640] },
-    'cais-sodre': { p: [600, 1850], l: 'Cais do Sodré', a: [500,1790,590,1730,625,1740,700,1810,745,1900,680,1960,590,1935,500,1870] },
-    'lapa': { p: [150, 1760], a: [20,1600,220,1590,240,1720,320,1800,320,1880,200,1900,90,1880,20,1750] },
-    'belem': { p: [190, 2090], l: 'Belém', a: [40,1960,170,1890,300,1940,310,2040,340,2200,240,2260,10,2130] }
+  lisboa: { img: 'art/plano-lisboa.3.webp', w: 2178, h: 3861, cartK: 1.45, name: 'Lisboa', cart: [382, 3600], z: {
+    'oriente': { p: [1489, 1094], l: 'Oriente', a: [1279,884,1424,834,1594,834,1694,944,1694,1234,1514,1244,1364,1224,1264,1124] },
+    'marvila': { p: [1514, 1534], a: [1334,1284,1544,1334,1674,1394,1644,1594,1574,1754,1424,1724,1394,1544,1344,1424] },
+    'graca': { p: [1349, 1894], l: 'Graça', a: [1244,1774,1374,1794,1494,1894,1424,2044,1264,2029,1234,1894] },
+    'mouraria': { p: [1099, 2043], a: [1004,2003,1164,1974,1244,2044,1229,2164,1154,2203,1064,2173,984,2093] },
+    'alfama': { p: [1319, 2174], a: [1249,2044,1429,2049,1404,2144,1324,2254,1274,2334,1194,2294,1259,2244,1239,2154] },
+    'chiado': { p: [844, 2243], a: [744,2113,924,2123,939,2243,954,2353,904,2423,804,2433,754,2343,724,2233] },
+    'baixa': { p: [1064, 2293], a: [944,2203,1064,2203,1179,2214,1199,2294,1244,2364,1124,2443,1064,2453,974,2363,954,2283] },
+    'cais-sodre': { p: [964, 2493], l: 'Cais do Sodré', a: [864,2433,954,2373,989,2383,1064,2453,1109,2543,1044,2603,954,2578,864,2513] },
+    'lapa': { p: [514, 2403], a: [384,2243,584,2233,604,2363,684,2443,684,2523,564,2543,454,2523,384,2393] },
+    'belem': { p: [554, 2733], l: 'Belém', a: [404,2603,534,2533,664,2583,674,2683,704,2843,604,2903,374,2773] }
   } },
-  cambridge: { img: 'art/plano-cambridge.webp', name: 'Cambridge', cart: [224, 2420], z: {
-    'chesterton': { p: [560, 600], a: [330,590,470,560,860,520,880,620,760,690,560,760,430,860,300,690] },
-    'midsummer-common': { p: [1040, 925], l: 'Midsummer Common', a: [600,860,690,775,850,775,940,820,1060,915,1180,930,1290,925,1290,960,960,975,920,865,700,875] },
-    'riverside': { p: [1250, 1050], a: [1180,960,1330,900,1425,890,1425,1040,1330,1060,1300,1160,1140,1160,1130,1050] },
-    'trinity-street': { p: [640, 1060], l: 'Trinity Street', a: [520,900,680,880,720,980,740,1130,720,1250,640,1260,550,1180,560,1080,460,1000] },
-    'market-hill': { p: [800, 1330], l: 'Market Hill', a: [560,1270,740,1240,900,1180,980,1300,870,1420,780,1440,660,1500,540,1450,540,1350] },
-    'the-backs': { p: [330, 1330], l: 'The Backs', a: [250,1080,430,1080,550,1160,540,1500,440,1580,330,1580,250,1420,240,1250] },
-    'regent-street': { p: [900, 1720], l: 'Regent Street', a: [720,1640,880,1540,960,1680,1040,1850,1100,1990,960,1960,860,1900,720,1790] },
-    'mill-road': { p: [1200, 1600], l: 'Mill Road', a: [1120,1490,1290,1400,1420,1500,1420,1820,1200,1830,1080,1780,980,1680] },
-    'newnham': { p: [150, 1690], a: [30,1520,220,1530,300,1640,300,1760,170,1870,30,1850] },
-    'station': { p: [1230, 2090], l: 'Station Quarter', a: [1100,1990,1200,1980,1300,2020,1350,2090,1300,2200,1220,2290,1170,2180] }
+  cambridge: { img: 'art/plano-cambridge.2.webp', w: 2178, h: 3861, cartK: 1.45, name: 'Cambridge', cart: [382, 3657], z: {
+    'chesterton': { p: [924, 1244], a: [694,1233,834,1204,1224,1164,1244,1264,1124,1334,924,1404,794,1504,664,1333] },
+    'midsummer-common': { p: [1404, 1569], l: 'Midsummer Common', a: [964,1504,1054,1419,1214,1419,1304,1464,1424,1559,1544,1574,1654,1569,1654,1604,1324,1619,1284,1509,1064,1519] },
+    'riverside': { p: [1614, 1694], a: [1544,1604,1694,1544,1789,1534,1789,1684,1694,1704,1664,1804,1504,1804,1494,1694] },
+    'trinity-street': { p: [1004, 1704], l: 'Trinity Street', a: [884,1544,1044,1524,1084,1624,1104,1774,1084,1894,1004,1904,914,1824,924,1724,824,1644] },
+    'market-hill': { p: [1164, 1974], l: 'Market Hill', a: [924,1914,1104,1884,1264,1824,1344,1944,1234,2064,1144,2084,1024,2144,904,2094,904,1994] },
+    'the-backs': { p: [694, 1973], l: 'The Backs', a: [614,1723,794,1724,914,1804,904,2144,804,2224,694,2223,614,2063,604,1893] },
+    'regent-street': { p: [1264, 2364], l: 'Regent Street', a: [1084,2284,1244,2184,1324,2324,1404,2494,1464,2634,1324,2604,1224,2544,1084,2434] },
+    'mill-road': { p: [1564, 2244], l: 'Mill Road', a: [1484,2134,1654,2044,1784,2144,1784,2464,1564,2474,1444,2424,1344,2324] },
+    'newnham': { p: [514, 2333], a: [394,2163,584,2173,664,2283,664,2403,534,2513,394,2493] },
+    'station': { p: [1594, 2734], l: 'Station Quarter', a: [1464,2634,1564,2624,1664,2664,1714,2734,1664,2844,1584,2934,1534,2824] }
   } }
 };
 /* Ilustración de la tarjeta: el sitio más propio de cada caso, no la redacción donde empiezan casi todos */
@@ -76,12 +78,14 @@ const Plano = (() => {
   };
   /* Pinta el plano una vez: barrios bloqueados apagados, resueltos con el color más vivo */
   function paint(img, zs) {
-    const cv = document.createElement('canvas'); cv.width = PLANO_W; cv.height = PLANO_H;
-    const c = cv.getContext('2d'); c.drawImage(img, 0, 0, PLANO_W, PLANO_H);
+    const cv = document.createElement('canvas'); cv.width = PW(); cv.height = PH();
+    const c = cv.getContext('2d'); c.drawImage(img, 0, 0, PW(), PH());
     const D = def(); if (D.cart) { /* el nombre de la ciudad, en la cartela del plano */
       c.save(); c.fillStyle = '#4A3A26'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      if (hasAr(D.name)) { c.font = '700 66px Amiri, serif'; c.fillText(D.name, D.cart[0], D.cart[1] - 14); c.font = 'italic 500 28px Newsreader, Georgia, serif'; c.fillText(D.cartLat || '', D.cart[0], D.cart[1] + 40); }
-      else { c.font = 'italic 600 70px Newsreader, Georgia, serif'; c.fillText(D.name, D.cart[0], D.cart[1] + 4); }
+      const k = D.cartK || 1; /* los planos ampliados tienen la cartela más grande */
+      if (hasAr(D.name)) { c.font = `700 ${Math.round(66 * k)}px Amiri, serif`; c.fillText(D.name, D.cart[0], D.cart[1] - 14 * k); c.font = `italic 500 ${Math.round(28 * k)}px Newsreader, Georgia, serif`; c.fillText(D.cartLat || '', D.cart[0], D.cart[1] + 40 * k); }
+      else { let fs = Math.round(70 * k); c.font = `italic 600 ${fs}px Newsreader, Georgia, serif`; const tw = c.measureText(D.name).width, room = 270 * k;
+        if (tw > room) { fs = Math.floor(fs * room / tw); c.font = `italic 600 ${fs}px Newsreader, Georgia, serif`; } c.fillText(D.name, D.cart[0], D.cart[1] + 4 * k); }
       c.restore(); }
     const fill = (a, op, color, blur) => { /* solo se ve la sombra: así el borde queda difuminado */
       c.save(); c.globalCompositeOperation = op; c.shadowColor = color; c.shadowBlur = blur; c.shadowOffsetX = 4000;
@@ -131,9 +135,9 @@ const Plano = (() => {
     let img; try { img = await loadImg(def().img); } catch (e) { el.hidden = true; return; }
     if (!el.isConnected) return;
     const zs = zones(); if (focus && zs.some(z => z.d.id === focus)) zs.forEach(z => { z.cur = z.d.id === focus; });
-    const cv = paint(img, zs), W = el.clientWidth, H = el.clientHeight, k = W * (el.classList.contains('pl-mini') ? 1.6 : 1.15) / PLANO_W;
+    const cv = paint(img, zs), W = el.clientWidth, H = el.clientHeight, k = W * (el.classList.contains('pl-mini') ? 1.6 : 1.15) / PW();
     const f = zs.find(z => z.cur) || zs[0];
-    const ox = Math.min(0, Math.max(W - PLANO_W * k, W / 2 - f.p[0] * k)), oy = Math.min(0, Math.max(H - PLANO_H * k, H * .46 - f.p[1] * k));
+    const ox = Math.min(0, Math.max(W - PW() * k, W / 2 - f.p[0] * k)), oy = Math.min(0, Math.max(H - PH() * k, H * .46 - f.p[1] * k));
     const r = Math.min(2.5, devicePixelRatio || 1), out = document.createElement('canvas'); out.width = W * r; out.height = H * r;
     out.getContext('2d').drawImage(cv, -ox / k, -oy / k, W / k, H / k, 0, 0, out.width, out.height);
     cv.width = cv.height = 0; /* libera la memoria del plano entero */
@@ -163,7 +167,7 @@ const Plano = (() => {
 
   const view = () => M.el.querySelector('.pl-view');
   function clamp() {
-    const v = view(), W = v.clientWidth, H = v.clientHeight, w = PLANO_W * M.s, h = PLANO_H * M.s, low = M.sel ? H * .5 : 0;
+    const v = view(), W = v.clientWidth, H = v.clientHeight, w = PW() * M.s, h = PH() * M.s, low = M.sel ? H * .5 : 0;
     /* margen alrededor del plano: se puede llevar el borde hasta más allá de lo que tapan la cabecera y la hoja del despacho */
     /* en el despacho, el borde de abajo del plano puede subir hasta la hoja: así no queda nada tapado y nunca se ve el vacío de fuera */
     const ins = M.insets ? M.insets() : { top: 0, bottom: 0 }, top = 0, bot = M.embed ? Math.max(0, Math.min(ins.bottom, H * .6)) : 0;
@@ -176,7 +180,7 @@ const Plano = (() => {
     const v = view(), cv = M.el.querySelector('.pl-sheet'), r = Math.min(2, devicePixelRatio || 1);
     const W = Math.round(v.clientWidth * r), H = Math.round(v.clientHeight * r);
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    const g = cv.getContext('2d'), w = PLANO_W * M.s, h = PLANO_H * M.s;
+    const g = cv.getContext('2d'), w = PW() * M.s, h = PH() * M.s;
     g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = '#ECE5D8'; g.fillRect(0, 0, W, H);
     const x0 = Math.max(0, -M.x), y0 = Math.max(0, -M.y), x1 = Math.min(w, v.clientWidth - M.x), y1 = Math.min(h, v.clientHeight - M.y);
     if (x1 <= x0 || y1 <= y0) return;
@@ -336,20 +340,20 @@ const Plano = (() => {
     if (!own) fitView(true); else draw();
   }
   function fitView(fly) {
-    const v = view(); M.fit = (M.embed ? Math.max : Math.min)(v.clientWidth / PLANO_W, v.clientHeight / PLANO_H); /* en el despacho el plano siempre cubre la pantalla */
-    const s = M.fit, x = (v.clientWidth - PLANO_W * s) / 2, y = (v.clientHeight - PLANO_H * s) / 2;
+    const v = view(); M.fit = (M.embed ? Math.max : Math.min)(v.clientWidth / PW(), v.clientHeight / PH()); /* en el despacho el plano siempre cubre la pantalla */
+    const s = M.fit, x = (v.clientWidth - PW() * s) / 2, y = (v.clientHeight - PH() * s) / 2;
     if (fly) flyTo(s, x, y); else { Object.assign(M, { s, x, y }); draw(true); }
   }
 
   /* Despliegue en acordeón, como un plano de papel */
   function unfold(done) {
-    const v = view(), N = 4, w = PLANO_W * M.s, h = PLANO_H * M.s, ph = h / N, layer = document.createElement('div');
+    const v = view(), N = 4, w = PW() * M.s, h = PH() * M.s, ph = h / N, layer = document.createElement('div');
     layer.className = 'pl-fold'; layer.style.cssText = `left:${M.x}px;top:${M.y}px;width:${w}px;height:${h}px`;
     let parent = layer; const parts = [];
     for (let i = 0; i < N; i++) {
       const p = document.createElement('div'); p.className = 'pl-part'; p.style.cssText = `width:${w}px;height:${ph + .6}px;top:${i ? ph : 0}px`;
       const cv = document.createElement('canvas'), r = Math.min(2, devicePixelRatio || 1); cv.width = w * r; cv.height = (ph + .6) * r;
-      cv.getContext('2d').drawImage(M.canvas, 0, i * PLANO_H / N, PLANO_W, PLANO_H / N, 0, 0, cv.width, cv.height);
+      cv.getContext('2d').drawImage(M.canvas, 0, i * PH() / N, PW(), PH() / N, 0, 0, cv.width, cv.height);
       const sh = document.createElement('i'); p.append(cv, sh); parent.append(p); parent = p; parts.push([p, sh]);
     }
     v.append(layer); M.el.classList.add('folding');

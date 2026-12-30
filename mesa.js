@@ -83,7 +83,7 @@ async function entrarPostal(b, code) {
     { transform: 'scale(1.16)', opacity: 1 }
   ], { duration: ms + drift, easing: 'linear', fill: 'forwards' });
   mesaZoom(o, Math.min(k, 2.6), r, ms, MESA_EASE, 0);
-  const plano = typeof PLANOS !== 'undefined' && LANG_UI[code].cases ? Object.values(PLANOS).find(p => p.name === { fr: 'Lyon', pt: 'Lisboa', en: 'London' }[code]) || PLANOS[{ ar: 'amman' }[code]] : null;
+  const plano = typeof PLANOS !== 'undefined' && LANG_UI[code].cases ? PLANOS[{ fr: 'lyon', pt: 'lisboa', ar: 'amman', en: 'cambridge' }[code]] : null;
   if (plano) { const i = new Image(); i.src = plano.img; MESA.pre = i; }
   await new Promise(q => setTimeout(q, ms));
   setLang(code); setView('home');
