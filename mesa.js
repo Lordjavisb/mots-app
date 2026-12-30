@@ -1,12 +1,15 @@
 /* Pantalla de idiomas: pizarra con postales, apuntes y libreta. Para añadir un idioma: su estampa en POSTAL y un hueco más en SITIO */
 const POSTAL = {
   fr: { img: 'art/fourviere.webp', city: 'Lyon', tinta: '#1F3F94', casos: 'casos/' },
-  ar: { img: 'art/qalaa.webp', city: 'Ammán', tinta: '#24694A', casos: 'casos-ar/' },
+  ar: { img: 'art/qalaa.webp', city: 'Amán', tinta: '#24694A', casos: 'casos-ar/' },
   pt: { img: 'art/postal-graca.webp', city: 'Lisboa', tinta: '#B8322A', casos: 'casos-pt/' },
   en: { img: 'art/postal-cambridge.2.webp', city: 'Cambridge', tinta: '#6B2A3B', casos: 'casos-en/' }
 };
-/* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830 */
-const SITIO = [[18, 84, -2.4, .1], [156, 236, 2, .26], [18, 390, -1.6, .42], [156, 542, 1.8, .58]];
+/* La pizarra se desliza en horizontal: cada grupo de idiomas ocupa una pantalla. Los que aún no existen van como hueco */
+const MESA_GRUPOS = [['fr', 'ar', 'en'], ['pt', 'it', 'ru']];
+const MESA_PRONTO = { it: { name: 'Italiano', lang: 'it' }, ru: { name: 'Русский', lang: 'ru' } };
+/* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830, por puesto dentro de su grupo */
+const SITIO = [[18, 104, -2.4, .12], [156, 312, 2, .3], [18, 520, -1.6, .5]];
 const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
 const MESA = { busy: false, back: null, tot: {} };
 const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
@@ -35,21 +38,29 @@ async function contarCasos() {
   document.querySelectorAll('#mesa [data-apunte]').forEach(e => { e.innerHTML = apunteHtml(e.dataset.apunte); });
 }
 function renderLangs() {
-  const last = loadLast();
-  const codes = Object.keys(LANG_UI).sort((a, b) => langAct(last[b]) - langAct(last[a]));
-  const soon = LANGS_SOON[0];
-  $('#langsBox').innerHTML = `<div class="mesa" id="mesa"><div class="mesa-in">
-      ${soon ? `<div class="hueco" style="${mesaU(22, 676, .8)};--r:-1.5deg"><svg viewBox="0 0 190 112" aria-hidden="true" preserveAspectRatio="none"><path d="M4 6C60 1 130 4 186 2 190 32 188 74 187 109 130 112 62 108 3 111 0 78 2 38 4 6Z"/></svg><b lang="${soon.code}">${esc(soon.name)}</b><span>próximamente</span></div>` : ''}
-      ${codes.map((code, i) => {
-        const u = LANG_UI[code], p = POSTAL[code] || POSTAL.fr, s = SITIO[i % SITIO.length];
-        return `<button type="button" class="postal" data-pick="${code}" style="${mesaU(s[0], s[1], s[3])};--r:${s[2]}deg;--tinta:${p.tinta};z-index:${i + 1}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}" aria-describedby="ap-${code}">
-        <span class="p-pin" aria-hidden="true"></span><span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"></span>
+  const last = loadLast(), seen = new Set();
+  const postal = (code, i, k) => {
+    const u = LANG_UI[code], p = POSTAL[code] || POSTAL.fr, st = SITIO[i % SITIO.length]; seen.add(code);
+    return `<button type="button" class="postal" data-pick="${code}" style="${mesaU(st[0], st[1], st[3])};--r:${st[2]}deg;--tinta:${p.tinta};z-index:${i + 1}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}" aria-describedby="ap-${code}">
+        <span class="p-pin" aria-hidden="true"></span><span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"${k ? ' loading="lazy"' : ''}></span>
         <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span><span class="apunte${i % 2 ? ' izq' : ''}${apunteNuevo(code) ? ' nuevo' : ''}" id="ap-${code}" data-apunte="${code}">${apunteHtml(code)}</span></button>`;
-      }).join('')}
-      <button type="button" class="libreta" data-pick="words" style="${mesaU(20, 664, 1)};--r:-4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>
-      <h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
-      <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button>
-    </div></div>`;
+  };
+  const hueco = (s0, i) => { const st = SITIO[i % SITIO.length];
+    return `<div class="hueco" style="${mesaU(st[0] + 24, st[1] + 20, st[3])};--r:${st[2] * -.8}deg"><svg viewBox="0 0 190 112" aria-hidden="true" preserveAspectRatio="none"><path d="M4 6C60 1 130 4 186 2 190 32 188 74 187 109 130 112 62 108 3 111 0 78 2 38 4 6Z"/></svg><b lang="${s0.lang}">${esc(s0.name)}</b><span>próximamente</span></div>`; };
+  const grupos = MESA_GRUPOS.map(g => g.filter(c => LANG_UI[c] || MESA_PRONTO[c]).sort((a, b) => !!LANG_UI[b] - !!LANG_UI[a] || (LANG_UI[a] ? langAct(last[b]) - langAct(last[a]) : 0)));
+  const sobra = Object.keys(LANG_UI).filter(c => !grupos.flat().includes(c)); if (sobra.length) grupos.push(sobra);
+  $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${grupos.map((g, k) => `<div class="mesa-p" style="left:${k * 100}vw"><div class="mesa-in">
+      ${g.map((c, i) => LANG_UI[c] ? postal(c, i, k) : hueco(MESA_PRONTO[c], i)).join('')}
+      ${k === 0 ? `<button type="button" class="libreta" data-pick="words" style="${mesaU(258, 628, .85)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>` : ''}
+    </div></div>`).join('')}<div class="mesa-fin" style="left:${grupos.length * 100}vw"></div></div>
+    <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
+      <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button></div>
+    ${grupos.length > 1 ? `<div class="mesa-dots" aria-hidden="true">${grupos.map((g, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
+  const m = $('#mesa'), dots = [...document.querySelectorAll('.mesa-dots i')];
+  m.addEventListener('scroll', () => { const k = Math.round(m.scrollLeft / m.clientWidth); dots.forEach((d, i) => d.classList.toggle('on', i === k)); MESA.x = m.scrollLeft; }, { passive: true });
+  /* al volver de una ciudad, la pizarra sigue en el grupo de esa ciudad */
+  const back = MESA.back && $(`#mesa [data-pick="${MESA.back}"]`);
+  if (back) m.scrollLeft = back.closest('.mesa-p').offsetLeft; else if (MESA.x) m.scrollLeft = MESA.x;
   if (MESA.back && !mesaCalm()) { /* al volver, la cámara se aleja de la postal */
     const el = $(`#mesa [data-pick="${MESA.back}"]`);
     if (el) { const o = mesaCentro(el); $('#mesa').animate([{ transform: 'scale(1.7)', transformOrigin: `${o.x}px ${o.y}px`, opacity: .2 }, { transform: 'none', transformOrigin: `${o.x}px ${o.y}px`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }

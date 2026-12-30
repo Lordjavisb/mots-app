@@ -4,7 +4,14 @@ body[data-view=langs]{background:transparent;overflow:hidden;overscroll-behavior
 body[data-view=langs]::before{content:'';position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:#ECEFF0}
 body[data-view=langs] .app{padding:0;max-width:none;min-height:0}
 #view-langs{position:fixed;inset:0;padding:0;overflow:hidden;overflow:clip;z-index:0;--u:min(100vw / 412,(100dvh - env(safe-area-inset-top)) / 830,1.35px)}
-.mesa{position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.8) 38% 46%,transparent 54%),radial-gradient(50% 9% at 78% 40%,rgba(70,95,140,.07),transparent),radial-gradient(42% 7% at 20% 63%,rgba(70,95,140,.06),transparent),linear-gradient(#ECEFF0,#DCE1E3)}
+.mesa{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background-attachment:local;background:linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.8) 38% 46%,transparent 54%),radial-gradient(50% 9% at 78% 40%,rgba(70,95,140,.07),transparent),radial-gradient(42% 7% at 20% 63%,rgba(70,95,140,.06),transparent),linear-gradient(#ECEFF0,#DCE1E3)}
+.mesa::-webkit-scrollbar{display:none}
+.mesa-p{position:absolute;top:0;bottom:0;width:100vw;scroll-snap-align:start}
+.mesa-fin{position:absolute;top:0;width:1px;height:1px}
+.mesa-top{position:absolute;left:50%;top:env(safe-area-inset-top);width:calc(412 * var(--u));height:0;transform:translateX(-50%);z-index:3}
+.mesa-dots{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:center;gap:8px;z-index:3;pointer-events:none}
+.mesa-dots i{width:8px;height:8px;border-radius:50%;background:rgba(27,35,51,.22);transition:background .2s,transform .2s}
+.mesa-dots i.on{background:#1B2333;transform:scale(1.15)}
 .mesa-in{position:absolute;left:50%;top:env(safe-area-inset-top);width:calc(412 * var(--u));height:calc(100dvh - env(safe-area-inset-top));transform:translateX(-50%);--gap:max(0px,(100dvh - env(safe-area-inset-top) - 830 * var(--u)))}
 .mesa button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mesa button:focus-visible{outline:3px solid #F2D43A;outline-offset:3px}
