@@ -135,9 +135,9 @@ html.no-anim .apunte.nuevo{animation:none}
 .mesa-top .flecha-an{pointer-events:auto}
 #view-langs .libreta,#view-langs .flecha-an,#view-langs .av-langs{opacity:var(--an,1)}
 #view-langs.en-an .libreta,#view-langs.en-an .flecha-an,#view-langs.en-an .av-langs,#view-langs.en-an .av-langs *{pointer-events:none!important}
-.flecha-an{position:absolute;width:calc(206 * var(--u));height:calc(96 * var(--u));padding:0;border:0;background:none;color:#B3261E;transform:rotate(-3deg)}
+.flecha-an{position:absolute;width:calc(206 * var(--u));height:calc(74 * var(--u));padding:0;border:0;background:none;color:#1B2333;transform:rotate(-3deg)}
 .flecha-an svg{position:absolute;left:0;bottom:0;width:calc(200 * var(--u));height:calc(70 * var(--u));fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.flecha-an span{position:absolute;left:calc(54 * var(--u));top:calc(2 * var(--u));font:700 calc(30 * var(--u))/1 'Caveat',cursive}
+.flecha-an span{position:absolute;left:calc(58 * var(--u));top:calc(8 * var(--u));font:700 calc(30 * var(--u))/1 'Caveat',cursive}
 .an-tabs{position:absolute;width:calc(368 * var(--u));display:flex;justify-content:center;gap:calc(4 * var(--u))}
 .an-tab{position:relative;padding:calc(2 * var(--u)) calc(9 * var(--u)) calc(5 * var(--u));border:0;background:none;color:#6B7482;font:700 calc(21 * var(--u))/1.1 'Caveat',cursive}
 .an-tab.on{color:var(--c)}
