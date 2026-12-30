@@ -244,7 +244,7 @@ const Ruta = (() => {
     const it = md.m.nodes[md.cur], u = Math.floor(md.cur / 8), res = loadResume(), going = res && res.key === it.key;
     const left = md.m.nodes.filter(n => n.state !== 'done').length;
     return { lv: md.lv.id, zone: zoneName(md.g.units[u]), title: it.boss ? UI().controlTitle : it.title, es: it.boss ? '' : glosa(it),
-      status: going ? `En curso · ejercicio ${res.ei + 1} de ${res.total}` : !left ? `Nivel ${md.lv.id} completado` : `${it.boss ? 'Control' : 'Lección ' + it.num} de la etapa ${u + 1}` };
+      status: going ? `en curso, ${res.ei + 1}/${res.total}` : !left ? 'nivel completado' : (it.boss ? 'control' : 'lección ' + it.num) + ' de 8' };
   }
   function openCur() {
     const md = model(); if (!md || !Plano.view()) return false;
