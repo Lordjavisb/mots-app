@@ -187,7 +187,175 @@
     "tags": [
      "deduction"
     ],
+    "next": "s2b"
+   }
+  },
+  {
+   "id": "s2b",
+   "place": "Paper Moon’s box, 7 pm",
+   "kind": "task",
+   "art": "ld-stable-v",
+   "intro": "You’ve waited until the yard was dark and empty. Josie has taken Paper Moon for a walk. Nobody has tidied up since Sunday, and nobody has looked very hard either.",
+   "introEs": "Habéis esperado a que el patio se quedara a oscuras y vacío. Josie ha sacado a Paper Moon a pasear. Aquí nadie ha recogido desde el domingo, y tampoco ha mirado nadie con mucho interés.",
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la deducción.",
+    "sentence": "There’s no shoe on the floor, so somebody ___ have taken the fourth one away.",
+    "answer": "must",
+    "tr": "No hay ninguna herradura en el suelo, así que alguien tuvo que llevarse la cuarta.",
+    "options": [
+     "must",
+     "can",
+     "shall",
+     "needn’t"
+    ],
+    "hint": "Es la única explicación que queda.",
+    "explain": "Must have + participio: conclusión firme sobre el pasado. Una herradura no se descuelga sola ni sale andando.",
+    "onFail": "Josie asoma la cabeza por la media puerta: «Shoes don’t walk off by themselves. Not without a horse.»",
+    "tags": [
+     "deduction"
+    ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "shoes",
+      "x": 33.7,
+      "y": 17.9,
+      "w": 16.0,
+      "h": 11.1,
+      "word": [
+       "the horseshoes",
+       "las herraduras"
+      ],
+      "acts": [
+       {
+        "v": "Count",
+        "es": "Contar",
+        "fr": "Three, all rusty. Josie was right: there used to be four.",
+        "tr": "Tres, todas oxidadas. Josie tenía razón: antes eran cuatro.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "cloth",
+      "x": 8.1,
+      "y": 78.4,
+      "w": 44.1,
+      "h": 17.4,
+      "word": [
+       "the cloth",
+       "el trapo"
+      ],
+      "acts": [
+       {
+        "v": "Smell",
+        "es": "Oler",
+        "fr": "It’s stained brown, but it isn’t mud. It smells like a hairdresser’s.",
+        "tr": "Tiene manchas marrones, pero no son de barro. Huele a peluquería.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "torch",
+      "x": 48.5,
+      "y": 84.9,
+      "w": 15.4,
+      "h": 9.0,
+      "word": [
+       "the torch",
+       "la linterna"
+      ],
+      "acts": [
+       {
+        "v": "Turn on",
+        "es": "Encender",
+        "fr": "The battery’s flat. It must have been left on all night.",
+        "tr": "No tiene pila. Debió de quedarse encendida toda la noche."
+       }
+      ]
+     },
+     {
+      "id": "bucket",
+      "x": 68.2,
+      "y": 68.9,
+      "w": 22.6,
+      "h": 19.7,
+      "word": [
+       "the bucket",
+       "el cubo"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Clean water. Whoever wanted to wash something had only just started.",
+        "tr": "Agua limpia. Quien quisiera lavar algo acababa de empezar."
+       }
+      ]
+     },
+     {
+      "id": "hay",
+      "x": 45.9,
+      "y": 22.3,
+      "w": 28.1,
+      "h": 35.7,
+      "word": [
+       "the hay net",
+       "la red de heno"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "It’s still full. She hasn’t eaten since Saturday.",
+        "tr": "Sigue llena. No ha comido desde el sábado."
+       }
+      ]
+     },
+     {
+      "id": "collar",
+      "x": 75.7,
+      "y": 16.7,
+      "w": 17.7,
+      "h": 36.9,
+      "word": [
+       "the head collar",
+       "la cabezada"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s hanging where it should be. Nobody had been planning to take her out.",
+        "tr": "Está colgada en su sitio. Nadie pensaba sacarla."
+       }
+      ]
+     },
+     {
+      "id": "brush",
+      "x": 6.4,
+      "y": 42.9,
+      "w": 16.3,
+      "h": 7.2,
+      "word": [
+       "the brush",
+       "el cepillo"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "There are only brown hairs in it. Not a white one anywhere.",
+        "tr": "Solo tiene pelos marrones. Ni uno blanco."
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -261,7 +429,7 @@
     "answer": "What was on Danny’s breeches when he came in?",
     "reply": {
      "who": "norman",
-     "fr": "...Mud, naturally. They all had mud. But he’d got brown stuff all down the left leg as well, and it wouldn’t come out. I’ve boiled them three times. That isn’t mud, that’s dye. The sort my wife puts on her hair. He stood there looking at it for ages, and then he asked me for a telephone."
+     "fr": "...Mud, naturally. They all had mud. But he’d got brown stuff all down one leg as well, and it wouldn’t come out. I’ve boiled them three times. That isn’t mud, that’s dye. The sort my wife puts on her hair. He stood there looking at it for ages, and then he asked me for a telephone."
     },
     "wrong": [
      {
@@ -325,8 +493,8 @@
    "place": "The betting shop, Regent Street",
    "kind": "dialogue",
    "art": "ld-betting-shop",
-   "intro": "You have walked past this door every day for months. Inside, six televisions are showing six races to one man and his sandwich.",
-   "introEs": "Llevas meses pasando por delante de esta puerta. Dentro, seis televisores emiten seis carreras para un hombre y su bocadillo.",
+   "intro": "You have walked past this door every day for months. Inside, four televisions are showing four races to one man and his sandwich.",
+   "introEs": "Llevas meses pasando por delante de esta puerta. Dentro, cuatro televisores emiten cuatro carreras para un hombre y su bocadillo.",
    "lines": [
     {
      "who": "plumb",
@@ -921,6 +1089,15 @@
    "kneeling",
    "de rodillas",
    "kneel"
+  ],
+  [
+   "flat",
+   "sin carga (una pila)"
+  ],
+  [
+   "tidied up",
+   "recogido",
+   "tidy up"
   ],
   [
    "grief",

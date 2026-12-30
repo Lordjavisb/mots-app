@@ -1,0 +1,965 @@
+{
+ "id": "en-b2-grey",
+ "lang": "en",
+ "level": "B2",
+ "district": "newnham",
+ "role": "detective",
+ "title": "Sold to the Man in Grey",
+ "premise": "On Thursday the contents of Larch House, the grandest villa in Newnham, were sold by auction. There were three hundred lots and sixty visitors. Upstairs, in the study, a man was sitting in lot 41, a leather armchair, with his eyes closed. People tiptoed round him all morning. One of them asked whether he was included in the price. His name was Anton Rezhnov, and he had been dead since before breakfast.",
+ "premiseEs": "El jueves se subastó el contenido de Larch House, la villa más lujosa de Newnham. Había trescientos lotes y sesenta visitantes. Arriba, en el estudio, un hombre estaba sentado en el lote 41, un sillón de cuero, con los ojos cerrados. Toda la mañana la gente pasó a su lado de puntillas. Alguien preguntó si iba incluido en el precio. Se llamaba Anton Rezhnov y llevaba muerto desde antes del desayuno.",
+ "grammarTags": [
+  "passive",
+  "deduction",
+  "reported-speech",
+  "relatives"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "labels": {
+  "kicker": "Quill & Daughter, report for Arthur Pim",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "pim": {
+   "name": "Arthur Pim",
+   "role": "Afinador de pianos",
+   "voice": {
+    "rate": 0.96,
+    "pitch": 1.1,
+    "voice": 1
+   }
+  },
+  "stan": {
+   "name": "Stan Ogle",
+   "role": "Mozo de la casa de subastas",
+   "voice": {
+    "rate": 0.92,
+    "pitch": 0.82,
+    "voice": 1
+   }
+  },
+  "vera": {
+   "name": "Vera Orlova",
+   "role": "Ama de llaves de Rezhnov",
+   "voice": {
+    "rate": 0.9,
+    "pitch": 0.86,
+    "voice": 0
+   }
+  },
+  "quince": {
+   "name": "Jasper Quince",
+   "role": "Subastador",
+   "voice": {
+    "rate": 1.04,
+    "pitch": 1.0,
+    "voice": 1
+   }
+  },
+  "grey": {
+   "name": "The man in grey",
+   "role": "Un postor sin nombre",
+   "voice": {
+    "rate": 0.84,
+    "pitch": 0.78,
+    "voice": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Friday, 9.05. The man in the client’s chair is holding his hat with both hands, as if it might try to escape. Every now and then he tilts his head: the radiator, he says, is a semitone flat.",
+   "introEs": "Viernes, 9:05. El hombre de la silla de los clientes sujeta el sombrero con las dos manos, como si fuera a escaparse. De vez en cuando ladea la cabeza: el radiador, dice, está medio tono bajo.",
+   "chapter": {
+    "title": "Day 1 · Friday",
+    "text": "Eleven bathrooms.",
+    "textEs": "Once cuartos de baño."
+   },
+   "lines": [
+    {
+     "who": "pim",
+     "fr": "I tune pianos, Miss Quill. I live over a fish shop. Yesterday I was informed that I own a house with eleven bathrooms."
+    },
+    {
+     "who": "pim",
+     "fr": "Mr Rezhnov had once paid for my wife’s operation. He’d never have mentioned it. So when he asked me to sign something, I signed it."
+    },
+    {
+     "who": "pim",
+     "fr": "And now he’s been murdered, and the police say that nine million pounds would be a very good reason."
+    },
+    {
+     "who": "pim",
+     "fr": "I’d only gone there on Thursday to say goodbye to the piano."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why are the police interested in Mr Pim?",
+    "options": [
+     "On paper, the house that was being sold is his",
+     "He was the last person to visit the study",
+     "He had been promised the piano as a present"
+    ],
+    "answer": "On paper, the house that was being sold is his",
+    "hint": "¿A nombre de quién está la casa?",
+    "explain": "That was being sold: que se estaba vendiendo. La casa figura a nombre de Pim, así que, sobre el papel, los nueve millones eran para él.",
+    "onFail": "Pim deja el sombrero en la mesa, lo mira y lo vuelve a coger: «Eleven! Whoever needs eleven?»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Larch House, Newnham",
+   "kind": "dialogue",
+   "art": "ld-auction",
+   "intro": "The auction isn’t quite over. The things that nobody wanted are being carried out through the front door by a man in white gloves, who is called Stan and would like to sit down.",
+   "introEs": "La subasta no ha acabado del todo. Lo que nadie quiso lo va sacando por la puerta principal un hombre de guantes blancos que se llama Stan y al que le gustaría sentarse.",
+   "lines": [
+    {
+     "who": "stan",
+     "fr": "I thought he was having a nap! You don’t go waking a gentleman up in his own chair."
+    },
+    {
+     "who": "stan",
+     "fr": "He was there at half past eight, when I went round with the labels. I stuck his on the table instead, so as not to disturb him."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who prints the labels?",
+     "answer": "Mr Quince does them himself, with a little stamp. Purple ink. It gets all over his fingers. That’s why I wear gloves.",
+     "clue": "stamp"
+    },
+    {
+     "ask": "Did anything strange happen at the sale?",
+     "answer": "Lot 42. It’s a cushion, a three-pound cushion. Mr Quince tried to withdraw it, and a man in grey at the back wouldn’t have it. «It’s in the catalogue,» he says. He paid nine hundred for it!",
+     "clue": "cushion"
+    },
+    {
+     "ask": "Who was the man in grey?",
+     "answer": "No idea. He gave no name and paid in cash. He walked like a policeman, if you know what I mean. An old one.",
+     "clue": "walk"
+    },
+    {
+     "ask": "When did Mr Quince get here?",
+     "answer": "Before me, and I’m always first. He told me to leave the study till last.",
+     "clue": "early"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "gap",
+    "prompt": "Pásalo a estilo indirecto.",
+    "sentence": "Stan said that he ___ the man was having a nap.",
+    "answer": "had thought",
+    "tr": "Stan dijo que había pensado que el hombre estaba echando una siesta.",
+    "options": [
+     "had thought",
+     "has thought",
+     "would thought",
+     "is thinking"
+    ],
+    "hint": "«I thought»: un paso más atrás.",
+    "explain": "Past simple → past perfect en estilo indirecto: I thought → he had thought.",
+    "onFail": "Stan bosteza sin querer: «I thought he was asleep. I said that. I’d thought he was asleep.»",
+    "tags": [
+     "reported-speech"
+    ],
+    "next": "s2b"
+   }
+  },
+  {
+   "id": "s2b",
+   "place": "Larch House, Newnham, the study",
+   "kind": "document",
+   "art": "ld-study-v",
+   "intro": "Lot 41 is still by the window. Its neighbour, lot 42, has left a clean square on the seat of the sofa. Someone has gone through the catalogue with a pencil and very little patience.",
+   "introEs": "El lote 41 sigue junto a la ventana. Su vecino, el lote 42, ha dejado un cuadrado limpio en el asiento del sofá. Alguien ha repasado el catálogo con un lápiz y muy poca paciencia.",
+   "doc": {
+    "type": "Auctioneer’s own catalogue, page 9",
+    "text": "Lot 40. Desk, walnut. SOLD £1,100\nLot 41. Armchair, leather. Not offered (occupied)\nLot 42. Cushion, gold silk, worn. WITHDRAW!! SOLD £900, man in grey\nLot 43. Sofa, green. SOLD £240"
+   },
+   "highlights": [
+    {
+     "text": "Lot 42. Cushion, gold silk, worn. WITHDRAW!! SOLD £900, man in grey",
+     "clue": "withdraw"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What is odd about lot 42?",
+    "options": [
+     "Quince didn’t want anyone to buy something almost worthless",
+     "It was sold before the auction had started",
+     "It had been left out of the printed catalogue"
+    ],
+    "answer": "Quince didn’t want anyone to buy something almost worthless",
+    "hint": "Dos signos de exclamación por un cojín de tres libras.",
+    "explain": "Something almost worthless: algo que casi no vale nada. Quince no quería que ese cojín saliera de la casa, y alguien del fondo se dio cuenta.",
+    "onFail": "Maggie lo lee en voz alta, exclamaciones incluidas: «Withdraw! Withdraw! It’s a CUSHION.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "The pathologist writes the way other people send postcards. Maggie has pinned the note to the wall, next to the bill for the radiator.",
+   "introEs": "La forense escribe como otros mandan postales. Maggie ha clavado la nota en la pared, junto a la factura del radiador.",
+   "doc": {
+    "type": "Pathologist’s note",
+    "text": "Death between seven and half past eight on Thursday morning.\nHe was smothered. Something soft was held over his face.\nGold silk threads were found in his beard.\nHe’d had a cup of tea. He’d had it with somebody: two cups had been washed, badly."
+   },
+   "highlights": [
+    {
+     "text": "Death between seven and half past eight on Thursday morning.",
+     "clue": "time"
+    },
+    {
+     "text": "Gold silk threads were found in his beard.",
+     "clue": "threads"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What was he almost certainly killed with?",
+    "options": [
+     "Lot 42",
+     "A cup of tea",
+     "Lot 41"
+    ],
+    "answer": "Lot 42",
+    "hint": "¿Qué hay en ese estudio que sea blando, dorado y de seda?",
+    "explain": "He was smothered: lo asfixiaron. Hilos de seda dorada en la barba y un cojín de seda dorada que el subastador no quería vender.",
+    "onFail": "Maggie se pone un cojín delante de la cara y dice algo que no se entiende.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "Larch House, Newnham, the garden",
+   "kind": "task",
+   "art": "ld-mansion",
+   "intro": "Vera Orlova is burning letters in a metal bin. She looks at you, looks at the flames, and decides that you may stay as long as you don’t ask about the letters.",
+   "introEs": "Vera Orlova quema cartas en un cubo de metal. Os mira, mira las llamas y decide que podéis quedaros mientras no preguntéis por las cartas.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale por qué quería cancelar la venta.",
+    "tiles": [
+     "Why",
+     "did",
+     "he",
+     "want",
+     "to",
+     "cancel",
+     "the",
+     "sale",
+     "?",
+     "Who",
+     "wanted",
+     "does"
+    ],
+    "answer": "Why did he want to cancel the sale?",
+    "reply": {
+     "who": "vera",
+     "fr": "...Because of the professor. He’d read about it in the newspaper: a man had died because he’d asked where the money came from. He sat in that chair for two days. Then he said, «Vera, I have been a rich man’s coat. Somebody else is wearing me.» He was going to stop the auction at nine o’clock, and at ten he was going to climb your stairs and tell you everything."
+    },
+    "wrong": [
+     {
+      "match": "Who did he want to cancel the sale?",
+      "fr": "He was not asking for volunteers."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Did + infinitivo, y un motivo.",
+    "explain": "Why did he want to…? Rezhnov también era un testaferro, solo que mejor vestido. Quería parar la subasta y contárselo todo a Maggie.",
+    "onFail": "Vera echa otra carta al fuego. Repites la pregunta cuando deja de arder.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "cancel",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Jasper Quince’s statement is beautifully typed. The house telephone, which is older than he is, prints on a paper roll and has no style at all.",
+   "introEs": "La declaración de Jasper Quince está mecanografiada con primor. El teléfono de la casa, que es más viejo que él, imprime en un rollo de papel y no tiene ningún estilo.",
+   "chapter": {
+    "title": "Day 2 · Saturday",
+    "text": "A telephone without style.",
+    "textEs": "Un teléfono sin estilo."
+   },
+   "doc": {
+    "type": "Jasper Quince, statement to the police",
+    "text": "I arrived at Larch House at nine, as I always do on sale days. Mr Rezhnov rang me from his car at a quarter past nine to wish me luck. I supposed that he had come in later and gone up to rest. I never set foot in the study that morning. It was the porter who found him, at noon."
+   },
+   "doc2": {
+    "type": "Larch House, telephone roll, Thursday",
+    "text": "06.52 hall to study. Answered\n09.15 study to hall. Answered\n11.40 hall to garage. No answer\nNo outside calls were received before midday."
+   },
+   "highlights": [
+    {
+     "text": "09.15 study to hall. Answered",
+     "clue": "call"
+    },
+    {
+     "text": "06.52 hall to study. Answered",
+     "clue": "dawn"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase de Quince es imposible, según la forense y el teléfono?",
+    "answer": "Mr Rezhnov rang me from his car at a quarter past nine to wish me luck.",
+    "hint": "A esa hora, ¿seguía vivo?",
+    "explain": "A las 9.15 Rezhnov llevaba muerto al menos tres cuartos de hora, y la llamada no vino de ningún coche, sino del propio estudio. Alguien la hizo para que pareciera que aún vivía.",
+    "onFail": "Maggie subraya dos horas: «Dead by half past eight. Chatty at quarter past nine. Remarkable constitution.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "quince-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Quince & Sons, auctioneers",
+   "kind": "dialogue",
+   "art": "ld-auction-office",
+   "intro": "Everything in Jasper Quince’s office has a price on it, including, you suspect, Jasper Quince. He has gone on washing his hands since you came in.",
+   "introEs": "En el despacho de Jasper Quince todo lleva su precio, incluido, sospechas, Jasper Quince. No ha dejado de lavarse las manos desde que habéis entrado.",
+   "lines": [
+    {
+     "who": "quince",
+     "fr": "Such a shock. One gets used to dead people’s furniture, but one does expect them to have left first."
+    },
+    {
+     "who": "quince",
+     "fr": "The house has been sold, naturally. One can’t disappoint a buyer."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who bought the house?",
+     "answer": "A company. It’s bought and sold several, always through me. The price goes up each time, and everybody goes home happy.",
+     "clue": "circle"
+    },
+    {
+     "ask": "Who was selling it?",
+     "answer": "On paper, a Mr Pim. In practice one doesn’t ask. I was told on the telephone that the sale must on no account be stopped.",
+     "clue": "orders"
+    },
+    {
+     "ask": "Why did you try to withdraw the cushion?",
+     "answer": "It had moths. I have a reputation to think of.",
+     "clue": "moths"
+    },
+    {
+     "ask": "What have you got on your fingers?",
+     "answer": "Ink. From the labels. It takes days to come off."
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "choice",
+    "prompt": "What are these sales really for?",
+    "options": [
+     "To move dirty money from one company to another at a higher price",
+     "To help families who can no longer afford their houses",
+     "To avoid paying the porters for their work"
+    ],
+    "answer": "To move dirty money from one company to another at a higher price",
+    "hint": "Los mismos compran y venden, y el precio siempre sube.",
+    "explain": "A higher price each time: cada venta convierte dinero sucio en el precio legal de una casa. Comprador y vendedor son el mismo.",
+    "onFail": "Maggie, ya en la calle, vende tres veces su paraguas a sí misma: «Ten. Twenty. Thirty. Look, I’m honest.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 2.15 am",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "One new message. An old man’s voice, in no hurry. Behind it you can hear a public telephone swallowing coins.",
+   "introEs": "Un mensaje nuevo. Una voz de hombre mayor, sin prisa. Detrás se oye un teléfono público que se traga las monedas.",
+   "voicemail": {
+    "who": "grey",
+    "time": "Sunday, 2.04 am",
+    "fr": "You won’t know me. I was sitting at the back on Thursday. I’ve left something on your stairs, in a hat box. It cost me nine hundred pounds, so do be careful with it. There are tooth marks on the front, poor devil. And if you turn it over, you’ll find ten fingers on the back, as clear as you like, in purple ink. He’d been doing his labels, you see. He should have worn gloves. I always told them to wear gloves. Goodnight, Miss Quill. You’ve got your father’s walk.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "There are ten fingerprints on the back of the cushion, in purple ___.",
+    "answer": "ink",
+    "tr": "En la parte de atrás del cojín hay diez huellas en tinta morada.",
+    "hint": "Con eso se imprimen las etiquetas.",
+    "explain": "Purple ink: la del sello de los lotes. Solo Quince lo usa; Stan lleva guantes.",
+    "onFail": "Lo pones otra vez: «ten fingers on the back, as clear as you like».",
+    "tags": [
+     "listening"
+    ],
+    "clue": "ink",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The hat box is on the desk. Nobody has touched it. Maggie has written on the blackboard with her back to it, rather straighter than usual.",
+   "introEs": "La sombrerera está en la mesa. Nadie la ha tocado. Maggie ha escrito en la pizarra de espaldas a ella, más tiesa que de costumbre.",
+   "chapter": {
+    "title": "Day 3 · Sunday",
+    "text": "A hat box on the stairs.",
+    "textEs": "Una sombrerera en la escalera."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "When did Rezhnov die?",
+      "options": [
+       "Before Stan came round with the labels",
+       "After he had rung from his car",
+       "While the auction was going on"
+      ],
+      "answer": "Before Stan came round with the labels"
+     },
+     {
+      "label": "Who made the call at a quarter past nine?",
+      "options": [
+       "The killer, from the study",
+       "Mr Pim, from the hall",
+       "Rezhnov, from the garage"
+      ],
+      "answer": "The killer, from the study"
+     },
+     {
+      "label": "Why couldn’t the cushion be sold?",
+      "options": [
+       "It had been eaten by moths",
+       "It had fingerprints on it",
+       "It belonged to the piano tuner"
+      ],
+      "answer": "It had fingerprints on it"
+     },
+     {
+      "label": "Why did he have to die that morning?",
+      "options": [
+       "He had refused to pay for the piano",
+       "He had sold the same house twice",
+       "He was going to stop the sale and talk"
+      ],
+      "answer": "He was going to stop the sale and talk"
+     }
+    ],
+    "hint": "La forense, el rollo del teléfono y diez dedos.",
+    "explain": "Quince subió antes de las siete y media, tomó té con él y le apretó el cojín contra la cara. A las 9.15 llamó desde el estudio al vestíbulo para inventarse un vivo. Le falló un cojín de tres libras.",
+    "onFail": "Maggie borra una hora y la escribe más grande.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«He’ll say that anybody could have rung from that room,» says Maggie. «Put his hands in it.»",
+   "introEs": "«He’ll say that anybody could have rung from that room», dice Maggie. «Put his hands in it.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Rezhnov was smothered with lot 42, and it was Quince who was holding it.",
+    "answer": [
+     "threads",
+     "ink"
+    ],
+    "options": [
+     "threads",
+     "ink",
+     "call",
+     "moths",
+     "circle",
+     "orders",
+     "walk"
+    ],
+    "hint": "Una pista estaba en la barba; la otra, en el reverso.",
+    "explain": "Los hilos dorados de la barba dicen con qué; los dedos morados del reverso, quién. La llamada prueba que alguien fingió, pero no quién.",
+    "onFail": "Maggie devuelve una ficha a la caja: «That’s a voice. I want fingers.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "Larch House, Newnham",
+   "kind": "dialogue",
+   "art": "ld-auction",
+   "intro": "The hall is empty now, apart from sixty gilt chairs and Jasper Quince, who is standing at his desk with the hammer in his hand, selling nothing to nobody.",
+   "introEs": "El salón está vacío, salvo por sesenta sillas doradas y Jasper Quince, de pie ante su atril con el martillo en la mano, vendiendo nada a nadie.",
+   "lines": [
+    {
+     "who": "quince",
+     "fr": "Going once. One says it so often that one stops hearing it."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale quién le dijo que la venta no podía pararse.",
+    "tiles": [
+     "Who",
+     "told",
+     "you",
+     "that",
+     "the",
+     "sale",
+     "couldn’t",
+     "be",
+     "stopped",
+     "?",
+     "What",
+     "did",
+     "tell"
+    ],
+    "answer": "Who told you that the sale couldn’t be stopped?",
+    "reply": {
+     "who": "quince",
+     "fr": "...A voice. He rang at six that morning. He already knew that Anton had changed his mind, before I did. He said, «Mr Quince, you have sold me fourteen houses. I should hate to have to sell yours.» So I made the tea. Anton asked me to pass him the cushion, for his back. He said please. I keep hearing that. He said please."
+    },
+    "wrong": [
+     {
+      "match": "What told you that the sale couldn’t be stopped?",
+      "fr": "What? The hat, the piano? A person told me."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Who como sujeto: sin did.",
+    "explain": "Who told you that…: who es el sujeto. Y la voz sabía que Rezhnov había cambiado de idea antes que nadie.",
+    "onFail": "Quince da un golpe de martillo sin querer. Repites la pregunta cuando se apaga el eco.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 8 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report. Mr Pim has brought a tuning fork as a present, and hits it softly whenever he likes a sentence.",
+   "introEs": "El informe. El señor Pim ha traído de regalo un diapasón, y le da un toquecito cada vez que le gusta una frase.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "Anton Rezhnov, who is thought to have been the owner of Larch House, owned as little of it as Mr Pim did. He was killed on the morning he had intended to say so. Had it not been for a stranger who insisted on buying a cushion, the proof would have been burnt by the afternoon.",
+    "tiles": [
+     "Anton Rezhnov, who is thought to have been the owner of Larch House,",
+     "owned as little of it as Mr Pim did.",
+     "He was killed on the morning he had intended to say so.",
+     "Had it not been for a stranger who insisted on buying a cushion,",
+     "the proof would have been burnt by the afternoon."
+    ],
+    "kicker": "Redacción",
+    "hint": "Quién era, cuándo murió y qué se salvó.",
+    "explain": "Is thought to have been: pasiva de opinión. Had it not been for = if it hadn’t been for: condicional con inversión.",
+    "onFail": "Pim golpea el diapasón y pone mala cara: esa no era.",
+    "tags": [
+     "word-order"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The last page. Outside, a man in a grey coat is reading the timetable at the bus stop. He has let three buses go.",
+   "introEs": "La última página. Fuera, un hombre de abrigo gris lee el horario en la parada. Ha dejado pasar tres autobuses.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica por qué Pim es inocente y quién mató a Rezhnov.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Quince",
+       "auctioneer",
+       "Jasper"
+      ]
+     },
+     {
+      "es": "con qué",
+      "any": [
+       "cushion",
+       "lot 42",
+       "smothered",
+       "silk"
+      ]
+     },
+     {
+      "es": "qué lo delata",
+      "any": [
+       "ink",
+       "finger",
+       "print",
+       "purple"
+      ]
+     },
+     {
+      "es": "por qué",
+      "any": [
+       "sale",
+       "stop",
+       "talk",
+       "money",
+       "cancel",
+       "launder"
+      ]
+     }
+    ],
+    "answer": "Mr Pim only signed the papers. Jasper Quince smothered Rezhnov with a cushion and left his fingerprints on it in purple ink. He did it because Rezhnov was going to stop the sale and tell us everything.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "The police, Mr Pim and Vera Orlova will read it. Decide what goes in.",
+   "introEs": "Lo leerán la policía, el señor Pim y Vera Orlova. Decide qué entra.",
+   "headline": {
+    "answer": "The dead man was sold a day too late",
+    "tiles": [
+     "The",
+     "dead",
+     "man",
+     "was",
+     "sold",
+     "a",
+     "day",
+     "too",
+     "late"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "Gold silk from lot 42 was found in the dead man’s beard.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "Quince’s fingerprints are on the back of the cushion, in purple ink.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Rezhnov had secretly paid for Mrs Pim’s operation.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "The man in grey is working for the Landlord.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "The call at a quarter past nine was made from the study.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "stamp": {
+   "fr": "Only Quince uses the purple ink.",
+   "es": "Solo Quince usa la tinta morada."
+  },
+  "cushion": {
+   "fr": "A man in grey paid £900 for a cushion.",
+   "es": "Un hombre de gris pagó 900 libras por un cojín."
+  },
+  "walk": {
+   "fr": "The man in grey walked like an old policeman.",
+   "es": "El hombre de gris andaba como un policía viejo."
+  },
+  "early": {
+   "fr": "Quince arrived before the porter.",
+   "es": "Quince llegó antes que el mozo."
+  },
+  "withdraw": {
+   "fr": "Quince tried to withdraw lot 42.",
+   "es": "Quince intentó retirar el lote 42."
+  },
+  "time": {
+   "fr": "Rezhnov was dead by half past eight.",
+   "es": "A las ocho y media Rezhnov ya estaba muerto."
+  },
+  "threads": {
+   "fr": "There were gold silk threads in his beard.",
+   "es": "Tenía hilos de seda dorada en la barba."
+  },
+  "cancel": {
+   "fr": "Rezhnov was going to cancel the sale and talk.",
+   "es": "Rezhnov iba a cancelar la venta y a hablar."
+  },
+  "call": {
+   "fr": "Somebody rang the hall from the study at 09.15.",
+   "es": "Alguien llamó al vestíbulo desde el estudio a las 9.15."
+  },
+  "dawn": {
+   "fr": "Somebody rang the study from the hall at 06.52.",
+   "es": "Alguien llamó al estudio desde el vestíbulo a las 6.52."
+  },
+  "circle": {
+   "fr": "The same company buys and sells, and the price goes up.",
+   "es": "La misma sociedad compra y vende, y el precio sube."
+  },
+  "orders": {
+   "fr": "Quince was told not to stop the sale.",
+   "es": "A Quince le dijeron que no parara la venta."
+  },
+  "moths": {
+   "fr": "Quince says the cushion had moths.",
+   "es": "Quince dice que el cojín tenía polillas."
+  },
+  "ink": {
+   "fr": "There are ten purple fingerprints on the cushion.",
+   "es": "En el cojín hay diez huellas moradas."
+  },
+  "confession": {
+   "fr": "A voice knew that Rezhnov had changed his mind.",
+   "es": "Una voz sabía que Rezhnov había cambiado de idea."
+  },
+  "quince-lies": {
+   "fr": "Quince lied about the call.",
+   "es": "Quince mintió sobre la llamada."
+  }
+ },
+ "ending": {
+  "base": "Las catorce casas quedan embargadas. A Arthur Pim le quitan la suya a petición propia, y se queda con lo único que quería: el piano, que no cabe por la escalera de la pescadería. Lo guardáis en la agencia. Maggie no ha dicho una palabra desde el mensaje. Al final pregunta, sin mirarte: «How does he know how my father walked?»",
+  "discreet": "No contaste quién pagó la operación. Pim te lo agradece afinando el radiador.",
+  "indiscreet": "La señora Pim se entera por el periódico de quién pagó su operación. Devuelve el dinero al juzgado, a plazos, durante once años.",
+  "rumour": "Al día siguiente hay otra sombrerera en la escalera. Dentro, tu página recortada y una nota: «Wrong. But I’ve been called worse.»",
+  "ifClue": {
+   "dawn": "A las 6.52 Quince llamó desde el vestíbulo para pedir permiso para subir. Vera lo oyó, y pensó que era un hombre muy educado."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "an auction",
+    "una subasta"
+   ],
+   [
+    "an auctioneer",
+    "un subastador"
+   ],
+   [
+    "a lot",
+    "un lote"
+   ],
+   [
+    "to bid",
+    "pujar"
+   ],
+   [
+    "to withdraw",
+    "retirar"
+   ],
+   [
+    "a cushion",
+    "un cojín"
+   ],
+   [
+    "silk",
+    "la seda"
+   ],
+   [
+    "a thread",
+    "un hilo"
+   ],
+   [
+    "to smother",
+    "asfixiar"
+   ],
+   [
+    "a fingerprint",
+    "una huella dactilar"
+   ],
+   [
+    "ink",
+    "la tinta"
+   ],
+   [
+    "a porter",
+    "un mozo"
+   ],
+   [
+    "a label",
+    "una etiqueta"
+   ],
+   [
+    "to tune",
+    "afinar"
+   ],
+   [
+    "to set foot in",
+    "poner un pie en"
+   ],
+   [
+    "on no account",
+    "bajo ningún concepto"
+   ]
+  ],
+  "notebookPage": {
+   "id": "en6",
+   "lang": "en",
+   "intro": "Bajo el cojín, en el fondo de la sombrerera, hay un posavasos de The Blind Magpie. Este no está sucio ni gastado: alguien lo ha guardado muchos años entre papel de seda. La letra es la de siempre.",
+   "text": "I’ve been dead for years. One gets a lot of reading done. Look for whoever poured my last drink. — T."
+  }
+ },
+ "glossary": [
+  [
+   "tiptoed",
+   "anduvieron de puntillas",
+   "tiptoe"
+  ],
+  [
+   "tilts",
+   "ladea",
+   "tilt"
+  ],
+  [
+   "semitone",
+   "semitono"
+  ],
+  [
+   "flat",
+   "bajo, desafinado"
+  ],
+  [
+   "nap",
+   "siesta"
+  ],
+  [
+   "stamp",
+   "sello"
+  ],
+  [
+   "worn",
+   "gastado"
+  ],
+  [
+   "beard",
+   "barba"
+  ],
+  [
+   "moths",
+   "polillas",
+   "moth"
+  ],
+  [
+   "bin",
+   "cubo"
+  ],
+  [
+   "burning",
+   "quemando",
+   "burn"
+  ],
+  [
+   "roll",
+   "rollo"
+  ],
+  [
+   "swallowing",
+   "tragando",
+   "swallow"
+  ],
+  [
+   "hat box",
+   "sombrerera"
+  ],
+  [
+   "poor devil",
+   "pobre diablo"
+  ],
+  [
+   "hammer",
+   "martillo"
+  ],
+  [
+   "gilt",
+   "dorado"
+  ],
+  [
+   "going once",
+   "a la una"
+  ],
+  [
+   "tuning fork",
+   "diapasón"
+  ],
+  [
+   "timetable",
+   "horario"
+  ]
+ ]
+}
