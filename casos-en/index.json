@@ -168,9 +168,9 @@
      "id": "en-b2-hightable",
      "title": "High Table",
      "summary": "Un oligarca regala un edificio a un college. En la cena de gala, el único profesor que votó en contra no llega al postre.",
-     "status": "soon",
+     "status": "ready",
      "role": "detective",
-     "es": "La mesa de honor",
+     "es": "La mesa de los profesores",
      "level": "B2"
     },
     {
@@ -255,14 +255,18 @@
    "question": "¿Cómo sale limpio de Cambridge el dinero sucio?",
    "cases": [
     "en-d4-laundrette",
-    "en-c4-favourite",
     "en-b2-hightable",
+    "en-c4-favourite",
     "en-b2-grey"
    ],
    "steps": {
     "en-d4-laundrette": {
      "fr": "The Landlord owns thirty-eight laundrettes that wash nothing but cash. On the same list there is a Cambridge college, and next to it a name: Anton Rezhnov.",
      "es": "The Landlord tiene treinta y ocho lavanderías que solo lavan dinero. En la misma lista hay un college de Cambridge y, al lado, un nombre: Anton Rezhnov."
+    },
+    "en-b2-hightable": {
+     "fr": "Dr Crewe never met the man who offered to fill the hole. He was only a voice, and he wanted a unanimous vote. The Landlord doesn’t buy colleges: he buys the people who sign for them.",
+     "es": "El doctor Crewe no llegó a conocer al hombre que se ofreció a tapar el agujero. Era solo una voz, y quería un voto unánime. The Landlord no compra colleges: compra a quien firma por ellos."
     }
    }
   },

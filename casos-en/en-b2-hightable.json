@@ -1,0 +1,885 @@
+{
+ "id": "en-b2-hightable",
+ "lang": "en",
+ "level": "B2",
+ "district": "the-backs",
+ "role": "detective",
+ "title": "High Table",
+ "premise": "An oligarch has offered St Audrey’s College twenty million pounds for a new library. Twenty-two Fellows voted in favour and one voted against. On Saturday, at the feast held in the donor’s honour, the one who had voted against died before the pudding. Professor Edmund Vane was allergic to walnuts, and there were walnuts on his plate. The College is calling it a tragic mistake.",
+ "premiseEs": "Un oligarca ha ofrecido veinte millones de libras al St Audrey's College para una biblioteca nueva. Veintidós profesores votaron a favor y uno en contra. El sábado, en el banquete en honor del donante, el que había votado en contra murió antes del postre. El profesor Edmund Vane era alérgico a las nueces, y en su plato había nueces. El college habla de un trágico error.",
+ "grammarTags": [
+  "modals",
+  "passive",
+  "reported-speech",
+  "relatives"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "labels": {
+  "kicker": "Quill & Daughter, report for the Fellows of St Audrey’s",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "imogen": {
+   "name": "Imogen Bright",
+   "role": "Estudiante, timonel y camarera ocasional",
+   "voice": {
+    "rate": 1.12,
+    "pitch": 1.12,
+    "voice": 0
+   }
+  },
+  "dacre": {
+   "name": "Mr Dacre",
+   "role": "Mayordomo del college",
+   "voice": {
+    "rate": 0.88,
+    "pitch": 0.82,
+    "voice": 1
+   }
+  },
+  "master": {
+   "name": "Dame Philippa Harcourt",
+   "role": "Directora del college (the Master)",
+   "voice": {
+    "rate": 0.94,
+    "pitch": 0.86,
+    "voice": 0
+   }
+  },
+  "crewe": {
+   "name": "Dr Julian Crewe",
+   "role": "Administrador del college (the Bursar)",
+   "voice": {
+    "rate": 1.02,
+    "pitch": 1.02,
+    "voice": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Monday, 9.20. The girl on the stairs is five foot nothing and out of breath. She has cycled here in the rain with a black gown in a plastic bag, and she has no intention of explaining the bag just yet.",
+   "introEs": "Lunes, 9:20. La chica de la escalera mide metro y medio y llega sin aliento. Ha venido en bici bajo la lluvia con una toga negra en una bolsa de plástico, y de momento no piensa explicar lo de la bolsa.",
+   "chapter": {
+    "title": "Day 1 · Monday",
+    "text": "Twenty-two to one.",
+    "textEs": "Veintidós contra uno."
+   },
+   "lines": [
+    {
+     "who": "imogen",
+     "fr": "I was waiting at table on Saturday. It pays better than rowing. Professor Vane was the only Fellow who had ever bothered to learn our names."
+    },
+    {
+     "who": "imogen",
+     "fr": "He’d taken one mouthful of the fish when he put down his fork. He looked annoyed rather than frightened, as if somebody had made a spelling mistake."
+    },
+    {
+     "who": "imogen",
+     "fr": "They keep telling us it was an accident. But he’d been allergic to walnuts all his life. He checked everything twice, even the bread."
+    },
+    {
+     "who": "imogen",
+     "fr": "And he was the only one who’d voted against the money."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why does Imogen find it hard to believe in an accident?",
+    "options": [
+     "He was far too careful to have eaten walnuts by mistake",
+     "He had never been to a College feast before",
+     "He had told her that he was tired of teaching"
+    ],
+    "answer": "He was far too careful to have eaten walnuts by mistake",
+    "hint": "Fíjate en lo que hacía hasta con el pan.",
+    "explain": "Toda la vida alérgico y lo comprobaba todo dos veces. Far too careful to have eaten: demasiado prudente como para haberlos comido por error.",
+    "onFail": "Imogen os lo repite como a sus remeros, más alto: «He checked EVERYTHING!».",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "St Audrey’s, the Hall",
+   "kind": "dialogue",
+   "art": "ld-hall",
+   "intro": "Four hundred years of portraits look down on one long table. Nobody has sat at it since Saturday. Mr Dacre, the butler, has a voice like a closing door.",
+   "introEs": "Cuatro siglos de retratos miran desde arriba una mesa larga. Nadie se ha sentado en ella desde el sábado. El señor Dacre, el mayordomo, tiene voz de puerta que se cierra.",
+   "lines": [
+    {
+     "who": "dacre",
+     "fr": "Nothing has been touched, apart from the silver. One does not leave silver out overnight."
+    },
+    {
+     "who": "dacre",
+     "fr": "The Professor had his own menu card. No nuts of any kind. I have typed it myself for nineteen years."
+    },
+    {
+     "who": "dacre",
+     "fr": "Somebody ought to have looked at that plate. I ought to have looked at that plate."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What was everybody eating?",
+     "answer": "Trout, with a walnut sauce. The Professor was to have his plain.",
+     "clue": "walnut"
+    },
+    {
+     "ask": "Did he carry any medicine?",
+     "answer": "An adrenaline pen, in the left pocket of his gown. We searched that gown while he was on the floor. The pocket was empty.",
+     "clue": "pen"
+    },
+    {
+     "ask": "Where had the gowns been before dinner?",
+     "answer": "On the pegs outside the Hall. The Fellows take sherry at seven, and the gowns are left there for a good half-hour with nobody watching.",
+     "clue": "pegs"
+    },
+    {
+     "ask": "Who decides where people sit?",
+     "answer": "I do, madam. Although I noticed that the Bursar had moved one card. He wished to be opposite Professor Vane.",
+     "clue": "card"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "The sauce ___ have been left off his plate, but it wasn’t.",
+    "answer": "should",
+    "tr": "Deberían haber dejado la salsa fuera de su plato, pero no lo hicieron.",
+    "options": [
+     "should",
+     "must",
+     "can",
+     "shall"
+    ],
+    "hint": "Lo correcto que no ocurrió.",
+    "explain": "Should have + participio: algo que tenía que haber pasado y no pasó. Con la pasiva: should have been left off.",
+    "onFail": "Dacre endereza un tenedor que ya estaba recto: «It should have been left off. It was not.»",
+    "tags": [
+     "modals"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "St Audrey’s, the kitchen",
+   "kind": "document",
+   "art": "ld-college-kitchen",
+   "intro": "The kitchen is two floors below the conversation. Everything that goes upstairs is written on a sheet of paper and signed for, because cooks have been blamed before.",
+   "introEs": "La cocina está dos pisos por debajo de la conversación. Todo lo que sube se apunta en una hoja y se firma, porque a los cocineros ya les han echado la culpa otras veces.",
+   "doc": {
+    "type": "Kitchen sheet, Saturday, 24 covers",
+    "text": "18.10. 23 trout with walnut sauce. 1 trout, plain (Prof. Vane, NO NUTS).\n19.05. CHANGE by telephone: plain trout no longer needed. All 24 the same.\n19.06. Asked twice. Told it was the Professor’s own wish.\n20.15. 24 trout sent up. Signed: H. Potts, cook"
+   },
+   "highlights": [
+    {
+     "text": "19.05. CHANGE by telephone: plain trout no longer needed. All 24 the same.",
+     "clue": "change"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What happened at five past seven?",
+    "options": [
+     "Somebody had the only safe plate cancelled",
+     "The cook forgot which plate was which",
+     "Professor Vane went down to change his order"
+    ],
+    "answer": "Somebody had the only safe plate cancelled",
+    "hint": "¿Quién dice que era el deseo del profesor?",
+    "explain": "Have something cancelled: hacer que otro lo cancele. Alguien llamó en nombre de Vane; el cocinero preguntó dos veces, y le mintieron dos veces.",
+    "onFail": "Maggie dobla la hoja con cuidado: «The cook asked twice. Remember that. Cooks never get thanked.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "St Audrey’s, the Great Court",
+   "kind": "task",
+   "art": "ld-college-court",
+   "intro": "The Master walks fast across the grass on which nobody else is allowed to walk. If you want to talk to her, you have to keep up, on the gravel.",
+   "introEs": "La directora cruza deprisa el césped que nadie más puede pisar. Para hablar con ella hay que seguirle el paso, por la grava.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale por qué votó Vane en contra del edificio.",
+    "tiles": [
+     "Why",
+     "did",
+     "he",
+     "vote",
+     "against",
+     "the",
+     "building",
+     "?",
+     "Who",
+     "does",
+     "for"
+    ],
+    "answer": "Why did he vote against the building?",
+    "reply": {
+     "who": "master",
+     "fr": "...Because he wanted to know where the money had come from. I told him that it had come from Mr Rezhnov. He said that was a name, not an answer. He’d asked for the College accounts to be brought to his rooms this morning. All ten years of them."
+    },
+    "wrong": [
+     {
+      "match": "Who did he vote against the building?",
+      "fr": "He voted against a building, not a person. Do keep up."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Vote against + cosa; preguntas por el motivo.",
+    "explain": "Why did he vote against…? Y la respuesta trae dos regalos: Vane dudaba del dinero y había pedido las cuentas para hoy.",
+    "onFail": "La directora no afloja el paso. Repites la pregunta tres metros más allá.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "accounts",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "The College has sent two sheets of paper and a request for discretion. Maggie has put the request in the bin and the sheets under the lamp.",
+   "introEs": "El college ha mandado dos hojas y un ruego de discreción. Maggie ha puesto el ruego en la papelera y las hojas bajo la lámpara.",
+   "chapter": {
+    "title": "Day 2 · Tuesday",
+    "text": "The Bursar regrets.",
+    "textEs": "El administrador lo lamenta."
+   },
+   "doc": {
+    "type": "Dr Julian Crewe, note to the Master",
+    "text": "I left my office at about ten past seven and joined the others for sherry. I had no contact with the kitchen that evening. Edmund and I had had our differences, but I was extremely fond of him. When he collapsed, I was the first to search his gown for the pen."
+   },
+   "doc2": {
+    "type": "College telephone log, Saturday",
+    "text": "18.41. Porters’ Lodge to Master’s Lodge. 1 min\n19.04. Bursary to Kitchen. 2 min\n19.32. Porters’ Lodge to Mr Rezhnov’s driver. 1 min\nNote: the Bursary has one telephone and one key."
+   },
+   "highlights": [
+    {
+     "text": "19.04. Bursary to Kitchen. 2 min",
+     "clue": "call"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase del administrador desmiente el registro de llamadas?",
+    "answer": "I had no contact with the kitchen that evening.",
+    "hint": "The Bursary es su despacho.",
+    "explain": "A las 19.04 alguien llamó a la cocina desde el despacho de Crewe, que solo tiene una llave. Un minuto después, la cocina apuntaba el cambio.",
+    "onFail": "Maggie pone la hoja de la cocina al lado: «19.04. 19.05. Even my father would have noticed.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "crewe-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "St Audrey’s, the Bursary",
+   "kind": "dialogue",
+   "art": "ld-bursary",
+   "intro": "Dr Crewe has a fire, a decanter and a view of the place where the library is going to be. He offers you sherry in the tone in which other people offer you the door.",
+   "introEs": "El doctor Crewe tiene chimenea, un decantador y vistas al solar de la futura biblioteca. Os ofrece jerez con el tono con el que otros enseñan la puerta.",
+   "lines": [
+    {
+     "who": "crewe",
+     "fr": "A dreadful loss. Edmund was the conscience of this College, and a conscience is an expensive thing to run."
+    },
+    {
+     "who": "crewe",
+     "fr": "Twenty million pounds, and he wanted to see a receipt."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How did the money reach the College?",
+     "answer": "Through a holding company. Something to do with a bird. It was all perfectly respectable; I was assured of that by telephone.",
+     "clue": "bird"
+    },
+    {
+     "ask": "What would he have found in the accounts?",
+     "answer": "Nothing that the gift wouldn’t have put right. I mean to say, nothing at all.",
+     "clue": "hole"
+    },
+    {
+     "ask": "Did you know where he kept his pen?",
+     "answer": "Everybody knew. Left pocket. I looked for it myself, on my knees, in front of two dozen people.",
+     "clue": "knew"
+    },
+    {
+     "ask": "Why did you want to sit opposite him?",
+     "answer": "To be friendly. One should be able to look a man in the eye."
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "choice",
+    "prompt": "What has Crewe given away without meaning to?",
+    "options": [
+     "That money was missing before the gift was offered",
+     "That he had never approved of the new library",
+     "That Mr Rezhnov had met Professor Vane before"
+    ],
+    "answer": "That money was missing before the gift was offered",
+    "hint": "«Put right» = arreglar.",
+    "explain": "Nothing that the gift wouldn’t have put right: si el regalo iba a arreglar algo, es que ya había algo roto. Las cuentas tenían un agujero.",
+    "onFail": "Maggie, en la escalera: «You don’t put something right unless it’s wrong. Listen to the verbs.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 11.35 pm",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "One new message. Whoever it is has forgotten that telephones don’t need shouting at.",
+   "introEs": "Un mensaje nuevo. Quien sea ha olvidado que a los teléfonos no hace falta gritarles.",
+   "voicemail": {
+    "who": "imogen",
+    "time": "Tuesday, 11.28 pm",
+    "fr": "It’s Imogen. All right, about the bag. It’s the Professor’s gown. I was supposed to take it to his sister, only it isn’t his. He was hardly taller than me, and this one trails on the floor. So I looked in the collar, and there’s a name tape: J. M. Crewe. Don’t you see? They searched the wrong gown! And here’s the thing: on Saturday, Crewe’s gown only came down to his knees. We all thought it had shrunk in the wash.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "The gown that everybody searched actually belonged to Dr ___.",
+    "answer": "Crewe",
+    "tr": "La toga que todos registraron era en realidad del doctor Crewe.",
+    "hint": "El nombre está cosido en el cuello.",
+    "explain": "Belong to = ser de. Le habían cambiado la toga en los percheros: la pluma de adrenalina estaba en la que llevaba puesta Crewe.",
+    "onFail": "Lo pones otra vez y le bajas el volumen a Imogen: «there’s a name tape».",
+    "tags": [
+     "listening"
+    ],
+    "clue": "gown",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Maggie has drawn a long table on the blackboard, with twenty-four little plates. One of them has a cross on it.",
+   "introEs": "Maggie ha dibujado en la pizarra una mesa larga con veinticuatro platitos. Uno lleva una cruz.",
+   "chapter": {
+    "title": "Day 3 · Wednesday",
+    "text": "The plain trout.",
+    "textEs": "La trucha sin salsa."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "Who cancelled the plain trout?",
+      "options": [
+       "Mr Potts, the cook",
+       "Dr Crewe",
+       "Dame Philippa"
+      ],
+      "answer": "Dr Crewe"
+     },
+     {
+      "label": "Why was the left pocket empty?",
+      "options": [
+       "It was somebody else’s gown",
+       "He had left his pen at home",
+       "Mr Dacre had emptied it"
+      ],
+      "answer": "It was somebody else’s gown"
+     },
+     {
+      "label": "What did the College need the gift for?",
+      "options": [
+       "To pay for the feast",
+       "To cover money that had disappeared",
+       "To buy Mr Rezhnov’s silence"
+      ],
+      "answer": "To cover money that had disappeared"
+     },
+     {
+      "label": "Why couldn’t it wait until Monday?",
+      "options": [
+       "He was about to read the accounts",
+       "He was about to leave Cambridge",
+       "He was about to change his vote"
+      ],
+      "answer": "He was about to read the accounts"
+     }
+    ],
+    "hint": "Una llamada, dos togas y diez años de cuentas.",
+    "explain": "Crewe canceló el plato a las 19.04 y, mientras los demás tomaban jerez, cambió las togas en los percheros. El lunes, Vane iba a abrir las cuentas y a encontrar el agujero que el regalo debía tapar.",
+    "onFail": "Maggie borra un platito y lo vuelve a dibujar: «Start with the telephone.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«He’ll say that anyone can make a phone call,» says Maggie. «So take away his way out.»",
+   "introEs": "«He’ll say that anyone can make a phone call», dice Maggie. «So take away his way out.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Crewe made sure both that Vane would be given walnuts and that nobody would find his pen.",
+    "answer": [
+     "call",
+     "gown"
+    ],
+    "options": [
+     "call",
+     "gown",
+     "card",
+     "knew",
+     "accounts",
+     "bird",
+     "pegs"
+    ],
+    "hint": "Una pista está en el registro de llamadas; la otra, cosida en un cuello.",
+    "explain": "La llamada salió de su despacho y la toga registrada era la suya. Que supiera lo del bolsillo o quisiera sentarse enfrente es feo, pero no lo prueba.",
+    "onFail": "Maggie descarta una ficha: «Half the College knew that. Half the College didn’t do it.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "St Audrey’s, the Bursary",
+   "kind": "dialogue",
+   "art": "ld-bursary",
+   "intro": "The fire has gone out. Crewe is putting ten years of accounts into boxes, one year at a time, in no particular hurry.",
+   "introEs": "El fuego se ha apagado. Crewe mete en cajas diez años de cuentas, año por año, sin ninguna prisa.",
+   "lines": [
+    {
+     "who": "crewe",
+     "fr": "I’m afraid the Bursary is closed for the audit."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale dónde está la toga que llevaba el sábado.",
+    "tiles": [
+     "Where",
+     "is",
+     "the",
+     "gown",
+     "you",
+     "were",
+     "wearing",
+     "on",
+     "Saturday",
+     "?",
+     "Whose",
+     "did",
+     "wore"
+    ],
+    "answer": "Where is the gown you were wearing on Saturday?",
+    "reply": {
+     "who": "crewe",
+     "fr": "...In the boot of my car, with the pen still in the pocket. I could feel it against my leg all through grace. I hadn’t stolen the eight million, you know. I’d lost it, which is so much more embarrassing. Then a gentleman rang and offered to find it again. He asked for nothing in return, except that the vote should be unanimous."
+    },
+    "wrong": [
+     {
+      "match": "Whose is the gown you were wearing on Saturday?",
+      "fr": "Mine, naturally. Whose else would it be?"
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "The gown (that) you were wearing: el relativo se omite.",
+    "explain": "The gown you were wearing: relativa sin pronombre, porque that es objeto. Das por hecho que la toga existe y que no está donde debería.",
+    "onFail": "Crewe cierra una caja y abre otra. Le repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 9 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report. The College would like it to be short. Maggie would like it to be read.",
+   "introEs": "El informe. Al college le gustaría que fuera corto. A Maggie, que lo leyeran.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "Two days before he was due to examine the College accounts, Professor Vane was served the one dish that could kill him. His own plate had been cancelled by telephone from the Bursary. By the time anyone thought of his pen, it was in the pocket of a gown that somebody else was wearing.",
+    "tiles": [
+     "Two days before he was due to examine the College accounts,",
+     "Professor Vane was served the one dish that could kill him.",
+     "His own plate had been cancelled by telephone from the Bursary.",
+     "By the time anyone thought of his pen,",
+     "it was in the pocket of a gown that somebody else was wearing."
+    ],
+    "kicker": "Redacción",
+    "hint": "Primero la víctima y la fecha; luego el plato; al final, la toga.",
+    "explain": "Was due to = tenía previsto. Had been cancelled, pasiva en past perfect: anterior a la cena. By the time…: cuando quisieron darse cuenta.",
+    "onFail": "Maggie tacha «tragic» de un borrador anterior y te devuelve la hoja.",
+    "tags": [
+     "word-order"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Imogen is asleep in the client’s chair, with her cycling helmet on.",
+   "introEs": "Imogen se ha quedado dormida en la silla de los clientes, con el casco de la bici puesto.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica cómo consiguió Crewe que pareciera un accidente y por qué lo hizo.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Crewe",
+       "Bursar",
+       "Julian"
+      ]
+     },
+     {
+      "es": "qué hizo con la cena",
+      "any": [
+       "walnut",
+       "plate",
+       "trout",
+       "kitchen",
+       "telephone",
+       "phone",
+       "sauce",
+       "nuts"
+      ]
+     },
+     {
+      "es": "qué hizo con la toga",
+      "any": [
+       "gown",
+       "pen",
+       "pocket"
+      ]
+     },
+     {
+      "es": "por qué",
+      "any": [
+       "accounts",
+       "money",
+       "million",
+       "lost",
+       "gift"
+      ]
+     }
+    ],
+    "answer": "Crewe rang the kitchen and had the safe plate cancelled, and then he swapped the gowns so that nobody would find the pen. He had lost eight million pounds, and Vane was about to read the accounts.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "The police, the Fellows and Professor Vane’s sister will read it. Decide what goes in.",
+   "introEs": "Lo leerán la policía, los profesores y la hermana de Vane. Decide qué entra.",
+   "headline": {
+    "answer": "They searched the wrong gown for his pen",
+    "tiles": [
+     "They",
+     "searched",
+     "the",
+     "wrong",
+     "gown",
+     "for",
+     "his",
+     "pen"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The plate without walnuts was cancelled by telephone from the Bursary.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "The gown that was searched belonged to Dr Crewe and not to Professor Vane.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Imogen Bright kept the gown for two days without telling the College.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Anton Rezhnov asked Crewe to kill Professor Vane.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "The gift reached the College through a holding company.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "walnut": {
+   "fr": "The trout was served with a walnut sauce.",
+   "es": "La trucha se servía con salsa de nueces."
+  },
+  "pen": {
+   "fr": "The left pocket of the gown was empty.",
+   "es": "El bolsillo izquierdo de la toga estaba vacío."
+  },
+  "pegs": {
+   "fr": "The gowns were left unwatched for half an hour.",
+   "es": "Las togas estuvieron media hora sin vigilancia."
+  },
+  "card": {
+   "fr": "Crewe moved a place card so as to sit opposite Vane.",
+   "es": "Crewe cambió una tarjeta para sentarse enfrente de Vane."
+  },
+  "change": {
+   "fr": "The only plain trout was cancelled at 19.05.",
+   "es": "La única trucha sin salsa se canceló a las 19.05."
+  },
+  "accounts": {
+   "fr": "Vane had asked for ten years of accounts.",
+   "es": "Vane había pedido las cuentas de diez años."
+  },
+  "call": {
+   "fr": "Somebody rang the kitchen from the Bursary at 19.04.",
+   "es": "Alguien llamó a la cocina desde la administración a las 19.04."
+  },
+  "bird": {
+   "fr": "The money came through a company «to do with a bird».",
+   "es": "El dinero llegó por una sociedad «con algo de un pájaro»."
+  },
+  "hole": {
+   "fr": "There was something in the accounts to put right.",
+   "es": "En las cuentas había algo que arreglar."
+  },
+  "knew": {
+   "fr": "Crewe knew where Vane kept his pen.",
+   "es": "Crewe sabía dónde guardaba Vane la pluma de adrenalina."
+  },
+  "gown": {
+   "fr": "The gown that was searched has Crewe’s name in it.",
+   "es": "La toga registrada lleva el nombre de Crewe."
+  },
+  "confession": {
+   "fr": "Crewe had lost eight million pounds.",
+   "es": "Crewe había perdido ocho millones de libras."
+  },
+  "crewe-lies": {
+   "fr": "Crewe did contact the kitchen that evening.",
+   "es": "Crewe sí habló con la cocina aquella noche."
+  }
+ },
+ "ending": {
+  "base": "El college devuelve los veinte millones, que nadie reclama. En el solar de la biblioteca plantan un nogal, hasta que alguien repara en ello y lo cambian por un cerezo. El día del entierro llega una corona enorme sin firma. En la tarjeta, una sola frase: «He was right to ask.» Maggie conoce a un oligarca que escribe con esa letra.",
+  "discreet": "El college no llega a saber quién tuvo la toga dos días en casa. Imogen recibe por correo un diccionario de latín, sin remite, con el sello de Dacre.",
+  "indiscreet": "Expulsan a Imogen una semana por quedarse la toga. La semana era la de los Bumps. St Audrey’s baja cuatro puestos.",
+  "rumour": "Los abogados de Rezhnov ocupan tres coches. Maggie firma la rectificación con una pluma prestada, y no la devuelve.",
+  "ifClue": {
+   "bird": "En el registro de sociedades, el pájaro es un «jackdaw», una grajilla. Pariente cercana de la urraca, dice Maggie, y con las mismas costumbres."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a Fellow",
+    "un miembro (profesor) de un college"
+   ],
+   [
+    "the Master",
+    "la dirección de un college"
+   ],
+   [
+    "the Bursar",
+    "el administrador"
+   ],
+   [
+    "a gown",
+    "una toga"
+   ],
+   [
+    "a feast",
+    "un banquete"
+   ],
+   [
+    "to be allergic to",
+    "ser alérgico a"
+   ],
+   [
+    "a walnut",
+    "una nuez"
+   ],
+   [
+    "trout",
+    "trucha"
+   ],
+   [
+    "plain",
+    "sin salsa, sencillo"
+   ],
+   [
+    "the accounts",
+    "las cuentas"
+   ],
+   [
+    "a gift",
+    "un regalo, una donación"
+   ],
+   [
+    "to put something right",
+    "arreglar algo"
+   ],
+   [
+    "to give away",
+    "delatar"
+   ],
+   [
+    "to be due to",
+    "tener previsto"
+   ],
+   [
+    "unanimous",
+    "unánime"
+   ],
+   [
+    "to swap",
+    "intercambiar"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "gown",
+   "toga"
+  ],
+  [
+   "pegs",
+   "percheros"
+  ],
+  [
+   "sherry",
+   "jerez"
+  ],
+  [
+   "grace",
+   "la bendición de la mesa"
+  ],
+  [
+   "trails",
+   "arrastra",
+   "trail"
+  ],
+  [
+   "collar",
+   "cuello (de una prenda)"
+  ],
+  [
+   "name tape",
+   "cinta con el nombre"
+  ],
+  [
+   "shrunk",
+   "encogido",
+   "shrink"
+  ],
+  [
+   "gravel",
+   "grava"
+  ],
+  [
+   "decanter",
+   "decantador"
+  ],
+  [
+   "audit",
+   "auditoría"
+  ],
+  [
+   "boot",
+   "maletero"
+  ],
+  [
+   "mouthful",
+   "bocado"
+  ],
+  [
+   "bothered",
+   "se molestó en",
+   "bother"
+  ],
+  [
+   "waiting at table",
+   "sirviendo mesas"
+  ],
+  [
+   "covers",
+   "cubiertos, comensales"
+  ],
+  [
+   "embarrassing",
+   "vergonzoso"
+  ]
+ ]
+}
