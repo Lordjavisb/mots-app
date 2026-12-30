@@ -155,14 +155,6 @@
      "status": "soon",
      "role": "detective",
      "es": "El favorito"
-    },
-    {
-     "id": "en-b2-yacht",
-     "title": "The Captain’s Table",
-     "summary": "El yate de un oligarca pertenece, sobre el papel, a su afinador de pianos. El capitán ha caído al agua.",
-     "status": "soon",
-     "role": "detective",
-     "es": "La mesa del capitán"
     }
    ]
   },
@@ -172,6 +164,15 @@
    "name": "The Backs",
    "blurb": "Colleges, archivos y secretos con vistas al césped.",
    "cases": [
+    {
+     "id": "en-b2-hightable",
+     "title": "High Table",
+     "summary": "Un oligarca regala un edificio a un college. En la cena de gala, el único profesor que votó en contra no llega al postre.",
+     "status": "soon",
+     "role": "detective",
+     "es": "La mesa de honor",
+     "level": "B2"
+    },
     {
      "id": "en-d5-confession",
      "title": "A Fair Copy",
@@ -255,13 +256,13 @@
    "cases": [
     "en-d4-laundrette",
     "en-c4-favourite",
-    "en-b2-yacht",
+    "en-b2-hightable",
     "en-b2-grey"
    ],
    "steps": {
     "en-d4-laundrette": {
-     "fr": "The Landlord owns thirty-eight laundrettes that wash nothing but cash. On the same list there is a yacht, and next to it a name: Anton Rezhnov.",
-     "es": "The Landlord tiene treinta y ocho lavanderías que solo lavan dinero. En la misma lista hay un yate y, al lado, un nombre: Anton Rezhnov."
+     "fr": "The Landlord owns thirty-eight laundrettes that wash nothing but cash. On the same list there is a Cambridge college, and next to it a name: Anton Rezhnov.",
+     "es": "The Landlord tiene treinta y ocho lavanderías que solo lavan dinero. En la misma lista hay un college de Cambridge y, al lado, un nombre: Anton Rezhnov."
     }
    }
   },
