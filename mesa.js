@@ -18,12 +18,13 @@ const nfMesa = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 function apuntes(code) {
   const hechos = Object.entries(loadCases().progress || {}).filter(([id, v]) => v && v.done && langOfId(id) === code).length;
   const xp = xpOf(loadProgress(), code), f = fichas(code), t = MESA.tot[code];
-  return { nada: !hechos && !xp && !f, l: [`${hechos}${t ? '/' + t : ''} ${(t || hechos) === 1 ? 'caso' : 'casos'}`, `${nfMesa(xp)} XP`, `${nfMesa(f)} ${f === 1 ? 'ficha' : 'fichas'}`] };
+  return { nada: !hechos && !xp && !f, casos: `${hechos}${t ? '/' + t : ''} ${(t || hechos) === 1 ? 'caso' : 'casos'}`, l: [`${nfMesa(xp)} XP`, `${nfMesa(f)} ${f === 1 ? 'ficha' : 'fichas'}`] };
 }
+const expHtml = code => esc(apuntes(code).casos);
 const apunteHtml = code => { const a = apuntes(code); return (a.nada ? ['por', 'empezar'] : a.l).map(x => `<span>${x}</span>`).join('') + '<svg viewBox="0 0 78 9" aria-hidden="true"><path d="M2 5C20 2 34 6 48 3.5S70 4 76 2.5"/></svg>'; };
 /* ¿Ha cambiado desde la última vez que se vio la pizarra? */
 function apunteNuevo(code) {
-  const k = 'mots.pizarra', v = apuntes(code).l.join('|').replace(/\/\d+/, ''); let o = {};
+  const a = apuntes(code), k = 'mots.pizarra', v = [a.casos.replace(/\/\d+/, ''), ...a.l].join('|'); let o = {};
   try { o = JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { /* sin almacenamiento */ }
   if (o[code] === v) return false;
   o[code] = v;
@@ -36,17 +37,18 @@ async function contarCasos() {
     try { const x = await (await fetch(p.casos + 'index.json')).json(); MESA.tot[code] = x.districts.flatMap(d => d.cases).filter(k => k.status === 'ready').length; } catch (e) { /* sin índice: solo los resueltos */ }
   }));
   document.querySelectorAll('#mesa [data-apunte]').forEach(e => { e.innerHTML = apunteHtml(e.dataset.apunte); });
+  document.querySelectorAll('#mesa [data-exp]').forEach(e => { e.textContent = apuntes(e.dataset.exp).casos; });
 }
 function renderLangs() {
   const last = loadLast(), seen = new Set();
   const postal = (code, i, k) => {
     const u = LANG_UI[code], p = POSTAL[code] || POSTAL.fr, st = SITIO[i % SITIO.length]; seen.add(code);
-    return `<button type="button" class="postal" data-pick="${code}" style="${mesaU(st[0], st[1], st[3])};--r:${st[2]}deg;--tinta:${p.tinta};z-index:${i + 1}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}" aria-describedby="ap-${code}">
+    return `<span class="expediente" aria-hidden="true" style="${mesaU(st[0] + 16, st[1] - 14, st[3])};--r:${st[2] + 2.5}deg;z-index:${i + 1}"><span class="e-tab" data-exp="${code}">${expHtml(code)}</span></span><button type="button" class="postal" data-pick="${code}" style="${mesaU(st[0], st[1], st[3])};--r:${st[2]}deg;--tinta:${p.tinta};z-index:${i + 2}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}, ${esc(apuntes(code).casos)}" aria-describedby="ap-${code}">
         <span class="p-pin" aria-hidden="true"></span><span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"${k ? ' loading="lazy"' : ''}></span>
         <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span><span class="apunte${i % 2 ? ' izq' : ''}${apunteNuevo(code) ? ' nuevo' : ''}" id="ap-${code}" data-apunte="${code}">${apunteHtml(code)}</span></button>`;
   };
   const hueco = (s0, i) => { const st = SITIO[i % SITIO.length];
-    return `<div class="hueco" style="${mesaU(st[0] + 24, st[1] + 20, st[3])};--r:${st[2] * -.8}deg"><svg viewBox="0 0 190 112" aria-hidden="true" preserveAspectRatio="none"><path d="M4 6C60 1 130 4 186 2 190 32 188 74 187 109 130 112 62 108 3 111 0 78 2 38 4 6Z"/></svg><b lang="${s0.lang}">${esc(s0.name)}</b><span>próximamente</span></div>`; };
+    return `<div class="hueco" style="${mesaU(st[0] + 24, st[1] + 20, st[3])};--r:${st[2] * -.8}deg"><span class="p-pin h-pin" aria-hidden="true"></span><svg viewBox="0 0 190 112" aria-hidden="true" preserveAspectRatio="none"><path d="M4 6C60 1 130 4 186 2 190 32 188 74 187 109 130 112 62 108 3 111 0 78 2 38 4 6Z"/></svg><b lang="${s0.lang}">${esc(s0.name)}</b><span>próximamente</span></div>`; };
   const grupos = MESA_GRUPOS.map(g => g.filter(c => LANG_UI[c] || MESA_PRONTO[c]).sort((a, b) => !!LANG_UI[b] - !!LANG_UI[a] || (LANG_UI[a] ? langAct(last[b]) - langAct(last[a]) : 0)));
   const sobra = Object.keys(LANG_UI).filter(c => !grupos.flat().includes(c)); if (sobra.length) grupos.push(sobra);
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${grupos.map((g, k) => `<div class="mesa-p" style="left:${k * 100}vw"><div class="mesa-in">
@@ -57,17 +59,37 @@ function renderLangs() {
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button></div>
     ${grupos.length > 1 ? `<div class="mesa-dots" aria-hidden="true">${grupos.map((g, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
   const m = $('#mesa'), dots = [...document.querySelectorAll('.mesa-dots i')];
+  MESA.anim = null;
+  setTimeout(() => (MESA.anim ? MESA.anim.finished.catch(() => {}) : Promise.resolve()).then(() => requestAnimationFrame(hilo)));
   m.addEventListener('scroll', () => { const k = Math.round(m.scrollLeft / m.clientWidth); dots.forEach((d, i) => d.classList.toggle('on', i === k)); MESA.x = m.scrollLeft; }, { passive: true });
   /* al volver de una ciudad, la pizarra sigue en el grupo de esa ciudad */
   const back = MESA.back && $(`#mesa [data-pick="${MESA.back}"]`);
   if (back) m.scrollLeft = back.closest('.mesa-p').offsetLeft; else if (MESA.x) m.scrollLeft = MESA.x;
   if (MESA.back && !mesaCalm()) { /* al volver, la cámara se aleja de la postal */
     const el = $(`#mesa [data-pick="${MESA.back}"]`);
-    if (el) { const o = mesaCentro(el); $('#mesa').animate([{ transform: 'scale(1.7)', transformOrigin: `${o.x}px ${o.y}px`, opacity: .2 }, { transform: 'none', transformOrigin: `${o.x}px ${o.y}px`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
+    if (el) { const o = mesaCentro(el); MESA.anim = $('#mesa').animate([{ transform: 'scale(1.7)', transformOrigin: `${o.x}px ${o.y}px`, opacity: .2 }, { transform: 'none', transformOrigin: `${o.x}px ${o.y}px`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
   }
   MESA.back = null; MESA.busy = false;
 }
 
+/* Hilo rojo: une las chinchetas de cada grupo, salta al grupo siguiente y va de la libreta a la ciudad más usada */
+function hilo() {
+  const m = $('#mesa'); if (!m) return;
+  const R = m.getBoundingClientRect(), sx = m.scrollLeft, pt = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - R.left + sx, r.top + r.height / 2 - R.top]; };
+  const grupos = [...m.querySelectorAll('.mesa-p')].map(p => [...p.querySelectorAll('.p-pin')].map(e => [...pt(e), getComputedStyle(e).backgroundColor]));
+  const W = m.scrollWidth, H = m.clientHeight, cuelga = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return `Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 + Math.min(70, d * .16)} ${b[0]} ${b[1]}`; };
+  const tramos = [], pins = [];
+  grupos.forEach((g, k) => { g.forEach((q, i) => { pins.push(q); if (i) tramos.push(`M${g[i - 1][0]} ${g[i - 1][1]}${cuelga(g[i - 1], q)}`); });
+    const sig = grupos[k + 1]; if (sig && g.length && sig.length) tramos.push(`M${g[0][0]} ${g[0][1]}${cuelga(g[0], sig[0])}`); });
+  const lib = m.querySelector('.libreta');
+  if (lib) { const r = lib.getBoundingClientRect(), a = [r.left + r.width * .32 - R.left + sx, r.top + r.height * .1 - R.top], g0 = grupos[0] || [];
+    const b = g0.slice().sort((p, q) => Math.hypot(p[0] - a[0], p[1] - a[1]) - Math.hypot(q[0] - a[0], q[1] - a[1]))[0]; if (b) tramos.push(`M${a[0]} ${a[1]}${cuelga(a, b)}`); pins.push([a[0], a[1], '#C9A227']); }
+  let svg = m.querySelector('.hilo'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'hilo'); svg.setAttribute('aria-hidden', 'true'); m.append(svg); }
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const u = parseFloat(getComputedStyle(m.querySelector('.mesa-in')).getPropertyValue('--u')) || 1;
+  svg.innerHTML = `<g class="h-cuerda">${tramos.map(d => `<path d="${d}"/>`).join('')}</g><g class="h-pins">${pins.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="${(q[2] === '#C9A227' ? 6 : 11) * u}" fill="${q[2] || '#B3261E'}"/>`).join('')}</g>`;
+}
+addEventListener('resize', () => { if (S.view === 'langs') requestAnimationFrame(hilo); });
 const mesaCentro = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 const mesaFin = (a, ms) => Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, ms + 250))]);
 /* La mesa entera se acerca al objeto tocado; devuelve el centro para que la estampa viaje con ella */

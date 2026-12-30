@@ -110,3 +110,11 @@ html.no-anim .apunte.nuevo{animation:none}
 #view-list .lib-auto p{margin:0;font:500 17px/32px 'Newsreader',Georgia,serif}
 #view-list .lib-auto div{display:flex;gap:22px;height:32px;align-items:center}
 #view-list .lib-auto .btn-link{min-height:44px;padding:0}
+
+/* Pizarra de investigador: expediente de cartulina detrás de cada postal y un hilo rojo entre chinchetas */
+.expediente{position:absolute;width:calc(238 * var(--u));height:calc(152 * var(--u));border-radius:calc(4 * var(--u));background:linear-gradient(170deg,#E7D3A6,#DCC38D);box-shadow:0 1px 2px rgba(60,45,20,.3),0 6px 12px rgba(60,45,20,.18);transform:rotate(var(--r));pointer-events:none}
+.e-tab{position:absolute;right:calc(14 * var(--u));top:calc(-24 * var(--u));min-width:calc(86 * var(--u));height:calc(28 * var(--u));padding:0 calc(10 * var(--u));border-radius:calc(6 * var(--u)) calc(6 * var(--u)) 0 0;background:#E7D3A6;color:#5B4320;font:700 calc(19 * var(--u))/calc(30 * var(--u)) 'Caveat',cursive;text-align:center;white-space:nowrap;box-shadow:0 -1px 2px rgba(60,45,20,.15)}
+.hilo{position:absolute;left:0;top:0;z-index:20;pointer-events:none;overflow:visible}
+.h-cuerda path{fill:none;stroke:#B3261E;stroke-width:1.8;stroke-linecap:round;filter:drop-shadow(0 1.5px 1px rgba(60,20,15,.3))}
+.hueco .p-pin.h-pin{position:absolute;left:50%;top:calc(-9 * var(--u));--tinta:#8A919C}
+.h-pins circle{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
