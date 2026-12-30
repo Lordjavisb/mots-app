@@ -313,11 +313,23 @@ const Plano = (() => {
     const v = view(), s = M.fit * 2.1, room = Math.max(120, v.clientHeight - card.offsetHeight);
     flyTo(s, v.clientWidth / 2 - z.p[0] * s, room * .5 - z.p[1] * s);
   }
+  /* Tarjeta ajena a los casos (la ficha de una parada de formación): misma tarjeta, sin volver a la vista general al cerrarla */
+  function showCard(html, p) {
+    if (!M.el) return;
+    M.sel = '__card';
+    const card = M.el.querySelector('.pl-card'); card.innerHTML = `<button type="button" class="pl-x" data-pl="unsel" aria-label="Cerrar la ficha">✕</button><div class="pl-cases">${html}</div>`;
+    card.hidden = false; void card.offsetHeight; card.classList.add('on'); M.el.classList.add('has-sel');
+    M.el.querySelectorAll('.pl-sel').forEach(q => q.classList.remove('pl-sel'));
+    const v = view(), s = Math.max(M.s, M.fit * 1.6), room = Math.max(120, v.clientHeight - card.offsetHeight);
+    flyTo(s, v.clientWidth / 2 - p[0] * s, room * .5 - p[1] * s);
+    const b = card.querySelector('.btn-primary'); if (b) b.focus({ preventScroll: true });
+  }
+  function closeCard() { if (M.sel === '__card') unselect(); }
   function unselect() {
-    if (!M.sel) return; M.sel = null; M.el.classList.remove('has-sel');
+    if (!M.sel) return; const own = M.sel === '__card'; M.sel = null; M.el.classList.remove('has-sel');
     const card = M.el.querySelector('.pl-card'); card.classList.remove('on'); setTimeout(() => { if (!M.sel) card.hidden = true; }, 260);
     M.el.querySelectorAll('.pl-sel').forEach(p => p.classList.remove('pl-sel'));
-    fitView(true);
+    if (!own) fitView(true); else draw();
   }
   function fitView(fly) {
     const v = view(); M.fit = Math.min(v.clientWidth / PLANO_W, v.clientHeight / PLANO_H);
@@ -456,7 +468,7 @@ const Plano = (() => {
   const cam = () => (M.el ? M : null), viewEl = () => (M.el ? view() : null);
   const setCam = (s, x, y) => { if (!M.el) return; cancelAnimationFrame(anim); Object.assign(M, { s, x, y }); draw(true); };
   const fly = (s, x, y) => { if (M.el) flyTo(s, x, y); };
-  return { stripHtml, mountStrip, open, close, redraw, mountHome, unmountHome, showList, focusZone, keepCur, cam, view: viewEl, setCam, fly };
+  return { stripHtml, mountStrip, open, close, redraw, mountHome, unmountHome, showList, focusZone, keepCur, cam, view: viewEl, setCam, fly, showCard, closeCard };
 })();
 /* Si la app se restauró en la pestaña Plan antes de cargar este archivo, se vuelve a pintar */
 if (typeof C !== 'undefined' && C.index && C.tab === 'plan' && !document.getElementById('plStrip')) renderCases();

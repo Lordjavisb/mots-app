@@ -1,14 +1,16 @@
 const RUTAS_LYON = {"A1":{"units":["presquile","vieux-lyon","fourviere","croix-rousse"],"pts":[770,1060,778,1062,774,1242,738,1274,706,1282,686,1318,686,1362,714,1394,702,1422,706,1522,698,1534,700,1600,694,1610,650,1610,630,1630,566,1634,542,1618,514,1622,490,1610,480,1580,502,1554,514,1518,466,1474,470,1438,442,1414,434,1378,462,1334,494,1314,522,1282,530,1230,566,1198,560,1110,542,1118,494,1166,442,1170,430,1180,418,1194,426,1214,410,1230,346,1242,310,1306,286,1302,250,1330,230,1330,206,1306,174,1254,162,1242,150,1242,158,1230,150,1214,154,1190,134,1146,158,1126,158,1102,210,1050,222,1050,238,1034,262,1034,280,1020,254,982,254,946,310,914,322,914,338,890,370,890,380,880,390,862,486,822,514,802,542,794,562,802,566,762,546,742,546,722,530,702,538,658,582,610,582,586,622,542,622,530,638,510,638,494,662,470,706,438,722,438,760,470],"stops":[0.0,86.9,173.8,260.6,347.5,434.4,521.3,608.1,871.8,953.0,1034.2,1115.4,1196.6,1277.9,1359.1,1440.3,1595.6,1700.0,1804.3,1908.6,2012.9,2117.2,2221.6,2325.9,2559.4,2662.9,2766.5,2870.0,2973.5,3077.1,3180.6,3284.1]},"A2":{"units":["tete-dor","brotteaux","part-dieu","guillotiere"],"pts":[1180,420,1206,402,1218,402,1278,462,1306,458,1322,466,1350,498,1350,538,1342,550,1350,562,1338,558,1286,586,1222,670,1226,690,1238,702,1250,702,1226,718,1190,722,1142,770,1130,770,1094,746,1080,720,1074,730,1042,710,1018,718,998,738,1002,770,994,778,994,822,1000,830,1010,858,1226,838,1266,862,1306,906,1302,922,1314,950,1294,970,1058,998,1026,998,1022,978,1030,970,1022,978,1030,1066,1018,1078,1000,1080,1034,1082,1046,1174,1054,1182,1222,1182,1282,1150,1254,1170,1234,1170,1222,1182,1210,1182,1198,1194,1206,1290,1190,1314,1222,1342,1250,1350,1226,1342,1210,1346,1190,1366,1070,1382,998,1382,994,1398,1000,1400,1002,1458,970,1482,950,1520,962,1498,994,1502,1014,1486,1070,1514,1094,1538,1118,1538,1130,1550,1162,1550,1226,1582,1242,1598,1242,1614,1250,1622,1246,1698,1262,1722,1262,1738,1234,1762,1234,1778,1214,1786,1202,1802,1170,1790,1130,1830,1114,1862,1074,1894,1046,1898,1006,1870,970,1866,950,1830],"stops":[0.0,104.3,208.7,313.0,417.4,521.7,626.1,730.4,931.0,1035.2,1139.4,1243.6,1347.8,1452.0,1556.2,1660.4,1795.1,1931.9,2068.6,2205.4,2342.1,2478.9,2615.6,2752.4,2893.4,3025.0,3156.7,3288.3,3420.0,3551.6,3683.3,3814.9]},"B1":{"units":["confluence","gerland","guillotiere","presquile"],"pts":[560,1690,578,1702,578,1710,482,1882,458,1906,430,1902,426,1922,434,1934,426,1970,378,2054,382,2118,378,2138,360,2150,390,2154,434,2190,570,2262,570,2366,606,2414,600,2450,622,2458,774,2458,782,2450,802,2450,814,2438,854,2438,878,2414,878,2398,890,2378,894,2318,918,2226,930,2130,934,2114,950,2100,942,2082,950,2026,946,1938,958,1922,958,1906,994,1882,1026,1882,1050,1900,1066,1902,1086,1878,1098,1878,1130,1830,1170,1790,1206,1794,1234,1778,1234,1762,1262,1738,1262,1722,1218,1674,1218,1658,1158,1602,1106,1598,1094,1586,1018,1570,990,1554,950,1560,906,1558,894,1550,854,1582,834,1586,802,1566,786,1546,798,1522,780,1500,802,1486,806,1470,790,1438,794,1418,762,1386,762,1318,774,1302,790,1298,790,1274,774,1242,778,1130,800,1100],"stops":[0.0,80.5,161.0,241.5,322.0,402.5,482.9,563.4,1004.9,1094.5,1184.0,1273.5,1363.0,1452.6,1542.1,1631.6,1937.2,2036.3,2135.4,2234.5,2333.6,2432.7,2531.8,2630.9,2879.6,2944.9,3010.3,3075.7,3141.0,3206.4,3271.7,3337.1]},"B2":{"units":["part-dieu","brotteaux","tete-dor","croix-rousse"],"pts":[1300,1400,1302,1410,1294,1418,1254,1418,1198,1362,1190,1350,1190,1306,1206,1290,1198,1194,1186,1182,1054,1182,1046,1174,1042,1146,1050,1100,1034,1090,1026,1038,1026,1010,1050,1000,1162,986,1174,974,1170,934,1182,918,1202,902,1230,894,1262,862,1286,862,1298,850,1330,846,1350,820,1342,782,1322,766,1326,742,1300,700,1286,718,1238,722,1190,686,1122,690,1094,666,1090,634,1118,602,1146,590,1146,546,1182,506,1186,482,1170,462,1194,438,1238,418,1250,400,1206,402,1154,438,1134,442,1098,406,1082,398,1050,402,1018,374,966,426,890,438,882,446,794,446,766,462,746,462,722,438,706,438,690,454,670,458,650,420,610,430,594,446,554,430,502,426,486,426,470,442,470,478,450,550,462,558,462,582,450,594,458,706,450,726,422,750,422,766,414,774,366,770,350,800],"stops":[0.0,79.0,158.1,237.1,316.2,395.2,474.3,553.3,678.8,735.4,792.0,848.6,905.1,961.7,1018.3,1074.9,1213.1,1297.7,1382.4,1467.1,1551.8,1636.5,1721.2,1805.9,2515.1,2607.1,2699.1,2791.1,2883.1,2975.1,3067.1,3159.1]},"C1":{"units":["fourviere","vieux-lyon","presquile","confluence"],"pts":[120,1400,130,1422,174,1418,226,1446,250,1450,262,1430,262,1390,278,1378,302,1374,306,1354,326,1338,330,1322,358,1302,362,1282,338,1262,302,1190,286,1174,266,1170,254,1158,214,1162,200,1150,214,1154,238,1146,238,1062,262,1050,318,1046,326,1054,374,1058,394,1070,414,1070,442,1102,450,1100,434,1110,406,1150,402,1186,450,1226,450,1246,490,1274,502,1306,470,1326,378,1426,378,1466,390,1478,386,1486,422,1514,434,1542,450,1550,458,1582,482,1606,506,1610,558,1562,586,1506,606,1486,642,1490,650,1480,674,1530,730,1534,762,1558,782,1558,838,1590,834,1650,814,1682,800,1680,802,1698,766,1734,710,1714,678,1714,646,1750,630,1750,622,1742,600,1750,590,1762,546,1778,522,1802,506,1842,482,1866,470,1866,450,1850,470,1874,470,1898,418,1978,402,2014,402,2050,386,2050,378,2058,378,2098,390,2138,386,2178,380,2180],"stops":[0.0,86.7,173.4,260.2,346.9,433.6,520.3,607.1,967.5,1053.6,1139.7,1225.9,1312.0,1398.1,1484.2,1570.4,1872.3,1922.0,1971.8,2021.5,2071.2,2121.0,2170.7,2220.4,2479.8,2564.5,2649.1,2733.8,2818.5,2903.1,2987.8,3072.5]}};
-/* Recorrido del nivel dentro del plano de los casos: cada unidad es un barrio y cada lección una parada.
-   De lejos solo se ve la bici; al acercarse aparecen la ruta y las paradas. Las rutas salen de herramientas/ruta. */
+/* Formación dentro del plano de los casos: cada unidad es un barrio y cada lección una parada.
+   De lejos se ve la insignia de formación (color del idioma, el libro del Parcours); al acercarse, la ruta,
+   las paradas y el vehículo de la ciudad. No hay pantalla de recorrido aparte. Rutas: herramientas/ruta. */
 const RUTA_CITIES = { fr: { map: 'lyon', data: () => RUTAS_LYON, rideName: 'Vélo’v', line: '#2F4B8C' } };
 
 const Ruta = (() => {
-  const R = { bike: null, anim: 0, model: null, key: '', host: null };
+  const R = { bike: null, anim: 0, model: null, key: '', want: false, touched: false };
   const LINE_S = 0.3, STOPS_S = 0.42; /* escalas del plano a las que aparecen la ruta y las paradas */
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const city = () => RUTA_CITIES[S.lang];
-  const ready = () => !!city() && !!L.index && L.course === S.lang && C.index && !C.index.map;
+  const active = () => !!city() && !!L.index && L.course === S.lang;
+  const ready = () => active() && C.index && !C.index.map;
 
   function geo(lv) {
     const d = city() && city().data()[lv.id]; if (!d) return null;
@@ -22,7 +24,7 @@ const Ruta = (() => {
     };
     return { P, cum, at, stops: d.stops, units: d.units, pos: d.stops.map(at) };
   }
-  /* Modelo del nivel en curso (paradas y su estado), guardado hasta que cambie el progreso */
+  /* Nivel en curso: paradas y estado. Se recalcula al montar el plano (el progreso solo cambia fuera de él) */
   function model() {
     if (!ready()) return null;
     const lv = currentLevel(); if (!lv || !lv.units.every(f => L.units[f])) return null;
@@ -36,11 +38,12 @@ const Ruta = (() => {
   const refresh = () => { R.model = null; R.key = ''; };
   const zoneName = id => { const z = PLANOS[city().map].z[id]; return (z && z.l) || id; };
 
-  /* Dibujo, en el lienzo del plano. top=false: ruta y paradas, debajo de los casos; top=true: la bici, encima */
+  /* Dibujo en el lienzo del plano. top=false: ruta y paradas, bajo los casos; top=true: insignia o vehículo, encima */
   const P2 = typeof Path2D === 'function';
   const TICK = P2 ? new Path2D('M5 12.5l4.5 4.5L19 7.5') : null;
   const LOCK = P2 ? [new Path2D('M7 11h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z'), new Path2D('M8 11V8a4 4 0 0 1 8 0v3')] : null;
   const FLAG = P2 ? new Path2D('M6 21V4M6 5h11l-2.5 3.5L17 12H6') : null;
+  const BOOK = P2 ? [new Path2D('M4 5.5C6.5 4.2 9.3 4.2 12 5.8v13c-2.7-1.6-5.5-1.6-8-.3z'), new Path2D('M20 5.5c-2.5-1.3-5.3-1.3-8 .3v13c2.7-1.6 5.5-1.6 8-.3z')] : null;
   function icon(g, path, x, y, size, color, lw, fill) {
     if (!path) return; g.save(); g.translate(x - size / 2, y - size / 2); g.scale(size / 24, size / 24);
     g.lineCap = g.lineJoin = 'round'; if (fill) { g.fillStyle = color; g.fill(path); } else { g.strokeStyle = color; g.lineWidth = lw; g.stroke(path); } g.restore();
@@ -60,16 +63,30 @@ const Ruta = (() => {
     const md = model(); if (!md) return;
     const { m, g: G } = md, scr = p => [p[0] * M.s + M.x, p[1] * M.s + M.y], bikeS = R.bike != null ? R.bike : G.stops[md.cur];
     if (top) {
-      const [bx, by] = scr(G.at(bikeS)), k = M.s >= STOPS_S ? 1 : .85, lift = 30 * k;
-      g.save(); g.shadowColor = 'rgba(40,30,15,.35)'; g.shadowBlur = 8; g.shadowOffsetY = 2; g.fillStyle = '#fff';
-      g.beginPath(); g.arc(bx, by - lift, 18 * k, Math.PI / 2 + .45, Math.PI * 2.5 - .45); g.lineTo(bx, by - lift + 26 * k); g.closePath(); g.fill(); g.restore();
-      g.strokeStyle = '#D52B1E'; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, by - lift, 16 * k, 0, 7); g.stroke();
-      bikeGlyph(g, bx, by - lift + 1, k);
-      R.bikeAt = [bx, by - lift];
+      const [bx, by] = scr(G.at(bikeS)), near = M.s >= STOPS_S || R.bike != null, col = city().line;
+      g.save(); g.shadowColor = 'rgba(40,30,15,.35)'; g.shadowBlur = 8; g.shadowOffsetY = 2;
+      if (near) { /* de cerca, el vehículo de la ciudad */
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by - 30, 18, Math.PI / 2 + .45, Math.PI * 2.5 - .45); g.lineTo(bx, by - 4); g.closePath(); g.fill(); g.restore();
+        g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, by - 30, 16, 0, 7); g.stroke();
+        bikeGlyph(g, bx, by - 29, 1);
+        return;
+      }
+      /* de lejos, la insignia de formación: el libro del Parcours, en el color del idioma, con su nombre debajo */
+      const cy = by - 26;
+      g.fillStyle = col; g.beginPath(); g.arc(bx, cy, 20, Math.PI / 2 + .42, Math.PI * 2.5 - .42); g.lineTo(bx, by - 2); g.closePath(); g.fill(); g.restore();
+      g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, cy, 20, 0, 7); g.stroke();
+      if (BOOK) BOOK.forEach(q => icon(g, q, bx, cy, 21, '#fff', 2));
+      const t1 = 'Formación ' + md.lv.id, t2 = zoneName(G.units[Math.floor(md.cur / 8)]);
+      g.font = 'italic 500 10.5px Archivo, sans-serif'; const w2 = g.measureText(t2).width;
+      g.font = '600 13px Archivo, sans-serif'; const w = Math.max(g.measureText(t1).width, w2) + 18;
+      const lx = bx - w / 2, ly = by + 6;
+      g.fillStyle = col; rrect(g, lx, ly, w, 34, 11); g.fill();
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t1, bx, ly + 12);
+      g.font = 'italic 500 10.5px Archivo, sans-serif'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(t2, bx, ly + 25);
       return;
     }
-    const a = Math.max(0, Math.min(1, (M.s - LINE_S) / (STOPS_S - LINE_S))); if (!a) return;
-    g.save(); g.globalAlpha = a;
+    const a = Math.max(0, Math.min(1, (M.s - LINE_S) / (STOPS_S - LINE_S))); if (!a && R.bike == null) return;
+    g.save(); g.globalAlpha = R.bike != null ? 1 : a;
     const line = (from, to, color, w) => {
       g.beginPath(); let st = false;
       for (let i = 0; i < G.P.length; i++) {
@@ -97,25 +114,32 @@ const Ruta = (() => {
     g.restore();
   }
 
-  /* Botones invisibles sobre lo pintado: paradas y bici */
+  /* Botones invisibles sobre lo pintado: paradas y la insignia o el vehículo */
+  const lessonsLoaded = () => L.index && L.course === S.lang && L.index.levels.every(l => l.units.every(f => L.units[f]));
   function attach(el) {
-    refresh();
+    refresh(); R.touched = false;
     const v = el && el.querySelector('.pl-view'); if (!v) return;
     let lay = v.querySelector('.rt-layer'); if (!lay) { lay = document.createElement('div'); lay.className = 'rt-layer'; v.querySelector('.pl-sheet').after(lay); }
-    lay.innerHTML = '';
-    if (city() && L.course === S.lang && !model() && typeof ensureLessons === 'function') ensureLessons(null).then(() => { refresh(); if (typeof Plano !== 'undefined') Plano.redraw(); }).catch(() => {});
+    lay.innerHTML = ''; delete lay.dataset.k;
+    v.addEventListener('pointerdown', () => { R.touched = true; if (R.bike != null) { cancelAnimationFrame(R.anim); R.bike = null; Plano.redraw(); } }, { passive: true });
+    if (city() && !model()) (async () => {
+      try { if (!lessonsLoaded()) await ensureLessons(null); } catch (e) { return; }
+      if (!C.index && ui().cases) { try { const r = await fetch(ui().cases); if (r.ok && !C.index) C.index = await UL.json(r, ui().cases); } catch (e) { return; } }
+      refresh(); if (!el.isConnected) return; Plano.redraw();
+      if (R.want || !R.touched) settle();
+    })();
   }
   function place(el, M) {
     const lay = el && el.querySelector('.rt-layer'); if (!lay) return;
-    const md = model(); if (!md) { if (lay.childElementCount) lay.innerHTML = ''; return; }
+    const md = model(); if (!md) { if (lay.childElementCount) { lay.innerHTML = ''; delete lay.dataset.k; } return; }
     const { m, g: G } = md;
     if (lay.dataset.k !== R.key) {
       lay.dataset.k = R.key;
       lay.innerHTML = m.nodes.map((it, i) => {
         const kind = it.boss ? 'Control de unidad' : it.reading ? 'Lectura' : 'Lección ' + it.num;
         const label = `${kind}: ${it.title}. ${it.state === 'locked' ? 'Bloqueada' : it.state === 'done' ? it.stars + ' de 3 estrellas' : it.state === 'skip' ? 'Permite saltar la unidad' : 'Disponible'}`;
-        return `<button type="button" class="node rt-hit ${it.state}${it.boss ? ' boss' : ''}" data-node="${i}" aria-label="${esc(label)}" aria-haspopup="dialog" hidden></button>`;
-      }).join('') + `<button type="button" class="rt-bike" data-rtbike aria-label="Tu ${esc(city().rideName)}: ${esc(zoneName(G.units[Math.floor(md.cur / 8)]))}. Acercar a sus paradas"></button>`;
+        return `<button type="button" class="node rt-hit ${it.state}${it.boss ? ' boss' : ''}" data-rtnode="${i}" aria-label="${esc(label)}" aria-haspopup="dialog" hidden></button>`;
+      }).join('') + `<button type="button" class="rt-bike" data-rtbike aria-label="Formación ${esc(md.lv.id)}, ${esc(zoneName(G.units[Math.floor(md.cur / 8)]))}. Acercar a las paradas"></button>`;
     }
     const W = el.clientWidth, H = el.clientHeight, show = M.s >= STOPS_S;
     lay.querySelectorAll('.rt-hit').forEach((b, i) => {
@@ -123,98 +147,87 @@ const Ruta = (() => {
       b.hidden = out; if (!out) b.style.transform = `translate3d(${x - 22}px,${y - 22}px,0)`;
     });
     const bk = lay.querySelector('.rt-bike'), p = G.at(R.bike != null ? R.bike : G.stops[md.cur]);
-    if (bk) bk.style.transform = `translate3d(${p[0] * M.s + M.x - 22}px,${p[1] * M.s + M.y - 52}px,0)`;
-    chip(M, md, el);
+    if (bk) { bk.hidden = show; bk.style.transform = `translate3d(${p[0] * M.s + M.x - 24}px,${p[1] * M.s + M.y - 48}px,0)`; }
   }
 
-  /* Ficha superior del Parcours: la unidad del centro de la vista, o la bici si se mira de lejos */
-  function chip(M, md, el) {
-    const box = R.host && R.host.isConnected && R.host.querySelector('.rt-unit'); if (!box) return;
-    const { m, g: G } = md, near = M.s >= STOPS_S;
-    let u = Math.floor(md.cur / 8);
-    if (near) { const cx = el.clientWidth / 2, cy = el.clientHeight / 2; let best = 1e9;
-      G.pos.forEach((p, i) => { const d = Math.hypot(p[0] * M.s + M.x - cx, p[1] * M.s + M.y - cy); if (d < best) { best = d; u = Math.floor(i / 8); } }); }
-    const b = m.banners[u], key = (near ? 'u' : 'f') + u + '/' + b.passed;
-    const mb = R.host.querySelector('.rt-mode'); if (mb) mb.textContent = near ? 'Ver la ciudad' : 'Ir a mi bici';
-    if (box.dataset.k === key) return; box.dataset.k = key;
-    box.innerHTML = near
-      ? `<p class="kicker" ${ta(b.u.title)}>${UI().stage} ${b.num} · ${esc(zoneName(G.units[u]))}</p><h3 class="u-title" ${ta(b.u.title)}>${esc(b.u.title)}</h3><span class="rt-u-sub">${b.u.region ? `Lecturas de ${esc(b.u.region)} · ` : ''}${b.passed}/${b.total}</span>`
-      : `<span class="rt-u-sub">Tu ${esc(city().rideName)} está en <b>${esc(zoneName(G.units[u]))}</b> (${esc(md.lv.id)}). Acércate para ver la ruta.</span>`;
-    box.classList.toggle('far', !near);
-  }
-
-  /* Cámara: la unidad entera a la vista, con sitio para la ficha de arriba */
+  /* Cámara: la unidad en curso, con sitio arriba y abajo para lo que tapa el plano */
   function unitView(u, md) {
-    const v = Plano.view(); if (!v) return null;
-    const pts = md.g.pos.slice(u * 8, u * 8 + 8), top = R.host && R.host.isConnected ? 110 : 150, bot = R.host && R.host.isConnected ? 70 : 200;
-    const W = v.clientWidth, H = v.clientHeight - top - bot, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const v = Plano.view(), M = Plano.cam(); if (!v || !M) return null;
+    const ins = M.insets ? M.insets() : { top: 0, bottom: 0 };
+    const pts = md.g.pos.slice(u * 8, u * 8 + 8), top = ins.top + 30, bot = ins.bottom + 20;
+    const W = v.clientWidth, H = Math.max(160, v.clientHeight - top - bot), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const s = Math.max(STOPS_S + .04, Math.min(1.1, (W - 70) / Math.max(1, x1 - x0), (H - 60) / Math.max(1, y1 - y0)));
+    const s = Math.max(STOPS_S + .04, Math.min(0.78, (W - 70) / Math.max(1, x1 - x0), (H - 50) / Math.max(1, y1 - y0)));
     return { s, x: W / 2 - (x0 + x1) / 2 * s, y: top + H / 2 - (y0 + y1) / 2 * s };
   }
-  const goBike = () => { const md = model(); if (!md) return; const t = unitView(Math.floor(md.cur / 8), md); if (t) Plano.fly(t.s, t.x, t.y); };
-
-  /* La bici recorre el tramo entre la parada anterior y la nueva; la cámara la sigue */
+  /* Acercar el plano a la formación; si la bici avanzó desde la última vez, recorre el tramo */
+  function settle() {
+    const md = model(); if (!md) return; R.want = false;
+    const lvId = md.lv.id, from = L.pinAt[lvId], to = md.cur; L.pinAt[lvId] = to;
+    const t = unitView(Math.floor(to / 8), md); if (!t) return;
+    if (from != null && from !== to && from >= 0 && md.g.stops[from] != null && !calm()) {
+      const f = unitView(Math.floor(from / 8), md); Plano.setCam(f.s, f.x, f.y); R.bike = md.g.stops[from]; Plano.redraw();
+      setTimeout(() => ride(from, to), 450);
+    } else Plano.fly(t.s, t.x, t.y);
+  }
   function ride(from, to) {
-    const md = model(); if (!md) return;
+    const md = model(); if (!md || R.bike == null) { R.bike = null; return; }
     const G = md.g, a = G.stops[from], b = G.stops[to], ms = Math.max(900, Math.min(2600, Math.abs(b - a) * 4));
     const t0 = performance.now(), target = unitView(Math.floor(to / 8), md);
     cancelAnimationFrame(R.anim);
     const step = now => {
-      const M = Plano.cam(), v = Plano.view(); if (!M || !v || !R.host || !R.host.isConnected) { R.bike = null; return; }
+      const M = Plano.cam(), v = Plano.view(); if (!M || !v || R.bike == null) { R.bike = null; return; }
       const q = Math.min(1, (now - t0) / ms), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
       R.bike = a + (b - a) * e;
-      const p = G.at(R.bike), k = M.s + (target.s - M.s) * .06;
-      const wx = v.clientWidth / 2 - p[0] * k, wy = (v.clientHeight + 40) / 2 - p[1] * k;
+      const p = G.at(R.bike), k = M.s + (target.s - M.s) * .06, ins = M.insets ? M.insets() : { top: 0, bottom: 0 };
+      const wx = v.clientWidth / 2 - p[0] * k, wy = (ins.top + v.clientHeight - ins.bottom) / 2 - p[1] * k;
       Plano.setCam(k, M.x + (wx - M.x) * .12, M.y + (wy - M.y) * .12);
       if (q < 1) R.anim = requestAnimationFrame(step);
-      else { R.bike = null; Plano.fly(target.s, target.x, target.y); const n = v.querySelector(`.rt-hit[data-node="${to}"]`); if (n) setTimeout(() => n.classList.add('unlocked'), 300); }
+      else { R.bike = null; Plano.fly(target.s, target.x, target.y); const n = v.querySelector(`.rt-hit[data-rtnode="${to}"]`); if (n) setTimeout(() => n.classList.add('unlocked'), 300); }
     };
     R.anim = requestAnimationFrame(step);
   }
 
-  /* Parcours: el mismo plano de los casos, acercado a la bici */
-  function html(m, lv) {
-    if (!city() || !geo(lv)) return null;
-    return `<div class="ruta" id="ruta"><div class="rt-map"></div><div class="rt-unit" aria-live="polite"></div>
-      <div class="rt-ctl"><button type="button" class="rt-mode" data-rt="mode">Ver la ciudad</button><button type="button" data-rt="in" aria-label="Acercar">+</button><button type="button" data-rt="out" aria-label="Alejar">−</button></div></div>`;
+  /* «Abrir el recorrido» y la pestaña Parcours: el despacho, con el plano sobre la formación */
+  function openOnMap() {
+    R.want = true;
+    if (S.view === 'home' && Plano.view()) { if (typeof hm2Snap === 'function') hm2Snap(0); refresh(); Plano.redraw(); settle(); return; }
+    if (typeof HM2 !== 'undefined') HM2.st = 0;
+    setView('home');
   }
-  async function mount(from, to) {
-    const el = document.getElementById('ruta'); if (!el) return;
-    R.host = el; refresh(); cancelAnimationFrame(R.anim); R.bike = null;
-    const top = el.getBoundingClientRect().top, nav = document.getElementById('mainNav'), navH = nav && !nav.hidden ? nav.getBoundingClientRect().height : 0;
-    el.style.height = Math.max(420, innerHeight - top - navH - 10) + 'px';
-    if (!C.index && S.lang === 'fr') { try { const r = await fetch(ui().cases); if (r.ok && !C.index) C.index = await UL.json(r, ui().cases); } catch (e) { /* sin conexión */ } }
-    if (R.host !== el || !el.isConnected) return;
-    const start = from != null && from !== to && from >= 0 && !calm() ? from : null;
-    await Plano.mountHome(el.querySelector('.rt-map'), () => ({ top: 110, bottom: 70 }), () => { const md = model(); return md && unitView(Math.floor((start != null ? start : to) / 8), md); });
-    if (R.host !== el || !el.isConnected) return;
-    const md = model(); if (!md) return;
-    if (start != null && md.g.stops[start] != null) { R.bike = md.g.stops[start]; Plano.redraw(); setTimeout(() => ride(start, to), 350); }
-    if (L.rtSheet != null) { const i = L.rtSheet; L.rtSheet = null; setTimeout(() => openSheet(i), 60); }
-  }
-  function unmount() {
-    cancelAnimationFrame(R.anim); R.bike = null;
-    if (R.host && R.host.querySelector('.pl-embed') && typeof Plano !== 'undefined') Plano.unmountHome();
-    R.host = null;
+  /* Al montar el plano del despacho: sobre la formación (si ya está cargada) */
+  function focus() { const md = model(); return md ? unitView(Math.floor(md.cur / 8), md) : null; }
+  function mounted() { if (model() && (R.want || L.pinAt[model().lv.id] !== model().cur)) settle(); }
+
+  /* Ficha de la parada, en la tarjeta del plano */
+  function cardHtml(i) {
+    const md = model(), it = md && md.m.nodes[i]; if (!it) return '';
+    const u = Math.floor(i / 8), kind = it.boss ? 'Control de unidad' : it.reading ? 'Lectura' : 'Lección ' + it.num;
+    const b = md.m.banners[u], prev = md.m.nodes[i - 1], rec = md.m.P.lessons[it.key], res = loadResume();
+    const canResume = res && res.key === it.key && L.units[res.file];
+    let body;
+    if (it.state === 'skip') body = `<p class="pl-lock">Si aciertas al menos el ${Math.round(SKIP_RATIO * 100)} % de este examen mixto, se dan por superadas las lecciones pendientes de la unidad.</p><button type="button" class="btn-primary sheet-btn" data-rtgo="${i}">Intentar el salto</button>`;
+    else if (it.state === 'locked') body = `<p class="pl-lock">Supera antes <strong ${la(prev ? prev.title : '')}>${esc(prev ? prev.title : '')}</strong> para abrir esta parada.</p>`;
+    else body = `${it.stars ? `<p class="rt-best">${starsHtml(it.stars)} Mejor marca: ${Math.round(((rec && rec.best) || 0) * 100)} %</p>` : ''}
+      ${canResume ? `<button type="button" class="btn-primary sheet-btn" data-rtres="1">${bt('resume')} <small class="bt-n">${res.ei + 1}/${res.total}</small></button><button type="button" class="btn-link" data-rtgo="${i}">Empezar de nuevo</button>`
+        : `<button type="button" class="btn-primary sheet-btn" data-rtgo="${i}">${it.state === 'done' ? bt('repeat') : bt('start')}</button>`}`;
+    return `<article class="pl-case rt-card"><div class="pl-case-in">
+      <p class="pl-kick"><span class="rt-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 5.5C6.5 4.2 9.3 4.2 12 5.8v13c-2.7-1.6-5.5-1.6-8-.3zM20 5.5c-2.5-1.3-5.3-1.3-8 .3v13c2.7-1.6 5.5-1.6 8-.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>Formación ${esc(md.lv.id)} · ${esc(zoneName(md.g.units[u]))} · ${UI().stage} ${b.num}</p>
+      <h3 ${la(it.title)}>${esc(it.title)}</h3>${it.boss ? '' : glosaHtml(it)}
+      <p class="rt-sub">${esc(kind)} · ${it.count} ejercicios · ${esc(it.sub)}${b.u.region ? ` · Lecturas de ${esc(b.u.region)}` : ''}</p>${body}</div></article>`;
   }
 
   document.addEventListener('click', e => {
-    const bk = e.target.closest('[data-rtbike]'); if (bk) { goBike(); return; }
-    const hit = e.target.closest('.rt-layer [data-node]');
-    if (hit && !hit.closest('#lessonBox')) { /* desde el despacho: se abre el Parcours con la ficha de esa parada */
-      L.rtSheet = +hit.dataset.node; L.phase = 'list'; L.fromHome = false; setView('lessons'); return;
+    const bk = e.target.closest('[data-rtbike]');
+    if (bk) { const md = model(); const t = md && unitView(Math.floor(md.cur / 8), md); if (t) Plano.fly(t.s, t.x, t.y); return; }
+    const hit = e.target.closest('[data-rtnode]');
+    if (hit) { const i = +hit.dataset.rtnode, md = model(); if (md) Plano.showCard(cardHtml(i), md.g.pos[i]); return; }
+    const go = e.target.closest('[data-rtgo]');
+    if (go) {
+      const md = model(), it = md && md.m.nodes[+go.dataset.rtgo]; if (!it || it.state === 'locked') return;
+      Plano.closeCard(); L.pending = { kind: 'next', file: it.f, idx: it.idx }; L.phase = 'list'; L.fromHome = true; setView('lessons'); return;
     }
-    const b = e.target.closest('#ruta [data-rt]'); if (!b) return;
-    const M = Plano.cam(), v = Plano.view(); if (!M || !v) return;
-    const cx = v.clientWidth / 2, cy = v.clientHeight / 2, zoomTo = s => { s = Math.max(M.fit, Math.min(M.fit * 4.2, s)); Plano.fly(s, cx - (cx - M.x) * s / M.s, cy - (cy - M.y) * s / M.s); };
-    if (b.dataset.rt === 'in') zoomTo(M.s * 1.5);
-    if (b.dataset.rt === 'out') zoomTo(M.s / 1.5);
-    if (b.dataset.rt === 'mode') {
-      if (M.s < STOPS_S) { goBike(); return; }
-      const md = model(), p = md ? md.g.at(md.g.stops[md.cur]) : [PLANO_W / 2, PLANO_H / 2], s = M.fit * 1.15;
-      Plano.fly(s, v.clientWidth / 2 - p[0] * s, (v.clientHeight + 60) / 2 - p[1] * s);
-    }
+    if (e.target.closest('[data-rtres]')) { Plano.closeCard(); L.pending = { kind: 'resume' }; L.phase = 'list'; L.fromHome = true; setView('lessons'); }
   });
 
   /* Fondo de la lección: el trozo del plano alrededor de su parada */
@@ -229,5 +242,5 @@ const Ruta = (() => {
     h.style.setProperty('--rt-img', `url(${PLANOS[city().map].img})`);
     h.classList.add('rt-bg');
   }
-  return { html, mount, unmount, lessonBg, paint, place, attach, refresh, active: () => !!city() };
+  return { paint, place, attach, refresh, focus, mounted, openOnMap, lessonBg, active, cardHtml };
 })();
