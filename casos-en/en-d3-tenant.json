@@ -2,11 +2,11 @@
  "id": "en-d3-tenant",
  "lang": "en",
  "level": "B1",
- "district": "bethnal-green",
+ "district": "mill-road",
  "role": "detective",
  "title": "The Last Tenant",
- "premise": "Ivy Cole, eighty-one, was the last tenant in Larkin House, Bethnal Green. Everybody else had taken the money and left. On Sunday she was found dead in her armchair: the boiler had filled the flat with gas. It had been checked two days earlier. Her neighbour from across the road doesn’t believe in bad luck.",
- "premiseEs": "Ivy Cole, de ochenta y un años, era la última inquilina de Larkin House, en Bethnal Green. Todos los demás habían aceptado el dinero y se habían ido. El domingo apareció muerta en su sillón: la caldera había llenado el piso de gas. La habían revisado dos días antes. Su vecina de enfrente no cree en la mala suerte.",
+ "premise": "Ivy Cole, eighty-one, was the last tenant in Larkin House, off Mill Road. Everybody else had taken the money and left. On Sunday she was found dead in her armchair: the boiler had filled the flat with gas. It had been checked two days earlier. Her neighbour from across the road doesn’t believe in bad luck.",
+ "premiseEs": "Ivy Cole, de ochenta y un años, era la última inquilina de Larkin House, cerca de Mill Road. Todos los demás habían aceptado el dinero y se habían ido. El domingo apareció muerta en su sillón: la caldera había llenado el piso de gas. La habían revisado dos días antes. Su vecina de enfrente no cree en la mala suerte.",
  "grammarTags": [
   "passive",
   "deduction",
@@ -428,7 +428,7 @@
    "questions": [
     {
      "ask": "When did you last see her?",
-     "answer": "On Friday, with the engineer. I didn’t go near the place at the weekend. I was at my brother’s, in Kent.",
+     "answer": "On Friday, with the engineer. I didn’t go near the place at the weekend. I was at my brother’s, in Norfolk.",
      "clue": "kent"
     },
     {
@@ -475,11 +475,11 @@
    "place": "Quill & Daughter",
    "kind": "document",
    "art": "ld-agency",
-   "intro": "Amara has a friend in the bus company who has a friend in a car park. London works like that.",
-   "introEs": "Amara tiene una amiga en los autobuses que tiene un amigo en un aparcamiento. Londres funciona así.",
+   "intro": "Amara has a friend in the bus company who has a friend in a car park. Cambridge works like that.",
+   "introEs": "Amara tiene una amiga en los autobuses que tiene un amigo en un aparcamiento. Cambridge funciona así.",
    "doc": {
     "type": "Gary Stubbs, message to F. Drake",
-    "text": "I sent the engineer on Friday and everything was fine. I spent the whole weekend at my brother’s in Kent. On Monday morning I was told that Mrs Cole had died. As agreed, the building is now empty."
+    "text": "I sent the engineer on Friday and everything was fine. I spent the whole weekend at my brother’s in Norfolk. On Monday morning I was told that Mrs Cole had died. As agreed, the building is now empty."
    },
    "doc2": {
     "type": "Old Ford Road car park",
@@ -494,10 +494,10 @@
    "gate": {
     "type": "spot",
     "prompt": "¿Qué frase de Stubbs es mentira?",
-    "answer": "I spent the whole weekend at my brother’s in Kent.",
+    "answer": "I spent the whole weekend at my brother’s in Norfolk.",
     "hint": "Mira el sábado por la noche.",
-    "explain": "El sábado a las 21.52 su furgoneta estaba a dos calles de Larkin House. No pasó todo el fin de semana en Kent.",
-    "onFail": "Maggie da unos golpecitos en «SAT»: «Kent’s moved, apparently.»",
+    "explain": "El sábado a las 21.52 su furgoneta estaba a dos calles de Larkin House. No pasó todo el fin de semana en Norfolk.",
+    "onFail": "Maggie da unos golpecitos en «SAT»: «Norfolk’s moved, apparently.»",
     "tags": [
      "comprehension"
     ],
@@ -838,8 +838,8 @@
    "es": "Pete Lamb no ha estado nunca en Larkin House."
   },
   "kent": {
-   "fr": "Stubbs says he was in Kent.",
-   "es": "Stubbs dice que estaba en Kent."
+   "fr": "Stubbs says he was in Norfolk.",
+   "es": "Stubbs dice que estaba en Norfolk."
   },
   "magpie": {
    "fr": "Larkin House belongs to Magpie Holdings.",

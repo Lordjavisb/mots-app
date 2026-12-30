@@ -2,10 +2,10 @@
  "id": "en-c1-dog",
  "lang": "en",
  "level": "A1",
- "district": "borough",
+ "district": "market-hill",
  "role": "periodista",
  "title": "The Wrong Dog",
- "premise": "Primer día en The Borough Lantern, un periódico pequeño con la redacción encima de una tienda de pasteles de carne, junto al mercado de Borough. Dolly Sparks, prestamista y dueña de una galga de carreras, jura que la perra que duerme en su casa no es la suya. Tienes que averiguar si se lo imagina.",
+ "premise": "Primer día en The Cambridge Lantern, un periódico pequeño con la redacción encima de una tienda de pasteles de carne, en Market Hill, la plaza del mercado de Cambridge. Dolly Sparks, prestamista y dueña de una galga de carreras, jura que la perra que duerme en su casa no es la suya. Tienes que averiguar si se lo imagina.",
  "grammarTags": [
   "be",
   "have-got",
@@ -14,7 +14,7 @@
  "start": "s1",
  "helper": "Femi",
  "labels": {
-  "kicker": "The Borough Lantern",
+  "kicker": "The Cambridge Lantern",
   "headline": "Titular",
   "facts": "¿Qué frases entran en la noticia?",
   "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
@@ -314,7 +314,7 @@
     },
     {
      "ask": "Where does Sid walk her?",
-     "answer": "In Borough Market. Every day.",
+     "answer": "In the market. Every day.",
      "clue": "market"
     },
     {
@@ -346,7 +346,7 @@
   },
   {
    "id": "s4",
-   "place": "Borough Market",
+   "place": "Market Hill",
    "kind": "task",
    "art": "ld-market",
    "intro": "Puestos de queso, gritos y olor a cebolla. Sid os ve llegar y esconde la correa detrás de la espalda.",
@@ -366,7 +366,7 @@
   },
   {
    "id": "s4b",
-   "place": "Borough Market",
+   "place": "Market Hill",
    "kind": "dialogue",
    "art": "ld-market",
    "intro": "Sid habla mirando al suelo.",
@@ -530,7 +530,7 @@
    "facts": [
     {
      "id": "f1",
-     "fr": "Duchess is at Pearl’s pie stall, in Borough Market.",
+     "fr": "Duchess is at Pearl’s pie stall, in Market Hill.",
      "verified": true,
      "required": true
     },
@@ -573,8 +573,8 @@
    "es": "La perra lleva el collar rojo de Duchess."
   },
   "market": {
-   "fr": "Sid walks Duchess in Borough Market.",
-   "es": "Sid pasea a Duchess por el mercado de Borough."
+   "fr": "Sid walks Duchess in the market.",
+   "es": "Sid pasea a Duchess por el mercado."
   },
   "sid": {
    "fr": "Sid has got no dog, only the collar.",
@@ -664,7 +664,7 @@
   "notebookPage": {
    "id": "en1",
    "lang": "en",
-   "intro": "Al colgar el abrigo encuentras un posavasos en el bolsillo. No estaba esta mañana. Es de un pub, The Blind Magpie, y Femi lo reconoce: «That pub closed in 1994. My mum still talks about it.» Detrás hay una frase a bolígrafo:",
+   "intro": "Al colgar el abrigo encuentras un posavasos en el bolsillo. No estaba esta mañana. Es de un pub, The Blind Magpie, y Femi lo reconoce: «That pub closed in 1993. My mum still talks about it.» Detrás hay una frase a bolígrafo:",
    "text": "Count the keys, not the doors. — T."
   },
   "unlocks": [

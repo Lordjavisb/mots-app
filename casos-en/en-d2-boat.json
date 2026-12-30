@@ -2,10 +2,10 @@
  "id": "en-d2-boat",
  "lang": "en",
  "level": "A2",
- "district": "greenwich",
+ "district": "midsummer-common",
  "role": "periodista",
  "title": "The Boat That Moved",
- "premise": "Walter Pike vive en una barcaza en Greenwich. Cada miércoles se acuesta junto a un puente azul y cada jueves se despierta delante de una iglesia. Él dice que el río está encantado. En la redacción sospecháis de alguien con las manos más secas.",
+ "premise": "Walter Pike vive en una barcaza amarrada en Midsummer Common, a orillas del Cam. Cada miércoles se acuesta junto a un puente azul y cada jueves se despierta delante de una iglesia. Él dice que el río está encantado. En la redacción sospecháis de alguien con las manos más secas.",
  "grammarTags": [
   "present-perfect",
   "comparison",
@@ -14,7 +14,7 @@
  "start": "s1",
  "helper": "Femi",
  "labels": {
-  "kicker": "The Borough Lantern",
+  "kicker": "The Cambridge Lantern",
   "headline": "Titular",
   "facts": "¿Qué frases entran en la noticia?",
   "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
@@ -296,11 +296,11 @@
    "intro": "Darren mira hacia la litera y aparta la vista enseguida. Algo se han dejado a bordo.",
    "doc": {
     "type": "Label",
-    "text": "CHÂTEAU VALMONT\nReal French Champagne\nServe very cold\nBottled in Barking, East London"
+    "text": "CHÂTEAU VALMONT\nReal French Champagne\nServe very cold\nBottled in Ely, Cambridgeshire"
    },
    "highlights": [
     {
-     "text": "Bottled in Barking, East London",
+     "text": "Bottled in Ely, Cambridgeshire",
      "clue": "barking"
     }
    ],
@@ -308,14 +308,14 @@
     "type": "choice",
     "prompt": "What is wrong with the label?",
     "options": [
-     "Real champagne doesn’t come from Barking",
+     "Real champagne doesn’t come from Ely",
      "You can’t drink champagne cold",
      "The bottles are too expensive"
     ],
-    "answer": "Real champagne doesn’t come from Barking",
+    "answer": "Real champagne doesn’t come from Ely",
     "hint": "El champán solo puede venir de una región.",
-    "explain": "Bottled in Barking: embotellado en un barrio del este de Londres. Es champán falso, y viajaba de noche en la barcaza de Walter.",
-    "onFail": "Femi prueba un sorbo, pone cara de lunes y lo escupe al Támesis.",
+    "explain": "Bottled in Ely: embotellado en un pueblo río abajo, a un paso de Cambridge. Es champán falso, y viajaba de noche en la barcaza de Walter.",
+    "onFail": "Femi prueba un sorbo, pone cara de lunes y lo escupe al Cam.",
     "tags": [
      "comprehension"
     ],
@@ -580,14 +580,14 @@
    "es": "A Darren le pagaban doscientas libras por noche."
   },
   "barking": {
-   "fr": "The champagne comes from Barking.",
-   "es": "El champán viene de Barking."
+   "fr": "The champagne comes from Ely.",
+   "es": "El champán viene de Ely."
   }
  },
  "ending": {
-  "base": "La policía llega por fin a la esclusa, tres semanas tarde. El almacén de Barking está vacío y recién fregado. Walter cambia de amarre: ahora duerme pegado a la caseta de June, que apunta la hora a la que apaga la luz.",
+  "base": "La policía llega por fin a la esclusa, tres semanas tarde. El almacén de Ely está vacío y recién fregado. Walter cambia de amarre: ahora duerme pegado a la caseta de June, que apunta la hora a la que apaga la luz.",
   "discreet": "Darren friega la cubierta todos los domingos, sin cobrar. Walter prepara el té.",
-  "indiscreet": "Darren lee su nombre en el periódico y se marcha de Londres. Walter deja la gorra en tu mesa y no vuelve a por ella.",
+  "indiscreet": "Darren lee su nombre en el periódico y se marcha de Cambridge. Walter deja la gorra en tu mesa y no vuelve a por ella.",
   "rumour": "Walter recibe la visita de tres inspectores y un perro. El Lantern se disculpa en la página dos.",
   "ifClue": {
    "smallprint": "Priya guarda el nombre en un cajón: «Small Print. I’ve heard that before. He never signs anything.»"

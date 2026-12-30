@@ -2,7 +2,7 @@
  "id": "en-d5-confession",
  "lang": "en",
  "level": "C1",
- "district": "fleet-street",
+ "district": "the-backs",
  "role": "detective",
  "title": "A Fair Copy",
  "premise": "In 1995 Teddy Marsh, landlord of the Blind Magpie, was sent to prison for a gold robbery in which a night watchman died. He had signed a confession. He withdrew it the next day, and went on withdrawing it until he died in his cell. Dr Harriet Owen, a forensic linguist, had been asked by his daughter to look at that confession again. On Monday evening she fell from the gallery of the archive where it is kept. She had, it appears, found something in the grammar.",
@@ -184,8 +184,8 @@
    "intro": "The file is thinner than its reputation. The confession has been typed on four sheets, held together by a rusty staple which has left no rust on the paper.",
    "introEs": "El expediente abulta menos que su fama. La confesión está mecanografiada en cuatro hojas, unidas por una grapa oxidada que no ha dejado óxido en el papel.",
    "doc": {
-    "type": "Statement of Edward Marsh, 5 November 1994",
-    "text": "I then proceeded to the warehouse in the said vehicle. I then observed the watchman, who was unknown to me. I did not intend that he be harmed. I then returned to my place of business, the Blind Magpie, telephone 020 7946 0188, where I concealed the gold beneath the cellar floor."
+    "type": "Statement of Edward Marsh, 5 November 1993",
+    "text": "I then proceeded to the warehouse in the said vehicle. I then observed the watchman, who was unknown to me. I did not intend that he be harmed. I then returned to my place of business, the Blind Magpie, telephone 01223 019 946, where I concealed the gold beneath the cellar floor."
    },
    "highlights": [
     {
@@ -193,7 +193,7 @@
      "clue": "register-police"
     },
     {
-     "text": "telephone 020 7946 0188",
+     "text": "telephone 01223 019 946",
      "clue": "number"
     },
     {
@@ -326,12 +326,12 @@
    "intro": "Maggie dials the number in the confession. A recorded voice regrets that it has not been recognised.",
    "introEs": "Maggie marca el número de la confesión. Una voz grabada lamenta que no exista.",
    "doc": {
-    "type": "London dialling codes: a short history",
-    "text": "Until May 1990: 01\nFrom May 1990: 071 (inner London) and 081 (outer London)\nFrom April 1995: 0171 and 0181\nFrom April 2000: 020, followed by eight digits. The new numbers had been introduced alongside the old ones in June 1999."
+    "type": "Cambridge dialling codes: a short history",
+    "text": "Until July 1994: 0223\nFrom 1 August 1994: 01223, alongside the old code\nFrom 16 April 1995: 01223 only"
    },
    "highlights": [
     {
-     "text": "From April 2000: 020, followed by eight digits.",
+     "text": "From 1 August 1994: 01223, alongside the old code",
      "clue": "code"
     }
    ],
@@ -339,14 +339,14 @@
     "type": "choice",
     "prompt": "Why did Dr Owen shout about the telephone number?",
     "options": [
-     "A statement dated 1994 contains a code which did not exist until 1999",
+     "A statement dated 1993 contains a code which did not exist until 1994",
      "The number belonged to the police and not to the pub",
      "Teddy Marsh had forgotten his own telephone number"
     ],
-    "answer": "A statement dated 1994 contains a code which did not exist until 1999",
-    "hint": "La declaración lleva fecha de noviembre de 1994.",
-    "explain": "En 1994, un pub del centro de Londres tenía el prefijo 071. El 020 no existió hasta 1999. El papel no pudo escribirse en 1994: es la «fair copy» de 2001.",
-    "onFail": "Maggie escribe 071 en la mano izquierda y 020 en la derecha, y te las enseña por orden.",
+    "answer": "A statement dated 1993 contains a code which did not exist until 1994",
+    "hint": "La declaración lleva fecha de noviembre de 1993.",
+    "explain": "En 1993, un pub de Cambridge tenía el prefijo 0223. El 01223 no empezó a funcionar hasta agosto de 1994. El papel no pudo escribirse en 1993: es la «fair copy» de 2001.",
+    "onFail": "Maggie escribe 0223 en la mano izquierda y 01223 en la derecha, y te las enseña por orden.",
     "tags": [
      "deduction"
     ],
@@ -403,7 +403,7 @@
       "options": [
        "On Monday evening",
        "In March 2001",
-       "In November 1994"
+       "In November 1993"
       ],
       "answer": "In March 2001"
      },
@@ -492,14 +492,14 @@
    ],
    "gate": {
     "type": "ask",
-    "prompt": "Pregúntale cómo pudo Teddy dar en 1994 un teléfono que no existía hasta 1999.",
+    "prompt": "Pregúntale cómo pudo Teddy dar en 1993 un teléfono que no existía hasta 1994.",
     "tiles": [
      "How",
      "could",
      "Teddy",
      "give",
      "in",
-     "1994",
+     "1993",
      "a",
      "number",
      "which",
@@ -507,25 +507,25 @@
      "not",
      "exist",
      "until",
-     "1999",
+     "1994",
      "?",
      "Why",
      "when"
     ],
-    "answer": "How could Teddy give in 1994 a number which did not exist until 1999?",
+    "answer": "How could Teddy give in 1993 a number which did not exist until 1994?",
     "reply": {
      "who": "lisle",
      "fr": "...He couldn’t. Of course he couldn’t. I typed it myself, from the old one, line by line; the officer had written «ring the pub to confirm», and I thought: how helpful, I’ll put in the number. I looked it up. One wants a document to be complete. For twenty years I have waited for somebody to read it properly, and when she did, I’m ashamed to say, my first feeling was relief."
     },
     "wrong": [
      {
-      "match": "Why could Teddy give in 1994 a number which did not exist until 1999?",
+      "match": "Why could Teddy give in 1993 a number which did not exist until 1994?",
       "fr": "Why? An inspired guess, conceivably."
      }
     ],
     "confused": "Sorry? I don’t understand the question.",
     "accept": [
-     "How could Teddy in 1994 give a number which did not exist until 1999?"
+     "How could Teddy in 1993 give a number which did not exist until 1994?"
     ],
     "hint": "Lo imposible se pregunta con «How could…».",
     "explain": "«How could…?» formula la contradicción completa. Which did not exist: relativa especificativa, sin coma.",
@@ -669,8 +669,8 @@
        {
         "v": "Read",
         "es": "Leer",
-        "fr": "The card beside it still gives the archive’s number as 071. Nobody here notices what has gone out of date.",
-        "tr": "La tarjeta de al lado aún da el número del archivo con el prefijo 071. Aquí nadie repara en lo que ha caducado."
+        "fr": "The card beside it still gives the archive’s number as 0223. Nobody here notices what has gone out of date.",
+        "tr": "La tarjeta de al lado aún da el número del archivo con el prefijo 0223. Aquí nadie repara en lo que ha caducado."
        }
       ]
      }
@@ -687,10 +687,10 @@
    "gate": {
     "type": "order",
     "prompt": "Ordena la entradilla del informe.",
-    "answer": "The statement attributed to Edward Marsh cannot have been written before June 1999, inasmuch as it contains a dialling code which had not yet been introduced. Nor does its phraseology resemble that of its supposed author. It follows that the conviction rests upon a document whose original has never been produced.",
+    "answer": "The statement attributed to Edward Marsh cannot have been written before August 1994, inasmuch as it contains a dialling code which had not yet been introduced. Nor does its phraseology resemble that of its supposed author. It follows that the conviction rests upon a document whose original has never been produced.",
     "tiles": [
      "The statement attributed to Edward Marsh",
-     "cannot have been written before June 1999,",
+     "cannot have been written before August 1994,",
      "inasmuch as it contains a dialling code which had not yet been introduced.",
      "Nor does its phraseology resemble that of its supposed author.",
      "It follows that the conviction rests upon a document",
@@ -724,15 +724,15 @@
        "code",
        "telephone",
        "number",
-       "020",
+       "01223",
        "phone"
       ]
      },
      {
       "es": "por qué no encaja con la fecha",
       "any": [
+       "1993",
        "1994",
-       "1999",
        "did not exist",
        "introduced",
        "2001",
@@ -759,7 +759,7 @@
       ]
      }
     ],
-    "answer": "The confession is dated 1994, yet it contains a telephone code which was not introduced until 1999. Lisle, who made the copy, claimed to have left at six; the door log and a thread from his glove place him on the gallery.",
+    "answer": "The confession is dated 1993, yet it contains a telephone code which was not introduced until 1994. Lisle, who made the copy, claimed to have left at six; the door log and a thread from his glove place him on the gallery.",
     "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
     "tags": [
      "writing"
@@ -790,7 +790,7 @@
    "facts": [
     {
      "id": "f1",
-     "fr": "The statement dated 1994 contains a dialling code introduced in 1999.",
+     "fr": "The statement dated 1993 contains a dialling code introduced in 1994.",
      "verified": true,
      "required": true
     },
@@ -833,8 +833,8 @@
    "es": "Gritó: «It’s the telephone number!»"
   },
   "number": {
-   "fr": "The confession gives a telephone number: 020 7946 0188.",
-   "es": "La confesión da un teléfono: 020 7946 0188."
+   "fr": "The confession gives a telephone number: 01223 019 946.",
+   "es": "La confesión da un teléfono: 01223 019 946."
   },
   "subjunctive": {
    "fr": "The text uses a formal subjunctive.",
@@ -849,8 +849,8 @@
    "es": "Lisle salió del edificio a las 19.12."
   },
   "code": {
-   "fr": "The 020 code didn’t exist in 1994.",
-   "es": "El prefijo 020 no existía en 1994."
+   "fr": "The 01223 code didn’t exist in 1993.",
+   "es": "El prefijo 01223 no existía en 1993."
   },
   "thread": {
    "fr": "A cotton thread was caught on the railing.",

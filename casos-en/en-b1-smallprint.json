@@ -2,11 +2,11 @@
  "id": "en-b1-smallprint",
  "lang": "en",
  "level": "B1",
- "district": "battersea",
+ "district": "riverside",
  "role": "detective",
  "title": "Small Print",
- "premise": "Nigel Pratt, the accountant with the big pen, has had enough. On Friday he rang Maggie: he would tell the police who owned Magpie Holdings, on Monday at nine. On Sunday morning he was found dead in his flat at the old power station, with the door locked from the inside and a signed letter on the table. The police are calling it suicide.",
- "premiseEs": "Nigel Pratt, el contable de la pluma grande, no aguanta más. El viernes llamó a Maggie: el lunes a las nueve contaría a la policía quién era el dueño de Magpie Holdings. El domingo por la mañana lo encontraron muerto en su piso de la antigua central eléctrica, con la puerta cerrada por dentro y una carta firmada en la mesa. La policía habla de suicidio.",
+ "premise": "Nigel Pratt, the accountant with the big pen, has had enough. On Friday he rang Maggie: he would tell the police who owned Magpie Holdings, on Monday at nine. On Sunday morning he was found dead in his flat by the river, at the top of the tallest block in Cambridge, with the door locked from the inside and a signed letter on the table. The police are calling it suicide.",
+ "premiseEs": "Nigel Pratt, el contable de la pluma grande, no aguanta más. El viernes llamó a Maggie: el lunes a las nueve contaría a la policía quién era el dueño de Magpie Holdings. El domingo por la mañana lo encontraron muerto en su piso junto al río, en lo más alto del bloque más alto de Cambridge, con la puerta cerrada por dentro y una carta firmada en la mesa. La policía habla de suicidio.",
  "grammarTags": [
   "deduction",
   "reported-speech",
@@ -90,7 +90,7 @@
    "voicemail": {
     "who": "pratt",
     "time": "Friday, 6.20 pm",
-    "fr": "Miss Quill, it’s Nigel Pratt. I can’t sleep. That man in the canal couldn’t read, and I could, and I never told him. I’ve decided to talk. Monday, nine o’clock. I’ve booked a table for lunch afterwards, for two, to celebrate. If anything happens to me, look at the signature. I always tell people to look at the signature.",
+    "fr": "Miss Quill, it’s Nigel Pratt. I can’t sleep. That man in the river couldn’t read, and I could, and I never told him. I’ve decided to talk. Monday, nine o’clock. I’ve booked a table for lunch afterwards, for two, to celebrate. If anything happens to me, look at the signature. I always tell people to look at the signature.",
     "label": "Voicemail · 1 new message"
    },
    "gate": {
@@ -115,11 +115,11 @@
   },
   {
    "id": "s2",
-   "place": "Pratt’s flat, Battersea",
+   "place": "Pratt’s flat, Riverside",
    "kind": "dialogue",
    "art": "ld-riverside-flat-v",
-   "intro": "Eleventh floor. The four white chimneys look as if you could touch them. One armchair, one glass, one letter.",
-   "introEs": "Undécimo piso. Las cuatro chimeneas blancas parecen al alcance de la mano. Un sillón, un vaso, una carta.",
+   "intro": "Eleventh floor. On a clear day you can see half the county. This is not a clear day. One armchair, one glass, one letter.",
+   "introEs": "Undécimo piso. En un día claro se ve medio condado. Hoy no es un día claro. Un sillón, un vaso, una carta.",
    "lines": [
     {
      "who": "sunil",
@@ -316,7 +316,7 @@
   },
   {
    "id": "s3",
-   "place": "Pratt’s flat, Battersea",
+   "place": "Pratt’s flat, Riverside",
    "kind": "document",
    "art": "ld-riverside-flat",
    "intro": "The letter is typed. The signature at the bottom is large, blue and beautiful.",
@@ -350,7 +350,7 @@
   },
   {
    "id": "s4",
-   "place": "A café in Clapham",
+   "place": "A café on Hills Road",
    "kind": "task",
    "art": "ld-cafe",
    "intro": "Celia Pratt was married to Nigel for sixteen years. She takes four sugars and no nonsense.",
@@ -508,11 +508,11 @@
    "introEs": "Nora Abbott ha traído algo en una bolsita de papel: las hojas de la máquina de su padre.",
    "doc": {
     "type": "Cutting machine, Wednesday",
-    "text": "Keys 1 to 40: Larkin House, master\nKey 41: Battersea, tower 2, flat 11C\nOrdered by: F.D.\nNote: she says she has lost hers. Ask for proof!"
+    "text": "Keys 1 to 40: Larkin House, master\nKey 41: Riverside, block 2, flat 11C\nOrdered by: F.D.\nNote: she says she has lost hers. Ask for proof!"
    },
    "highlights": [
     {
-     "text": "Key 41: Battersea, tower 2, flat 11C",
+     "text": "Key 41: Riverside, block 2, flat 11C",
      "clue": "key41"
     },
     {
@@ -529,7 +529,7 @@
      "Fiona Drake’s office"
     ],
     "answer": "Nigel Pratt’s flat",
-    "hint": "Tower 2, flat 11C, undécimo piso.",
+    "hint": "Block 2, flat 11C, undécimo piso.",
     "explain": "La llave 41 abría el piso de Pratt. Sunil creía que solo había una; Len Abbott cortó otra, y la encargó F. D.",
     "onFail": "Maggie saca el primer posavasos y te lo pone delante: «Count the keys, not the doors.»",
     "tags": [
@@ -634,11 +634,11 @@
   },
   {
    "id": "s9",
-   "place": "Battersea, by the river",
+   "place": "Riverside, by the lock",
    "kind": "dialogue",
-   "art": "ld-riverside",
-   "intro": "The river is high. Fiona Drake is waiting for a boat, with one small suitcase and very good shoes.",
-   "introEs": "El río baja crecido. Fiona Drake espera un barco con una maleta pequeña y muy buenos zapatos.",
+   "art": "ld-river-lock",
+   "intro": "The river is high. Fiona Drake is waiting for a boat, with one small suitcase and very good shoes. It is not a fast river.",
+   "introEs": "El río baja crecido. Fiona Drake espera un barco con una maleta pequeña y muy buenos zapatos. No es un río rápido.",
    "lines": [
     {
      "who": "drake",
@@ -994,15 +994,6 @@
    "manga"
   ],
   [
-   "chimney",
-   "chimenea"
-  ],
-  [
-   "chimneys",
-   "chimeneas",
-   "chimney"
-  ],
-  [
    "landlord",
    "casero, dueño de un pub"
   ],
@@ -1032,6 +1023,14 @@
    "named",
    "dicho el nombre de",
    "name"
+  ],
+  [
+   "county",
+   "condado"
+  ],
+  [
+   "block",
+   "bloque de pisos"
   ]
  ]
 }

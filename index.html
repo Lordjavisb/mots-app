@@ -1350,7 +1350,7 @@ html.rt-bg body{background:transparent}
 <dialog id="about" class="about" aria-labelledby="aboutTitle">
   <img class="ab-logo" src="marca.svg" alt="" width="56" height="56">
   <h2 id="aboutTitle" tabindex="-1" autofocus>Aprende un idioma resolviendo casos</h2>
-  <p class="ab-lead">En Mots tienes un despacho en otra ciudad: Lyon si aprendes francés, Ammán si aprendes árabe, Lisboa si aprendes portugués y Londres si aprendes inglés. Te formas con lecciones cortas y usas lo aprendido para investigar los casos de sus barrios.</p>
+  <p class="ab-lead">En Mots tienes un despacho en otra ciudad: Lyon si aprendes francés, Ammán si aprendes árabe, Lisboa si aprendes portugués y Cambridge si aprendes inglés. Te formas con lecciones cortas y usas lo aprendido para investigar los casos de sus barrios.</p>
   <h3 class="ab-h">Cómo funciona</h3>
   <ol class="ab-steps">
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Elige un idioma</b><p>Cada uno tiene su ciudad y su despacho. Puedes llevar varios a la vez.</p></div></li>
@@ -2154,7 +2154,7 @@ const LANG_UI = {
   },
   en: {
     name: 'English', glyph: 'W', rtl: false,
-    btn: { cont: 'Continue', next: 'Continue', finish: 'Finish', check: 'Check', start: 'Start', resume: 'Resume', caseCont: 'Back to the case', caseStart: 'Open the case', replay: 'Play again', plan: 'See the map', repeat: 'Try again', map: 'Open the route', result: 'See your score' }, roles: { periodista: 'Reporter', detective: 'Detective' }, cases: 'casos-en/index.json', city: 'Londres', desk: 'Your desk', tint: '#F3E8EA', agency: 'Quill & Daughter', paper: 'The Borough Lantern', orgs: { periodista: 'The Borough Lantern', detective: 'Quill & Daughter' },
+    btn: { cont: 'Continue', next: 'Continue', finish: 'Finish', check: 'Check', start: 'Start', resume: 'Resume', caseCont: 'Back to the case', caseStart: 'Open the case', replay: 'Play again', plan: 'See the map', repeat: 'Try again', map: 'Open the route', result: 'See your score' }, roles: { periodista: 'Reporter', detective: 'Detective' }, cases: 'casos-en/index.json', city: 'Cambridge', desk: 'Your desk', tint: '#F3E8EA', agency: 'Quill & Daughter', paper: 'The Borough Lantern', orgs: { periodista: 'The Borough Lantern', detective: 'Quill & Daughter' },
     doors: { inv: 'The case', study: 'Training', games: 'Vocabulary' },
     inv: { case: 'Case', carnet: 'Notebook', registre: 'Files', plan: 'Map' },
     study: { lessons: 'Route', theory: 'Grammar', review: 'Review', search: 'Words', practice: 'Practice', games: 'Vocabulary', teoria: 'Grammar' },
@@ -5304,8 +5304,8 @@ const ART_EXT = Object.fromEntries('agence antiquaire arriere-boutique arriere-b
 const LX_ART = ['lx-retrato', 'lx-oficina-rute', 'lx-cabina', 'lx-escritorio-avelar', 'lx-lar-quarto', 'lx-fundacao-gabinete', 'lx-atelier', 'lx-doca', 'lx-salao-leilao', 'lx-fundacao', 'lx-redacao', 'lx-redacao-noite', 'lx-alfama-largo', 'lx-cafe', 'lx-oficina-azulejos', 'lx-eletrico-rua', 'lx-pastelaria', 'lx-fado-corredor', 'lx-belem-jardim', 'lx-fado-cozinha', 'lx-mouraria-beco', 'lx-noiva-carta', 'lx-casa-madalena', 'lx-sala-helena', 'lx-agencia', 'lx-pensao', 'lx-leiloeira', 'lx-cais', 'lx-livraria', 'lx-noite', 'lx-hotel-bar', 'lx-sala-gloria', 'lx-banco', 'lx-palacete-escada', 'lx-notario', 'lx-gabinete', 'lx-oriente', 'lx-cemiterio', 'lx-alfama-painel', 'lx-fado', 'lx-cacilheiro', 'lx-armazem', 'lx-arquivo', 'lx-eletrico', 'lx-feira', 'lx-hotel-quarto', 'lx-apartamento', 'lx-palacete'];
 LX_ART.forEach(a => { ART_EXT[a] = 'webp'; });
 /* Inglés (ld-*): igual que en portugués. Al subir art/ld-x.webp, se añade su nombre aquí y a sw.js */
-const LD_ART = ['ld-newsroom', 'ld-pawnshop', 'ld-market', 'ld-stairwell', 'ld-pie-stall', 'ld-card-room', 'ld-street', 'ld-agency', 'ld-locksmith', 'ld-houseboat', 'ld-pub', 'ld-gym', 'ld-estate-agency', 'ld-canal', 'ld-caravan', 'ld-night', 'ld-accountant', 'ld-library', 'ld-ivy-flat', 'ld-river-lock', 'ld-riverside', 'ld-cafe', 'ld-riverside-flat', 'ld-laundrette', 'ld-archive-office', 'ld-archive', 'ld-station', 'ld-archive-v', 'ld-laundrette-v', 'ld-riverside-flat-v', 'ld-caravan-v', 'ld-ivy-flat-v', 'ld-locksmith-v', 'ld-houseboat-v', 'ld-gym-v', 'ld-card-room-v', 'ld-pawnshop-v'];
-LD_ART.forEach(a => { ART_EXT[a] = 'webp'; }); ART_EXT['ld-locksmith'] = '2.webp';
+const LD_ART = ['ld-newsroom', 'ld-pawnshop', 'ld-market', 'ld-stairwell', 'ld-pie-stall', 'ld-card-room', 'ld-street', 'ld-agency', 'ld-locksmith', 'ld-houseboat', 'ld-pub', 'ld-gym', 'ld-estate-agency', 'ld-canal', 'ld-caravan', 'ld-night', 'ld-accountant', 'ld-library', 'ld-ivy-flat', 'ld-river-lock', 'ld-cafe', 'ld-riverside-flat', 'ld-laundrette', 'ld-archive-office', 'ld-archive', 'ld-station', 'ld-archive-v', 'ld-laundrette-v', 'ld-riverside-flat-v', 'ld-caravan-v', 'ld-ivy-flat-v', 'ld-locksmith-v', 'ld-houseboat-v', 'ld-gym-v', 'ld-card-room-v', 'ld-pawnshop-v'];
+LD_ART.forEach(a => { ART_EXT[a] = 'webp'; }); ['ld-locksmith', 'ld-riverside-flat', 'ld-riverside-flat-v'].forEach(a => { ART_EXT[a] = '2.webp'; });
 /* Ilustraciones encargadas que aún no existen: la escena se pinta sin imagen y sin pedir el archivo */
 const ART_PENDING = new Set([]);
 const artReady = a => !!a && !(ART_PENDING.has(a) && !ART_EXT[a]) && (!/^(?:lx|ld)-/.test(a) || !!ART_EXT[a]);

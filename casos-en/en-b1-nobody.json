@@ -2,11 +2,11 @@
  "id": "en-b1-nobody",
  "lang": "en",
  "level": "B1",
- "district": "camden",
+ "district": "chesterton",
  "role": "detective",
  "title": "The Man Who Owned Nothing",
- "premise": "A body has been pulled out of the canal in Camden. The dead man, Desmond Fry, slept in an old caravan behind the lock and owned two shirts. On paper, he was the director of 212 companies. One of them is called Magpie Holdings. The coroner says he drank too much and fell in. His friends say he hadn’t had a drink for three years.",
- "premiseEs": "Han sacado un cadáver del canal de Camden. El muerto, Desmond Fry, dormía en una caravana vieja detrás de la esclusa y tenía dos camisas. Sobre el papel, era director de 212 empresas. Una de ellas se llama Magpie Holdings. El juez de instrucción dice que bebió demasiado y se cayó. Sus amigos dicen que llevaba tres años sin beber.",
+ "premise": "A body has been pulled out of the river at Jesus Lock. The dead man, Desmond Fry, slept in an old caravan behind it and owned two shirts. On paper, he was the director of 212 companies. One of them is called Magpie Holdings. The coroner says he drank too much and fell in. His friends say he hadn’t had a drink for three years.",
+ "premiseEs": "Han sacado un cadáver del río en Jesus Lock, la esclusa de Cambridge. El muerto, Desmond Fry, dormía en una caravana vieja junto a la esclusa y tenía dos camisas. Sobre el papel, era director de 212 empresas. Una de ellas se llama Magpie Holdings. El juez de instrucción dice que bebió demasiado y se cayó. Sus amigos dicen que llevaba tres años sin beber.",
  "grammarTags": [
   "conditional",
   "relatives",
@@ -68,7 +68,7 @@
  "scenes": [
   {
    "id": "s1",
-   "place": "Camden Lock",
+   "place": "Jesus Lock",
    "kind": "dialogue",
    "art": "ld-canal",
    "intro": "Thursday, 7 am. Mist on the water. Kev has put a candle in a coffee cup next to the caravan.",
@@ -81,7 +81,7 @@
    "lines": [
     {
      "who": "kev",
-     "fr": "Des was the poorest rich man in London. That’s what we called him."
+     "fr": "Des was the poorest rich man in Cambridge. That’s what we called him."
     },
     {
      "who": "kev",
@@ -284,8 +284,8 @@
        {
         "v": "Look",
         "es": "Mirar",
-        "fr": "The canal is just outside. He could have parked anywhere else, but nobody would let him.",
-        "tr": "El canal está justo al lado. Podría haber aparcado en otro sitio, pero nadie se lo permitía."
+        "fr": "The river is just outside. He could have parked anywhere else, but nobody would let him.",
+        "tr": "El río está justo al lado. Podría haber aparcado en otro sitio, pero nadie se lo permitía."
        }
       ]
      },
@@ -320,7 +320,7 @@
    "introEs": "Los registros de empresas son públicos. Maggie ha impreso una página de 212.",
    "doc": {
     "type": "Company record",
-    "text": "MAGPIE HOLDINGS LIMITED\nDirector: Desmond Fry\nAddress: 14 Camden Road, Flat 9\nAccountant: Nigel Pratt\nDirector’s signature witnessed by: T. Moss\nProperties owned: 113"
+    "text": "MAGPIE HOLDINGS LIMITED\nDirector: Desmond Fry\nAddress: 14 Chesterton Road, Flat 9\nAccountant: Nigel Pratt\nDirector’s signature witnessed by: T. Moss\nProperties owned: 113"
    },
    "highlights": [
     {
@@ -341,7 +341,7 @@
     "prompt": "What did a man with two shirts own, on paper?",
     "options": [
      "A company which owned 113 properties",
-     "A flat in Camden Road",
+     "A flat in Chesterton Road",
      "The accountant’s office"
     ],
     "answer": "A company which owned 113 properties",
@@ -356,7 +356,7 @@
   },
   {
    "id": "s4",
-   "place": "Camden Library",
+   "place": "Chesterton Library",
    "kind": "dialogue",
    "art": "ld-library",
    "intro": "Tilly Moss has a yellow cardigan and a voice for reading to children. She has been crying, or cutting onions.",
@@ -549,8 +549,8 @@
    "introEs": "La pizarra todavía huele a galletas.",
    "chapter": {
     "title": "Day 3 · Saturday",
-    "text": "The kindest face in Camden.",
-    "textEs": "La cara más amable de Camden."
+    "text": "The kindest face in Chesterton.",
+    "textEs": "La cara más amable de Chesterton."
    },
    "gate": {
     "type": "board",
@@ -595,7 +595,7 @@
     ],
     "hint": "Pratt tiene doscientos testigos. ¿Quién llevaba una chaqueta amarilla?",
     "explain": "Tilly cobraba cien libras por cada firma que decía haber presenciado. La lista del lunes la llevaba a la cárcel. Lo acompañó a casa por el lado del agua.",
-    "onFail": "Maggie dibuja el canal y pone una cruz en el lado equivocado.",
+    "onFail": "Maggie dibuja el río y pone una cruz en el lado equivocado.",
     "tags": [
      "deduction"
     ],
@@ -636,7 +636,7 @@
   },
   {
    "id": "s9",
-   "place": "Camden Library",
+   "place": "Chesterton Library",
    "kind": "dialogue",
    "art": "ld-library",
    "intro": "Story time has finished. Tilly is putting small chairs on small tables.",
@@ -737,6 +737,7 @@
       "es": "qué hizo",
       "any": [
        "push",
+       "river",
        "canal",
        "water",
        "killed",
@@ -763,7 +764,7 @@
       ]
      }
     ],
-    "answer": "If Desmond had gone to the tax office, the list would have led to Tilly’s signatures. She was afraid of prison, so she pushed him into the canal.",
+    "answer": "If Desmond had gone to the tax office, the list would have led to Tilly’s signatures. She was afraid of prison, so she pushed him into the river.",
     "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
     "tags": [
      "writing"
@@ -812,7 +813,7 @@
     },
     {
      "id": "f4",
-     "fr": "Nigel Pratt pushed Desmond into the canal.",
+     "fr": "Nigel Pratt pushed Desmond into the river.",
      "verified": false
     },
     {
@@ -902,8 +903,8 @@
  "rewards": {
   "vocab": [
    [
-    "a canal",
-    "un canal"
+    "a lock",
+    "una esclusa"
    ],
    [
     "to own",

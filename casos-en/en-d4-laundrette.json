@@ -2,11 +2,11 @@
  "id": "en-d4-laundrette",
  "lang": "en",
  "level": "B2",
- "district": "soho",
+ "district": "regent-street",
  "role": "detective",
  "title": "Service Wash",
- "premise": "Bubbles is a laundrette in Soho with ten machines, three customers and takings of ninety thousand pounds a month. Its manager, Gloria Finn, was found on Thursday with her hand on machine number seven. The coroner is calling it an electrical fault. Gloria’s sister, who hasn’t spoken to her for six years, is calling it something else.",
- "premiseEs": "Bubbles es una lavandería del Soho con diez máquinas, tres clientes y una recaudación de noventa mil libras al mes. A su encargada, Gloria Finn, la encontraron el jueves con la mano sobre la máquina número siete. El juez de instrucción habla de un fallo eléctrico. La hermana de Gloria, que llevaba seis años sin hablarle, habla de otra cosa.",
+ "premise": "Bubbles is a laundrette in Regent Street with ten machines, three customers and takings of ninety thousand pounds a month. Its manager, Gloria Finn, was found on Thursday with her hand on machine number seven. The coroner is calling it an electrical fault. Gloria’s sister, who hasn’t spoken to her for six years, is calling it something else.",
+ "premiseEs": "Bubbles es una lavandería de Regent Street con diez máquinas, tres clientes y una recaudación de noventa mil libras al mes. A su encargada, Gloria Finn, la encontraron el jueves con la mano sobre la máquina número siete. El juez de instrucción habla de un fallo eléctrico. La hermana de Gloria, que llevaba seis años sin hablarle, habla de otra cosa.",
  "grammarTags": [
   "conditional",
   "deduction",
@@ -126,11 +126,11 @@
   },
   {
    "id": "s2",
-   "place": "Bubbles, Old Compton Street",
+   "place": "Bubbles, Regent Street",
    "kind": "dialogue",
    "art": "ld-laundrette-v",
-   "intro": "Ten machines, all of them spotless. The floor is dry. It’s the only laundrette in London that doesn’t smell of soap.",
-   "introEs": "Diez lavadoras, todas impecables. El suelo está seco. Es la única lavandería de Londres que no huele a jabón.",
+   "intro": "Ten machines, all of them spotless. The floor is dry. It’s the only laundrette in Cambridge that doesn’t smell of soap.",
+   "introEs": "Diez lavadoras, todas impecables. El suelo está seco. Es la única lavandería de Cambridge que no huele a jabón.",
    "lines": [
     {
      "who": "terry",
@@ -390,7 +390,7 @@
     "answer": "Who was giving you the bag every Monday?",
     "reply": {
      "who": "eddie",
-     "fr": "I never met him, on my life! It’d be waiting in a locker at Charing Cross. I’d drop it off at Gloria’s, she’d put it through the till, and the meter bloke took the paperwork away. I thought he was reading the meter. He never once looked at it."
+     "fr": "I never met him, on my life! It’d be waiting in a locker at the station. I’d drop it off at Gloria’s, she’d put it through the till, and the meter bloke took the paperwork away. I thought he was reading the meter. He never once looked at it."
     },
     "wrong": [
      {
@@ -414,8 +414,8 @@
    "place": "Quill & Daughter",
    "kind": "document",
    "art": "ld-agency",
-   "intro": "The water company doesn’t employ anyone called Speight. It hasn’t sent anyone to Old Compton Street since 2016: the meters there are read by satellite. Terry has sent a photograph of the wall beside the meter.",
-   "introEs": "En la compañía del agua no trabaja ningún Speight. No mandan a nadie a Old Compton Street desde 2016: esos contadores se leen por satélite. Terry ha mandado una foto de la pared del contador.",
+   "intro": "The water company doesn’t employ anyone called Speight. It hasn’t sent anyone to Regent Street since 2016: the meters there are read by satellite. Terry has sent a photograph of the wall beside the meter.",
+   "introEs": "En la compañía del agua no trabaja ningún Speight. No mandan a nadie a Regent Street desde 2016: esos contadores se leen por satélite. Terry ha mandado una foto de la pared del contador.",
    "chapter": {
     "title": "Day 2 · Saturday",
     "text": "Numbers don’t blink.",
@@ -423,7 +423,7 @@
    },
    "doc": {
     "type": "Colin Speight, statement to the police",
-    "text": "I called at Bubbles on Tuesday morning, as I do every month. I read the meter, which stood at 0481, and I wished Miss Finn a good day. I wasn’t in Soho again that week. I was deeply sorry to hear of the accident."
+    "text": "I called at Bubbles on Tuesday morning, as I do every month. I read the meter, which stood at 0481, and I wished Miss Finn a good day. I wasn’t in Cambridge again that week. I was deeply sorry to hear of the accident."
    },
    "doc2": {
     "type": "The wall beside the meter, in Gloria’s chalk, 9 am and 9 pm",
@@ -438,7 +438,7 @@
    "gate": {
     "type": "spot",
     "prompt": "¿Qué frase de Speight desmienten los números de Gloria?",
-    "answer": "I wasn’t in Soho again that week.",
+    "answer": "I wasn’t in Cambridge again that week.",
     "hint": "¿Cuándo llegó el contador a 0481?",
     "explain": "El martes el contador iba por 0474. La cifra que dio Speight, 0481, solo pudo verse el miércoles por la noche: estuvo allí la noche en que murió Gloria.",
     "onFail": "Maggie pone un dedo en 0481 y otro en «Wed»: «He read the right number on the wrong day.»",
@@ -451,7 +451,7 @@
   },
   {
    "id": "s6",
-   "place": "Lyons Corner Café",
+   "place": "The Corner Café",
    "kind": "dialogue",
    "art": "ld-cafe",
    "intro": "Colin Speight folds his napkin into a perfect square. You’d forget his face while you were looking at it.",
@@ -633,7 +633,7 @@
   },
   {
    "id": "s9",
-   "place": "Charing Cross station",
+   "place": "Cambridge station",
    "kind": "dialogue",
    "art": "ld-station",
    "intro": "Locker 212. Speight has his back to you and his gloves on. He doesn’t turn round.",
@@ -843,8 +843,8 @@
    "es": "Solo se gastaron 11.000 litros."
   },
   "locker": {
-   "fr": "The cash was left in a locker at Charing Cross.",
-   "es": "El dinero se dejaba en una consigna de Charing Cross."
+   "fr": "The cash was left in a locker at the station.",
+   "es": "El dinero se dejaba en una consigna de la estación."
   },
   "reading": {
    "fr": "The meter reached 0481 on Wednesday night.",
@@ -879,8 +879,8 @@
    "es": "Un «lector de contadores» de abrigo gris venía una vez al mes."
   },
   "speight-lies": {
-   "fr": "Speight was in Soho on Wednesday night.",
-   "es": "Speight estuvo en el Soho el miércoles por la noche."
+   "fr": "Speight was in Cambridge on Wednesday night.",
+   "es": "Speight estuvo en Cambridge el miércoles por la noche."
   }
  },
  "ending": {
