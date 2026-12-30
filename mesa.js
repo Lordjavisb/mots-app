@@ -62,7 +62,7 @@ function renderLangs() {
     <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button>
       <button type="button" class="libreta" data-pick="words" style="${mesaU(272, 694, 1)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>
-      ${an ? `<button type="button" class="tablilla" data-pick="analisis" style="${mesaU(154, 688, 1)};--r:-4deg;z-index:8" aria-label="Mi análisis: puntos fuertes y qué repasar"><span class="t-pinza" aria-hidden="true"></span><span class="t-hoja">${anMini(activos[0] || 'fr')}<span class="t-txt">Mi análisis</span></span></button>` : ''}</div>
+      ${an ? `<button type="button" class="flecha-an" data-pick="analisis" style="${mesaU(34, 712, 1)};z-index:8" aria-label="Desliza a la izquierda: análisis"><svg viewBox="0 0 200 70" aria-hidden="true"><path d="M188 40C150 47 96 50 22 42"/><path d="M44 22C34 30 26 36 18 42 27 47 36 52 47 61"/></svg><span>Análisis</span></button>` : ''}</div>
     ${grupos.length + an > 1 ? `<div class="mesa-dots" aria-hidden="true">${an ? '<i class="an-dot"></i>' : ''}${grupos.map((g, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
   const m = $('#mesa'), dots = [...document.querySelectorAll('.mesa-dots i')];
   MESA.anim = null;
