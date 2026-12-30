@@ -65,6 +65,42 @@ const Ruta = (() => {
     g.fillStyle = col; g.fillRect(2.6, -10.8, 6, 3.2); /* la cesta delantera */
     g.restore();
   }
+  /* Vehículos vistos desde arriba, como el coche de un navegador: dibujados hacia +x y girados según la calle */
+  function rideTop(g, x, y, ang) {
+    const kind = city().ride;
+    g.save(); g.translate(x, y); g.rotate(ang); g.lineCap = g.lineJoin = 'round';
+    g.shadowColor = 'rgba(20,15,5,.38)'; g.shadowBlur = 7; g.shadowOffsetY = 3;
+    const body = (w, h, r, fill) => { rrect(g, -w / 2, -h / 2, w, h, r); g.fillStyle = fill; g.fill(); };
+    if (kind === 'velov') {
+      body(34, 6, 3, 'rgba(0,0,0,0)'); g.shadowColor = 'transparent';
+      g.save(); g.shadowColor = 'rgba(20,15,5,.38)'; g.shadowBlur = 6; g.shadowOffsetY = 3;
+      g.fillStyle = '#2A2F38'; rrect(g, -17, -2.2, 11, 4.4, 2.2); g.fill(); rrect(g, 6, -2.2, 11, 4.4, 2.2); g.fill(); g.restore();
+      g.strokeStyle = '#D52B1E'; g.lineWidth = 3.2; g.beginPath(); g.moveTo(-11, 0); g.lineTo(11, 0); g.stroke();
+      g.strokeStyle = '#2A2F38'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(9, -7); g.lineTo(9, 7); g.stroke();
+      g.fillStyle = '#D52B1E'; rrect(g, 12, -4.5, 6, 9, 1.5); g.fill();
+      g.strokeStyle = '#2F3B55'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-1, -5); g.lineTo(8.5, -6.2); g.moveTo(-1, 5); g.lineTo(8.5, 6.2); g.stroke();
+      g.fillStyle = '#2F3B55'; g.beginPath(); g.ellipse(-3, 0, 5, 7.5, 0, 0, 7); g.fill();
+      g.fillStyle = '#5A3B24'; g.beginPath(); g.arc(1.5, 0, 3.8, 0, 7); g.fill();
+    } else if (kind === 'tram') {
+      body(46, 16, 4, '#F2B705'); g.shadowColor = 'transparent';
+      g.fillStyle = '#FFF4D6'; rrect(g, -21, -5.5, 42, 11, 3); g.fill();
+      g.fillStyle = '#D99A00'; rrect(g, -18, -3, 36, 6, 2); g.fill();
+      g.strokeStyle = '#2A2F38'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-4, 0); g.lineTo(6, -7); g.moveTo(6, -7); g.lineTo(6, 7); g.stroke();
+      g.fillStyle = '#2A2F38'; g.fillRect(21, -5, 2, 10); g.fillRect(-23, -5, 2, 10);
+    } else if (kind === 'bus') {
+      body(44, 17, 4, '#C8102E'); g.shadowColor = 'transparent';
+      g.fillStyle = '#A50D25'; rrect(g, -19, -6, 36, 12, 2.5); g.fill();
+      g.fillStyle = '#E8E2D4'; g.fillRect(-12, -3.5, 6, 7); g.fillRect(2, -3.5, 6, 7);
+      g.fillStyle = '#2A2F38'; rrect(g, 17, -7, 4, 14, 1.5); g.fill();
+    } else { /* el servís, un taxi compartido blanco */
+      body(32, 15, 5, '#F7F4EC'); g.shadowColor = 'transparent';
+      g.strokeStyle = 'rgba(42,47,56,.55)'; g.lineWidth = 1; rrect(g, -16, -7.5, 32, 15, 5); g.stroke();
+      g.fillStyle = '#4A5A6E'; rrect(g, 4, -6, 5, 12, 1.5); g.fill(); rrect(g, -12, -6, 4, 12, 1.5); g.fill();
+      g.fillStyle = '#E7E1D2'; rrect(g, -7, -5.5, 10, 11, 2); g.fill();
+      g.fillStyle = '#2E6B4F'; rrect(g, -4, -2.5, 5, 5, 1); g.fill();
+    }
+    g.restore();
+  }
   /* El vehículo de cada ciudad, dibujado en unos 24 px */
   function rideGlyph(g, x, y, k) {
     const kind = city().ride; if (kind === 'velov') return bikeGlyph(g, x, y, k);
@@ -91,13 +127,18 @@ const Ruta = (() => {
     const md = model(); if (!md) return;
     const { m, g: G } = md, scr = p => [p[0] * M.s + M.x, p[1] * M.s + M.y], bikeS = R.bike != null ? R.bike : G.stops[md.cur];
     if (top) {
-      const [bx, by] = scr(G.at(bikeS)), near = M.s >= STOPS_S || R.bike != null, col = city().line;
+      const near = M.s >= STOPS_S || R.bike != null, col = city().line;
+      if (near) { /* de cerca, el vehículo suelto sobre la calle, orientado según la marcha y un poco antes de su parada */
+        const a = scr(G.at(bikeS - 8)), b = scr(G.at(bikeS + 8)), [px, py] = scr(G.at(bikeS)), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        const off = R.bike != null ? 0 : 24; /* parado, a un lado de su parada para no taparla; en marcha, sobre la calle */
+        rideTop(g, px - Math.sin(ang) * off, py + Math.cos(ang) * off, ang);
+        return;
+      }
+      const [bx, by] = scr(G.at(bikeS));
       g.save(); g.shadowColor = 'rgba(40,30,15,.35)'; g.shadowBlur = 8; g.shadowOffsetY = 2;
-      /* la misma chincheta que los casos (r 19, punta abajo): de cerca lleva el vehículo; de lejos, el libro del Parcours
-         en el color del idioma, con su nombre en la misma etiqueta que los barrios */
+      /* de lejos, la chincheta de formación con la forma de las de los casos: el libro del Parcours en el color del idioma */
       const r = 19, cy = by - 24;
-      g.fillStyle = near ? '#fff' : col; g.beginPath(); g.arc(bx, cy, r, Math.PI / 2 + .38, Math.PI * 2.5 - .38); g.lineTo(bx, cy + r + 9); g.closePath(); g.fill(); g.restore();
-      if (near) { rideGlyph(g, bx, cy + 1, .95); return; }
+      g.fillStyle = col; g.beginPath(); g.arc(bx, cy, r, Math.PI / 2 + .38, Math.PI * 2.5 - .38); g.lineTo(bx, cy + r + 9); g.closePath(); g.fill(); g.restore();
       if (BOOK) BOOK.forEach(q => icon(g, q, bx, cy, 19, '#fff', 2));
       const t1 = 'Formación ' + md.lv.id, t2 = zoneName(G.units[Math.floor(md.cur / 8)]);
       g.font = 'italic 500 10.5px Archivo, sans-serif'; const w2 = g.measureText(t2).width;
