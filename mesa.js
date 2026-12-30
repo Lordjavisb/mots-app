@@ -9,7 +9,7 @@ const POSTAL = {
 const MESA_GRUPOS = [['fr', 'ar', 'en'], ['pt', 'it', 'ru']];
 const MESA_PRONTO = { it: { name: 'Italiano', lang: 'it' }, ru: { name: 'Русский', lang: 'ru' } };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830, por puesto dentro de su grupo */
-const SITIO = [[18, 104, -2.4, .12], [156, 312, 2, .3], [18, 520, -1.6, .5]];
+const SITIO = [[18, 100, -2.4, .1], [156, 290, 2, .24], [18, 480, -1.6, .38]];
 const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
 const MESA = { busy: false, back: null, tot: {} };
 const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
@@ -53,7 +53,7 @@ function renderLangs() {
   const sobra = Object.keys(LANG_UI).filter(c => !grupos.flat().includes(c)); if (sobra.length) grupos.push(sobra);
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${grupos.map((g, k) => `<div class="mesa-p" style="left:${k * 100}vw"><div class="mesa-in">
       ${g.map((c, i) => LANG_UI[c] ? postal(c, i, k) : hueco(MESA_PRONTO[c], i)).join('')}
-      ${k === 0 ? `<button type="button" class="libreta" data-pick="words" style="${mesaU(258, 628, .85)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>` : ''}
+      ${k === 0 ? `<button type="button" class="libreta" data-pick="words" style="${mesaU(262, 634, .7)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>` : ''}
     </div></div>`).join('')}<div class="mesa-fin" style="left:${grupos.length * 100}vw"></div></div>
     <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button></div>
@@ -78,12 +78,10 @@ function hilo() {
   const R = m.getBoundingClientRect(), sx = m.scrollLeft, pt = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - R.left + sx, r.top + r.height / 2 - R.top]; };
   const grupos = [...m.querySelectorAll('.mesa-p')].map(p => [...p.querySelectorAll('.p-pin')].map(e => [...pt(e), getComputedStyle(e).backgroundColor]));
   const W = m.scrollWidth, H = m.clientHeight, cuelga = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return `Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 + Math.min(70, d * .16)} ${b[0]} ${b[1]}`; };
-  const tramos = [], pins = [];
-  grupos.forEach((g, k) => { g.forEach((q, i) => { pins.push(q); if (i) tramos.push(`M${g[i - 1][0]} ${g[i - 1][1]}${cuelga(g[i - 1], q)}`); });
-    const sig = grupos[k + 1]; if (sig && g.length && sig.length) tramos.push(`M${g[0][0]} ${g[0][1]}${cuelga(g[0], sig[0])}`); });
-  const lib = m.querySelector('.libreta');
-  if (lib) { const r = lib.getBoundingClientRect(), a = [r.left + r.width * .32 - R.left + sx, r.top + r.height * .1 - R.top], g0 = grupos[0] || [];
-    const b = g0.slice().sort((p, q) => Math.hypot(p[0] - a[0], p[1] - a[1]) - Math.hypot(q[0] - a[0], q[1] - a[1]))[0]; if (b) tramos.push(`M${a[0]} ${a[1]}${cuelga(a, b)}`); pins.push([a[0], a[1], '#C9A227']); }
+  /* recorre la pizarra en zigzag: primera de un lado, primera del otro, segunda del primero... */
+  const orden = [], n = Math.max(0, ...grupos.map(g => g.length));
+  for (let i = 0; i < n; i++) grupos.forEach(g => { if (g[i]) orden.push(g[i]); });
+  const pins = orden, tramos = orden.slice(1).map((q, i) => `M${orden[i][0]} ${orden[i][1]}${cuelga(orden[i], q)}`);
   let svg = m.querySelector('.hilo'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'hilo'); svg.setAttribute('aria-hidden', 'true'); m.append(svg); }
   svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const u = parseFloat(getComputedStyle(m.querySelector('.mesa-in')).getPropertyValue('--u')) || 1;
