@@ -223,6 +223,146 @@
      "comprehension"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "sofa",
+      "x": 20.9,
+      "y": 35.7,
+      "w": 46.7,
+      "h": 24.6,
+      "word": [
+       "the sofa",
+       "el sofá"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "There’s a pale square on the seat, where something had been lying for years.",
+        "tr": "En el asiento hay un cuadrado más claro, donde algo llevaba años puesto.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "cups",
+      "x": 43.2,
+      "y": 59.6,
+      "w": 24.7,
+      "h": 8.2,
+      "word": [
+       "the teacups",
+       "las tazas de té"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Two cups. One of them is still full: somebody had other things on his mind.",
+        "tr": "Dos tazas. Una sigue llena: alguien tenía la cabeza en otra cosa.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "armchair",
+      "x": 0.0,
+      "y": 37.1,
+      "w": 30.5,
+      "h": 34.6,
+      "word": [
+       "the leather armchair",
+       "el sillón de cuero"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "Lot 41. Forty people walked past him, and one of them admired the leather.",
+        "tr": "El lote 41. Cuarenta personas pasaron por delante, y una elogió el cuero."
+       }
+      ]
+     },
+     {
+      "id": "label",
+      "x": 58.0,
+      "y": 67.5,
+      "w": 9.6,
+      "h": 3.7,
+      "word": [
+       "the label",
+       "la etiqueta"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "«41», in purple ink. Stan had been too polite to stick it on the chair.",
+        "tr": "«41», en tinta morada. Stan fue demasiado educado para pegarla en el sillón."
+       }
+      ]
+     },
+     {
+      "id": "telephone",
+      "x": 59.8,
+      "y": 47.1,
+      "w": 13.6,
+      "h": 8.8,
+      "word": [
+       "the telephone",
+       "el teléfono"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It only rings inside the house, unless you ask the hall for a line.",
+        "tr": "Solo llama dentro de la casa, salvo que pidas línea al vestíbulo."
+       }
+      ]
+     },
+     {
+      "id": "basket",
+      "x": 68.5,
+      "y": 75.4,
+      "w": 21.2,
+      "h": 22.0,
+      "word": [
+       "the wastepaper basket",
+       "la papelera"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Spoilt labels, all of them blotted with purple.",
+        "tr": "Etiquetas echadas a perder, todas con manchas moradas."
+       }
+      ]
+     },
+     {
+      "id": "clock",
+      "x": 71.4,
+      "y": 7.0,
+      "w": 16.5,
+      "h": 41.5,
+      "word": [
+       "the clock",
+       "el reloj"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It has stopped. Nobody had thought of selling it as a clock that works.",
+        "tr": "Está parado. A nadie se le ocurrió venderlo como un reloj que funciona."
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -234,7 +374,7 @@
    "introEs": "La forense escribe como otros mandan postales. Maggie ha clavado la nota en la pared, junto a la factura del radiador.",
    "doc": {
     "type": "Pathologist’s note",
-    "text": "Death between seven and half past eight on Thursday morning.\nHe was smothered. Something soft was held over his face.\nGold silk threads were found in his beard.\nHe’d had a cup of tea. He’d had it with somebody: two cups had been washed, badly."
+    "text": "Death between seven and half past eight on Thursday morning.\nHe was smothered. Something soft was held over his face.\nGold silk threads were found in his beard.\nHe’d had a cup of tea. He’d had it with somebody: there were two cups on the tray."
    },
    "highlights": [
     {

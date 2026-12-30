@@ -1,0 +1,959 @@
+{
+ "id": "en-c5-lastorders",
+ "lang": "en",
+ "level": "C1",
+ "district": "the-backs",
+ "role": "detective",
+ "title": "Last Orders",
+ "premise": "The Blind Magpie has been boarded up since 1993. Last week a builder put a hammer through the cellar wall and found a man sitting behind it. He was wearing what was left of a raincoat, and in the pocket was a police warrant card in the name of Detective Sergeant Thomas Larkin, who vanished on 4 November 1993. He is to be buried on Friday with full honours. The difficulty is that, on Sunday, he rang you up.",
+ "premiseEs": "The Blind Magpie lleva tapiado desde 1993. La semana pasada un albañil atravesó de un martillazo la pared del sótano y encontró a un hombre sentado detrás. Llevaba lo que quedaba de una gabardina, y en el bolsillo había una placa de policía a nombre del sargento Thomas Larkin, desaparecido el 4 de noviembre de 1993. Lo entierran el viernes con todos los honores. El problema es que el domingo te llamó por teléfono.",
+ "grammarTags": [
+  "inversion",
+  "deduction",
+  "reported-speech",
+  "relatives"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "labels": {
+  "kicker": "Quill & Daughter, report for the coroner",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "dev": {
+   "name": "Dev Rana",
+   "role": "Albañil",
+   "voice": {
+    "rate": 1.06,
+    "pitch": 1.02,
+    "voice": 1
+   }
+  },
+  "connie": {
+   "name": "Connie Doyle",
+   "role": "Camarera de The Blind Magpie",
+   "voice": {
+    "rate": 0.92,
+    "pitch": 0.88,
+    "voice": 0
+   }
+  },
+  "halloran": {
+   "name": "Sir Raymond Halloran",
+   "role": "Comisario jefe retirado",
+   "voice": {
+    "rate": 0.88,
+    "pitch": 0.9,
+    "voice": 1
+   }
+  },
+  "tom": {
+   "name": "Tom Larkin",
+   "role": "El hombre de gris",
+   "voice": {
+    "rate": 0.84,
+    "pitch": 0.78,
+    "voice": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Monday, 9.10. Maggie has laid the beer mats out on the desk like a hand of cards. She has been looking at them since it got light, and she has let her tea go cold, which is unheard of.",
+   "introEs": "Lunes, 9:10. Maggie ha extendido los posavasos en la mesa como una mano de cartas. Lleva mirándolos desde que amaneció, y se le ha enfriado el té, cosa inaudita.",
+   "chapter": {
+    "title": "Day 1 · Monday",
+    "text": "A dead man with opinions.",
+    "textEs": "Un muerto con opiniones."
+   },
+   "lines": [
+    {
+     "who": "maggie",
+     "fr": "Six beer mats, all signed T. Every one of them left for you, if you please, and not one for me."
+    },
+    {
+     "who": "maggie",
+     "fr": "My father only ever trusted one colleague. Tom Larkin. He taught me to whistle. Then one night he was gone, and nobody at home was allowed to say his name."
+    },
+    {
+     "who": "maggie",
+     "fr": "Now they’ve found him behind a wall, dead for thirty years. And on Sunday he gave us his views on gloves."
+    },
+    {
+     "who": "maggie",
+     "fr": "Either somebody is pulling my leg, or somebody else has been sitting in Tom’s coat."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "If Sunday’s caller really was Tom, what follows?",
+    "options": [
+     "The man behind the wall must be somebody else",
+     "The pathologist must have been bribed",
+     "Tom must have built the wall himself"
+    ],
+    "answer": "The man behind the wall must be somebody else",
+    "hint": "Nadie puede estar emparedado y llamar por teléfono.",
+    "explain": "Si Tom vive, el cadáver no puede ser el suyo: alguien llevaba su abrigo y su placa. Must + infinitivo, la única conclusión posible.",
+    "onFail": "Maggie coloca un posavasos de pie, detrás de la tetera: «Wall. Man. Telephone. Pick two.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "The Blind Magpie",
+   "kind": "dialogue",
+   "art": "ld-magpie-pub",
+   "intro": "The sign is still there, more or less: a black-and-white bird with a bandage over its eyes. Dev, the builder, talks about the cellar in the voice people use in church.",
+   "introEs": "El letrero sigue ahí, más o menos: un pájaro blanco y negro con los ojos vendados. Dev, el albañil, habla del sótano con la voz que se pone en las iglesias.",
+   "lines": [
+    {
+     "who": "dev",
+     "fr": "We were only supposed to be taking the plaster off. Nobody had told us there was a gentleman."
+    },
+    {
+     "who": "dev",
+     "fr": "I said good morning to him. I don’t know why. It seemed rude not to."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What can you tell us about the wall?",
+     "answer": "That whoever built it had never built one before. No two rows are level. But my word, they’d taken trouble over it.",
+     "clue": "wall"
+    },
+    {
+     "ask": "What did he have with him?",
+     "answer": "A raincoat, or most of one, and that card. The card was sewn up in oilcloth. You’d think somebody had wanted it to last.",
+     "clue": "wrapped"
+    },
+    {
+     "ask": "Is there another way out of the cellar?",
+     "answer": "There’s a hatch at the back that opens straight onto the river. It was for the barrels.",
+     "clue": "hatch"
+    },
+    {
+     "ask": "Did anything else strike you?",
+     "answer": "He was ever so small. My nephew’s bigger than that, and he’s twelve.",
+     "clue": "small"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa con el orden adecuado.",
+    "sentence": "Not until the plaster came off ___ that there was a second wall.",
+    "answer": "did they realise",
+    "tr": "Hasta que no se quitó el yeso, no se dieron cuenta de que había una segunda pared.",
+    "options": [
+     "did they realise",
+     "they realised",
+     "they did realise",
+     "had they realise"
+    ],
+    "hint": "La frase empieza por una expresión negativa.",
+    "explain": "Not until… + inversión en la principal: did they realise. La subordinada (the plaster came off) conserva su orden.",
+    "onFail": "Dev lo dice a su manera: «We didn’t have a clue till the plaster came off.»",
+    "tags": [
+     "inversion"
+    ],
+    "next": "s2b"
+   }
+  },
+  {
+   "id": "s2b",
+   "place": "The Blind Magpie, the cellar",
+   "kind": "document",
+   "art": "ld-magpie-cellar-v",
+   "intro": "The barrels have gone, but the smell has stayed. On a shelf behind the pump there is a school exercise book which nobody has opened since the night the pub was shut.",
+   "introEs": "Los barriles ya no están, pero el olor se ha quedado. En un estante, detrás de la bomba, hay un cuaderno escolar que nadie ha abierto desde la noche en que cerraron el pub.",
+   "doc": {
+    "type": "Cellar book, last page",
+    "text": "Thu 4 Nov. Barrels in: 4. Barrels out: 4.\n10.30 T.L. leaves by the front. Says goodnight, which he never does.\n11.05 Time called.\n11.40 T.L. in again, by the hatch. Soaked. Brandy, on the house.\nMust get more towels."
+   },
+   "highlights": [
+    {
+     "text": "11.40 T.L. in again, by the hatch. Soaked. Brandy, on the house.",
+     "clue": "soaked"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What does the book suggest about Tom’s last evening?",
+    "options": [
+     "He came back after closing time, and not through the door",
+     "He never left the bar until the police arrived",
+     "He had been helping to unload the barrels"
+    ],
+    "answer": "He came back after closing time, and not through the door",
+    "hint": "¿Por dónde entró la segunda vez, y en qué estado?",
+    "explain": "Oficialmente salió a las diez y media y nadie volvió a verlo. El cuaderno lo hace volver a las 11.40, empapado y por la trampilla que da al río.",
+    "onFail": "Maggie pasa el dedo por la última línea: «Towels, plural. That’s not rain.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Two men disappeared on the night of the robbery: Tom Larkin and Dennis Coker, who had driven the van. Maggie has never understood why people only ever looked for one of them.",
+   "introEs": "La noche del robo desaparecieron dos hombres: Tom Larkin y Dennis Coker, que conducía la furgoneta. Maggie nunca ha entendido por qué la gente solo buscó a uno.",
+   "doc": {
+    "type": "Pathologist’s preliminary note",
+    "text": "Male, aged between forty and fifty.\nHeight: about five foot five.\nRight arm broken in childhood and badly set.\nHe had been hit once, from behind.\nThe raincoat was put on him after death: the buttons are done up from the outside."
+   },
+   "doc2": {
+    "type": "Police personnel file, 1990",
+    "text": "LARKIN, Thomas. Detective Sergeant.\nHeight: six foot one.\nNo broken bones. Left-handed.\nReports to: DCI R. Halloran"
+   },
+   "highlights": [
+    {
+     "text": "Height: about five foot five.",
+     "clue": "bones"
+    },
+    {
+     "text": "Height: six foot one.",
+     "clue": "file"
+    }
+   ],
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la conclusión.",
+    "sentence": "Tall men may stoop, but they don’t lose eight inches: whoever he is, he ___ Tom Larkin.",
+    "answer": "can’t be",
+    "tr": "Los hombres altos se encorvan, pero no menguan veinte centímetros: sea quien sea, no puede ser Tom Larkin.",
+    "options": [
+     "can’t be",
+     "mustn’t be",
+     "needn’t be",
+     "may not have"
+    ],
+    "hint": "Certeza negativa, en presente.",
+    "explain": "Whoever he is: sea quien sea. Can’t be: imposible. Seis pies y una pulgada frente a cinco y cinco.",
+    "onFail": "Maggie se mide contra el marco de la puerta y luego mide el abrigo.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "The Three Horseshoes",
+   "kind": "task",
+   "art": "ld-pub",
+   "intro": "Connie Doyle is seventy-four and still pulls pints on Tuesdays, because her hands get bored. She was the barmaid at the Magpie for eleven years, and she remembers what everybody drank.",
+   "introEs": "Connie Doyle tiene setenta y cuatro años y aún tira cerveza los martes, porque se le aburren las manos. Fue camarera de The Magpie once años, y se acuerda de lo que bebía cada uno.",
+   "chapter": {
+    "title": "Day 2 · Tuesday",
+    "text": "Whoever poured the last drink.",
+    "textEs": "Quien sirvió la última copa."
+   },
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale a quién le sirvió la última copa.",
+    "tiles": [
+     "Who",
+     "did",
+     "you",
+     "pour",
+     "the",
+     "last",
+     "drink",
+     "for",
+     "?",
+     "Why",
+     "were",
+     "to"
+    ],
+    "answer": "Who did you pour the last drink for?",
+    "reply": {
+     "who": "connie",
+     "fr": "...A policeman. He’d always given out that he sold carpets, but nobody who sells carpets listens like that. I poured him a brandy and he couldn’t hold the glass. I can tell you what anyone drank in that house, love. What they did is another matter."
+    },
+    "wrong": [
+     {
+      "match": "Why did you pour the last drink for?",
+      "fr": "Why? It was a pub, love."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "La preposición se queda al final.",
+    "explain": "Who… for?: en la lengua corriente la preposición va al final. En un registro muy formal: For whom did you pour…?",
+    "onFail": "Connie pasa el trapo por un vaso que ya estaba seco. Le repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "brandy",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Connie has given the police a statement. Maggie has given a man at a builders’ yard a bottle of whisky. It isn’t hard to say which of them made the better bargain.",
+   "introEs": "Connie ha dado una declaración a la policía. Maggie le ha dado una botella de whisky a un señor de un almacén de materiales. No cuesta decir quién ha salido ganando.",
+   "doc": {
+    "type": "Constance Doyle, statement to the police",
+    "text": "I called time at five past eleven and washed the glasses. Mr Larkin had gone home at about half past ten. The police closed us down the next morning, and I handed in my keys the following week. I had no reason to go down to the cellar after that. I’m sorry I can’t be of more help."
+   },
+   "doc2": {
+    "type": "Cooper’s Yard, builders’ merchants, 1993",
+    "text": "SAT 6 NOV. Miss C. Doyle.\n220 bricks, 2 bags of cement, 1 trowel.\nTo be left at the river hatch, the Blind Magpie.\nPaid in cash. Customer says it’s for a rockery."
+   },
+   "highlights": [
+    {
+     "text": "220 bricks, 2 bags of cement, 1 trowel.",
+     "clue": "bricks"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase de Connie desmiente el albarán?",
+    "answer": "I had no reason to go down to the cellar after that.",
+    "hint": "Doscientos veinte ladrillos, entregados en la trampilla del río.",
+    "explain": "El pub se cerró el viernes 5 y el sábado 6 Connie recibió ladrillos, cemento y una paleta en la trampilla del sótano. No eran para un jardín de rocalla.",
+    "onFail": "Maggie cuenta con los dedos y se rinde: «Two hundred and twenty. That’s not a rockery, that’s an opinion.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "connie-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "St Audrey’s churchyard",
+   "kind": "dialogue",
+   "art": "ld-churchyard",
+   "intro": "A silver-haired man in a beautiful overcoat is choosing the place where Tom will lie. He opens his arms when he sees Maggie, and she stops just out of reach.",
+   "introEs": "Un hombre de pelo plateado y abrigo magnífico está eligiendo el sitio donde descansará Tom. Al ver a Maggie abre los brazos, y ella se detiene justo donde no alcanzan.",
+   "lines": [
+    {
+     "who": "halloran",
+     "fr": "Arthur’s girl! You used to sit under my desk and eat my biscuits."
+    },
+    {
+     "who": "halloran",
+     "fr": "Tom was the best of us. They’ve asked me to say a few words on Friday. One hopes to do him justice."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How did you feel when he was found?",
+     "answer": "Relieved, my dear. After thirty years, one does like to know where everybody is.",
+     "clue": "relieved"
+    },
+    {
+     "ask": "What became of Dennis Coker?",
+     "answer": "The driver? A small man, in every sense. He went off to Spain with the gold, or so we had always supposed. He used to sign things with his left hand, on account of some childhood accident.",
+     "clue": "coker"
+    },
+    {
+     "ask": "Why such a hurry to bury him?",
+     "answer": "Decency. I had a word with the coroner, who has been most understanding.",
+     "clue": "hurry"
+    },
+    {
+     "ask": "Did you know that my father never spoke of him?",
+     "answer": "Arthur took things to heart. It was his heart, wasn’t it, in the end?"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "choice",
+    "prompt": "Which of his remarks gives away who is behind the wall?",
+    "options": [
+     "That Coker was small and had hurt his arm as a child",
+     "That Tom had been the best of his officers",
+     "That he had already spoken to the coroner"
+    ],
+    "answer": "That Coker was small and had hurt his arm as a child",
+    "hint": "Compáralo con la nota de la forense.",
+    "explain": "Bajo, con el brazo derecho mal soldado desde niño: la descripción de Coker es la del hombre emparedado. No llegó a España.",
+    "onFail": "Maggie espera a que se aleje: «He’s just identified the body. He’s so used to being believed that he doesn’t listen.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 2.50 am",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "One new message. The coins drop, one after another. He waits for the last of them before he speaks.",
+   "introEs": "Un mensaje nuevo. Caen las monedas, una tras otra. Espera a que caiga la última para hablar.",
+   "voicemail": {
+    "who": "tom",
+    "time": "Wednesday, 2.43 am",
+    "fr": "You’ve been to see Connie. Be gentle with her: she’s the only person who has ever carried me anywhere. No, that isn’t me behind the wall, though I’ll admit that it’s my coat. I’d have come forward, you know. I did, once. I told one man, the only one I’d have trusted with my life, and a month later he was dead. I’ve been careful with my friends ever since. Tell Connie it’s all right. Tell her that she can stop counting bricks.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "Tom admits that the dead man is wearing his ___.",
+    "answer": "coat",
+    "tr": "Tom reconoce que el muerto lleva puesto su abrigo.",
+    "hint": "Una prenda que apareció en el sótano.",
+    "explain": "It isn’t me, though I’ll admit that it’s my coat. Y dentro del abrigo, la placa. El hombre que ayudó a Tom y murió un mes después aún no tiene nombre.",
+    "onFail": "Lo pones otra vez: «I’ll admit that it’s my coat».",
+    "tags": [
+     "listening"
+    ],
+    "clue": "coat",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The blackboard. Maggie writes «Friday, 11 am, funeral» in the corner and underlines it so hard that the chalk breaks.",
+   "introEs": "La pizarra. Maggie escribe «Friday, 11 am, funeral» en la esquina y lo subraya con tanta fuerza que parte la tiza.",
+   "chapter": {
+    "title": "Day 3 · Wednesday",
+    "text": "Two hundred and twenty bricks.",
+    "textEs": "Doscientos veinte ladrillos."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "Who was behind the wall?",
+      "options": [
+       "Tom Larkin, the detective",
+       "Dennis Coker, the driver",
+       "Teddy Marsh, the landlord"
+      ],
+      "answer": "Dennis Coker, the driver"
+     },
+     {
+      "label": "Who had built it?",
+      "options": [
+       "Sir Raymond Halloran",
+       "Connie Doyle",
+       "Dev Rana"
+      ],
+      "answer": "Connie Doyle"
+     },
+     {
+      "label": "Why had the card been sewn into oilcloth?",
+      "options": [
+       "So that nobody would ever be able to read it",
+       "So that it could still be read when he was found",
+       "So that it would not be stolen by the builders"
+      ],
+      "answer": "So that it could still be read when he was found"
+     },
+     {
+      "label": "Why did Tom have to be taken for dead?",
+      "options": [
+       "Nobody goes on hunting a dead man",
+       "He wanted a funeral with full honours",
+       "He owed the pub eleven years of brandy"
+      ],
+      "answer": "Nobody goes on hunting a dead man"
+     }
+    ],
+    "hint": "La altura, los ladrillos y una placa que alguien quiso conservar.",
+    "explain": "Alguien mató a Coker en el sótano. Connie lo emparedó con el abrigo y la placa de Tom para que, si aparecía, nadie buscara más al policía. Lo protegió durante treinta años con una pared torcida.",
+    "onFail": "Maggie recoge la tiza partida: «Who gains if he’s dead? Start there.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«I don’t want her arrested,» says Maggie. «I want to be sure before I ask her. There’s a difference.»",
+   "introEs": "«I don’t want her arrested», dice Maggie. «I want to be sure before I ask her. There’s a difference.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "It was Connie who walled him up, and she meant him to be taken for Tom.",
+    "answer": [
+     "bricks",
+     "wrapped"
+    ],
+    "options": [
+     "bricks",
+     "wrapped",
+     "hatch",
+     "small",
+     "coker",
+     "hurry",
+     "brandy"
+    ],
+    "hint": "Una pista tiene recibo; la otra, puntadas.",
+    "explain": "El albarán lleva su nombre, y la placa cosida en hule solo tiene sentido si alguien quería que se leyera. Lo de la trampilla o la estatura dice otras cosas, pero no quién ni para qué.",
+    "onFail": "Maggie aparta una ficha con suavidad: «True. But it isn’t about her.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "The Blind Magpie",
+   "kind": "dialogue",
+   "art": "ld-magpie-pub",
+   "intro": "Connie has let herself in with a key she handed in thirty years ago. She is standing behind the bar, because she wouldn’t know where else to stand.",
+   "introEs": "Connie ha entrado con una llave que entregó hace treinta años. Está de pie detrás de la barra, porque no sabría dónde ponerse si no.",
+   "lines": [
+    {
+     "who": "connie",
+     "fr": "Well, sit down. I can’t talk to people who are standing up. It means they’re leaving."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale por qué quiso que todos creyeran que Tom había muerto.",
+    "tiles": [
+     "Why",
+     "did",
+     "you",
+     "want",
+     "everybody",
+     "to",
+     "think",
+     "that",
+     "Tom",
+     "was",
+     "dead",
+     "?",
+     "When",
+     "is",
+     "thought"
+    ],
+    "answer": "Why did you want everybody to think that Tom was dead?",
+    "reply": {
+     "who": "connie",
+     "fr": "...Because he very nearly was. I’d heard a splash. I opened the hatch, and there he was in the river, holding on to the chain with two fingers. And on my cellar floor was poor Dennis, who had come for his share. I never saw who’d done it. But I’d heard him, you see. I’d been pouring whisky for that voice for six years, and it had never once paid. «Put it on the rent,» he used to say."
+    },
+    "wrong": [
+     {
+      "match": "Why did you think that Tom was dead?",
+      "fr": "I never thought so, love. I was the one drying his socks."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Want + persona + to + infinitivo.",
+    "explain": "Want everybody to think that…: querer que todos crean. El español pide subjuntivo; el inglés, objeto + to + infinitivo.",
+    "onFail": "Connie saca tres vasos y los pone en fila. Le repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 10 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report must reach the coroner before Friday. Maggie has gone through your draft and cut out a single word, every time it appears: «river». «Not a soul,» she says. «Not yet.»",
+   "introEs": "El informe tiene que llegar al juez antes del viernes. Maggie ha repasado tu borrador y ha tachado una sola palabra cada vez que sale: «river». «Not a soul», dice. «Not yet.»",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "The man found behind the wall cannot be Thomas Larkin, who was eight inches taller. Everything points to his being Dennis Coker, a driver believed to have fled to Spain. Not only did Coker never reach Spain, but he never left the premises.",
+    "tiles": [
+     "The man found behind the wall cannot be Thomas Larkin,",
+     "who was eight inches taller.",
+     "Everything points to his being Dennis Coker,",
+     "a driver believed to have fled to Spain.",
+     "Not only did Coker never reach Spain,",
+     "but he never left the premises."
+    ],
+    "kicker": "Redacción",
+    "hint": "Quién no es, quién es y adónde no llegó.",
+    "explain": "Points to his being: tras preposición, gerundio con posesivo (registro formal). Believed to have fled: relativa reducida. Not only did… but: inversión.",
+    "onFail": "Maggie tacha «fled» y lo vuelve a escribir: le gusta cómo suena.",
+    "tags": [
+     "word-order"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Downstairs somebody has left a glass of brandy on the bottom step. It’s still cold from the street, and nobody has touched it.",
+   "introEs": "Abajo, alguien ha dejado una copa de brandy en el primer escalón. Aún está fría de la calle, y nadie la ha tocado.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica al juez por qué no se puede enterrar a ese hombre como Tom Larkin.",
+    "ideas": [
+     {
+      "es": "quién es en realidad",
+      "any": [
+       "Coker",
+       "Dennis",
+       "driver"
+      ]
+     },
+     {
+      "es": "qué lo demuestra",
+      "any": [
+       "tall",
+       "height",
+       "inches",
+       "small",
+       "arm",
+       "bones"
+      ]
+     },
+     {
+      "es": "por qué lo tomaron por Tom",
+      "any": [
+       "coat",
+       "card",
+       "raincoat",
+       "pocket",
+       "warrant"
+      ]
+     },
+     {
+      "es": "qué debe hacerse",
+      "any": [
+       "funeral",
+       "bur",
+       "stop",
+       "postpone",
+       "Friday",
+       "wait"
+      ]
+     }
+    ],
+    "answer": "The body is that of Dennis Coker, who was far shorter than Tom Larkin and had broken his arm as a child. He was mistaken for Tom because he had been dressed in his coat, with his card in the pocket. The funeral ought to be stopped.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "The coroner will read it, and so, before long, will Sir Raymond. Decide what goes in.",
+   "introEs": "Lo leerá el juez de instrucción y, no mucho después, sir Raymond. Decide qué entra.",
+   "headline": {
+    "answer": "They were about to bury the wrong man",
+    "tiles": [
+     "They",
+     "were",
+     "about",
+     "to",
+     "bury",
+     "the",
+     "wrong",
+     "man"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The dead man was eight inches shorter than Thomas Larkin.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "The raincoat was put on him after he had died.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Connie Doyle built the wall by herself, and has never told a soul.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Sir Raymond Halloran killed Dennis Coker.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "The injury to the right arm matches what is known of Dennis Coker.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "wall": {
+   "fr": "The wall was built by an amateur, with great care.",
+   "es": "La pared la hizo un aficionado, con mucho cuidado."
+  },
+  "wrapped": {
+   "fr": "The card had been sewn into oilcloth.",
+   "es": "La placa estaba cosida dentro de un hule."
+  },
+  "hatch": {
+   "fr": "A cellar hatch opens onto the river.",
+   "es": "Una trampilla del sótano da al río."
+  },
+  "small": {
+   "fr": "The dead man was very small.",
+   "es": "El muerto era muy bajo."
+  },
+  "soaked": {
+   "fr": "T.L. came back at 11.40, soaked.",
+   "es": "T. L. volvió a las 11.40, empapado."
+  },
+  "bones": {
+   "fr": "The dead man was about five foot five.",
+   "es": "El muerto medía alrededor de 1,65."
+  },
+  "file": {
+   "fr": "Tom Larkin was six foot one.",
+   "es": "Tom Larkin medía 1,85."
+  },
+  "brandy": {
+   "fr": "Connie poured the last drink for Tom.",
+   "es": "Connie le sirvió la última copa a Tom."
+  },
+  "bricks": {
+   "fr": "Connie bought 220 bricks that Saturday.",
+   "es": "Connie compró 220 ladrillos aquel sábado."
+  },
+  "relieved": {
+   "fr": "Halloran was «relieved» that Tom had been found.",
+   "es": "A Halloran le «alivió» que apareciera Tom."
+  },
+  "coker": {
+   "fr": "Coker was small and had hurt his arm as a child.",
+   "es": "Coker era bajo y se rompió el brazo de niño."
+  },
+  "hurry": {
+   "fr": "Halloran had a word with the coroner.",
+   "es": "Halloran habló con el juez de instrucción."
+  },
+  "coat": {
+   "fr": "Tom says the dead man is wearing his coat.",
+   "es": "Tom dice que el muerto lleva su abrigo."
+  },
+  "confession": {
+   "fr": "The killer used to say: «Put it on the rent.»",
+   "es": "El asesino solía decir: «Put it on the rent.»"
+  },
+  "connie-lies": {
+   "fr": "Connie did go down to the cellar again.",
+   "es": "Connie sí volvió a bajar al sótano."
+  }
+ },
+ "ending": {
+  "base": "El entierro se suspende el viernes a las once menos diez, con la banda ya formada. Sir Raymond dobla su discurso en cuatro, lo guarda y le dice a Maggie que su padre estaría orgulloso. A Dennis Coker lo entierran el lunes siguiente. Van tres personas, y una cuarta se queda en la verja, con un abrigo gris y el sombrero en la mano.",
+  "discreet": "No contaste quién levantó la pared. Connie te manda un ladrillo envuelto en papel de regalo. Sirve de pisapapeles.",
+  "indiscreet": "La policía interroga a Connie nueve horas. No dice nada. Al salir pide que le devuelvan la paleta.",
+  "rumour": "Sir Raymond no se enfada. Llama por teléfono, pregunta por la salud de Maggie y lamenta mucho el malentendido. Al día siguiente os cortan la luz.",
+  "ifClue": {
+   "hurry": "El juez de instrucción confiesa que la llamada de sir Raymond fue amabilísima. Tan amable que no pudo dormir."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "to board up",
+    "tapiar, cerrar con tablas"
+   ],
+   [
+    "a warrant card",
+    "una placa, un carné de policía"
+   ],
+   [
+    "to vanish",
+    "desaparecer"
+   ],
+   [
+    "a barmaid",
+    "una camarera de pub"
+   ],
+   [
+    "to call time",
+    "anunciar el cierre"
+   ],
+   [
+    "on the house",
+    "invita la casa"
+   ],
+   [
+    "a hatch",
+    "una trampilla"
+   ],
+   [
+    "a brick",
+    "un ladrillo"
+   ],
+   [
+    "a coroner",
+    "un juez de instrucción"
+   ],
+   [
+    "to be taken for",
+    "ser tomado por"
+   ],
+   [
+    "to wall up",
+    "emparedar"
+   ],
+   [
+    "to pull somebody's leg",
+    "tomarle el pelo a alguien"
+   ],
+   [
+    "relieved",
+    "aliviado"
+   ],
+   [
+    "the premises",
+    "el local"
+   ],
+   [
+    "to come forward",
+    "dar la cara, presentarse"
+   ],
+   [
+    "to give out that",
+    "hacer creer que"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "plaster",
+   "yeso"
+  ],
+  [
+   "oilcloth",
+   "hule"
+  ],
+  [
+   "sewn up",
+   "cosido",
+   "sew"
+  ],
+  [
+   "level",
+   "nivelado"
+  ],
+  [
+   "soaked",
+   "empapado",
+   "soak"
+  ],
+  [
+   "towels",
+   "toallas",
+   "towel"
+  ],
+  [
+   "stoop",
+   "encorvarse"
+  ],
+  [
+   "badly set",
+   "mal soldado (un hueso)"
+  ],
+  [
+   "trowel",
+   "paleta"
+  ],
+  [
+   "rockery",
+   "jardín de rocalla"
+  ],
+  [
+   "bargain",
+   "trato"
+  ],
+  [
+   "pints",
+   "pintas",
+   "pint"
+  ],
+  [
+   "splash",
+   "chapoteo"
+  ],
+  [
+   "chain",
+   "cadena"
+  ],
+  [
+   "share",
+   "parte, tajada"
+  ],
+  [
+   "views",
+   "opiniones",
+   "view"
+  ],
+  [
+   "bandage",
+   "venda"
+  ],
+  [
+   "fled",
+   "huyó, huido",
+   "flee"
+  ],
+  [
+   "whistle",
+   "silbar"
+  ],
+  [
+   "overcoat",
+   "abrigo"
+  ],
+  [
+   "unheard of",
+   "inaudito"
+  ]
+ ]
+}

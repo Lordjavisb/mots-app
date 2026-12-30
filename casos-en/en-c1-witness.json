@@ -1,0 +1,936 @@
+{
+ "id": "en-c1-witness",
+ "lang": "en",
+ "level": "C1",
+ "district": "midsummer-common",
+ "role": "detective",
+ "title": "The Witness Who Wasn’t There",
+ "premise": "On Monday the Court of Appeal is to hear the case of Teddy Marsh, thirty years too late for Teddy. The witness who matters is Bill Tranter, who was on the desk at the police station on the night of the robbery, and who had forgotten all about it until last week. On Sunday evening, during the first frost of the year, he was found in the garden of the home where he lived, wearing his slippers. They say that he must have wandered out. His nurse has been suspended.",
+ "premiseEs": "El lunes, el Tribunal de Apelación revisará el caso de Teddy Marsh, treinta años tarde para Teddy. El testigo que importa es Bill Tranter, que estaba en el mostrador de la comisaría la noche del robo y que lo había olvidado todo hasta la semana pasada. El domingo por la noche, con la primera helada del año, lo encontraron en zapatillas en el jardín de la residencia donde vivía. Dicen que saldría desorientado. Han suspendido a su enfermero.",
+ "grammarTags": [
+  "inversion",
+  "conditional",
+  "subjunctive",
+  "reported-speech"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "labels": {
+  "kicker": "Quill & Daughter, report for the Court of Appeal",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "samuel": {
+   "name": "Samuel Adeyemi",
+   "role": "Enfermero de The Willows",
+   "voice": {
+    "rate": 0.96,
+    "pitch": 0.96,
+    "voice": 1
+   }
+  },
+  "edith": {
+   "name": "Miss Edith Pell",
+   "role": "Residente, antigua profesora de piano",
+   "voice": {
+    "rate": 0.86,
+    "pitch": 1.02,
+    "voice": 0
+   }
+  },
+  "voss": {
+   "name": "Superintendent Claire Voss",
+   "role": "Comisaria",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.92,
+    "voice": 0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Monday, 8.15. The hearing has been put off for a week. Samuel Adeyemi is sitting very straight in the client’s chair, still in uniform, as though somebody might come and give him his job back.",
+   "introEs": "Lunes, 8:15. Han aplazado la vista una semana. Samuel Adeyemi está sentado muy recto en la silla de los clientes, aún de uniforme, como si alguien fuera a devolverle el puesto.",
+   "chapter": {
+    "title": "Day 1 · Monday",
+    "text": "The first frost.",
+    "textEs": "La primera helada."
+   },
+   "lines": [
+    {
+     "who": "samuel",
+     "fr": "They say that my code opened the garden door at five past nine. I was alone on duty at five past nine, so it must have been me. That’s the whole of the case."
+    },
+    {
+     "who": "samuel",
+     "fr": "Bill had stopped knowing what year it was. Then last week somebody put on an old song, and he sat up and said, «He wasn’t there. I wrote that he was, and he wasn’t.»"
+    },
+    {
+     "who": "samuel",
+     "fr": "From then on he was as clear as you are. He asked me for a pen. He hadn’t held a pen in two years."
+    },
+    {
+     "who": "samuel",
+     "fr": "And he’d never have gone out without his hat. Had the building been on fire, he would have gone back for his hat."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What had Bill Tranter remembered?",
+    "options": [
+     "That he had recorded somebody as present who was absent",
+     "That he had met Teddy Marsh on the night of the robbery",
+     "That he had lost the book in which he wrote everything down"
+    ],
+    "answer": "That he had recorded somebody as present who was absent",
+    "hint": "«I wrote that he was, and he wasn’t.»",
+    "explain": "El testigo no vio nada: lo que recuerda es una ausencia. Escribió que alguien estaba en la comisaría, y no estaba.",
+    "onFail": "Samuel repite la frase imitando la voz del viejo, sin darse cuenta: «He wasn’t there.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "The Willows, the day room",
+   "kind": "dialogue",
+   "art": "ld-carehome",
+   "intro": "Eleven armchairs, one television and a clock that disagrees with your watch. In the armchair nearest the piano, a very old lady has her eyes shut and is missing nothing.",
+   "introEs": "Once sillones, un televisor y un reloj que no está de acuerdo con el tuyo. En el sillón más próximo al piano, una señora viejísima tiene los ojos cerrados y no se le escapa nada.",
+   "lines": [
+    {
+     "who": "edith",
+     "fr": "I’m not asleep. One learns so much more with one’s eyes shut."
+    },
+    {
+     "who": "edith",
+     "fr": "Nobody has asked me anything. They asked the caretaker, who was in Norwich."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who came to see him on Sunday?",
+     "answer": "The policewoman. The well-ironed one. She was to prepare him for the court, she said. She had brought him a cake and a great deal of patience.",
+     "clue": "visit"
+    },
+    {
+     "ask": "Did you hear the garden door?",
+     "answer": "It plays a horrid little tune whenever it’s opened. I heard it just after the eight o’clock concert had begun. It came in on the wrong note.",
+     "clue": "tune"
+    },
+    {
+     "ask": "Where was Samuel at that moment?",
+     "answer": "On his knees, poor man, under my chair. I’d dropped my pills. It took him the whole of the first movement.",
+     "clue": "pills"
+    },
+    {
+     "ask": "Is that clock right?",
+     "answer": "Nothing in here is right, dear. The clocks went back on Saturday night, and they’ll have got round to them all by Christmas.",
+     "clue": "clocks"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la condicional.",
+    "sentence": "Had Samuel opened the door himself, Miss Pell ___ him go.",
+    "answer": "would have seen",
+    "tr": "Si Samuel hubiera abierto la puerta, la señorita Pell lo habría visto irse.",
+    "options": [
+     "would have seen",
+     "had seen",
+     "would see",
+     "will have seen"
+    ],
+    "hint": "Had Samuel opened = If Samuel had opened.",
+    "explain": "Tercera condicional con inversión: had + sujeto + participio, y en la principal would have + participio.",
+    "onFail": "Edith abre un ojo: «I should have noticed, I assure you. He was holding my foot.»",
+    "tags": [
+     "conditional"
+    ],
+    "next": "s2b"
+   }
+  },
+  {
+   "id": "s2b",
+   "place": "The Willows, Bill’s room",
+   "kind": "document",
+   "art": "ld-carehome-room-v",
+   "intro": "His hat is on its hook. Maggie, who was brought up by a policeman, takes it down and runs a finger round the inside of the lining. There is a sheet of paper in it, folded very small.",
+   "introEs": "El sombrero está en su percha. Maggie, que se crió con un policía, lo descuelga y pasa un dedo por dentro del forro. Hay una hoja de papel, doblada muy pequeña.",
+   "doc": {
+    "type": "Found in Bill Tranter’s hat",
+    "text": "FOR THE COURT. 4 November 1993. I was on the desk.\nI wrote in the book: DCI Halloran in his office, 9 pm to 1 am.\nHe told me to. His light was off and his coat was gone.\nHe came in at twenty to one with wet shoes.\nHe said, You’ve a pension to think of, Bill.\nI thought of it. I have thought of it ever since."
+   },
+   "highlights": [
+    {
+     "text": "He came in at twenty to one with wet shoes.",
+     "clue": "note"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why is this sheet of paper so dangerous?",
+    "options": [
+     "It destroys the alibi Halloran has lived on for thirty years",
+     "It proves that Bill took part in the robbery",
+     "It shows that Teddy Marsh had wet shoes"
+    ],
+    "answer": "It destroys the alibi Halloran has lived on for thirty years",
+    "hint": "¿Dónde dijo siempre Halloran que estaba aquella noche?",
+    "explain": "La coartada de Halloran era el libro de la comisaría, y el libro lo escribió Tranter por orden suya. The alibi (that) he has lived on: la coartada de la que ha vivido.",
+    "onFail": "Maggie dobla la hoja por los mismos pliegues: «Thirty years. And it fits in a hat.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "The door at the Willows keeps a log. Unlike Miss Pell, it has no ear for music and has never been known to doubt itself.",
+   "introEs": "La puerta de The Willows lleva un registro. A diferencia de la señorita Pell, no tiene oído musical ni ha dudado nunca de sí misma.",
+   "doc": {
+    "type": "The Willows, garden door, Sunday",
+    "text": "21.05 OPEN. Code 4417 (S. Adeyemi)\n21.09 CLOSED\n22.00 OPEN. Code 4417 (S. Adeyemi)\n22.01 ALARM CALL, ambulance\nClock last adjusted by hand: 30 March"
+   },
+   "doc2": {
+    "type": "Ambulance service, Sunday",
+    "text": "21.01 Call received from the Willows.\nElderly man found in the garden. Very cold. No coat."
+   },
+   "highlights": [
+    {
+     "text": "Clock last adjusted by hand: 30 March",
+     "clue": "adjusted"
+    }
+   ],
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la conclusión.",
+    "sentence": "Nobody had put the door’s clock back, so it was really opened at five past ___.",
+    "answer": "eight",
+    "tr": "Nadie había retrasado el reloj de la puerta, así que en realidad se abrió a las ocho y cinco.",
+    "options": [
+     "eight",
+     "nine",
+     "ten",
+     "seven"
+    ],
+    "hint": "La misma llamada figura a las 22.01 en un sitio y a las 21.01 en otro.",
+    "explain": "El registro iba una hora adelantado: la ambulancia recibió a las 21.01 lo que la puerta anotó a las 22.01. Las 21.05 eran las 20.05, justo cuando empezaba el concierto.",
+    "onFail": "Maggie pone su reloj junto al papel y le quita una hora con el dedo.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "The Willows, the garden",
+   "kind": "task",
+   "art": "ld-carehome-garden",
+   "intro": "There is a bench, a frozen birdbath and a path which leads nowhere in particular. Samuel shows you the keypad by the door, and then his own hand, as if they had both let him down.",
+   "introEs": "Hay un banco, una pila para pájaros helada y un sendero que no lleva a ninguna parte. Samuel os enseña el teclado de la puerta y luego su propia mano, como si le hubieran fallado los dos.",
+   "chapter": {
+    "title": "Day 2 · Tuesday",
+    "text": "Five past eight.",
+    "textEs": "Las ocho y cinco."
+   },
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale quién más podía saber su código.",
+    "tiles": [
+     "Who",
+     "else",
+     "could",
+     "have",
+     "known",
+     "your",
+     "code",
+     "?",
+     "What",
+     "did",
+     "knew"
+    ],
+    "answer": "Who else could have known your code?",
+    "reply": {
+     "who": "samuel",
+     "fr": "...Nobody. I’ve never written it down. Except... on Sunday, when she arrived, the Superintendent asked for a breath of air before she went in. So I opened this door for her. She watched me do it. I remember thinking what a nice way she had of watching, as if I mattered."
+    },
+    "wrong": [
+     {
+      "match": "What else could have known your code?",
+      "fr": "What else? The door, I suppose."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Posibilidad en el pasado, con who como sujeto.",
+    "explain": "Who else could have known…?: could have + participio, una posibilidad pasada. Who es sujeto, así que no hay did.",
+    "onFail": "Samuel se mira los dedos uno a uno. Le repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "code",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Superintendent Voss writes an excellent statement. The car park at the Willows, whose clock is set by radio, writes a very short one.",
+   "introEs": "La comisaria Voss escribe una declaración excelente. El aparcamiento de The Willows, cuyo reloj se ajusta por radio, escribe una muy corta.",
+   "doc": {
+    "type": "Superintendent C. Voss, statement",
+    "text": "I called on Sergeant Tranter at Sir Raymond Halloran’s suggestion, to prepare him for the hearing. He was confused and was unable to tell me anything at all about that night. I said goodnight to him in his room and signed the book at a quarter to eight. By eight o’clock I was at home with my husband. I would ask that the nurse be treated with compassion."
+   },
+   "doc2": {
+    "type": "The Willows, car park barrier, Sunday",
+    "text": "18.52 IN. Car registered to C. Voss\n20.17 OUT. Car registered to C. Voss\n20.40 IN. Delivery, clean towels"
+   },
+   "highlights": [
+    {
+     "text": "20.17 OUT. Car registered to C. Voss",
+     "clue": "barrier"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase de la comisaria desmiente la barrera?",
+    "answer": "By eight o’clock I was at home with my husband.",
+    "hint": "Este reloj sí va en hora.",
+    "explain": "Su coche salió a las 20.17. A las 20.05, cuando se abrió la puerta del jardín, seguía allí, media hora después de haber firmado que se iba.",
+    "onFail": "Maggie subraya «compassion» con dos rayas: «That’s the word that gave me the chill.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "voss-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "The police station",
+   "kind": "dialogue",
+   "art": "ld-police-office",
+   "intro": "Claire Voss’s office is so tidy that it seems to be waiting for somebody else. There is one photograph on the wall: a young constable shaking hands with Sir Raymond Halloran.",
+   "introEs": "El despacho de Claire Voss está tan ordenado que parece esperar a otra persona. En la pared hay una sola foto: una agente joven dándole la mano a sir Raymond Halloran.",
+   "lines": [
+    {
+     "who": "voss",
+     "fr": "A wretched business. One does all one can for them, and then somebody forgets to shut a door."
+    },
+    {
+     "who": "voss",
+     "fr": "He couldn’t tell me a thing, poor old boy. He just rambled. Wet shoes, wet shoes, over and over again."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why did you go in person?",
+     "answer": "Sir Raymond had asked that it be done kindly. He’s very good to his old men.",
+     "clue": "asked"
+    },
+    {
+     "ask": "How long have you known him?",
+     "answer": "Since I was nineteen. He paid for my training. He has paid for a great many people.",
+     "clue": "paid"
+    },
+    {
+     "ask": "Who told Colin Speight that some notebooks had been posted?",
+     "answer": "I’m not aware that anybody did. Is that relevant?",
+     "clue": "leak"
+    },
+    {
+     "ask": "Were you with Bill when he fell ill?",
+     "answer": "He was perfectly well when I left him. I tucked him in myself."
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "choice",
+    "prompt": "Which detail shows that Bill had told her everything?",
+    "options": [
+     "The wet shoes",
+     "The open door",
+     "The young constable in the photograph"
+    ],
+    "answer": "The wet shoes",
+    "hint": "¿Dónde has leído eso antes?",
+    "explain": "Declaró que no le había contado «anything at all about that night», pero los zapatos mojados son el detalle central de la nota, y la nota estaba escondida en un sombrero.",
+    "onFail": "Maggie, ya en la calle, se mira los pies: «Nobody rambles about shoes unless there were shoes.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "shoes",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 11.30 pm",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "One new message. The voice is thin, exact and wide awake, and it pauses in all the right places.",
+   "introEs": "Un mensaje nuevo. La voz es fina, exacta y muy despierta, y hace las pausas justo donde toca.",
+   "voicemail": {
+    "who": "edith",
+    "time": "Tuesday, 11.21 pm",
+    "fr": "This is Edith Pell. I have been lying here thinking about what I was asked, as distinct from what I saw. When Samuel had found my pills, I went up to bed. My window looks onto the garden. There was a woman leading the Sergeant down the path by the elbow, ever so tenderly. He was in his slippers. She sat him on the bench, and she said, quite distinctly, «Wait here, Sergeant. He’s coming to fetch you himself.» And he sat up straight. He was still sitting up straight, my dear, when I drew the curtains. I supposed that somebody was coming.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "The woman told him to ___ for somebody who was never going to come.",
+    "answer": "wait",
+    "tr": "La mujer le dijo que esperara a alguien que no iba a venir nunca.",
+    "hint": "La primera palabra que le dijo en el banco.",
+    "explain": "«Wait here, Sergeant.» En estilo indirecto, la orden pasa a told him to wait. Bill no se perdió: obedeció.",
+    "onFail": "Lo pones otra vez, y Edith espera contigo entre frase y frase.",
+    "tags": [
+     "listening"
+    ],
+    "clue": "bench",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Maggie has drawn two clocks on the blackboard, one of them wrong. It takes her a while to turn round.",
+   "introEs": "Maggie ha dibujado dos relojes en la pizarra, uno de ellos equivocado. Tarda un rato en darse la vuelta.",
+   "chapter": {
+    "title": "Day 3 · Wednesday",
+    "text": "Two clocks.",
+    "textEs": "Dos relojes."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "When was the garden door really opened?",
+      "options": [
+       "At five past nine",
+       "At a quarter to eight",
+       "At five past eight"
+      ],
+      "answer": "At five past eight"
+     },
+     {
+      "label": "Who opened it?",
+      "options": [
+       "Superintendent Voss",
+       "Samuel Adeyemi",
+       "Bill Tranter himself"
+      ],
+      "answer": "Superintendent Voss"
+     },
+     {
+      "label": "Why was Samuel’s code used?",
+      "options": [
+       "It was written beside the door",
+       "He had given it to Bill",
+       "She had watched him type it in"
+      ],
+      "answer": "She had watched him type it in"
+     },
+     {
+      "label": "What was the Court not supposed to hear?",
+      "options": [
+       "That Bill had been losing his memory",
+       "That Teddy Marsh had owned a pub",
+       "That Halloran had been out that night"
+      ],
+      "answer": "That Halloran had been out that night"
+     }
+    ],
+    "hint": "Un reloj sin retrasar, unos dedos observados y unos zapatos.",
+    "explain": "Voss aprendió el código a las siete, fingió irse a las 19.45 y a las 20.05 sacó a Bill al jardín. Como la puerta iba una hora adelantada, el registro señaló a Samuel, que a las nueve estaba solo.",
+    "onFail": "Maggie borra el reloj equivocado: «Which of these two would you believe?»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«Never mind who did it, for the moment,» says Maggie. «There’s a man downstairs who can’t go to work. Clear him.»",
+   "introEs": "«Never mind who did it, for the moment», dice Maggie. «There’s a man downstairs who can’t go to work. Clear him.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "When the door was opened, Samuel was in another room, in front of a witness.",
+    "answer": [
+     "adjusted",
+     "pills"
+    ],
+    "options": [
+     "adjusted",
+     "pills",
+     "code",
+     "note",
+     "asked",
+     "paid",
+     "visit"
+    ],
+    "hint": "Una pista corrige la hora; la otra dice dónde estaba él.",
+    "explain": "Sin corregir la hora, la coartada no sirve: a las nueve estaba solo. A las ocho y cinco buscaba pastillas debajo de una butaca, con la señorita Pell delante.",
+    "onFail": "Maggie devuelve la ficha: «That’s for hanging her. I asked you to free him.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "The law courts",
+   "kind": "dialogue",
+   "art": "ld-courtroom",
+   "intro": "The corridor outside Court Two. Claire Voss is in uniform, with her gloves in her hand. She’s here to tell the judges, with regret, that there is no witness.",
+   "introEs": "El pasillo de la Sala 2. Claire Voss va de uniforme, con los guantes en la mano. Ha venido a decir a los jueces, con pesar, que no hay testigo.",
+   "chapter": {
+    "title": "Day 4 · Monday",
+    "text": "Court Two.",
+    "textEs": "Sala 2."
+   },
+   "lines": [
+    {
+     "who": "voss",
+     "fr": "I’ve got four minutes. Was there something you wanted to add?"
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale cómo sabía lo de los zapatos mojados.",
+    "tiles": [
+     "How",
+     "did",
+     "you",
+     "know",
+     "about",
+     "the",
+     "wet",
+     "shoes",
+     "?",
+     "Who",
+     "were",
+     "knew"
+    ],
+    "answer": "How did you know about the wet shoes?",
+    "reply": {
+     "who": "voss",
+     "fr": "...He told me. He told me twice, with the time. I rang Sir Raymond from the corridor, and he didn’t raise his voice. He never does. He said it was going to be a very cold night, and that it would be a kindness. He didn’t ask me to do anything. I’d like that written down, please. It’s the cleverest thing about him: he never asks."
+    },
+    "wrong": [
+     {
+      "match": "How did you know the wet shoes?",
+      "fr": "Know them? We were never introduced."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Know about: estar al tanto de algo.",
+    "explain": "Know something = conocerlo; know about something = haber oído de ello. Y esa pregunta solo tiene dos respuestas: o Bill habló, o ella leyó la nota.",
+    "onFail": "Voss se pone un guante, dedo a dedo. Le repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 7 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report. Samuel has asked for a copy, to show his mother. Maggie says he can have ten.",
+   "introEs": "El informe. Samuel ha pedido una copia para enseñársela a su madre. Maggie dice que puede llevarse diez.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "Sergeant Tranter did not wander into the garden: he was led there and told to wait. The door was opened while the nurse whose code was used was in another room. Had anyone remembered to put a clock back, no innocent man would have been suspended.",
+    "tiles": [
+     "Sergeant Tranter did not wander into the garden:",
+     "he was led there and told to wait.",
+     "The door was opened while the nurse whose code was used",
+     "was in another room.",
+     "Had anyone remembered to put a clock back,",
+     "no innocent man would have been suspended."
+    ],
+    "kicker": "Redacción",
+    "hint": "Qué no ocurrió, qué ocurrió y qué lo habría evitado.",
+    "explain": "The nurse whose code was used: whose = cuyo. Had anyone remembered: condicional invertida, propia del registro formal.",
+    "onFail": "Maggie corrige «wander» a lápiz y luego lo deja como estaba.",
+    "tags": [
+     "word-order"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "One more page, for the judges. Bill’s hat is on the desk. Nobody has suggested moving it.",
+   "introEs": "Una página más, para los jueces. El sombrero de Bill está en la mesa. Nadie ha propuesto quitarlo.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica al tribunal quién llevó a Bill al jardín y qué iba a declarar.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Voss",
+       "Superintendent",
+       "Claire"
+      ]
+     },
+     {
+      "es": "qué falla en el registro",
+      "any": [
+       "clock",
+       "hour",
+       "log",
+       "adjusted",
+       "put back"
+      ]
+     },
+     {
+      "es": "qué iba a contar Bill",
+      "any": [
+       "alibi",
+       "station",
+       "not there",
+       "absent",
+       "wet shoes",
+       "out that night"
+      ]
+     },
+     {
+      "es": "a quién perjudicaba",
+      "any": [
+       "Halloran",
+       "Raymond"
+      ]
+     }
+    ],
+    "answer": "Superintendent Voss led Bill Tranter into the garden at five past eight, using the nurse’s code; the log was an hour fast. Bill was going to say that Halloran had not been at the station on the night of the robbery, and that his alibi was false.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "Three judges will read it, and so will Samuel’s mother. Decide what goes in.",
+   "introEs": "Lo leerán tres jueces y la madre de Samuel. Decide qué entra.",
+   "headline": {
+    "answer": "He was never there and now we can prove it",
+    "tiles": [
+     "He",
+     "was",
+     "never",
+     "there",
+     "and",
+     "now",
+     "we",
+     "can",
+     "prove",
+     "it"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The log at the garden door was an hour fast.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "Superintendent Voss’s car left at 20.17, and not before eight as she had stated.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Bill Tranter sat up straight and waited for somebody who never came.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Sir Raymond Halloran gave the order to kill the witness.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Bill’s note says that Halloran came in at twenty to one with wet shoes.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "visit": {
+   "fr": "Superintendent Voss visited Bill on Sunday.",
+   "es": "La comisaria Voss visitó a Bill el domingo."
+  },
+  "tune": {
+   "fr": "The door was heard just after eight.",
+   "es": "La puerta sonó poco después de las ocho."
+  },
+  "pills": {
+   "fr": "Samuel was picking up Miss Pell’s pills.",
+   "es": "Samuel recogía las pastillas de la señorita Pell."
+  },
+  "clocks": {
+   "fr": "The clocks had gone back on Saturday night.",
+   "es": "El sábado por la noche había cambiado la hora."
+  },
+  "note": {
+   "fr": "Halloran came in at 00.40 with wet shoes.",
+   "es": "Halloran llegó a las 0.40 con los zapatos mojados."
+  },
+  "adjusted": {
+   "fr": "The door’s clock had not been put back.",
+   "es": "Nadie había retrasado el reloj de la puerta."
+  },
+  "code": {
+   "fr": "Voss had watched Samuel type his code.",
+   "es": "Voss vio a Samuel teclear el código."
+  },
+  "barrier": {
+   "fr": "Voss’s car left at 20.17.",
+   "es": "El coche de Voss salió a las 20.17."
+  },
+  "asked": {
+   "fr": "Halloran had suggested the visit.",
+   "es": "La visita la sugirió Halloran."
+  },
+  "paid": {
+   "fr": "Halloran paid for her training.",
+   "es": "Halloran le pagó los estudios."
+  },
+  "leak": {
+   "fr": "Voss avoids the question about Speight.",
+   "es": "Voss esquiva la pregunta sobre Speight."
+  },
+  "shoes": {
+   "fr": "Voss knew about the wet shoes.",
+   "es": "Voss sabía lo de los zapatos mojados."
+  },
+  "bench": {
+   "fr": "A woman told Bill to wait on the bench.",
+   "es": "Una mujer le dijo a Bill que esperara en el banco."
+  },
+  "confession": {
+   "fr": "Halloran «never asks».",
+   "es": "Halloran «nunca pide nada»."
+  },
+  "voss-lies": {
+   "fr": "Voss was not at home at eight.",
+   "es": "A las ocho Voss no estaba en casa."
+  }
+ },
+ "ending": {
+  "base": "El tribunal anula la condena de Teddy Marsh en once minutos. Grace pregunta si puede quedarse con el papel, y el presidente del tribunal se levanta para dárselo en mano. Samuel vuelve a The Willows. Lo primero que hace es poner en hora los relojes, los catorce. Sir Raymond Halloran, a la salida, declara a la prensa que se ha hecho justicia. No parpadea.",
+  "discreet": "No contaste cómo esperó Bill. Miss Pell te lo pregunta, tú se lo dices, y aquella tarde toca algo muy lento.",
+  "indiscreet": "La frase del banco sale en todas las portadas. Miss Pell deja de abrir las cortinas.",
+  "rumour": "Sir Raymond escribe a los periódicos para pedir que se os trate con compasión. Usa esa palabra.",
+  "ifClue": {
+   "leak": "En el ordenador de Voss aparece el mensaje a Speight sobre los cuadernos de Gloria. Dos líneas, sin firma. Empieza por «Sir»."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a hearing",
+    "una vista (judicial)"
+   ],
+   [
+    "a witness",
+    "un testigo"
+   ],
+   [
+    "an alibi",
+    "una coartada"
+   ],
+   [
+    "to wander",
+    "deambular, vagar"
+   ],
+   [
+    "a frost",
+    "una helada"
+   ],
+   [
+    "slippers",
+    "zapatillas de casa"
+   ],
+   [
+    "a nurse",
+    "un enfermero"
+   ],
+   [
+    "to suspend",
+    "suspender, apartar del puesto"
+   ],
+   [
+    "to ramble",
+    "divagar"
+   ],
+   [
+    "on duty",
+    "de guardia"
+   ],
+   [
+    "to put a clock back",
+    "retrasar un reloj"
+   ],
+   [
+    "a lining",
+    "un forro"
+   ],
+   [
+    "a bench",
+    "un banco"
+   ],
+   [
+    "to fetch",
+    "ir a buscar, recoger"
+   ],
+   [
+    "compassion",
+    "compasión"
+   ],
+   [
+    "to clear somebody",
+    "exculpar a alguien"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "put off",
+   "aplazado, aplazar"
+  ],
+  [
+   "caretaker",
+   "conserje"
+  ],
+  [
+   "ironed",
+   "planchado",
+   "iron"
+  ],
+  [
+   "horrid",
+   "horrible"
+  ],
+  [
+   "knees",
+   "rodillas",
+   "knee"
+  ],
+  [
+   "birdbath",
+   "pila para pájaros"
+  ],
+  [
+   "keypad",
+   "teclado"
+  ],
+  [
+   "let down",
+   "fallado, decepcionado"
+  ],
+  [
+   "tucked in",
+   "arropé",
+   "tuck in"
+  ],
+  [
+   "constable",
+   "agente de policía"
+  ],
+  [
+   "wretched",
+   "lamentable"
+  ],
+  [
+   "elbow",
+   "codo"
+  ],
+  [
+   "tenderly",
+   "con ternura"
+  ],
+  [
+   "drew",
+   "corrí (las cortinas)",
+   "draw"
+  ],
+  [
+   "as distinct from",
+   "a diferencia de"
+  ],
+  [
+   "movement",
+   "movimiento"
+  ],
+  [
+   "barrier",
+   "barrera"
+  ],
+  [
+   "chill",
+   "escalofrío"
+  ],
+  [
+   "by christmas",
+   "para Navidad"
+  ]
+ ]
+}

@@ -1,0 +1,925 @@
+{
+ "id": "en-c1-landlord",
+ "lang": "en",
+ "level": "C1",
+ "district": "newnham",
+ "role": "detective",
+ "title": "The Landlord",
+ "premise": "Teddy Marsh has been cleared, Superintendent Voss has been charged, and Sir Raymond Halloran has been photographed at both hearings, looking grave. He owns nothing and he has signed nothing. There isn’t a bank, a bill or a lease with his name on it. But on Monday morning a letter is pushed under Maggie’s door. The building has been sold. The agency has until Friday to leave, and three months’ rent is due.",
+ "premiseEs": "Teddy Marsh ha quedado libre de culpa, la comisaria Voss está imputada y a sir Raymond Halloran lo han fotografiado en las dos vistas con cara seria. No tiene nada y no ha firmado nada. No hay banco, factura ni contrato con su nombre. Pero el lunes por la mañana alguien mete una carta por debajo de la puerta de Maggie. Han vendido el edificio. La agencia tiene hasta el viernes para irse y debe tres meses de alquiler.",
+ "grammarTags": [
+  "inversion",
+  "deduction",
+  "register",
+  "relatives"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "labels": {
+  "kicker": "Quill & Daughter, report for everybody",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "tom": {
+   "name": "Tom Larkin",
+   "role": "El hombre de gris",
+   "voice": {
+    "rate": 0.84,
+    "pitch": 0.78,
+    "voice": 1
+   }
+  },
+  "halloran": {
+   "name": "Sir Raymond Halloran",
+   "role": "Comisario jefe retirado",
+   "voice": {
+    "rate": 0.88,
+    "pitch": 0.9,
+    "voice": 1
+   }
+  },
+  "drake": {
+   "name": "Fiona Drake",
+   "role": "Antigua agente inmobiliaria",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.98,
+    "voice": 0
+   }
+  },
+  "connie": {
+   "name": "Connie Doyle",
+   "role": "Camarera de The Blind Magpie",
+   "voice": {
+    "rate": 0.92,
+    "pitch": 0.88,
+    "voice": 0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Monday, 7.50. Maggie has read the letter three times and made a paper boat out of it. The boat is sailing across the desk towards a photograph you have never seen before: a tall man, laughing, with a small girl on his shoulders.",
+   "introEs": "Lunes, 7:50. Maggie ha leído la carta tres veces y ha hecho con ella un barco de papel. El barco cruza la mesa hacia una foto que no habías visto nunca: un hombre alto que se ríe, con una niña a hombros.",
+   "chapter": {
+    "title": "Day 1 · Monday",
+    "text": "The rent is due.",
+    "textEs": "Toca pagar el alquiler."
+   },
+   "lines": [
+    {
+     "who": "maggie",
+     "fr": "The stairs, the radiator, the betting shop. He’s bought the lot, for the pleasure of watching us carry a desk down two flights."
+    },
+    {
+     "who": "maggie",
+     "fr": "He used to come to Sunday lunch, you know. He carved."
+    },
+    {
+     "who": "maggie",
+     "fr": "My father was found dead in his car, by the river, on the twelfth of March 2001. His heart, they said. He’d had it looked at that Christmas. It was the only part of him that worked."
+    },
+    {
+     "who": "maggie",
+     "fr": "Two days later, the Marsh file was taken out and copied. I’ve been walking past those two dates for months, as one walks past a mirror."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What has Maggie finally let herself connect?",
+    "options": [
+     "Her father’s death and the replacing of the confession",
+     "The sale of the building and the closing of the pub",
+     "Her father’s illness and his Sunday lunches"
+    ],
+    "answer": "Her father’s death and the replacing of the confession",
+    "hint": "12 de marzo y 14 de marzo de 2001.",
+    "explain": "El 12 murió Arthur Quill; el 14 se retiró el original de la confesión. Maggie tenía las dos fechas delante y no había querido ponerlas juntas.",
+    "onFail": "Maggie pone el barco de papel entre dos hojas del calendario.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Maggie’s mother’s house, the attic",
+   "kind": "document",
+   "art": "ld-attic-v",
+   "intro": "Everything that Arthur Quill left behind fits into one trunk. Maggie has never opened it. She has always been about to.",
+   "introEs": "Todo lo que dejó Arthur Quill cabe en un baúl. Maggie no lo ha abierto nunca. Siempre ha estado a punto.",
+   "doc": {
+    "type": "Letter, handwritten, 12 March 2001",
+    "text": "My dear Eleanor,\nI was told at nine this morning, and I have not been able to work since. I like to think that he felt nothing. He will have been sitting there as he always did, with his glasses on the end of his nose and the Marsh file open on his knees. You must let me take care of everything.\nEver yours,\nRaymond Halloran"
+   },
+   "doc2": {
+    "type": "Police property list, 12 March 2001, 7.40 am",
+    "text": "Found with A. Quill, in his car:\nOne wallet. One set of keys.\nOne pair of reading glasses, worn at the time.\nOne beer mat, the Blind Magpie.\nNothing else in the vehicle."
+   },
+   "highlights": [
+    {
+     "text": "Nothing else in the vehicle.",
+     "clue": "list"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase solo pudo escribirla alguien que hubiera llegado antes que la policía?",
+    "answer": "He will have been sitting there as he always did, with his glasses on the end of his nose and the Marsh file open on his knees.",
+    "hint": "¿Qué hay en la carta que no está en la lista?",
+    "explain": "A las 7.40 en el coche no había ningún expediente. Halloran sabe que Arthur lo tenía abierto sobre las rodillas porque lo vio allí, y porque se lo llevó.",
+    "onFail": "Maggie se pone las gafas de su padre, se las quita y vuelve a leer.",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "letter",
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Riverside, the landing stage",
+   "kind": "dialogue",
+   "art": "ld-riverside",
+   "intro": "He’s sitting on the bollard, in a grey coat, with his hat on his knee. He is very tall, even sitting down. Maggie stops ten feet away and, for some reason, whistles. He whistles back.",
+   "introEs": "Está sentado en el noray, con un abrigo gris y el sombrero en la rodilla. Es altísimo, incluso sentado. Maggie se para a tres metros y, sin saber por qué, silba. Él le contesta silbando.",
+   "lines": [
+    {
+     "who": "tom",
+     "fr": "You’ve got taller."
+    },
+    {
+     "who": "tom",
+     "fr": "I’d have come up to the office, only I’ve gone off stairs."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What did you tell my father?",
+     "answer": "Everything, in February 2001. He’d been wrong for eight years, and he wanted to be right by Monday. So he asked for the Marsh file. That was all it took: he asked.",
+     "clue": "told"
+    },
+    {
+     "ask": "Did you see who pushed you into the river?",
+     "answer": "No. I heard him. «Nothing personal, Tom,» he said. «It’s only the rent.» I’d know that voice anywhere, and no jury in England would give you tuppence for it.",
+     "clue": "voice"
+    },
+    {
+     "ask": "Who knows that you were in the river at all?",
+     "answer": "Connie. You two. And him.",
+     "clue": "river"
+    },
+    {
+     "ask": "Why beer mats?",
+     "answer": "Paper gets filed. A beer mat gets kept."
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la estructura enfática.",
+    "sentence": "It was only when Arthur died ___ Tom went back into hiding.",
+    "answer": "that",
+    "tr": "Solo cuando murió Arthur volvió Tom a esconderse.",
+    "options": [
+     "that",
+     "when",
+     "which",
+     "than"
+    ],
+    "hint": "It was… + el segundo elemento de la construcción.",
+    "explain": "Oración hendida: It was only when… that… El español dice «fue entonces cuando»; el inglés, that.",
+    "onFail": "Tom mira el agua mientras piensas. No parece tener prisa: ha tenido treinta años.",
+    "tags": [
+     "relatives"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "The expert has been sent four pieces of paper and a drawing of a bird. Her answer is the longest thing she has ever written to you, and there isn’t a doubt in it.",
+   "introEs": "La experta ha recibido cuatro papeles y el dibujo de un pájaro. Su respuesta es lo más largo que os ha escrito nunca, y no contiene ni una duda.",
+   "doc": {
+    "type": "Handwriting expert, final report",
+    "text": "A. Forty betting slips, Regent Street.\nB. Rent receipts, Larkin House, 1996 to 2003.\nC. Visiting card with a magpie, found with G. Stubbs’s money.\nD. Letter to Mrs E. Quill, 2001.\nAll of these are the work of one person. A, B and C are unsigned. In thirty years he appears to have signed nothing, except when he was being kind."
+   },
+   "highlights": [
+    {
+     "text": "All of these are the work of one person.",
+     "clue": "hand"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why does everything depend on the letter?",
+    "options": [
+     "It is the only one of the four that bears a name",
+     "It is the only one written in the right order",
+     "It is the oldest of the four documents"
+    ],
+    "answer": "It is the only one of the four that bears a name",
+    "hint": "A, B y C no llevan firma.",
+    "explain": "Los boletos, los recibos y la tarjeta son del Landlord, pero anónimos. La carta es de la misma mano y está firmada: la única vez que quiso quedar bien le puso nombre a todo lo demás.",
+    "onFail": "Maggie pone la carta en el centro y los otros papeles alrededor, como los números de un reloj.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Sir Raymond’s house, Newnham",
+   "kind": "dialogue",
+   "art": "ld-halloran-house",
+   "intro": "The conservatory is full of orchids, and Sir Raymond is talking to one of them. He has put out three cups. He was expecting you, or he would like you to think so.",
+   "introEs": "El invernadero está lleno de orquídeas, y sir Raymond habla con una de ellas. Ha sacado tres tazas. Os esperaba, o le gustaría que lo creyerais.",
+   "chapter": {
+    "title": "Day 2 · Tuesday",
+    "text": "A restful house.",
+    "textEs": "Una casa muy tranquila."
+   },
+   "lines": [
+    {
+     "who": "halloran",
+     "fr": "I don’t own this house, you know. I merely live in it. You can’t imagine how restful that is."
+    },
+    {
+     "who": "halloran",
+     "fr": "Poor Bill. Poor Claire. One tries to help people, and one can’t be everywhere."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who does own it?",
+     "answer": "A widow in Jersey, I believe. She has never seen it. She has never seen any of them.",
+     "clue": "nothing"
+    },
+    {
+     "ask": "Have you bought our building?",
+     "answer": "Has somebody? How very tiresome for you. I could always have a word.",
+     "clue": "word"
+    },
+    {
+     "ask": "What do you remember of my father’s last week?",
+     "answer": "That he was tired. He had begun asking for old files. I told him to go home, Margaret. I wish that he had."
+    },
+    {
+     "ask": "Will you be coming to the Magpie on Friday?",
+     "answer": "To unveil Tom’s plaque? My dear, I shouldn’t miss it for the world. I’ve kept the speech.",
+     "clue": "speech"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "choice",
+    "prompt": "What is he really telling you about the house?",
+    "options": [
+     "That nothing he controls can be traced back to him",
+     "That he can no longer afford to buy one",
+     "That he would like Maggie to have it"
+    ],
+    "answer": "That nothing he controls can be traced back to him",
+    "hint": "«I merely live in it.»",
+    "explain": "Merely = tan solo. No es modestia: vive en casas ajenas, a nombre de gente que no las ha visto. Por eso en treinta años nadie ha encontrado un solo papel.",
+    "onFail": "Maggie no se ha bebido el té. Lo ha echado, con disimulo, en una orquídea.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "The prison, visiting room",
+   "kind": "task",
+   "art": "ld-visiting-room",
+   "intro": "Fiona Drake has done something clever with a prison cardigan. She sits down as though the table were hers, and looks at the clock to show that she can give you twenty minutes.",
+   "introEs": "Fiona Drake ha hecho algo ingenioso con la chaqueta de la cárcel. Se sienta como si la mesa fuera suya y mira el reloj para que veáis que os concede veinte minutos.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale si reconocería su voz si volviera a oírla.",
+    "tiles": [
+     "Would",
+     "you",
+     "recognise",
+     "his",
+     "voice",
+     "if",
+     "you",
+     "heard",
+     "it",
+     "again",
+     "?",
+     "Will",
+     "hear",
+     "were"
+    ],
+    "answer": "Would you recognise his voice if you heard it again?",
+    "reply": {
+     "who": "drake",
+     "fr": "...Anywhere, darling. It’s such a kind voice. It has never told me to do anything; it has only ever wondered whether I might. But a voice isn’t evidence. One of us, and they’d laugh. You’d need the whole lot in one room: me, that dreadful Bursar, the horse man, the auctioneer. All of us hearing it at the same moment, and none of us knowing who was going to speak."
+    },
+    "wrong": [
+     {
+      "match": "Will you recognise his voice if you heard it again?",
+      "fr": "Will I? Would I. Do let’s be precise."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Situación hipotética: if + pasado, would + infinitivo.",
+    "explain": "Segunda condicional: Would you recognise… if you heard…? Con will, la condición iría en presente (if you hear).",
+    "onFail": "Drake se mira las uñas, que siguen perfectas. Le repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "eight",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 0.05 am",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "One new message. In the background somebody is hammering, and somebody else is humming.",
+   "introEs": "Un mensaje nuevo. Al fondo alguien da martillazos y otra persona tararea.",
+   "voicemail": {
+    "who": "connie",
+    "time": "Wednesday, 11.58 pm",
+    "fr": "It’s Connie, love. Dev’s mended the floor, and I’ve done the glasses twice. They’ve all said yes. The prison’s sending a van. I’ve put eight chairs in the cellar, with the hatch in the ceiling open, so they’ll hear every word from the bar, and they won’t know who’s talking. And the plaque’s come. It’s lovely. «Thomas Larkin, who disappeared on the 4th of November 1993.» Disappeared, it says. I didn’t let them put how. I’ve never told a living soul how. So don’t you go telling anybody either.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "The plaque says that Tom disappeared, but it doesn’t say ___.",
+    "answer": "how",
+    "tr": "La placa dice que Tom desapareció, pero no dice cómo.",
+    "hint": "La palabra que Connie no dejó poner.",
+    "explain": "It doesn’t say how. Lo saben Connie, Tom, Maggie, tú… y el hombre que lo empujó.",
+    "onFail": "Lo pones otra vez y te fijas en el final: «I didn’t let them put how».",
+    "tags": [
+     "listening"
+    ],
+    "clue": "plaque",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The last blackboard. There are boxes everywhere. Maggie has packed the kettle, unpacked it, and made tea.",
+   "introEs": "La última pizarra. Hay cajas por todas partes. Maggie ha guardado el hervidor, lo ha vuelto a sacar y ha hecho té.",
+   "chapter": {
+    "title": "Day 3 · Thursday",
+    "text": "Eight chairs.",
+    "textEs": "Ocho sillas."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "What did Halloran take out of the car?",
+      "options": [
+       "Arthur’s reading glasses",
+       "The Marsh file",
+       "A beer mat"
+      ],
+      "answer": "The Marsh file"
+     },
+     {
+      "label": "What ties his name to the slips and the receipts?",
+      "options": [
+       "A letter of condolence",
+       "A signature on a lease",
+       "A photograph from 1993"
+      ],
+      "answer": "A letter of condolence"
+     },
+     {
+      "label": "What has nobody outside this circle been told?",
+      "options": [
+       "That Tom went into the river",
+       "That Tom was a policeman",
+       "That Tom used to visit the pub"
+      ],
+      "answer": "That Tom went into the river"
+     },
+     {
+      "label": "What must he be allowed to do on Friday?",
+      "options": [
+       "Buy the pub",
+       "Make his speech",
+       "Meet Fiona Drake"
+      ],
+      "answer": "Make his speech"
+     }
+    ],
+    "hint": "Un expediente, una carta, un río y un discurso.",
+    "explain": "No hace falta acusarlo de nada. Basta con dejarle hablar delante de ocho personas que conocen su voz, y esperar a que cuente algo que nadie le ha contado.",
+    "onFail": "Maggie se sienta en una caja: «He’s never made a mistake by being cruel. Only by being charming.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«This one’s mine,» says Maggie. «But you do it. My hand’s not steady.»",
+   "introEs": "«This one’s mine», dice Maggie. «But you do it. My hand’s not steady.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Halloran saw Arthur Quill dead before the police did.",
+    "answer": [
+     "letter",
+     "list"
+    ],
+    "options": [
+     "letter",
+     "list",
+     "hand",
+     "told",
+     "nothing",
+     "voice",
+     "word"
+    ],
+    "hint": "Dos papeles del mismo día que no cuentan lo mismo.",
+    "explain": "La carta habla de un expediente sobre las rodillas; la lista de las 7.40 no lo recoge. Quien lo vio estuvo allí antes. La letra prueba que es el Landlord, pero no que estuviera en el coche.",
+    "onFail": "Maggie devuelve la ficha sin mirarla: «That’s who he is. This is where he was.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "The Blind Magpie, reopened",
+   "kind": "dialogue",
+   "art": "ld-magpie-bar",
+   "intro": "Friday, seven o’clock. Every light is on. Sir Raymond taps a glass, and the whole bar goes quiet, and so does the cellar underneath it. By the door, a tall man is hanging up his coat with his back to the room.",
+   "introEs": "Viernes, siete de la tarde. Están todas las luces encendidas. Sir Raymond da unos golpecitos en una copa y el bar entero se calla, y también el sótano que hay debajo. Junto a la puerta, un hombre alto cuelga el abrigo de espaldas a la sala.",
+   "chapter": {
+    "title": "Day 4 · Friday",
+    "text": "Last orders.",
+    "textEs": "La última ronda."
+   },
+   "lines": [
+    {
+     "who": "halloran",
+     "fr": "Friends. Tom Larkin was the best of us. He left this very bar one November night, and he was never seen again."
+    },
+    {
+     "who": "halloran",
+     "fr": "I often think of him when it’s cold. I think of him going down into that black water, with nobody there to hear him."
+    },
+    {
+     "who": "halloran",
+     "fr": "And to whoever did it, I say this: sooner or later, the rent falls due."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale cómo sabía que Tom había acabado en el agua.",
+    "tiles": [
+     "How",
+     "did",
+     "you",
+     "know",
+     "that",
+     "he",
+     "had",
+     "gone",
+     "into",
+     "the",
+     "water",
+     "?",
+     "Who",
+     "went",
+     "has"
+    ],
+    "answer": "How did you know that he had gone into the water?",
+    "reply": {
+     "who": "halloran",
+     "fr": "...Why, it’s on the plaque. No. No, it isn’t, is it? How careless of me. One tells a thing to oneself so often that one forgets nobody else has heard it. ...Ah. Good evening, Tom. You’re looking well. I take it that there are people under the floor? Yes. I thought the room was a little too quiet. Well. I do hope that somebody is paying for the drinks."
+    },
+    "wrong": [
+     {
+      "match": "How did you know the water?",
+      "fr": "Slightly. One has fished in it."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Un hecho anterior a otro pasado: past perfect.",
+    "explain": "How did you know that he had gone…?: did para saber, had gone para lo anterior. Nadie se lo había contado: solo podía saberlo quien lo empujó.",
+    "onFail": "El silencio es tan largo que se oye la trampilla. Repites la pregunta, palabra por palabra.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, midnight",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The boxes haven’t been collected. It turns out that nobody can evict you on behalf of a widow who doesn’t exist. Maggie has sat down to dictate, and then has pushed the machine towards you.",
+   "introEs": "Nadie ha venido a por las cajas. Resulta que no te pueden desahuciar en nombre de una viuda que no existe. Maggie se ha sentado a dictar y luego te ha empujado la máquina.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del último informe.",
+    "answer": "Sir Raymond Halloran owned nothing and signed nothing, which is precisely how he came to control so much. Such was his confidence that he put his name to only one letter in thirty years. In it he describes a file which had been taken from a dead man’s knees before the police arrived.",
+    "tiles": [
+     "Sir Raymond Halloran owned nothing and signed nothing,",
+     "which is precisely how he came to control so much.",
+     "Such was his confidence that he put his name",
+     "to only one letter in thirty years.",
+     "In it he describes a file which had been taken",
+     "from a dead man’s knees before the police arrived."
+    ],
+    "kicker": "Redacción",
+    "hint": "El método, la excepción y lo que la excepción cuenta.",
+    "explain": "Which is precisely how…: relativa que retoma toda la frase. Such was his confidence that…: inversión enfática. Which had been taken: pasiva en past perfect.",
+    "onFail": "Maggie lo lee moviendo los labios. No corrige nada.",
+    "tags": [
+     "word-order"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«One more,» says Maggie. «Long. I want it to be long.»",
+   "introEs": "«One more», dice Maggie. «Long. I want it to be long.»",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica quién es the Landlord y cómo lo sabemos.",
+    "ideas": [
+     {
+      "es": "quién es",
+      "any": [
+       "Halloran",
+       "Raymond"
+      ]
+     },
+     {
+      "es": "qué dice la letra",
+      "any": [
+       "handwriting",
+       "letter",
+       "slips",
+       "receipts",
+       "hand"
+      ]
+     },
+     {
+      "es": "qué vio en el coche de Arthur",
+      "any": [
+       "file",
+       "knees",
+       "car",
+       "Arthur",
+       "Quill"
+      ]
+     },
+     {
+      "es": "qué se le escapó en el pub",
+      "any": [
+       "water",
+       "river",
+       "plaque",
+       "speech",
+       "drown"
+      ]
+     }
+    ],
+    "answer": "Sir Raymond Halloran is the Landlord. The slips and the receipts are in the same handwriting as a letter that he signed. The letter mentions a file which only the person who had been in Arthur Quill’s car could have seen, and in his speech he spoke of the river, about which nobody had told him.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "Everybody will read this one. Decide what goes in.",
+   "introEs": "Este lo va a leer todo el mundo. Decide qué entra.",
+   "headline": {
+    "answer": "The Landlord signed only one letter in thirty years",
+    "tiles": [
+     "The",
+     "Landlord",
+     "signed",
+     "only",
+     "one",
+     "letter",
+     "in",
+     "thirty",
+     "years"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The slips, the receipts and the signed letter were written by the same person.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "Halloran mentioned a file which was not in the car when the police arrived.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Arthur Quill had known for a month that he had sent an innocent man to prison.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Arthur Quill was poisoned.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Halloran knew that Tom had gone into the river before anyone had said so.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "letter": {
+   "fr": "Halloran describes the file on Arthur’s knees.",
+   "es": "Halloran describe el expediente sobre las rodillas de Arthur."
+  },
+  "list": {
+   "fr": "The police found no file in the car.",
+   "es": "La policía no encontró ningún expediente en el coche."
+  },
+  "told": {
+   "fr": "Tom told Arthur everything in February 2001.",
+   "es": "Tom se lo contó todo a Arthur en febrero de 2001."
+  },
+  "voice": {
+   "fr": "Tom only heard the man who pushed him.",
+   "es": "Tom solo oyó al hombre que lo empujó."
+  },
+  "river": {
+   "fr": "Hardly anybody knows about the river.",
+   "es": "Casi nadie sabe lo del río."
+  },
+  "hand": {
+   "fr": "One person wrote the slips, the receipts and the letter.",
+   "es": "Una sola persona escribió los boletos, los recibos y la carta."
+  },
+  "nothing": {
+   "fr": "Halloran owns nothing in his own name.",
+   "es": "Halloran no tiene nada a su nombre."
+  },
+  "word": {
+   "fr": "Halloran offers to «have a word».",
+   "es": "Halloran se ofrece a «hablar con alguien»."
+  },
+  "speech": {
+   "fr": "Halloran has kept his speech about Tom.",
+   "es": "Halloran ha guardado su discurso sobre Tom."
+  },
+  "eight": {
+   "fr": "Many people would recognise his voice.",
+   "es": "Mucha gente reconocería su voz."
+  },
+  "plaque": {
+   "fr": "The plaque doesn’t say how Tom disappeared.",
+   "es": "La placa no dice cómo desapareció Tom."
+  },
+  "confession": {
+   "fr": "Halloran knew about the water.",
+   "es": "Halloran sabía lo del agua."
+  }
+ },
+ "ending": {
+  "base": "Ocho personas que no se soportan firman la misma frase: «That’s the voice.» Halloran sale entre dos agentes y le sujeta la puerta a uno de ellos. Tardan un año en encontrar a los dueños de todas las casas, y Larkin House recupera su primera luz un martes. Encima de la puerta sigue poniendo Quill & Daughter. Debajo, a lápiz, alguien ha añadido «and friend». Maggie dice que lo va a borrar. En la mesa hay una postal de Nueva York, sin firma: solo un pájaro.",
+  "discreet": "No contaste lo de Arthur. Maggie coge el lápiz y lo añade ella, con buena letra: «He was wrong for eight years. Then he asked for the file.»",
+  "indiscreet": "Lo de Arthur sale en todas partes. Maggie recorta el artículo y lo enmarca. «It’s true», dice. «And look how it ends.»",
+  "rumour": "Nadie probó nunca cómo murió Arthur Quill. Maggie te hace corregirlo antes de cenar. «Especially that one», dice. «Especially for him.»",
+  "ifClue": {
+   "speech": "El discurso de sir Raymond aparece doblado en cuatro bajo una mesa. Está escrito a mano. La experta pide quedárselo."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a landlord",
+    "un casero, el dueño de un pub"
+   ],
+   [
+    "a lease",
+    "un contrato de alquiler"
+   ],
+   [
+    "the rent is due",
+    "vence el alquiler"
+   ],
+   [
+    "to clear",
+    "exculpar"
+   ],
+   [
+    "to trace back to",
+    "relacionar con, rastrear hasta"
+   ],
+   [
+    "a plaque",
+    "una placa conmemorativa"
+   ],
+   [
+    "to unveil",
+    "descubrir, inaugurar"
+   ],
+   [
+    "condolence",
+    "pésame"
+   ],
+   [
+    "handwriting",
+    "letra, caligrafía"
+   ],
+   [
+    "to bear a name",
+    "llevar un nombre"
+   ],
+   [
+    "to evict",
+    "desahuciar"
+   ],
+   [
+    "on behalf of",
+    "en nombre de"
+   ],
+   [
+    "a voice",
+    "una voz"
+   ],
+   [
+    "to put one's name to",
+    "firmar, poner su nombre en"
+   ],
+   [
+    "to have a word",
+    "hablar con alguien (para influir)"
+   ],
+   [
+    "merely",
+    "tan solo"
+   ]
+  ],
+  "notebookPage": {
+   "id": "en7",
+   "lang": "en",
+   "intro": "Está en tu bolsillo, como el primero. The Blind Magpie, recién impreso. Por fin le han quitado la venda al pájaro.",
+   "text": "Last orders, please. The next one’s on me. — Tom"
+  }
+ },
+ "glossary": [
+  [
+   "flights",
+   "tramos de escalera",
+   "flight"
+  ],
+  [
+   "carved",
+   "trinchaba",
+   "carve"
+  ],
+  [
+   "trunk",
+   "baúl"
+  ],
+  [
+   "attic",
+   "desván"
+  ],
+  [
+   "tuppence",
+   "dos peniques"
+  ],
+  [
+   "gone off",
+   "dejado de gustar"
+  ],
+  [
+   "wallet",
+   "cartera"
+  ],
+  [
+   "bollard",
+   "noray"
+  ],
+  [
+   "restful",
+   "relajante"
+  ],
+  [
+   "widow",
+   "viuda"
+  ],
+  [
+   "tiresome",
+   "pesado, fastidioso"
+  ],
+  [
+   "conservatory",
+   "invernadero acristalado"
+  ],
+  [
+   "orchids",
+   "orquídeas",
+   "orchid"
+  ],
+  [
+   "hammering",
+   "dando martillazos",
+   "hammer"
+  ],
+  [
+   "humming",
+   "tarareando",
+   "hum"
+  ],
+  [
+   "mended",
+   "arreglado",
+   "mend"
+  ],
+  [
+   "taps",
+   "da golpecitos",
+   "tap"
+  ],
+  [
+   "steady",
+   "firme"
+  ],
+  [
+   "careless",
+   "descuidado"
+  ],
+  [
+   "fished",
+   "pescado",
+   "fish"
+  ],
+  [
+   "the lot",
+   "todo"
+  ],
+  [
+   "grave",
+   "serio"
+  ]
+ ]
+}
