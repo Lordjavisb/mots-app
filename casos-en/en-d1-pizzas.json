@@ -1,0 +1,551 @@
+{
+ "id": "en-d1-pizzas",
+ "lang": "en",
+ "level": "A1",
+ "district": "camden",
+ "role": "periodista",
+ "title": "Twelve Pizzas",
+ "premise": "En el piso 9 de un edificio de Camden no vive nadie. Aun así, cada viernes a las ocho llegan doce pizzas. Los vecinos hablan de fantasmas; Priya opina que los fantasmas no dan propina.",
+ "grammarTags": [
+  "there",
+  "present-continuous",
+  "questions"
+ ],
+ "start": "s1",
+ "helper": "Femi",
+ "labels": {
+  "kicker": "The Borough Lantern",
+  "headline": "Titular",
+  "facts": "¿Qué frases entran en la noticia?",
+  "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+  "button": "Publicar",
+  "done": "Publicado",
+  "published": "Tu noticia"
+ },
+ "characters": {
+  "priya": {
+   "name": "Priya Nair",
+   "role": "Jefa de la sección local",
+   "voice": {
+    "rate": 1.05,
+    "pitch": 1.05,
+    "voice": 0
+   }
+  },
+  "webb": {
+   "name": "Mr Webb",
+   "role": "Vecino del piso 8",
+   "voice": {
+    "rate": 0.95,
+    "pitch": 0.85,
+    "voice": 1
+   }
+  },
+  "jaz": {
+   "name": "Jaz",
+   "role": "Repartidor de pizzas",
+   "voice": {
+    "rate": 1.15,
+    "pitch": 1.1,
+    "voice": 1
+   }
+  },
+  "bea": {
+   "name": "Beatrice Hall",
+   "role": "Vecina del primero",
+   "voice": {
+    "rate": 0.95,
+    "pitch": 1.1,
+    "voice": 0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "The newsroom",
+   "kind": "dialogue",
+   "art": "ld-newsroom",
+   "intro": "Viernes, 17:00. Todos recogen para irse. Priya te corta el paso con un papel en la mano.",
+   "lines": [
+    {
+     "who": "priya",
+     "fr": "Flat 9, Camden Road. Nobody lives there. There’s no name on the door."
+    },
+    {
+     "who": "priya",
+     "fr": "But every Friday at eight, twelve pizzas arrive."
+    },
+    {
+     "who": "priya",
+     "fr": "The neighbours are talking about ghosts. Ghosts don’t eat pizza!"
+    },
+    {
+     "who": "priya",
+     "fr": "Go and see. And bring me a slice."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What is strange about Flat 9?",
+    "options": [
+     "Somebody orders food for an empty flat",
+     "The neighbours don’t like pizza",
+     "A ghost lives on the ninth floor"
+    ],
+    "answer": "Somebody orders food for an empty flat",
+    "hint": "Nobody lives there, but…",
+    "explain": "El piso está vacío (nobody lives there) y, sin embargo, cada viernes llega comida para doce.",
+    "onFail": "Priya dibuja un piso vacío y doce pizzas. El dibujo no aclara mucho, pero la cara de Priya sí.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Pizza Pronto",
+   "kind": "document",
+   "art": "ld-street",
+   "intro": "En el mostrador de la pizzería hay un recibo listo para salir.",
+   "doc": {
+    "type": "Receipt",
+    "text": "PIZZA PRONTO, Friday, 7.45 pm\nFlat 9, 14 Camden Road\n12 margheritas, £8 each\nTotal: £96\nPaid in cash\nNote: No bell! Knock three times."
+   },
+   "highlights": [
+    {
+     "text": "Paid in cash",
+     "clue": "cash"
+    },
+    {
+     "text": "Note: No bell! Knock three times.",
+     "clue": "knock"
+    }
+   ],
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "The pizzas cost ninety-___ pounds.",
+    "answer": "six",
+    "tr": "Las pizzas cuestan noventa y seis libras.",
+    "options": [
+     "six",
+     "nine",
+     "eight",
+     "sixteen"
+    ],
+    "hint": "Doce por ocho.",
+    "explain": "12 × 8 = 96: ninety-six, con guion.",
+    "onFail": "Femi hace la cuenta en voz alta, se equivoca dos veces y acaba mirando el recibo.",
+    "tags": [
+     "numbers"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "14 Camden Road",
+   "kind": "dialogue",
+   "art": "ld-stairwell",
+   "intro": "El señor Webb abre antes de que llaméis. Lleva bata y un cuaderno lleno de horas apuntadas.",
+   "lines": [
+    {
+     "who": "webb",
+     "fr": "I live in Flat 8. I can hear everything."
+    },
+    {
+     "who": "webb",
+     "fr": "On Fridays there are voices. And a noise: click, click, click."
+    },
+    {
+     "who": "webb",
+     "fr": "There aren’t any lights in the window. I can’t sleep!"
+    },
+    {
+     "who": "webb",
+     "fr": "I think they’re criminals."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How many people can you hear?",
+     "answer": "Ten, maybe twelve. They’re always laughing.",
+     "clue": "twelve"
+    },
+    {
+     "ask": "What time do they leave?",
+     "answer": "At eleven. And they’re very slow on the stairs.",
+     "clue": "slow"
+    },
+    {
+     "ask": "Whose flat is it?",
+     "answer": "It’s Mrs Hall’s. But she lives on the first floor, in Flat 2.",
+     "clue": "hall"
+    }
+   ],
+   "minQuestions": 2,
+   "gate": {
+    "type": "choice",
+    "prompt": "What does Mr Webb know, and not only think?",
+    "options": [
+     "There are people in Flat 9 on Fridays",
+     "The people in Flat 9 are criminals",
+     "There is a ghost in the building"
+    ],
+    "answer": "There are people in Flat 9 on Fridays",
+    "hint": "Distingue «I can hear» de «I think».",
+    "explain": "Oye voces: eso lo sabe. Que sean delincuentes es lo que cree («I think»).",
+    "onFail": "Femi, en voz baja: «He hears voices. The rest is only what he thinks.»",
+    "tags": [
+     "opinion"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "14 Camden Road",
+   "kind": "task",
+   "art": "ld-stairwell",
+   "intro": "Sube un chico con doce cajas que le tapan la cara. Se llama Jaz y tiene prisa.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale quién abre la puerta.",
+    "tiles": [
+     "Who",
+     "opens",
+     "the",
+     "door",
+     "?",
+     "Why",
+     "does"
+    ],
+    "answer": "Who opens the door?",
+    "reply": {
+     "who": "jaz",
+     "fr": "An old lady with pink hair! She gives me a five-pound tip and a biscuit."
+    },
+    "wrong": [
+     {
+      "match": "Why opens the door?",
+      "fr": "Why? Because I knock, mate!"
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Quién = who. El que abre es el sujeto de la frase.",
+    "explain": "Cuando who es el sujeto, no hace falta does: Who opens the door?",
+    "onFail": "Jaz mira el reloj por encima de las cajas. Se lo repites y sonríe.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "pink",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Flat 9",
+   "kind": "dialogue",
+   "art": "ld-card-room",
+   "intro": "Tres golpes en la puerta. Abre una mujer de pelo rosa con un puñado de cartas en la mano.",
+   "lines": [
+    {
+     "who": "bea",
+     "fr": "Shh! Come in, quickly. We’re playing."
+    },
+    {
+     "who": "bea",
+     "fr": "There are twelve of us. Sheila is the baby. She’s seventy-one."
+    },
+    {
+     "who": "bea",
+     "fr": "The noise? Those are the poker chips, love."
+    },
+    {
+     "who": "bea",
+     "fr": "My son lives downstairs with me. He thinks I’m sleeping!"
+    }
+   ],
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "The ladies are ___ cards.",
+    "answer": "playing",
+    "tr": "Las señoras están jugando a las cartas.",
+    "options": [
+     "playing",
+     "play",
+     "plays",
+     "to play"
+    ],
+    "hint": "Ocurre ahora mismo.",
+    "explain": "Present continuous: are + playing. Beatrice lo dice así: «We’re playing».",
+    "onFail": "Una señora de noventa años levanta la vista de sus cartas: «We’re playing, dear. Playing.»",
+    "tags": [
+     "present-continuous"
+    ],
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Flat 9",
+   "kind": "document",
+   "art": "ld-card-room",
+   "intro": "Junto a la puerta hay unas normas escritas con rotulador. Debajo de una taza, un posavasos viejo: The Blind Magpie.",
+   "doc": {
+    "type": "House rules",
+    "text": "1. No phones.\n2. No sons.\n3. The winner can’t keep the money.\n4. Every pound goes to the Camden food bank."
+   },
+   "highlights": [
+    {
+     "text": "4. Every pound goes to the Camden food bank.",
+     "clue": "bank"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What happens to the money?",
+    "options": [
+     "They give it to people who need food",
+     "The winner takes it home",
+     "They put it in a normal bank"
+    ],
+    "answer": "They give it to people who need food",
+    "hint": "Food bank no es un banco de dinero.",
+    "explain": "Food bank = banco de alimentos. La regla 3 prohíbe quedarse el premio.",
+    "onFail": "Beatrice te enseña el recibo del banco de alimentos: trescientas diez libras la semana pasada.",
+    "tags": [
+     "can"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Camden Road, 11 pm",
+   "kind": "task",
+   "art": "ld-street",
+   "intro": "Las señoras bajan la escalera, muy despacio. Femi abre el portátil sobre el capó de un taxi.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la primera frase de la noticia.",
+    "answer": "Nobody lives in the flat, but twelve ladies play cards there.",
+    "tr": "Nadie vive en el piso, pero doce señoras juegan allí a las cartas.",
+    "hint": "Empieza por lo que no hay en el piso.",
+    "explain": "Nobody lleva el verbo en singular y afirmativa: nobody lives.",
+    "onFail": "Femi mueve las palabras en la pantalla hasta que la frase respira.",
+    "tags": [
+     "word-order"
+    ],
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "The newsroom",
+   "kind": "article",
+   "art": "ld-newsroom",
+   "intro": "Sábado por la mañana. Decide qué se publica.",
+   "headline": {
+    "answer": "Twelve ladies and twelve pizzas in Flat 9",
+    "tiles": [
+     "Twelve",
+     "ladies",
+     "and",
+     "twelve",
+     "pizzas",
+     "in",
+     "Flat",
+     "9"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "On Fridays, twelve ladies play cards in Flat 9.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "They give all the money to a food bank.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Mrs Hall’s son doesn’t know about the game.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "A group of criminals uses the flat.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "An old lady with pink hair opens the door.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "cash": {
+   "fr": "Somebody pays for the pizzas in cash.",
+   "es": "Alguien paga las pizzas en efectivo."
+  },
+  "knock": {
+   "fr": "You have to knock three times.",
+   "es": "Hay que llamar tres veces."
+  },
+  "twelve": {
+   "fr": "There are ten or twelve people in the flat.",
+   "es": "En el piso hay diez o doce personas."
+  },
+  "slow": {
+   "fr": "They leave at eleven, very slowly.",
+   "es": "Se van a las once, muy despacio."
+  },
+  "hall": {
+   "fr": "Flat 9 is Mrs Hall’s flat.",
+   "es": "El piso 9 es de la señora Hall."
+  },
+  "pink": {
+   "fr": "An old lady with pink hair opens the door.",
+   "es": "Abre la puerta una señora de pelo rosa."
+  },
+  "bank": {
+   "fr": "The money goes to a food bank.",
+   "es": "El dinero va a un banco de alimentos."
+  }
+ },
+ "ending": {
+  "base": "El viernes siguiente llegan trece pizzas. La decimotercera lleva tu nombre. El señor Webb, que ya no puede dormir de curiosidad, llama tres veces y pide que le enseñen a jugar.",
+  "discreet": "El hijo de Beatrice sigue convencido de que su madre se acuesta a las ocho. Ella te guiña un ojo por la calle.",
+  "indiscreet": "El hijo lee la noticia y cambia la cerradura del piso 9. La partida pasa a celebrarse en una lavandería.",
+  "rumour": "Doce señoras se presentan en la redacción con sus bastones y piden una rectificación. Priya la publica en portada."
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "empty",
+    "vacío"
+   ],
+   [
+    "nobody",
+    "nadie"
+   ],
+   [
+    "a neighbour",
+    "un vecino"
+   ],
+   [
+    "a ghost",
+    "un fantasma"
+   ],
+   [
+    "a slice",
+    "una porción"
+   ],
+   [
+    "cash",
+    "dinero en efectivo"
+   ],
+   [
+    "to knock",
+    "llamar a la puerta"
+   ],
+   [
+    "the bell",
+    "el timbre"
+   ],
+   [
+    "a noise",
+    "un ruido"
+   ],
+   [
+    "to laugh",
+    "reírse"
+   ],
+   [
+    "a tip",
+    "una propina"
+   ],
+   [
+    "the stairs",
+    "la escalera"
+   ],
+   [
+    "to win",
+    "ganar"
+   ],
+   [
+    "the winner",
+    "el ganador"
+   ],
+   [
+    "to keep",
+    "quedarse con"
+   ]
+  ],
+  "notebookPage": {
+   "id": "en2",
+   "lang": "en",
+   "intro": "Beatrice te regala el posavasos que calzaba la mesa: «My husband brought it home. He played cards at the Magpie with all the wrong people.» Alguien ha escrito en el reverso, y la tinta no es vieja:",
+   "text": "A man can own forty doors and sleep behind none of them. — T."
+  },
+  "unlocks": [
+   "en-d2-boat"
+  ]
+ },
+ "glossary": [
+  [
+   "each",
+   "cada una"
+  ],
+  [
+   "love",
+   "cariño (trato)"
+  ],
+  [
+   "mate",
+   "amigo (trato)"
+  ],
+  [
+   "goes",
+   "va",
+   "go"
+  ],
+  [
+   "gives",
+   "da",
+   "give"
+  ],
+  [
+   "lady",
+   "señora"
+  ],
+  [
+   "ladies",
+   "señoras",
+   "lady"
+  ],
+  [
+   "quickly",
+   "rápido"
+  ],
+  [
+   "food bank",
+   "banco de alimentos"
+  ],
+  [
+   "chips",
+   "fichas (de póquer)"
+  ]
+ ]
+}

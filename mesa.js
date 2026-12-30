@@ -2,10 +2,11 @@
 const POSTAL = {
   fr: { img: 'art/fourviere.webp', city: 'Lyon', tinta: '#1F3F94', casos: 'casos/' },
   ar: { img: 'art/qalaa.webp', city: 'Ammán', tinta: '#24694A', casos: 'casos-ar/' },
-  pt: { img: 'art/postal-graca.webp', city: 'Lisboa', tinta: '#B8322A', casos: 'casos-pt/' }
+  pt: { img: 'art/postal-graca.webp', city: 'Lisboa', tinta: '#B8322A', casos: 'casos-pt/' },
+  en: { img: 'art/postal-tower-bridge.webp', city: 'Londres', tinta: '#6B2A3B', casos: 'casos-en/' }
 };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830 */
-const SITIO = [[18, 86, -2.4, .12], [118, 270, 2, .3], [18, 455, -1.6, .48]];
+const SITIO = [[18, 84, -2.4, .1], [156, 236, 2, .26], [18, 390, -1.6, .42], [156, 542, 1.8, .58]];
 const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
 const MESA = { busy: false, back: null, tot: {} };
 const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
@@ -45,7 +46,7 @@ function renderLangs() {
         <span class="p-pin" aria-hidden="true"></span><span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"></span>
         <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span><span class="apunte${i % 2 ? ' izq' : ''}${apunteNuevo(code) ? ' nuevo' : ''}" id="ap-${code}" data-apunte="${code}">${apunteHtml(code)}</span></button>`;
       }).join('')}
-      <button type="button" class="libreta" data-pick="words" style="${mesaU(246, 668, 1)};--r:-4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>
+      <button type="button" class="libreta" data-pick="words" style="${mesaU(20, 664, 1)};--r:-4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>
       <h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button>
     </div></div>`;
@@ -82,7 +83,7 @@ async function entrarPostal(b, code) {
     { transform: 'scale(1.16)', opacity: 1 }
   ], { duration: ms + drift, easing: 'linear', fill: 'forwards' });
   mesaZoom(o, Math.min(k, 2.6), r, ms, MESA_EASE, 0);
-  const plano = typeof PLANOS !== 'undefined' && LANG_UI[code].cases ? Object.values(PLANOS).find(p => p.name === { fr: 'Lyon', pt: 'Lisboa' }[code]) || PLANOS[{ ar: 'amman' }[code]] : null;
+  const plano = typeof PLANOS !== 'undefined' && LANG_UI[code].cases ? Object.values(PLANOS).find(p => p.name === { fr: 'Lyon', pt: 'Lisboa', en: 'London' }[code]) || PLANOS[{ ar: 'amman' }[code]] : null;
   if (plano) { const i = new Image(); i.src = plano.img; MESA.pre = i; }
   await new Promise(q => setTimeout(q, ms));
   setLang(code); setView('home');

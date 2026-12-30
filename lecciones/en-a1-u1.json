@@ -1,0 +1,841 @@
+{
+ "id": "en-a1-u1",
+ "lang": "en",
+ "level": "A1",
+ "title": "First steps",
+ "description": "Presentarse, la familia, la casa, la hora, la comida y la ciudad.",
+ "region": "London",
+ "theme": "ville",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Nice to meet you",
+   "focus": "To be y saludos",
+   "tags": [
+    "be"
+   ],
+   "intro": "To be (ser y estar): I am, you are, he/she/it is, we are, they are. Hablando se contrae: I'm, you're, he's. En inglés el sujeto es obligatorio: «es español» = he's Spanish. La edad también va con to be: I'm thirty.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "She ___ from Leeds.",
+     "options": [
+      "is",
+      "am",
+      "be",
+      "are"
+     ],
+     "answer": "is",
+     "tr": "Es de Leeds.",
+     "explain": "She, he, it: is."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "We ___ tired. (be)",
+     "answer": "are",
+     "tr": "Estamos cansados.",
+     "explain": "We, you, they: are."
+    },
+    {
+     "type": "choice",
+     "sentence": "I ___ thirty years old.",
+     "options": [
+      "am",
+      "has",
+      "is",
+      "have"
+     ],
+     "answer": "am",
+     "tr": "Tengo treinta años.",
+     "explain": "La edad se dice con to be, no con have."
+    },
+    {
+     "type": "order",
+     "answer": "They are my neighbours.",
+     "tr": "Son mis vecinos."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "good morning",
+       "buenos días"
+      ],
+      [
+       "goodbye",
+       "adiós"
+      ],
+      [
+       "thank you",
+       "gracias"
+      ],
+      [
+       "please",
+       "por favor"
+      ],
+      [
+       "nice to meet you",
+       "encantado"
+      ]
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Soy español.",
+     "answer": "I'm Spanish.",
+     "explain": "El sujeto no se omite nunca. Las nacionalidades, con mayúscula.",
+     "accept": [
+      "i am spanish",
+      "i'm a spaniard",
+      "i am from spain"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "___ is very cold today.",
+     "options": [
+      "He",
+      "Is",
+      "It",
+      "There"
+     ],
+     "answer": "It",
+     "tr": "Hoy hace mucho frío.",
+     "explain": "Aunque en español no haya sujeto, en inglés hace falta it."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "He is a doctor.",
+     "answer": "He isn't a doctor.",
+     "tr": "No es médico.",
+     "explain": "Is not se contrae en isn't (o he's not).",
+     "accept": [
+      "he's not a doctor"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Convierte la frase en pregunta.",
+     "source": "You are ready.",
+     "answer": "Are you ready?",
+     "tr": "¿Estás listo?",
+     "explain": "Con to be, el verbo pasa delante del sujeto."
+    },
+    {
+     "type": "listen",
+     "answer": "Hello, my name is Anna.",
+     "tr": "Hola, me llamo Anna."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "My family",
+   "focus": "Posesivos, have got y 's",
+   "tags": [
+    "possessives"
+   ],
+   "intro": "Posesivos: my, your, his (de él), her (de ella), its, our, their. No cambian en plural: my brothers. El poseedor va delante con 's: Tom's sister (la hermana de Tom). Have got = tener: I've got, she's got.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "Maria loves ___ brother.",
+     "options": [
+      "she",
+      "his",
+      "her",
+      "hers"
+     ],
+     "answer": "her",
+     "tr": "María quiere a su hermano.",
+     "explain": "El posesivo depende de quién posee: María, ella: her."
+    },
+    {
+     "type": "choice",
+     "sentence": "Tom is with ___ mother.",
+     "options": [
+      "he",
+      "her",
+      "him",
+      "his"
+     ],
+     "answer": "his",
+     "tr": "Tom está con su madre.",
+     "explain": "Posee Tom, él: his, aunque mother sea femenino."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "the son",
+       "el hijo"
+      ],
+      [
+       "the daughter",
+       "la hija"
+      ],
+      [
+       "the parents",
+       "los padres"
+      ],
+      [
+       "the aunt",
+       "la tía"
+      ],
+      [
+       "the husband",
+       "el marido"
+      ]
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "This is my sister's house.",
+     "tr": "Esta es la casa de mi hermana."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "She ___ got two brothers. (have)",
+     "answer": "has",
+     "tr": "Tiene dos hermanos.",
+     "explain": "She has got, contraído she's got.",
+     "accept": [
+      "'s"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Mi hermano tiene un perro.",
+     "answer": "My brother has got a dog.",
+     "explain": "Has got o has, las dos valen.",
+     "accept": [
+      "my brother {has|has got|'s got} a dog",
+      "my brother's got a dog"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "Those are ___ children.",
+     "options": [
+      "we",
+      "our",
+      "ours",
+      "us"
+     ],
+     "answer": "our",
+     "tr": "Esos son nuestros hijos.",
+     "explain": "Our delante de nombre; ours va solo."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa el genitivo sajón ('s).",
+     "source": "the car of my father",
+     "answer": "my father's car",
+     "tr": "el coche de mi padre",
+     "explain": "Poseedor + 's + cosa, sin the."
+    },
+    {
+     "type": "choice",
+     "sentence": "I ___ got any cousins.",
+     "options": [
+      "don't",
+      "am not",
+      "not",
+      "haven't"
+     ],
+     "answer": "haven't",
+     "tr": "No tengo primos.",
+     "explain": "Negativa de have got: haven't got."
+    },
+    {
+     "type": "listen",
+     "answer": "His parents are from Scotland.",
+     "tr": "Sus padres son de Escocia."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "My flat",
+   "focus": "There is, there are y preposiciones",
+   "tags": [
+    "place",
+    "there"
+   ],
+   "intro": "Hay = there is (singular) y there are (plural). Lugar: in (dentro), on (encima, tocando), under (debajo), next to (al lado), behind (detrás), opposite (enfrente).",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "There ___ two chairs in the kitchen.",
+     "options": [
+      "are",
+      "is",
+      "be",
+      "have"
+     ],
+     "answer": "are",
+     "tr": "Hay dos sillas en la cocina.",
+     "explain": "Two chairs es plural: there are."
+    },
+    {
+     "type": "choice",
+     "sentence": "The keys are ___ the table.",
+     "options": [
+      "to",
+      "in",
+      "at",
+      "on"
+     ],
+     "answer": "on",
+     "tr": "Las llaves están en la mesa.",
+     "explain": "Sobre una superficie: on."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "There ___ a cat under the bed. (be)",
+     "answer": "is",
+     "tr": "Hay un gato debajo de la cama.",
+     "explain": "Un solo gato: there is.",
+     "accept": [
+      "'s"
+     ]
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "the bedroom",
+       "el dormitorio"
+      ],
+      [
+       "the bathroom",
+       "el baño"
+      ],
+      [
+       "the window",
+       "la ventana"
+      ],
+      [
+       "the wall",
+       "la pared"
+      ],
+      [
+       "the stairs",
+       "la escalera"
+      ]
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "Is there a lift in the building?",
+     "tr": "¿Hay ascensor en el edificio?"
+    },
+    {
+     "type": "translate",
+     "prompt": "Hay un sofá en el salón.",
+     "answer": "There is a sofa in the living room.",
+     "explain": "In para el interior de una habitación.",
+     "accept": [
+      "there {is|'s} a sofa in the {living room|lounge|sitting room}"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "There isn't ___ garden.",
+     "options": [
+      "a",
+      "the a",
+      "some",
+      "any"
+     ],
+     "answer": "a",
+     "tr": "No hay jardín.",
+     "explain": "Con un nombre contable singular, a: there isn't a garden."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo al plural.",
+     "source": "There is a window.",
+     "answer": "There are two windows.",
+     "tr": "Hay dos ventanas.",
+     "explain": "There are + plural.",
+     "accept": [
+      "there are {some |}windows"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "The bank is ___ the station.",
+     "options": [
+      "opposite",
+      "under of",
+      "between",
+      "in front"
+     ],
+     "answer": "opposite",
+     "tr": "El banco está enfrente de la estación.",
+     "explain": "Opposite, sin of: al otro lado de la calle."
+    },
+    {
+     "type": "listen",
+     "answer": "The bathroom is next to the kitchen.",
+     "tr": "El baño está al lado de la cocina."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Every day",
+   "focus": "Present simple",
+   "tags": [
+    "present"
+   ],
+   "intro": "Present simple: I work, you work, he works. Solo cambia la tercera persona, que lleva -s: she lives, he watches, it goes. Pregunta y negación, con do y does: Do you work? She doesn't work. Los adverbios de frecuencia van delante del verbo: I always walk.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "My sister ___ in a bank. (work)",
+     "answer": "works",
+     "tr": "Mi hermana trabaja en un banco.",
+     "explain": "Tercera persona: -s."
+    },
+    {
+     "type": "choice",
+     "sentence": "He ___ TV every evening.",
+     "options": [
+      "watches",
+      "watch",
+      "watchs",
+      "watching"
+     ],
+     "answer": "watches",
+     "tr": "Ve la tele todas las noches.",
+     "explain": "Tras -ch se añade -es."
+    },
+    {
+     "type": "choice",
+     "sentence": "___ you like tea?",
+     "options": [
+      "Does",
+      "Do",
+      "Have",
+      "Are"
+     ],
+     "answer": "Do",
+     "tr": "¿Te gusta el té?",
+     "explain": "Pregunta con you: do."
+    },
+    {
+     "type": "order",
+     "answer": "She doesn't eat meat.",
+     "tr": "No come carne."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "They live in London.",
+     "answer": "They don't live in London.",
+     "tr": "No viven en Londres.",
+     "explain": "Do not + infinitivo: don't live."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Convierte la frase en pregunta.",
+     "source": "He starts at nine.",
+     "answer": "Does he start at nine?",
+     "tr": "¿Empieza a las nueve?",
+     "explain": "La -s pasa a does y el verbo queda en infinitivo."
+    },
+    {
+     "type": "choice",
+     "sentence": "I ___ coffee in the morning.",
+     "options": [
+      "drink always",
+      "always drink",
+      "am always drink",
+      "always drinks"
+     ],
+     "answer": "always drink",
+     "tr": "Siempre tomo café por la mañana.",
+     "explain": "Always va entre el sujeto y el verbo."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "to get up",
+       "levantarse"
+      ],
+      [
+       "to have breakfast",
+       "desayunar"
+      ],
+      [
+       "to go to work",
+       "ir a trabajar"
+      ],
+      [
+       "to cook",
+       "cocinar"
+      ],
+      [
+       "to go to bed",
+       "acostarse"
+      ]
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Ella habla inglés y francés.",
+     "answer": "She speaks English and French.",
+     "explain": "Speak + -s. Los idiomas, con mayúscula."
+    },
+    {
+     "type": "listen",
+     "answer": "We go to bed at eleven.",
+     "tr": "Nos acostamos a las once."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "What time is it?",
+   "focus": "La hora, los días y at, on, in",
+   "tags": [
+    "time",
+    "days"
+   ],
+   "intro": "What time is it? It's three o'clock (en punto), half past three (y media), quarter past three (y cuarto), quarter to four (cuatro menos cuarto). At con horas, on con días, in con meses y partes del día: at six, on Monday, in May, in the morning. Pero at night.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "It's half ___ seven.",
+     "options": [
+      "to",
+      "and",
+      "of",
+      "past"
+     ],
+     "answer": "past",
+     "tr": "Son las siete y media.",
+     "explain": "Half past seven: media pasadas las siete."
+    },
+    {
+     "type": "choice",
+     "sentence": "It's quarter ___ five. (4:45)",
+     "options": [
+      "at",
+      "to",
+      "past",
+      "for"
+     ],
+     "answer": "to",
+     "tr": "Son las cinco menos cuarto.",
+     "explain": "To = faltan para."
+    },
+    {
+     "type": "choice",
+     "sentence": "The meeting is ___ Tuesday.",
+     "options": [
+      "in",
+      "the",
+      "on",
+      "at"
+     ],
+     "answer": "on",
+     "tr": "La reunión es el martes.",
+     "explain": "Días de la semana: on."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "The shop opens ___ nine o'clock.",
+     "answer": "at",
+     "tr": "La tienda abre a las nueve.",
+     "explain": "Horas: at."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "Monday",
+       "lunes"
+      ],
+      [
+       "Wednesday",
+       "miércoles"
+      ],
+      [
+       "Thursday",
+       "jueves"
+      ],
+      [
+       "Saturday",
+       "sábado"
+      ],
+      [
+       "Sunday",
+       "domingo"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "My birthday is ___ July.",
+     "options": [
+      "the",
+      "on",
+      "in",
+      "at"
+     ],
+     "answer": "in",
+     "tr": "Mi cumpleaños es en julio.",
+     "explain": "Meses: in."
+    },
+    {
+     "type": "order",
+     "answer": "What time does the train leave?",
+     "tr": "¿A qué hora sale el tren?"
+    },
+    {
+     "type": "translate",
+     "prompt": "Trabajo por la mañana.",
+     "answer": "I work in the morning.",
+     "explain": "In the morning, in the afternoon, in the evening.",
+     "accept": [
+      "i work in the mornings"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "I don't sleep well ___ night.",
+     "options": [
+      "at",
+      "in",
+      "on",
+      "in the"
+     ],
+     "answer": "at",
+     "tr": "No duermo bien por la noche.",
+     "explain": "Excepción: at night."
+    },
+    {
+     "type": "listen",
+     "answer": "It's quarter past ten.",
+     "tr": "Son las diez y cuarto."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Food and shopping",
+   "focus": "Contables, some y any",
+   "tags": [
+    "food",
+    "quantity"
+   ],
+   "intro": "Contables: an apple, two apples. Incontables, sin plural ni a: bread, water, money. Some en afirmativa y al ofrecer; any en negativa y pregunta. How many + contable, how much + incontable o precio: How much is it?",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "There isn't ___ milk in the fridge.",
+     "options": [
+      "no",
+      "some",
+      "any",
+      "a"
+     ],
+     "answer": "any",
+     "tr": "No hay leche en la nevera.",
+     "explain": "Negativa: any."
+    },
+    {
+     "type": "choice",
+     "sentence": "I'd like ___ bread, please.",
+     "options": [
+      "any",
+      "a",
+      "some",
+      "many"
+     ],
+     "answer": "some",
+     "tr": "Quisiera pan, por favor.",
+     "explain": "Bread es incontable: some bread."
+    },
+    {
+     "type": "choice",
+     "sentence": "How ___ is this coat?",
+     "options": [
+      "many",
+      "money",
+      "costs",
+      "much"
+     ],
+     "answer": "much",
+     "tr": "¿Cuánto cuesta este abrigo?",
+     "explain": "Precio: how much is."
+    },
+    {
+     "type": "choice",
+     "sentence": "How ___ eggs do you need?",
+     "options": [
+      "much",
+      "any",
+      "some",
+      "many"
+     ],
+     "answer": "many",
+     "tr": "¿Cuántos huevos necesitas?",
+     "explain": "Eggs es contable plural: how many."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "cheese",
+       "queso"
+      ],
+      [
+       "chicken",
+       "pollo"
+      ],
+      [
+       "an onion",
+       "una cebolla"
+      ],
+      [
+       "the bill",
+       "la cuenta"
+      ],
+      [
+       "cheap",
+       "barato"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "She eats ___ apple every day.",
+     "answer": "an",
+     "tr": "Come una manzana al día.",
+     "explain": "An ante sonido vocálico."
+    },
+    {
+     "type": "order",
+     "answer": "Can I have a cup of tea?",
+     "tr": "¿Me pone una taza de té?"
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Cuánto cuesta?",
+     "answer": "How much is it?",
+     "explain": "También: how much does it cost?",
+     "accept": [
+      "how much does it cost",
+      "how much {is|does} {this|that} {cost|}"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "There is some sugar.",
+     "answer": "There isn't any sugar.",
+     "tr": "No hay azúcar.",
+     "explain": "Some pasa a any.",
+     "accept": [
+      "there is no sugar",
+      "there's not any sugar"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "Two coffees and a sandwich, please.",
+     "tr": "Dos cafés y un sándwich, por favor."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: Nadia's day",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta (pulsa «Texto de la lectura») y puedes escucharlo en voz alta.",
+   "passage": "My name is Nadia. I'm twenty-eight and I live in Hackney, in the east of London. I've got a small flat with a red door. It's opposite a bakery, so my mornings always smell of bread. I work in a hospital, but I'm not a nurse: I'm a cook. I start at six and I finish at two. In the afternoon I sleep for an hour, and then I walk by the canal with my neighbour's dog. My neighbour, Mr Price, is eighty and he can't walk very well. On Sundays we have lunch together. He makes the tea and I make everything else.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Dónde está el piso de Nadia?",
+     "options": [
+      "Encima de una panadería",
+      "En el oeste de Londres",
+      "Al lado de un hospital",
+      "Enfrente de una panadería"
+     ],
+     "answer": "Enfrente de una panadería",
+     "explain": "Opposite = enfrente de."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿En qué trabaja?",
+     "options": [
+      "Es cocinera en un hospital",
+      "Es panadera",
+      "Es enfermera",
+      "Pasea perros"
+     ],
+     "answer": "Es cocinera en un hospital",
+     "explain": "«I'm not a nurse: I'm a cook.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿A qué hora termina?",
+     "options": [
+      "A las dos",
+      "A la una",
+      "A las doce",
+      "A las seis"
+     ],
+     "answer": "A las dos",
+     "explain": "Empieza a las seis (six) y termina a las dos (two)."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿De quién es el perro?",
+     "options": [
+      "De su hermano",
+      "De su vecino",
+      "De Nadia",
+      "Del hospital"
+     ],
+     "answer": "De su vecino",
+     "explain": "«My neighbour's dog»: el perro de mi vecino."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué hace el señor Price los domingos?",
+     "options": [
+      "Prepara la comida entera",
+      "Pasea junto al canal",
+      "Trabaja en la panadería",
+      "Prepara el té"
+     ],
+     "answer": "Prepara el té",
+     "explain": "«He makes the tea and I make everything else.»"
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Nadia ___ at six. (start)",
+     "answer": "starts",
+     "tr": "Nadia empieza a las seis.",
+     "explain": "Tercera persona: -s."
+    }
+   ]
+  }
+ ]
+}

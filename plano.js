@@ -34,6 +34,18 @@ const PLANOS = {
     'cais-sodre': { p: [600, 1850], l: 'Cais do Sodré', a: [500,1790,590,1730,625,1740,700,1810,745,1900,680,1960,590,1935,500,1870] },
     'lapa': { p: [150, 1760], a: [20,1600,220,1590,240,1720,320,1800,320,1880,200,1900,90,1880,20,1750] },
     'belem': { p: [190, 2090], l: 'Belém', a: [40,1960,170,1890,300,1940,310,2040,340,2200,240,2260,10,2130] }
+  } },
+  london: { img: 'art/plano-london.webp', name: 'London', cart: [215, 2415], z: {
+    'camden': { p: [500, 400], a: [270,300,520,170,760,260,760,400,560,480,300,490] },
+    'bethnal-green': { p: [1110, 760], a: [1000,560,1160,540,1270,760,1290,980,1060,1040,960,900] },
+    'hatton-garden': { p: [840, 1000], l: 'Hatton Garden', a: [660,860,960,840,980,1060,900,1160,680,1170] },
+    'soho': { p: [480, 1060], a: [310,880,610,880,630,1160,330,1170] },
+    'fleet-street': { p: [800, 1240], a: [680,1200,960,1120,960,1400,880,1420,680,1350] },
+    'mayfair': { p: [190, 1340], a: [20,1220,330,1220,340,1420,320,1500,40,1520] },
+    'borough': { p: [790, 1730], a: [580,1560,900,1500,980,1560,1000,1780,860,1840,660,1800,560,1680] },
+    'canary-wharf': { p: [1215, 1700], l: 'Canary Wharf', a: [1130,1480,1300,1480,1300,1780,1200,1850,1130,1760] },
+    'battersea': { p: [180, 1960], a: [20,1880,340,1890,420,2000,340,2150,60,2150] },
+    'greenwich': { p: [1150, 2090], a: [960,1960,1160,1990,1400,1990,1420,2280,1180,2320,980,2130] }
   } }
 };
 /* Ilustración de la tarjeta: el sitio más propio de cada caso, no la redacción donde empiezan casi todos */
@@ -45,7 +57,8 @@ const PLANO_ART = { 'c1-boulangerie': 'rue-boulangerie', 'c2-traboule': 'traboul
   'ar-c5-wazifa': 'wakala', 'ar-b1-wakala': 'bayt-yusuf', 'ar-b1-hariq': 'sinama-hariq', 'ar-b2-shaqqa': 'imara', 'ar-b2-matar': 'matar', 'ar-c1-haris': 'bir-v', 'ar-c1-mufattish': 'yanbu', 'ar-d4-suwar': 'nakhil-mamarr', 'ar-d5-makhtut': 'maktaba', 'ar-c6-maa': 'madrasa',
   'pt-c1-azulejo': 'lx-alfama-painel', 'pt-d1-mala': 'lx-eletrico-rua', 'pt-c2-fado': 'lx-fado', 'pt-d2-noiva': 'lx-feira', 'pt-c3-cacilheiro': 'lx-cais', 'pt-d3-quarto23': 'lx-livraria',
   'pt-c4-armazem': 'lx-armazem', 'pt-d4-noivo': 'lx-oriente', 'pt-c5-postal': 'lx-cemiterio', 'pt-d5-testamento': 'lx-palacete',
-  'pt-b1-retrato': 'lx-retrato', 'pt-b1-perito': 'lx-oficina-rute', 'pt-b2-camiao': 'lx-doca', 'pt-b2-licitacao': 'lx-salao-leilao', 'pt-c1-folhas': 'lx-lar-quarto', 'pt-c1-ancora': 'lx-fundacao' };
+  'pt-b1-retrato': 'lx-retrato', 'pt-b1-perito': 'lx-oficina-rute', 'pt-b2-camiao': 'lx-doca', 'pt-b2-licitacao': 'lx-salao-leilao', 'pt-c1-folhas': 'lx-lar-quarto', 'pt-c1-ancora': 'lx-fundacao',
+  'en-c1-dog': 'ld-pie-stall', 'en-d1-pizzas': 'ld-card-room', 'en-c2-gloves': 'ld-gym', 'en-d2-boat': 'ld-houseboat', 'en-c3-keys': 'ld-locksmith', 'en-d3-tenant': 'ld-ivy-flat', 'en-b1-nobody': 'ld-canal', 'en-b1-smallprint': 'ld-riverside-flat', 'en-d4-laundrette': 'ld-laundrette', 'en-d5-confession': 'ld-archive' };
 
 const Plano = (() => {
   const M = { open: false, s: 1, x: 0, y: 0, fit: 1, el: null, canvas: null, sel: null, imgs: {} };

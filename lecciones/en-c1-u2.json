@@ -1,0 +1,857 @@
+{
+ "id": "en-c1-u2",
+ "lang": "en",
+ "level": "C1",
+ "title": "A living language",
+ "description": "Acentos y variedades, jerga londinense, ironía, inglés jurídico, metáforas y juegos de palabras.",
+ "region": "Scottish Highlands",
+ "theme": "montagne",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Lift or elevator?",
+   "focus": "Británico y americano",
+   "tags": [
+    "varieties"
+   ],
+   "intro": "Léxico: flat / apartment, lift / elevator, trousers / pants, pavement / sidewalk, boot / trunk, solicitor / lawyer. Ortografía: colour / color, centre / center, realise / realize. Gramática: I've just eaten / I just ate; at the weekend / on the weekend; got / gotten. Trampa: pants en Londres son calzoncillos.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "the lift",
+       "the elevator"
+      ],
+      [
+       "the pavement",
+       "the sidewalk"
+      ],
+      [
+       "the boot",
+       "the trunk"
+      ],
+      [
+       "petrol",
+       "gas"
+      ],
+      [
+       "the rubbish",
+       "the garbage"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "En Londres: «I live on the ground floor.» En Nueva York: «I live on the ___ floor.»",
+     "options": [
+      "ground zero",
+      "second",
+      "first",
+      "low"
+     ],
+     "answer": "first",
+     "tr": "«Vivo en la planta baja».",
+     "explain": "En Estados Unidos, la planta baja es el first floor."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuál de estas frases es americana?",
+     "options": [
+      "He's gotten used to it.",
+      "He is used to it.",
+      "He's become used to it.",
+      "He's got used to it."
+     ],
+     "answer": "He's gotten used to it.",
+     "explain": "Gotten, participio americano de get."
+    },
+    {
+     "type": "choice",
+     "prompt": "Un británico dice «Nice pants!» y se ríe. ¿Por qué?",
+     "options": [
+      "Porque son caros",
+      "Porque pants es un insulto",
+      "Porque para él son calzoncillos",
+      "Porque van rotos"
+     ],
+     "answer": "Porque para él son calzoncillos",
+     "explain": "Pants (UK) = calzoncillos; trousers = pantalones."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo al inglés británico.",
+     "source": "I parked on the sidewalk.",
+     "answer": "I parked on the pavement.",
+     "tr": "Aparqué en la acera.",
+     "explain": "Sidewalk → pavement."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo al inglés británico.",
+     "source": "The elevator is broken.",
+     "answer": "The lift is broken.",
+     "tr": "El ascensor está estropeado.",
+     "explain": "Elevator → lift.",
+     "accept": [
+      "the lift is out of order"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "En Londres: «I'll see you ___ the weekend.»",
+     "options": [
+      "on",
+      "in",
+      "at",
+      "by the"
+     ],
+     "answer": "at",
+     "tr": "«Nos vemos el fin de semana».",
+     "explain": "At (UK), on (US)."
+    },
+    {
+     "type": "choice",
+     "prompt": "«Quite good» en boca de un británico suele significar…",
+     "options": [
+      "Aceptable, sin más",
+      "Demasiado bueno",
+      "Pésimo",
+      "Excelente"
+     ],
+     "answer": "Aceptable, sin más",
+     "explain": "En Estados Unidos, quite good es claramente positivo."
+    },
+    {
+     "type": "order",
+     "answer": "Have you already had your dinner?",
+     "tr": "¿Has cenado ya?"
+    },
+    {
+     "type": "listen",
+     "answer": "She's just gone to the chemist's.",
+     "tr": "Acaba de ir a la farmacia."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Talk of the town",
+   "focus": "Jerga y habla de Londres",
+   "tags": [
+    "slang"
+   ],
+   "intro": "Cockney rhyming slang: se sustituye la palabra por otra que rima y a menudo se calla la rima: use your loaf (loaf of bread = head), have a butcher's (butcher's hook = look), porkies (pork pies = lies), apples and pears (stairs). Coloquial: innit, geezer, nick (robar; comisaría), a grand (mil libras).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "porkies",
+       "mentiras"
+      ],
+      [
+       "a grand",
+       "mil libras"
+      ],
+      [
+       "a geezer",
+       "un tipo"
+      ],
+      [
+       "gutted",
+       "hecho polvo"
+      ],
+      [
+       "to nick",
+       "mangar, robar"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "Have a ___ at this! (= look)",
+     "options": [
+      "loaf",
+      "butcher's",
+      "baker's",
+      "porky"
+     ],
+     "answer": "butcher's",
+     "tr": "¡Échale un vistazo a esto!",
+     "explain": "Butcher's hook rima con look."
+    },
+    {
+     "type": "choice",
+     "sentence": "Use your ___! (= head)",
+     "options": [
+      "pie",
+      "loaf",
+      "hook",
+      "pear"
+     ],
+     "answer": "loaf",
+     "tr": "¡Usa la cabeza!",
+     "explain": "Loaf of bread rima con head."
+    },
+    {
+     "type": "choice",
+     "prompt": "«He's telling porkies» quiere decir que…",
+     "options": [
+      "Está comiendo",
+      "Está delatando a alguien",
+      "Está mintiendo",
+      "Está cocinando"
+     ],
+     "answer": "Está mintiendo",
+     "explain": "Pork pies rima con lies."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «He got nicked down the nick for nicking a bike»?",
+     "options": [
+      "Lo detuvieron por robar una bici y lo llevaron a comisaría",
+      "Vendió una bici robada",
+      "Se cortó al robar una bici",
+      "Le robaron la bici en comisaría"
+     ],
+     "answer": "Lo detuvieron por robar una bici y lo llevaron a comisaría",
+     "explain": "Nick: detener, comisaría y robar."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "It cost me two ___. (dos mil libras)",
+     "answer": "grand",
+     "tr": "Me costó dos mil.",
+     "explain": "Grand no lleva -s en plural."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a inglés estándar.",
+     "source": "He ain't done nothing.",
+     "answer": "He hasn't done anything.",
+     "tr": "No ha hecho nada.",
+     "explain": "Ain't y la doble negación son marcas de habla no estándar.",
+     "accept": [
+      "he has done nothing"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "It's freezing, ___? (coloquial, vale para todo)",
+     "options": [
+      "ain't he",
+      "hasn't it",
+      "innit",
+      "isn't there"
+     ],
+     "answer": "innit",
+     "tr": "Hace un frío que pela, ¿a que sí?",
+     "explain": "Innit, coletilla invariable en Londres."
+    },
+    {
+     "type": "order",
+     "answer": "Keep your hair on, mate.",
+     "tr": "No te sulfures, amigo."
+    },
+    {
+     "type": "listen",
+     "answer": "He owes some very nasty people ten grand.",
+     "tr": "Le debe diez mil libras a gente muy chunga."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "How very interesting",
+   "focus": "Ironía, atenuación y cortesía",
+   "tags": [
+    "irony"
+   ],
+   "intro": "Leer entre líneas: with respect (te equivocas), that's one way of looking at it (no), I'll bear it in mind (ya lo he olvidado), you must come for dinner (fórmula, no invitación). Litotes: not unlike, not without interest, he's no fool. Damning with faint praise: elogiar tan poco que se condena.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "«I'll bear it in mind» suele significar…",
+     "options": [
+      "Que no piensa hacer nada",
+      "Que lo está apuntando",
+      "Que lo hará enseguida",
+      "Que está enfadado"
+     ],
+     "answer": "Que no piensa hacer nada",
+     "explain": "Fórmula cortés de cierre."
+    },
+    {
+     "type": "choice",
+     "prompt": "«The report is not without its merits» es…",
+     "options": [
+      "Una pregunta",
+      "Un gran elogio",
+      "Un elogio muy tibio",
+      "Un insulto directo"
+     ],
+     "answer": "Un elogio muy tibio",
+     "explain": "Litotes: afirmar negando lo contrario."
+    },
+    {
+     "type": "choice",
+     "sentence": "He's ___ fool: he read the contract twice.",
+     "options": [
+      "no",
+      "none",
+      "any",
+      "not"
+     ],
+     "answer": "no",
+     "tr": "No tiene un pelo de tonto: leyó el contrato dos veces.",
+     "explain": "No + nombre: enfático."
+    },
+    {
+     "type": "choice",
+     "sentence": "Her style is not ___ her father's.",
+     "options": [
+      "unlike",
+      "like to",
+      "dislike",
+      "alike"
+     ],
+     "answer": "unlike",
+     "tr": "Su estilo recuerda al de su padre.",
+     "explain": "Not unlike = parecido a."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "I couldn't ___ less. (care)",
+     "answer": "care",
+     "tr": "No me podría importar menos.",
+     "explain": "En británico, siempre en negativa: couldn't care less."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Atenúa con «not entirely».",
+     "source": "I disagree.",
+     "answer": "I don't entirely agree.",
+     "tr": "No estoy del todo de acuerdo.",
+     "explain": "Desacuerdo cortés.",
+     "accept": [
+      "i do not entirely agree",
+      "i'm not entirely in agreement",
+      "i'm not entirely sure i agree"
+     ]
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "tongue in cheek",
+       "en broma, con ironía"
+      ],
+      [
+       "deadpan",
+       "con cara de póquer"
+      ],
+      [
+       "a white lie",
+       "una mentira piadosa"
+      ],
+      [
+       "blunt",
+       "directo, sin tacto"
+      ],
+      [
+       "smug",
+       "pagado de sí mismo"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "Would you be so ___ as to close the door?",
+     "options": [
+      "kind",
+      "gentle of",
+      "kinder",
+      "kindly"
+     ],
+     "answer": "kind",
+     "tr": "¿Sería tan amable de cerrar la puerta?",
+     "explain": "So kind as to."
+    },
+    {
+     "type": "order",
+     "answer": "I hate to be a nuisance, but you're on fire.",
+     "tr": "Siento molestar, pero está usted ardiendo."
+    },
+    {
+     "type": "listen",
+     "answer": "It wasn't exactly his finest hour.",
+     "tr": "No fue precisamente su mejor momento."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "The aforementioned",
+   "focus": "Inglés jurídico",
+   "tags": [
+    "legal"
+   ],
+   "intro": "Arcaísmos: hereby (por la presente), herein, the aforementioned (el citado), pursuant to (de conformidad con). Shall = obligación. Dobletes de origen inglés y francés: null and void, last will and testament, breaking and entering. Penal: to plead guilty, to be charged with, to be acquitted, beyond reasonable doubt.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "He was ___ with murder.",
+     "options": [
+      "blamed",
+      "charged",
+      "sentenced",
+      "accused"
+     ],
+     "answer": "charged",
+     "tr": "Lo acusaron formalmente de asesinato.",
+     "explain": "Charge with; accuse of; blame for."
+    },
+    {
+     "type": "choice",
+     "sentence": "The contract is null and ___.",
+     "options": [
+      "void",
+      "vain",
+      "zero",
+      "empty"
+     ],
+     "answer": "void",
+     "tr": "El contrato es nulo y sin efecto.",
+     "explain": "Null and void."
+    },
+    {
+     "type": "choice",
+     "sentence": "She ___ not guilty.",
+     "options": [
+      "declared to",
+      "pled to be",
+      "asked",
+      "pleaded"
+     ],
+     "answer": "pleaded",
+     "tr": "Se declaró inocente.",
+     "explain": "Plead guilty / not guilty."
+    },
+    {
+     "type": "choice",
+     "sentence": "The tenant ___ keep the property in good order. (obligación contractual)",
+     "options": [
+      "is",
+      "shall",
+      "will to",
+      "can"
+     ],
+     "answer": "shall",
+     "tr": "El inquilino deberá mantener el inmueble en buen estado.",
+     "explain": "Shall en contratos."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Guilt must be proved beyond reasonable ___.",
+     "answer": "doubt",
+     "tr": "La culpabilidad debe probarse más allá de toda duda razonable.",
+     "explain": "Beyond reasonable doubt."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "the defendant",
+       "el acusado"
+      ],
+      [
+       "the jury",
+       "el jurado"
+      ],
+      [
+       "the claimant",
+       "el demandante"
+      ],
+      [
+       "bail",
+       "la fianza"
+      ],
+      [
+       "perjury",
+       "el perjurio"
+      ]
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a inglés corriente.",
+     "source": "The aforementioned vehicle was subsequently located.",
+     "answer": "The car was found later.",
+     "tr": "Encontraron el coche más tarde.",
+     "explain": "Vehicle → car, locate → find, subsequently → later.",
+     "accept": [
+      "{the|that|this} car was {later found|found later|then found|found afterwards|found}",
+      "they found {the|that} car later"
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Quién suele escribir «I then proceeded to the vehicle»?",
+     "options": [
+      "Un novelista",
+      "Un policía en un atestado",
+      "Un testigo hablando",
+      "Un abogado en un contrato"
+     ],
+     "answer": "Un policía en un atestado",
+     "explain": "El orden I then, en lugar de then I, es típico de los atestados."
+    },
+    {
+     "type": "order",
+     "answer": "The jury found him not guilty on all counts.",
+     "tr": "El jurado lo declaró inocente de todos los cargos."
+    },
+    {
+     "type": "listen",
+     "answer": "The conviction was quashed on appeal.",
+     "tr": "La condena fue anulada en apelación."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "A can of worms",
+   "focus": "Metáforas y modismos",
+   "tags": [
+    "idioms"
+   ],
+   "intro": "Muchos modismos vienen del mar (to know the ropes, plain sailing, to be all at sea), del críquet (it's not cricket, to be stumped) o del juego (to raise the stakes, to call someone's bluff). Red herring = pista falsa. A can of worms = un avispero.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a red herring",
+       "una pista falsa"
+      ],
+      [
+       "a scapegoat",
+       "un chivo expiatorio"
+      ],
+      [
+       "a whistle-blower",
+       "quien destapa un caso"
+      ],
+      [
+       "a loophole",
+       "un vacío legal"
+      ],
+      [
+       "a windfall",
+       "un dinero inesperado"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "The muddy boots were a red ___.",
+     "options": [
+      "flag",
+      "trout",
+      "herring",
+      "fish"
+     ],
+     "answer": "herring",
+     "tr": "Las botas embarradas eran una pista falsa.",
+     "explain": "Red herring."
+    },
+    {
+     "type": "choice",
+     "sentence": "She called his ___, and he folded.",
+     "options": [
+      "lie",
+      "bluff",
+      "trick",
+      "card"
+     ],
+     "answer": "bluff",
+     "tr": "Vio que iba de farol y él se retiró.",
+     "explain": "Call someone's bluff."
+    },
+    {
+     "type": "choice",
+     "sentence": "He spilled the ___ to the press.",
+     "options": [
+      "tea of",
+      "milk",
+      "salt",
+      "beans"
+     ],
+     "answer": "beans",
+     "tr": "Se fue de la lengua con la prensa.",
+     "explain": "Spill the beans."
+    },
+    {
+     "type": "choice",
+     "sentence": "The riddle has me ___.",
+     "options": [
+      "trumped",
+      "dumped",
+      "stumped",
+      "jumped"
+     ],
+     "answer": "stumped",
+     "tr": "El acertijo me tiene perplejo.",
+     "explain": "Del críquet: to be stumped."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "You're ___ up the wrong tree. (bark)",
+     "answer": "barking",
+     "tr": "Te equivocas de medio a medio.",
+     "explain": "Bark up the wrong tree."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «let the cat out of the bag».",
+     "source": "She revealed the secret.",
+     "answer": "She let the cat out of the bag.",
+     "tr": "Reveló el secreto.",
+     "explain": "Let es igual en pasado."
+    },
+    {
+     "type": "choice",
+     "prompt": "«He's a big fish in a small pond» describe a alguien…",
+     "options": [
+      "Que se siente fuera de lugar",
+      "Importante solo en un ámbito reducido",
+      "Que nada bien",
+      "Peligroso"
+     ],
+     "answer": "Importante solo en un ámbito reducido",
+     "explain": "Pez grande en estanque pequeño."
+    },
+    {
+     "type": "order",
+     "answer": "The chickens have come home to roost.",
+     "tr": "Quien siembra vientos recoge tempestades."
+    },
+    {
+     "type": "listen",
+     "answer": "We've opened a can of worms.",
+     "tr": "Nos hemos metido en un avispero."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Say it again",
+   "focus": "Pronunciación, homófonos y juegos de palabras",
+   "tags": [
+    "pronunciation"
+   ],
+   "intro": "La ortografía engaña: tough /tʌf/, though /ðəʊ/, through /θruː/, thought /θɔːt/, plough /plaʊ/. Homófonos: wait / weight, sale / sail, aisle / isle. El acento cambia la categoría: a REcord / to reCORD, a SUSpect / to susPECT. Letras mudas: debt, receipt, knife, island.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Qué palabra rima con «though»?",
+     "options": [
+      "go",
+      "two",
+      "now",
+      "off"
+     ],
+     "answer": "go",
+     "explain": "Though /ðəʊ/ rima con go."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿En cuál no se pronuncia la b?",
+     "options": [
+      "debt",
+      "cable",
+      "rob",
+      "rabbit"
+     ],
+     "answer": "debt",
+     "explain": "Debt /det/: b muda."
+    },
+    {
+     "type": "choice",
+     "sentence": "He put on ___ in prison. (peso)",
+     "options": [
+      "wait",
+      "weight",
+      "waist",
+      "white"
+     ],
+     "answer": "weight",
+     "tr": "Engordó en la cárcel.",
+     "explain": "Weight y wait suenan igual."
+    },
+    {
+     "type": "choice",
+     "sentence": "The boat is for ___.",
+     "options": [
+      "sail",
+      "sale",
+      "sold",
+      "sell"
+     ],
+     "answer": "sale",
+     "tr": "El barco está en venta.",
+     "explain": "For sale. Sail, vela, suena igual."
+    },
+    {
+     "type": "choice",
+     "prompt": "En «They want to record a new record», ¿dónde recae el acento?",
+     "options": [
+      "to REcord, a REcord",
+      "to reCORD, a REcord",
+      "to REcord, a reCORD",
+      "to reCORD, a reCORD"
+     ],
+     "answer": "to reCORD, a REcord",
+     "explain": "Verbo, segunda sílaba; nombre, primera."
+    },
+    {
+     "type": "choice",
+     "prompt": "«I used to be a banker, but I lost interest.» ¿Dónde está el chiste?",
+     "options": [
+      "Interest es interés y también intereses bancarios",
+      "Banker es también un ladrón",
+      "Used to significa usar",
+      "Lost suena como cost"
+     ],
+     "answer": "Interest es interés y también intereses bancarios",
+     "explain": "Juego de palabras con interest."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "the receipt",
+       "el recibo"
+      ],
+      [
+       "the queue",
+       "la cola"
+      ],
+      [
+       "the colonel",
+       "el coronel"
+      ],
+      [
+       "the island",
+       "la isla"
+      ],
+      [
+       "the heir",
+       "el heredero"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "I ___ the ball through the window. (throw, pasado)",
+     "answer": "threw",
+     "tr": "Lancé la pelota por la ventana.",
+     "explain": "Threw y through suenan igual."
+    },
+    {
+     "type": "order",
+     "answer": "The soldier decided to desert in the desert.",
+     "tr": "El soldado decidió desertar en el desierto."
+    },
+    {
+     "type": "listen",
+     "answer": "We're not allowed to read aloud.",
+     "tr": "No se nos permite leer en voz alta."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: The last speaker of nonsense",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo en voz alta.",
+   "passage": "My grandfather sold fruit in the East End and never, to my knowledge, called a thing by its name. He went up the apples, put on his whistle and complained about his plates, and it was years before I grasped that he meant the stairs, his suit and his feet. Scholars will tell you that the slang was invented by thieves so as not to be understood by the police. My grandfather's view was that it was invented by costermongers so as not to be understood by scholars. Either way, it is dying, not because nobody speaks it but because everybody does: it is printed on tea towels. A code that the enemy can buy in a gift shop is no longer a code. In his last week he asked the nurse for a word nobody in the family had ever heard. We still don't know what it rhymed with.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Qué quería decir el abuelo con «plates»?",
+     "options": [
+      "La escalera",
+      "Los pies",
+      "El traje",
+      "Los platos"
+     ],
+     "answer": "Los pies",
+     "explain": "Plates of meat rima con feet."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Para qué se inventó la jerga, según el abuelo?",
+     "options": [
+      "Para divertir a los nietos",
+      "Para vender más fruta",
+      "Para que no la entendieran los estudiosos",
+      "Para engañar a la policía"
+     ],
+     "answer": "Para que no la entendieran los estudiosos",
+     "explain": "Corrige con sorna la versión académica."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué se está muriendo la jerga?",
+     "options": [
+      "Porque la prohibieron",
+      "Porque nadie la habla",
+      "Porque no se escribe",
+      "Porque la conoce todo el mundo"
+     ],
+     "answer": "Porque la conoce todo el mundo",
+     "explain": "Un código que todos entienden deja de serlo."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué simbolizan los «tea towels»?",
+     "options": [
+      "La pobreza del barrio",
+      "Que la jerga es ya un recuerdo turístico",
+      "El oficio del abuelo",
+      "La cocina inglesa"
+     ],
+     "answer": "Que la jerga es ya un recuerdo turístico",
+     "explain": "«Printed on tea towels… in a gift shop.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué efecto tiene el final?",
+     "options": [
+      "Devuelve al abuelo un último secreto",
+      "Aclara el origen de la palabra",
+      "Critica a la enfermera",
+      "Demuestra que deliraba"
+     ],
+     "answer": "Devuelve al abuelo un último secreto",
+     "explain": "La última palabra sigue siendo un código."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "We still don't know what it rhymed ___.",
+     "answer": "with",
+     "tr": "Seguimos sin saber con qué rimaba.",
+     "explain": "Preposición al final: rhyme with."
+    }
+   ]
+  }
+ ]
+}

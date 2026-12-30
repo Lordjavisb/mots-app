@@ -1,0 +1,610 @@
+{
+ "id": "en-c2-gloves",
+ "lang": "en",
+ "level": "A2",
+ "district": "bethnal-green",
+ "role": "periodista",
+ "title": "The Lucky Gloves",
+ "premise": "Kit Dawson, la promesa del boxeo de Bethnal Green, perdió anoche los guantes de la suerte de su padre un cuarto de hora antes del combate. Peleó con unos prestados y ganó. Todo el barrio busca al ladrón. Tú quieres saber por qué alguien se los llevó.",
+ "grammarTags": [
+  "past-simple",
+  "past-continuous"
+ ],
+ "start": "s1",
+ "helper": "Femi",
+ "labels": {
+  "kicker": "The Borough Lantern",
+  "headline": "Titular",
+  "facts": "¿Qué frases entran en la noticia?",
+  "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+  "button": "Publicar",
+  "done": "Publicado",
+  "published": "Tu noticia"
+ },
+ "characters": {
+  "priya": {
+   "name": "Priya Nair",
+   "role": "Jefa de la sección local",
+   "voice": {
+    "rate": 1.05,
+    "pitch": 1.05,
+    "voice": 0
+   }
+  },
+  "terry": {
+   "name": "Terry «Two Sugars» Boyle",
+   "role": "Dueño del gimnasio",
+   "voice": {
+    "rate": 0.9,
+    "pitch": 0.8,
+    "voice": 1
+   }
+  },
+  "lenny": {
+   "name": "Lenny Flint",
+   "role": "Representante de Kit",
+   "voice": {
+    "rate": 1.12,
+    "pitch": 1.0,
+    "voice": 1
+   }
+  },
+  "mo": {
+   "name": "Mo",
+   "role": "Prepara a los boxeadores",
+   "voice": {
+    "rate": 0.88,
+    "pitch": 0.85,
+    "voice": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "The newsroom",
+   "kind": "dialogue",
+   "art": "ld-newsroom",
+   "intro": "Domingo, 10:00. Priya tiene la página de deportes abierta sobre la mesa.",
+   "lines": [
+    {
+     "who": "priya",
+     "fr": "Did you see the fight last night? Kit Dawson won in the third round."
+    },
+    {
+     "who": "priya",
+     "fr": "But his lucky gloves disappeared just before the fight. They were his dad’s."
+    },
+    {
+     "who": "priya",
+     "fr": "Everybody thinks the other boxer took them."
+    },
+    {
+     "who": "priya",
+     "fr": "I don’t. Somebody left two hundred pounds in the changing room and nobody touched it."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why does Priya think it’s a strange theft?",
+    "options": [
+     "The thief left the money and took old gloves",
+     "The thief took two hundred pounds",
+     "Kit lost the fight without his gloves"
+    ],
+    "answer": "The thief left the money and took old gloves",
+    "hint": "¿Qué había en el vestuario que nadie tocó?",
+    "explain": "Había doscientas libras a la vista y nadie las tocó («nobody touched it»). Quien entró quería los guantes, solo los guantes.",
+    "onFail": "Priya pone un billete encima de la mesa y a su lado un guante viejo: «You’re a thief. What do you take?».",
+    "tags": [
+     "past-simple"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Boyle’s Gym",
+   "kind": "document",
+   "art": "ld-gym",
+   "intro": "Un gimnasio bajo las vías del tren. Cada tres minutos tiembla todo. En la puerta, el programa de anoche con anotaciones a mano.",
+   "doc": {
+    "type": "Fight night, Saturday",
+    "text": "7.00 Doors open\n8.15 The referee checked the gloves: OK\n8.45 Kit went to get his gloves. GONE!\n9.00 The fight started"
+   },
+   "highlights": [
+    {
+     "text": "8.15 The referee checked the gloves: OK",
+     "clue": "checked"
+    },
+    {
+     "text": "8.45 Kit went to get his gloves. GONE!",
+     "clue": "gone"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "When did the gloves disappear?",
+    "options": [
+     "Between quarter past eight and quarter to nine",
+     "Between seven and quarter past eight",
+     "After the fight"
+    ],
+    "answer": "Between quarter past eight and quarter to nine",
+    "hint": "El árbitro los vio a las 8.15.",
+    "explain": "A las 8.15 estaban (checked: OK) y a las 8.45, no. Quarter to nine = 8.45.",
+    "onFail": "Terry te lo explica con dos terrones de azúcar: uno es las ocho y cuarto; otro, las nueve menos cuarto.",
+    "tags": [
+     "time"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Boyle’s Gym",
+   "kind": "dialogue",
+   "art": "ld-gym",
+   "intro": "Terry Boyle tiene las manos como palas y remueve el té con una delicadeza admirable. Dos terrones, siempre.",
+   "lines": [
+    {
+     "who": "terry",
+     "fr": "At half past eight I was making tea. Two sugars. I always do."
+    },
+    {
+     "who": "terry",
+     "fr": "Kit was warming up in the corridor. Mo was cutting tape."
+    },
+    {
+     "who": "terry",
+     "fr": "Lenny, his manager, was shouting at somebody on the phone."
+    },
+    {
+     "who": "terry",
+     "fr": "Then he stopped shouting and went into the changing room."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How long was Lenny in there?",
+     "answer": "Five minutes. When he came out, he was sweating. And he wasn’t the one fighting!",
+     "clue": "five"
+    },
+    {
+     "ask": "What were the gloves like?",
+     "answer": "Red, old and very light. Kit’s dad wore them for ten years.",
+     "clue": "light"
+    },
+    {
+     "ask": "Who had a key?",
+     "answer": "Me, Mo and Lenny. Nobody else.",
+     "clue": "key"
+    }
+   ],
+   "minQuestions": 2,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "While Terry was making tea, Lenny ___ on the phone.",
+    "answer": "was shouting",
+    "tr": "Mientras Terry preparaba el té, Lenny gritaba por teléfono.",
+    "options": [
+     "was shouting",
+     "shouted yet",
+     "is shouting",
+     "were shouting"
+    ],
+    "hint": "Dos acciones en curso a la vez.",
+    "explain": "While + dos acciones simultáneas: past continuous en las dos.",
+    "onFail": "Terry imita a Lenny gritando. Las ventanas tiemblan, y esta vez no es el tren.",
+    "tags": [
+     "past-continuous"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "Outside the gym",
+   "kind": "task",
+   "art": "ld-street",
+   "intro": "Lenny Flint sale de un coche demasiado caro. Sonríe con todos los dientes menos uno.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale qué estaba haciendo a las ocho y media.",
+    "tiles": [
+     "What",
+     "were",
+     "you",
+     "doing",
+     "at",
+     "half",
+     "past",
+     "eight",
+     "?",
+     "did",
+     "was"
+    ],
+    "answer": "What were you doing at half past eight?",
+    "reply": {
+     "who": "lenny",
+     "fr": "Me? I was parking the car. I arrived late. I never went into the changing room, ask anyone!"
+    },
+    "wrong": [
+     {
+      "match": "What did you doing at half past eight?",
+      "fr": "Eh? Learn to speak, son."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Una acción en curso a una hora concreta.",
+    "explain": "What + were you + doing: past continuous. Lenny niega haber entrado, y Terry lo vio.",
+    "onFail": "Lenny mira el reloj, que también es demasiado caro. Repites la pregunta.",
+    "tags": [
+     "questions",
+     "past-continuous"
+    ],
+    "clue": "parking",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "The car park",
+   "kind": "document",
+   "art": "ld-street",
+   "intro": "El aparcamiento de la esquina guarda los tiques. La chica de la caja boxeó de joven y no soporta a Lenny.",
+   "doc": {
+    "type": "Car park ticket",
+    "text": "SATURDAY\nCar: LF 1\nIn: 6.10 pm\nOut: 10.40 pm\nPaid: £22"
+   },
+   "highlights": [
+    {
+     "text": "In: 6.10 pm",
+     "clue": "ticket"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What does the ticket show?",
+    "options": [
+     "Lenny’s car was already there at half past eight",
+     "Lenny arrived after the fight",
+     "Lenny left before the fight started"
+    ],
+    "answer": "Lenny’s car was already there at half past eight",
+    "hint": "Compara la hora de entrada con lo que dijo Lenny.",
+    "explain": "El coche entró a las 6.10. A las 8.30 no podía estar aparcando: ha mentido.",
+    "onFail": "La chica de la caja rodea el 6.10 con un bolígrafo rojo. Dos veces.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Boyle’s Gym",
+   "kind": "dialogue",
+   "art": "ld-gym",
+   "intro": "Mo está solo, vendando un saco. Al veros, saca de debajo del banco una bolsa con dos guantes rojos.",
+   "lines": [
+    {
+     "who": "mo",
+     "fr": "I took them. There. I said it."
+    },
+    {
+     "who": "mo",
+     "fr": "I picked them up to clean them, and they were heavier than usual. Much heavier."
+    },
+    {
+     "who": "mo",
+     "fr": "Somebody put plaster inside. With gloves like these, you can kill a man."
+    },
+    {
+     "who": "mo",
+     "fr": "The boy didn’t know anything. He cried when I told him."
+    }
+   ],
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la comparación.",
+    "sentence": "That night the gloves were ___ than usual.",
+    "answer": "heavier",
+    "tr": "Esa noche los guantes pesaban más de lo normal.",
+    "options": [
+     "heavier",
+     "heavy",
+     "more heavy",
+     "heaviest"
+    ],
+    "hint": "Heavy termina en consonante + y.",
+    "explain": "Heavy → heavier. Terry recordaba unos guantes muy ligeros (light): alguien les metió escayola.",
+    "onFail": "Mo te pone un guante en la mano. Casi se te cae.",
+    "tags": [
+     "comparison"
+    ],
+    "clue": "plaster",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "The newsroom",
+   "kind": "task",
+   "art": "ld-newsroom",
+   "intro": "Femi pega tres fotos en la pared con cinta de embalar.",
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "Who put plaster in the gloves?",
+      "options": [
+       "Lenny",
+       "Kit",
+       "Mo"
+      ],
+      "answer": "Lenny"
+     },
+     {
+      "label": "When did he do it?",
+      "options": [
+       "At quarter past eight",
+       "At half past eight",
+       "After the fight"
+      ],
+      "answer": "At half past eight"
+     },
+     {
+      "label": "Why did Mo take the gloves?",
+      "options": [
+       "To stop something terrible",
+       "To sell them",
+       "To help the other boxer"
+      ],
+      "answer": "To stop something terrible"
+     }
+    ],
+    "hint": "El árbitro los revisó a las 8.15 y estaban bien.",
+    "explain": "A las 8.15 los guantes pasaron la revisión. A las 8.30 entró Lenny cinco minutos. Mo lo notó al cogerlos y los escondió para que nadie muriera.",
+    "onFail": "Femi cambia dos fotos de sitio: «Think about the time.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "The newsroom",
+   "kind": "article",
+   "art": "ld-newsroom",
+   "intro": "Son las seis. Decide qué se publica.",
+   "headline": {
+    "answer": "Somebody put plaster in the lucky gloves",
+    "tiles": [
+     "Somebody",
+     "put",
+     "plaster",
+     "in",
+     "the",
+     "lucky",
+     "gloves"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "There was plaster inside Kit Dawson’s gloves.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "Mo hid the gloves because they were dangerous.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Kit cried when he heard the truth.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "The other boxer stole the gloves.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Lenny Flint lied about where he was at half past eight.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "checked": {
+   "fr": "At 8.15 the gloves were fine.",
+   "es": "A las 8.15 los guantes estaban bien."
+  },
+  "gone": {
+   "fr": "At 8.45 the gloves weren’t there.",
+   "es": "A las 8.45 los guantes no estaban."
+  },
+  "five": {
+   "fr": "Lenny was in the changing room for five minutes.",
+   "es": "Lenny estuvo cinco minutos en el vestuario."
+  },
+  "light": {
+   "fr": "The gloves were old and very light.",
+   "es": "Los guantes eran viejos y muy ligeros."
+  },
+  "key": {
+   "fr": "Only Terry, Mo and Lenny had a key.",
+   "es": "Solo Terry, Mo y Lenny tenían llave."
+  },
+  "parking": {
+   "fr": "Lenny says he was parking the car.",
+   "es": "Lenny dice que estaba aparcando el coche."
+  },
+  "ticket": {
+   "fr": "Lenny’s car was in the car park at 6.10.",
+   "es": "El coche de Lenny estaba en el aparcamiento a las 6.10."
+  },
+  "plaster": {
+   "fr": "Somebody put plaster in the gloves.",
+   "es": "Alguien metió escayola en los guantes."
+  }
+ },
+ "ending": {
+  "base": "Lenny Flint pierde la licencia y, por el camino, otro diente. Kit limpia los guantes de su padre y los cuelga en la pared del gimnasio. Terry te sirve un té con dos terrones sin preguntarte. Es su forma de darte las gracias.",
+  "discreet": "Kit te estrecha la mano y no dice nada. No contaste que lloró.",
+  "indiscreet": "En el siguiente combate, medio público se seca lágrimas de mentira cuando sale Kit. Terry deja de invitarte a té.",
+  "rumour": "El otro boxeador os visita en la redacción. Mide dos metros. La rectificación sale en portada.",
+  "ifFact": {
+   "f5": "Alguien había apostado cincuenta mil libras a que Kit ganaba por la vía rápida. La apuesta se pagó en billetes pequeños."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "the gloves",
+    "los guantes"
+   ],
+   [
+    "the fight",
+    "el combate, la pelea"
+   ],
+   [
+    "lucky",
+    "de la suerte, afortunado"
+   ],
+   [
+    "to disappear",
+    "desaparecer"
+   ],
+   [
+    "the changing room",
+    "el vestuario"
+   ],
+   [
+    "the referee",
+    "el árbitro"
+   ],
+   [
+    "to check",
+    "revisar"
+   ],
+   [
+    "to warm up",
+    "calentar"
+   ],
+   [
+    "to shout",
+    "gritar"
+   ],
+   [
+    "to sweat",
+    "sudar"
+   ],
+   [
+    "light",
+    "ligero"
+   ],
+   [
+    "heavy",
+    "pesado"
+   ],
+   [
+    "plaster",
+    "escayola"
+   ],
+   [
+    "to hide",
+    "esconder"
+   ],
+   [
+    "to park",
+    "aparcar"
+   ]
+  ],
+  "notebookPage": {
+   "id": "en3",
+   "lang": "en",
+   "intro": "Dentro del guante izquierdo, bajo la escayola, hay un posavasos doblado: The Blind Magpie. Mo se encoge de hombros: «Kit’s dad drank there. Everybody did, until the police closed it.» Pero la nota no es para el padre de Kit:",
+   "text": "Everybody looks at the fighter. Look at the man who holds the money. — T."
+  },
+  "unlocks": [
+   "en-c3-keys"
+  ]
+ },
+ "glossary": [
+  [
+   "won",
+   "ganó",
+   "win"
+  ],
+  [
+   "took",
+   "se llevó",
+   "take"
+  ],
+  [
+   "went",
+   "fue",
+   "go"
+  ],
+  [
+   "wore",
+   "llevó puestos",
+   "wear"
+  ],
+  [
+   "said",
+   "dije",
+   "say"
+  ],
+  [
+   "told",
+   "conté",
+   "tell"
+  ],
+  [
+   "hid",
+   "escondió",
+   "hide"
+  ],
+  [
+   "lied",
+   "mintió",
+   "lie"
+  ],
+  [
+   "put",
+   "puso",
+   "put"
+  ],
+  [
+   "stole",
+   "robó",
+   "steal"
+  ],
+  [
+   "heard",
+   "oyó",
+   "hear"
+  ],
+  [
+   "tape",
+   "esparadrapo"
+  ],
+  [
+   "left",
+   "dejó",
+   "leave"
+  ]
+ ]
+}

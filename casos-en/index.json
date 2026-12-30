@@ -1,0 +1,287 @@
+{
+ "lang": "en",
+ "city": "Londres",
+ "map": "london",
+ "districts": [
+  {
+   "id": "borough",
+   "level": "A1",
+   "name": "Borough",
+   "blurb": "Mercado, puente y pasteles de carne junto al Támesis.",
+   "cases": [
+    {
+     "id": "en-c1-dog",
+     "title": "The Wrong Dog",
+     "summary": "Dolly Sparks jura que la galga que duerme en su casa no es la suya. Tiene cuatro patas grises, y ese es el problema.",
+     "status": "ready",
+     "role": "periodista",
+     "es": "La perra equivocada"
+    }
+   ]
+  },
+  {
+   "id": "camden",
+   "level": "A1",
+   "name": "Camden",
+   "blurb": "Canales, mercadillos y pisos con más timbres que vecinos.",
+   "cases": [
+    {
+     "id": "en-d1-pizzas",
+     "title": "Twelve Pizzas",
+     "summary": "En el piso 9 no vive nadie. Cada viernes, a las ocho, llegan doce pizzas.",
+     "status": "ready",
+     "role": "periodista",
+     "es": "Doce pizzas"
+    },
+    {
+     "id": "en-b1-nobody",
+     "title": "The Man Who Owned Nothing",
+     "summary": "Dormía en una caravana y tenía dos camisas. Sobre el papel, dirigía 212 empresas.",
+     "status": "ready",
+     "role": "detective",
+     "level": "B1",
+     "es": "El hombre que no tenía nada"
+    }
+   ]
+  },
+  {
+   "id": "bethnal-green",
+   "level": "A2",
+   "name": "Bethnal Green",
+   "blurb": "Gimnasios bajo las vías y bloques que alguien quiere vacíos.",
+   "cases": [
+    {
+     "id": "en-c2-gloves",
+     "title": "The Lucky Gloves",
+     "summary": "Alguien roba unos guantes viejos y deja doscientas libras encima del banco.",
+     "status": "ready",
+     "role": "periodista",
+     "es": "Los guantes de la suerte"
+    },
+    {
+     "id": "en-d3-tenant",
+     "title": "The Last Tenant",
+     "summary": "Cuarenta pisos, treinta y nueve vacíos. La caldera del último estaba recién revisada.",
+     "status": "ready",
+     "role": "detective",
+     "level": "B1",
+     "es": "La última inquilina"
+    }
+   ]
+  },
+  {
+   "id": "greenwich",
+   "level": "A2",
+   "name": "Greenwich",
+   "blurb": "Barcazas, esclusas y un río con sentido del humor.",
+   "cases": [
+    {
+     "id": "en-d2-boat",
+     "title": "The Boat That Moved",
+     "summary": "Walter se acuesta junto a un puente y se despierta delante de una iglesia. Solo los miércoles.",
+     "status": "ready",
+     "role": "periodista",
+     "es": "La barcaza que se movía"
+    },
+    {
+     "id": "en-c1-witness",
+     "title": "The Witness Who Wasn’t There",
+     "summary": "Un policía jubilado recuerda por fin la noche del robo. Muere la víspera de contarla.",
+     "status": "soon",
+     "role": "detective",
+     "level": "C1",
+     "es": "El testigo que no estaba"
+    }
+   ]
+  },
+  {
+   "id": "hatton-garden",
+   "level": "B1",
+   "name": "Hatton Garden",
+   "blurb": "Joyeros, cerrajeros y puertas que valen más que la casa.",
+   "cases": [
+    {
+     "id": "en-c3-keys",
+     "title": "Forty Keys",
+     "summary": "Un cerrajero que no podía bajar escaleras aparece al pie de una.",
+     "status": "ready",
+     "role": "detective",
+     "es": "Cuarenta llaves"
+    }
+   ]
+  },
+  {
+   "id": "battersea",
+   "level": "B1",
+   "name": "Battersea",
+   "blurb": "Cuatro chimeneas blancas y vistas que nadie disfruta.",
+   "cases": [
+    {
+     "id": "en-b1-smallprint",
+     "title": "Small Print",
+     "summary": "El contable iba a hablar el lunes. El domingo hay una carta firmada y una puerta cerrada por dentro.",
+     "status": "ready",
+     "role": "detective",
+     "es": "Letra pequeña"
+    }
+   ]
+  },
+  {
+   "id": "soho",
+   "level": "B2",
+   "name": "Soho",
+   "blurb": "Neones, casas de apuestas y negocios sin clientes.",
+   "cases": [
+    {
+     "id": "en-d4-laundrette",
+     "title": "Service Wash",
+     "summary": "Nueve lavadoras, tres clientes y noventa mil libras al mes. El suelo está siempre seco.",
+     "status": "ready",
+     "role": "detective",
+     "es": "Lavado completo"
+    }
+   ]
+  },
+  {
+   "id": "canary-wharf",
+   "level": "B2",
+   "name": "Canary Wharf",
+   "blurb": "Torres de cristal donde el dinero no duerme, pero tampoco se ve.",
+   "cases": [
+    {
+     "id": "en-c4-favourite",
+     "title": "The Favourite",
+     "summary": "Un caballo que no podía perder y un jinete que sabía por qué.",
+     "status": "soon",
+     "role": "detective",
+     "es": "El favorito"
+    },
+    {
+     "id": "en-b2-yacht",
+     "title": "The Captain’s Table",
+     "summary": "El yate de un oligarca pertenece, sobre el papel, a su afinador de pianos. El capitán ha caído al agua.",
+     "status": "soon",
+     "role": "detective",
+     "es": "La mesa del capitán"
+    }
+   ]
+  },
+  {
+   "id": "fleet-street",
+   "level": "C1",
+   "name": "Fleet Street",
+   "blurb": "Redacciones cerradas, archivos abiertos y tribunales.",
+   "cases": [
+    {
+     "id": "en-d5-confession",
+     "title": "A Fair Copy",
+     "summary": "Una lingüista encuentra un error en una confesión de hace treinta años. Esa tarde cae desde la galería.",
+     "status": "ready",
+     "role": "detective",
+     "es": "Una copia en limpio"
+    },
+    {
+     "id": "en-c5-lastorders",
+     "title": "Last Orders",
+     "summary": "Cinco posavasos, una camarera que no olvida y un hombre al que todos daban por muerto.",
+     "status": "soon",
+     "role": "detective",
+     "es": "La última ronda"
+    }
+   ]
+  },
+  {
+   "id": "mayfair",
+   "level": "C1",
+   "name": "Mayfair",
+   "blurb": "Fachadas blancas con las luces apagadas.",
+   "cases": [
+    {
+     "id": "en-b2-grey",
+     "title": "Sold to the Man in Grey",
+     "summary": "Se subasta una mansión con su dueño dentro. Está muerto, y la puja sigue.",
+     "status": "soon",
+     "role": "detective",
+     "level": "B2",
+     "es": "Adjudicado al hombre de gris"
+    },
+    {
+     "id": "en-c1-landlord",
+     "title": "The Landlord",
+     "summary": "Siempre cobra el alquiler. Esta vez vais a cobrárselo a él.",
+     "status": "soon",
+     "role": "detective",
+     "es": "El casero"
+    }
+   ]
+  }
+ ],
+ "seasons": [
+  {
+   "level": "B1",
+   "title": "Empty Rooms",
+   "es": "Habitaciones vacías",
+   "question": "¿Quién compra cien pisos y deja la luz apagada?",
+   "cases": [
+    "en-c3-keys",
+    "en-d3-tenant",
+    "en-b1-nobody",
+    "en-b1-smallprint"
+   ],
+   "steps": {
+    "en-c3-keys": {
+     "fr": "A company called Magpie Holdings wanted to open every door in a building where people still lived. Len Abbott cut forty-one keys, and only forty were found.",
+     "es": "Una sociedad llamada Magpie Holdings quería abrir todas las puertas de un edificio donde aún vivía gente. Len Abbott cortó cuarenta y una llaves, y solo aparecieron cuarenta."
+    },
+    "en-d3-tenant": {
+     "fr": "Somebody pays forty thousand pounds for an empty building. The envelope had no name on it, only a drawing of a magpie.",
+     "es": "Alguien paga cuarenta mil libras por un edificio vacío. El sobre no llevaba nombre, solo el dibujo de una urraca."
+    },
+    "en-b1-nobody": {
+     "fr": "Magpie Holdings owned 113 properties in the name of a man with two shirts. His accountant passed messages on to somebody he was afraid of.",
+     "es": "Magpie Holdings poseía 113 inmuebles a nombre de un hombre con dos camisas. El contable reenviaba los mensajes a alguien que le daba miedo."
+    },
+    "en-b1-smallprint": {
+     "fr": "Fiona Drake held the ladder, but she wasn’t at the top. She has only heard his voice. He calls himself the Landlord.",
+     "es": "Fiona Drake sujetaba la escalera, pero no estaba arriba. Solo ha oído su voz. Se hace llamar the Landlord, el casero."
+    }
+   }
+  },
+  {
+   "level": "B2",
+   "title": "Clean Money",
+   "es": "Dinero limpio",
+   "question": "¿Cómo sale limpio de Londres el dinero sucio?",
+   "cases": [
+    "en-d4-laundrette",
+    "en-c4-favourite",
+    "en-b2-yacht",
+    "en-b2-grey"
+   ],
+   "steps": {
+    "en-d4-laundrette": {
+     "fr": "The Landlord owns thirty-eight laundrettes that wash nothing but cash. On the same list there is a yacht, and next to it a name: Anton Rezhnov.",
+     "es": "The Landlord tiene treinta y ocho lavanderías que solo lavan dinero. En la misma lista hay un yate y, al lado, un nombre: Anton Rezhnov."
+    }
+   }
+  },
+  {
+   "level": "C1",
+   "title": "The Blind Magpie",
+   "es": "La urraca ciega",
+   "question": "¿Qué pasó en The Blind Magpie una noche de noviembre de 1994?",
+   "cases": [
+    "en-d5-confession",
+    "en-c5-lastorders",
+    "en-c1-witness",
+    "en-c1-landlord"
+   ],
+   "steps": {
+    "en-d5-confession": {
+     "fr": "Teddy Marsh never wrote his confession. In 2001 somebody with the initials R.H. had the original withdrawn and a copy put in its place. Maggie’s father had signed off the case.",
+     "es": "Teddy Marsh nunca escribió su confesión. En 2001, alguien con las iniciales R. H. hizo retirar el original y poner una copia en su lugar. El padre de Maggie había dado el caso por bueno."
+    }
+   }
+  }
+ ]
+}

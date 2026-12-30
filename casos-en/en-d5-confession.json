@@ -1,0 +1,888 @@
+{
+ "id": "en-d5-confession",
+ "lang": "en",
+ "level": "C1",
+ "district": "fleet-street",
+ "role": "detective",
+ "title": "A Fair Copy",
+ "premise": "In 1995 Teddy Marsh, landlord of the Blind Magpie, was sent to prison for a gold robbery in which a night watchman died. He had signed a confession. He withdrew it the next day, and went on withdrawing it until he died in his cell. Dr Harriet Owen, a forensic linguist, had been asked by his daughter to look at that confession again. On Monday evening she fell from the gallery of the archive where it is kept. She had, it appears, found something in the grammar.",
+ "premiseEs": "En 1995, Teddy Marsh, dueño del pub The Blind Magpie, fue a la cárcel por un robo de oro en el que murió un vigilante nocturno. Había firmado una confesión. Al día siguiente se retractó, y siguió haciéndolo hasta que murió en su celda. Su hija había pedido a la doctora Harriet Owen, lingüista forense, que volviera a examinar aquella confesión. El lunes por la tarde, Owen cayó desde la galería del archivo donde se conserva. Al parecer, había encontrado algo en la gramática.",
+ "grammarTags": [
+  "inversion",
+  "hedging",
+  "nominalisation",
+  "register"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "compose": [
+  "s10",
+  "w"
+ ],
+ "labels": {
+  "kicker": "Quill & Daughter, report for the Court of Appeal",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "grace": {
+   "name": "Grace Marsh",
+   "role": "Hija de Teddy",
+   "voice": {
+    "rate": 0.98,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "lisle": {
+   "name": "Simon Lisle",
+   "role": "Archivero",
+   "voice": {
+    "rate": 0.97,
+    "pitch": 1.02,
+    "voice": 1
+   }
+  },
+  "bev": {
+   "name": "Beverley Tate",
+   "role": "Vigilante de la sala de lectura",
+   "voice": {
+    "rate": 1.04,
+    "pitch": 0.92,
+    "voice": 0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Wednesday, 9.40. Maggie has been standing at the window for some time. When she finally speaks, she doesn’t turn round.",
+   "introEs": "Miércoles, 9:40. Maggie lleva un rato de pie junto a la ventana. Cuando por fin habla, no se vuelve.",
+   "chapter": {
+    "title": "Day 1 · Wednesday",
+    "text": "A name on the door.",
+    "textEs": "Un nombre en la puerta."
+   },
+   "lines": [
+    {
+     "who": "grace",
+     "fr": "My father could barely write a shopping list. Four pages, they say he dictated. Four pages without a single swear word."
+    },
+    {
+     "who": "grace",
+     "fr": "Dr Owen rang me on Monday at five. She was laughing. «Your dad didn’t write this,» she said, «and what’s more, nobody wrote it when they say they did.»"
+    },
+    {
+     "who": "grace",
+     "fr": "By seven she was dead."
+    },
+    {
+     "who": "maggie",
+     "fr": "Before you decide whether to hire us, Miss Marsh, you should know who signed off that file in 1995. It was Detective Inspector Arthur Quill."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What does Maggie feel obliged to reveal?",
+    "options": [
+     "That her own father had approved the case against Teddy",
+     "That she had been a friend of Dr Owen’s",
+     "That she has never believed Teddy was innocent"
+    ],
+    "answer": "That her own father had approved the case against Teddy",
+    "hint": "Mira el rótulo de la puerta: Quill & Daughter.",
+    "explain": "To sign off = dar por bueno, aprobar. El inspector que cerró el expediente era Arthur Quill, el padre de Maggie.",
+    "onFail": "Grace mira el rótulo, a Maggie y otra vez el rótulo. No se levanta de la silla.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "The archive, reading room",
+   "kind": "dialogue",
+   "art": "ld-archive",
+   "intro": "Green lamps, padded doors, a silence you could file. The gallery runs round the room at a height of five metres. The railing comes up to your ribs.",
+   "introEs": "Lámparas verdes, puertas acolchadas, un silencio que se podría archivar. La galería rodea la sala a cinco metros de altura. La barandilla te llega a las costillas.",
+   "lines": [
+    {
+     "who": "bev",
+     "fr": "Twenty-two years I’ve been on this door. Nobody has ever fallen off anything in here, except asleep."
+    },
+    {
+     "who": "bev",
+     "fr": "They’re saying she leaned over to reach a box. There aren’t any boxes on that side."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who was in the building?",
+     "answer": "Just her and Mr Lisle. He’d stayed late to help her, which was a first.",
+     "clue": "lisle-late"
+    },
+    {
+     "ask": "What had she asked for?",
+     "answer": "The Marsh file. She’d had it out eleven times. On Monday she asked for the register as well, to see who’d had it before her.",
+     "clue": "register"
+    },
+    {
+     "ask": "Was anything found on her?",
+     "answer": "Her glasses, a pencil and no notebook. She’d have sooner gone out without her shoes.",
+     "clue": "notebook"
+    },
+    {
+     "ask": "When did you last hear her voice?",
+     "answer": "About half six. She said, quite loudly for in here: «It’s the telephone number!»",
+     "clue": "phone"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa con el orden adecuado.",
+    "sentence": "Never before ___ stayed late to help a reader.",
+    "answer": "had Lisle",
+    "tr": "Nunca antes se había quedado Lisle hasta tarde para ayudar a un lector.",
+    "options": [
+     "had Lisle",
+     "Lisle had",
+     "did Lisle",
+     "has Lisle"
+    ],
+    "hint": "Un adverbio negativo abre la frase.",
+    "explain": "Never before + inversión: had Lisle stayed. Beverley lo dice en llano: «which was a first».",
+    "onFail": "Beverley arquea una ceja: «Never before had he. That’s how you’d write it, isn’t it?»",
+    "tags": [
+     "inversion"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "The archive, reading room",
+   "kind": "document",
+   "art": "ld-archive",
+   "intro": "The file is thinner than its reputation. The confession has been typed on four sheets, held together by a rusty staple which has left no rust on the paper.",
+   "introEs": "El expediente abulta menos que su fama. La confesión está mecanografiada en cuatro hojas, unidas por una grapa oxidada que no ha dejado óxido en el papel.",
+   "doc": {
+    "type": "Statement of Edward Marsh, 5 November 1994",
+    "text": "I then proceeded to the warehouse in the said vehicle. I then observed the watchman, who was unknown to me. I did not intend that he be harmed. I then returned to my place of business, the Blind Magpie, telephone 020 7946 0188, where I concealed the gold beneath the cellar floor."
+   },
+   "highlights": [
+    {
+     "text": "I then proceeded to the warehouse in the said vehicle.",
+     "clue": "register-police"
+    },
+    {
+     "text": "telephone 020 7946 0188",
+     "clue": "number"
+    },
+    {
+     "text": "I did not intend that he be harmed.",
+     "clue": "subjunctive"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What does the phrasing «I then observed» suggest?",
+    "options": [
+     "That a police officer composed the text",
+     "That Teddy was nervous when he spoke",
+     "That the statement was translated"
+    ],
+    "answer": "That a police officer composed the text",
+    "hint": "Compáralo con cómo hablaría cualquiera: «then I saw».",
+    "explain": "En el habla corriente se dice «then I saw». Pospuesto, «I then», y con «proceeded», «observed» y «the said vehicle», es la marca de los atestados policiales. El subjuntivo «that he be harmed» tampoco cuadra con un hombre que apenas escribía.",
+    "onFail": "Maggie lo lee con voz de sargento y luego con voz de tabernero. Con la segunda, da risa.",
+    "tags": [
+     "register"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "The archive, Mr Lisle’s office",
+   "kind": "dialogue",
+   "art": "ld-archive-office",
+   "intro": "Simon Lisle has a bow tie, a box of cotton gloves and a slight tremor, which he attributes to coffee.",
+   "introEs": "Simon Lisle lleva pajarita, tiene una caja de guantes de algodón y un leve temblor que atribuye al café.",
+   "lines": [
+    {
+     "who": "lisle",
+     "fr": "Harriet was brilliant, if a little inclined to see patterns. One does so regret not having been in the room."
+    },
+    {
+     "who": "lisle",
+     "fr": "I had left her at six. Had I stayed, she might be with us still."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale quién había consultado el expediente antes que ella.",
+    "tiles": [
+     "Who",
+     "had",
+     "consulted",
+     "the",
+     "file",
+     "before",
+     "Dr",
+     "Owen",
+     "?",
+     "Whom",
+     "did"
+    ],
+    "answer": "Who had consulted the file before Dr Owen?",
+    "reply": {
+     "who": "lisle",
+     "fr": "Before Harriet? Oh, nobody, for decades. It was sealed until 2020. It is, if I may say so, exactly as the police left it in 1995."
+    },
+    "wrong": [
+     {
+      "match": "Whom had consulted the file before Dr Owen?",
+      "fr": "«Who», surely. Harriet would have winced."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "La persona que consulta es el sujeto: who, no whom.",
+    "explain": "Who es sujeto, así que no hay inversión ni did. Y Lisle se compromete: «exactly as the police left it».",
+    "onFail": "Lisle endereza un lápiz que ya estaba recto. Repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "lisle-says",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Beverley Tate has photographed two pages with her telephone, which is strictly forbidden. She sends them with a single comma as a message.",
+   "introEs": "Beverley Tate ha fotografiado dos páginas con el teléfono, cosa terminantemente prohibida. Las manda con una sola coma por mensaje.",
+   "chapter": {
+    "title": "Day 2 · Thursday",
+    "text": "Two registers.",
+    "textEs": "Dos registros."
+   },
+   "doc": {
+    "type": "Simon Lisle, statement",
+    "text": "I wished Dr Owen good evening at six o’clock and left by the staff entrance. The Marsh file had not left the strongroom between 1995 and her first visit. Little did I imagine that I should never see her again. I learned of the tragedy the following morning."
+   },
+   "doc2": {
+    "type": "Strongroom register and door log",
+    "text": "14.03.2001 MARSH, E. Out: 10.15. In: 16.50. «Fair copy made, original withdrawn.» Auth.: R.H. Archivist: S. Lisle\nMonday, staff entrance: S. LISLE out 19.12"
+   },
+   "highlights": [
+    {
+     "text": "«Fair copy made, original withdrawn.» Auth.: R.H. Archivist: S. Lisle",
+     "clue": "faircopy"
+    },
+    {
+     "text": "Monday, staff entrance: S. LISLE out 19.12",
+     "clue": "out"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase de Lisle desmiente el registro de la cámara acorazada?",
+    "answer": "The Marsh file had not left the strongroom between 1995 and her first visit.",
+    "hint": "Busca un año en el segundo documento.",
+    "explain": "El 14 de marzo de 2001 el expediente salió seis horas: se hizo «una copia en limpio» y se retiró el original. Lo autorizó un tal R. H. y lo tramitó Lisle.",
+    "onFail": "Maggie amplía la foto hasta que solo se ve «withdrawn».",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "lisle-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Maggie dials the number in the confession. A recorded voice regrets that it has not been recognised.",
+   "introEs": "Maggie marca el número de la confesión. Una voz grabada lamenta que no exista.",
+   "doc": {
+    "type": "London dialling codes: a short history",
+    "text": "Until May 1990: 01\nFrom May 1990: 071 (inner London) and 081 (outer London)\nFrom April 1995: 0171 and 0181\nFrom April 2000: 020, followed by eight digits. The new numbers had been introduced alongside the old ones in June 1999."
+   },
+   "highlights": [
+    {
+     "text": "From April 2000: 020, followed by eight digits.",
+     "clue": "code"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why did Dr Owen shout about the telephone number?",
+    "options": [
+     "A statement dated 1994 contains a code which did not exist until 1999",
+     "The number belonged to the police and not to the pub",
+     "Teddy Marsh had forgotten his own telephone number"
+    ],
+    "answer": "A statement dated 1994 contains a code which did not exist until 1999",
+    "hint": "La declaración lleva fecha de noviembre de 1994.",
+    "explain": "En 1994, un pub del centro de Londres tenía el prefijo 071. El 020 no existió hasta 1999. El papel no pudo escribirse en 1994: es la «fair copy» de 2001.",
+    "onFail": "Maggie escribe 071 en la mano izquierda y 020 en la derecha, y te las enseña por orden.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 0.20 am",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "Beverley Tate breathes for a while before she speaks. In the background, a kettle.",
+   "introEs": "Beverley Tate respira un rato antes de hablar. Al fondo, un hervidor.",
+   "voicemail": {
+    "who": "bev",
+    "time": "Thursday, 11.58 pm",
+    "fr": "I wasn’t going to say anything, seeing as he’s got two years to his pension. But I’ve been turning it over. When I went up to the gallery on Monday, before the ambulance, I could smell almonds. It’s the paste, you see, the stuff they use for mending books. He’d had it all over his gloves that afternoon. And there was a white thread caught on the railing, cotton, on the side where there’s nothing to reach for. I put it in an envelope. I’ve written the time on it. Old habits.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "The thread on the railing came from a cotton ___.",
+    "answer": "glove",
+    "tr": "El hilo de la barandilla era de un guante de algodón.",
+    "hint": "Lisle guarda una caja llena.",
+    "explain": "Cotton gloves: los que Lisle usa para manipular papel. Decía haberse ido a las seis, y el hilo y el olor a pasta lo ponen en la galería.",
+    "onFail": "La segunda vez distingues «almonds» y, detrás, el hervidor.",
+    "tags": [
+     "listening"
+    ],
+    "clue": "thread",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Maggie hasn’t cleaned the blackboard. Under the new questions you can still read the old ones.",
+   "introEs": "Maggie no ha limpiado la pizarra. Bajo las preguntas nuevas aún se leen las viejas.",
+   "chapter": {
+    "title": "Day 3 · Friday",
+    "text": "What a comma weighs.",
+    "textEs": "Lo que pesa una coma."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "When was the surviving confession typed?",
+      "options": [
+       "On Monday evening",
+       "In March 2001",
+       "In November 1994"
+      ],
+      "answer": "In March 2001"
+     },
+     {
+      "label": "Whose language is it written in?",
+      "options": [
+       "Dr Owen’s",
+       "A police officer’s",
+       "Teddy Marsh’s"
+      ],
+      "answer": "A police officer’s"
+     },
+     {
+      "label": "What gave Dr Owen the proof?",
+      "options": [
+       "A witness’s memory",
+       "An anachronistic dialling code",
+       "A spelling mistake"
+      ],
+      "answer": "An anachronistic dialling code"
+     },
+     {
+      "label": "Why did Lisle push her?",
+      "options": [
+       "He was related to the watchman",
+       "He had swapped the original for the copy",
+       "He wanted to publish her research"
+      ],
+      "answer": "He had swapped the original for the copy"
+     }
+    ],
+    "hint": "El registro dice «original withdrawn» y firma el archivero.",
+    "explain": "En 2001 alguien con las iniciales R. H. hizo sustituir la confesión original. Lisle se prestó. Veinte años después, una lingüista leyó el teléfono en voz alta.",
+    "onFail": "Maggie te devuelve la tiza: «Not the grammar. The number.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«A clever man will concede the forgery and deny the murder,» says Maggie. «So: the gallery.»",
+   "introEs": "«A clever man will concede the forgery and deny the murder», dice Maggie. «So: the gallery.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Lisle was on the gallery with Dr Owen after the time at which he claims to have left.",
+    "answer": [
+     "out",
+     "thread"
+    ],
+    "options": [
+     "out",
+     "thread",
+     "number",
+     "register-police",
+     "subjunctive",
+     "code",
+     "notebook"
+    ],
+    "hint": "Una pista tiene hora; la otra, olor.",
+    "explain": "La puerta de personal registró su salida a las 19.12, no a las seis, y el hilo del guante quedó en la barandilla. El prefijo prueba la falsificación, no quién estaba arriba.",
+    "onFail": "Maggie aparta el prefijo con pena: «That’s Harriet’s proof. This one has to be ours.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "The archive, the gallery",
+   "kind": "dialogue",
+   "art": "ld-archive",
+   "intro": "The lamps go off one by one. Lisle is wearing his coat and, over his arm, his gloves. There is one missing.",
+   "introEs": "Las lámparas se apagan una a una. Lisle lleva puesto el abrigo y los guantes sobre el brazo. Falta uno.",
+   "lines": [
+    {
+     "who": "lisle",
+     "fr": "We close in five minutes. We have always closed in five minutes."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale cómo pudo Teddy dar en 1994 un teléfono que no existía hasta 1999.",
+    "tiles": [
+     "How",
+     "could",
+     "Teddy",
+     "give",
+     "in",
+     "1994",
+     "a",
+     "number",
+     "which",
+     "did",
+     "not",
+     "exist",
+     "until",
+     "1999",
+     "?",
+     "Why",
+     "when"
+    ],
+    "answer": "How could Teddy give in 1994 a number which did not exist until 1999?",
+    "reply": {
+     "who": "lisle",
+     "fr": "...He couldn’t. Of course he couldn’t. I typed it myself, from the old one, line by line; the officer had written «ring the pub to confirm», and I thought: how helpful, I’ll put in the number. I looked it up. One wants a document to be complete. For twenty years I have waited for somebody to read it properly, and when she did, I’m ashamed to say, my first feeling was relief."
+    },
+    "wrong": [
+     {
+      "match": "Why could Teddy give in 1994 a number which did not exist until 1999?",
+      "fr": "Why? An inspired guess, conceivably."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "accept": [
+     "How could Teddy in 1994 give a number which did not exist until 1999?"
+    ],
+    "hint": "Lo imposible se pregunta con «How could…».",
+    "explain": "«How could…?» formula la contradicción completa. Which did not exist: relativa especificativa, sin coma.",
+    "onFail": "Lisle busca el quinto dedo de un guante que no está. Repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 11 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report is addressed to the Court of Appeal. Maggie has put on her father’s reading glasses.",
+   "introEs": "El informe va dirigido al Tribunal de Apelación. Maggie se ha puesto las gafas de leer de su padre.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "The statement attributed to Edward Marsh cannot have been written before June 1999, inasmuch as it contains a dialling code which had not yet been introduced. Nor does its phraseology resemble that of its supposed author. It follows that the conviction rests upon a document whose original has never been produced.",
+    "tiles": [
+     "The statement attributed to Edward Marsh",
+     "cannot have been written before June 1999,",
+     "inasmuch as it contains a dialling code which had not yet been introduced.",
+     "Nor does its phraseology resemble that of its supposed author.",
+     "It follows that the conviction rests upon a document",
+     "whose original has never been produced."
+    ],
+    "kicker": "Redacción",
+    "hint": "Primero la fecha, luego el estilo («Nor does…») y por último la consecuencia.",
+    "explain": "Registro forense: cannot have been written, inasmuch as (puesto que), Nor does + inversión, It follows that.",
+    "onFail": "Maggie se quita las gafas, las limpia y vuelve a empezar.",
+    "tags": [
+     "register",
+     "inversion"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«Now the part my father should have written,» says Maggie.",
+   "introEs": "«Now the part my father should have written», dice Maggie.",
+   "gate": {
+    "type": "write",
+    "prompt": "Resume para el tribunal por qué la confesión es falsa y qué relaciona a Lisle con la muerte de la doctora Owen.",
+    "ideas": [
+     {
+      "es": "qué delata el documento",
+      "any": [
+       "code",
+       "telephone",
+       "number",
+       "020",
+       "phone"
+      ]
+     },
+     {
+      "es": "por qué no encaja con la fecha",
+      "any": [
+       "1994",
+       "1999",
+       "did not exist",
+       "introduced",
+       "2001",
+       "later"
+      ]
+     },
+     {
+      "es": "quién hizo la copia",
+      "any": [
+       "Lisle",
+       "archivist"
+      ]
+     },
+     {
+      "es": "qué lo sitúa en la galería",
+      "any": [
+       "glove",
+       "thread",
+       "19.12",
+       "door",
+       "railing",
+       "gallery",
+       "left"
+      ]
+     }
+    ],
+    "answer": "The confession is dated 1994, yet it contains a telephone code which was not introduced until 1999. Lisle, who made the copy, claimed to have left at six; the door log and a thread from his glove place him on the gallery.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "The Court will read it, and so will Grace. Decide what goes in.",
+   "introEs": "Lo leerán el tribunal y Grace. Decide qué entra.",
+   "headline": {
+    "answer": "The confession was typed seven years too late",
+    "tiles": [
+     "The",
+     "confession",
+     "was",
+     "typed",
+     "seven",
+     "years",
+     "too",
+     "late"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The statement dated 1994 contains a dialling code introduced in 1999.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "The register records that the original was withdrawn on 14 March 2001.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "The inspector who signed off the case was Arthur Quill, Maggie’s father.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Arthur Quill ordered the original to be destroyed.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Simon Lisle left the building at 19.12, and not at six as he had stated.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "register": {
+   "fr": "Dr Owen had asked to see the register.",
+   "es": "La doctora Owen había pedido ver el registro."
+  },
+  "notebook": {
+   "fr": "Her notebook is missing.",
+   "es": "Falta su cuaderno."
+  },
+  "phone": {
+   "fr": "She shouted: «It’s the telephone number!»",
+   "es": "Gritó: «It’s the telephone number!»"
+  },
+  "number": {
+   "fr": "The confession gives a telephone number: 020 7946 0188.",
+   "es": "La confesión da un teléfono: 020 7946 0188."
+  },
+  "subjunctive": {
+   "fr": "The text uses a formal subjunctive.",
+   "es": "El texto usa un subjuntivo muy formal."
+  },
+  "faircopy": {
+   "fr": "In 2001 a «fair copy» replaced the original. Authorised by R. H.",
+   "es": "En 2001 una «copia en limpio» sustituyó al original. Lo autorizó R. H."
+  },
+  "out": {
+   "fr": "Lisle left the building at 19.12.",
+   "es": "Lisle salió del edificio a las 19.12."
+  },
+  "code": {
+   "fr": "The 020 code didn’t exist in 1994.",
+   "es": "El prefijo 020 no existía en 1994."
+  },
+  "thread": {
+   "fr": "A cotton thread was caught on the railing.",
+   "es": "En la barandilla quedó enganchado un hilo de algodón."
+  },
+  "confession": {
+   "fr": "Lisle typed the false confession himself.",
+   "es": "Lisle mecanografió la confesión falsa."
+  },
+  "lisle-late": {
+   "fr": "Lisle stayed late that Monday, for the first time.",
+   "es": "Lisle se quedó hasta tarde ese lunes, por primera vez."
+  },
+  "register-police": {
+   "fr": "The confession is written like a police report.",
+   "es": "La confesión está escrita como un atestado."
+  },
+  "lisle-says": {
+   "fr": "Lisle says nobody had touched the file since 1995.",
+   "es": "Lisle dice que nadie había tocado el expediente desde 1995."
+  },
+  "lisle-lies": {
+   "fr": "The file left the strongroom in 2001.",
+   "es": "El expediente salió de la cámara acorazada en 2001."
+  }
+ },
+ "ending": {
+  "base": "El cuaderno de Harriet Owen aparece encolado en la encuadernación de un registro de 1911: Lisle no fue capaz de destruirlo. En la última página, dos iniciales subrayadas: «R.H. = Halloran?». Grace enmarca la primera hoja de la confesión y cuelga al lado una lista de la compra de su padre, con cuatro faltas. Maggie descuelga el rótulo de la puerta, lo mira largo rato y lo vuelve a colgar.",
+  "discreet": "Maggie lee el informe dos veces, buscando una línea que no está. «You left him out», dice. «Next time, don’t.»",
+  "indiscreet": "El nombre de Arthur Quill sale en todos los periódicos. Maggie recorta los artículos ella misma y los archiva por orden alfabético.",
+  "rumour": "No había pruebas de que Arthur Quill ordenara destruir nada. Maggie no te corrige: deja la rectificación escrita sobre tu mesa, con la fecha en blanco.",
+  "ifClue": {
+   "register": "El registro que pidió Harriet lleva otra firma en 1997, al lado de «Marsh, E.»: «T. Larkin, visitor». Y la T se parece mucho a la de tus posavasos."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "to withdraw",
+    "retirar, retractarse"
+   ],
+   [
+    "a landlord",
+    "un casero, el dueño de un pub"
+   ],
+   [
+    "a night watchman",
+    "un vigilante nocturno"
+   ],
+   [
+    "a gallery",
+    "una galería"
+   ],
+   [
+    "the railing",
+    "la barandilla"
+   ],
+   [
+    "a statement",
+    "una declaración"
+   ],
+   [
+    "to conceal",
+    "ocultar"
+   ],
+   [
+    "a fair copy",
+    "una copia en limpio"
+   ],
+   [
+    "to sign off",
+    "dar por bueno"
+   ],
+   [
+    "the strongroom",
+    "la cámara acorazada"
+   ],
+   [
+    "a dialling code",
+    "un prefijo telefónico"
+   ],
+   [
+    "a conviction",
+    "una condena"
+   ],
+   [
+    "to resemble",
+    "parecerse a"
+   ],
+   [
+    "relief",
+    "alivio"
+   ],
+   [
+    "barely",
+    "apenas"
+   ],
+   [
+    "sealed",
+    "sellado, reservado"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "swear word",
+   "palabrota"
+  ],
+  [
+   "leaned",
+   "se inclinó",
+   "lean"
+  ],
+  [
+   "rusty",
+   "oxidado"
+  ],
+  [
+   "staple",
+   "grapa"
+  ],
+  [
+   "winced",
+   "torcido el gesto",
+   "wince"
+  ],
+  [
+   "thread",
+   "hilo"
+  ],
+  [
+   "paste",
+   "pasta, engrudo"
+  ],
+  [
+   "inasmuch as",
+   "puesto que"
+  ],
+  [
+   "rests upon",
+   "se basa en",
+   "rest"
+  ],
+  [
+   "proceeded",
+   "me dirigí",
+   "proceed"
+  ],
+  [
+   "the said",
+   "el citado"
+  ],
+  [
+   "bow tie",
+   "pajarita"
+  ],
+  [
+   "what’s more",
+   "es más"
+  ],
+  [
+   "ashamed",
+   "avergonzado"
+  ],
+  [
+   "looked it up",
+   "lo busqué",
+   "look up"
+  ],
+  [
+   "conceivably",
+   "posiblemente"
+  ]
+ ]
+}

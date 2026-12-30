@@ -17,7 +17,7 @@ async function gmData(lang) {
 /* Palabra de cuadrícula: en francés, sin artículo, sin tildes y en mayúsculas; en árabe, las letras sin vocales */
 function gridWord(term, lang) {
   if (lang === 'ar') { const b = arBase(term).trim(); return /^[\u0621-\u064A]{2,10}$/.test(b) ? b : null; }
-  const w = (lang === 'pt' ? String(term).trim().replace(/^(os|as|o|a|uma|um)\s+/i, '').replace(/-/g, '') : String(term).trim()).replace(/^(le|la|les|un|une|des)\s+/i, '').replace(/^l['’]/i, '');
+  const w = (lang === 'pt' ? String(term).trim().replace(/^(os|as|o|a|uma|um)\s+/i, '').replace(/-/g, '') : lang === 'en' ? String(term).trim().replace(/^(the|an|a|to)\s+/i, '').replace(/-/g, '') : String(term).trim()).replace(/^(le|la|les|un|une|des)\s+/i, '').replace(/^l['’]/i, '');
   const g = stripAcc(w.replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/æ/g, 'ae')).toUpperCase();
   return /^[A-Z]{3,14}$/.test(g) ? g : null;
 }
@@ -111,7 +111,7 @@ function sopaInit(words, opts) {
     if (!best || placed.length > best.placed.length) best = { grid, placed };
     if (placed.length === chosen.length) break;
   }
-  const fill = lang === 'ar' ? 'ابتنملريوسعدهفقكحجشصطخ' : lang === 'pt' ? 'AAAAAEEEEEOOOOOSSRRIINNDDMUUTTCCLLPPVGHQBFZJX' : FR_FILL;
+  const fill = lang === 'ar' ? 'ابتنملريوسعدهفقكحجشصطخ' : lang === 'en' ? 'EEEEEEAAAATTTTOOOOIIINNNSSSRRRHHLLDDCUUMFPGWYBVKXJQZ' : lang === 'pt' ? 'AAAAAEEEEEOOOOOSSRRIINNDDMUUTTCCLLPPVGHQBFZJX' : FR_FILL;
   best.grid = best.grid.map(row => row.map(ch => ch || fill[rint(fill.length)]));
   return { kind: 'sopa', lang, n, grid: best.grid, words: best.placed, sel: null, show: !!opts.show, flash: null, title: opts.title, diag: !!opts.diag };
 }
@@ -236,7 +236,7 @@ function cruciHtml(st) {
   }
   const clue = x => `${x.num} ${x.d ? '↓' : '→'} ${esc(x.clue)} (${x.g.length})`;
   const list = d => st.words.map((x, i) => x.d === d ? `<li><button type="button" class="cw-clue${i === st.cur ? ' on' : ''}${cruciCells(x).every(k => st.fill[k] === st.sol[k]) ? ' done' : ''}" data-gk="cwclue" data-i="${i}">${clue(x)}</button></li>` : '').join('');
-  const kb = st.solved ? '' : `<div class="gm-kb" aria-label="Teclado">${(S.lang === 'pt' ? ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'] : ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN']).map((row, i) => `<div>${[...row].map(ch => `<button type="button" data-gk="key" data-key="${ch}">${ch}</button>`).join('')}${i === 2 ? '<button type="button" class="wide" data-gk="key" data-key="⌫" aria-label="Borrar">⌫</button>' : ''}</div>`).join('')}</div>`;
+  const kb = st.solved ? '' : `<div class="gm-kb" aria-label="Teclado">${(S.lang === 'pt' || S.lang === 'en' ? ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'] : ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN']).map((row, i) => `<div>${[...row].map(ch => `<button type="button" data-gk="key" data-key="${ch}">${ch}</button>`).join('')}${i === 2 ? '<button type="button" class="wide" data-gk="key" data-key="⌫" aria-label="Borrar">⌫</button>' : ''}</div>`).join('')}</div>`;
   return `<div class="cw-grid" style="--w:${st.W}">${grid}</div>
     <div class="cw-foot"><p class="cw-bar">${st.solved ? (st.gaveUp ? 'Solución del crucigrama.' : '¡Crucigrama completo!') : clue(w)}</p>${kb}</div>
     ${st.solved ? '' : `<div class="gm-row"><button type="button" class="btn-ghost" data-gk="cwcheck">${bt('check')}</button><button type="button" class="btn-link" data-gk="cwgive">Ver la solución</button></div>`}
@@ -289,7 +289,7 @@ function parejasHtml(st) {
   return `<p class="sub gm-help">${done ? `Completado en ${st.moves} intentos.` : `Intentos: ${st.moves}`}</p>
     <div class="mem-grid">${st.cards.map((c, i) => {
       const up = st.open.includes(i) || st.got.includes(c.pair);
-      return `<button type="button" class="mem${up ? ' up' : ''}${st.got.includes(c.pair) ? ' got' : ''}" data-gk="card" data-i="${i}" ${up ? '' : 'aria-label="Carta boca abajo"'}>${up ? `<span ${c.lang === 'ar' ? 'lang="ar" dir="rtl" class="ar"' : c.lang === 'fr' ? 'lang="fr"' : 'lang="es"'}>${esc(c.text)}</span>` : '<span aria-hidden="true">✦</span>'}</button>`;
+      return `<button type="button" class="mem${up ? ' up' : ''}${st.got.includes(c.pair) ? ' got' : ''}" data-gk="card" data-i="${i}" ${up ? '' : 'aria-label="Carta boca abajo"'}>${up ? `<span ${c.lang === 'ar' ? 'lang="ar" dir="rtl" class="ar"' : c.lang === 'fr' || c.lang === 'en' ? `lang="${c.lang}"` : 'lang="es"'}>${esc(c.text)}</span>` : '<span aria-hidden="true">✦</span>'}</button>`;
     }).join('')}</div>`;
 }
 function parejasAct(st, b) {
@@ -337,7 +337,7 @@ function ocultaHtml(st) {
     const word = [...(g || (typing ? st.cur : ''))], gl = g ? [...g] : [];
     rows.push(`<div class="wd-row" style="--n:${n}"${ar ? ' dir="rtl" lang="ar"' : ''}${ev ? ` aria-label="${esc(g)}: ${ev.map((x, i) => gl[i] + ' ' + ({ si: 'bien colocada', casi: 'está en otro sitio', no: 'no está' })[x]).join(', ')}"` : ''}>${Array.from({ length: n }, (_, i) => `<span class="wd-t${ev ? ' ' + ev[i] : word[i] ? ' typed' : ''}">${esc(word[i] || '')}</span>`).join('')}</div>`);
   }
-  const layout = ar ? AR_KB : st.lang === 'pt' ? ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'] : ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'];
+  const layout = ar ? AR_KB : st.lang === 'pt' || st.lang === 'en' ? ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'] : ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'];
   const kb = st.done ? '' : `<div class="gm-kb${ar ? ' ar' : ''}"${ar ? ' lang="ar"' : ''}>${layout.map((row, i) => `<div>${i === 2 ? '<button type="button" class="wide" data-gk="wkey" data-key="OK" lang="es">Enviar</button>' : ''}${[...row].map(ch => `<button type="button" class="${keyState[ch] || ''}" data-gk="wkey" data-key="${ch}">${ch}</button>`).join('')}${i === 2 ? '<button type="button" class="wide" data-gk="wkey" data-key="⌫" aria-label="Borrar">⌫</button>' : ''}</div>`).join('')}</div>`;
   const shown = ar ? `<span lang="ar" dir="rtl">${esc(st.voc || st.target)}</span> <span class="rom">(${esc(st.rom || '')})</span>` : `<span lang="${st.lang}">${esc(st.target.toLowerCase())}</span>`;
   const end = st.done ? `<div class="fb ${st.won ? 'ok' : 'ko'}" role="status"><strong>${st.won ? `¡Acertada en ${st.rows.length} ${st.rows.length === 1 ? 'intento' : 'intentos'}!` : 'Se acabaron los intentos.'}</strong>
@@ -357,7 +357,7 @@ function ocultaAct(st, b) {
     if (ar) {
       if (/ة./.test(st.cur)) { st.msg = 'La ة (tāʾ marbūṭa) solo puede ir al final de la palabra.'; return true; }
       if (/(.)(?:.*\1){2}/.test(st.cur)) { st.msg = 'Eso no parece una palabra árabe. Prueba con otra.'; return true; }
-    } else if (!/[AEIOUY]/.test(st.cur) || !/[^AEIOUY]/.test(st.cur) || /(.)(?:.*\1){2}/.test(st.cur)) { st.msg = `Eso no parece una palabra ${st.lang === 'pt' ? 'portuguesa' : 'francesa'}. Prueba con otra.`; return true; }
+    } else if (!/[AEIOUY]/.test(st.cur) || !/[^AEIOUY]/.test(st.cur) || /(.)(?:.*\1){2}/.test(st.cur)) { st.msg = `Eso no parece una palabra ${{ pt: 'portuguesa', en: 'inglesa' }[st.lang] || 'francesa'}. Prueba con otra.`; return true; }
     st.rows.push(st.cur); st.cur = '';
     st.won = st.rows[st.rows.length - 1] === st.target; if (st.won) avReact('yay'); else if (st.rows.length >= (st.max || 6)) avReact('ko');
     st.done = st.won || st.rows.length >= 6;
@@ -383,6 +383,7 @@ function relojRemember(st, q, ok) {
 }
 function relojQNew(lang, level) {
   if (lang === 'pt') return ptRelojQ(level);
+  if (lang === 'en') return enRelojQ(level);
   if (lang === 'fr') {
     const tenses = RELOJ_TENSES[level] || ['pres'];
     for (let t = 0; t < 30; t++) {
@@ -423,7 +424,7 @@ function relojHtml(st) {
     <div class="opts">${q.options.map((o, i) => {
       let cls = 'opt';
       if (st.fb) { if (o === q.answer) cls += ' right'; else if (i === st.fb.i) cls += ' wrong'; }
-      return `<button type="button" class="${cls}" data-gk="ropt" data-i="${i}" ${q.lang === 'ar' ? 'lang="ar" dir="rtl"' : ['fr', 'pt'].includes(q.lang) ? `lang="${q.lang}"` : ''} ${st.fb ? 'disabled' : ''}>${esc(o)}</button>`;
+      return `<button type="button" class="${cls}" data-gk="ropt" data-i="${i}" ${q.lang === 'ar' ? 'lang="ar" dir="rtl"' : ['fr', 'pt', 'en'].includes(q.lang) ? `lang="${q.lang}"` : ''} ${st.fb ? 'disabled' : ''}>${esc(o)}</button>`;
     }).join('')}</div>`;
 }
 function relojTick(st) {
@@ -615,25 +616,26 @@ async function showGames() {
 /* Nombres de los temas básicos en francés, como los de los niveles */
 const GM_BX_FR = { familia: 'La famille', casa: 'La maison', comida: 'La nourriture', ropa: 'Les vêtements', cuerpo: 'Le corps', colores: 'Les couleurs', dias: 'Les jours et les mois', tiempo: 'La météo', saludos: 'Les salutations', preguntas: 'Les questions' };
 const GM_BX_PT = { familia: 'A família', casa: 'A casa', comida: 'A comida', ropa: 'A roupa', cuerpo: 'O corpo', colores: 'As cores', dias: 'Os dias e os meses', tiempo: 'O tempo', saludos: 'Os cumprimentos', preguntas: 'As perguntas' };
+const GM_BX_EN = { familia: 'The family', casa: 'The house', comida: 'Food', ropa: 'Clothes', cuerpo: 'The body', colores: 'Colours', dias: 'Days and months', tiempo: 'The weather', saludos: 'Greetings', preguntas: 'Questions' };
 const GM_BX = [['familia', 'Familia'], ['casa', 'La casa'], ['comida', 'Comida'], ['ropa', 'Ropa'], ['cuerpo', 'El cuerpo'], ['colores', 'Colores'], ['dias', 'Días y meses'], ['tiempo', 'El tiempo'], ['saludos', 'Saludos'], ['preguntas', 'Preguntas']];
 const GM_QUICK = ['b-num', 'b-time', 'b-ord', 'b-prep', 'b-prof', 'b-pais'];
 function gmBasicThemes(lang) {
-  const src = typeof BX_FR !== 'undefined' ? (lang === 'ar' ? BX_AR : lang === 'pt' ? BX_PT : BX_FR) : null;
+  const src = typeof BX_FR !== 'undefined' ? (lang === 'ar' ? BX_AR : lang === 'pt' ? BX_PT : lang === 'en' ? BX_EN : BX_FR) : null;
   if (!src) return [];
   return GM_BX.filter(([k]) => src[k]).map(([k, name]) => {
     const items = [...(src[k].base || []), ...(src[k].mas || [])];
     const words = items.map(x => lang === 'ar' ? { d: x[0], clue: x[2], g: gridWord(x[0], lang) } : { d: x[0], clue: x[1], g: gridWord(x[0], lang) })
       .filter(w => w.clue).map(w => (w.g && ([...w.g].length < 3 || [...w.g].length > 10) ? { ...w, g: null } : w));
-    return { id: 'bx:' + k, name: ({ fr: GM_BX_FR, pt: GM_BX_PT }[lang] || {})[k] || name, words };
+    return { id: 'bx:' + k, name: ({ fr: GM_BX_FR, pt: GM_BX_PT, en: GM_BX_EN }[lang] || {})[k] || name, words };
   });
 }
 async function gmThemeList(lang, level) {
   const lv = (await gmWords(lang, level, 'level')).map((t, i) => ({ id: 'lv:' + i, name: t.name.replace(' + tus palabras', ''), words: t.words }));
   /* Sin duplicados: si un tema básico ya está entre los del nivel (La famille, Les couleurs…), se queda solo el del nivel */
-  const norm = n => n.toLowerCase().replace(/^(les|le|la|l'|l’|el|los|las|os|as|o(?= )|a(?= ))\s*/, '').trim();
+  const norm = n => n.toLowerCase().replace(/^(les|le|la|l'|l’|el|los|las|os|as|the|o(?= )|a(?= ))\s*/, '').trim();
   const have = new Set(lv.map(t => norm(t.name)));
   /* Temas que cubren lo mismo con otro nombre (en A1, «Au marché» ya es la comida) */
-  const SAME = { 'au marché': 'bx:comida', 'no mercado': 'bx:comida' }, hide = new Set(lv.map(t => SAME[t.name.toLowerCase()]).filter(Boolean));
+  const SAME = { 'au marché': 'bx:comida', 'no mercado': 'bx:comida', 'at the market': 'bx:comida' }, hide = new Set(lv.map(t => SAME[t.name.toLowerCase()]).filter(Boolean));
   return { level: lv, basic: gmBasicThemes(lang).filter(t => !have.has(norm(t.name)) && !hide.has(t.id)) };
 }
 async function startQuick(id) {
@@ -875,6 +877,6 @@ function showLogros() {
   const n = list.filter(a => got[a.id] || a.ok).length;
   const P = loadProgress();
   $('#logrosBox').innerHTML = `<p class="sub" style="margin-top:0">${n} de ${list.length} conseguidos.</p>
-    <p class="sub">Francés, ${xpOf(P, 'fr')} XP; árabe, ${xpOf(P, 'ar')} XP; portugués, ${xpOf(P, 'pt')} XP. En total, ${P.xp} XP.</p>
+    <p class="sub">Francés, ${xpOf(P, 'fr')} XP; árabe, ${xpOf(P, 'ar')} XP; portugués, ${xpOf(P, 'pt')} XP; inglés, ${xpOf(P, 'en')} XP. En total, ${P.xp} XP.</p>
     <ul class="ach-list">${list.map(a => { const ok = got[a.id] || a.ok; return `<li class="ach${ok ? ' ok' : ''}"><span class="ach-ic" aria-hidden="true">${ok ? '★' : '☆'}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc)}${ok && got[a.id] ? ` · ${esc(got[a.id].split('-').reverse().join('/'))}` : ''}</small></span></li>`; }).join('')}</ul>`;
 }

@@ -1,0 +1,899 @@
+{
+ "id": "en-b1-nobody",
+ "lang": "en",
+ "level": "B1",
+ "district": "camden",
+ "role": "detective",
+ "title": "The Man Who Owned Nothing",
+ "premise": "A body has been pulled out of the canal in Camden. The dead man, Desmond Fry, slept in an old caravan behind the lock and owned two shirts. On paper, he was the director of 212 companies. One of them is called Magpie Holdings. The coroner says he drank too much and fell in. His friends say he hadn’t had a drink for three years.",
+ "premiseEs": "Han sacado un cadáver del canal de Camden. El muerto, Desmond Fry, dormía en una caravana vieja detrás de la esclusa y tenía dos camisas. Sobre el papel, era director de 212 empresas. Una de ellas se llama Magpie Holdings. El juez de instrucción dice que bebió demasiado y se cayó. Sus amigos dicen que llevaba tres años sin beber.",
+ "grammarTags": [
+  "conditional",
+  "relatives",
+  "past-perfect"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "compose": [
+  "s10",
+  "w"
+ ],
+ "labels": {
+  "kicker": "Quill & Daughter, report for Kev",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "kev": {
+   "name": "Kev",
+   "role": "Amigo de Desmond",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.85,
+    "voice": 1
+   }
+  },
+  "tilly": {
+   "name": "Tilly Moss",
+   "role": "Voluntaria de la biblioteca",
+   "voice": {
+    "rate": 1.1,
+    "pitch": 1.12,
+    "voice": 0
+   }
+  },
+  "pratt": {
+   "name": "Nigel «Small Print» Pratt",
+   "role": "Contable",
+   "voice": {
+    "rate": 1.02,
+    "pitch": 1.08,
+    "voice": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Camden Lock",
+   "kind": "dialogue",
+   "art": "ld-canal",
+   "intro": "Thursday, 7 am. Mist on the water. Kev has put a candle in a coffee cup next to the caravan.",
+   "introEs": "Jueves, 7:00. Niebla sobre el agua. Kev ha puesto una vela en un vaso de café al lado de la caravana.",
+   "chapter": {
+    "title": "Day 1 · Thursday",
+    "text": "Two shirts and 212 companies.",
+    "textEs": "Dos camisas y 212 empresas."
+   },
+   "lines": [
+    {
+     "who": "kev",
+     "fr": "Des was the poorest rich man in London. That’s what we called him."
+    },
+    {
+     "who": "kev",
+     "fr": "A bloke used to come with papers. Des signed, and the bloke gave him twenty quid a time."
+    },
+    {
+     "who": "kev",
+     "fr": "He never read them. He couldn’t. Then last winter he learned to read, at the library. That’s when it all went wrong."
+    },
+    {
+     "who": "kev",
+     "fr": "If he hadn’t learned to read, he’d still be alive."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why does Kev think that reading was dangerous for Desmond?",
+    "options": [
+     "He could finally understand what he had been signing",
+     "He spent all his money on books",
+     "He caught a cold at the library"
+    ],
+    "answer": "He could finally understand what he had been signing",
+    "hint": "¿Qué firmaba Desmond sin leer?",
+    "explain": "Firmaba papeles sin poder leerlos. Cuando aprendió, entendió que era director de cientos de empresas. If he hadn’t learned… he’d still be alive.",
+    "onFail": "Kev imita a alguien que firma con los ojos cerrados. Luego los abre mucho.",
+    "tags": [
+     "conditional"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "The caravan",
+   "kind": "dialogue",
+   "art": "ld-caravan",
+   "intro": "Inside, everything is clean and in its place: a cup, a blanket, a children’s dictionary.",
+   "introEs": "Dentro todo está limpio y en su sitio: una taza, una manta, un diccionario infantil.",
+   "lines": [
+    {
+     "who": "kev",
+     "fr": "He was afraid of the water. He couldn’t swim. He used to walk on the other side, by the wall."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Had he been drinking?",
+     "answer": "Des? Not for three years. He had tea at the shelter at six, and then he went to the library.",
+     "clue": "sober"
+    },
+    {
+     "ask": "What did he take with him?",
+     "answer": "A blue folder. He’d copied out every company name he could remember. He never let go of it.",
+     "clue": "folder"
+    },
+    {
+     "ask": "Did he have plans?",
+     "answer": "He had an appointment on Monday. With the tax people. He’d ironed a shirt.",
+     "clue": "monday"
+    },
+    {
+     "ask": "Who knew about the appointment?",
+     "answer": "Me. And the girl at the library who was helping him. Lovely girl.",
+     "clue": "girl"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "The woman ___ taught him to read works at the library.",
+    "answer": "who",
+    "tr": "La mujer que le enseñó a leer trabaja en la biblioteca.",
+    "options": [
+     "who",
+     "which",
+     "whose",
+     "what"
+    ],
+    "hint": "Una persona que hace la acción.",
+    "explain": "Who es el sujeto de taught: no se puede omitir.",
+    "onFail": "Kev señala el diccionario: «She gave him that. The girl who taught him.»",
+    "tags": [
+     "relatives"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Company records are public. Maggie has printed one page out of 212.",
+   "introEs": "Los registros de empresas son públicos. Maggie ha impreso una página de 212.",
+   "doc": {
+    "type": "Company record",
+    "text": "MAGPIE HOLDINGS LIMITED\nDirector: Desmond Fry\nAddress: 14 Camden Road, Flat 9\nAccountant: Nigel Pratt\nDirector’s signature witnessed by: T. Moss\nProperties owned: 113"
+   },
+   "highlights": [
+    {
+     "text": "Accountant: Nigel Pratt",
+     "clue": "accountant"
+    },
+    {
+     "text": "Director’s signature witnessed by: T. Moss",
+     "clue": "witness"
+    },
+    {
+     "text": "Properties owned: 113",
+     "clue": "properties"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What did a man with two shirts own, on paper?",
+    "options": [
+     "A company which owned 113 properties",
+     "A flat in Camden Road",
+     "The accountant’s office"
+    ],
+    "answer": "A company which owned 113 properties",
+    "hint": "Properties owned.",
+    "explain": "Desmond figuraba como director de Magpie Holdings, dueña de 113 inmuebles. Cada firma suya la había visto un testigo: T. Moss.",
+    "onFail": "Maggie cuenta con los dedos y se le acaban enseguida.",
+    "tags": [
+     "relatives"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "Camden Library",
+   "kind": "dialogue",
+   "art": "ld-library",
+   "intro": "Tilly Moss has a yellow cardigan and a voice for reading to children. She has been crying, or cutting onions.",
+   "introEs": "Tilly Moss lleva una chaqueta amarilla y tiene voz de leer cuentos. Ha estado llorando, o cortando cebolla.",
+   "lines": [
+    {
+     "who": "tilly",
+     "fr": "Desmond was my best student. He read his first whole page in March. We both cried."
+    },
+    {
+     "who": "tilly",
+     "fr": "He was here on Tuesday, but he left early, at about seven. He said he was meeting someone."
+    },
+    {
+     "who": "tilly",
+     "fr": "I closed the library at eight and went home. If I’d known, I would have walked with him."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale si alguna vez vio lo que Desmond firmaba.",
+    "tiles": [
+     "Did",
+     "you",
+     "ever",
+     "see",
+     "what",
+     "he",
+     "was",
+     "signing",
+     "?",
+     "Do",
+     "signed"
+    ],
+    "answer": "Did you ever see what he was signing?",
+    "reply": {
+     "who": "tilly",
+     "fr": "Signing? No. He never told me about any papers. I only taught him to read."
+    },
+    "wrong": [
+     {
+      "match": "Do you ever see what he was signing?",
+      "fr": "He’s dead. I don’t see anything now."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Pregunta en pasado, con ever.",
+    "explain": "Did you ever see… + pregunta indirecta sin inversión: what he was signing. Y su apellido está en las 212 firmas.",
+    "onFail": "Tilly ordena unos libros que ya estaban ordenados. Repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "tilly-says",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "The library’s printer keeps a list. Libraries keep lists of everything: it’s their nature.",
+   "introEs": "La impresora de la biblioteca guarda una lista. Las bibliotecas guardan listas de todo: está en su naturaleza.",
+   "chapter": {
+    "title": "Day 2 · Friday",
+    "text": "What the printer remembers.",
+    "textEs": "Lo que recuerda la impresora."
+   },
+   "doc": {
+    "type": "Tilly Moss, statement",
+    "text": "Desmond left the library at about seven. I tidied the children’s room. I closed at eight and went straight home. I didn’t use the computer that evening. I heard about the accident the next day."
+   },
+   "doc2": {
+    "type": "Staff computer, Tuesday",
+    "text": "19.04 User D. Fry prints 6 pages: «List for Monday»\n20.41 User T. MOSS deletes file «List for Monday»\n20.44 User T. MOSS sends message: «He’s got a list. He’s going on Monday.»\n21.30 Alarm set, T. MOSS"
+   },
+   "highlights": [
+    {
+     "text": "20.44 User T. MOSS sends message: «He’s got a list. He’s going on Monday.»",
+     "clue": "message"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase de Tilly desmiente mejor el registro del ordenador?",
+    "answer": "I didn’t use the computer that evening.",
+    "hint": "Fíjate en quién borra el archivo.",
+    "explain": "A las 20.41 borró la lista de Desmond y a las 20.44 avisó a alguien. Usó el ordenador, y no cerró a las ocho.",
+    "onFail": "Maggie suelta un silbido: «Sweet girl. Fast typist.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "tilly-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Pratt & Company",
+   "kind": "dialogue",
+   "art": "ld-accountant",
+   "intro": "Nigel Pratt has small glasses and a very large pen, which he never uses. He was giving a speech to two hundred accountants on Tuesday night. Two hundred people remember it, sadly.",
+   "introEs": "Nigel Pratt tiene unas gafas pequeñas y una pluma enorme que nunca usa. El martes por la noche daba un discurso ante doscientos contables. Doscientas personas lo recuerdan, por desgracia.",
+   "lines": [
+    {
+     "who": "pratt",
+     "fr": "A tragedy. Mr Fry was one of our most active directors."
+    },
+    {
+     "who": "pratt",
+     "fr": "Everything we do is legal. It’s all in the small print."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who paid him twenty pounds a signature?",
+     "answer": "A small payment for a small service. The money came from my office, yes.",
+     "clue": "office"
+    },
+    {
+     "ask": "Who is Miss Moss?",
+     "answer": "She witnesses signatures for us. A hundred pounds each. She has a sick mother and a good handwriting.",
+     "clue": "hundred"
+    },
+    {
+     "ask": "Who really owns Magpie Holdings?",
+     "answer": "If I told you, I’d have to look for another job. Or another country.",
+     "clue": "afraid"
+    },
+    {
+     "ask": "What did you do when you read her message?",
+     "answer": "I passed it on. That’s all I ever do. I pass things on.",
+     "clue": "passed"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "choice",
+    "prompt": "What would have happened if Desmond had gone to the tax office?",
+    "options": [
+     "The signatures would have led to Tilly and Pratt",
+     "He would have been paid for his work",
+     "He would have lost his caravan"
+    ],
+    "answer": "The signatures would have led to Tilly and Pratt",
+    "hint": "¿Qué llevaba en la carpeta azul?",
+    "explain": "Tercera condicional: si hubiera ido el lunes con la lista, habrían aparecido las firmas falseadas por Tilly y la oficina de Pratt. Ella ganaba cinco veces más que él por firma.",
+    "onFail": "Maggie lo resume al salir: «If he’d talked, she’d have gone to prison.»",
+    "tags": [
+     "conditional-past"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 11.55 pm",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "Kev has never left a voicemail before. He begins by saying hello to the machine.",
+   "introEs": "Kev no había dejado nunca un mensaje de voz. Empieza por saludar al contestador.",
+   "voicemail": {
+    "who": "kev",
+    "time": "Friday, 11.48 pm",
+    "fr": "Hello, machine. It’s Kev. I’ve been thinking. On Tuesday I saw Des on the bridge at about nine. I shouted, but he didn’t hear me. There was somebody with him, in a yellow cardigan. I thought, that’s nice, she’s walking him home. He was on the water side. He never walked on the water side. And listen: I’ve found the blue folder. She’d put it in the library bin.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "The person with him was wearing a yellow ___.",
+    "answer": "cardigan",
+    "tr": "La persona que iba con él llevaba una chaqueta amarilla.",
+    "hint": "Una prenda de punto con botones.",
+    "explain": "Cardigan: chaqueta de punto. La llevaba Tilly. Y Desmond iba por el lado del agua, por donde no andaba nunca.",
+    "onFail": "Kev lo deletrea la segunda vez, por si la máquina es dura de oído.",
+    "tags": [
+     "listening"
+    ],
+    "clue": "cardigan",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The blackboard still smells of biscuits.",
+   "introEs": "La pizarra todavía huele a galletas.",
+   "chapter": {
+    "title": "Day 3 · Saturday",
+    "text": "The kindest face in Camden.",
+    "textEs": "La cara más amable de Camden."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "Who was with Desmond at nine o’clock?",
+      "options": [
+       "Nigel Pratt",
+       "Kev",
+       "Tilly Moss"
+      ],
+      "answer": "Tilly Moss"
+     },
+     {
+      "label": "How do we know he didn’t choose that path?",
+      "options": [
+       "He had left his shoes on the bridge",
+       "He was a good swimmer",
+       "He never walked next to the water"
+      ],
+      "answer": "He never walked next to the water"
+     },
+     {
+      "label": "What did she do with his list?",
+      "options": [
+       "She took it to the tax office",
+       "She gave it back to Kev",
+       "She deleted the file and threw away the folder"
+      ],
+      "answer": "She deleted the file and threw away the folder"
+     },
+     {
+      "label": "Why did she do it?",
+      "options": [
+       "She wanted to buy his caravan",
+       "Her name was on 212 false documents",
+       "He had insulted her mother"
+      ],
+      "answer": "Her name was on 212 false documents"
+     }
+    ],
+    "hint": "Pratt tiene doscientos testigos. ¿Quién llevaba una chaqueta amarilla?",
+    "explain": "Tilly cobraba cien libras por cada firma que decía haber presenciado. La lista del lunes la llevaba a la cárcel. Lo acompañó a casa por el lado del agua.",
+    "onFail": "Maggie dibuja el canal y pone una cruz en el lado equivocado.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«Everybody liked her,» says Maggie. «So we’ll need more than a cardigan.»",
+   "introEs": "«Everybody liked her», dice Maggie. «So we’ll need more than a cardigan.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Tilly knew about the list, and she had a reason to be afraid of it.",
+    "answer": [
+     "message",
+     "witness"
+    ],
+    "options": [
+     "message",
+     "witness",
+     "sober",
+     "properties",
+     "office",
+     "accountant"
+    ],
+    "hint": "Una pista demuestra que lo sabía; la otra, lo que se jugaba.",
+    "explain": "El mensaje de las 20.44 prueba que conocía la lista y la cita del lunes. El registro la nombra como testigo de las firmas: la lista la señalaba a ella.",
+    "onFail": "Maggie devuelve dos fichas al montón: «True, but not about her.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "Camden Library",
+   "kind": "dialogue",
+   "art": "ld-library",
+   "intro": "Story time has finished. Tilly is putting small chairs on small tables.",
+   "introEs": "Se ha acabado el cuentacuentos. Tilly pone sillas pequeñas sobre mesas pequeñas.",
+   "lines": [
+    {
+     "who": "tilly",
+     "fr": "We’re closing."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale por qué lo llevó por el lado del agua.",
+    "tiles": [
+     "Why",
+     "did",
+     "you",
+     "walk",
+     "him",
+     "along",
+     "the",
+     "water",
+     "?",
+     "Where",
+     "do"
+    ],
+    "answer": "Why did you walk him along the water?",
+    "reply": {
+     "who": "tilly",
+     "fr": "...He was so happy. He read me the list on the bridge, all of it, without one mistake. And then he read my name. «T. Moss,» he said. «That’s you, Tilly.» He wasn’t even angry. He asked me what it meant. I only wanted him to stop reading."
+    },
+    "wrong": [
+     {
+      "match": "Where did you walk him along the water?",
+      "fr": "Along the... I didn’t. Who says I did?"
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Con why das el hecho por seguro.",
+    "explain": "Why did you walk him…? No preguntas si lo hizo, sino por qué. Tilly contesta a la pregunta que le haces.",
+    "onFail": "Tilly deja una silla en el aire. Repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 6 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report. Kev has asked you to use short words.",
+   "introEs": "El informe. Kev te ha pedido que uses palabras cortas.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "Desmond Fry signed papers that he couldn’t read. When he had learned to read them, he made a list. The woman who had taught him walked him home that night, on the side where he never walked.",
+    "tiles": [
+     "Desmond Fry signed papers",
+     "that he couldn’t read.",
+     "When he had learned to read them, he made a list.",
+     "The woman who had taught him",
+     "walked him home that night,",
+     "on the side where he never walked."
+    ],
+    "kicker": "Redacción",
+    "hint": "Primero lo que no sabía; después lo que aprendió.",
+    "explain": "Tres relativos: papers that…, the woman who…, the side where… «Had taught» es anterior al paseo.",
+    "onFail": "Kev mueve los labios mientras lee: «When he’d learned. Then the list. Then her.»",
+    "tags": [
+     "relatives",
+     "connectors"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "One more thing: the reason.",
+   "introEs": "Queda una cosa: el motivo.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica qué habría pasado si Desmond hubiera ido a la cita, y qué hizo Tilly.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Tilly",
+       "Moss"
+      ]
+     },
+     {
+      "es": "qué hizo",
+      "any": [
+       "push",
+       "canal",
+       "water",
+       "killed",
+       "drown"
+      ]
+     },
+     {
+      "es": "adónde iba a ir Desmond",
+      "any": [
+       "tax",
+       "Monday",
+       "appointment"
+      ]
+     },
+     {
+      "es": "qué temía ella",
+      "any": [
+       "prison",
+       "signature",
+       "list",
+       "documents",
+       "name",
+       "police"
+      ]
+     }
+    ],
+    "answer": "If Desmond had gone to the tax office, the list would have led to Tilly’s signatures. She was afraid of prison, so she pushed him into the canal.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "The coroner, the police and Kev will read it. Decide what goes in.",
+   "introEs": "Lo leerán el juez de instrucción, la policía y Kev. Decide qué entra.",
+   "headline": {
+    "answer": "He learned to read and found his own name",
+    "tiles": [
+     "He",
+     "learned",
+     "to",
+     "read",
+     "and",
+     "found",
+     "his",
+     "own",
+     "name"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "Tilly Moss deleted Desmond’s list on Tuesday at 20.41.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "Desmond hadn’t had a drink for three years.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Tilly did it for the money because her mother is ill.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Nigel Pratt pushed Desmond into the canal.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Magpie Holdings owns 113 properties in the name of a man with two shirts.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "sober": {
+   "fr": "He hadn’t had a drink for three years.",
+   "es": "Llevaba tres años sin beber."
+  },
+  "folder": {
+   "fr": "He always carried a blue folder with the company names.",
+   "es": "Siempre llevaba una carpeta azul con los nombres de las empresas."
+  },
+  "monday": {
+   "fr": "He had an appointment at the tax office on Monday.",
+   "es": "Tenía una cita en Hacienda el lunes."
+  },
+  "girl": {
+   "fr": "The girl at the library knew about the appointment.",
+   "es": "La chica de la biblioteca sabía lo de la cita."
+  },
+  "accountant": {
+   "fr": "Magpie’s accountant is Nigel Pratt.",
+   "es": "El contable de Magpie es Nigel Pratt."
+  },
+  "witness": {
+   "fr": "The signatures were witnessed by T. Moss.",
+   "es": "T. Moss figura como testigo de las firmas."
+  },
+  "properties": {
+   "fr": "Magpie Holdings owns 113 properties.",
+   "es": "Magpie Holdings posee 113 inmuebles."
+  },
+  "message": {
+   "fr": "At 20.44 Tilly told somebody about the list.",
+   "es": "A las 20.44 Tilly avisó a alguien de la lista."
+  },
+  "office": {
+   "fr": "Pratt’s office paid for the signatures.",
+   "es": "La oficina de Pratt pagaba las firmas."
+  },
+  "hundred": {
+   "fr": "Tilly got £100 for each signature.",
+   "es": "Tilly cobraba 100 libras por firma."
+  },
+  "afraid": {
+   "fr": "Pratt is afraid of the real owner.",
+   "es": "Pratt tiene miedo del verdadero dueño."
+  },
+  "passed": {
+   "fr": "Pratt passed the message on to somebody.",
+   "es": "Pratt reenvió el mensaje a alguien."
+  },
+  "cardigan": {
+   "fr": "Desmond was with somebody in a yellow cardigan.",
+   "es": "Desmond iba con alguien de chaqueta amarilla."
+  },
+  "confession": {
+   "fr": "Tilly walked him along the water.",
+   "es": "Tilly lo llevó por el lado del agua."
+  },
+  "tilly-says": {
+   "fr": "Tilly says she never saw the papers.",
+   "es": "Tilly dice que nunca vio los papeles."
+  },
+  "tilly-lies": {
+   "fr": "Tilly used the computer after closing time.",
+   "es": "Tilly usó el ordenador después de cerrar."
+  }
+ },
+ "ending": {
+  "base": "La policía encuentra en casa de Tilly 212 copias y una caja de zapatos con veinte mil libras, casi sin tocar. Kev recibe la carpeta azul. La última página no es una lista: es una frase copiada once veces, cada vez con mejor letra. «My name is Desmond Fry and I am nobody’s director.»",
+  "discreet": "La madre de Tilly sigue en la residencia y nadie le ha contado por qué su hija ya no va los domingos.",
+  "indiscreet": "Un fotógrafo se cuela en la residencia de la madre. Maggie te pregunta si estás orgulloso y no espera respuesta.",
+  "rumour": "Pratt demanda a la agencia. Tiene doscientos testigos y muy buena letra pequeña. Os cuesta tres meses de alquiler.",
+  "ifClue": {
+   "passed": "El mensaje de Tilly llegó a un número que ya no existe. En el teléfono de Pratt, el contacto se llama «Landlord»."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a canal",
+    "un canal"
+   ],
+   [
+    "to own",
+    "poseer"
+   ],
+   [
+    "a company",
+    "una empresa"
+   ],
+   [
+    "to sign",
+    "firmar"
+   ],
+   [
+    "a signature",
+    "una firma"
+   ],
+   [
+    "a folder",
+    "una carpeta"
+   ],
+   [
+    "an appointment",
+    "una cita"
+   ],
+   [
+    "the tax office",
+    "Hacienda"
+   ],
+   [
+    "the shelter",
+    "el albergue"
+   ],
+   [
+    "to drown",
+    "ahogarse"
+   ],
+   [
+    "a witness",
+    "un testigo"
+   ],
+   [
+    "to delete",
+    "borrar"
+   ],
+   [
+    "the bin",
+    "la papelera"
+   ],
+   [
+    "a cardigan",
+    "una chaqueta de punto"
+   ],
+   [
+    "to be afraid of",
+    "tener miedo de"
+   ],
+   [
+    "a list",
+    "una lista"
+   ]
+  ],
+  "notebookPage": {
+   "id": "en5",
+   "lang": "en",
+   "intro": "Kev encontró esto dentro del diccionario infantil, marcando la letra M. Un posavasos de The Blind Magpie, seco y limpio, como si alguien lo hubiera dejado allí después del entierro.",
+   "text": "The landlord of the Magpie went to prison. The Landlord didn’t. — T."
+  },
+  "unlocks": [
+   "en-b1-smallprint"
+  ]
+ },
+ "glossary": [
+  [
+   "bloke",
+   "tipo"
+  ],
+  [
+   "quid",
+   "libra (coloquial)"
+  ],
+  [
+   "ironed",
+   "planchado",
+   "iron"
+  ],
+  [
+   "taught",
+   "enseñó",
+   "teach"
+  ],
+  [
+   "knew",
+   "sabía",
+   "know"
+  ],
+  [
+   "threw away",
+   "tiró",
+   "throw away"
+  ],
+  [
+   "let go of",
+   "soltar"
+  ],
+  [
+   "lock",
+   "esclusa, cerradura"
+  ],
+  [
+   "coroner",
+   "juez de instrucción"
+  ],
+  [
+   "caravan",
+   "caravana"
+  ],
+  [
+   "tidied",
+   "ordené",
+   "tidy"
+  ],
+  [
+   "led",
+   "conducido",
+   "lead"
+  ],
+  [
+   "mist",
+   "niebla"
+  ]
+ ]
+}

@@ -1,0 +1,577 @@
+{
+ "id": "en-c1-dog",
+ "lang": "en",
+ "level": "A1",
+ "district": "borough",
+ "role": "periodista",
+ "title": "The Wrong Dog",
+ "premise": "Primer día en The Borough Lantern, un periódico pequeño con la redacción encima de una tienda de pasteles de carne, junto al mercado de Borough. Dolly Sparks, prestamista y dueña de una galga de carreras, jura que la perra que duerme en su casa no es la suya. Tienes que averiguar si se lo imagina.",
+ "grammarTags": [
+  "be",
+  "have-got",
+  "present"
+ ],
+ "start": "s1",
+ "helper": "Femi",
+ "labels": {
+  "kicker": "The Borough Lantern",
+  "headline": "Titular",
+  "facts": "¿Qué frases entran en la noticia?",
+  "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+  "button": "Publicar",
+  "done": "Publicado",
+  "published": "Tu noticia"
+ },
+ "characters": {
+  "priya": {
+   "name": "Priya Nair",
+   "role": "Jefa de la sección local",
+   "voice": {
+    "rate": 1.05,
+    "pitch": 1.05,
+    "voice": 0
+   }
+  },
+  "dolly": {
+   "name": "Dolly Sparks",
+   "role": "Prestamista, dueña de Duchess",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "sid": {
+   "name": "Sid",
+   "role": "Paseador de perros",
+   "voice": {
+    "rate": 1.12,
+    "pitch": 1.05,
+    "voice": 1
+   }
+  },
+  "pearl": {
+   "name": "Pearl",
+   "role": "Vende pasteles en el mercado",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 1.1,
+    "voice": 0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "The newsroom",
+   "kind": "dialogue",
+   "art": "ld-newsroom",
+   "intro": "Lunes, 9:10. La redacción huele a tarta de riñones. Priya te señala una silla coja y te da un café que no has pedido.",
+   "lines": [
+    {
+     "who": "priya",
+     "fr": "Good morning! Welcome to the Lantern. I’m Priya."
+    },
+    {
+     "who": "priya",
+     "fr": "We’ve got a strange story today. Dolly Sparks has got a racing dog, Duchess."
+    },
+    {
+     "who": "priya",
+     "fr": "Dolly says: «This is not my dog.»"
+    },
+    {
+     "who": "priya",
+     "fr": "Talk to her and write ten lines. I need them at five o’clock. Femi has got the camera."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What do you have to do?",
+    "options": [
+     "Write a short story for today",
+     "Find a new dog for Dolly",
+     "Write a long story for Friday"
+    ],
+    "answer": "Write a short story for today",
+    "hint": "Fíjate en «ten lines» y en «at five o’clock».",
+    "explain": "Priya quiere diez líneas para las cinco: una noticia corta, y para hoy.",
+    "onFail": "Sales sin tener clara la hora. A las cuatro suena el móvil de Femi: «Five o’clock!».",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Dolly’s shop",
+   "kind": "document",
+   "art": "ld-pawnshop",
+   "intro": "Relojes, guitarras y dentaduras de oro en el escaparate. En la pared, con marco dorado, la ficha de la perra.",
+   "doc": {
+    "type": "Racing card",
+    "text": "DUCHESS\nGreyhound, female, four years old.\nColour: grey. Eyes: brown.\nOne white foot (front, left).\nFavourite food: pies."
+   },
+   "highlights": [
+    {
+     "text": "One white foot (front, left).",
+     "clue": "foot"
+    },
+    {
+     "text": "Favourite food: pies.",
+     "clue": "pies"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Which dog is Duchess?",
+    "options": [
+     "A grey dog with one white foot",
+     "A white dog with one grey foot",
+     "A grey dog with four white feet"
+    ],
+    "answer": "A grey dog with one white foot",
+    "hint": "Foot es singular; feet, plural.",
+    "explain": "Grey es el color de la perra y white el de una sola pata: one white foot. El adjetivo va delante del nombre.",
+    "onFail": "Femi dibuja una perra en una servilleta y pinta una pata de blanco. Solo una.",
+    "tags": [
+     "adjectives",
+     "description"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Dolly’s shop",
+   "kind": "dialogue",
+   "art": "ld-pawnshop",
+   "intro": "Dolly Sparks lleva seis anillos y abrigo de leopardo en agosto. A sus pies, una galga gris bosteza.",
+   "lines": [
+    {
+     "who": "dolly",
+     "fr": "Look at this dog. She’s grey. She’s got brown eyes. She’s very pretty."
+    },
+    {
+     "who": "dolly",
+     "fr": "But look at her feet! They’re all grey."
+    },
+    {
+     "who": "dolly",
+     "fr": "And she doesn’t like pies. My Duchess loves pies."
+    },
+    {
+     "who": "dolly",
+     "fr": "Sid walks her every morning, from seven to eight. He’s a good boy. I think."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Is this her collar?",
+     "answer": "Yes, it is. The red collar is Duchess’s collar. But the dog isn’t Duchess!",
+     "clue": "collar"
+    },
+    {
+     "ask": "Where does Sid walk her?",
+     "answer": "In Borough Market. Every day.",
+     "clue": "market"
+    },
+    {
+     "ask": "Is the dog ill?",
+     "answer": "No, she isn’t. She’s fine. She’s just not my dog."
+    }
+   ],
+   "minQuestions": 2,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "This dog hasn’t ___ a white foot.",
+    "answer": "got",
+    "tr": "Esta perra no tiene una pata blanca.",
+    "options": [
+     "got",
+     "get",
+     "has",
+     "have"
+    ],
+    "hint": "Tener = have got.",
+    "explain": "Negativa: hasn’t got. The dog = she, así que has.",
+    "onFail": "Dolly levanta las cuatro patas de la perra, una por una: «She hasn’t got a white foot! See?».",
+    "tags": [
+     "have-got"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "Borough Market",
+   "kind": "task",
+   "art": "ld-market",
+   "intro": "Puestos de queso, gritos y olor a cebolla. Sid os ve llegar y esconde la correa detrás de la espalda.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la pregunta para Sid.",
+    "answer": "Where do you walk the dog every morning?",
+    "tr": "¿Por dónde paseas a la perra cada mañana?",
+    "hint": "Palabra interrogativa, auxiliar do y sujeto.",
+    "explain": "Where + do + you + verbo. Every morning va al final.",
+    "onFail": "Sid os mira como si hablarais en chino. Femi lo repite despacio, y Sid suspira.",
+    "tags": [
+     "questions"
+    ],
+    "next": "s4b"
+   }
+  },
+  {
+   "id": "s4b",
+   "place": "Borough Market",
+   "kind": "dialogue",
+   "art": "ld-market",
+   "intro": "Sid habla mirando al suelo.",
+   "lines": [
+    {
+     "who": "sid",
+     "fr": "Here, in the market. Every day. It’s my job. I love that dog, honest!"
+    },
+    {
+     "who": "sid",
+     "fr": "But on Tuesday it’s very busy. I’ve got a coffee in one hand and my phone in the other."
+    },
+    {
+     "who": "sid",
+     "fr": "I look down, and there’s no dog. Only a collar!"
+    },
+    {
+     "who": "sid",
+     "fr": "Dolly is a dangerous woman. And my cousin has got a grey dog, so..."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why has Dolly got the wrong dog?",
+    "options": [
+     "Because Sid is afraid to tell her the truth",
+     "Because Sid wants to sell Duchess",
+     "Because Dolly can’t see very well"
+    ],
+    "answer": "Because Sid is afraid to tell her the truth",
+    "hint": "¿Qué dice Sid de Dolly?",
+    "explain": "Sid perdió a Duchess y, por miedo a Dolly («a dangerous woman»), puso el collar a la perra de su primo.",
+    "onFail": "Sid se pasa un dedo por el cuello: «Dolly is dangerous, understand? Dangerous!».",
+    "tags": [
+     "present"
+    ],
+    "clue": "sid",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Pearl’s pie stall",
+   "kind": "document",
+   "art": "ld-pie-stall",
+   "intro": "Un mostrador lleno de pasteles calientes. Detrás, una pizarra con las cuentas del día.",
+   "doc": {
+    "type": "Pearl’s blackboard",
+    "text": "PEARL’S PIES\nOpen: Tuesday to Saturday\nToday: 40 pies\nSold: 31 pies\nOn the table: 7 pies"
+   },
+   "highlights": [
+    {
+     "text": "On the table: 7 pies",
+     "clue": "seven"
+    }
+   ],
+   "gate": {
+    "type": "gap",
+    "prompt": "Haz la cuenta.",
+    "sentence": "There are ___ pies missing.",
+    "answer": "two",
+    "tr": "Faltan dos pasteles.",
+    "options": [
+     "two",
+     "three",
+     "seven",
+     "nine"
+    ],
+    "hint": "Resta los vendidos y los que quedan.",
+    "explain": "40 − 31 = 9, y en la mesa hay 7. Faltan dos.",
+    "onFail": "Femi cuenta los pasteles con el dedo y se come uno. Pearl le cobra tres libras.",
+    "tags": [
+     "numbers",
+     "there"
+    ],
+    "next": "s5b"
+   }
+  },
+  {
+   "id": "s5b",
+   "place": "Pearl’s pie stall",
+   "kind": "dialogue",
+   "art": "ld-pie-stall",
+   "intro": "Pearl no parece enfadada por los dos pasteles.",
+   "lines": [
+    {
+     "who": "pearl",
+     "fr": "Two pies, every day! People say there’s a thief in the market."
+    },
+    {
+     "who": "pearl",
+     "fr": "And there is a thief. Look under my table. She’s got four legs."
+    },
+    {
+     "who": "pearl",
+     "fr": "She sleeps here, she eats here, and she’s very happy."
+    },
+    {
+     "who": "pearl",
+     "fr": "But look at this. It’s an old tag: «The Blind Magpie». Is it Dolly’s?"
+    }
+   ],
+   "gate": {
+    "type": "game",
+    "prompt": "Busca en la sopa de letras las palabras del caso.",
+    "game": {
+     "kind": "sopa",
+     "size": 8,
+     "words": [
+      [
+       "dog",
+       "perro"
+      ],
+      [
+       "foot",
+       "pie, pata"
+      ],
+      [
+       "table",
+       "mesa"
+      ],
+      [
+       "market",
+       "mercado"
+      ],
+      [
+       "collar",
+       "collar"
+      ]
+     ],
+     "reveal": "Duchess is under the table. She has got one white foot and two pies.",
+     "revealTitle": "Your notes"
+    },
+    "explain": "Dog, foot, table, market y collar: el vocabulario del caso, para tu cuaderno.",
+    "tags": [
+     "vocabulary"
+    ],
+    "clue": "tag",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "The newsroom, 4.30 pm",
+   "kind": "article",
+   "art": "ld-newsroom",
+   "intro": "De vuelta en la redacción. Escribe solo lo que has comprobado: el titular y las frases que entran en la noticia.",
+   "headline": {
+    "answer": "The missing dog is under a pie table",
+    "tiles": [
+     "The",
+     "missing",
+     "dog",
+     "is",
+     "under",
+     "a",
+     "pie",
+     "table"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "Duchess is at Pearl’s pie stall, in Borough Market.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "She eats two pies a day.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Sid gave Dolly his cousin’s dog.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "A man steals pies from the market.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Duchess has got an old tag with the words «The Blind Magpie».",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "foot": {
+   "fr": "Duchess has got one white foot.",
+   "es": "Duchess tiene una pata blanca."
+  },
+  "pies": {
+   "fr": "Duchess loves pies.",
+   "es": "A Duchess le encantan los pasteles de carne."
+  },
+  "collar": {
+   "fr": "The dog has got Duchess’s red collar.",
+   "es": "La perra lleva el collar rojo de Duchess."
+  },
+  "market": {
+   "fr": "Sid walks Duchess in Borough Market.",
+   "es": "Sid pasea a Duchess por el mercado de Borough."
+  },
+  "sid": {
+   "fr": "Sid has got no dog, only the collar.",
+   "es": "Sid se quedó sin perra, solo con el collar."
+  },
+  "seven": {
+   "fr": "Two pies are missing from the stall.",
+   "es": "Faltan dos pasteles en el puesto."
+  },
+  "tag": {
+   "fr": "The tag says «The Blind Magpie».",
+   "es": "La chapa dice «The Blind Magpie»."
+  }
+ },
+ "ending": {
+  "base": "Dolly entra en el mercado y todo el mundo se aparta. Duchess sale de debajo de la mesa, la mira, mira los pasteles y vuelve a meterse debajo. Al final se van las dos, con doce pasteles.",
+  "discreet": "Sid sigue paseando a Duchess. No contaste lo de su primo, y cada lunes aparece un café en tu mesa.",
+  "indiscreet": "Dolly lee lo de Sid en el periódico. Sid se muda una temporada a casa de su tía, en Leeds.",
+  "rumour": "Al día siguiente, el Lantern publica una rectificación: no había ningún ladrón de pasteles, sino una perra con hambre. Priya te recuerda que «people say» no es una fuente.",
+  "ifFact": {
+   "f5": "Una voz de hombre llama a la redacción y pregunta por la chapa. Cuando preguntas su nombre, cuelga."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a pie",
+    "un pastel (de carne)"
+   ],
+   [
+    "a stall",
+    "un puesto"
+   ],
+   [
+    "the market",
+    "el mercado"
+   ],
+   [
+    "the collar",
+    "el collar"
+   ],
+   [
+    "a tag",
+    "una chapa, una etiqueta"
+   ],
+   [
+    "grey",
+    "gris"
+   ],
+   [
+    "a foot",
+    "un pie, una pata"
+   ],
+   [
+    "busy",
+    "lleno, ajetreado"
+   ],
+   [
+    "a thief",
+    "un ladrón"
+   ],
+   [
+    "dangerous",
+    "peligroso"
+   ],
+   [
+    "missing",
+    "que falta, desaparecido"
+   ],
+   [
+    "to walk the dog",
+    "pasear al perro"
+   ],
+   [
+    "afraid",
+    "con miedo"
+   ],
+   [
+    "the truth",
+    "la verdad"
+   ],
+   [
+    "to need",
+    "necesitar"
+   ]
+  ],
+  "notebookPage": {
+   "id": "en1",
+   "lang": "en",
+   "intro": "Al colgar el abrigo encuentras un posavasos en el bolsillo. No estaba esta mañana. Es de un pub, The Blind Magpie, y Femi lo reconoce: «That pub closed in 1994. My mum still talks about it.» Detrás hay una frase a bolígrafo:",
+   "text": "Count the keys, not the doors. — T."
+  },
+  "unlocks": [
+   "en-c2-gloves"
+  ]
+ },
+ "glossary": [
+  [
+   "gave",
+   "dio",
+   "give"
+  ],
+  [
+   "feet",
+   "pies, patas",
+   "foot"
+  ],
+  [
+   "steals",
+   "roba",
+   "steal"
+  ],
+  [
+   "honest",
+   "de verdad, lo juro"
+  ],
+  [
+   "greyhound",
+   "galgo"
+  ],
+  [
+   "says",
+   "dice",
+   "say"
+  ],
+  [
+   "sold",
+   "vendidos",
+   "sell"
+  ],
+  [
+   "magpie",
+   "urraca"
+  ],
+  [
+   "blind",
+   "ciego"
+  ]
+ ]
+}

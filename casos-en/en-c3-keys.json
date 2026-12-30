@@ -1,0 +1,880 @@
+{
+ "id": "en-c3-keys",
+ "lang": "en",
+ "level": "B1",
+ "district": "hatton-garden",
+ "role": "detective",
+ "title": "Forty Keys",
+ "premise": "Your stories in the Lantern have reached Maggie Quill, who runs a detective agency above a betting shop in Soho. You keep your desk at the paper, but now you work nights for her. First job: Len Abbott, the best locksmith in Hatton Garden, was found dead at the bottom of his cellar stairs. The police say he fell. His daughter says he hadn’t used those stairs for two years.",
+ "premiseEs": "Tus noticias en el Lantern han llegado a Maggie Quill, que dirige una agencia de detectives encima de una casa de apuestas del Soho. Conservas tu mesa en el periódico, pero ahora trabajas de noche para ella. Primer encargo: Len Abbott, el mejor cerrajero de Hatton Garden, ha aparecido muerto al pie de la escalera del sótano. La policía dice que se cayó. Su hija dice que llevaba dos años sin usar esa escalera.",
+ "grammarTags": [
+  "past-perfect",
+  "questions",
+  "passive"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "compose": [
+  "s10",
+  "w"
+ ],
+ "labels": {
+  "kicker": "Quill & Daughter, report for Nora Abbott",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "nora": {
+   "name": "Nora Abbott",
+   "role": "Hija de Len",
+   "voice": {
+    "rate": 0.98,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "ray": {
+   "name": "Ray Coyle",
+   "role": "Socio de Len",
+   "voice": {
+    "rate": 1.08,
+    "pitch": 0.95,
+    "voice": 1
+   }
+  },
+  "drake": {
+   "name": "Fiona Drake",
+   "role": "Agente inmobiliaria",
+   "voice": {
+    "rate": 1.08,
+    "pitch": 1.05,
+    "voice": 0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Monday, 9.15. Two rooms, one window and a carpet that has seen things. Downstairs, people are losing money on horses. Maggie doesn’t offer you a chair: she offers you a file.",
+   "introEs": "Lunes, 9:15. Dos habitaciones, una ventana y una moqueta que ha visto cosas. Abajo, la gente pierde dinero con los caballos. Maggie no te ofrece asiento: te ofrece un expediente.",
+   "chapter": {
+    "title": "Day 1 · Monday",
+    "text": "Your first day at the agency.",
+    "textEs": "Tu primer día en la agencia."
+   },
+   "lines": [
+    {
+     "who": "maggie",
+     "fr": "The sign says Quill and Daughter. Quill’s dead. I’m the daughter. Don’t ask me to smile."
+    },
+    {
+     "who": "maggie",
+     "fr": "Len Abbott, sixty-eight. He could open any lock in London, and he never stole a penny."
+    },
+    {
+     "who": "maggie",
+     "fr": "His partner found him on Thursday morning, at the bottom of the cellar stairs. Broken neck."
+    },
+    {
+     "who": "maggie",
+     "fr": "But Len had a bad knee. He hadn’t been down to that cellar since his operation."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why does Maggie doubt that it was an accident?",
+    "options": [
+     "Len never used the cellar stairs any more",
+     "Len had stolen money from his partner",
+     "Nobody has found the body yet"
+    ],
+    "answer": "Len never used the cellar stairs any more",
+    "hint": "Escucha la última frase de Maggie.",
+    "explain": "«He hadn’t been down… since his operation»: con la rodilla mala, no bajaba al sótano desde hacía dos años. ¿Qué hacía allí de noche?",
+    "onFail": "Maggie se da un golpe en la rodilla: «Bad knee. Stairs. Think.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Abbott & Coyle, locksmiths",
+   "kind": "dialogue",
+   "art": "ld-locksmith",
+   "intro": "The shop smells of oil and metal. Thousands of keys hang on the walls. Nora Abbott stands at the top of the cellar stairs and won’t go down.",
+   "introEs": "La tienda huele a aceite y a metal. De las paredes cuelgan miles de llaves. Nora Abbott se queda en lo alto de la escalera del sótano y no quiere bajar.",
+   "lines": [
+    {
+     "who": "nora",
+     "fr": "That’s where Ray found him. Down there, in the dark."
+    },
+    {
+     "who": "nora",
+     "fr": "The bulb on the stairs had died months ago. Dad kept saying he would change it."
+    },
+    {
+     "who": "nora",
+     "fr": "He was a careful man. He used to check a door three times before he went to bed."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Where were his glasses?",
+     "answer": "Upstairs, under the workbench. They were broken. He couldn’t see his own hand without them.",
+     "clue": "glasses"
+    },
+    {
+     "ask": "Did he ever go down to the cellar?",
+     "answer": "Never. He couldn’t bend his knee. If he needed something, Ray went.",
+     "clue": "knee"
+    },
+    {
+     "ask": "Was anything stolen?",
+     "answer": "No. The till was full. Only one box is missing, an order he had just finished.",
+     "clue": "box"
+    },
+    {
+     "ask": "Did they get on well, your dad and Ray?",
+     "answer": "For twenty years. Then Ray discovered horses.",
+     "clue": "horses"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "Len ___ down to the cellar for two years.",
+    "answer": "hadn’t been",
+    "tr": "Len llevaba dos años sin bajar al sótano.",
+    "options": [
+     "hadn’t been",
+     "hasn’t be",
+     "didn’t went",
+     "wasn’t been"
+    ],
+    "hint": "Un pasado anterior a esa noche.",
+    "explain": "Past perfect: hadn’t been. Lo que no había ocurrido antes de aquella noche.",
+    "onFail": "Nora niega con la cabeza: «He hadn’t been down there for two years.»",
+    "tags": [
+     "past-perfect"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Abbott & Coyle, locksmiths",
+   "kind": "document",
+   "art": "ld-locksmith",
+   "intro": "Len wrote everything down in an order book with a green cover. The last page has been read many times: the corner is dirty.",
+   "introEs": "Len lo apuntaba todo en un libro de encargos de tapa verde. La última página la ha leído mucha gente: tiene la esquina sucia.",
+   "doc": {
+    "type": "Len’s order book",
+    "text": "MON. Drake & Co. Larkin House: 40 copies of the master key. Ray took the order.\nTUE. Went to see the building. Lights on in flats 3, 7 and 12. PEOPLE LIVE THERE.\nWED. All 40 cut. Told Ray they’re not leaving this shop until that woman explains."
+   },
+   "highlights": [
+    {
+     "text": "PEOPLE LIVE THERE.",
+     "clue": "tenants"
+    },
+    {
+     "text": "Told Ray they’re not leaving this shop until that woman explains.",
+     "clue": "refuse"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why didn’t Len want to deliver the keys?",
+    "options": [
+     "They opened the homes of people who still lived there",
+     "He hadn’t been paid for the work",
+     "He had cut the wrong number of keys"
+    ],
+    "answer": "They opened the homes of people who still lived there",
+    "hint": "¿Qué vio el martes en Larkin House?",
+    "explain": "Una llave maestra abre todas las puertas. Len vio luz en tres pisos: con esas llaves, alguien podría entrar en casa de los inquilinos.",
+    "onFail": "Maggie rodea «PEOPLE LIVE THERE» con el dedo: «He only used capitals when he was angry.»",
+    "tags": [
+     "relatives"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "The Three Horseshoes",
+   "kind": "task",
+   "art": "ld-pub",
+   "intro": "Ray Coyle is on his third pint and it’s half past twelve. He stands up when he sees you. Then he sits down again, more slowly.",
+   "introEs": "Ray Coyle va por la tercera pinta y son las doce y media. Al veros se levanta. Luego vuelve a sentarse, más despacio.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale a qué hora salió de la tienda el miércoles.",
+    "tiles": [
+     "What",
+     "time",
+     "did",
+     "you",
+     "leave",
+     "the",
+     "shop",
+     "on",
+     "Wednesday",
+     "?",
+     "do",
+     "left"
+    ],
+    "answer": "What time did you leave the shop on Wednesday?",
+    "reply": {
+     "who": "ray",
+     "fr": "Seven o’clock, same as always. Len was still working. I went straight home and watched the football. I found him the next morning, poor old Len."
+    },
+    "wrong": [
+     {
+      "match": "What time do you leave the shop on Wednesday?",
+      "fr": "On Wednesdays? Seven. Why, do you want a key cut?"
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Un hecho concreto en pasado: did + infinitivo.",
+    "explain": "What time + did you leave. Con do preguntarías por la costumbre, no por aquel día.",
+    "onFail": "Ray mira el fondo del vaso. Repites la pregunta y contesta al vaso.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "ray-says",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "The estate agency has sent its reception log. Maggie got it by pretending to be a courier who had lost a parcel.",
+   "introEs": "La inmobiliaria ha mandado el registro de recepción. Maggie lo ha conseguido haciéndose pasar por un mensajero que había perdido un paquete.",
+   "chapter": {
+    "title": "Day 2 · Tuesday",
+    "text": "Two papers that don’t agree.",
+    "textEs": "Dos papeles que no dicen lo mismo."
+   },
+   "doc": {
+    "type": "Ray Coyle’s statement",
+    "text": "I left the shop at seven and went straight home. Len was fine when I left. The Larkin House keys were still on the workbench. I found his body at half past eight on Thursday morning."
+   },
+   "doc2": {
+    "type": "Drake & Co, reception, Wednesday",
+    "text": "18.50 F. Drake leaves\n19.35 F. Drake returns with dinner\n22.05 Delivery: 1 box, 40 keys, Larkin House. Signed: R. Coyle\n22.20 F. Drake leaves"
+   },
+   "highlights": [
+    {
+     "text": "22.05 Delivery: 1 box, 40 keys, Larkin House. Signed: R. Coyle",
+     "clue": "delivery"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase de Ray desmiente el registro?",
+    "answer": "I left the shop at seven and went straight home.",
+    "hint": "¿Dónde estaba Ray a las diez y cinco de la noche?",
+    "explain": "A las 22.05 Ray entregó las cuarenta llaves en la inmobiliaria. No se fue directo a casa.",
+    "onFail": "Maggie pone un dedo en las 22.05: «Straight home. By way of the crime.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "ray-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Drake & Co",
+   "kind": "dialogue",
+   "art": "ld-estate-agency",
+   "intro": "White sofas, white flowers, white teeth. Fiona Drake sells flats that haven’t been built yet to people who will never see them.",
+   "introEs": "Sofás blancos, flores blancas, dientes blancos. Fiona Drake vende pisos que aún no se han construido a gente que nunca los verá.",
+   "lines": [
+    {
+     "who": "drake",
+     "fr": "Poor Mr Abbott. Such lovely hands. How can I help?"
+    },
+    {
+     "who": "drake",
+     "fr": "Larkin House has been sold. The new owner wanted to be able to open every door. It’s perfectly normal."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who is the new owner?",
+     "answer": "A company called Magpie Holdings. I’ve never met anyone. I only deal with their accountant.",
+     "clue": "magpie"
+    },
+    {
+     "ask": "Did you know that people lived there?",
+     "answer": "Tenants come and go, darling. Mostly they go.",
+     "clue": "people"
+    },
+    {
+     "ask": "Did you pay for the keys?",
+     "answer": "Ten thousand, to Mr Coyle, two weeks ago. He promised me the box by Wednesday night.",
+     "clue": "tenk"
+    },
+    {
+     "ask": "What did he do with the money?",
+     "answer": "I believe there was a horse involved. It came fourth.",
+     "clue": "spent"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "choice",
+    "prompt": "What problem did Ray have on Wednesday night?",
+    "options": [
+     "He had taken the money and Len wouldn’t let the keys go",
+     "He had lost the keys on the way to the office",
+     "He didn’t know who the owner of the building was"
+    ],
+    "answer": "He had taken the money and Len wouldn’t let the keys go",
+    "hint": "Junta lo que dice Drake y la última nota de Len.",
+    "explain": "Había cobrado diez mil libras, se las había jugado, y Len se negaba a entregar las llaves. No podía cumplir ni devolver el dinero.",
+    "onFail": "Fiona se mira las uñas: «He’d been paid. He’d spent it. Do keep up.»",
+    "tags": [
+     "past-perfect"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 11.10 pm",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "One new message. In the background you can hear keys.",
+   "introEs": "Un mensaje nuevo. Al fondo se oyen llaves.",
+   "voicemail": {
+    "who": "nora",
+    "time": "Tuesday, 11.02 pm",
+    "fr": "It’s Nora Abbott. I’m at the shop. I couldn’t sleep. Listen, Dad’s cutting machine keeps a record. The last key was cut at ten past nine on Wednesday night, so he was alive then, and he was upstairs. And there’s something else. The order was for forty keys. The machine says he cut forty-one.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "The last key was cut at ten past ___.",
+    "answer": "nine",
+    "tr": "La última llave se cortó a las nueve y diez.",
+    "hint": "Una hora en punto y diez minutos más.",
+    "explain": "Pasiva: was cut. A las 21.10 Len vivía y estaba arriba. Y cortó cuarenta y una llaves, no cuarenta.",
+    "onFail": "Lo pones otra vez: «at ten past nine on Wednesday night».",
+    "tags": [
+     "listening",
+     "passive"
+    ],
+    "clue": "machine",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Maggie turns the betting shop’s old blackboard around. On the back there are four questions.",
+   "introEs": "Maggie da la vuelta a la vieja pizarra de la casa de apuestas. Detrás hay cuatro preguntas.",
+   "chapter": {
+    "title": "Day 3 · Wednesday",
+    "text": "The pieces on the table.",
+    "textEs": "Las piezas, sobre la mesa."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "Who was with Len on Wednesday night?",
+      "options": [
+       "Ray Coyle",
+       "Nora Abbott",
+       "Fiona Drake"
+      ],
+      "answer": "Ray Coyle"
+     },
+     {
+      "label": "Where did Len really die?",
+      "options": [
+       "Upstairs, in the shop",
+       "In the cellar",
+       "At Larkin House"
+      ],
+      "answer": "Upstairs, in the shop"
+     },
+     {
+      "label": "When?",
+      "options": [
+       "Before seven o’clock",
+       "Between ten past nine and five past ten",
+       "On Thursday morning"
+      ],
+      "answer": "Between ten past nine and five past ten"
+     },
+     {
+      "label": "Why?",
+      "options": [
+       "Because he had stolen ten thousand pounds",
+       "Because he had found his partner’s horse",
+       "Because he wouldn’t hand over the keys"
+      ],
+      "answer": "Because he wouldn’t hand over the keys"
+     }
+    ],
+    "hint": "Las gafas estaban arriba. La máquina y el registro de recepción te dan las dos horas.",
+    "explain": "Len cortó la última llave a las 21.10 y Ray entregó la caja a las 22.05. Las gafas rotas bajo el banco sitúan la pelea arriba; el sótano vino después.",
+    "onFail": "Maggie borra una respuesta con la manga: «Follow the glasses, not the body.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«Lovely,» says Maggie. «Now prove it.»",
+   "introEs": "«Lovely», dice Maggie. «Now prove it.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Len fell upstairs, and somebody took him down to the cellar afterwards.",
+    "answer": [
+     "glasses",
+     "knee"
+    ],
+    "options": [
+     "glasses",
+     "knee",
+     "horses",
+     "magpie",
+     "tenants",
+     "spent"
+    ],
+    "hint": "Una pista está en el suelo de la tienda; la otra, en la pierna de Len.",
+    "explain": "Sin gafas no veía nada, y se le cayeron arriba; con esa rodilla no bajaba nunca. No llegó al sótano por su propio pie.",
+    "onFail": "Maggie aparta dos fichas: «That tells me why. I asked you how.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "Abbott & Coyle, locksmiths",
+   "kind": "dialogue",
+   "art": "ld-locksmith",
+   "intro": "Ray is taking his name off the window with a knife. He has only got as far as the C.",
+   "introEs": "Ray está quitando su nombre del escaparate con un cuchillo. Solo ha llegado a la C.",
+   "lines": [
+    {
+     "who": "ray",
+     "fr": "We’re closed. For good, I think."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale directamente por qué bajó el cuerpo al sótano.",
+    "tiles": [
+     "Why",
+     "did",
+     "you",
+     "carry",
+     "him",
+     "down",
+     "to",
+     "the",
+     "cellar",
+     "?",
+     "Who",
+     "do"
+    ],
+    "answer": "Why did you carry him down to the cellar?",
+    "reply": {
+     "who": "ray",
+     "fr": "...Because people fall down stairs. It happens. He stood in front of the door with that box in his arms and said «over my dead body». I only pushed him. He hit the bench. Twenty years, and he never once raised his voice at me."
+    },
+    "wrong": [
+     {
+      "match": "Who did you carry down to the cellar?",
+      "fr": "Nobody! I don’t... Who told you that?"
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Con why das por hecho que lo hizo. Esta vez es lo que quieres.",
+    "explain": "La pregunta supone el hecho: Why did you carry him…? No deja sitio para un «no».",
+    "onFail": "Ray deja el cuchillo. Repites la pregunta, palabra por palabra.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 8 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report. You start with what matters, in the right order.",
+   "introEs": "El informe. Empiezas por lo que importa, en orden.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "At ten past nine, Len Abbott was still alive and working. An hour later, his partner delivered the keys which Len had refused to hand over. By then, his body was already in the cellar.",
+    "tiles": [
+     "At ten past nine, Len Abbott was still alive and working.",
+     "An hour later, his partner delivered the keys",
+     "which Len had refused to hand over.",
+     "By then, his body was already",
+     "in the cellar."
+    ],
+    "kicker": "Redacción",
+    "hint": "Sigue el reloj.",
+    "explain": "Orden cronológico: at ten past nine, an hour later, by then. «Had refused» es anterior a la entrega.",
+    "onFail": "Maggie dibuja un reloj: «Nine ten. Ten past ten, near enough. In that order.»",
+    "tags": [
+     "connectors"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Maggie reads over your shoulder.",
+   "introEs": "Maggie lee por encima de tu hombro.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica a la policía qué hizo Ray y por qué.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Ray",
+       "Coyle"
+      ]
+     },
+     {
+      "es": "qué le hizo a Len",
+      "any": [
+       "push",
+       "kill",
+       "hit",
+       "murder"
+      ]
+     },
+     {
+      "es": "qué hizo después",
+      "any": [
+       "cellar",
+       "carried",
+       "moved",
+       "stairs"
+      ]
+     },
+     {
+      "es": "por qué",
+      "any": [
+       "keys",
+       "money",
+       "ten thousand",
+       "10,000",
+       "box"
+      ]
+     }
+    ],
+    "answer": "Ray pushed Len because he refused to hand over the keys. Then he carried him down to the cellar so that it looked like an accident.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter, 9 pm",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "Nora and the police will read this. Decide what goes in.",
+   "introEs": "Esto lo leerán Nora y la policía. Decide qué entra.",
+   "headline": {
+    "answer": "The locksmith died upstairs, not in the cellar",
+    "tiles": [
+     "The",
+     "locksmith",
+     "died",
+     "upstairs,",
+     "not",
+     "in",
+     "the",
+     "cellar"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "Len Abbott’s broken glasses were found under the workbench, upstairs.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "Ray Coyle delivered the keys at five past ten that night.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Ray Coyle had lost ten thousand pounds on a horse.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Fiona Drake ordered the murder.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "The machine cut forty-one keys, but only forty were delivered.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "glasses": {
+   "fr": "His glasses were broken, upstairs, under the workbench.",
+   "es": "Sus gafas estaban rotas, arriba, bajo el banco de trabajo."
+  },
+  "knee": {
+   "fr": "Len couldn’t use the stairs because of his knee.",
+   "es": "Len no podía usar la escalera por la rodilla."
+  },
+  "box": {
+   "fr": "Only the box of keys is missing.",
+   "es": "Solo falta la caja de llaves."
+  },
+  "horses": {
+   "fr": "Ray had started betting on horses.",
+   "es": "Ray había empezado a apostar a los caballos."
+  },
+  "tenants": {
+   "fr": "People still live in Larkin House.",
+   "es": "En Larkin House aún vive gente."
+  },
+  "refuse": {
+   "fr": "Len refused to deliver the keys.",
+   "es": "Len se negó a entregar las llaves."
+  },
+  "delivery": {
+   "fr": "Ray delivered the keys at 22.05.",
+   "es": "Ray entregó las llaves a las 22.05."
+  },
+  "magpie": {
+   "fr": "The owner is a company: Magpie Holdings.",
+   "es": "La dueña es una sociedad: Magpie Holdings."
+  },
+  "people": {
+   "fr": "Drake knew that people lived there.",
+   "es": "Drake sabía que allí vivía gente."
+  },
+  "tenk": {
+   "fr": "Drake had paid Ray ten thousand pounds.",
+   "es": "Drake había pagado diez mil libras a Ray."
+  },
+  "spent": {
+   "fr": "Ray had spent the money on a horse.",
+   "es": "Ray se había gastado el dinero en un caballo."
+  },
+  "machine": {
+   "fr": "Len was alive at 21.10. He cut forty-one keys.",
+   "es": "Len vivía a las 21.10. Cortó cuarenta y una llaves."
+  },
+  "confession": {
+   "fr": "Ray pushed Len and moved his body.",
+   "es": "Ray empujó a Len y movió el cuerpo."
+  },
+  "ray-says": {
+   "fr": "Ray says he left at seven.",
+   "es": "Ray dice que se fue a las siete."
+  },
+  "ray-lies": {
+   "fr": "Ray lied: he didn’t go straight home.",
+   "es": "Ray mintió: no se fue directo a casa."
+  }
+ },
+ "ending": {
+  "base": "Ray firma la confesión con una mano que no deja de temblar. Las cuarenta llaves vuelven a la tienda en una bolsa de pruebas. Maggie las cuenta, abre una carpeta nueva y escribe en la tapa dos palabras: «Magpie Holdings». Debajo, un número: 41.",
+  "discreet": "Nora no necesita saber lo del caballo. Te da una llave de bronce que no abre nada: «Dad’s first one.»",
+  "indiscreet": "Lo del caballo sale en la prensa. La gente deja boletos de apuestas en la puerta de la tienda. Nora los barre cada mañana.",
+  "rumour": "Fiona Drake manda a tres abogados y una cesta de fruta. Maggie se come la fruta y te descuenta los abogados.",
+  "ifFact": {
+   "f5": "La policía no le da importancia a la llave que sobra. Maggie, sí: «Count the keys, not the doors», lee en tu posavasos."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a locksmith",
+    "un cerrajero"
+   ],
+   [
+    "the cellar",
+    "el sótano"
+   ],
+   [
+    "a partner",
+    "un socio"
+   ],
+   [
+    "the workbench",
+    "el banco de trabajo"
+   ],
+   [
+    "a bulb",
+    "una bombilla"
+   ],
+   [
+    "an order",
+    "un encargo"
+   ],
+   [
+    "to deliver",
+    "entregar"
+   ],
+   [
+    "to refuse",
+    "negarse"
+   ],
+   [
+    "a tenant",
+    "un inquilino"
+   ],
+   [
+    "the owner",
+    "el dueño"
+   ],
+   [
+    "to bet",
+    "apostar"
+   ],
+   [
+    "to push",
+    "empujar"
+   ],
+   [
+    "to hand over",
+    "entregar, dar"
+   ],
+   [
+    "careful",
+    "cuidadoso"
+   ],
+   [
+    "an accountant",
+    "un contable"
+   ],
+   [
+    "a statement",
+    "una declaración"
+   ]
+  ],
+  "unlocks": [
+   "en-d3-tenant"
+  ]
+ },
+ "glossary": [
+  [
+   "found",
+   "encontrado",
+   "find"
+  ],
+  [
+   "stole",
+   "robó",
+   "steal"
+  ],
+  [
+   "kept",
+   "no dejaba de",
+   "keep"
+  ],
+  [
+   "cut",
+   "cortado",
+   "cut"
+  ],
+  [
+   "told",
+   "dije",
+   "tell"
+  ],
+  [
+   "spent",
+   "gastado",
+   "spend"
+  ],
+  [
+   "hit",
+   "golpeó",
+   "hit"
+  ],
+  [
+   "the till",
+   "la caja"
+  ],
+  [
+   "darling",
+   "querida, querido (trato)"
+  ],
+  [
+   "pint",
+   "pinta"
+  ],
+  [
+   "master key",
+   "llave maestra"
+  ],
+  [
+   "stood",
+   "se puso",
+   "stand"
+  ],
+  [
+   "copper",
+   "poli"
+  ]
+ ]
+}

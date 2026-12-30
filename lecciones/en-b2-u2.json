@@ -1,0 +1,805 @@
+{
+ "id": "en-b2-u2",
+ "lang": "en",
+ "level": "B2",
+ "title": "Money and power",
+ "description": "Matices de tiempo, cuantificar con precisión, dinero y empresa, debatir, participios y formar palabras.",
+ "region": "Liverpool",
+ "theme": "mer",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "She's been waiting",
+   "focus": "Perfect continuous y matices de tiempo",
+   "tags": [
+    "perfect-continuous"
+   ],
+   "intro": "Have been + -ing destaca la duración o la actividad reciente: I've been waiting for hours; you've been crying. El simple destaca el resultado: I've written three letters. En pasado: had been + -ing. Los verbos de estado (know, own, believe) no van en continuous.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "You look tired. ___ all night?",
+     "options": [
+      "Are you working",
+      "Do you work",
+      "Have you been working",
+      "Did you worked"
+     ],
+     "answer": "Have you been working",
+     "tr": "Pareces cansado. ¿Has estado trabajando toda la noche?",
+     "explain": "Actividad reciente con huella visible."
+    },
+    {
+     "type": "choice",
+     "sentence": "I ___ him for twenty years.",
+     "options": [
+      "have been knowing",
+      "am knowing",
+      "know",
+      "have known"
+     ],
+     "answer": "have known",
+     "tr": "Lo conozco desde hace veinte años.",
+     "explain": "Know es de estado: sin -ing."
+    },
+    {
+     "type": "choice",
+     "sentence": "She ___ four letters this morning.",
+     "options": [
+      "has been writing",
+      "writes",
+      "was written",
+      "has written"
+     ],
+     "answer": "has written",
+     "tr": "Ha escrito cuatro cartas esta mañana.",
+     "explain": "Resultado contable: simple."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "They had been ___ for an hour when the bus came. (wait)",
+     "answer": "waiting",
+     "tr": "Llevaban una hora esperando cuando llegó el autobús.",
+     "explain": "Had been + -ing."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «have been» + -ing.",
+     "source": "I started learning English five years ago.",
+     "answer": "I have been learning English for five years.",
+     "tr": "Llevo cinco años aprendiendo inglés.",
+     "explain": "Llevar + gerundio = have been + -ing + for."
+    },
+    {
+     "type": "translate",
+     "prompt": "Llevo dos horas buscándote.",
+     "answer": "I've been looking for you for two hours.",
+     "explain": "Dos for: look for y duración.",
+     "accept": [
+      "i've been {looking|searching} for you for {two|2} hours"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "This time tomorrow we ___ over the Atlantic.",
+     "options": [
+      "are fly",
+      "will be flying",
+      "will fly been",
+      "fly"
+     ],
+     "answer": "will be flying",
+     "tr": "Mañana a esta hora estaremos volando sobre el Atlántico.",
+     "explain": "Future continuous."
+    },
+    {
+     "type": "choice",
+     "sentence": "By Friday they ___ the work.",
+     "options": [
+      "will have finished",
+      "will finished",
+      "have finished",
+      "are finishing been"
+     ],
+     "answer": "will have finished",
+     "tr": "Para el viernes habrán terminado el trabajo.",
+     "explain": "Future perfect."
+    },
+    {
+     "type": "order",
+     "answer": "How long have you been following me?",
+     "tr": "¿Cuánto tiempo llevas siguiéndome?"
+    },
+    {
+     "type": "listen",
+     "answer": "Someone has been reading my letters.",
+     "tr": "Alguien ha estado leyendo mis cartas."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Follow the money",
+   "focus": "Dinero, empresa y blanqueo",
+   "tags": [
+    "money"
+   ],
+   "intro": "Laundering (blanqueo) viene de laundry (colada). Shell company = sociedad pantalla. Assets (bienes), debts (deudas), a loan (un préstamo), to owe (deber). To transfer money to an account. Cifras: £1.5 million, sin -s; millions of pounds, con ella.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a shell company",
+       "una sociedad pantalla"
+      ],
+      [
+       "a loan",
+       "un préstamo"
+      ],
+      [
+       "the assets",
+       "los bienes, los activos"
+      ],
+      [
+       "tax evasion",
+       "la evasión fiscal"
+      ],
+      [
+       "the shareholder",
+       "el accionista"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "The house cost three ___ pounds.",
+     "options": [
+      "million of",
+      "millions of",
+      "millions",
+      "million"
+     ],
+     "answer": "million",
+     "tr": "La casa costó tres millones de libras.",
+     "explain": "Con cifra, million no lleva -s ni of."
+    },
+    {
+     "type": "choice",
+     "sentence": "He ___ me two thousand pounds.",
+     "options": [
+      "debts",
+      "is owing to",
+      "lends to",
+      "owes"
+     ],
+     "answer": "owes",
+     "tr": "Me debe dos mil libras.",
+     "explain": "To owe someone money."
+    },
+    {
+     "type": "choice",
+     "sentence": "The cash was ___ through a chain of laundrettes.",
+     "options": [
+      "ironed",
+      "cleared",
+      "laundered",
+      "washed up"
+     ],
+     "answer": "laundered",
+     "tr": "El dinero se blanqueó a través de una cadena de lavanderías.",
+     "explain": "To launder money."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "The company went ___ in 2019. (quebró)",
+     "answer": "bankrupt",
+     "tr": "La empresa quebró en 2019.",
+     "explain": "To go bankrupt.",
+     "accept": [
+      "bust"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "She put the flat ___ her son's name.",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "to"
+     ],
+     "answer": "in",
+     "tr": "Puso el piso a nombre de su hijo.",
+     "explain": "In somebody's name."
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Quién es el verdadero dueño?",
+     "answer": "Who is the real owner?",
+     "explain": "En finanzas, beneficial owner: titular real.",
+     "accept": [
+      "who's the {real|true|actual} owner"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a la voz pasiva, sin agente.",
+     "source": "They have frozen his accounts.",
+     "answer": "His accounts have been frozen.",
+     "tr": "Le han bloqueado las cuentas.",
+     "explain": "Have been + participio."
+    },
+    {
+     "type": "order",
+     "answer": "The money never stays in one account for long.",
+     "tr": "El dinero nunca se queda mucho tiempo en una cuenta."
+    },
+    {
+     "type": "listen",
+     "answer": "On paper, he doesn't own a thing.",
+     "tr": "Sobre el papel, no tiene nada."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "By far the richest",
+   "focus": "Cuantificar y comparar con precisión",
+   "tags": [
+    "comparison",
+    "quantity"
+   ],
+   "intro": "Matizar: far / much bigger, slightly cheaper, by far the best, twice as big as, nearly half of. The more…, the more…: cuanto más…, más… Hardly any = casi ninguno. Both, either y neither se refieren a dos.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "It's ___ more expensive than I expected.",
+     "options": [
+      "far",
+      "so",
+      "very",
+      "too"
+     ],
+     "answer": "far",
+     "tr": "Es mucho más caro de lo que esperaba.",
+     "explain": "Con comparativo: far o much, nunca very."
+    },
+    {
+     "type": "choice",
+     "sentence": "Their house is twice ___ ours.",
+     "options": [
+      "as big as",
+      "as big than",
+      "bigger than",
+      "so big than"
+     ],
+     "answer": "as big as",
+     "tr": "Su casa es el doble de grande que la nuestra.",
+     "explain": "Twice as… as."
+    },
+    {
+     "type": "choice",
+     "sentence": "The more you talk, ___ I believe you.",
+     "options": [
+      "the less",
+      "lesser",
+      "the least",
+      "less"
+     ],
+     "answer": "the less",
+     "tr": "Cuanto más hablas, menos te creo.",
+     "explain": "The more…, the less…"
+    },
+    {
+     "type": "choice",
+     "sentence": "There was ___ any light.",
+     "options": [
+      "hard",
+      "hardly",
+      "almost",
+      "nearly"
+     ],
+     "answer": "hardly",
+     "tr": "Apenas había luz.",
+     "explain": "Hardly any = casi nada."
+    },
+    {
+     "type": "choice",
+     "sentence": "___ of the two brothers would talk.",
+     "options": [
+      "Both not",
+      "Neither",
+      "None",
+      "Any"
+     ],
+     "answer": "Neither",
+     "tr": "Ninguno de los dos hermanos quiso hablar.",
+     "explain": "De dos: neither."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "It's ___ far the best pub in town.",
+     "answer": "by",
+     "tr": "Es, con mucho, el mejor pub de la ciudad.",
+     "explain": "By far + superlativo."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «The more…, the more…».",
+     "source": "If he drinks more, he lies more.",
+     "answer": "The more he drinks, the more he lies.",
+     "tr": "Cuanto más bebe, más miente.",
+     "explain": "Estructura paralela."
+    },
+    {
+     "type": "translate",
+     "prompt": "Es un poco más barato.",
+     "answer": "It's slightly cheaper.",
+     "explain": "También a bit o a little cheaper.",
+     "accept": [
+      "it's {slightly|a bit|a little} cheaper"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "Fewer and fewer people pay in cash.",
+     "tr": "Cada vez menos gente paga en efectivo."
+    },
+    {
+     "type": "listen",
+     "answer": "Nearly half of the flats are empty.",
+     "tr": "Casi la mitad de los pisos están vacíos."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "That's beside the point",
+   "focus": "Debatir, ceder y rebatir",
+   "tags": [
+    "debate"
+   ],
+   "intro": "Ceder: granted, admittedly, I take your point. Rebatir: that may be so, but…; that's beside the point; on the contrary. Insistir: the fact remains that… Matizar: to some extent, broadly speaking. Subject to debate = discutible.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "That may be ___, but we still need proof.",
+     "options": [
+      "so",
+      "that so",
+      "such",
+      "it"
+     ],
+     "answer": "so",
+     "tr": "Puede que sea así, pero seguimos necesitando pruebas.",
+     "explain": "That may be so, but…"
+    },
+    {
+     "type": "choice",
+     "sentence": "«You must be bored.» «On the ___, I'm fascinated.»",
+     "options": [
+      "other hand",
+      "contrary",
+      "reverse",
+      "opposite"
+     ],
+     "answer": "contrary",
+     "tr": "«Debes de aburrirte.» «Al contrario, estoy fascinado.»",
+     "explain": "On the contrary niega lo dicho; on the other hand añade otro ángulo."
+    },
+    {
+     "type": "choice",
+     "sentence": "I agree with you to some ___.",
+     "options": [
+      "degree of",
+      "measure of",
+      "point of",
+      "extent"
+     ],
+     "answer": "extent",
+     "tr": "Estoy de acuerdo hasta cierto punto.",
+     "explain": "To some extent."
+    },
+    {
+     "type": "choice",
+     "sentence": "The fact ___ that nobody saw him.",
+     "options": [
+      "stays",
+      "rests",
+      "keeps",
+      "remains"
+     ],
+     "answer": "remains",
+     "tr": "El hecho es que nadie lo vio.",
+     "explain": "The fact remains that."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "to claim",
+       "afirmar, sostener"
+      ],
+      [
+       "to overlook",
+       "pasar por alto"
+      ],
+      [
+       "flawed",
+       "defectuoso"
+      ],
+      [
+       "biased",
+       "parcial, sesgado"
+      ],
+      [
+       "the point",
+       "el quid, la cuestión"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "I take your ___, but the figures say otherwise. (point)",
+     "answer": "point",
+     "tr": "Entiendo lo que dices, pero las cifras dicen otra cosa.",
+     "explain": "I take your point = acepto el argumento."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «Admittedly».",
+     "source": "It's true that it is expensive, but it works.",
+     "answer": "Admittedly, it is expensive, but it works.",
+     "tr": "Es caro, lo admito, pero funciona.",
+     "explain": "Admittedly concede antes de rebatir."
+    },
+    {
+     "type": "order",
+     "answer": "There are two sides to every story.",
+     "tr": "Toda historia tiene dos versiones."
+    },
+    {
+     "type": "choice",
+     "sentence": "It's not a ___ of money.",
+     "options": [
+      "theme",
+      "question",
+      "case of a",
+      "doubt"
+     ],
+     "answer": "question",
+     "tr": "No es una cuestión de dinero.",
+     "explain": "A question of o a matter of."
+    },
+    {
+     "type": "listen",
+     "answer": "With hindsight, we should have checked.",
+     "tr": "En retrospectiva, deberíamos haberlo comprobado."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Having said that",
+   "focus": "Oraciones de participio",
+   "tags": [
+    "participles"
+   ],
+   "intro": "El participio abrevia: walking home, I saw… (mientras); not knowing what to do, … (como no sabía); having finished, … (tras haber); built in 1890, … (pasivo). El sujeto debe ser el mismo en las dos partes.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "___ the door, she called the police.",
+     "options": [
+      "Locked",
+      "Have locked",
+      "Having locked",
+      "Being lock"
+     ],
+     "answer": "Having locked",
+     "tr": "Tras cerrar la puerta con llave, llamó a la policía.",
+     "explain": "Having + participio: acción anterior."
+    },
+    {
+     "type": "choice",
+     "sentence": "Not ___ what to say, he smiled.",
+     "options": [
+      "knew",
+      "known",
+      "knowing",
+      "to knowing"
+     ],
+     "answer": "knowing",
+     "tr": "Como no sabía qué decir, sonrió.",
+     "explain": "Causa: not + -ing."
+    },
+    {
+     "type": "choice",
+     "sentence": "___ in 1902, the pub has never closed.",
+     "options": [
+      "Built",
+      "Having built",
+      "Building",
+      "Builds"
+     ],
+     "answer": "Built",
+     "tr": "Construido en 1902, el pub no ha cerrado nunca.",
+     "explain": "Sentido pasivo: participio pasado."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "The man ___ by the window is a detective. (sit)",
+     "answer": "sitting",
+     "tr": "El hombre que está sentado junto a la ventana es detective.",
+     "explain": "Who is sitting → sitting."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Empieza por «Having».",
+     "source": "After he had read the letter, he burned it.",
+     "answer": "Having read the letter, he burned it.",
+     "tr": "Tras leer la carta, la quemó.",
+     "explain": "After he had read → having read.",
+     "accept": [
+      "having read the letter he burnt it"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Abrevia con un participio.",
+     "source": "The documents which were found in the car are false.",
+     "answer": "The documents found in the car are false.",
+     "tr": "Los documentos hallados en el coche son falsos.",
+     "explain": "Se elimina which were."
+    },
+    {
+     "type": "order",
+     "answer": "Being a careful man, he checked it twice.",
+     "tr": "Como era un hombre cuidadoso, lo comprobó dos veces."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué frase es incorrecta porque el sujeto no coincide?",
+     "options": [
+      "Walking home, she met Ray.",
+      "Walking home, I heard a shot.",
+      "Walking home, we got lost.",
+      "Walking home, my phone rang."
+     ],
+     "answer": "Walking home, my phone rang.",
+     "explain": "El móvil no iba andando: as I was walking home, my phone rang."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "seated",
+       "sentado"
+      ],
+      [
+       "armed",
+       "armado"
+      ],
+      [
+       "missing",
+       "desaparecido"
+      ],
+      [
+       "unnamed",
+       "sin identificar"
+      ],
+      [
+       "so far",
+       "hasta ahora"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "Having said that, I don't trust him.",
+     "tr": "Dicho esto, no me fío de él."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Unbelievable",
+   "focus": "Formación de palabras",
+   "tags": [
+    "word-formation"
+   ],
+   "intro": "Prefijos negativos: un- (unfair), in- / im- / il- / ir- (illegal, impossible, irregular), dis- (dishonest), mis- (misunderstand). Sufijos: -ness (darkness), -ity (security), -ment (payment), -ful y -less (careful, careless), -proof (waterproof).",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "It was a completely ___ search. No warrant.",
+     "options": [
+      "illegal",
+      "dislegal",
+      "unlegal",
+      "inlegal"
+     ],
+     "answer": "illegal",
+     "tr": "Fue un registro totalmente ilegal. Sin orden.",
+     "explain": "Ante l: il-."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "His ___ surprised everybody. (honest, contrario)",
+     "answer": "dishonesty",
+     "tr": "Su falta de honradez sorprendió a todos.",
+     "explain": "Dis- + honest + -y."
+    },
+    {
+     "type": "choice",
+     "sentence": "You've ___ me. I never said that.",
+     "options": [
+      "misunderstood",
+      "disunderstood",
+      "ununderstood",
+      "badunderstood"
+     ],
+     "answer": "misunderstood",
+     "tr": "Me has entendido mal. Nunca dije eso.",
+     "explain": "Mis- = mal."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "The ___ is due on the first of the month. (pay)",
+     "answer": "payment",
+     "tr": "El pago vence el día uno.",
+     "explain": "Verbo + -ment."
+    },
+    {
+     "type": "choice",
+     "sentence": "The evidence was ___, so they let him go.",
+     "options": [
+      "unuse",
+      "useless",
+      "misused of",
+      "useful"
+     ],
+     "answer": "useless",
+     "tr": "Las pruebas no servían, así que lo soltaron.",
+     "explain": "-less = sin."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "unlikely",
+       "improbable"
+      ],
+      [
+       "reliable",
+       "fiable"
+      ],
+      [
+       "harmless",
+       "inofensivo"
+      ],
+      [
+       "reluctant",
+       "reacio"
+      ],
+      [
+       "worthless",
+       "sin valor"
+      ]
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa un adjetivo con «-less».",
+     "source": "He has no home.",
+     "answer": "He is homeless.",
+     "tr": "No tiene casa.",
+     "explain": "Home + -less."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Sustituye «not possible» por una palabra.",
+     "source": "It is not possible to prove it.",
+     "answer": "It is impossible to prove it.",
+     "tr": "Es imposible demostrarlo.",
+     "explain": "Ante p: im-."
+    },
+    {
+     "type": "order",
+     "answer": "Her version was highly unlikely.",
+     "tr": "Su versión era muy improbable."
+    },
+    {
+     "type": "listen",
+     "answer": "The disappearance remains unexplained.",
+     "tr": "La desaparición sigue sin explicación."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: The laundrette index",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo en voz alta.",
+   "passage": "Economists have been trying for decades to measure dirty money, which, by its nature, prefers not to be measured. One retired tax inspector in Liverpool claims to have found a shortcut. She counts laundrettes. The more of them a street has, she argues, the less likely it is that anyone is washing clothes. Her method is simple: she compares the takings a shop declares with the water it uses. A real laundrette gets through about sixty litres a wash. The dodgy ones, she says, appear to clean shirts by magic. Admittedly, her sample is small, and one owner turned out to be merely bad at maths. But of the nineteen shops on her list, eleven have since been raided. «People lie,» she says. «Meters don't, having no reason to.»",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Por qué es difícil medir el dinero negro?",
+     "options": [
+      "Porque cambia de moneda",
+      "Porque su razón de ser es no dejar rastro",
+      "Porque hay muy poco",
+      "Porque los economistas no lo intentan"
+     ],
+     "answer": "Porque su razón de ser es no dejar rastro",
+     "explain": "«Prefers not to be measured.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué dos datos compara la inspectora?",
+     "options": [
+      "La luz y el agua",
+      "El número de lavanderías y de vecinos",
+      "Los ingresos declarados y el agua consumida",
+      "El precio del lavado y el alquiler"
+     ],
+     "answer": "Los ingresos declarados y el agua consumida",
+     "explain": "«The takings a shop declares with the water it uses.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué limitación reconoce el texto?",
+     "options": [
+      "Que faltan lavanderías",
+      "Que la muestra es pequeña",
+      "Que los contadores fallan",
+      "Que la inspectora está jubilada"
+     ],
+     "answer": "Que la muestra es pequeña",
+     "explain": "«Admittedly, her sample is small.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué pasó con uno de los dueños?",
+     "options": [
+      "Que simplemente no sabía hacer cuentas",
+      "Que confesó",
+      "Que huyó del país",
+      "Que denunció a la inspectora"
+     ],
+     "answer": "Que simplemente no sabía hacer cuentas",
+     "explain": "«Merely bad at maths.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué da a entender la última frase?",
+     "options": [
+      "Que ella no miente nunca",
+      "Que un contador no tiene motivos para mentir",
+      "Que la gente no paga el agua",
+      "Que los contadores se manipulan"
+     ],
+     "answer": "Que un contador no tiene motivos para mentir",
+     "explain": "«Having no reason to.»"
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "The more laundrettes there are, the ___ clothes get washed. (few)",
+     "answer": "fewer",
+     "tr": "Cuantas más lavanderías hay, menos ropa se lava.",
+     "explain": "The more…, the fewer… con contables."
+    }
+   ]
+  }
+ ]
+}

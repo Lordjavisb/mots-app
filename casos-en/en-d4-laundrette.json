@@ -1,0 +1,891 @@
+{
+ "id": "en-d4-laundrette",
+ "lang": "en",
+ "level": "B2",
+ "district": "soho",
+ "role": "detective",
+ "title": "Service Wash",
+ "premise": "Bubbles is a laundrette in Soho with nine machines, three customers and takings of ninety thousand pounds a month. Its manager, Gloria Finn, was found on Thursday with her hand on machine number seven. The coroner is calling it an electrical fault. Gloria’s sister, who hasn’t spoken to her for six years, is calling it something else.",
+ "premiseEs": "Bubbles es una lavandería del Soho con nueve máquinas, tres clientes y una recaudación de noventa mil libras al mes. A su encargada, Gloria Finn, la encontraron el jueves con la mano sobre la máquina número siete. El juez de instrucción habla de un fallo eléctrico. La hermana de Gloria, que llevaba seis años sin hablarle, habla de otra cosa.",
+ "grammarTags": [
+  "conditional",
+  "deduction",
+  "passive",
+  "participles"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "compose": [
+  "s10",
+  "w"
+ ],
+ "labels": {
+  "kicker": "Quill & Daughter, report for Ruth Finn",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "ruth": {
+   "name": "Ruth Finn",
+   "role": "Hermana de Gloria",
+   "voice": {
+    "rate": 0.98,
+    "pitch": 0.95,
+    "voice": 0
+   }
+  },
+  "terry": {
+   "name": "Terry «Two Sugars» Boyle",
+   "role": "Dueño del gimnasio",
+   "voice": {
+    "rate": 0.9,
+    "pitch": 0.8,
+    "voice": 1
+   }
+  },
+  "eddie": {
+   "name": "Eddie Sparks",
+   "role": "Hijo de Dolly, hace recados",
+   "voice": {
+    "rate": 1.14,
+    "pitch": 1.05,
+    "voice": 1
+   }
+  },
+  "speight": {
+   "name": "Colin Speight",
+   "role": "Lector de contadores",
+   "voice": {
+    "rate": 0.96,
+    "pitch": 1.0,
+    "voice": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Friday, 10.05. Ruth Finn has put a carrier bag on the desk and refuses to let anyone else touch it. Maggie, for once, has made the tea.",
+   "introEs": "Viernes, 10:05. Ruth Finn ha dejado una bolsa de plástico en la mesa y no deja que nadie la toque. Por una vez, el té lo ha hecho Maggie.",
+   "chapter": {
+    "title": "Day 1 · Friday",
+    "text": "Clean shirts, dirty money.",
+    "textEs": "Camisas limpias, dinero sucio."
+   },
+   "lines": [
+    {
+     "who": "ruth",
+     "fr": "We fell out over our mother’s piano. Six years. And then on Tuesday this came through my door."
+    },
+    {
+     "who": "ruth",
+     "fr": "Not a word with it. Just forty little notebooks, all full of numbers."
+    },
+    {
+     "who": "ruth",
+     "fr": "They tell me she put a wet hand on a faulty machine. Gloria! She used to unplug the toaster before she’d butter the toast."
+    },
+    {
+     "who": "ruth",
+     "fr": "She’d hung a sign on that machine herself, back in March: out of order. Why would she touch it?"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What makes Ruth doubt the official version?",
+    "options": [
+     "Gloria knew perfectly well that the machine was dangerous",
+     "Gloria had never worked with electrical machines",
+     "Gloria had been planning to sell the laundrette"
+    ],
+    "answer": "Gloria knew perfectly well that the machine was dangerous",
+    "hint": "¿Quién colgó el cartel?",
+    "explain": "El cartel de «out of order» lo puso Gloria en marzo, y era una mujer que desenchufaba la tostadora. No habría tocado la número siete por descuido.",
+    "onFail": "Ruth desenchufa vuestro hervidor sin darse cuenta. Maggie te mira: «Runs in the family.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Bubbles, Old Compton Street",
+   "kind": "dialogue",
+   "art": "ld-laundrette",
+   "intro": "Nine machines in a row, all of them spotless. The floor is dry. It’s the only laundrette in London that doesn’t smell of soap.",
+   "introEs": "Nueve lavadoras en fila, todas impecables. El suelo está seco. Es la única lavandería de Londres que no huele a jabón.",
+   "lines": [
+    {
+     "who": "terry",
+     "fr": "I know this place. I’ve been bringing my towels here for years. Never had to queue."
+    },
+    {
+     "who": "terry",
+     "fr": "Funny thing, I’ve never seen anybody else’s towels either."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who used to come in?",
+     "answer": "Eddie Sparks, every Monday, with a sports bag. He’d leave with the same bag, only flatter.",
+     "clue": "eddie"
+    },
+    {
+     "ask": "Anyone else?",
+     "answer": "The meter man. Once a month, regular as rent. Grey coat. Very polite.",
+     "clue": "meter-man"
+    },
+    {
+     "ask": "What was Gloria like?",
+     "answer": "Sharp. She counted everything: coins, socks, steps. She once told me I blinked too much.",
+     "clue": "counted"
+    },
+    {
+     "ask": "Who had keys to the back room?",
+     "answer": "Gloria and the meter man. That’s where the fuse box is.",
+     "clue": "fusebox"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la hipótesis.",
+    "sentence": "If anyone had really been washing clothes here, the floor ___ dry.",
+    "answer": "wouldn’t be",
+    "tr": "Si de verdad alguien hubiera estado lavando ropa aquí, el suelo no estaría seco.",
+    "options": [
+     "wouldn’t be",
+     "wouldn’t have been",
+     "won’t be",
+     "hadn’t been"
+    ],
+    "hint": "Causa en el pasado, efecto en el presente.",
+    "explain": "Condicional mixta: if + past perfect, would + infinitivo. El efecto se ve ahora.",
+    "onFail": "Terry pasa un dedo por el suelo y te lo enseña: ni una gota.",
+    "tags": [
+     "conditional"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Forty notebooks. Maggie has been reading them since lunch, with the expression of someone listening to music.",
+   "introEs": "Cuarenta cuadernos. Maggie los lleva leyendo desde la hora de comer, con cara de quien escucha música.",
+   "doc": {
+    "type": "Gloria’s notebook, last page",
+    "text": "Takings declared this month: £91,400.\nAt £6 a wash, that makes 15,233 washes.\nA wash takes sixty litres. We’d have needed 914,000 litres.\nWater used, according to the meter: 11,000.\nEither we’ve learned to wash without water, or somebody is washing something else."
+   },
+   "highlights": [
+    {
+     "text": "We’d have needed 914,000 litres.",
+     "clue": "litres"
+    },
+    {
+     "text": "Water used, according to the meter: 11,000.",
+     "clue": "water"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What had Gloria worked out?",
+    "options": [
+     "That almost all the takings were invented",
+     "That the water company was overcharging her",
+     "That each wash was far too expensive"
+    ],
+    "answer": "That almost all the takings were invented",
+    "hint": "Compara los litros necesarios con los gastados.",
+    "explain": "Con 11.000 litros solo se hacen unas 180 coladas, no 15.000. El resto de los ingresos es dinero de otra parte que sale de allí «limpio».",
+    "onFail": "Maggie cierra el cuaderno con cuidado: «She was cooking nobody’s books. She was correcting them.»",
+    "tags": [
+     "money"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "Dolly’s shop",
+   "kind": "task",
+   "art": "ld-pawnshop",
+   "intro": "Eddie Sparks has his mother’s rings and none of her nerve. Under the counter, a grey greyhound opens one eye.",
+   "introEs": "Eddie Sparks tiene los anillos de su madre y ninguna de sus agallas. Debajo del mostrador, una galga gris abre un ojo.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale quién le daba la bolsa cada lunes.",
+    "tiles": [
+     "Who",
+     "was",
+     "giving",
+     "you",
+     "the",
+     "bag",
+     "every",
+     "Monday",
+     "?",
+     "What",
+     "did"
+    ],
+    "answer": "Who was giving you the bag every Monday?",
+    "reply": {
+     "who": "eddie",
+     "fr": "I never met him, on my life! It’d be waiting in a locker at Charing Cross. I’d drop it off at Gloria’s, she’d put it through the till, and the meter bloke took the paperwork away. I thought he was reading the meter. He never once looked at it."
+    },
+    "wrong": [
+     {
+      "match": "What was giving you the bag every Monday?",
+      "fr": "What? A locker, technically."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "La persona que hace la acción es el sujeto.",
+    "explain": "Who como sujeto: sin auxiliar did. El continuous presenta la entrega como una costumbre que duraba.",
+    "onFail": "Eddie busca con la mirada a su madre. No está. Repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "locker",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "The water company doesn’t employ anyone called Speight. It hasn’t sent anyone to Old Compton Street since 2016: the meters there are read by satellite. Terry has sent a photograph of the wall in the back room.",
+   "introEs": "En la compañía del agua no trabaja ningún Speight. No mandan a nadie a Old Compton Street desde 2016: esos contadores se leen por satélite. Terry ha mandado una foto de la pared de la trastienda.",
+   "chapter": {
+    "title": "Day 2 · Saturday",
+    "text": "Numbers don’t blink.",
+    "textEs": "Los números no parpadean."
+   },
+   "doc": {
+    "type": "Colin Speight, statement to the police",
+    "text": "I called at Bubbles on Tuesday morning, as I do every month. I read the meter, which stood at 0481, and I wished Miss Finn a good day. I wasn’t in Soho again that week. I was deeply sorry to hear of the accident."
+   },
+   "doc2": {
+    "type": "The wall beside the meter, in Gloria’s chalk, 9 am and 9 pm",
+    "text": "Tue: 0472, 0474\nWed: 0476, 0481\nThu: —"
+   },
+   "highlights": [
+    {
+     "text": "Wed: 0476, 0481",
+     "clue": "reading"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase de Speight desmienten los números de Gloria?",
+    "answer": "I wasn’t in Soho again that week.",
+    "hint": "¿Cuándo llegó el contador a 0481?",
+    "explain": "El martes el contador iba por 0474. La cifra que dio Speight, 0481, solo pudo verse el miércoles por la noche: estuvo allí la noche en que murió Gloria.",
+    "onFail": "Maggie pone un dedo en 0481 y otro en «Wed»: «He read the right number on the wrong day.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "speight-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Lyons Corner Café",
+   "kind": "dialogue",
+   "art": "ld-cafe",
+   "intro": "Colin Speight folds his napkin into a perfect square. You’d forget his face while you were looking at it.",
+   "introEs": "Colin Speight dobla la servilleta en un cuadrado perfecto. Es de esas caras que se olvidan mientras las miras.",
+   "lines": [
+    {
+     "who": "speight",
+     "fr": "A meter reader sees a great deal of dust and very little else."
+    },
+    {
+     "who": "speight",
+     "fr": "Miss Finn was conscientious. Perhaps a shade too conscientious."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Which company do you work for?",
+     "answer": "I’m self-employed. One is passed from client to client, rather like a cold.",
+     "clue": "self"
+    },
+    {
+     "ask": "Did you know she was keeping notebooks?",
+     "answer": "I’m told she’d posted them somewhere. A great pity. They would have been so much safer with me.",
+     "clue": "posted"
+    },
+    {
+     "ask": "What happened to machine seven?",
+     "answer": "I understand that it had been rewired. By an amateur, no doubt.",
+     "clue": "rewired"
+    },
+    {
+     "ask": "Who are you afraid of?",
+     "answer": "Afraid? My dear, I’m insured. It’s my employer who dislikes surprises.",
+     "clue": "employer"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "choice",
+    "prompt": "Which detail should Speight not have known?",
+    "options": [
+     "That the machine had been rewired",
+     "That Gloria was conscientious",
+     "That laundrettes are dusty"
+    ],
+    "answer": "That the machine had been rewired",
+    "hint": "El juez habla de una avería, sin más.",
+    "explain": "La versión oficial es «an electrical fault». Que alguien había cambiado el cableado solo podía saberlo quien lo hizo o quien lo mandó hacer.",
+    "onFail": "Maggie, ya en la calle: «Rewired. Nobody’s used that word but him.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 1.15 am",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "Terry doesn’t trust telephones, so he shouts at them.",
+   "introEs": "Terry no se fía de los teléfonos, así que les grita.",
+   "voicemail": {
+    "who": "terry",
+    "time": "Saturday, 1.02 am",
+    "fr": "It’s Terry. I got one of my lads to have a look at that machine; he used to be an electrician before he was a heavyweight. He says it’s beautiful work. The wires had been swapped so that the drum went live, but only when the light in the back room was switched on. So she’s standing there in the dark, somebody turns the light on for her, very kindly, and that’s that. And the sign, the out of order sign? It had been moved. It was hanging on number eight.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "The machine only became dangerous when somebody turned on the light in the ___ room.",
+    "answer": "back",
+    "tr": "La máquina solo era peligrosa cuando alguien encendía la luz de la trastienda.",
+    "hint": "Donde está el cuadro eléctrico.",
+    "explain": "Back room: la trastienda. Solo Gloria y Speight tenían la llave. Y el cartel estaba en la número ocho: a oscuras, Gloria se fio de él.",
+    "onFail": "Lo pones otra vez con el teléfono lejos de la oreja.",
+    "tags": [
+     "listening"
+    ],
+    "clue": "switch",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The blackboard has been washed. By hand, says Maggie, with water.",
+   "introEs": "Han lavado la pizarra. A mano, dice Maggie, y con agua.",
+   "chapter": {
+    "title": "Day 3 · Sunday",
+    "text": "What the meter saw.",
+    "textEs": "Lo que vio el contador."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "What was Bubbles really for?",
+      "options": [
+       "Hiding stolen clothes",
+       "Avoiding the water bill",
+       "Turning cash into declared income"
+      ],
+      "answer": "Turning cash into declared income"
+     },
+     {
+      "label": "Who swapped the wires?",
+      "options": [
+       "Eddie Sparks",
+       "Terry Boyle",
+       "Colin Speight"
+      ],
+      "answer": "Colin Speight"
+     },
+     {
+      "label": "Why did Gloria touch machine seven?",
+      "options": [
+       "The warning sign had been moved to number eight",
+       "She wanted to hurt herself",
+       "She had repaired it herself that morning"
+      ],
+      "answer": "The warning sign had been moved to number eight"
+     },
+     {
+      "label": "What was the killer looking for?",
+      "options": [
+       "Forty notebooks",
+       "A sports bag",
+       "A locker key"
+      ],
+      "answer": "Forty notebooks"
+     }
+    ],
+    "hint": "Tenía llave de la trastienda, sabía lo del cableado y se equivocó de día.",
+    "explain": "Gloria llevaba una contabilidad paralela, la verdadera. Speight cambió los cables y el cartel, encendió la luz y buscó los cuadernos: ella los había mandado el lunes por correo.",
+    "onFail": "Maggie corrige con la esquina de un paño húmedo.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«He’ll say he copied the number down wrong,» says Maggie. «So close the door on him.»",
+   "introEs": "«He’ll say he copied the number down wrong», dice Maggie. «So close the door on him.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Speight was in the laundrette on Wednesday night, in the one room from which the machine could be made to kill.",
+    "answer": [
+     "reading",
+     "fusebox"
+    ],
+    "options": [
+     "reading",
+     "fusebox",
+     "self",
+     "eddie",
+     "litres",
+     "employer",
+     "counted"
+    ],
+    "hint": "Una pista lo sitúa en la noche; la otra, en la habitación.",
+    "explain": "La lectura 0481 solo existió el miércoles por la noche; de la trastienda solo tenían llave Gloria y él. Lo demás explica el negocio, no el crimen.",
+    "onFail": "Maggie aparta los litros: «Lovely sum. Doesn’t put him in the room.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "Charing Cross station",
+   "kind": "dialogue",
+   "art": "ld-station",
+   "intro": "Locker 212. Speight has his back to you and his gloves on. He doesn’t turn round.",
+   "introEs": "Consigna 212. Speight está de espaldas y con los guantes puestos. No se da la vuelta.",
+   "lines": [
+    {
+     "who": "speight",
+     "fr": "You’ve been reading my meter, I gather."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale cómo pudo leer el martes una cifra del miércoles.",
+    "tiles": [
+     "How",
+     "could",
+     "you",
+     "read",
+     "Wednesday’s",
+     "number",
+     "on",
+     "Tuesday",
+     "?",
+     "Why",
+     "did"
+    ],
+    "answer": "How could you read Wednesday’s number on Tuesday?",
+    "reply": {
+     "who": "speight",
+     "fr": "...Well, well. Undone by a woman who counted. I’d been so careful: the wires, the sign, the light. And then a policeman asks me a dull question and I give him a truthful answer, out of sheer habit. I’ve read four hundred meters for the Landlord, and that’s the only one I ever actually looked at."
+    },
+    "wrong": [
+     {
+      "match": "Why could you read Wednesday’s number on Tuesday?",
+      "fr": "I have excellent eyesight."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Lo imposible se pregunta con «How could you…».",
+    "explain": "«How could you…?» expone la contradicción entera y no deja más salida que confesar o callar.",
+    "onFail": "Speight cierra la consigna sin hacer ruido. Repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 10 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report. Ruth has asked for it to be written «in proper sentences».",
+   "introEs": "El informe. Ruth ha pedido que esté escrito «in proper sentences».",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "Having discovered that the takings bore no relation to the water used, Gloria Finn began to keep accounts of her own. She is believed to have posted them two days before her death. The man who came looking for them gave the police a figure which he could only have seen that night.",
+    "tiles": [
+     "Having discovered that the takings bore no relation to the water used,",
+     "Gloria Finn began to keep accounts of her own.",
+     "She is believed to have posted them",
+     "two days before her death.",
+     "The man who came looking for them gave the police a figure",
+     "which he could only have seen that night."
+    ],
+    "kicker": "Redacción",
+    "hint": "Primero lo que descubrió; después lo que hizo; al final, quien vino a buscarlo.",
+    "explain": "Having discovered (participio), is believed to have posted (pasiva de opinión), could only have seen (deducción): registro formal, sin acusar aún.",
+    "onFail": "Maggie lee en voz alta y marca las comas con el dedo.",
+    "tags": [
+     "participles",
+     "passive"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Now without the good manners.",
+   "introEs": "Ahora, sin buenos modales.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica al fiscal cómo murió Gloria, quién lo hizo y qué escondía la lavandería.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Speight",
+       "Colin"
+      ]
+     },
+     {
+      "es": "cómo lo hizo",
+      "any": [
+       "wire",
+       "rewired",
+       "light",
+       "switch",
+       "sign"
+      ]
+     },
+     {
+      "es": "qué descubrió Gloria",
+      "any": [
+       "notebook",
+       "water",
+       "accounts",
+       "takings",
+       "litres"
+      ]
+     },
+     {
+      "es": "para qué servía la lavandería",
+      "any": [
+       "launder",
+       "dirty money",
+       "cash",
+       "money"
+      ]
+     }
+    ],
+    "answer": "Bubbles was used to launder cash, and Gloria had proved it by comparing the takings with the water. Speight rewired the machine and moved the sign because he needed to stop her and find her notebooks.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "The prosecutor and Ruth will read it. Decide what goes in.",
+   "introEs": "Lo leerán la fiscalía y Ruth. Decide qué entra.",
+   "headline": {
+    "answer": "She counted the water and it gave him away",
+    "tiles": [
+     "She",
+     "counted",
+     "the",
+     "water",
+     "and",
+     "it",
+     "gave",
+     "him",
+     "away"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The figure Speight gave the police was not reached until Wednesday night.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "The machine had been rewired and the warning sign moved.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Gloria and her sister hadn’t spoken for six years.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Eddie Sparks knew that Gloria was going to be killed.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "The takings would have required eighty times more water than was used.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "eddie": {
+   "fr": "Eddie Sparks brought a sports bag every Monday.",
+   "es": "Eddie Sparks llevaba una bolsa de deporte cada lunes."
+  },
+  "counted": {
+   "fr": "Gloria counted everything.",
+   "es": "Gloria lo contaba todo."
+  },
+  "fusebox": {
+   "fr": "Only Gloria and the meter man had keys to the back room.",
+   "es": "Solo Gloria y el del contador tenían llave de la trastienda."
+  },
+  "litres": {
+   "fr": "The takings would have needed 914,000 litres.",
+   "es": "Para esos ingresos habrían hecho falta 914.000 litros."
+  },
+  "water": {
+   "fr": "Only 11,000 litres were used.",
+   "es": "Solo se gastaron 11.000 litros."
+  },
+  "locker": {
+   "fr": "The cash was left in a locker at Charing Cross.",
+   "es": "El dinero se dejaba en una consigna de Charing Cross."
+  },
+  "reading": {
+   "fr": "The meter reached 0481 on Wednesday night.",
+   "es": "El contador llegó a 0481 el miércoles por la noche."
+  },
+  "self": {
+   "fr": "Speight works for himself, or says he does.",
+   "es": "Speight trabaja por su cuenta, o eso dice."
+  },
+  "posted": {
+   "fr": "Speight knew the notebooks had been posted.",
+   "es": "Speight sabía que los cuadernos se habían enviado por correo."
+  },
+  "rewired": {
+   "fr": "Speight knew that the machine had been rewired.",
+   "es": "Speight sabía que habían cambiado los cables de la máquina."
+  },
+  "employer": {
+   "fr": "His employer dislikes surprises.",
+   "es": "A su jefe no le gustan las sorpresas."
+  },
+  "switch": {
+   "fr": "The light in the back room made the machine live.",
+   "es": "La luz de la trastienda daba corriente a la máquina."
+  },
+  "confession": {
+   "fr": "Speight read four hundred meters for the Landlord.",
+   "es": "Speight leyó cuatrocientos contadores para the Landlord."
+  },
+  "meter-man": {
+   "fr": "A «meter man» in a grey coat came once a month.",
+   "es": "Un «lector de contadores» de abrigo gris venía una vez al mes."
+  },
+  "speight-lies": {
+   "fr": "Speight was in Soho on Wednesday night.",
+   "es": "Speight estuvo en el Soho el miércoles por la noche."
+  }
+ },
+ "ending": {
+  "base": "En la consigna 212 no hay dinero, sino una lista: treinta y ocho lavanderías, once salones de uñas, un tiovivo y un yate. Junto al yate, un nombre: Anton Rezhnov. Maggie se sirve un whisky, lo mira y lo tira por el fregadero. «Right. Now we’re going to need better shoes.»",
+  "discreet": "Ruth pide que le devolváis los cuadernos cuando acabe el juicio. Va a comprar un piano.",
+  "indiscreet": "El abogado de Speight usa los seis años de silencio para llamar interesada a Ruth. Ella no vuelve a pisar la sala.",
+  "rumour": "Dolly Sparks viene a veros en persona, con la galga. No levanta la voz. La disculpa a su hijo sale al día siguiente, y con foto.",
+  "ifClue": {
+   "posted": "Nadie había contado a Speight lo del correo. Alguien en la comisaría le está pasando información al Landlord."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "the takings",
+    "la recaudación"
+   ],
+   [
+    "a laundrette",
+    "una lavandería (autoservicio)"
+   ],
+   [
+    "out of order",
+    "averiado"
+   ],
+   [
+    "to fall out",
+    "enemistarse"
+   ],
+   [
+    "faulty",
+    "defectuoso"
+   ],
+   [
+    "to unplug",
+    "desenchufar"
+   ],
+   [
+    "the till",
+    "la caja"
+   ],
+   [
+    "a meter",
+    "un contador"
+   ],
+   [
+    "a locker",
+    "una consigna, una taquilla"
+   ],
+   [
+    "to rewire",
+    "cambiar el cableado"
+   ],
+   [
+    "to swap",
+    "intercambiar"
+   ],
+   [
+    "the fuse box",
+    "el cuadro eléctrico"
+   ],
+   [
+    "conscientious",
+    "concienzudo"
+   ],
+   [
+    "to post",
+    "enviar por correo"
+   ],
+   [
+    "an income",
+    "unos ingresos"
+   ],
+   [
+    "to give away",
+    "delatar"
+   ]
+  ],
+  "unlocks": [
+   "en-d5-confession"
+  ]
+ },
+ "glossary": [
+  [
+   "hung",
+   "colgado",
+   "hang"
+  ],
+  [
+   "overcharging",
+   "cobrando de más",
+   "overcharge"
+  ],
+  [
+   "blinked",
+   "parpadeaba",
+   "blink"
+  ],
+  [
+   "spotless",
+   "impecable"
+  ],
+  [
+   "bore no relation",
+   "no guardaban relación",
+   "bear"
+  ],
+  [
+   "undone",
+   "perdido, derrotado",
+   "undo"
+  ],
+  [
+   "sheer habit",
+   "pura costumbre"
+  ],
+  [
+   "drum",
+   "tambor"
+  ],
+  [
+   "went live",
+   "se electrificaba",
+   "go live"
+  ],
+  [
+   "stood at",
+   "marcaba",
+   "stand"
+  ],
+  [
+   "prosecutor",
+   "fiscal"
+  ],
+  [
+   "coroner",
+   "juez de instrucción"
+  ],
+  [
+   "nerve",
+   "agallas"
+  ],
+  [
+   "a shade",
+   "un poquito"
+  ]
+ ]
+}

@@ -1,0 +1,897 @@
+{
+ "id": "en-b1-smallprint",
+ "lang": "en",
+ "level": "B1",
+ "district": "battersea",
+ "role": "detective",
+ "title": "Small Print",
+ "premise": "Nigel Pratt, the accountant with the big pen, has had enough. On Friday he rang Maggie: he would tell the police who owned Magpie Holdings, on Monday at nine. On Sunday morning he was found dead in his flat at the old power station, with the door locked from the inside and a signed letter on the table. The police are calling it suicide.",
+ "premiseEs": "Nigel Pratt, el contable de la pluma grande, no aguanta más. El viernes llamó a Maggie: el lunes a las nueve contaría a la policía quién era el dueño de Magpie Holdings. El domingo por la mañana lo encontraron muerto en su piso de la antigua central eléctrica, con la puerta cerrada por dentro y una carta firmada en la mesa. La policía habla de suicidio.",
+ "grammarTags": [
+  "deduction",
+  "reported-speech",
+  "conditional-past"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "compose": [
+  "s10",
+  "w"
+ ],
+ "labels": {
+  "kicker": "Quill & Daughter, report for the police",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "pratt": {
+   "name": "Nigel «Small Print» Pratt",
+   "role": "Contable",
+   "voice": {
+    "rate": 1.02,
+    "pitch": 1.08,
+    "voice": 1
+   }
+  },
+  "sunil": {
+   "name": "Sunil Rao",
+   "role": "Conserje del edificio",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.95,
+    "voice": 1
+   }
+  },
+  "celia": {
+   "name": "Celia Pratt",
+   "role": "Exmujer de Nigel",
+   "voice": {
+    "rate": 0.95,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "drake": {
+   "name": "Fiona Drake",
+   "role": "Agente inmobiliaria",
+   "voice": {
+    "rate": 1.08,
+    "pitch": 1.05,
+    "voice": 0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Sunday, noon. The betting shop is closed and it’s too quiet. Maggie plays the message again.",
+   "introEs": "Domingo, mediodía. La casa de apuestas está cerrada y hay demasiado silencio. Maggie vuelve a poner el mensaje.",
+   "chapter": {
+    "title": "Day 1 · Sunday",
+    "text": "A man who had changed his mind.",
+    "textEs": "Un hombre que había cambiado de idea."
+   },
+   "voicemail": {
+    "who": "pratt",
+    "time": "Friday, 6.20 pm",
+    "fr": "Miss Quill, it’s Nigel Pratt. I can’t sleep. That man in the canal couldn’t read, and I could, and I never told him. I’ve decided to talk. Monday, nine o’clock. I’ve booked a table for lunch afterwards, for two, to celebrate. If anything happens to me, look at the signature. I always tell people to look at the signature.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "choice",
+    "prompt": "What suggests that Pratt didn’t want to die?",
+    "options": [
+     "He had made plans for Monday lunch",
+     "He couldn’t sleep at night",
+     "He had never signed anything"
+    ],
+    "answer": "He had made plans for Monday lunch",
+    "hint": "¿Qué ha reservado?",
+    "explain": "Quien piensa matarse el sábado no reserva mesa para el lunes. Y deja un aviso: «look at the signature».",
+    "onFail": "Maggie lo pone por tercera vez: «Lunch. For two. To celebrate.»",
+    "tags": [
+     "listening",
+     "deduction"
+    ],
+    "clue": "lunch",
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Pratt’s flat, Battersea",
+   "kind": "dialogue",
+   "art": "ld-riverside-flat",
+   "intro": "Eleventh floor. The four white chimneys look as if you could touch them. One armchair, one glass, one letter.",
+   "introEs": "Undécimo piso. Las cuatro chimeneas blancas parecen al alcance de la mano. Un sillón, un vaso, una carta.",
+   "lines": [
+    {
+     "who": "sunil",
+     "fr": "I found him. I had to break the door. It was locked, and the key was on the inside table."
+    },
+    {
+     "who": "sunil",
+     "fr": "Pills and whisky, the police said. But Mr Pratt didn’t drink. He used to give me the bottles his clients sent him."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who has a key to this flat?",
+     "answer": "Mr Pratt had the only one. These locks are special. You can’t copy them in a normal shop.",
+     "clue": "only-key"
+    },
+    {
+     "ask": "Did anybody visit him on Saturday?",
+     "answer": "I didn’t see anyone. But the cameras stopped working at eight. The agency switched them off for repairs.",
+     "clue": "cameras"
+    },
+    {
+     "ask": "Which agency?",
+     "answer": "Drake and Co. They manage the whole building.",
+     "clue": "drake-manages"
+    },
+    {
+     "ask": "Which hand did he write with?",
+     "answer": "The left. He used to get ink all over his sleeve when he signed for parcels. He hated signing.",
+     "clue": "left"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la deducción.",
+    "sentence": "If he had the only key, he ___ have locked the door himself.",
+    "answer": "must",
+    "tr": "Si tenía la única llave, debió de cerrar él mismo.",
+    "options": [
+     "must",
+     "can’t",
+     "shouldn’t",
+     "needn’t"
+    ],
+    "hint": "Es la conclusión lógica, si el dato es cierto.",
+    "explain": "Must have + participio: deducción firme. Pero solo vale si de verdad no había otra llave.",
+    "onFail": "Sunil asiente: «He must have locked it.» Maggie no asiente.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Pratt’s flat, Battersea",
+   "kind": "document",
+   "art": "ld-riverside-flat",
+   "intro": "The letter is typed. The signature at the bottom is large, blue and beautiful.",
+   "introEs": "La carta está escrita a máquina. La firma del final es grande, azul y preciosa.",
+   "doc": {
+    "type": "The letter",
+    "text": "I am sorry for everything. I alone created Magpie Holdings and I alone am its owner. Nobody else knew. I cannot live with what I did to Mr Fry. The properties should be sold at the earliest opportunity. Please do not look for anyone else.\nNigel Pratt"
+   },
+   "highlights": [
+    {
+     "text": "Nobody else knew.",
+     "clue": "nobody"
+    },
+    {
+     "text": "The properties should be sold at the earliest opportunity.",
+     "clue": "opportunity"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase no escribiría un hombre desesperado, sino alguien que vende casas?",
+    "answer": "The properties should be sold at the earliest opportunity.",
+    "hint": "¿A quién le interesa vender cuanto antes?",
+    "explain": "«At the earliest opportunity» es lenguaje comercial. A un suicida no le preocupa el calendario de ventas; a una agente inmobiliaria, sí.",
+    "onFail": "Maggie lo lee con voz de anuncio: «At the earliest opportunity! Sea views!».",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "A café in Clapham",
+   "kind": "task",
+   "art": "ld-cafe",
+   "intro": "Celia Pratt was married to Nigel for sixteen years. She takes four sugars and no nonsense.",
+   "introEs": "Celia Pratt estuvo casada con Nigel dieciséis años. Toma cuatro terrones de azúcar y ninguna tontería.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale por qué Nigel no firmaba nunca con su pluma.",
+    "tiles": [
+     "Why",
+     "did",
+     "he",
+     "never",
+     "sign",
+     "with",
+     "his",
+     "own",
+     "pen",
+     "?",
+     "How",
+     "does"
+    ],
+    "answer": "Why did he never sign with his own pen?",
+    "reply": {
+     "who": "celia",
+     "fr": "Because it was empty! It had been empty since 1999. He said that if you carry a big pen, nobody asks you to sign. In sixteen years I saw him sign two things: our marriage and our divorce. And both times it looked like a spider had died on the paper."
+    },
+    "wrong": [
+     {
+      "match": "How did he never sign with his own pen?",
+      "fr": "How? With great discipline."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Buscas el motivo de una costumbre en pasado.",
+    "explain": "Why did he never + infinitivo. Never ya niega: no hace falta didn’t.",
+    "onFail": "Celia remueve el café. Repites la pregunta y suelta una carcajada.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "empty-pen",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Maggie puts two signatures side by side. One comes from the divorce papers.",
+   "introEs": "Maggie pone dos firmas una al lado de la otra. Una viene de los papeles del divorcio.",
+   "chapter": {
+    "title": "Day 2 · Monday",
+    "text": "Look at the signature.",
+    "textEs": "Mira la firma."
+   },
+   "doc": {
+    "type": "Handwriting expert, first impressions",
+    "text": "Signature A (divorce, 2009): small, black, written with the left hand. The ink is smudged.\nSignature B (letter, Saturday): large, blue, written with the right hand. No smudges.\nThe two signatures were not written by the same person."
+   },
+   "highlights": [
+    {
+     "text": "written with the right hand. No smudges.",
+     "clue": "right"
+    },
+    {
+     "text": "The two signatures were not written by the same person.",
+     "clue": "forged"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What does the expert’s note prove?",
+    "options": [
+     "Somebody else signed the letter",
+     "Pratt had changed his signature since 2009",
+     "Pratt wrote the letter with his left hand"
+    ],
+    "answer": "Somebody else signed the letter",
+    "hint": "¿Con qué mano firmaba Pratt?",
+    "explain": "Pratt era zurdo y emborronaba la tinta. La carta la firmó un diestro, sin un borrón: no fue él.",
+    "onFail": "Maggie firma con la izquierda y arrastra la manga por la tinta: «Smudge. See?»",
+    "tags": [
+     "passive"
+    ],
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Drake & Co",
+   "kind": "dialogue",
+   "art": "ld-estate-agency",
+   "intro": "The white flowers have been changed. Fiona Drake hasn’t. She signs a contract while she talks to you, with her right hand, in blue.",
+   "introEs": "Han cambiado las flores blancas. Fiona Drake sigue igual. Firma un contrato mientras habla contigo, con la mano derecha y en azul.",
+   "lines": [
+    {
+     "who": "drake",
+     "fr": "Poor Nigel. He’d been so nervous lately. I told him to take a holiday."
+    },
+    {
+     "who": "drake",
+     "fr": "You do have bad luck, don’t you? Everybody you talk to seems to die."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Where were you on Saturday evening?",
+     "answer": "At the opera, until eleven. I’ve kept the ticket. I keep everything.",
+     "clue": "opera"
+    },
+    {
+     "ask": "Why were the cameras switched off?",
+     "answer": "Repairs. It’s in the contract. Everything is in the contract.",
+     "clue": "repairs"
+    },
+    {
+     "ask": "What happens to the 113 properties now?",
+     "answer": "If the owner is dead, they’ll be sold, I suppose. At the earliest opportunity.",
+     "clue": "same-words"
+    },
+    {
+     "ask": "How did you know the door was locked?",
+     "answer": "I... The police must have told me. Or you did.",
+     "clue": "slip"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "gap",
+    "prompt": "Pásalo a estilo indirecto.",
+    "sentence": "She told us she ___ at the opera until eleven.",
+    "answer": "had been",
+    "tr": "Nos dijo que había estado en la ópera hasta las once.",
+    "options": [
+     "had been",
+     "has been",
+     "is",
+     "would been"
+    ],
+    "hint": "«I was at the opera»: el verbo retrocede.",
+    "explain": "Was → had been. Y además ha usado, palabra por palabra, una frase de la carta: at the earliest opportunity.",
+    "onFail": "Maggie te lo susurra: «She said she had been at the opera. She said a lot of things.»",
+    "tags": [
+     "reported-speech"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Nora Abbott has brought something in a small paper bag: the pages of her father’s machine.",
+   "introEs": "Nora Abbott ha traído algo en una bolsita de papel: las hojas de la máquina de su padre.",
+   "doc": {
+    "type": "Cutting machine, Wednesday",
+    "text": "Keys 1 to 40: Larkin House, master\nKey 41: Battersea, tower 2, flat 11C\nOrdered by: F.D.\nNote: she says she has lost hers. Ask for proof!"
+   },
+   "highlights": [
+    {
+     "text": "Key 41: Battersea, tower 2, flat 11C",
+     "clue": "key41"
+    },
+    {
+     "text": "Ordered by: F.D.",
+     "clue": "fd"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What was the forty-first key for?",
+    "options": [
+     "Nigel Pratt’s flat",
+     "Larkin House",
+     "Fiona Drake’s office"
+    ],
+    "answer": "Nigel Pratt’s flat",
+    "hint": "Tower 2, flat 11C, undécimo piso.",
+    "explain": "La llave 41 abría el piso de Pratt. Sunil creía que solo había una; Len Abbott cortó otra, y la encargó F. D.",
+    "onFail": "Maggie saca el primer posavasos y te lo pone delante: «Count the keys, not the doors.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Four questions. Maggie has bought new chalk for the occasion.",
+   "introEs": "Cuatro preguntas. Maggie ha comprado tiza nueva para la ocasión.",
+   "chapter": {
+    "title": "Day 3 · Tuesday",
+    "text": "The forty-first key.",
+    "textEs": "La llave cuarenta y uno."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "Who signed the letter?",
+      "options": [
+       "Nigel Pratt",
+       "Fiona Drake",
+       "Celia Pratt"
+      ],
+      "answer": "Fiona Drake"
+     },
+     {
+      "label": "How was the door locked?",
+      "options": [
+       "From the inside, by Pratt",
+       "With a second key",
+       "By the police"
+      ],
+      "answer": "With a second key"
+     },
+     {
+      "label": "Why weren’t there any pictures?",
+      "options": [
+       "Sunil had fallen asleep",
+       "The building had no cameras",
+       "Her agency had switched the cameras off"
+      ],
+      "answer": "Her agency had switched the cameras off"
+     },
+     {
+      "label": "Why did Pratt have to die before Monday?",
+      "options": [
+       "He was going to say who owned Magpie Holdings",
+       "He had forgotten to pay his rent",
+       "He wanted to marry Celia again"
+      ],
+      "answer": "He was going to say who owned Magpie Holdings"
+     }
+    ],
+    "hint": "Una mano derecha, una llave y un contrato de mantenimiento.",
+    "explain": "Drake encargó la llave 41 semanas antes, apagó las cámaras y firmó con la derecha una carta que acababa con la investigación… y ponía en venta 113 inmuebles.",
+    "onFail": "Maggie subraya «second key» hasta romper la tiza.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«No opera ticket opens a door,» says Maggie.",
+   "introEs": "«No opera ticket opens a door», dice Maggie.",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Fiona Drake could enter the flat and lock it again from outside.",
+    "answer": [
+     "key41",
+     "fd"
+    ],
+    "options": [
+     "key41",
+     "fd",
+     "opera",
+     "lunch",
+     "nobody",
+     "empty-pen"
+    ],
+    "hint": "Las dos están en el mismo papel.",
+    "explain": "La llave 41 abre el 11C y la encargó F. D. La firma prueba que la carta es falsa; solo la llave explica la puerta cerrada.",
+    "onFail": "Maggie aparta la entrada de la ópera: «That’s her story. I want ours.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "Battersea, by the river",
+   "kind": "dialogue",
+   "art": "ld-riverside",
+   "intro": "The river is high. Fiona Drake is waiting for a boat, with one small suitcase and very good shoes.",
+   "introEs": "El río baja crecido. Fiona Drake espera un barco con una maleta pequeña y muy buenos zapatos.",
+   "lines": [
+    {
+     "who": "drake",
+     "fr": "You’ve come to say goodbye. How sweet."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale qué hizo con la llave cuarenta y uno.",
+    "tiles": [
+     "What",
+     "did",
+     "you",
+     "do",
+     "with",
+     "the",
+     "forty-first",
+     "key",
+     "?",
+     "Where",
+     "make"
+    ],
+    "answer": "What did you do with the forty-first key?",
+    "reply": {
+     "who": "drake",
+     "fr": "...It’s in the river, about six metres from your left foot. You’re quite good. But you think I’m the top of the ladder, and I’m only somebody who holds it. I’ve never seen him. I’ve heard his voice, twice. He calls himself the Landlord, and he always, always gets his rent."
+    },
+    "wrong": [
+     {
+      "match": "Where did you do with the forty-first key?",
+      "fr": "I beg your pardon?"
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "What… do with. Das por hecho que la tenía.",
+    "explain": "La pregunta supone que la llave existía y que la tuvo ella. Drake podría negarlo; prefiere presumir.",
+    "onFail": "Drake mira la hora. Le repites la pregunta y sonríe sin los ojos.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "landlord",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 9 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report. Four dead people in it, counting Ivy.",
+   "introEs": "El informe. Hay cuatro muertos en él, contando a Ivy.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "If Nigel Pratt had lived until Monday, he would have named the owner of Magpie Holdings. The letter which was found on his table had been signed by somebody else. The door had been locked with a key that nobody was supposed to know about.",
+    "tiles": [
+     "If Nigel Pratt had lived until Monday,",
+     "he would have named the owner of Magpie Holdings.",
+     "The letter which was found on his table",
+     "had been signed by somebody else.",
+     "The door had been locked",
+     "with a key that nobody was supposed to know about."
+    ],
+    "kicker": "Redacción",
+    "hint": "Empieza por lo que no llegó a ocurrir.",
+    "explain": "Tercera condicional para abrir; pasivas en past perfect (had been signed, had been locked) para los hechos de la noche.",
+    "onFail": "Maggie señala el lunes en el calendario: «Start with what he never got to do.»",
+    "tags": [
+     "conditional-past",
+     "passive"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Maggie has taken the chalk away. It’s just you and the page.",
+   "introEs": "Maggie se ha llevado la tiza. Solo quedáis la página y tú.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica cómo sabemos que no fue un suicidio y quién lo hizo.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Drake",
+       "Fiona"
+      ]
+     },
+     {
+      "es": "qué falla en la carta",
+      "any": [
+       "signature",
+       "signed",
+       "right hand",
+       "left",
+       "letter"
+      ]
+     },
+     {
+      "es": "cómo cerró la puerta",
+      "any": [
+       "key",
+       "lock"
+      ]
+     },
+     {
+      "es": "por qué",
+      "any": [
+       "talk",
+       "Monday",
+       "owner",
+       "police",
+       "Magpie"
+      ]
+     }
+    ],
+    "answer": "It wasn’t suicide: Pratt was left-handed, and the letter was signed with the right hand. Fiona Drake had a second key, and she killed him because he was going to talk to the police.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "Celia and the police will read it. Decide what goes in.",
+   "introEs": "Lo leerán Celia y la policía. Decide qué entra.",
+   "headline": {
+    "answer": "The dead man never signed that letter",
+    "tiles": [
+     "The",
+     "dead",
+     "man",
+     "never",
+     "signed",
+     "that",
+     "letter"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The letter was signed by a right-handed person. Nigel Pratt was left-handed.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "Len Abbott cut a second key to the flat, ordered by F. D.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Nigel Pratt had known for years that Desmond Fry couldn’t read.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Celia Pratt visited her ex-husband on Saturday night.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Fiona Drake says she takes orders from a man called the Landlord.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "lunch": {
+   "fr": "Pratt had booked lunch for Monday.",
+   "es": "Pratt había reservado mesa para el lunes."
+  },
+  "cameras": {
+   "fr": "The cameras were switched off at eight.",
+   "es": "Las cámaras se apagaron a las ocho."
+  },
+  "left": {
+   "fr": "Pratt was left-handed.",
+   "es": "Pratt era zurdo."
+  },
+  "nobody": {
+   "fr": "The letter says nobody else knew.",
+   "es": "La carta dice que nadie más lo sabía."
+  },
+  "opportunity": {
+   "fr": "The letter says the properties should be sold quickly.",
+   "es": "La carta dice que hay que vender los inmuebles cuanto antes."
+  },
+  "right": {
+   "fr": "The letter was signed with the right hand.",
+   "es": "La carta se firmó con la mano derecha."
+  },
+  "forged": {
+   "fr": "The signature isn’t Pratt’s.",
+   "es": "La firma no es de Pratt."
+  },
+  "opera": {
+   "fr": "Drake says she was at the opera.",
+   "es": "Drake dice que estaba en la ópera."
+  },
+  "repairs": {
+   "fr": "Drake’s agency ordered the repairs.",
+   "es": "La agencia de Drake encargó la reparación."
+  },
+  "slip": {
+   "fr": "Drake knew the door was locked.",
+   "es": "Drake sabía que la puerta estaba cerrada con llave."
+  },
+  "key41": {
+   "fr": "Key 41 opens Pratt’s flat.",
+   "es": "La llave 41 abre el piso de Pratt."
+  },
+  "fd": {
+   "fr": "Key 41 was ordered by F. D.",
+   "es": "La llave 41 la encargó F. D."
+  },
+  "landlord": {
+   "fr": "Drake works for somebody called the Landlord.",
+   "es": "Drake trabaja para alguien a quien llaman the Landlord."
+  },
+  "only-key": {
+   "fr": "Sunil thinks there was only one key.",
+   "es": "Sunil cree que solo había una llave."
+  },
+  "drake-manages": {
+   "fr": "Drake & Co manages the building.",
+   "es": "Drake & Co administra el edificio."
+  },
+  "empty-pen": {
+   "fr": "Pratt’s pen had been empty since 1999.",
+   "es": "La pluma de Pratt llevaba vacía desde 1999."
+  },
+  "same-words": {
+   "fr": "Drake used the same words as the letter.",
+   "es": "Drake usó las mismas palabras que la carta."
+  }
+ },
+ "ending": {
+  "base": "El barco llega con dos policías a bordo. Fiona Drake les corrige el nudo de la corbata y no dice una palabra más. Los 113 inmuebles quedan bloqueados; el dueño, sin nombre. En el restaurante, el lunes a la una, Maggie y tú ocupáis la mesa que había reservado Nigel Pratt. Paga ella. Es la primera vez.",
+  "discreet": "Celia te pregunta si Nigel hizo algo bueno al final. Le dices que sí. No le cuentas lo demás.",
+  "indiscreet": "Celia lee lo de Desmond Fry en el informe. Devuelve por correo la alianza, dentro de un sobre dirigido a Kev.",
+  "rumour": "Celia Pratt tiene cuatro terrones de azúcar, un abogado y coartada. La disculpa se imprime en cuerpo grande, por expreso deseo suyo.",
+  "ifClue": {
+   "slip": "En el juicio, la frase que más pesa no es de la carta, sino suya: sabía lo de la puerta antes que nadie."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a signature",
+    "una firma"
+   ],
+   [
+    "left-handed",
+    "zurdo"
+   ],
+   [
+    "to lock",
+    "cerrar con llave"
+   ],
+   [
+    "to book",
+    "reservar"
+   ],
+   [
+    "to celebrate",
+    "celebrar"
+   ],
+   [
+    "to switch off",
+    "apagar"
+   ],
+   [
+    "a caretaker",
+    "un conserje"
+   ],
+   [
+    "ink",
+    "tinta"
+   ],
+   [
+    "a smudge",
+    "un borrón"
+   ],
+   [
+    "suicide",
+    "suicidio"
+   ],
+   [
+    "a ladder",
+    "una escalera de mano"
+   ],
+   [
+    "to be supposed to",
+    "se supone que"
+   ],
+   [
+    "to repair",
+    "reparar"
+   ],
+   [
+    "an opportunity",
+    "una oportunidad"
+   ],
+   [
+    "the owner",
+    "el dueño"
+   ],
+   [
+    "to give orders",
+    "dar órdenes"
+   ]
+  ],
+  "unlocks": [
+   "en-d4-laundrette"
+  ]
+ },
+ "glossary": [
+  [
+   "smudged",
+   "corrida (la tinta)",
+   "smudge"
+  ],
+  [
+   "rang",
+   "llamó",
+   "ring"
+  ],
+  [
+   "hated",
+   "odiaba",
+   "hate"
+  ],
+  [
+   "typed",
+   "escrita a máquina",
+   "type"
+  ],
+  [
+   "sleeve",
+   "manga"
+  ],
+  [
+   "chimney",
+   "chimenea"
+  ],
+  [
+   "chimneys",
+   "chimeneas",
+   "chimney"
+  ],
+  [
+   "landlord",
+   "casero, dueño de un pub"
+  ],
+  [
+   "parcels",
+   "paquetes",
+   "parcel"
+  ],
+  [
+   "pills",
+   "pastillas",
+   "pill"
+  ],
+  [
+   "beg your pardon",
+   "¿cómo dice?"
+  ],
+  [
+   "nonsense",
+   "tonterías"
+  ],
+  [
+   "spider",
+   "araña"
+  ],
+  [
+   "named",
+   "dicho el nombre de",
+   "name"
+  ]
+ ]
+}

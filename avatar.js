@@ -235,7 +235,7 @@ function avMenu() {
     </ul>
     <h3 class="kicker set-h">Más</h3>
     <ul class="set-list">
-      <li><button type="button" class="set-item" data-avact="langs"><b>Cambiar de idioma</b><small>Francés, árabe y portugués; pronto, inglés</small></button></li>
+      <li><button type="button" class="set-item" data-avact="langs"><b>Cambiar de idioma</b><small>Francés, árabe, portugués e inglés</small></button></li>
 
       <li class="set-item"><b>Copia de seguridad</b><small>Tus palabras y tu progreso en un archivo, para cambiar de móvil.</small>
         <div class="gm-row"><button type="button" class="btn-ghost" data-avact="import">Importar</button><button type="button" class="btn-primary" data-avact="export">Exportar</button></div></li>

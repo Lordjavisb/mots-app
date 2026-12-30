@@ -1,0 +1,597 @@
+{
+ "id": "en-d2-boat",
+ "lang": "en",
+ "level": "A2",
+ "district": "greenwich",
+ "role": "periodista",
+ "title": "The Boat That Moved",
+ "premise": "Walter Pike vive en una barcaza en Greenwich. Cada miércoles se acuesta junto a un puente azul y cada jueves se despierta delante de una iglesia. Él dice que el río está encantado. En la redacción sospecháis de alguien con las manos más secas.",
+ "grammarTags": [
+  "present-perfect",
+  "comparison",
+  "past-simple"
+ ],
+ "start": "s1",
+ "helper": "Femi",
+ "labels": {
+  "kicker": "The Borough Lantern",
+  "headline": "Titular",
+  "facts": "¿Qué frases entran en la noticia?",
+  "factsHelp": "Toca para incluir o quitar. Publica solo lo que hayas comprobado.",
+  "button": "Publicar",
+  "done": "Publicado",
+  "published": "Tu noticia"
+ },
+ "characters": {
+  "priya": {
+   "name": "Priya Nair",
+   "role": "Jefa de la sección local",
+   "voice": {
+    "rate": 1.05,
+    "pitch": 1.05,
+    "voice": 0
+   }
+  },
+  "walter": {
+   "name": "Walter Pike",
+   "role": "Vive en la barcaza Second Chance",
+   "voice": {
+    "rate": 0.88,
+    "pitch": 0.85,
+    "voice": 1
+   }
+  },
+  "darren": {
+   "name": "Darren",
+   "role": "Sobrino de Walter",
+   "voice": {
+    "rate": 1.1,
+    "pitch": 1.05,
+    "voice": 1
+   }
+  },
+  "june": {
+   "name": "June",
+   "role": "Vigila la esclusa",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.95,
+    "voice": 0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "On the boat",
+   "kind": "dialogue",
+   "art": "ld-houseboat",
+   "intro": "Jueves, 11:00. La Second Chance huele a té y a gasoil. Walter os recibe en pijama y con gorra de capitán.",
+   "lines": [
+    {
+     "who": "walter",
+     "fr": "I’ve lived on this boat for twenty years. I’ve never lost it before!"
+    },
+    {
+     "who": "walter",
+     "fr": "Last night I went to bed next to the blue bridge. This morning I woke up in front of the church."
+    },
+    {
+     "who": "walter",
+     "fr": "It has happened three times. Always on a Wednesday night."
+    },
+    {
+     "who": "walter",
+     "fr": "My wife used to say that the river has a sense of humour. I’m not laughing."
+    }
+   ],
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "Walter has ___ on the boat for twenty years.",
+    "answer": "lived",
+    "tr": "Walter vive en la barcaza desde hace veinte años.",
+    "options": [
+     "lived",
+     "live",
+     "living",
+     "lives"
+    ],
+    "hint": "Has + participio.",
+    "explain": "Duración que llega hasta hoy: has lived… for twenty years. El español usa el presente.",
+    "onFail": "Walter cuenta con los dedos: «Twenty years. I’ve lived here for twenty years!».",
+    "tags": [
+     "present-perfect"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "On the boat",
+   "kind": "document",
+   "art": "ld-houseboat",
+   "intro": "Walter lleva un diario de a bordo desde que se jubiló. La letra es de médico; la memoria, no.",
+   "doc": {
+    "type": "Walter’s logbook",
+    "text": "Wednesday 3rd. Darren came for dinner. Bed at ten.\nThursday 4th. We’re by the church! How?\nWednesday 10th. Darren came. He made the tea. It tasted strange.\nThursday 11th. The church again. I slept for eleven hours.\nWednesday 17th. Tea. Strange again."
+   },
+   "highlights": [
+    {
+     "text": "He made the tea. It tasted strange.",
+     "clue": "tea"
+    },
+    {
+     "text": "I slept for eleven hours.",
+     "clue": "slept"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What happens every Wednesday?",
+    "options": [
+     "Darren comes for dinner",
+     "Walter forgets to have dinner",
+     "The church bells ring at ten"
+    ],
+    "answer": "Darren comes for dinner",
+    "hint": "Mira qué se repite antes de cada jueves extraño.",
+    "explain": "Los miércoles viene Darren, el sobrino, y prepara el té. El té sabe raro y Walter duerme once horas.",
+    "onFail": "Walter no ve nada raro: «Darren’s a good lad. He always makes the tea.»",
+    "tags": [
+     "past-simple"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "The lock",
+   "kind": "document",
+   "art": "ld-river-lock",
+   "intro": "June abre y cierra la esclusa desde hace treinta años. Lo apunta todo, porque de noche no hay otra cosa que hacer.",
+   "doc": {
+    "type": "June’s notes",
+    "text": "Wednesday 17th\n11.40 pm. Second Chance, going east. Very low in the water.\n3.15 am. Second Chance, going west. High in the water."
+   },
+   "highlights": [
+    {
+     "text": "11.40 pm. Second Chance, going east. Very low in the water.",
+     "clue": "low"
+    },
+    {
+     "text": "3.15 am. Second Chance, going west. High in the water.",
+     "clue": "high"
+    }
+   ],
+   "gate": {
+    "type": "gap",
+    "prompt": "Compara los dos viajes.",
+    "sentence": "The boat was ___ when it came back.",
+    "answer": "lighter",
+    "tr": "La barcaza pesaba menos cuando volvió.",
+    "options": [
+     "lighter",
+     "heavier",
+     "more light",
+     "lightest"
+    ],
+    "hint": "Si flota más alta, ¿pesa más o menos?",
+    "explain": "Light → lighter. A la ida iba hundida por el peso (low); a la vuelta, alta (high): alguien descargó algo.",
+    "onFail": "June lo demuestra con una taza en el fregadero: llena, se hunde; vacía, flota.",
+    "tags": [
+     "comparison"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "The lock",
+   "kind": "dialogue",
+   "art": "ld-river-lock",
+   "intro": "June baja la voz, aunque en la esclusa no hay nadie más que un pato.",
+   "lines": [
+    {
+     "who": "june",
+     "fr": "I waved at Walter that night, but he didn’t wave back."
+    },
+    {
+     "who": "june",
+     "fr": "It wasn’t Walter. He was taller and younger, and he was wearing Walter’s cap."
+    },
+    {
+     "who": "june",
+     "fr": "There was a man with him. Small glasses, big pen. He was counting boxes."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Have you seen that man before?",
+     "answer": "Once, on the news. They call him Small Print.",
+     "clue": "smallprint"
+    },
+    {
+     "ask": "What was in the boxes?",
+     "answer": "Bottles. I could hear them.",
+     "clue": "bottles"
+    },
+    {
+     "ask": "Did you call the police?",
+     "answer": "I have called them twice. They haven’t come yet."
+    }
+   ],
+   "minQuestions": 2,
+   "gate": {
+    "type": "choice",
+    "prompt": "Who was driving the boat?",
+    "options": [
+     "Somebody younger, with Walter’s cap",
+     "Walter, in his sleep",
+     "The man with the small glasses"
+    ],
+    "answer": "Somebody younger, with Walter’s cap",
+    "hint": "Taller, younger, Walter’s cap.",
+    "explain": "June compara: más alto y más joven que Walter, pero con su gorra. El de las gafas contaba cajas.",
+    "onFail": "June se pone una gorra y se estira todo lo que puede: «Taller. Younger. Not Walter.»",
+    "tags": [
+     "comparison"
+    ],
+    "clue": "younger",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "On the boat",
+   "kind": "task",
+   "art": "ld-houseboat",
+   "intro": "Miércoles, 19:00. Darren llega con una bolsa del supermercado y se queda helado al veros.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale cuánto le pagaron.",
+    "tiles": [
+     "How",
+     "much",
+     "did",
+     "they",
+     "pay",
+     "you",
+     "?",
+     "many",
+     "do"
+    ],
+    "answer": "How much did they pay you?",
+    "reply": {
+     "who": "darren",
+     "fr": "...Two hundred pounds a night. I put one of Mum’s sleeping pills in his tea. Only one! I needed the money. I owe three months of rent."
+    },
+    "wrong": [
+     {
+      "match": "How many did they pay you?",
+      "fr": "How many what?"
+     },
+     {
+      "match": "How much do they pay you?",
+      "fr": "Pay me? Nobody pays me. I haven’t got a job!"
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "Dinero es incontable; y ya ha ocurrido.",
+    "explain": "How much + did + they + pay. Con did das por hecho que le pagaron, y Darren cae.",
+    "onFail": "Darren mira la tetera. Repites la pregunta y se sienta.",
+    "tags": [
+     "questions",
+     "quantity"
+    ],
+    "clue": "darren",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "On the boat",
+   "kind": "document",
+   "art": "ld-houseboat",
+   "intro": "Debajo de la litera queda una caja olvidada: doce botellas con etiqueta dorada.",
+   "doc": {
+    "type": "Label",
+    "text": "CHÂTEAU VALMONT\nReal French Champagne\nServe very cold\nBottled in Barking, East London"
+   },
+   "highlights": [
+    {
+     "text": "Bottled in Barking, East London",
+     "clue": "barking"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What is wrong with the label?",
+    "options": [
+     "Real champagne doesn’t come from Barking",
+     "You can’t drink champagne cold",
+     "The bottles are too expensive"
+    ],
+    "answer": "Real champagne doesn’t come from Barking",
+    "hint": "El champán solo puede venir de una región.",
+    "explain": "Bottled in Barking: embotellado en un barrio del este de Londres. Es champán falso, y viajaba de noche en la barcaza de Walter.",
+    "onFail": "Femi prueba un sorbo, pone cara de lunes y lo escupe al Támesis.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "On the boat",
+   "kind": "dialogue",
+   "art": "ld-houseboat",
+   "intro": "Walter lo ha oído todo desde la escotilla. No grita. Se sienta y se quita la gorra.",
+   "lines": [
+    {
+     "who": "walter",
+     "fr": "He’s my sister’s boy. I taught him to swim in this river."
+    },
+    {
+     "who": "walter",
+     "fr": "Write about the bottles. Write about Small Print."
+    },
+    {
+     "who": "walter",
+     "fr": "But please, don’t put his name in the paper."
+    }
+   ],
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la frase para tus notas.",
+    "answer": "He put a pill in the tea because he needed the money.",
+    "tr": "Puso una pastilla en el té porque necesitaba el dinero.",
+    "hint": "Primero el hecho y después la causa.",
+    "explain": "Because introduce la causa. Las dos frases van en past simple.",
+    "onFail": "Femi reordena las palabras sin mirar a Walter.",
+    "tags": [
+     "past-simple"
+    ],
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "The newsroom",
+   "kind": "article",
+   "art": "ld-newsroom",
+   "intro": "Priya quiere la noticia en una hora. Walter te ha pedido un favor.",
+   "headline": {
+    "answer": "A houseboat carried fake champagne at night",
+    "tiles": [
+     "A",
+     "houseboat",
+     "carried",
+     "fake",
+     "champagne",
+     "at",
+     "night"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "Somebody used Walter’s boat to carry fake champagne.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "The boat went east with boxes and came back empty.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Walter’s nephew Darren put a pill in his tea.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Walter Pike sells fake champagne.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "A man called Small Print counted the boxes.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "tea": {
+   "fr": "Darren made the tea, and it tasted strange.",
+   "es": "Darren hizo el té, y sabía raro."
+  },
+  "slept": {
+   "fr": "Walter slept for eleven hours.",
+   "es": "Walter durmió once horas."
+  },
+  "low": {
+   "fr": "The boat was low in the water when it went east.",
+   "es": "Al ir hacia el este, la barcaza iba hundida."
+  },
+  "high": {
+   "fr": "The boat was high in the water when it came back.",
+   "es": "A la vuelta, la barcaza flotaba alta."
+  },
+  "smallprint": {
+   "fr": "They call the man with the glasses Small Print.",
+   "es": "Al hombre de las gafas lo llaman Small Print."
+  },
+  "bottles": {
+   "fr": "There were bottles in the boxes.",
+   "es": "En las cajas había botellas."
+  },
+  "younger": {
+   "fr": "The driver was taller and younger than Walter.",
+   "es": "Quien conducía era más alto y más joven que Walter."
+  },
+  "darren": {
+   "fr": "They paid Darren two hundred pounds a night.",
+   "es": "A Darren le pagaban doscientas libras por noche."
+  },
+  "barking": {
+   "fr": "The champagne comes from Barking.",
+   "es": "El champán viene de Barking."
+  }
+ },
+ "ending": {
+  "base": "La policía llega por fin a la esclusa, tres semanas tarde. El almacén de Barking está vacío y recién fregado. Walter cambia de amarre: ahora duerme pegado a la caseta de June, que apunta la hora a la que apaga la luz.",
+  "discreet": "Darren friega la cubierta todos los domingos, sin cobrar. Walter prepara el té.",
+  "indiscreet": "Darren lee su nombre en el periódico y se marcha de Londres. Walter deja la gorra en tu mesa y no vuelve a por ella.",
+  "rumour": "Walter recibe la visita de tres inspectores y un perro. El Lantern se disculpa en la página dos.",
+  "ifClue": {
+   "smallprint": "Priya guarda el nombre en un cajón: «Small Print. I’ve heard that before. He never signs anything.»"
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a boat",
+    "un barco, una barca"
+   ],
+   [
+    "the bridge",
+    "el puente"
+   ],
+   [
+    "to wake up",
+    "despertarse"
+   ],
+   [
+    "to happen",
+    "ocurrir"
+   ],
+   [
+    "to taste",
+    "saber (a algo)"
+   ],
+   [
+    "strange",
+    "raro"
+   ],
+   [
+    "a pill",
+    "una pastilla"
+   ],
+   [
+    "the river",
+    "el río"
+   ],
+   [
+    "a box",
+    "una caja"
+   ],
+   [
+    "a bottle",
+    "una botella"
+   ],
+   [
+    "to wave",
+    "saludar con la mano"
+   ],
+   [
+    "to owe",
+    "deber"
+   ],
+   [
+    "the rent",
+    "el alquiler"
+   ],
+   [
+    "fake",
+    "falso"
+   ],
+   [
+    "to carry",
+    "transportar"
+   ]
+  ],
+  "notebookPage": {
+   "id": "en4",
+   "lang": "en",
+   "intro": "En la gorra de Walter, sujeto con la cinta, hay un posavasos de The Blind Magpie. Walter jura que no es suyo: «I drank there once. A copper bought me a beer. Tom, his name was. Funny sort of copper: he listened.» Detrás:",
+   "text": "Small Print never signs with his own pen. Ask him why. — T."
+  },
+  "unlocks": [
+   "en-d3-tenant"
+  ]
+ },
+ "glossary": [
+  [
+   "woke",
+   "desperté",
+   "wake"
+  ],
+  [
+   "went",
+   "fui",
+   "go"
+  ],
+  [
+   "made",
+   "hizo",
+   "make"
+  ],
+  [
+   "slept",
+   "dormí",
+   "sleep"
+  ],
+  [
+   "came",
+   "vino",
+   "come"
+  ],
+  [
+   "taught",
+   "enseñé",
+   "teach"
+  ],
+  [
+   "used to",
+   "solía"
+  ],
+  [
+   "lad",
+   "chaval"
+  ],
+  [
+   "yet",
+   "todavía"
+  ],
+  [
+   "low",
+   "bajo"
+  ],
+  [
+   "cap",
+   "gorra"
+  ],
+  [
+   "nephew",
+   "sobrino"
+  ],
+  [
+   "bottled",
+   "embotellado"
+  ],
+  [
+   "again",
+   "otra vez"
+  ],
+  [
+   "print",
+   "letra impresa"
+  ]
+ ]
+}

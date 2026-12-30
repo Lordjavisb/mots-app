@@ -1,0 +1,884 @@
+{
+ "id": "en-d3-tenant",
+ "lang": "en",
+ "level": "B1",
+ "district": "bethnal-green",
+ "role": "detective",
+ "title": "The Last Tenant",
+ "premise": "Ivy Cole, eighty-one, was the last tenant in Larkin House, Bethnal Green. Everybody else had taken the money and left. On Sunday she was found dead in her armchair: the boiler had filled the flat with gas. It had been checked two days earlier. Her neighbour from across the road doesn’t believe in bad luck.",
+ "premiseEs": "Ivy Cole, de ochenta y un años, era la última inquilina de Larkin House, en Bethnal Green. Todos los demás habían aceptado el dinero y se habían ido. El domingo apareció muerta en su sillón: la caldera había llenado el piso de gas. La habían revisado dos días antes. Su vecina de enfrente no cree en la mala suerte.",
+ "grammarTags": [
+  "passive",
+  "deduction",
+  "reported-speech"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "compose": [
+  "s10",
+  "w"
+ ],
+ "labels": {
+  "kicker": "Quill & Daughter, report for Amara Bello",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "amara": {
+   "name": "Amara Bello",
+   "role": "Vecina y amiga de Ivy",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 1.0,
+    "voice": 0
+   }
+  },
+  "stubbs": {
+   "name": "Gary Stubbs",
+   "role": "Administrador de Larkin House",
+   "voice": {
+    "rate": 1.05,
+    "pitch": 0.9,
+    "voice": 1
+   }
+  },
+  "pete": {
+   "name": "Pete Lamb",
+   "role": "Técnico de calderas",
+   "voice": {
+    "rate": 0.95,
+    "pitch": 0.95,
+    "voice": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Tuesday, 10 am. A woman with a bus driver’s uniform and red eyes puts a tin of biscuits on Maggie’s desk.",
+   "introEs": "Martes, 10:00. Una mujer con uniforme de conductora de autobús y los ojos rojos deja una lata de galletas en la mesa de Maggie.",
+   "chapter": {
+    "title": "Day 1 · Tuesday",
+    "text": "The woman with the biscuits.",
+    "textEs": "La mujer de las galletas."
+   },
+   "lines": [
+    {
+     "who": "amara",
+     "fr": "Ivy made these on Saturday. She made them for the man who was trying to throw her out."
+    },
+    {
+     "who": "amara",
+     "fr": "She’d lived in that flat since 1962. They offered her money. She said she’d leave in a box."
+    },
+    {
+     "who": "amara",
+     "fr": "The police told me it was the boiler. Carbon monoxide. You can’t see it and you can’t smell it."
+    },
+    {
+     "who": "amara",
+     "fr": "But it had been checked on Friday! She showed me the certificate. She was so proud of it."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What doesn’t make sense to Amara?",
+    "options": [
+     "The boiler failed two days after somebody had checked it",
+     "Ivy had decided to leave the flat",
+     "The police arrived two days late"
+    ],
+    "answer": "The boiler failed two days after somebody had checked it",
+    "hint": "It had been checked on Friday.",
+    "explain": "La caldera se revisó el viernes y mató a Ivy el domingo. Una caldera recién revisada no falla sola.",
+    "onFail": "Amara abre la lata y cuenta galletas: «Friday, Saturday, Sunday. Two days!».",
+    "tags": [
+     "passive"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Larkin House, flat 12",
+   "kind": "dialogue",
+   "art": "ld-ivy-flat",
+   "intro": "Forty flats, thirty-nine empty. In Ivy’s kitchen the clock is still working. The window has been open since Sunday.",
+   "introEs": "Cuarenta pisos, treinta y nueve vacíos. En la cocina de Ivy el reloj sigue andando. La ventana lleva abierta desde el domingo.",
+   "lines": [
+    {
+     "who": "amara",
+     "fr": "That’s the boiler. The gas goes out through that pipe in the wall."
+    },
+    {
+     "who": "amara",
+     "fr": "The fire brigade pulled a newspaper out of the pipe. They said a bird must have built a nest."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Can I see the newspaper?",
+     "answer": "I kept it. It’s Saturday’s paper. The crossword has been done in green ink.",
+     "clue": "paper"
+    },
+    {
+     "ask": "Did Ivy do crosswords?",
+     "answer": "Never. She used to say life was hard enough.",
+     "clue": "crosswords"
+    },
+    {
+     "ask": "Was there a gas alarm?",
+     "answer": "Yes, there, above the door. It was working on Thursday. On Sunday there were no batteries in it.",
+     "clue": "alarm"
+    },
+    {
+     "ask": "Who had a key?",
+     "answer": "The manager, Gary Stubbs. They gave him a new master key last week.",
+     "clue": "stubbs-key"
+    }
+   ],
+   "minQuestions": 4,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la deducción.",
+    "sentence": "A bird ___ have done the crossword.",
+    "answer": "can’t",
+    "tr": "Un pájaro no puede haber hecho el crucigrama.",
+    "options": [
+     "can’t",
+     "mustn’t",
+     "shouldn’t to",
+     "needn’t to"
+    ],
+    "hint": "Deducción negativa: estás seguro de que no.",
+    "explain": "Can’t have + participio: imposible que ocurriera. El periódico lo metió una persona.",
+    "onFail": "Amara casi sonríe: «Birds are clever, but not that clever. It can’t have been a bird.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Maggie puts the certificate under the lamp. It’s a beautiful piece of paper.",
+   "introEs": "Maggie pone el certificado bajo la lámpara. Es un papel precioso.",
+   "doc": {
+    "type": "Gas safety certificate",
+    "text": "Address: Flat 12, Larkin House\nDate: Friday 9th\nThe boiler was inspected and found to be safe.\nThe pipe was checked and is clear.\nThe alarm was tested.\nEngineer: P. Lamb, number 48813"
+   },
+   "highlights": [
+    {
+     "text": "Engineer: P. Lamb, number 48813",
+     "clue": "lamb"
+    },
+    {
+     "text": "The pipe was checked and is clear.",
+     "clue": "clear"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "If the certificate is true, when was the newspaper put in the pipe?",
+    "options": [
+     "After Friday’s inspection",
+     "Before Friday’s inspection",
+     "In 1962"
+    ],
+    "answer": "After Friday’s inspection",
+    "hint": "Y además, el periódico era del sábado.",
+    "explain": "El viernes el tubo estaba libre (clear), y el periódico es del sábado. Alguien lo metió entre el sábado y el domingo.",
+    "onFail": "Maggie pone el periódico al lado del certificado: «Friday. Saturday. Even a policeman could do it.»",
+    "tags": [
+     "time",
+     "passive"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "Pete Lamb’s van",
+   "kind": "task",
+   "art": "ld-street",
+   "intro": "Pete Lamb is eating a sandwich in his van. When he sees the certificate, he stops eating.",
+   "introEs": "Pete Lamb se está comiendo un sándwich en la furgoneta. Al ver el certificado, deja de comer.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale si ha estado alguna vez en Larkin House.",
+    "tiles": [
+     "Have",
+     "you",
+     "ever",
+     "been",
+     "to",
+     "Larkin",
+     "House",
+     "?",
+     "Did",
+     "go"
+    ],
+    "answer": "Have you ever been to Larkin House?",
+    "reply": {
+     "who": "pete",
+     "fr": "Never in my life. That’s my name and that’s my number, but it’s not my signature. And I was in hospital on Friday the 9th. My wife was having a baby. Ask her, she’ll remember."
+    },
+    "wrong": [
+     {
+      "match": "Did you ever go to Larkin House?",
+      "fr": "Go where? No. When?"
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "accept": [
+     "Did you ever go to Larkin House?"
+    ],
+    "hint": "Experiencia, sin fecha: present perfect.",
+    "explain": "Have you ever been to…? Been, de estar en un sitio y volver.",
+    "onFail": "Pete se limpia las manos y vuelve a mirar la firma. Le repites la pregunta.",
+    "tags": [
+     "present-perfect",
+     "questions"
+    ],
+    "clue": "forged",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Larkin House, office",
+   "kind": "dialogue",
+   "art": "ld-estate-agency",
+   "intro": "Gary Stubbs has a desk, a kettle and forty hooks for forty keys. He’s doing a crossword, and he turns it over when you come in.",
+   "introEs": "Gary Stubbs tiene una mesa, un hervidor y cuarenta ganchos para cuarenta llaves. Está haciendo un crucigrama, y le da la vuelta cuando entráis.",
+   "chapter": {
+    "title": "Day 2 · Wednesday",
+    "text": "A man with forty hooks.",
+    "textEs": "Un hombre con cuarenta ganchos."
+   },
+   "lines": [
+    {
+     "who": "stubbs",
+     "fr": "Terrible business. I was very fond of Mrs Cole. She made me biscuits."
+    },
+    {
+     "who": "stubbs",
+     "fr": "I sent the engineer myself. Everything was done by the book."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "When did you last see her?",
+     "answer": "On Friday, with the engineer. I didn’t go near the place at the weekend. I was at my brother’s, in Kent.",
+     "clue": "kent"
+    },
+    {
+     "ask": "Who employs you?",
+     "answer": "Drake and Co. But the building belongs to some company. Magpie something.",
+     "clue": "magpie"
+    },
+    {
+     "ask": "What happens now that the flat is empty?",
+     "answer": "They start work on Monday. Look, nobody’s happy about this.",
+     "clue": "monday"
+    },
+    {
+     "ask": "Did you test the alarm?",
+     "answer": "The engineer did. New batteries and everything.",
+     "clue": "batteries"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "gap",
+    "prompt": "Pásalo a estilo indirecto.",
+    "sentence": "Stubbs said that he ___ near the flat at the weekend.",
+    "answer": "hadn’t been",
+    "tr": "Stubbs dijo que no se había acercado al piso en el fin de semana.",
+    "options": [
+     "hadn’t been",
+     "hasn’t been",
+     "didn’t be",
+     "won’t be"
+    ],
+    "hint": "«I didn’t go»: el verbo retrocede un tiempo.",
+    "explain": "Estilo indirecto: past simple → past perfect. También valdría hadn’t gone.",
+    "onFail": "Maggie lo repite despacio, para que Stubbs lo oiga: «He said he hadn’t been near the flat.»",
+    "tags": [
+     "reported-speech"
+    ],
+    "clue": "stubbs-says",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Amara has a friend in the bus company who has a friend in a car park. London works like that.",
+   "introEs": "Amara tiene una amiga en los autobuses que tiene un amigo en un aparcamiento. Londres funciona así.",
+   "doc": {
+    "type": "Gary Stubbs, message to F. Drake",
+    "text": "I sent the engineer on Friday and everything was fine. I spent the whole weekend at my brother’s in Kent. On Monday morning I was told that Mrs Cole had died. As agreed, the building is now empty."
+   },
+   "doc2": {
+    "type": "Old Ford Road car park",
+    "text": "SAT 10th, 21.52 IN. Van, Larkin House Management\nSAT 10th, 22.31 OUT. Van, Larkin House Management\nDriver paid £4.50 and asked for a pen."
+   },
+   "highlights": [
+    {
+     "text": "SAT 10th, 21.52 IN. Van, Larkin House Management",
+     "clue": "van"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase de Stubbs es mentira?",
+    "answer": "I spent the whole weekend at my brother’s in Kent.",
+    "hint": "Mira el sábado por la noche.",
+    "explain": "El sábado a las 21.52 su furgoneta estaba a dos calles de Larkin House. No pasó todo el fin de semana en Kent.",
+    "onFail": "Maggie da unos golpecitos en «SAT»: «Kent’s moved, apparently.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "stubbs-lies",
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 10.40 pm",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "A message from Pete Lamb. A baby is crying and winning.",
+   "introEs": "Un mensaje de Pete Lamb. Un bebé llora, y va ganando.",
+   "voicemail": {
+    "who": "pete",
+    "time": "Wednesday, 10.31 pm",
+    "fr": "It’s Pete Lamb, the gas man. I’ve remembered something. Two weeks ago a bloke rang me about some work at Larkin House. He asked for my engineer number, for his records, he said. He never called back. He told me his name was Stubbs. And he said the job had to be finished by the twelfth, because he was getting forty grand if the building was empty.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "Stubbs would get forty ___ pounds if the building was empty.",
+    "answer": "thousand",
+    "tr": "Stubbs cobraría cuarenta mil libras si el edificio quedaba vacío.",
+    "hint": "Pete lo dice en jerga: forty grand.",
+    "explain": "A grand = mil libras. Cuarenta mil por dejar el edificio vacío antes del día 12.",
+    "onFail": "Lo pones otra vez y Femi te lo escribe en la mano: a grand = £1,000.",
+    "tags": [
+     "listening"
+    ],
+    "clue": "grand",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Maggie cleans the blackboard with a biscuit bag.",
+   "introEs": "Maggie limpia la pizarra con la bolsa de las galletas.",
+   "chapter": {
+    "title": "Day 3 · Thursday",
+    "text": "Four questions and a tin of biscuits.",
+    "textEs": "Cuatro preguntas y una lata de galletas."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "Who put the newspaper in the pipe?",
+      "options": [
+       "A bird",
+       "Gary Stubbs",
+       "Pete Lamb"
+      ],
+      "answer": "Gary Stubbs"
+     },
+     {
+      "label": "When?",
+      "options": [
+       "On Saturday night",
+       "On Friday, during the inspection",
+       "On Sunday afternoon"
+      ],
+      "answer": "On Saturday night"
+     },
+     {
+      "label": "Why didn’t the alarm ring?",
+      "options": [
+       "There was no alarm in the flat",
+       "Somebody had taken the batteries out",
+       "Ivy had turned it off"
+      ],
+      "answer": "Somebody had taken the batteries out"
+     },
+     {
+      "label": "Why was it done?",
+      "options": [
+       "For Ivy’s biscuits",
+       "For forty thousand pounds",
+       "To hide a mistake by the engineer"
+      ],
+      "answer": "For forty thousand pounds"
+     }
+    ],
+    "hint": "El periódico es del sábado; la furgoneta, también.",
+    "explain": "Stubbs falsificó el certificado del viernes para que pareciera un fallo del técnico. El sábado por la noche volvió, tapó el tubo y se llevó las pilas.",
+    "onFail": "Maggie muerde una galleta y borra una respuesta con el pulgar.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«I believe you,» says Maggie. «A judge won’t. Show me.»",
+   "introEs": "«I believe you», dice Maggie. «A judge won’t. Show me.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Gary Stubbs was near the flat on Saturday night with that newspaper.",
+    "answer": [
+     "paper",
+     "van"
+    ],
+    "options": [
+     "paper",
+     "van",
+     "lamb",
+     "monday",
+     "magpie",
+     "crosswords"
+    ],
+    "hint": "Una pista es de papel; la otra tiene ruedas.",
+    "explain": "El periódico del sábado lleva el crucigrama hecho en tinta verde, y la furgoneta estuvo allí el sábado. Que el piso se quedara vacío explica el porqué, no el quién.",
+    "onFail": "Maggie aparta una ficha: «Good motive. Not proof.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "Larkin House, office",
+   "kind": "dialogue",
+   "art": "ld-estate-agency",
+   "intro": "The hooks are empty. Stubbs is putting his kettle in a box. There’s a green pen behind his ear.",
+   "introEs": "Los ganchos están vacíos. Stubbs mete el hervidor en una caja. Lleva un bolígrafo verde detrás de la oreja.",
+   "lines": [
+    {
+     "who": "stubbs",
+     "fr": "I’m busy. The builders are coming on Monday."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale qué hizo con las pilas.",
+    "tiles": [
+     "What",
+     "did",
+     "you",
+     "do",
+     "with",
+     "the",
+     "batteries",
+     "?",
+     "Where",
+     "make"
+    ],
+    "answer": "What did you do with the batteries?",
+    "reply": {
+     "who": "stubbs",
+     "fr": "...They’re in the kettle box. I don’t know why I kept them. She’d made me biscuits, all right? I sat in the van for ten minutes and ate them. And then I went up. They said it would be like falling asleep. They said nobody would ever ask."
+    },
+    "wrong": [
+     {
+      "match": "Where did you do with the batteries?",
+      "fr": "That’s not even English."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "What… do with: ¿qué hiciste con…?",
+    "explain": "What did you do with…? da por hecho que se las llevó. Stubbs mira la caja, y con eso basta.",
+    "onFail": "Stubbs se quita el bolígrafo de la oreja. Le repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 7 pm",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report. First the paper, then the pipe.",
+   "introEs": "El informe. Primero el papel, luego el tubo.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "On Friday, a false certificate was prepared in the name of an engineer who had never been to Larkin House. The following night, the pipe was blocked and the batteries were removed. By Sunday, the building was empty.",
+    "tiles": [
+     "On Friday, a false certificate was prepared",
+     "in the name of an engineer who had never been to Larkin House.",
+     "The following night, the pipe was blocked",
+     "and the batteries were removed.",
+     "By Sunday, the building was empty."
+    ],
+    "kicker": "Redacción",
+    "hint": "Viernes, la noche siguiente, domingo.",
+    "explain": "Las pasivas (was prepared, was blocked) ponen delante los hechos; los nombres vendrán después.",
+    "onFail": "Maggie dibuja tres cruces en el calendario.",
+    "tags": [
+     "passive",
+     "connectors"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Amara is waiting by the window with her coat on.",
+   "introEs": "Amara espera junto a la ventana con el abrigo puesto.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica cómo murió Ivy y quién lo hizo.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Stubbs",
+       "Gary",
+       "manager"
+      ]
+     },
+     {
+      "es": "qué hizo con el tubo",
+      "any": [
+       "block",
+       "newspaper",
+       "paper",
+       "pipe"
+      ]
+     },
+     {
+      "es": "qué pasó con la alarma",
+      "any": [
+       "alarm",
+       "batter"
+      ]
+     },
+     {
+      "es": "por qué",
+      "any": [
+       "money",
+       "forty",
+       "empty",
+       "paid",
+       "40"
+      ]
+     }
+    ],
+    "answer": "Gary Stubbs blocked the pipe with a newspaper and took the batteries out of the alarm, because he would be paid forty thousand pounds if the building was empty.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "The police and Ivy’s friends will read it. Decide what goes in.",
+   "introEs": "Lo leerán la policía y las amigas de Ivy. Decide qué entra.",
+   "headline": {
+    "answer": "The boiler was fine until Saturday night",
+    "tiles": [
+     "The",
+     "boiler",
+     "was",
+     "fine",
+     "until",
+     "Saturday",
+     "night"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The pipe was blocked with a newspaper from Saturday.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "The engineer’s signature on the certificate is false.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Ivy had baked biscuits for the man who killed her.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Pete Lamb made a mistake with the boiler.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Stubbs had been promised forty thousand pounds for an empty building.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "paper": {
+   "fr": "The newspaper is from Saturday. The crossword is in green ink.",
+   "es": "El periódico es del sábado. El crucigrama está en tinta verde."
+  },
+  "crosswords": {
+   "fr": "Ivy never did crosswords.",
+   "es": "Ivy nunca hacía crucigramas."
+  },
+  "alarm": {
+   "fr": "There were no batteries in the alarm.",
+   "es": "La alarma no tenía pilas."
+  },
+  "lamb": {
+   "fr": "The certificate is signed «P. Lamb».",
+   "es": "El certificado lo firma «P. Lamb»."
+  },
+  "clear": {
+   "fr": "On Friday the pipe was clear, according to the certificate.",
+   "es": "El viernes el tubo estaba libre, según el certificado."
+  },
+  "forged": {
+   "fr": "Pete Lamb has never been to Larkin House.",
+   "es": "Pete Lamb no ha estado nunca en Larkin House."
+  },
+  "kent": {
+   "fr": "Stubbs says he was in Kent.",
+   "es": "Stubbs dice que estaba en Kent."
+  },
+  "magpie": {
+   "fr": "Larkin House belongs to Magpie Holdings.",
+   "es": "Larkin House pertenece a Magpie Holdings."
+  },
+  "monday": {
+   "fr": "The building work starts on Monday.",
+   "es": "Las obras empiezan el lunes."
+  },
+  "batteries": {
+   "fr": "Stubbs says the alarm had new batteries.",
+   "es": "Stubbs dice que la alarma tenía pilas nuevas."
+  },
+  "van": {
+   "fr": "Stubbs’s van was nearby on Saturday night.",
+   "es": "La furgoneta de Stubbs estaba cerca el sábado por la noche."
+  },
+  "grand": {
+   "fr": "Stubbs would get £40,000 for an empty building.",
+   "es": "Stubbs cobraría 40.000 libras por dejar el edificio vacío."
+  },
+  "confession": {
+   "fr": "Stubbs kept the batteries.",
+   "es": "Stubbs se quedó con las pilas."
+  },
+  "stubbs-key": {
+   "fr": "Stubbs had a new master key.",
+   "es": "Stubbs tenía una llave maestra nueva."
+  },
+  "stubbs-says": {
+   "fr": "Stubbs said he hadn’t been near the flat.",
+   "es": "Stubbs dijo que no se había acercado al piso."
+  },
+  "stubbs-lies": {
+   "fr": "Stubbs lied about the weekend.",
+   "es": "Stubbs mintió sobre el fin de semana."
+  }
+ },
+ "ending": {
+  "base": "Las obras no empiezan el lunes. Un juez precinta Larkin House y, durante unas semanas, la única luz del edificio es la del reloj de la cocina de Ivy. En la caja del hervidor, junto a las pilas, había un sobre con billetes y una tarjeta sin nombre: solo un pájaro dibujado, blanco y negro. Amara os deja la lata.",
+  "discreet": "No contaste lo de las galletas. Amara te da las gracias sin decir por qué.",
+  "indiscreet": "«The biscuit killer», titula un periódico sensacionalista. Las amigas de Ivy dejan de hornear.",
+  "rumour": "Pete Lamb pierde tres clientes y el sueño. Maggie le paga la rectificación y un cochecito para el bebé.",
+  "ifClue": {
+   "stubbs-key": "La llave de Stubbs salió de la caja de Len Abbott. Es la número 12 de cuarenta."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "a boiler",
+    "una caldera"
+   ],
+   [
+    "a pipe",
+    "un tubo"
+   ],
+   [
+    "to check",
+    "revisar"
+   ],
+   [
+    "to block",
+    "obstruir"
+   ],
+   [
+    "the battery",
+    "la pila, la batería"
+   ],
+   [
+    "an alarm",
+    "una alarma"
+   ],
+   [
+    "a crossword",
+    "un crucigrama"
+   ],
+   [
+    "ink",
+    "tinta"
+   ],
+   [
+    "a signature",
+    "una firma"
+   ],
+   [
+    "fake, false",
+    "falso"
+   ],
+   [
+    "to throw out",
+    "echar"
+   ],
+   [
+    "to belong to",
+    "pertenecer a"
+   ],
+   [
+    "a van",
+    "una furgoneta"
+   ],
+   [
+    "proud",
+    "orgulloso"
+   ],
+   [
+    "the weekend",
+    "el fin de semana"
+   ],
+   [
+    "a nest",
+    "un nido"
+   ]
+  ],
+  "unlocks": [
+   "en-b1-nobody"
+  ]
+ },
+ "glossary": [
+  [
+   "kept",
+   "guardé",
+   "keep"
+  ],
+  [
+   "built",
+   "construido",
+   "build"
+  ],
+  [
+   "said",
+   "dijo",
+   "say"
+  ],
+  [
+   "rang",
+   "llamó",
+   "ring"
+  ],
+  [
+   "fond of",
+   "encariñado con"
+  ],
+  [
+   "by the book",
+   "según las normas"
+  ],
+  [
+   "bloke",
+   "tío"
+  ],
+  [
+   "grand",
+   "mil libras"
+  ],
+  [
+   "sat",
+   "me senté",
+   "sit"
+  ],
+  [
+   "hooks",
+   "ganchos"
+  ],
+  [
+   "proof",
+   "pruebas"
+  ],
+  [
+   "armchair",
+   "sillón"
+  ],
+  [
+   "kettle",
+   "hervidor"
+  ],
+  [
+   "tin",
+   "lata"
+  ]
+ ]
+}

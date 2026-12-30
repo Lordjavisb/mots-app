@@ -2,7 +2,7 @@
    No juzga cada error de lengua: enseña un modelo para comparar. Incluye teclado árabe en pantalla. */
 'use strict';
 
-const WR_MIN = { fr: { B1: 8, B2: 12, C1: 15 }, pt: { B1: 8, B2: 12, C1: 15 }, ar: { B1: 5, B2: 7, C1: 8 } };
+const WR_MIN = { fr: { B1: 8, B2: 12, C1: 15 }, pt: { B1: 8, B2: 12, C1: 15 }, ar: { B1: 5, B2: 7, C1: 8 }, en: { B1: 8, B2: 12, C1: 15 } };
 const WR_TRIES = 2;                           /* intentos fallidos antes de ofrecer el modelo */
 const wrNorm = t => fold(String(t)).replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/œ/g, 'oe').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -25,7 +25,7 @@ function wrHas(text, alt, lang) {
 }
 const wrMissing = (g, text, lang) => g.ideas.map((x, i) => x.any.some(a => wrHas(text, a, lang)) ? -1 : i).filter(i => i >= 0);
 /* Palabras que delatan una respuesta en castellano */
-const WR_ES = { fr: /^(?:el|los|las|y|una|por|que era|con|fue|porque|del|estaba)$/, pt: /^(?:el|los|las|y|una|en|del|pero|fue|estaba|hombre)$/ };
+const WR_ES = { fr: /^(?:el|los|las|y|una|por|que era|con|fue|porque|del|estaba)$/, pt: /^(?:el|los|las|y|una|en|del|pero|fue|estaba|hombre)$/, en: /^(?:el|los|las|y|una|en|de|del|pero|fue|estaba|porque|con|que)$/ };
 const wrSpanish = (text, lang) => WR_ES[lang] ? wrWords(text).filter(w => WR_ES[lang].test(w)).length >= 2 : /[a-z]{3,}/i.test(text);
 /* Palabras de apoyo, sacadas del modelo y en orden alfabético para no regalar la frase */
 function wrHelp(g, lang) {

@@ -1,0 +1,826 @@
+{
+ "id": "en-a2-u2",
+ "lang": "en",
+ "level": "A2",
+ "title": "Trips and stories",
+ "description": "Experiencias, la salud, el restaurante, pronombres, cantidades y frases con if.",
+ "region": "Cornwall",
+ "theme": "mer",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Have you ever…?",
+   "focus": "Present perfect: experiencias",
+   "tags": [
+    "perfect"
+   ],
+   "intro": "Have / has + participio: I've seen, she has been. Se usa para la experiencia sin decir cuándo: Have you ever eaten snails? Si dices cuándo, past simple: I ate snails in 2015. Been = haber estado y vuelto; gone = haberse ido.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "___ you ever been to Wales?",
+     "options": [
+      "Has",
+      "Did",
+      "Are",
+      "Have"
+     ],
+     "answer": "Have",
+     "tr": "¿Has estado alguna vez en Gales?",
+     "explain": "Experiencia: have + ever + participio."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "She has ___ three books. (write)",
+     "answer": "written",
+     "tr": "Ha escrito tres libros.",
+     "explain": "Write, wrote, written."
+    },
+    {
+     "type": "choice",
+     "sentence": "I ___ that film last week.",
+     "options": [
+      "have saw",
+      "have seen",
+      "saw",
+      "seen"
+     ],
+     "answer": "saw",
+     "tr": "Vi esa película la semana pasada.",
+     "explain": "Con last week, past simple."
+    },
+    {
+     "type": "choice",
+     "sentence": "He isn't here. He's ___ to the bank.",
+     "options": [
+      "been",
+      "go",
+      "gone",
+      "went"
+     ],
+     "answer": "gone",
+     "tr": "No está. Ha ido al banco.",
+     "explain": "Se ha ido y no ha vuelto: gone."
+    },
+    {
+     "type": "order",
+     "answer": "I have never driven a car.",
+     "tr": "Nunca he conducido un coche."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "seen",
+       "visto"
+      ],
+      [
+       "done",
+       "hecho"
+      ],
+      [
+       "eaten",
+       "comido"
+      ],
+      [
+       "taken",
+       "cogido"
+      ],
+      [
+       "lost",
+       "perdido"
+      ]
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "They have finished.",
+     "answer": "They haven't finished.",
+     "tr": "No han terminado.",
+     "explain": "Have not = haven't."
+    },
+    {
+     "type": "translate",
+     "prompt": "He perdido el móvil.",
+     "answer": "I've lost my phone.",
+     "explain": "Resultado presente: present perfect. Con posesivo: my phone.",
+     "accept": [
+      "i have lost my {phone|mobile|mobile phone}"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "It's the best pizza I've ___ eaten!",
+     "options": [
+      "already",
+      "yet",
+      "ever",
+      "never"
+     ],
+     "answer": "ever",
+     "tr": "¡Es la mejor pizza que he comido nunca!",
+     "explain": "Con superlativo: ever."
+    },
+    {
+     "type": "listen",
+     "answer": "We've been there twice.",
+     "tr": "Hemos estado allí dos veces."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Already, yet, since",
+   "focus": "Present perfect con el presente",
+   "tags": [
+    "perfect",
+    "duration"
+   ],
+   "intro": "Just: acabar de. Already: ya. Yet: ya (pregunta) y todavía no (negativa), al final. Duración que sigue: I've lived here for ten years, since 2015. El español usa presente («vivo aquí desde…»); el inglés, no.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "I've lived here ___ five years.",
+     "options": [
+      "during",
+      "from",
+      "for",
+      "since"
+     ],
+     "answer": "for",
+     "tr": "Vivo aquí desde hace cinco años.",
+     "explain": "Cantidad de tiempo: for."
+    },
+    {
+     "type": "choice",
+     "sentence": "She's worked there ___ March.",
+     "options": [
+      "since",
+      "for",
+      "in",
+      "from"
+     ],
+     "answer": "since",
+     "tr": "Trabaja allí desde marzo.",
+     "explain": "Punto de inicio: since."
+    },
+    {
+     "type": "choice",
+     "sentence": "Have you finished ___?",
+     "options": [
+      "since",
+      "ever",
+      "already not",
+      "yet"
+     ],
+     "answer": "yet",
+     "tr": "¿Has terminado ya?",
+     "explain": "En pregunta, yet al final."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "We ___ known each other for years. (have)",
+     "answer": "have",
+     "tr": "Nos conocemos desde hace años.",
+     "explain": "Have known, no «we know».",
+     "accept": [
+      "'ve"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "The train has just left.",
+     "tr": "El tren acaba de salir."
+    },
+    {
+     "type": "translate",
+     "prompt": "Todavía no he comido.",
+     "answer": "I haven't eaten yet.",
+     "explain": "Negativa + yet.",
+     "accept": [
+      "i haven't {eaten|had lunch|had dinner} yet",
+      "i still haven't eaten"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "«Do you want a coffee?» «No, thanks. I've ___ had one.»",
+     "options": [
+      "still",
+      "yet",
+      "already",
+      "ever"
+     ],
+     "answer": "already",
+     "tr": "«¿Quieres un café?» «No, gracias. Ya me he tomado uno.»",
+     "explain": "Afirmativa: already."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Convierte la frase en pregunta.",
+     "source": "She has arrived.",
+     "answer": "Has she arrived?",
+     "tr": "¿Ha llegado?",
+     "explain": "Has pasa delante."
+    },
+    {
+     "type": "choice",
+     "sentence": "How long ___ your car?",
+     "options": [
+      "do you have",
+      "did you had",
+      "have you had",
+      "are you having"
+     ],
+     "answer": "have you had",
+     "tr": "¿Desde cuándo tienes el coche?",
+     "explain": "How long + present perfect."
+    },
+    {
+     "type": "listen",
+     "answer": "He's been ill since Monday.",
+     "tr": "Está enfermo desde el lunes."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "At the doctor's",
+   "focus": "El cuerpo y la salud",
+   "tags": [
+    "health"
+   ],
+   "intro": "What's the matter? = ¿qué te pasa? I've got a headache, a cold, a temperature. Hurt es verbo: my leg hurts. Las partes del cuerpo llevan posesivo: I've broken my arm.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "I've got ___ headache.",
+     "options": [
+      "a",
+      "—",
+      "the",
+      "some"
+     ],
+     "answer": "a",
+     "tr": "Me duele la cabeza.",
+     "explain": "Headache lleva a."
+    },
+    {
+     "type": "choice",
+     "sentence": "I've broken ___ arm.",
+     "options": [
+      "me the",
+      "my",
+      "the",
+      "mine"
+     ],
+     "answer": "my",
+     "tr": "Me he roto el brazo.",
+     "explain": "Con el cuerpo, posesivo."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "My feet ___. (hurt)",
+     "answer": "hurt",
+     "tr": "Me duelen los pies.",
+     "explain": "Feet es plural: sin -s."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a cough",
+       "tos"
+      ],
+      [
+       "a sore throat",
+       "dolor de garganta"
+      ],
+      [
+       "the chemist's",
+       "la farmacia"
+      ],
+      [
+       "a pill",
+       "una pastilla"
+      ],
+      [
+       "a wound",
+       "una herida"
+      ]
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "How long have you had this cough?",
+     "tr": "¿Desde cuándo tiene esta tos?"
+    },
+    {
+     "type": "choice",
+     "sentence": "You look ___. Sit down.",
+     "options": [
+      "pale",
+      "palely",
+      "to be pale",
+      "a pale"
+     ],
+     "answer": "pale",
+     "tr": "Estás pálido. Siéntate.",
+     "explain": "Look + adjetivo."
+    },
+    {
+     "type": "translate",
+     "prompt": "Deberías quedarte en la cama.",
+     "answer": "You should stay in bed.",
+     "explain": "Stay in bed, sin the."
+    },
+    {
+     "type": "choice",
+     "sentence": "Take this ___ a day, after meals.",
+     "options": [
+      "thrice time",
+      "the three times",
+      "three times",
+      "three"
+     ],
+     "answer": "three times",
+     "tr": "Tome esto tres veces al día, después de las comidas.",
+     "explain": "Once, twice, three times a day."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «hurt».",
+     "source": "I've got a pain in my back.",
+     "answer": "My back hurts.",
+     "tr": "Me duele la espalda.",
+     "explain": "La parte del cuerpo es el sujeto."
+    },
+    {
+     "type": "listen",
+     "answer": "Does it hurt when I press here?",
+     "tr": "¿Le duele cuando aprieto aquí?"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Give it to me",
+   "focus": "Pronombres de objeto y algo, alguien",
+   "tags": [
+    "pronouns"
+   ],
+   "intro": "Me, you, him, her, it, us, them van detrás del verbo o de la preposición. Dos órdenes: give me the key / give the key to me. Compuestos: somebody, anything, nowhere… Una sola negación: I didn't see anybody = I saw nobody.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "Can you help ___?",
+     "options": [
+      "our",
+      "to us",
+      "we",
+      "us"
+     ],
+     "answer": "us",
+     "tr": "¿Puedes ayudarnos?",
+     "explain": "Pronombre de objeto: us."
+    },
+    {
+     "type": "choice",
+     "sentence": "I bought ___ a present.",
+     "options": [
+      "hers",
+      "her",
+      "she",
+      "to her"
+     ],
+     "answer": "her",
+     "tr": "Le compré un regalo.",
+     "explain": "Persona delante, sin to."
+    },
+    {
+     "type": "choice",
+     "sentence": "I didn't see ___.",
+     "options": [
+      "somebody",
+      "anybody",
+      "nobody",
+      "no one"
+     ],
+     "answer": "anybody",
+     "tr": "No vi a nadie.",
+     "explain": "Verbo negativo: anybody."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Give the money to ___, not to her. (he)",
+     "answer": "him",
+     "tr": "Dale el dinero a él, no a ella.",
+     "explain": "Tras preposición: him."
+    },
+    {
+     "type": "order",
+     "answer": "Somebody left this letter for you.",
+     "tr": "Alguien dejó esta carta para ti."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "everything",
+       "todo"
+      ],
+      [
+       "nothing",
+       "nada"
+      ],
+      [
+       "nowhere",
+       "en ninguna parte"
+      ],
+      [
+       "somewhere",
+       "en algún sitio"
+      ],
+      [
+       "everybody",
+       "todo el mundo"
+      ]
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Sustituye «the keys» por un pronombre.",
+     "source": "I lost the keys.",
+     "answer": "I lost them.",
+     "tr": "Las perdí.",
+     "explain": "Cosas en plural: them."
+    },
+    {
+     "type": "translate",
+     "prompt": "No hay nada en la caja.",
+     "answer": "There's nothing in the box.",
+     "explain": "O bien: there isn't anything.",
+     "accept": [
+      "there {isn't|is not} anything in the box",
+      "there is nothing in the box"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "Everybody ___ Dolly.",
+     "options": [
+      "are knowing",
+      "know",
+      "do know",
+      "knows"
+     ],
+     "answer": "knows",
+     "tr": "Todo el mundo conoce a Dolly.",
+     "explain": "Everybody lleva el verbo en singular."
+    },
+    {
+     "type": "listen",
+     "answer": "Tell him to wait for me.",
+     "tr": "Dile que me espere."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Too much, not enough",
+   "focus": "Cantidades, too y enough",
+   "tags": [
+    "quantity"
+   ],
+   "intro": "Much + incontable, many + contable, a lot of con los dos. A few (contable) y a little (incontable) = un poco. Too + adjetivo; too much / too many + nombre. Enough va detrás del adjetivo y delante del nombre: old enough, enough money.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "There are too ___ cars.",
+     "options": [
+      "many",
+      "few",
+      "much",
+      "a lot"
+     ],
+     "answer": "many",
+     "tr": "Hay demasiados coches.",
+     "explain": "Contable plural: too many."
+    },
+    {
+     "type": "choice",
+     "sentence": "He isn't old ___ to vote.",
+     "options": [
+      "so",
+      "very",
+      "too",
+      "enough"
+     ],
+     "answer": "enough",
+     "tr": "No tiene edad para votar.",
+     "explain": "Adjetivo + enough."
+    },
+    {
+     "type": "choice",
+     "sentence": "We only need ___ sugar.",
+     "options": [
+      "many",
+      "few",
+      "a little",
+      "a few"
+     ],
+     "answer": "a little",
+     "tr": "Solo necesitamos un poco de azúcar.",
+     "explain": "Incontable: a little."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "We haven't got ___ chairs for everyone.",
+     "answer": "enough",
+     "tr": "No tenemos bastantes sillas para todos.",
+     "explain": "Enough + nombre."
+    },
+    {
+     "type": "order",
+     "answer": "This soup is too hot to eat.",
+     "tr": "Esta sopa está demasiado caliente para comerla."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a slice",
+       "una rebanada"
+      ],
+      [
+       "a bottle",
+       "una botella"
+      ],
+      [
+       "a tin",
+       "una lata"
+      ],
+      [
+       "a pound",
+       "una libra"
+      ],
+      [
+       "half",
+       "la mitad"
+      ]
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Hay demasiado ruido aquí.",
+     "answer": "There's too much noise here.",
+     "explain": "Noise, aquí incontable: too much.",
+     "accept": [
+      "there is too much noise {in |}here",
+      "it's too noisy {in |}here"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «a lot of».",
+     "source": "many problems",
+     "answer": "a lot of problems",
+     "tr": "muchos problemas",
+     "explain": "En afirmativa, a lot of es lo natural.",
+     "accept": [
+      "lots of problems"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "The coffee is ___ strong. I can't drink it.",
+     "options": [
+      "too much",
+      "so much",
+      "enough",
+      "too"
+     ],
+     "answer": "too",
+     "tr": "El café está demasiado fuerte. No puedo beberlo.",
+     "explain": "Too + adjetivo."
+    },
+    {
+     "type": "listen",
+     "answer": "There were a few people in the pub.",
+     "tr": "Había unas cuantas personas en el pub."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "If it rains",
+   "focus": "Primera condicional y used to",
+   "tags": [
+    "conditional",
+    "used-to"
+   ],
+   "intro": "If + presente, will + infinitivo: if it rains, we'll stay. Nunca will tras if. Lo mismo con when, as soon as: when I get home, I'll call. Used to + infinitivo: antes solía (y ya no): I used to smoke.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "If you ___ now, you'll catch the bus.",
+     "options": [
+      "leaving",
+      "leave",
+      "will leave",
+      "left"
+     ],
+     "answer": "leave",
+     "tr": "Si sales ahora, cogerás el autobús.",
+     "explain": "If + presente."
+    },
+    {
+     "type": "choice",
+     "sentence": "I'll tell her when I ___ her.",
+     "options": [
+      "see",
+      "seeing",
+      "will see",
+      "saw"
+     ],
+     "answer": "see",
+     "tr": "Se lo diré cuando la vea.",
+     "explain": "When + presente con sentido futuro."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "If he doesn't pay, we ___ call the police.",
+     "answer": "will",
+     "tr": "Si no paga, llamaremos a la policía.",
+     "explain": "Resultado: will.",
+     "accept": [
+      "'ll"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "We ___ live by the sea.",
+     "options": [
+      "were used",
+      "used to",
+      "use to",
+      "did used"
+     ],
+     "answer": "used to",
+     "tr": "Antes vivíamos junto al mar.",
+     "explain": "Used to + infinitivo."
+    },
+    {
+     "type": "order",
+     "answer": "What will you do if you lose your job?",
+     "tr": "¿Qué harás si pierdes el trabajo?"
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "as soon as",
+       "en cuanto"
+      ],
+      [
+       "unless",
+       "a menos que"
+      ],
+      [
+       "until",
+       "hasta que"
+      ],
+      [
+       "before",
+       "antes de"
+      ],
+      [
+       "after",
+       "después de"
+      ]
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Si llueve, nos quedaremos en casa.",
+     "answer": "If it rains, we'll stay at home.",
+     "explain": "If it rains, sin will.",
+     "accept": [
+      "if it rains we'll stay {at|} home",
+      "we'll stay {at|} home if it rains"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "I used to like coffee.",
+     "answer": "I didn't use to like coffee.",
+     "tr": "Antes no me gustaba el café.",
+     "explain": "Didn't + use to, sin d."
+    },
+    {
+     "type": "choice",
+     "sentence": "Did you ___ to play football?",
+     "options": [
+      "uses",
+      "used",
+      "use",
+      "using"
+     ],
+     "answer": "use",
+     "tr": "¿Antes jugabas al fútbol?",
+     "explain": "Tras did: use to."
+    },
+    {
+     "type": "listen",
+     "answer": "There used to be a cinema here.",
+     "tr": "Aquí antes había un cine."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: The lighthouse café",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo en voz alta.",
+   "passage": "Joan Tregear has lived in the same lighthouse for forty years. Her husband used to look after the light, but nobody has needed a lighthouse keeper since 1998. When he lost his job, Joan had an idea. «People love lighthouses,» she says. «And people love cake.» They opened a café on the ground floor. There are only four tables, and if you want one in summer, you'll have to wait. There's no menu either: you eat what Joan has made that morning. She has never been to London and she doesn't want to go. «I've already got everything I need,» she says. «Except enough chairs.»",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Cuánto tiempo lleva Joan en el faro?",
+     "options": [
+      "Cuarenta años",
+      "Catorce años",
+      "Cuatro años",
+      "Desde 1998"
+     ],
+     "answer": "Cuarenta años",
+     "explain": "«Has lived… for forty years.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿A qué se dedicaba el marido?",
+     "options": [
+      "Cuidaba del faro",
+      "Era pescador",
+      "Vendía sillas",
+      "Hacía pasteles"
+     ],
+     "answer": "Cuidaba del faro",
+     "explain": "«Used to look after the light.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué hay que esperar en verano?",
+     "options": [
+      "Porque Joan cocina despacio",
+      "Porque abre tarde",
+      "Porque no hay camareros",
+      "Porque solo hay cuatro mesas"
+     ],
+     "answer": "Porque solo hay cuatro mesas",
+     "explain": "«There are only four tables.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué se come allí?",
+     "options": [
+      "Lo que haya hecho Joan esa mañana",
+      "Lo que trae cada uno",
+      "Lo que se elige en la carta",
+      "Solo pescado"
+     ],
+     "answer": "Lo que haya hecho Joan esa mañana",
+     "explain": "«You eat what Joan has made that morning.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué dice Joan que le falta?",
+     "options": [
+      "Más clientes",
+      "Un viaje a Londres",
+      "Sillas suficientes",
+      "Una carta"
+     ],
+     "answer": "Sillas suficientes",
+     "explain": "«Except enough chairs.»"
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Nobody has needed a keeper ___ 1998.",
+     "answer": "since",
+     "tr": "Nadie ha necesitado un farero desde 1998.",
+     "explain": "Punto de inicio: since."
+    }
+   ]
+  }
+ ]
+}
