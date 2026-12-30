@@ -104,7 +104,7 @@ function anRadar(sc, color, weak) {
     g += AN_SK.map(([k], i) => sc[k] ? `<circle cx="${pt(i, R * sc[k].v / 20)[0].toFixed(1)}" cy="${pt(i, R * sc[k].v / 20)[1].toFixed(1)}" r="4" fill="${color}"/>` : '').join('');
   } else g += `<polygon points="${[13, 9, 15, 7, 11, 14].map((v, i) => f(pt(i, R * v / 20))).join(' ')}" fill="none" stroke="#B03A2E" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/>`;
   g += AN_SK.map(([k, name], i) => {
-    const [x, y] = pt(i, R + 26), s = sc[k], anc = Math.abs(x - cx) < 4 ? 'middle' : x < cx ? 'end' : 'start';
+    const [x, y] = pt(i, R + 12), s = sc[k], anc = Math.abs(x - cx) < 4 ? 'middle' : x < cx ? 'end' : 'start';
     const y0 = y < cy - R * .6 ? y - 14 : y > cy + R * .6 ? y + 4 : y - 6;
     let out = `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anc}" class="an-ax">${name}</text><text x="${x.toFixed(1)}" y="${(y0 + 21).toFixed(1)}" text-anchor="${anc}" class="an-axv" fill="${s ? anCol(s.v) : '#8E97A3'}">${s ? anNum(s) : '—'}</text>`;
     if (k === weak) { const w = name.length * 8.2 + 18, ex = anc === 'middle' ? x : anc === 'end' ? x - w / 2 + 9 : x + w / 2 - 9; out += `<ellipse class="an-circ" data-weak cx="${ex.toFixed(1)}" cy="${(y0 + 5).toFixed(1)}" rx="${(w / 2).toFixed(1)}" ry="24" transform="rotate(-4 ${ex.toFixed(1)} ${(y0 + 5).toFixed(1)})"/>`; }
