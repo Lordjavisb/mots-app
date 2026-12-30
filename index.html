@@ -1221,6 +1221,7 @@ body[data-gm]{--ground:#DDE1D9}
 html.rt-bg{background:linear-gradient(color-mix(in srgb,var(--ground) 82%,transparent),color-mix(in srgb,var(--ground) 82%,transparent)) fixed,var(--rt-img) var(--rt-x) var(--rt-y)/var(--rt-w,1449px) auto no-repeat fixed,var(--ground)}
 html.rt-bg body{background:transparent}
 @media (prefers-reduced-motion:reduce){.rt-layer .node.rt-hit.unlocked{animation:none}}
+.lvpick{display:grid;gap:8px;margin:14px 0 4px}.lvpick button{display:flex;align-items:baseline;gap:12px;width:100%;padding:11px 14px;border:1px solid var(--line,#D9D4C7);border-radius:12px;background:#fff;text-align:left;color:inherit;font:inherit}.lvpick b{min-width:40px;font:600 20px/1 'Newsreader',Georgia,serif;color:var(--accent)}.lvpick span{font-size:15px}
 </style>
 <link rel="stylesheet" href="plano.css">
 <link rel="stylesheet" href="mesa.css">
@@ -2101,7 +2102,7 @@ function setView(v) {
   if (mode === 'inv' || mode === 'study') saveLast(mode);
   renderNav();
   if (v === 'langs' && typeof renderLangs === 'function') renderLangs();
-  if (v === 'home') { renderHome(); requestAnimationFrame(hm2Pulse); }
+  if (v === 'home') { renderHome(); requestAnimationFrame(hm2Pulse); setTimeout(askLevel, 1200); }
   if (v === 'list') renderList();
   if (v === 'review') startReview();
   if (v === 'lessons') showLessons();
@@ -2307,6 +2308,34 @@ $('#celOk').addEventListener('click', () => $('#celebrate').close());
 $('#celAll').addEventListener('click', () => { $('#celebrate').close(); setView('logros'); });
 $('#aboutClose').addEventListener('click', () => $('#about').close());
 $('#aboutX').addEventListener('click', () => $('#about').close());
+/* La primera vez que entras en un idioma, eliges nivel: la ruta del plano sale ya en ese nivel */
+const LV_DESC = { Alif: 'Aún no leo el alfabeto', A1: 'Empiezo de cero', A2: 'Me defiendo en lo básico', B1: 'Me apaño en lo cotidiano', B2: 'Hablo con soltura', C1: 'Domino el idioma' };
+const lvKeyOf = lang => lang === 'fr' ? LEVEL_KEY : LEVEL_KEY + '.' + lang;
+function needLevel(lang) {
+  try { if (localStorage.getItem(lvKeyOf(lang))) return false; } catch (e) { return false; }
+  return !Object.keys(loadProgress().lessons || {}).some(k => k.startsWith(lang + '-'));
+}
+async function askLevel() {
+  const lang = S.lang;
+  if (S.view !== 'home' || !needLevel(lang) || (navigator.webdriver && !window.__lvtest)) return;
+  if (document.querySelector('dialog[open]')) { const d = document.querySelector('dialog[open]'); d.addEventListener('close', () => setTimeout(askLevel, 250), { once: true }); return; }
+  let c = null;
+  try { const cat = L.catalog || await fetchJson('index.json'); c = (cat.courses || []).find(x => x.id === lang); } catch (e) { c = null; }
+  if (!c || S.view !== 'home' || S.lang !== lang || document.querySelector('dialog[open]')) return;
+  const html = `<p>La ruta del plano se abrirá en ese nivel. Podrás cambiarlo cuando quieras en las pestañas de nivel.</p>
+    <div class="lvpick">${c.levels.map(l => `<button type="button" data-lvpick="${esc(l.id)}"><b>${esc(l.id)}</b><span>${esc(LV_DESC[l.id] || l.name)}</span></button>`).join('')}</div>`;
+  infoDialog('¿Desde qué nivel empiezas?', html);
+  $('#infoClose').textContent = 'Ahora no'; $('#infoClose').className = 'btn-ghost';
+  $('#info').addEventListener('close', () => { $('#infoClose').textContent = 'Entendido'; $('#infoClose').className = 'btn-primary'; }, { once: true });
+}
+$('#info').addEventListener('click', e => {
+  const b = e.target.closest('[data-lvpick]'); if (!b) return;
+  const lang = S.lang, id = b.dataset.lvpick;
+  try { localStorage.setItem(lvKeyOf(lang), id); } catch (err) { /* sin almacenamiento */ }
+  if (L.course === lang) { L.level = id; L.phase = 'list'; }
+  $('#info').close();
+  if (S.view === 'home') setView('home');
+});
 /* «¿Qué es Mots?» se abre solo la primera vez y cuando hay un cambio importante: subir ABOUT_REV para que vuelva a salir */
 const ABOUT_KEY = 'mots.aboutSeen', ABOUT_REV = 'r1';
 let aboutV = ABOUT_REV;
