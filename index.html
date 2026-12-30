@@ -132,9 +132,10 @@ body[data-mode="langs"] .modebar{display:none}
 body[data-view=lessons] .modebar{position:sticky;top:0;z-index:8;margin:0 -20px 4px;padding:2px 20px;background:var(--ground);box-shadow:0 8px 12px -12px rgba(27,35,51,.35)}
 .modebar .mode-av .av-btn.pinned{z-index:40;box-shadow:0 3px 12px rgba(27,35,51,.22)}
 .av-btn.av-gear{display:grid;place-items:center;background:var(--surface);color:var(--ink)}
+.mode-av .av-btn.av-gear{width:36px;height:36px;border-width:0;transform:none}.av-gear svg{width:20px;height:20px}
 body[data-view="avatar"] .modebar .mode-av{visibility:hidden}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mode-brand{display:none;line-height:0}
+.mode-brand{display:none;line-height:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mode-brand img{display:block;height:32px;width:auto}
 body[data-mode="home"] .mode-brand{display:block}
 .mode-name{font:600 18px 'Newsreader',Georgia,serif}
@@ -1040,10 +1041,10 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-kick{margin:0;font:500 13px/1.4 'Archivo',sans-serif;color:var(--muted)}
 .hm2-title{margin:1px 0 0;font:600 24px/1.15 'Newsreader',Georgia,serif}.hm2-title[lang=ar]{font:700 26px/1.5 'Amiri',serif}
 .hm2-peek .btn-primary{width:100%}
-.hm2-duo{display:flex;flex-direction:column;margin:0 0 10px;border:1px solid var(--hair2);border-radius:14px;background:#FBF8F1;overflow:hidden}
+.hm2-duo{display:flex;flex-direction:column;margin:0 0 10px;border:1px solid #D9DFE8;border-radius:14px;background:#F2F4F8;overflow:hidden}
 .hm2-tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;width:100%;min-height:58px;padding:8px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.hm2-tile+.hm2-tile{border-top:1px solid var(--hair2)}
-.hm2-tile:active{background:#F4EEE2}.hm2-tile:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.hm2-tile+.hm2-tile{border-top:1px solid #D9DFE8}
+.hm2-tile:active{background:#E6EAF1}.hm2-tile:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .hm2-pin{grid-row:1/3;position:relative;display:grid;place-items:center;width:32px;height:32px;margin-bottom:4px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 5px rgba(40,30,15,.25)}
 .hm2-pin::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0}
 .hm2-pin-periodista,.hm2-pin-detective{background:#F5D63B}.hm2-pin-f{background:var(--pc,#2F4B8C);color:#fff}
@@ -1053,7 +1054,8 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-tt{min-width:0;font:600 18px/1.2 'Newsreader',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm2-tt[lang="ar"]{font:700 19px/1.4 'Amiri',serif}
 /* la hoja es del mismo color que las carpetas: la pestaña activa y su carpeta llevan el tono de las fichas */
-.hm2-sheet .tf-tab{background:#ECEEE9}.hm2-sheet .tf-tab.active{background:#F4EEE2}.hm2-sheet .tfolder .folder-body{background-color:#F4EEE2}
+.hm2-sheet .tf-tab{background:#E1E6EE}.hm2-sheet .tf-tab.active{background:#EDF0F5}.hm2-sheet .tfolder .folder-body{background-color:#EDF0F5}
+.hm2-sheet .rev-card.due{border-color:#C9D3E3;background:#EDF1F7;color:#2F4B8C}
 .hm2-mid{padding-top:4px;border-top:1px solid var(--hair)}
 .hm2-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
 .hm2-count{font:500 14px 'Archivo',sans-serif;color:var(--muted)}
@@ -1103,6 +1105,7 @@ html{touch-action:pan-x pan-y}
 
 /* ¿Qué es Mots? */
 .about .ab-logo{display:block;width:56px;height:56px;margin:0 0 10px}
+.ab-x{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:var(--surface);box-shadow:0 2px 8px rgba(27,35,51,.18);color:var(--ink);font:600 17px/1 'Archivo',sans-serif;cursor:pointer}
 .about h2{font:600 27px/1.15 'Newsreader',Georgia,serif;letter-spacing:-.4px}
 .about .ab-lead{margin:10px 0 0;color:var(--muted);font-size:15.5px}
 .about .ab-h{margin:22px 0 8px;font:600 14px 'Archivo',sans-serif;color:var(--muted)}
@@ -1122,7 +1125,7 @@ html{touch-action:pan-x pan-y}
 .ficha-cost svg{width:16px;height:16px}
 .hint-poor{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted)}.hint-poor svg{flex:none;margin-top:1px}
 /* Oferta de traslado */
-.hm2-move{margin:22px 0 4px;padding:16px;border:1px dashed var(--hair2);border-radius:14px;background:#FBF8F1}
+.hm2-move{margin:22px 0 4px;padding:16px;border:1px dashed #C9D3E3;border-radius:14px;background:#F2F4F8}
 .t-es{margin:2px 0 0;font:400 14px/1.35 'Archivo',sans-serif;color:var(--muted);text-align:left}
 #lessonBox .banner [lang="ar"],.hm2-move [lang="ar"]{text-align:left}.banner .kicker[lang="ar"],.mv-paper[lang="ar"]{font:700 16px/1.5 'Amiri',serif;letter-spacing:0}
 .hm2-move h3[lang="ar"]{font:700 23px/1.4 'Amiri',serif}.mv-txt[lang="ar"]{font:400 19px/1.75 'Amiri',serif;text-align:right!important}.level-name [lang="ar"]{font:700 19px/1.3 'Amiri',serif}
@@ -1245,7 +1248,7 @@ html.rt-bg body{background:transparent}
 <div class="app">
   <div class="modebar" id="modebar">
     <button type="button" class="btn-link home-link" id="goHome">← Atrás</button>
-    <span class="mode-brand" aria-hidden="true"><img src="marca.svg" alt="" width="105" height="32"></span>
+    <button type="button" class="mode-brand" id="brandBtn" aria-label="¿Qué es Mots?"><img src="marca.svg" alt="" width="105" height="32"></button>
     <span class="mode-name sr-only" id="modeName"></span>
     <span class="mode-av" id="modeAv"></span>
   </div>
@@ -1350,25 +1353,27 @@ html.rt-bg body{background:transparent}
 </div>
 
 <dialog id="about" class="about" aria-labelledby="aboutTitle">
+  <button type="button" class="ab-x" id="aboutX" aria-label="Cerrar">✕</button>
   <img class="ab-logo" src="marca.svg" alt="" width="56" height="56">
   <h2 id="aboutTitle" tabindex="-1" autofocus>Aprende un idioma resolviendo casos</h2>
-  <p class="ab-lead">En Mots tienes un despacho en otra ciudad: Lyon si aprendes francés, Ammán si aprendes árabe, Lisboa si aprendes portugués y Cambridge si aprendes inglés. Te formas con lecciones cortas y usas lo aprendido para investigar los casos de sus barrios.</p>
+  <p class="ab-lead">En Mots tienes un despacho en otra ciudad: Lyon si aprendes francés, Amán si aprendes árabe, Lisboa si aprendes portugués y Cambridge si aprendes inglés. Te formas con lecciones cortas y usas lo aprendido para investigar los casos de sus barrios.</p>
   <h3 class="ab-h">Cómo funciona</h3>
   <ol class="ab-steps">
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Elige un idioma</b><p>Cada uno tiene su ciudad y su despacho. Puedes llevar varios a la vez.</p></div></li>
-    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span><div><b>Fórmate</b><p>Lecciones de pocos minutos, desde cero hasta C1. En árabe se empieza por el alfabeto. Además tienes práctica de gramática, juegos de vocabulario y teoría.</p></div></li>
-    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><div><b>Investiga</b><p>Cada barrio del plano guarda casos. Hasta A2 trabajas como periodista; desde B1, como detective. Registra lugares, habla con testigos y anota pistas. Cada nivel desde B1 es una temporada: cuatro casos con una trama de fondo que se juegan en orden. Se abren con 3 estrellas en las lecciones del nivel o con la prueba de acceso.</p></div></li>
+    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span><div><b>Fórmate</b><p>Cada nivel es una ruta por los barrios del plano y cada lección, una parada; tu avatar marca por dónde vas. Son lecciones de pocos minutos, desde cero hasta C1, y en árabe se empieza por el alfabeto. Aparte tienes práctica a la carta, juegos de vocabulario y teoría.</p></div></li>
+    <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><div><b>Investiga</b><p>En el mismo plano, cada barrio guarda casos. Hasta A2 trabajas como periodista; desde B1, como detective. Registra lugares, habla con testigos y anota pistas. Cada nivel desde B1 es una temporada: cuatro casos con una trama de fondo que se juegan en orden. Se abren con 3 estrellas en las lecciones del nivel o con la prueba de acceso.</p></div></li>
     <li><span class="ab-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><div><b>Guarda palabras</b><p>Las que quieras recordar van a la libreta «Mis palabras», que te dice cada día cuáles toca repasar.</p></div></li>
   </ol>
   <h3 class="ab-h">Trucos</h3>
   <ul class="ab-tips">
+    <li>En el despacho, acerca el plano para ver la ruta y las paradas; las fichas de abajo te llevan a tu caso y a tu siguiente lección.</li>
     <li>Toca cualquier palabra en el idioma que estudias y verás su traducción.</li>
     <li>Nada suena solo: pulsa el altavoz para oír una palabra o un diálogo.</li>
     <li>En las lecciones de árabe, hasta B1, la lectura en letras latinas aparece debajo del texto.</li>
     <li>Cada día hay una palabra secreta que adivinar, y tu racha sube si practicas a diario.</li>
     <li>Las fichas se ganan superando lecciones y resolviendo casos. Sirven para pedir pistas, que son caras: úsalas con cabeza.</li>
   </ul>
-  <p class="ab-note">No necesitas cuenta: tu progreso se guarda en este móvil. Si borras los datos del navegador, se pierde.</p>
+  <p class="ab-note">La rueda de arriba a la derecha abre tu ficha y los ajustes, y la marca Mots vuelve a mostrar esta guía. No necesitas cuenta: tu progreso se guarda en este móvil. Si borras los datos del navegador, se pierde.</p>
   <details class="ab-cred"><summary>Créditos</summary><p>El diccionario usa contenido de Wiktionary (fr, es y en.wiktionary.org), con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a> y adaptado para Mots, y equivalencias de MyMemory.</p></details>
   <button type="button" class="btn-primary" id="aboutClose">Empezar</button>
 </dialog>
@@ -2308,6 +2313,9 @@ $('#info').addEventListener('click', e => { if (e.target !== e.currentTarget) re
 $('#celOk').addEventListener('click', () => $('#celebrate').close());
 $('#celAll').addEventListener('click', () => { $('#celebrate').close(); setView('logros'); });
 $('#aboutClose').addEventListener('click', () => $('#about').close());
+$('#aboutX').addEventListener('click', () => $('#about').close());
+/* La marca de arriba abre «¿Qué es Mots?» desde cualquier pantalla */
+$('#brandBtn').addEventListener('click', () => { const d = $('#about'); if (d.open) return; $('#aboutClose').textContent = 'Entendido'; d.showModal(); d.scrollTop = 0; });
 $('#about').addEventListener('click', e => {
   if (e.target !== e.currentTarget) return;
   const r = e.currentTarget.getBoundingClientRect();
