@@ -153,6 +153,146 @@
     ],
     "clue": "letter",
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "glasses",
+      "x": 55.7,
+      "y": 52.2,
+      "w": 17.1,
+      "h": 6.0,
+      "word": [
+       "the glasses",
+       "las gafas"
+      ],
+      "acts": [
+       {
+        "v": "Pick up",
+        "es": "Coger",
+        "fr": "He was wearing them when he was found. There’s still a thumbprint on one lens.",
+        "tr": "Las llevaba puestas cuando lo encontraron. En un cristal queda la huella de un pulgar.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "folder",
+      "x": 53.7,
+      "y": 69.1,
+      "w": 41.5,
+      "h": 19.5,
+      "word": [
+       "the folder",
+       "la carpeta"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "Empty. He had got it ready for some papers that he never brought home.",
+        "tr": "Vacía. La tenía preparada para unos papeles que no llegó a traer a casa.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "beermat",
+      "x": 72.0,
+      "y": 61.2,
+      "w": 11.6,
+      "h": 4.9,
+      "word": [
+       "the beer mat",
+       "el posavasos"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The Blind Magpie. On the back there is a single letter: T.",
+        "tr": "The Blind Magpie. Por detrás, una sola letra: T."
+       }
+      ]
+     },
+     {
+      "id": "photo",
+      "x": 42.7,
+      "y": 79.1,
+      "w": 20.6,
+      "h": 15.1,
+      "word": [
+       "the photograph",
+       "la fotografía"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The same tall man, the same small girl. On the back, in her father’s hand: «Tom and the boss.»",
+        "tr": "El mismo hombre alto, la misma niña. Por detrás, con letra de su padre: «Tom and the boss»."
+       }
+      ]
+     },
+     {
+      "id": "whistle",
+      "x": 27.0,
+      "y": 87.2,
+      "w": 11.0,
+      "h": 6.3,
+      "word": [
+       "the whistle",
+       "el silbato"
+      ],
+      "acts": [
+       {
+        "v": "Try",
+        "es": "Probar",
+        "fr": "Maggie blows it, not very hard. A pigeon leaves the roof.",
+        "tr": "Maggie lo hace sonar, sin mucha fuerza. Una paloma se va del tejado."
+       }
+      ]
+     },
+     {
+      "id": "boat",
+      "x": 9.3,
+      "y": 80.0,
+      "w": 18.6,
+      "h": 8.1,
+      "word": [
+       "the paper boat",
+       "el barco de papel"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "So that’s where she had learnt to make them.",
+        "tr": "Así que fue aquí donde aprendió a hacerlos."
+       }
+      ]
+     },
+     {
+      "id": "trunk",
+      "x": 9.9,
+      "y": 37.1,
+      "w": 42.4,
+      "h": 42.4,
+      "word": [
+       "the trunk",
+       "el baúl"
+      ],
+      "acts": [
+       {
+        "v": "Smell",
+        "es": "Oler",
+        "fr": "Leather, dust and peppermints. Maggie shuts her eyes for a second.",
+        "tr": "Cuero, polvo y caramelos de menta. Maggie cierra los ojos un segundo."
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -255,8 +395,8 @@
    "place": "Sir Raymond’s house, Newnham",
    "kind": "dialogue",
    "art": "ld-halloran-house",
-   "intro": "The conservatory is full of orchids, and Sir Raymond is talking to one of them. He has put out three cups. He was expecting you, or he would like you to think so.",
-   "introEs": "El invernadero está lleno de orquídeas, y sir Raymond habla con una de ellas. Ha sacado tres tazas. Os esperaba, o le gustaría que lo creyerais.",
+   "intro": "The conservatory is full of orchids, and Sir Raymond is talking to one of them. He has put out three cups and only two chairs. He was expecting you, or he would like you to think so.",
+   "introEs": "El invernadero está lleno de orquídeas, y sir Raymond habla con una de ellas. Ha sacado tres tazas y solo dos sillas. Os esperaba, o le gustaría que lo creyerais.",
    "chapter": {
     "title": "Day 2 · Tuesday",
     "text": "A restful house.",
@@ -370,7 +510,7 @@
    "voicemail": {
     "who": "connie",
     "time": "Wednesday, 11.58 pm",
-    "fr": "It’s Connie, love. Dev’s mended the floor, and I’ve done the glasses twice. They’ve all said yes. The prison’s sending a van. I’ve put eight chairs in the cellar, with the hatch in the ceiling open, so they’ll hear every word from the bar, and they won’t know who’s talking. And the plaque’s come. It’s lovely. «Thomas Larkin, who disappeared on the 4th of November 1993.» Disappeared, it says. I didn’t let them put how. I’ve never told a living soul how. So don’t you go telling anybody either.",
+    "fr": "It’s Connie, love. Dev’s mended the floor, and I’ve done the glasses twice. They’ve all said yes. The prison’s sending a van. I’ve put eight chairs in the cellar, right under the trapdoor. You can hear every word through it, and they won’t know who’s talking. And the plaque’s come. It’s lovely. «Thomas Larkin, who disappeared on the 4th of November 1993.» Disappeared, it says. I didn’t let them put how. I’ve never told a living soul how. So don’t you go telling anybody either.",
     "label": "Voicemail · 1 new message"
    },
    "gate": {
@@ -489,8 +629,8 @@
    "place": "The Blind Magpie, reopened",
    "kind": "dialogue",
    "art": "ld-magpie-bar",
-   "intro": "Friday, seven o’clock. Every light is on. Sir Raymond taps a glass, and the whole bar goes quiet, and so does the cellar underneath it. By the door, a tall man is hanging up his coat with his back to the room.",
-   "introEs": "Viernes, siete de la tarde. Están todas las luces encendidas. Sir Raymond da unos golpecitos en una copa y el bar entero se calla, y también el sótano que hay debajo. Junto a la puerta, un hombre alto cuelga el abrigo de espaldas a la sala.",
+   "intro": "Friday, seven o’clock. Every light is on. Sir Raymond taps a glass, and the whole bar goes quiet, and so does the cellar underneath it. By the door, a tall man has hung up his coat and his hat, and is standing with his back to the room.",
+   "introEs": "Viernes, siete de la tarde. Están todas las luces encendidas. Sir Raymond da unos golpecitos en una copa y el bar entero se calla, y también el sótano que hay debajo. Junto a la puerta, un hombre alto ha colgado el abrigo y el sombrero, y está de espaldas a la sala.",
    "chapter": {
     "title": "Day 4 · Friday",
     "text": "Last orders.",
@@ -825,6 +965,10 @@
   }
  },
  "glossary": [
+  [
+   "trapdoor",
+   "trampilla"
+  ],
   [
    "flights",
    "tramos de escalera",

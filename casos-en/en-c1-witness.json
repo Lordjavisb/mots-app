@@ -205,6 +205,146 @@
      "comprehension"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "bed",
+      "x": 0.0,
+      "y": 49.6,
+      "w": 56.0,
+      "h": 50.1,
+      "word": [
+       "the bed",
+       "la cama"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "The sheets are cold and smooth. Nobody slept here on Sunday, nor even lay down.",
+        "tr": "Las sábanas están frías y lisas. El domingo aquí no durmió nadie, ni se acostó siquiera.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "coat",
+      "x": 29.0,
+      "y": 16.2,
+      "w": 20.9,
+      "h": 30.8,
+      "word": [
+       "the coat",
+       "el abrigo"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It was freezing outside, and his coat never left its hanger.",
+        "tr": "Fuera helaba, y el abrigo no salió de la percha.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "cake",
+      "x": 64.4,
+      "y": 57.7,
+      "w": 10.2,
+      "h": 4.9,
+      "word": [
+       "the cake",
+       "la tarta"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Whoever brought it had stayed long enough to cut it.",
+        "tr": "Quien la trajo se quedó el tiempo suficiente para cortarla."
+       }
+      ]
+     },
+     {
+      "id": "pen",
+      "x": 56.3,
+      "y": 59.8,
+      "w": 7.5,
+      "h": 2.3,
+      "word": [
+       "the pen",
+       "la pluma"
+      ],
+      "acts": [
+       {
+        "v": "Try",
+        "es": "Probar",
+        "fr": "It writes at the first touch. It has been used lately, after two years in a drawer.",
+        "tr": "Escribe a la primera. La han usado hace poco, tras dos años en un cajón."
+       }
+      ]
+     },
+     {
+      "id": "clock",
+      "x": 54.8,
+      "y": 14.4,
+      "w": 12.8,
+      "h": 10.4,
+      "word": [
+       "the clock",
+       "el reloj"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s an hour ahead of your watch, and quite sure of itself.",
+        "tr": "Va una hora adelantado respecto al tuyo, y no lo duda."
+       }
+      ]
+     },
+     {
+      "id": "record",
+      "x": 74.9,
+      "y": 60.3,
+      "w": 21.8,
+      "h": 18.6,
+      "word": [
+       "the record player",
+       "el tocadiscos"
+      ],
+      "acts": [
+       {
+        "v": "Turn on",
+        "es": "Encender",
+        "fr": "A dance tune from before you were born. This must be the song that woke him.",
+        "tr": "Un baile de antes de que nacieras. Esta debe de ser la canción que lo despertó."
+       }
+      ]
+     },
+     {
+      "id": "picture",
+      "x": 73.4,
+      "y": 21.6,
+      "w": 16.8,
+      "h": 17.2,
+      "word": [
+       "the picture",
+       "el cuadro"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The old police station. He had hung it where he could see it from his pillow.",
+        "tr": "La antigua comisaría. La había colgado donde pudiera verla desde la almohada."
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -254,8 +394,8 @@
    "place": "The Willows, the garden",
    "kind": "task",
    "art": "ld-carehome-garden",
-   "intro": "There is a bench, a frozen birdbath and a path which leads nowhere in particular. Samuel shows you the keypad by the door, and then his own hand, as if they had both let him down.",
-   "introEs": "Hay un banco, una pila para pájaros helada y un sendero que no lleva a ninguna parte. Samuel os enseña el teclado de la puerta y luego su propia mano, como si le hubieran fallado los dos.",
+   "intro": "There is a bench, a frozen birdbath and one lighted window upstairs. The ambulance men left his slippers behind, and nobody has liked to pick them up. Samuel shows you the keypad by the door, and then his own hand, as if they had both let him down.",
+   "introEs": "Hay un banco, una pila para pájaros helada y una sola ventana encendida arriba. Los de la ambulancia se dejaron las zapatillas, y nadie se ha atrevido a recogerlas. Samuel os enseña el teclado de la puerta y luego su propia mano, como si le hubieran fallado los dos.",
    "chapter": {
     "title": "Day 2 · Tuesday",
     "text": "Five past eight.",
@@ -339,8 +479,8 @@
    "place": "The police station",
    "kind": "dialogue",
    "art": "ld-police-office",
-   "intro": "Claire Voss’s office is so tidy that it seems to be waiting for somebody else. There is one photograph on the wall: a young constable shaking hands with Sir Raymond Halloran.",
-   "introEs": "El despacho de Claire Voss está tan ordenado que parece esperar a otra persona. En la pared hay una sola foto: una agente joven dándole la mano a sir Raymond Halloran.",
+   "intro": "Claire Voss’s desk is so tidy that it seems to be waiting for somebody else. There is one photograph on it: a very young constable, sitting beside Sir Raymond Halloran.",
+   "introEs": "La mesa de Claire Voss está tan ordenada que parece esperar a otra persona. Encima hay una sola foto: una agente jovencísima, sentada junto a sir Raymond Halloran.",
    "lines": [
     {
      "who": "voss",
@@ -521,8 +661,8 @@
    "place": "The law courts",
    "kind": "dialogue",
    "art": "ld-courtroom",
-   "intro": "The corridor outside Court Two. Claire Voss is in uniform, with her gloves in her hand. She’s here to tell the judges, with regret, that there is no witness.",
-   "introEs": "El pasillo de la Sala 2. Claire Voss va de uniforme, con los guantes en la mano. Ha venido a decir a los jueces, con pesar, que no hay testigo.",
+   "intro": "The corridor outside Court Two. Maggie has put Bill’s hat on the bench, where he would have been sitting. Claire Voss is in uniform, with her gloves in her hand. She’s here to tell the judges, with regret, that there is no witness.",
+   "introEs": "El pasillo de la Sala 2. Maggie ha dejado el sombrero de Bill en el banco, donde habría estado sentado él. Claire Voss va de uniforme, con los guantes en la mano. Ha venido a decir a los jueces, con pesar, que no hay testigo.",
    "chapter": {
     "title": "Day 4 · Monday",
     "text": "Court Two.",
@@ -607,8 +747,8 @@
    "place": "Quill & Daughter",
    "kind": "task",
    "art": "ld-agency",
-   "intro": "One more page, for the judges. Bill’s hat is on the desk. Nobody has suggested moving it.",
-   "introEs": "Una página más, para los jueces. El sombrero de Bill está en la mesa. Nadie ha propuesto quitarlo.",
+   "intro": "One more page, for the judges. Bill’s hat is back on the desk. Nobody has suggested moving it.",
+   "introEs": "Una página más, para los jueces. El sombrero de Bill vuelve a estar en la mesa. Nadie ha propuesto quitarlo.",
    "gate": {
     "type": "write",
     "prompt": "Explica al tribunal quién llevó a Bill al jardín y qué iba a declarar.",

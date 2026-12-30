@@ -186,8 +186,8 @@
    "place": "The Blind Magpie, the cellar",
    "kind": "document",
    "art": "ld-magpie-cellar-v",
-   "intro": "The barrels have gone, but the smell has stayed. On a shelf behind the pump there is a school exercise book which nobody has opened since the night the pub was shut.",
-   "introEs": "Los barriles ya no están, pero el olor se ha quedado. En un estante, detrás de la bomba, hay un cuaderno escolar que nadie ha abierto desde la noche en que cerraron el pub.",
+   "intro": "All the barrels have gone but one, and the smell has stayed. On a shelf under the hole in the wall there is a school exercise book which nobody has opened since the night the pub was shut.",
+   "introEs": "Se han llevado todos los barriles menos uno, y el olor se ha quedado. En un estante, debajo del agujero de la pared, hay un cuaderno escolar que nadie ha abierto desde la noche en que cerraron el pub.",
    "doc": {
     "type": "Cellar book, last page",
     "text": "Thu 4 Nov. Barrels in: 4. Barrels out: 4.\n10.30 T.L. leaves by the front. Says goodnight, which he never does.\n11.05 Time called.\n11.40 T.L. in again, by the hatch. Soaked. Brandy, on the house.\nMust get more towels."
@@ -214,6 +214,146 @@
      "comprehension"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "hole",
+      "x": 19.2,
+      "y": 8.6,
+      "w": 25.0,
+      "h": 23.4,
+      "word": [
+       "the hole",
+       "el agujero"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "A second wall, right behind the first. Its bricks lean on one another like people going home from a party.",
+        "tr": "Una segunda pared, justo detrás de la primera. Los ladrillos se apoyan unos en otros como quien vuelve de una fiesta.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "hatch",
+      "x": 62.4,
+      "y": 2.3,
+      "w": 29.9,
+      "h": 39.4,
+      "word": [
+       "the hatch",
+       "la trampilla"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It opens straight onto the river. Whoever used it would have come in wet.",
+        "tr": "Da directamente al río. Quien entrara por aquí llegaría mojado.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "trowel",
+      "x": 24.7,
+      "y": 32.7,
+      "w": 19.2,
+      "h": 8.6,
+      "word": [
+       "the trowel",
+       "la paleta"
+      ],
+      "acts": [
+       {
+        "v": "Pick up",
+        "es": "Coger",
+        "fr": "Rusty, and hardly worn. It was bought for one job and never used again.",
+        "tr": "Oxidada y casi sin gastar. La compraron para una sola obra y no volvió a usarse."
+       }
+      ]
+     },
+     {
+      "id": "glass",
+      "x": 10.2,
+      "y": 55.9,
+      "w": 9.6,
+      "h": 11.6,
+      "word": [
+       "the brandy glass",
+       "la copa de brandy"
+      ],
+      "acts": [
+       {
+        "v": "Smell",
+        "es": "Oler",
+        "fr": "It’s fresh. Somebody has been down here this week, and not to work.",
+        "tr": "Está recién servida. Alguien ha bajado aquí esta semana, y no a trabajar."
+       }
+      ]
+     },
+     {
+      "id": "pouch",
+      "x": 24.7,
+      "y": 63.1,
+      "w": 20.3,
+      "h": 15.8,
+      "word": [
+       "the pouch",
+       "la bolsita"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Oilcloth, with the needle still threaded. The stitches in the card were just as neat.",
+        "tr": "Hule, con la aguja aún enhebrada. Las puntadas de la placa eran igual de finas."
+       }
+      ]
+     },
+     {
+      "id": "towels",
+      "x": 36.6,
+      "y": 52.9,
+      "w": 27.9,
+      "h": 16.7,
+      "word": [
+       "the towels",
+       "las toallas"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "Stiff as cardboard. They were folded wet, by somebody in a hurry.",
+        "tr": "Tiesas como el cartón. Las doblaron mojadas, y con prisa."
+       }
+      ]
+     },
+     {
+      "id": "barrel",
+      "x": 68.5,
+      "y": 58.7,
+      "w": 25.8,
+      "h": 31.5,
+      "word": [
+       "the barrel",
+       "el barril"
+      ],
+      "acts": [
+       {
+        "v": "Try",
+        "es": "Probar",
+        "fr": "You knock on it. It’s empty: the only thing down here that has nothing to hide.",
+        "tr": "Le das unos golpes. Está vacío: es lo único de aquí abajo que no esconde nada."
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -353,8 +493,8 @@
    "place": "St Audrey’s churchyard",
    "kind": "dialogue",
    "art": "ld-churchyard",
-   "intro": "A silver-haired man in a beautiful overcoat is choosing the place where Tom will lie. He opens his arms when he sees Maggie, and she stops just out of reach.",
-   "introEs": "Un hombre de pelo plateado y abrigo magnífico está eligiendo el sitio donde descansará Tom. Al ver a Maggie abre los brazos, y ella se detiene justo donde no alcanzan.",
+   "intro": "A silver-haired man in a beautiful overcoat is admiring the strip of fresh turf where Tom will lie. He has left his umbrella on the bench, like a man who is quite at home here. He opens his arms when he sees Maggie, and she stops just out of reach.",
+   "introEs": "Un hombre de pelo plateado y abrigo magnífico contempla el rectángulo de césped nuevo donde descansará Tom. Ha dejado el paraguas en el banco, como quien está en su casa. Al ver a Maggie abre los brazos, y ella se detiene justo donde no alcanzan.",
    "lines": [
     {
      "who": "halloran",
@@ -534,8 +674,8 @@
    "place": "The Blind Magpie",
    "kind": "dialogue",
    "art": "ld-magpie-pub",
-   "intro": "Connie has let herself in with a key she handed in thirty years ago. She is standing behind the bar, because she wouldn’t know where else to stand.",
-   "introEs": "Connie ha entrado con una llave que entregó hace treinta años. Está de pie detrás de la barra, porque no sabría dónde ponerse si no.",
+   "intro": "Connie has let herself in by the side door, with a key she handed in thirty years ago. She is standing behind the bar, because she wouldn’t know where else to stand.",
+   "introEs": "Connie ha entrado por la puerta lateral, con una llave que entregó hace treinta años. Está de pie detrás de la barra, porque no sabría dónde ponerse si no.",
    "lines": [
     {
      "who": "connie",
@@ -868,6 +1008,10 @@
   [
    "plaster",
    "yeso"
+  ],
+  [
+   "turf",
+   "césped"
   ],
   [
    "oilcloth",
