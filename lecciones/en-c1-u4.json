@@ -1,0 +1,826 @@
+{
+ "id": "en-c1-u4",
+ "lang": "en",
+ "level": "C1",
+ "title": "The living language",
+ "description": "Ingleses del mundo, trampas, jerga y letra pequeña.",
+ "region": "Dublin",
+ "theme": "village",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Englishes of the world",
+   "focus": "Escocia, Irlanda, Australia y la India",
+   "tags": [
+    "varieties"
+   ],
+   "intro": "En Escocia, wee es pequeño, aye es sí y a loch, un lago. En Irlanda, grand significa bien, the craic es la diversión y I'm after eating equivale a I've just eaten. En Australia, arvo es la tarde, a barbie, una barbacoa, y no worries, de nada. En la India, to prepone es adelantar una cita.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "wee",
+       "pequeño (Escocia)"
+      ],
+      [
+       "the craic",
+       "la diversión, el ambiente (Irlanda)"
+      ],
+      [
+       "arvo",
+       "la tarde (Australia)"
+      ],
+      [
+       "to prepone",
+       "adelantar una cita (India)"
+      ],
+      [
+       "aye",
+       "sí (Escocia)"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "Un irlandés te dice «I'm after losing my keys». ¿Qué ha pasado?",
+     "options": [
+      "Ha encontrado las llaves",
+      "Busca las llaves",
+      "Quiere perderlas",
+      "Acaba de perder las llaves"
+     ],
+     "answer": "Acaba de perder las llaves",
+     "explain": "Be after + -ing calca el gaélico y equivale a have just + participio."
+    },
+    {
+     "type": "choice",
+     "prompt": "«How are you?» «Grand.» En Dublín, la respuesta significa…",
+     "options": [
+      "Enorme",
+      "Bien, sin más",
+      "Fatal",
+      "Rico"
+     ],
+     "answer": "Bien, sin más",
+     "explain": "Grand = bien, correcto. No indica entusiasmo."
+    },
+    {
+     "type": "choice",
+     "prompt": "Un australiano te cita «this arvo». ¿Cuándo?",
+     "options": [
+      "Esta noche",
+      "El fin de semana",
+      "Mañana",
+      "Esta tarde"
+     ],
+     "answer": "Esta tarde",
+     "explain": "Arvo = afternoon. El australiano abrevia y añade -o o -ie."
+    },
+    {
+     "type": "choice",
+     "sentence": "In India, «to prepone» a meeting is to ___.",
+     "options": [
+      "bring it forward",
+      "put it off",
+      "extend it",
+      "cancel it"
+     ],
+     "answer": "bring it forward",
+     "tr": "En la India, prepone es adelantar una reunión.",
+     "explain": "Formado sobre postpone."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a inglés estándar.",
+     "source": "I'm after having my dinner.",
+     "answer": "I've just had my dinner.",
+     "tr": "Acabo de cenar.",
+     "explain": "Be after + -ing = have just + participio.",
+     "accept": [
+      "i have just {had|eaten} {my |}dinner"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a inglés estándar.",
+     "source": "It's a wee house by the loch.",
+     "answer": "It's a small house by the lake.",
+     "tr": "Es una casa pequeña junto al lago.",
+     "explain": "Wee = small; loch = lake.",
+     "accept": [
+      "it is a {small|little|tiny} house by the lake"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "No hay de qué. (a la australiana)",
+     "answer": "No worries.",
+     "explain": "Vale por you're welcome y por that's fine."
+    },
+    {
+     "type": "order",
+     "answer": "The craic was mighty at the wedding last night.",
+     "tr": "Anoche hubo un ambientazo en la boda."
+    },
+    {
+     "type": "listen",
+     "answer": "Will you have a wee dram before you go?",
+     "tr": "¿Te tomas un whiskecito antes de irte?"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Eventually is not eventualmente",
+   "focus": "Más falsos amigos",
+   "tags": [
+    "false-friends"
+   ],
+   "intro": "Eventually es al final; eventualmente, possibly. Actual es real; actual, current. To assist es ayudar; to resume, reanudar; to pretend, fingir. A casualty es una víctima; casualidad, coincidence. Fabric es tela; a policy, una política o póliza; an argument, a menudo, una discusión; compromise, una solución intermedia.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "The talks will ___ on Monday after a two-week break.",
+     "options": [
+      "assume",
+      "resume",
+      "summarise",
+      "retake"
+     ],
+     "answer": "resume",
+     "tr": "Las conversaciones se reanudarán el lunes tras dos semanas de pausa.",
+     "explain": "Resume = reanudar; resumir = summarise."
+    },
+    {
+     "type": "choice",
+     "sentence": "Three ___ were reported after the fire.",
+     "options": [
+      "casualness",
+      "causalities",
+      "casualties",
+      "coincidences"
+     ],
+     "answer": "casualties",
+     "tr": "Se registraron tres víctimas tras el incendio.",
+     "explain": "Casualty = víctima, herido o muerto."
+    },
+    {
+     "type": "choice",
+     "sentence": "Neither side got what it wanted, but they reached a ___.",
+     "options": [
+      "commitment",
+      "compromised",
+      "compromise",
+      "promise of"
+     ],
+     "answer": "compromise",
+     "tr": "Ninguna parte logró lo que quería, pero llegaron a un acuerdo intermedio.",
+     "explain": "Compromise = concesión mutua; compromiso = commitment."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "It was pure ___ that we met in Dublin. (= casualidad)",
+     "answer": "coincidence",
+     "tr": "Fue pura casualidad que nos encontráramos en Dublín.",
+     "explain": "Casualidad = coincidence o chance.",
+     "accept": [
+      "chance"
+     ]
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "the fabric",
+       "la tela"
+      ],
+      [
+       "an argument",
+       "una discusión"
+      ],
+      [
+       "large",
+       "grande"
+      ],
+      [
+       "the actual cost",
+       "el coste real"
+      ],
+      [
+       "a carpet",
+       "una moqueta"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "«He eventually confessed» significa que…",
+     "options": [
+      "Quizá confiese",
+      "Al final confesó",
+      "Confesó de vez en cuando",
+      "Confesó por casualidad"
+     ],
+     "answer": "Al final confesó",
+     "explain": "Eventually = tras un tiempo, al final."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Sustituye «in the end» por un adverbio.",
+     "source": "In the end, the truth came out.",
+     "answer": "Eventually, the truth came out.",
+     "tr": "Al final salió la verdad.",
+     "explain": "Eventually nunca es «eventualmente».",
+     "accept": [
+      "the truth eventually came out",
+      "the truth came out eventually"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Fingió no conocerme.",
+     "answer": "He pretended not to know me.",
+     "explain": "Pretend = fingir; pretender = intend o try.",
+     "accept": [
+      "{he|she} pretended {not to know me|{that |}{he|she} didn't know me}"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "The current policy does not cover flood damage.",
+     "tr": "La póliza actual no cubre los daños por inundación."
+    },
+    {
+     "type": "listen",
+     "answer": "We had a terrible argument about the carpet.",
+     "tr": "Tuvimos una discusión terrible por la moqueta."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Its or it's?",
+   "focus": "Homófonos y dudas de ortografía",
+   "tags": [
+    "spelling"
+   ],
+   "intro": "Tropiezan hasta los nativos: its (su) e it's (it is); their, there y they're; affect (verbo) y effect (nombre); principal (principal, director) y principle (principio); stationary (quieto) y stationery (papelería); lose (perder) y loose (suelto); practise (verbo) y practice (nombre) en británico.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "The company has lost ___ licence.",
+     "options": [
+      "it",
+      "its",
+      "their's",
+      "it's"
+     ],
+     "answer": "its",
+     "tr": "La empresa ha perdido la licencia.",
+     "explain": "Posesivo, sin apóstrofo."
+    },
+    {
+     "type": "choice",
+     "sentence": "The scandal had no ___ on the election.",
+     "options": [
+      "effect",
+      "effects of",
+      "affect",
+      "affection"
+     ],
+     "answer": "effect",
+     "tr": "El escándalo no influyó en las elecciones.",
+     "explain": "Nombre: effect. Verbo: affect."
+    },
+    {
+     "type": "choice",
+     "sentence": "She resigned as a matter of ___.",
+     "options": [
+      "principality",
+      "principle",
+      "principles of",
+      "principal"
+     ],
+     "answer": "principle",
+     "tr": "Dimitió por una cuestión de principios.",
+     "explain": "Principle = principio moral."
+    },
+    {
+     "type": "choice",
+     "sentence": "Don't ___ your ticket.",
+     "options": [
+      "lose",
+      "loose",
+      "loss",
+      "lost"
+     ],
+     "answer": "lose",
+     "tr": "No pierdas la entrada.",
+     "explain": "Lose /luːz/ = perder; loose /luːs/ = suelto."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "The van was completely ___ when they hit it. (= parada; termina en -ary)",
+     "answer": "stationary",
+     "tr": "La furgoneta estaba completamente parada cuando la golpearon.",
+     "explain": "Con a de «parada»; stationery, con e, es papelería."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Doctors have to ___ for years. (= practicar; ortografía británica)",
+     "answer": "practise",
+     "tr": "Los médicos tienen que practicar durante años.",
+     "explain": "Verbo con s, nombre con c."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Corrige las dos faltas.",
+     "source": "Their going to sell there house.",
+     "answer": "They're going to sell their house.",
+     "tr": "Van a vender su casa.",
+     "explain": "They're = they are; their = su."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Corrige la falta.",
+     "source": "Who's car is parked outside?",
+     "answer": "Whose car is parked outside?",
+     "tr": "¿De quién es el coche aparcado fuera?",
+     "explain": "Whose = de quién; who's = who is."
+    },
+    {
+     "type": "translate",
+     "prompt": "El gato se ha hecho daño en la pata.",
+     "answer": "The cat has hurt its paw.",
+     "explain": "Its, sin apóstrofo."
+    },
+    {
+     "type": "listen",
+     "answer": "They're over there with their lawyer.",
+     "tr": "Están allí con su abogado."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "I'm knackered",
+   "focus": "Coloquial y jerga",
+   "tags": [
+    "slang",
+    "register"
+   ],
+   "intro": "Británico coloquial: knackered (reventado), skint (sin blanca), chuffed (encantado), gobsmacked (alucinado), cheeky (descarado), to skive (escaquearse), a tenner (diez libras), a cuppa (un té), to fancy (apetecer, gustar). Fancy + -ing invita: Fancy going out? Bloody intensifica y puede molestar.",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "knackered",
+       "reventado"
+      ],
+      [
+       "skint",
+       "sin blanca"
+      ],
+      [
+       "chuffed",
+       "encantado"
+      ],
+      [
+       "gobsmacked",
+       "alucinado"
+      ],
+      [
+       "a tenner",
+       "un billete de diez"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "I don't ___ going out tonight. I'm too tired.",
+     "options": [
+      "feel",
+      "fancy",
+      "appetite",
+      "please"
+     ],
+     "answer": "fancy",
+     "tr": "No me apetece salir esta noche. Estoy muy cansado.",
+     "explain": "Fancy + -ing = apetecer."
+    },
+    {
+     "type": "choice",
+     "sentence": "Put the kettle on, I'm dying for a ___.",
+     "options": [
+      "potty",
+      "cupper",
+      "cuppa",
+      "mugger"
+     ],
+     "answer": "cuppa",
+     "tr": "Pon agua a hervir, me muero por un té.",
+     "explain": "A cuppa = a cup of tea."
+    },
+    {
+     "type": "choice",
+     "prompt": "«He's skiving again» quiere decir que…",
+     "options": [
+      "Está esquiando",
+      "Está ligando",
+      "Está robando",
+      "Se está escaqueando"
+     ],
+     "answer": "Se está escaqueando",
+     "explain": "Skive = faltar al trabajo o a clase."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a inglés formal.",
+     "source": "I'm skint.",
+     "answer": "I have no money.",
+     "tr": "No tengo dinero.",
+     "explain": "Skint = sin dinero.",
+     "accept": [
+      "i {don't|do not} have any money",
+      "i haven't got any money",
+      "i've got no money"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a inglés estándar.",
+     "source": "Can you lend me a tenner?",
+     "answer": "Can you lend me ten pounds?",
+     "tr": "¿Me prestas diez libras?",
+     "explain": "A fiver, cinco; a tenner, diez.",
+     "accept": [
+      "{can|could} you lend me {10 pounds|ten pounds|£10}"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "She was really ___ with her new job. (chuff)",
+     "answer": "chuffed",
+     "tr": "Estaba encantada con su nuevo trabajo.",
+     "explain": "Chuffed with."
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Te apetece una copa?",
+     "answer": "Do you fancy a drink?",
+     "explain": "Fancy + nombre.",
+     "accept": [
+      "fancy a drink"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "He had the cheek to ask me for money.",
+     "tr": "Tuvo la cara dura de pedirme dinero."
+    },
+    {
+     "type": "listen",
+     "answer": "I was gobsmacked when I saw the bill.",
+     "tr": "Me quedé de piedra al ver la cuenta."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "By and large",
+   "focus": "Parejas fijas y paronimia",
+   "tags": [
+    "collocations"
+   ],
+   "intro": "Los binomios tienen el orden fijado: by and large (en general), odds and ends (cachivaches), safe and sound (sano y salvo), sick and tired (harto), wear and tear (desgaste), give and take (toma y daca). Parecidos engañosos: historic y historical, economic y economical, continual y continuous, discreet y discrete.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "The children were found safe and ___.",
+     "options": [
+      "healthy",
+      "good",
+      "saved",
+      "sound"
+     ],
+     "answer": "sound",
+     "tr": "Encontraron a los niños sanos y salvos.",
+     "explain": "Safe and sound, siempre en ese orden."
+    },
+    {
+     "type": "choice",
+     "sentence": "I'm sick and ___ of your excuses.",
+     "options": [
+      "bored",
+      "fed",
+      "ill",
+      "tired"
+     ],
+     "answer": "tired",
+     "tr": "Estoy harto de tus excusas.",
+     "explain": "Sick and tired of."
+    },
+    {
+     "type": "choice",
+     "sentence": "A small car is more ___ than a big one.",
+     "options": [
+      "economical",
+      "economic",
+      "economy",
+      "economics"
+     ],
+     "answer": "economical",
+     "tr": "Un coche pequeño gasta menos que uno grande.",
+     "explain": "Economical = que ahorra; economic = de la economía."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "By and ___, the plan has worked.",
+     "answer": "large",
+     "tr": "En general, el plan ha funcionado.",
+     "explain": "By and large, expresión marinera."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "There must be a bit of give and ___ in a marriage.",
+     "answer": "take",
+     "tr": "En un matrimonio tiene que haber concesiones mutuas.",
+     "explain": "Give and take."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "odds and ends",
+       "cachivaches"
+      ],
+      [
+       "wear and tear",
+       "desgaste"
+      ],
+      [
+       "pros and cons",
+       "ventajas e inconvenientes"
+      ],
+      [
+       "ups and downs",
+       "altibajos"
+      ],
+      [
+       "peace and quiet",
+       "paz y tranquilidad"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "The signing of the treaty was a ___ moment.",
+     "options": [
+      "historian",
+      "historic",
+      "history",
+      "historical"
+     ],
+     "answer": "historic",
+     "tr": "La firma del tratado fue un momento histórico.",
+     "explain": "Historic = trascendental; historical = relativo a la historia."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «sick and tired of».",
+     "source": "I can't stand waiting any longer.",
+     "answer": "I'm sick and tired of waiting.",
+     "tr": "Estoy harto de esperar.",
+     "explain": "Of + -ing."
+    },
+    {
+     "type": "translate",
+     "prompt": "Necesito un poco de paz y tranquilidad.",
+     "answer": "I need some peace and quiet.",
+     "explain": "Peace and quiet, con quiet como nombre.",
+     "accept": [
+      "i need {some|a bit of|a little} peace and quiet"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "The guarantee does not cover normal wear and tear.",
+     "tr": "La garantía no cubre el desgaste normal."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "The small print",
+   "focus": "Leer un contrato",
+   "tags": [
+    "legal"
+   ],
+   "intro": "El contrato define y remite: hereinafter (en adelante), the party (la parte), in the event of (en caso de), notwithstanding (sin perjuicio de), at its sole discretion (a su entera discreción), to waive a right (renunciar a un derecho), a breach (un incumplimiento), to terminate (rescindir), to be liable for (responder de).",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "to waive",
+       "renunciar a (un derecho)"
+      ],
+      [
+       "a clause",
+       "una cláusula"
+      ],
+      [
+       "to terminate",
+       "rescindir"
+      ],
+      [
+       "liable",
+       "responsable (ante la ley)"
+      ],
+      [
+       "a breach",
+       "un incumplimiento"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "In the ___ of fire, the tenant shall inform the landlord.",
+     "options": [
+      "event",
+      "accident",
+      "time",
+      "incident"
+     ],
+     "answer": "event",
+     "tr": "En caso de incendio, el inquilino informará al arrendador.",
+     "explain": "In the event of; in case of iría sin the."
+    },
+    {
+     "type": "choice",
+     "sentence": "The landlord may refuse at his sole ___.",
+     "options": [
+      "discreteness",
+      "will to",
+      "decision of",
+      "discretion"
+     ],
+     "answer": "discretion",
+     "tr": "El arrendador podrá negarse a su entera discreción.",
+     "explain": "At one's sole discretion."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "The tenant is liable ___ any damage.",
+     "answer": "for",
+     "tr": "El inquilino responde de cualquier daño.",
+     "explain": "Liable for."
+    },
+    {
+     "type": "choice",
+     "prompt": "Un contrato dice «The deposit is non-refundable». Si te marchas…",
+     "options": [
+      "Pagas otra fianza",
+      "Pierdes la fianza",
+      "La fianza se transfiere",
+      "Te devuelven la fianza"
+     ],
+     "answer": "Pierdes la fianza",
+     "explain": "Non-refundable = no reembolsable."
+    },
+    {
+     "type": "choice",
+     "prompt": "«The Company may amend these terms without notice» permite a la empresa…",
+     "options": [
+      "Cobrar por avisar",
+      "Cancelar el contrato si avisa",
+      "Cambiar las condiciones sin avisar",
+      "Mejorar el servicio gratis"
+     ],
+     "answer": "Cambiar las condiciones sin avisar",
+     "explain": "Amend = modificar; without notice = sin previo aviso."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a inglés corriente. Empieza por «If you».",
+     "source": "Failure to pay shall result in eviction.",
+     "answer": "If you don't pay, you will be evicted.",
+     "tr": "Si no paga, será desahuciado.",
+     "explain": "Failure to = si no; shall result in = tendrá como consecuencia.",
+     "accept": [
+      "if you {don't|do not|fail to} pay you'll be {evicted|thrown out|kicked out}",
+      "if you {don't|do not} pay {they|we} will evict you"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «waive».",
+     "source": "She gave up her right to appeal.",
+     "answer": "She waived her right to appeal.",
+     "tr": "Renunció a su derecho a recurrir.",
+     "explain": "Waive a right."
+    },
+    {
+     "type": "translate",
+     "prompt": "Lea la letra pequeña antes de firmar.",
+     "answer": "Read the small print before signing.",
+     "explain": "The small print.",
+     "accept": [
+      "read the {small|fine} print before {signing|you sign}"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "Either party may terminate this agreement in writing.",
+     "tr": "Cualquiera de las partes podrá rescindir el contrato por escrito."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: The woman who read contracts",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo en voz alta.",
+   "passage": "Nuala Breen reads the terms and conditions. It began as a wager and has become something closer to a vocation. By her own reckoning she has read some four thousand of them, notwithstanding the best efforts of their authors, and she keeps the finest in a drawer. There is the airline that reserves the right to weigh its passengers; the dating site which shall not be liable for marriage; and a washing machine whose owner, by plugging it in, agrees not to use it for the manufacture of missiles. Lawyers, she maintains, are the last great comic writers, all the funnier for not knowing it. Only once has the hobby paid. Buried in clause 31 of an insurance policy was a sentence offering a thousand pounds to the first customer who read that far. The policy had been on sale for six years. When she rang to claim, there was a long silence, and then a man, evidently its author, asked in an unsteady voice whether she had liked the rest.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Cómo empezó la afición de Nuala?",
+     "options": [
+      "Con una apuesta",
+      "Por su trabajo de abogada",
+      "Con un pleito",
+      "Por un viaje en avión"
+     ],
+     "answer": "Con una apuesta",
+     "explain": "A wager = una apuesta."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué insinúa «notwithstanding the best efforts of their authors»?",
+     "options": [
+      "Que los autores la ayudan",
+      "Que los autores la han denunciado",
+      "Que los contratos se escriben para que nadie los lea",
+      "Que los autores se esfuerzan por ser claros"
+     ],
+     "answer": "Que los contratos se escriben para que nadie los lea",
+     "explain": "Ironía: los mejores esfuerzos se dirigen a impedir la lectura."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué son graciosos los abogados, según ella?",
+     "options": [
+      "Porque se contradicen",
+      "Porque cuentan chistes",
+      "Porque escriben para el teatro",
+      "Porque no saben que lo son"
+     ],
+     "answer": "Porque no saben que lo son",
+     "explain": "«All the funnier for not knowing it.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué había en la cláusula 31?",
+     "options": [
+      "Un chiste sobre misiles",
+      "Un premio para quien llegara a leerla",
+      "Una multa",
+      "Una errata"
+     ],
+     "answer": "Un premio para quien llegara a leerla",
+     "explain": "«Offering a thousand pounds to the first customer who read that far.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué le temblaba la voz al hombre?",
+     "options": [
+      "Tenía que pagar una fortuna",
+      "Creía que era una broma",
+      "Por fin alguien había leído lo que escribió",
+      "Temía que lo despidieran"
+     ],
+     "answer": "Por fin alguien había leído lo que escribió",
+     "explain": "Pregunta si le ha gustado el resto: es un autor con su primera lectora en seis años."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "The policy ___ been on sale for six years. (have)",
+     "answer": "had",
+     "tr": "La póliza llevaba seis años a la venta.",
+     "explain": "Anterior a la llamada: past perfect."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,759 @@
+{
+ "id": "en-a1-u3",
+ "lang": "en",
+ "level": "A1",
+ "title": "My street",
+ "description": "Profesiones, tiendas, precios, preguntas y de quién es cada cosa.",
+ "region": "Bath",
+ "theme": "ville",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "What do you do?",
+   "focus": "Decir a qué te dedicas",
+   "tags": [
+    "be",
+    "articles"
+   ],
+   "intro": "What do you do? pregunta por el trabajo, no por lo que haces ahora. La profesión lleva siempre a o an: I'm a nurse, she's an engineer. An va ante sonido de vocal. Trabajar en un sitio es work in o work at; para una empresa, work for.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "What ___ you do? «I'm a baker.»",
+     "options": [
+      "is",
+      "do",
+      "does",
+      "are"
+     ],
+     "answer": "do",
+     "tr": "¿A qué te dedicas? «Soy panadero.»",
+     "explain": "What do you do? es la pregunta habitual por la profesión."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "My aunt is ___ architect.",
+     "answer": "an",
+     "tr": "Mi tía es arquitecta.",
+     "explain": "Con las profesiones, a / an. Architect empieza por vocal."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "He's ___ waiter in a small café.",
+     "answer": "a",
+     "tr": "Es camarero en un café pequeño.",
+     "explain": "Waiter empieza por consonante."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a nurse",
+       "una enfermera"
+      ],
+      [
+       "a cook",
+       "un cocinero"
+      ],
+      [
+       "a lawyer",
+       "una abogada"
+      ],
+      [
+       "a driver",
+       "un conductor"
+      ],
+      [
+       "a shop assistant",
+       "un dependiente"
+      ]
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Soy profesora.",
+     "answer": "I'm a teacher.",
+     "explain": "Sin a la frase queda incompleta.",
+     "accept": [
+      "i work as a teacher"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "She works for a big company.",
+     "tr": "Trabaja para una empresa grande."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Convierte la frase en pregunta.",
+     "source": "Your brother works in a bank.",
+     "answer": "Does your brother work in a bank?",
+     "tr": "¿Tu hermano trabaja en un banco?",
+     "explain": "Does lleva la -s y work vuelve al infinitivo."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "My father ___ cars. (repair)",
+     "answer": "repairs",
+     "tr": "Mi padre repara coches.",
+     "explain": "My father = he, con -s."
+    },
+    {
+     "type": "listen",
+     "answer": "I don't work on Mondays.",
+     "tr": "No trabajo los lunes."
+    },
+    {
+     "type": "listen",
+     "answer": "He's a police officer in Leeds.",
+     "tr": "Es policía en Leeds."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "In my street",
+   "focus": "Las tiendas y dónde están",
+   "tags": [
+    "there-is",
+    "prepositions",
+    "articles"
+   ],
+   "intro": "La primera vez que se menciona algo, a o an; cuando ya se sabe cuál es, the: there's a baker's in my street; the baker's opens at seven. Between lleva dos cosas unidas por and. On the corner es en la esquina, y at the end of, al final de.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "There's a park near here. ___ park is very old.",
+     "options": [
+      "A",
+      "The",
+      "Some",
+      "An"
+     ],
+     "answer": "The",
+     "tr": "Hay un parque aquí cerca. El parque es muy antiguo.",
+     "explain": "Ya se ha mencionado y se sabe cuál es, así que lleva the."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "the baker's",
+       "la panadería"
+      ],
+      [
+       "the butcher's",
+       "la carnicería"
+      ],
+      [
+       "the post office",
+       "la oficina de correos"
+      ],
+      [
+       "the bookshop",
+       "la librería"
+      ],
+      [
+       "the chemist's",
+       "la farmacia"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "The bank is ___ the school and the church. (= entre)",
+     "answer": "between",
+     "tr": "El banco está entre el colegio y la iglesia.",
+     "explain": "Entre dos cosas, between… and…"
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "___ there any shops in your street? (be)",
+     "answer": "Are",
+     "tr": "¿Hay tiendas en tu calle?",
+     "explain": "Shops es plural."
+    },
+    {
+     "type": "translate",
+     "prompt": "Hay una farmacia en la esquina.",
+     "answer": "There's a chemist's on the corner.",
+     "explain": "On the corner, con on.",
+     "accept": [
+      "there is a {chemist's|chemist|pharmacy} {on|at} the corner"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "The post office is at the end of the street.",
+     "tr": "Correos está al final de la calle."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "There is a library here.",
+     "answer": "There isn't a library here.",
+     "tr": "Aquí no hay biblioteca.",
+     "explain": "Is not se contrae en isn't.",
+     "accept": [
+      "there is no library here"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "Is there a bookshop near here? «Yes, ___.»",
+     "options": [
+      "there is",
+      "there's",
+      "it is",
+      "is there"
+     ],
+     "answer": "there is",
+     "tr": "¿Hay una librería por aquí? «Sí.»",
+     "explain": "La respuesta corta repite there is, y en afirmativa no se contrae."
+    },
+    {
+     "type": "listen",
+     "answer": "The butcher's is opposite the bank.",
+     "tr": "La carnicería está enfrente del banco."
+    },
+    {
+     "type": "listen",
+     "answer": "There are two cafés and a cinema.",
+     "tr": "Hay dos cafés y un cine."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "At the market",
+   "focus": "Cantidades, plurales y precios",
+   "tags": [
+    "quantity",
+    "numbers"
+   ],
+   "intro": "El plural suele añadir -s, pero hay ortografías especiales: potato, potatoes; box, boxes; knife, knives. Son irregulares men, women, children, feet y people. La cantidad lleva of: a kilo of apples. El precio se pregunta con how much is o how much are.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Two ___ and a coffee, please. (sandwich)",
+     "answer": "sandwiches",
+     "tr": "Dos sándwiches y un café, por favor.",
+     "explain": "Tras -ch se añade -es."
+    },
+    {
+     "type": "choice",
+     "sentence": "How much ___ these oranges?",
+     "options": [
+      "are",
+      "is",
+      "do",
+      "costs"
+     ],
+     "answer": "are",
+     "tr": "¿Cuánto cuestan estas naranjas?",
+     "explain": "These oranges es plural."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "A kilo ___ tomatoes, please.",
+     "answer": "of",
+     "tr": "Un kilo de tomates, por favor.",
+     "explain": "La cantidad y el producto se unen con of."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "There are three ___ in the shop. (woman)",
+     "answer": "women",
+     "tr": "Hay tres mujeres en la tienda.",
+     "explain": "Woman, women. Se pronuncia «uímin»."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a bottle of wine",
+       "una botella de vino"
+      ],
+      [
+       "a loaf of bread",
+       "una barra de pan"
+      ],
+      [
+       "half a kilo",
+       "medio kilo"
+      ],
+      [
+       "a dozen eggs",
+       "una docena de huevos"
+      ],
+      [
+       "a bag of apples",
+       "una bolsa de manzanas"
+      ]
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Cuánto cuestan estas manzanas?",
+     "answer": "How much are these apples?",
+     "explain": "Con plural, are.",
+     "accept": [
+      "how much do these apples cost"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo al plural.",
+     "source": "The child is hungry.",
+     "answer": "The children are hungry.",
+     "tr": "Los niños tienen hambre.",
+     "explain": "Child, children, sin -s."
+    },
+    {
+     "type": "order",
+     "answer": "Can I have half a kilo of cheese?",
+     "tr": "¿Me pone medio kilo de queso?"
+    },
+    {
+     "type": "listen",
+     "answer": "That's four pounds fifty, please.",
+     "tr": "Son cuatro libras con cincuenta, por favor."
+    },
+    {
+     "type": "listen",
+     "answer": "I need six potatoes and an onion.",
+     "tr": "Necesito seis patatas y una cebolla."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "She knows everybody",
+   "focus": "Practicar do y does",
+   "tags": [
+    "present"
+   ],
+   "intro": "Know, need, want, like, have y live describen hechos y van en present simple. Con he, she e it, la -s aparece una sola vez: she knows, does she know?, she doesn't know. Have pasa a has, do a does y go a goes.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Mrs Lamb ___ everybody in this street. (know)",
+     "answer": "knows",
+     "tr": "La señora Lamb conoce a todo el mundo en esta calle.",
+     "explain": "Mrs Lamb = she."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "He ___ need a bag. (negativo de do)",
+     "answer": "doesn't",
+     "tr": "No necesita bolsa.",
+     "explain": "He doesn't + infinitivo.",
+     "accept": [
+      "does not"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "Where ___ your parents live?",
+     "options": [
+      "are",
+      "do",
+      "does",
+      "is"
+     ],
+     "answer": "do",
+     "tr": "¿Dónde viven tus padres?",
+     "explain": "Your parents = they, con do."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "She has a car.",
+     "answer": "She doesn't have a car.",
+     "tr": "No tiene coche.",
+     "explain": "Has vuelve a have detrás de doesn't.",
+     "accept": [
+      "she hasn't got a car",
+      "she has no car"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Empieza por «My sister».",
+     "source": "I go to the gym on Fridays.",
+     "answer": "My sister goes to the gym on Fridays.",
+     "tr": "Mi hermana va al gimnasio los viernes.",
+     "explain": "Go, goes."
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Necesitas ayuda?",
+     "answer": "Do you need help?",
+     "explain": "Pregunta con do.",
+     "accept": [
+      "do you need {any|some} help"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "He doesn't want to talk today.",
+     "tr": "Hoy no quiere hablar."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "to need",
+       "necesitar"
+      ],
+      [
+       "to know",
+       "saber, conocer"
+      ],
+      [
+       "to want",
+       "querer"
+      ],
+      [
+       "to open",
+       "abrir"
+      ],
+      [
+       "to sell",
+       "vender"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "What time does the shop ___? (close)",
+     "answer": "close",
+     "tr": "¿A qué hora cierra la tienda?",
+     "explain": "Tras does, infinitivo sin -s."
+    },
+    {
+     "type": "listen",
+     "answer": "Does she know your name?",
+     "tr": "¿Sabe tu nombre?"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Who, where, why?",
+   "focus": "Las palabras para preguntar",
+   "tags": [
+    "questions"
+   ],
+   "intro": "Who es quién, what qué, where dónde, when cuándo, why por qué, how cómo, which cuál y whose de quién. Orden: palabra interrogativa, auxiliar, sujeto y verbo. A why se contesta con because. How long is it? pregunta por la duración o la longitud.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "___ is your birthday? «In March.»",
+     "options": [
+      "Who",
+      "When",
+      "Where",
+      "Which"
+     ],
+     "answer": "When",
+     "tr": "¿Cuándo es tu cumpleaños? «En marzo.»",
+     "explain": "La respuesta es un momento."
+    },
+    {
+     "type": "choice",
+     "sentence": "___ are you late? «Because the bus is slow.»",
+     "options": [
+      "Why",
+      "Where",
+      "How",
+      "What"
+     ],
+     "answer": "Why",
+     "tr": "¿Por qué llegas tarde? «Porque el autobús es lento.»",
+     "explain": "Why pregunta y because contesta."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "___ is that man? «He's my boss.»",
+     "answer": "Who",
+     "tr": "¿Quién es ese hombre? «Es mi jefe.»",
+     "explain": "Se pregunta por una persona."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "___ old is your son? «He's six.»",
+     "answer": "How",
+     "tr": "¿Cuántos años tiene tu hijo? «Seis.»",
+     "explain": "La edad se pregunta con how old + be."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pregunta por la parte entre comillas.",
+     "source": "She lives «in Bath».",
+     "answer": "Where does she live?",
+     "tr": "¿Dónde vive?",
+     "explain": "Where + does + sujeto + infinitivo."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pregunta por la parte entre comillas.",
+     "source": "They want «a table».",
+     "answer": "What do they want?",
+     "tr": "¿Qué quieren?",
+     "explain": "What + do + sujeto + infinitivo."
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Dónde está la estación?",
+     "answer": "Where is the station?",
+     "explain": "Con be no hace falta do.",
+     "accept": [
+      "where's the station"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "Why do you get up so early?",
+     "tr": "¿Por qué te levantas tan temprano?"
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "how many",
+       "cuántos"
+      ],
+      [
+       "how often",
+       "cada cuánto"
+      ],
+      [
+       "how far",
+       "a qué distancia"
+      ],
+      [
+       "how long",
+       "cuánto tiempo"
+      ],
+      [
+       "what colour",
+       "de qué color"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "Which bus goes to the centre?",
+     "tr": "¿Qué autobús va al centro?"
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Mine or yours?",
+   "focus": "Mine, yours, hers y whose",
+   "tags": [
+    "possessives"
+   ],
+   "intro": "Delante de un nombre, my, your, his, her, our, their. Sin nombre detrás, mine, yours, his, hers, ours, theirs, y nunca con the. Whose pregunta de quién es algo: Whose is this? It's Tom's. Whose suena igual que who's, que es who is.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "This isn't your coat, it's ___.",
+     "options": [
+      "my",
+      "the mine",
+      "mine",
+      "me"
+     ],
+     "answer": "mine",
+     "tr": "Este no es tu abrigo, es mío.",
+     "explain": "Sin nombre detrás, mine, y sin the."
+    },
+    {
+     "type": "choice",
+     "sentence": "___ keys are these?",
+     "options": [
+      "Which is",
+      "Whose",
+      "Who's",
+      "Who"
+     ],
+     "answer": "Whose",
+     "tr": "¿De quién son estas llaves?",
+     "explain": "Whose + nombre. Who's es who is."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Is this umbrella ___? (you)",
+     "answer": "yours",
+     "tr": "¿Es tuyo este paraguas?",
+     "explain": "Sin nombre detrás, yours."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "They live here. That red car is ___. (they)",
+     "answer": "theirs",
+     "tr": "Viven aquí. Ese coche rojo es suyo.",
+     "explain": "Their car, pero it's theirs."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Di lo mismo sin repetir el nombre.",
+     "source": "This house is our house.",
+     "answer": "This house is ours.",
+     "tr": "Esta casa es nuestra.",
+     "explain": "Our house = ours."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa el genitivo sajón ('s).",
+     "source": "This bike belongs to Emma.",
+     "answer": "This bike is Emma's.",
+     "tr": "Esta bici es de Emma.",
+     "explain": "Is + poseedor + 's.",
+     "accept": [
+      "this is emma's bike"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Es tuyo este libro?",
+     "answer": "Is this book yours?",
+     "explain": "Yours, sin the.",
+     "accept": [
+      "is this your book"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "Whose is this phone on the table?",
+     "tr": "¿De quién es este teléfono que está en la mesa?"
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "mine",
+       "mío"
+      ],
+      [
+       "hers",
+       "suyo (de ella)"
+      ],
+      [
+       "his",
+       "suyo (de él)"
+      ],
+      [
+       "ours",
+       "nuestro"
+      ],
+      [
+       "whose",
+       "de quién"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "My room is small, but hers is big.",
+     "tr": "Mi habitación es pequeña, pero la suya es grande."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: Number eleven",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo en voz alta.",
+   "passage": "There are twelve houses in Mr Okoro's street, and he knows them all, because he's a postman. He starts work at five and he walks nine miles a day. Mrs Bell at number three gets a letter from Canada every week. The young couple at number eight only get bills. But number eleven is different. There's a green door and a small dog, and there are never any letters. «Everybody needs a letter,» says Mr Okoro. So every Friday he buys a postcard, writes «Good morning from your street» on it and puts it through the green door. The man at number eleven doesn't know who writes the cards. The dog does.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Por qué conoce el señor Okoro todas las casas?",
+     "options": [
+      "Porque es cartero",
+      "Porque es el dueño",
+      "Porque vive en el número tres",
+      "Porque vende perros"
+     ],
+     "answer": "Porque es cartero",
+     "explain": "«Because he's a postman.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Quién recibe cartas de Canadá?",
+     "options": [
+      "El señor Okoro",
+      "La pareja joven",
+      "La señora Bell",
+      "El hombre del número once"
+     ],
+     "answer": "La señora Bell",
+     "explain": "«Mrs Bell at number three gets a letter from Canada every week.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué tiene de especial el número once?",
+     "options": [
+      "Que está vacío",
+      "Que solo recibe facturas",
+      "Que no tiene puerta",
+      "Que nunca recibe cartas"
+     ],
+     "answer": "Que nunca recibe cartas",
+     "explain": "«There are never any letters.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué hace el señor Okoro los viernes?",
+     "options": [
+      "Visita a la señora Bell",
+      "Descansa",
+      "Compra una postal y la echa por la puerta verde",
+      "Pasea al perro"
+     ],
+     "answer": "Compra una postal y la echa por la puerta verde",
+     "explain": "«He buys a postcard… and puts it through the green door.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Quién sabe la verdad?",
+     "options": [
+      "La señora Bell",
+      "El perro",
+      "Nadie",
+      "La pareja del número ocho"
+     ],
+     "answer": "El perro",
+     "explain": "«The dog does»: does sustituye a knows."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Mr Okoro ___ nine miles a day. (walk)",
+     "answer": "walks",
+     "tr": "El señor Okoro anda nueve millas al día.",
+     "explain": "Tercera persona, con -s."
+    }
+   ]
+  }
+ ]
+}

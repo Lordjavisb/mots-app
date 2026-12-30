@@ -4078,7 +4078,7 @@ const THEMES = {
 };
 /* Cada lugar tiene su acuarela (art/lugar-…), ya teñida con el color de su zona, y cada tema sus adornos (art/deco-…) */
 const placeSrc = u => 'art/lugar-' + (u.region || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-') + '.webp';
-const landmarkImg = (u, size = 64) => `<img class="lm" src="${placeSrc(u)}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">`;
+const landmarkImg = (u, size = 64) => `<img class="lm" src="${placeSrc(u)}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
 const PLACE_H = 268;
 const themeOf = u => THEMES[u.theme] || THEMES.ville;
 

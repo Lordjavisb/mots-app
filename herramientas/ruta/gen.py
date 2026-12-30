@@ -8,7 +8,8 @@ SEQ={
            'B2':['belem','lapa','chiado','mouraria'],'C1':['cais-sodre','chiado','alfama','marvila']},
  'amman':{'Alif':['wasat','qalaa','luweibdeh','shmeisani'],'A1':['jabal-amman','wasat','ashrafiyeh','abdoun'],'A2':['shmeisani','luweibdeh','jabal-amman','abdoun'],
           'B1':['qalaa','wasat','jabal-amman','luweibdeh'],'B2':['abdoun','ashrafiyeh','wasat','qalaa'],'C1':['luweibdeh','jabal-amman','abdoun','ashrafiyeh']},
- 'cambridge':{'A1':['regent-street','market-hill'],'A2':['trinity-street','midsummer-common'],'B1':['chesterton','riverside'],'B2':['mill-road','station'],'C1':['the-backs','newnham']},
+ 'cambridge':{'A1':['regent-street','market-hill','trinity-street','the-backs'],'A2':['trinity-street','midsummer-common','riverside','mill-road'],'B1':['chesterton','riverside','mill-road','station'],
+           'B2':['mill-road','station','regent-street','newnham'],'C1':['the-backs','newnham','regent-street','market-hill']},
 }
 city=sys.argv[1]
 Z,img=districts(city)
@@ -18,8 +19,8 @@ W=(b>r+18)&(b>=g-5)
 if city=='cambridge':   # el Cam es estrecho y lleva barcas: se traza a mano, con huecos en los puentes
     from PIL import ImageDraw
     m=Image.new('L',(W.shape[1],W.shape[0]),0); d=ImageDraw.Draw(m)
-    d.line([(1449,835),(1330,852),(1210,895),(1120,895),(1040,860),(960,780),(880,735),(780,735),(690,755),(600,805),(545,870),(520,920),(480,990),(450,1060),(420,1095),(330,1110),(270,1160),(248,1250),(245,1330),(260,1420),(290,1510),(330,1590),(370,1650),(440,1700),(510,1760),(530,1840),(510,1920),(455,2000),(400,2070),(300,2130),(200,2180),(40,2280)],fill=255,width=64,joint='curve')
-    for x,y in [(862,735),(508,935),(1318,855),(1172,900),(246,1278),(327,1588),(528,1832),(436,2012),(188,2188)]: d.ellipse([x-38,y-38,x+38,y+38],fill=0)
+    d.line([(2130,1060),(2010,1130),(1980,1240),(1900,1330),(1813,1479),(1694,1496),(1574,1539),(1484,1539),(1404,1504),(1324,1424),(1244,1379),(1144,1379),(1054,1399),(964,1449),(909,1514),(884,1564),(844,1634),(814,1704),(784,1739),(694,1754),(634,1804),(612,1894),(609,1974),(624,2064),(654,2154),(694,2234),(734,2294),(804,2344),(874,2404),(894,2484),(874,2564),(819,2644),(764,2714),(664,2774),(564,2824),(404,2924),(330,3000),(230,3130),(230,3230),(210,3330),(100,3440)],fill=255,width=64,joint='curve')
+    for x,y in [(1905,1303),(1226,1379),(872,1579),(1682,1499),(1536,1544),(610,1922),(691,2232),(892,2476),(800,2656),(552,2832)]: d.ellipse([x-38,y-38,x+38,y+38],fill=0)
     W=np.asarray(m)>0
 else: W=ndimage.binary_opening(W,iterations=7)   # quita canales finos y tejados azules
 S=4; H,Wd=W.shape[0]//S,W.shape[1]//S

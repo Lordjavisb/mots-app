@@ -1,0 +1,749 @@
+{
+ "id": "en-b1-u3",
+ "lang": "en",
+ "level": "B1",
+ "title": "Work and rights",
+ "description": "Buscar empleo, hacer que otros hagan, cuantificar y reclamar.",
+ "region": "Newcastle",
+ "theme": "ville",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Applying for a job",
+   "focus": "Currículum, carta y entrevista",
+   "tags": [
+    "work"
+   ],
+   "intro": "Se solicita un puesto con apply for; el currículum es a CV; el puesto libre, a vacancy; la experiencia, experience, en singular. In charge of es a cargo de; good at, hábil en. En la carta: I am writing to apply for the position of… A formal letter evita las contracciones.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "She has applied ___ a job at the hospital.",
+     "options": [
+      "for",
+      "to",
+      "by",
+      "at"
+     ],
+     "answer": "for",
+     "tr": "Ha solicitado un puesto en el hospital.",
+     "explain": "Apply for + puesto; apply to + empresa."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a vacancy",
+       "una vacante"
+      ],
+      [
+       "the wages",
+       "el salario (semanal o por horas)"
+      ],
+      [
+       "full-time",
+       "a jornada completa"
+      ],
+      [
+       "to be fired",
+       "ser despedido"
+      ],
+      [
+       "skills",
+       "habilidades"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "I've got five years' ___ in sales. (= experiencia)",
+     "answer": "experience",
+     "tr": "Tengo cinco años de experiencia en ventas.",
+     "explain": "Incontable cuando es laboral."
+    },
+    {
+     "type": "choice",
+     "sentence": "He's in charge ___ twenty people.",
+     "options": [
+      "with",
+      "for",
+      "from",
+      "of"
+     ],
+     "answer": "of",
+     "tr": "Está a cargo de veinte personas.",
+     "explain": "In charge of."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Are you good at ___ under pressure? (work)",
+     "answer": "working",
+     "tr": "¿Se te da bien trabajar bajo presión?",
+     "explain": "Tras preposición, -ing."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a registro formal, sin contracciones.",
+     "source": "I'm writing about the job.",
+     "answer": "I am writing about the position.",
+     "tr": "Le escribo en relación con el puesto.",
+     "explain": "Job pasa a position.",
+     "accept": [
+      "i am writing {about|regarding|concerning} the {position|post|vacancy|job}"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Por qué dejaste tu último trabajo?",
+     "answer": "Why did you leave your last job?",
+     "explain": "Leave a job = dejar un trabajo.",
+     "accept": [
+      "why did you {leave|quit} your {last|previous} job"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "I have an interview for the job on Monday.",
+     "tr": "Tengo una entrevista para el puesto el lunes."
+    },
+    {
+     "type": "listen",
+     "answer": "She was offered the job on the spot.",
+     "tr": "Le ofrecieron el puesto en el acto."
+    },
+    {
+     "type": "listen",
+     "answer": "I look forward to hearing from you.",
+     "tr": "Quedo a la espera de su respuesta."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Make me, let me",
+   "focus": "Make, let y allow",
+   "tags": [
+    "causative",
+    "gerund"
+   ],
+   "intro": "Make + persona + infinitivo sin to es obligar o hacer que: it made me cry. Let + persona + infinitivo sin to es dejar: let me see. Allow sí lleva to: they allowed us to leave. En pasiva, make recupera el to: he was made to wait; y let no se usa, sino be allowed to.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "That film always makes me ___.",
+     "options": [
+      "crying",
+      "to cry",
+      "cry",
+      "cried"
+     ],
+     "answer": "cry",
+     "tr": "Esa película siempre me hace llorar.",
+     "explain": "Make + persona + infinitivo sin to."
+    },
+    {
+     "type": "choice",
+     "sentence": "My boss let me ___ early yesterday.",
+     "options": [
+      "left",
+      "to leave",
+      "leaving",
+      "leave"
+     ],
+     "answer": "leave",
+     "tr": "Mi jefe me dejó salir antes ayer.",
+     "explain": "Let + persona + infinitivo sin to."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "They didn't allow us ___ photos. (take)",
+     "answer": "to take",
+     "tr": "No nos permitieron hacer fotos.",
+     "explain": "Allow + persona + to."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "We were ___ to wait for three hours. (make)",
+     "answer": "made",
+     "tr": "Nos hicieron esperar tres horas.",
+     "explain": "En pasiva, be made to."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «let».",
+     "source": "They allowed her to go home.",
+     "answer": "They let her go home.",
+     "tr": "La dejaron irse a casa.",
+     "explain": "Let no lleva to."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «make».",
+     "source": "He forced me to sign it.",
+     "answer": "He made me sign it.",
+     "tr": "Me obligó a firmarlo.",
+     "explain": "Make + persona + sign."
+    },
+    {
+     "type": "translate",
+     "prompt": "Déjame explicarlo.",
+     "answer": "Let me explain.",
+     "explain": "En inglés no hace falta el objeto.",
+     "accept": [
+      "let me explain it"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "We ___ to use our phones at work.",
+     "options": [
+      "don't let",
+      "aren't allowed",
+      "aren't let",
+      "don't allow"
+     ],
+     "answer": "aren't allowed",
+     "tr": "No nos dejan usar el móvil en el trabajo.",
+     "explain": "Let no se usa en pasiva."
+    },
+    {
+     "type": "order",
+     "answer": "What made you change your mind?",
+     "tr": "¿Qué te hizo cambiar de opinión?"
+    },
+    {
+     "type": "listen",
+     "answer": "Don't let him talk to you like that.",
+     "tr": "No dejes que te hable así."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "I want you to listen",
+   "focus": "Querer que otro haga algo",
+   "tags": [
+    "gerund"
+   ],
+   "intro": "El español usa que + subjuntivo; el inglés, persona + to + infinitivo: I want you to come, she asked me to wait, he told us not to move. Igual con expect, advise, remind, warn, need, would like. Con suggest y hope no se puede: I suggest that you come, I hope you come.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "I want ___ me the truth.",
+     "options": [
+      "you telling",
+      "you to tell",
+      "you tell",
+      "that you tell"
+     ],
+     "answer": "you to tell",
+     "tr": "Quiero que me digas la verdad.",
+     "explain": "Want + persona + to."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "She advised me ___ a lawyer. (see)",
+     "answer": "to see",
+     "tr": "Me aconsejó que viera a un abogado.",
+     "explain": "Advise + persona + to."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Remind me ___ the bill. (pay)",
+     "answer": "to pay",
+     "tr": "Recuérdame que pague la factura.",
+     "explain": "Remind + persona + to."
+    },
+    {
+     "type": "choice",
+     "sentence": "I ___ that you talk to the manager.",
+     "options": [
+      "tell you",
+      "suggest",
+      "would like",
+      "want"
+     ],
+     "answer": "suggest",
+     "tr": "Sugiero que hable con el encargado.",
+     "explain": "Suggest that + frase; want no admite that."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo a estilo indirecto. Empieza por «The doctor told me».",
+     "source": "«Don't drink coffee.»",
+     "answer": "The doctor told me not to drink coffee.",
+     "tr": "El médico me dijo que no tomara café.",
+     "explain": "Tell + persona + not to."
+    },
+    {
+     "type": "translate",
+     "prompt": "Quieren que trabaje el domingo.",
+     "answer": "They want me to work on Sunday.",
+     "explain": "Want + me + to.",
+     "accept": [
+      "they want me to work on sundays",
+      "they want {him|her} to work on {sunday|sundays}"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Espero que vengas.",
+     "answer": "I hope you come.",
+     "explain": "Hope + frase, nunca hope you to.",
+     "accept": [
+      "i hope {that |}you {come|can come|will come|are coming}"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "Nobody expected him to win the election.",
+     "tr": "Nadie esperaba que ganara las elecciones."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "to advise",
+       "aconsejar"
+      ],
+      [
+       "to remind",
+       "recordar (a otro)"
+      ],
+      [
+       "to encourage",
+       "animar"
+      ],
+      [
+       "to beg",
+       "suplicar"
+      ],
+      [
+       "to persuade",
+       "convencer"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "Would you like me to help you?",
+     "tr": "¿Quieres que te ayude?"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Every, each, none",
+   "focus": "Cuantificar con precisión",
+   "tags": [
+    "quantity"
+   ],
+   "intro": "Every y each van con singular: every worker has…; each mira uno por uno. Most sin the es la mayoría: most people. Most of, all of, some of y none of llevan the, my o un pronombre: most of the staff. Whole es entero: the whole day. Any en afirmativa es cualquiera: any day.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "___ people here work part-time.",
+     "options": [
+      "Most of",
+      "The most of",
+      "Most",
+      "The most"
+     ],
+     "answer": "Most",
+     "tr": "La mayoría de la gente aquí trabaja a tiempo parcial.",
+     "explain": "Most + nombre, en general, sin the ni of."
+    },
+    {
+     "type": "choice",
+     "sentence": "Every employee ___ the same rights.",
+     "options": [
+      "is have",
+      "has",
+      "have",
+      "are having"
+     ],
+     "answer": "has",
+     "tr": "Todos los empleados tienen los mismos derechos.",
+     "explain": "Every lleva el verbo en singular."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "We worked the ___ night. (= entera)",
+     "answer": "whole",
+     "tr": "Trabajamos toda la noche.",
+     "explain": "The whole + nombre singular.",
+     "accept": [
+      "entire"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "None ___ my colleagues came.",
+     "answer": "of",
+     "tr": "No vino ninguno de mis compañeros.",
+     "explain": "None of + my, the, these…"
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "You can call me at ___ time. (= cualquier)",
+     "answer": "any",
+     "tr": "Puedes llamarme a cualquier hora.",
+     "explain": "Any en afirmativa = cualquiera."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «every».",
+     "source": "All the rooms have a window.",
+     "answer": "Every room has a window.",
+     "tr": "Todas las habitaciones tienen ventana.",
+     "explain": "Every + singular: room has."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «none».",
+     "source": "All of them refused to sign. They didn't sign.",
+     "answer": "None of them signed.",
+     "tr": "Ninguno de ellos firmó.",
+     "explain": "None ya es negativo, así que el verbo va en afirmativa."
+    },
+    {
+     "type": "translate",
+     "prompt": "La mayoría de mis amigos están casados.",
+     "answer": "Most of my friends are married.",
+     "explain": "Con posesivo, most of."
+    },
+    {
+     "type": "order",
+     "answer": "Each of the workers received a letter.",
+     "tr": "Cada uno de los trabajadores recibió una carta."
+    },
+    {
+     "type": "listen",
+     "answer": "There were plenty of seats, but hardly any people.",
+     "tr": "Había asientos de sobra, pero apenas gente."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "So tired that…",
+   "focus": "Consecuencia, exceso y suficiencia",
+   "tags": [
+    "quantity",
+    "linkers"
+   ],
+   "intro": "So + adjetivo o adverbio: so tired that… Such + (a) + adjetivo + nombre: such a long day, such bad weather. So much y so many con nombres. Too + adjetivo + to: too late to call. Enough, detrás del adjetivo: old enough to vote. Too y very no son lo mismo: too implica un problema.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "It was ___ a boring meeting that I fell asleep.",
+     "options": [
+      "very",
+      "too",
+      "so",
+      "such"
+     ],
+     "answer": "such",
+     "tr": "Fue una reunión tan aburrida que me dormí.",
+     "explain": "Such + a + adjetivo + nombre."
+    },
+    {
+     "type": "choice",
+     "sentence": "She was ___ angry that she couldn't speak.",
+     "options": [
+      "such",
+      "very",
+      "too",
+      "so"
+     ],
+     "answer": "so",
+     "tr": "Estaba tan enfadada que no podía hablar.",
+     "explain": "So + adjetivo + that."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "He isn't strong ___ to carry it.",
+     "answer": "enough",
+     "tr": "No es bastante fuerte para llevarlo.",
+     "explain": "Adjetivo + enough + to."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "There were so ___ people that we left.",
+     "answer": "many",
+     "tr": "Había tanta gente que nos fuimos.",
+     "explain": "People es contable y plural."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «too… to».",
+     "source": "She is so young that she can't drive.",
+     "answer": "She is too young to drive.",
+     "tr": "Es demasiado joven para conducir.",
+     "explain": "Too + adjetivo + to + infinitivo."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «such».",
+     "source": "The weather was so bad that we stayed in.",
+     "answer": "It was such bad weather that we stayed in.",
+     "tr": "Hizo tan mal tiempo que nos quedamos en casa.",
+     "explain": "Weather es incontable, así que va sin a.",
+     "accept": [
+      "we had such bad weather that we stayed in"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Es demasiado tarde para llamar.",
+     "answer": "It's too late to call.",
+     "explain": "Too + adjetivo + to.",
+     "accept": [
+      "it's too late to {phone|ring|call} {them|him|her|you|now|}"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "The box was so heavy that nobody could move it.",
+     "tr": "La caja pesaba tanto que nadie podía moverla."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "exhausted",
+       "agotado"
+      ],
+      [
+       "huge",
+       "enorme"
+      ],
+      [
+       "tiny",
+       "diminuto"
+      ],
+      [
+       "freezing",
+       "helado"
+      ],
+      [
+       "furious",
+       "furioso"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "I've never had such a good idea.",
+     "tr": "Nunca he tenido una idea tan buena."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "I'd like to complain",
+   "focus": "Hacer una reclamación con cortesía",
+   "tags": [
+    "register",
+    "requests"
+   ],
+   "intro": "La queja cortés avanza por pasos: I'm afraid there's a problem with…; I'd like a refund; Could you tell me when…? A complaint es la queja y to complain about, quejarse de. A refund devuelve el dinero; a replacement, un artículo nuevo. The receipt es el tique, y the guarantee, la garantía.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "I'd like to make a ___ about my room.",
+     "options": [
+      "complain",
+      "claim of",
+      "complaint",
+      "protest for"
+     ],
+     "answer": "complaint",
+     "tr": "Quisiera presentar una queja por mi habitación.",
+     "explain": "El nombre es complaint; el verbo, complain."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a refund",
+       "un reembolso"
+      ],
+      [
+       "a receipt",
+       "un recibo"
+      ],
+      [
+       "faulty",
+       "defectuoso"
+      ],
+      [
+       "a delay",
+       "un retraso"
+      ],
+      [
+       "a customer",
+       "un cliente"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "I'm ___ there's a problem with the bill. (= lo siento, pero)",
+     "answer": "afraid",
+     "tr": "Me temo que hay un problema con la cuenta.",
+     "explain": "Abre la queja con cortesía."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "She complained ___ the noise all night.",
+     "answer": "about",
+     "tr": "Se quejó del ruido toda la noche.",
+     "explain": "Complain about + cosa."
+    },
+    {
+     "type": "choice",
+     "sentence": "The phone I bought last week doesn't ___.",
+     "options": [
+      "function on",
+      "walk",
+      "work",
+      "go by"
+     ],
+     "answer": "work",
+     "tr": "El teléfono que compré la semana pasada no funciona.",
+     "explain": "Work = funcionar."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Hazlo más cortés. Empieza por «Could you tell me».",
+     "source": "When will it arrive?",
+     "answer": "Could you tell me when it will arrive?",
+     "tr": "¿Podría decirme cuándo llegará?",
+     "explain": "Pregunta indirecta, en orden de afirmativa."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Hazlo más cortés. Empieza por «I'd like».",
+     "source": "Give me my money back.",
+     "answer": "I'd like my money back.",
+     "tr": "Quisiera que me devolvieran el dinero.",
+     "explain": "Would like suaviza la petición.",
+     "accept": [
+      "i'd like my money back please",
+      "i'd like a refund"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Quisiera un reembolso, por favor.",
+     "answer": "I'd like a refund, please.",
+     "explain": "Refund = reembolso.",
+     "accept": [
+      "i would like {a refund|my money back}"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "Do you still have the receipt, madam?",
+     "tr": "¿Conserva usted el recibo, señora?"
+    },
+    {
+     "type": "listen",
+     "answer": "I've been waiting for an answer for three weeks.",
+     "tr": "Llevo tres semanas esperando una respuesta."
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: The four-day week",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo en voz alta.",
+   "passage": "When Joyce Dodd told her thirty employees that they would work four days a week for the same money, nobody clapped. «They thought I was about to fire them,» she says. Her factory in Newcastle makes umbrellas, so business had never been bad, but people were so tired that they made mistakes: one Friday somebody had sewn forty umbrellas shut. Now the machines stop on Thursday evening. Most of the staff spend the extra day with their families. One has learned to play the trumpet, which his neighbours have asked him to stop. The surprise came at the end of the year, when they found that they had made more umbrellas than ever. «I don't fully understand it,» Joyce admits. «But I've been told not to ask questions on a Friday, because there's nobody here to answer them.»",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Por qué no aplaudió nadie?",
+     "options": [
+      "Les bajaban el sueldo",
+      "Preferían trabajar más",
+      "No entendían el inglés",
+      "Pensaban que iban a despedirlos"
+     ],
+     "answer": "Pensaban que iban a despedirlos",
+     "explain": "«They thought I was about to fire them.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué problema había antes?",
+     "options": [
+      "Faltaban empleados",
+      "Las máquinas eran viejas",
+      "Se vendían pocos paraguas",
+      "El cansancio provocaba errores"
+     ],
+     "answer": "El cansancio provocaba errores",
+     "explain": "«So tired that they made mistakes.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué pasó un viernes?",
+     "options": [
+      "Se pararon las máquinas",
+      "Robaron cuarenta paraguas",
+      "Llovió dentro de la fábrica",
+      "Alguien cosió cuarenta paraguas de modo que no se abrían"
+     ],
+     "answer": "Alguien cosió cuarenta paraguas de modo que no se abrían",
+     "explain": "Sewn shut: cosidos, cerrados."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué ha resultado del cambio?",
+     "options": [
+      "Producen más que nunca",
+      "Han perdido clientes",
+      "Han contratado a un músico",
+      "Producen lo mismo"
+     ],
+     "answer": "Producen más que nunca",
+     "explain": "«They had made more umbrellas than ever.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué ironía encierra la última frase?",
+     "options": [
+      "Que los empleados mienten",
+      "Que Joyce va a cerrar",
+      "Que el viernes no hay nadie a quien preguntar",
+      "Que Joyce trabaja los viernes"
+     ],
+     "answer": "Que el viernes no hay nadie a quien preguntar",
+     "explain": "Está cerrado los viernes: «there's nobody here to answer them»."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Joyce was told ___ to ask questions on a Friday.",
+     "answer": "not",
+     "tr": "A Joyce le dijeron que no hiciera preguntas los viernes.",
+     "explain": "Tell + persona + not to, aquí en pasiva."
+    }
+   ]
+  }
+ ]
+}

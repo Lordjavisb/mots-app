@@ -1,0 +1,766 @@
+{
+ "id": "en-a1-u4",
+ "lang": "en",
+ "level": "A1",
+ "title": "Dates and invitations",
+ "description": "Cómo estás, el calendario, dónde y cuándo, y las invitaciones.",
+ "region": "Canterbury",
+ "theme": "village",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "I'm hungry",
+   "focus": "Tener frío, hambre o razón con to be",
+   "tags": [
+    "be",
+    "health"
+   ],
+   "intro": "El español tiene hambre, frío, sueño o razón; el inglés está hambriento: I'm hungry, I'm cold, I'm thirsty, I'm sleepy, you're right. Para el dolor de cabeza, I've got a headache. Feel describe cómo te sientes: I feel ill.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "I ___ very hungry. Let's eat.",
+     "options": [
+      "am",
+      "have",
+      "has",
+      "do"
+     ],
+     "answer": "am",
+     "tr": "Tengo mucha hambre. Vamos a comer.",
+     "explain": "Hungry es un adjetivo y va con to be."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "She ___ cold. Close the window. (be)",
+     "answer": "is",
+     "tr": "Tiene frío. Cierra la ventana.",
+     "explain": "To be cold = tener frío.",
+     "accept": [
+      "'s"
+     ]
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "thirsty",
+       "que tiene sed"
+      ],
+      [
+       "sleepy",
+       "que tiene sueño"
+      ],
+      [
+       "afraid",
+       "que tiene miedo"
+      ],
+      [
+       "tired",
+       "cansado"
+      ],
+      [
+       "ill",
+       "enfermo"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "I've got a ___. I want to go to bed.",
+     "options": [
+      "head hurt",
+      "ache of head",
+      "headache",
+      "pain head"
+     ],
+     "answer": "headache",
+     "tr": "Me duele la cabeza. Quiero acostarme.",
+     "explain": "Headache = head + ache, en una palabra."
+    },
+    {
+     "type": "translate",
+     "prompt": "Tengo sed.",
+     "answer": "I'm thirsty.",
+     "explain": "Be + adjetivo."
+    },
+    {
+     "type": "translate",
+     "prompt": "Tienes razón.",
+     "answer": "You're right.",
+     "explain": "To be right = tener razón."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Convierte la frase en pregunta.",
+     "source": "He is afraid of dogs.",
+     "answer": "Is he afraid of dogs?",
+     "tr": "¿Le dan miedo los perros?",
+     "explain": "To be afraid of = tener miedo de."
+    },
+    {
+     "type": "order",
+     "answer": "The children are tired and sleepy.",
+     "tr": "Los niños están cansados y tienen sueño."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "How do you ___ today? «Much better, thanks.» (feel)",
+     "answer": "feel",
+     "tr": "¿Cómo te encuentras hoy? «Mucho mejor, gracias.»",
+     "explain": "Tras do, infinitivo."
+    },
+    {
+     "type": "listen",
+     "answer": "I'm not hungry, but I'm thirsty.",
+     "tr": "No tengo hambre, pero tengo sed."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "The calendar",
+   "focus": "Días, meses y fechas",
+   "tags": [
+    "time",
+    "numbers"
+   ],
+   "intro": "La fecha se escribe 4 May y se lee the fourth of May. Ordinales: first, second, third, fourth, fifth… twelfth, twentieth, twenty-first. On con días y fechas, in con meses, estaciones y años. El año 1995 se lee nineteen ninety-five. Días y meses llevan mayúscula.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "My birthday is ___ 6 June.",
+     "answer": "on",
+     "tr": "Mi cumpleaños es el 6 de junio.",
+     "explain": "Con una fecha completa, on."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "We go to the beach ___ August.",
+     "answer": "in",
+     "tr": "Vamos a la playa en agosto.",
+     "explain": "Con el mes solo, in."
+    },
+    {
+     "type": "choice",
+     "sentence": "Today is the ___ of March. (3)",
+     "options": [
+      "thirdth",
+      "third",
+      "three",
+      "threeth"
+     ],
+     "answer": "third",
+     "tr": "Hoy es el 3 de marzo.",
+     "explain": "First, second y third son irregulares."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "December is the ___ month of the year. (twelve)",
+     "answer": "twelfth",
+     "tr": "Diciembre es el duodécimo mes del año.",
+     "explain": "Twelve pierde la -ve y toma -fth."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "spring",
+       "primavera"
+      ],
+      [
+       "summer",
+       "verano"
+      ],
+      [
+       "autumn",
+       "otoño"
+      ],
+      [
+       "winter",
+       "invierno"
+      ],
+      [
+       "a leap year",
+       "un año bisiesto"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo se lee el año 1984?",
+     "options": [
+      "One nine eight four",
+      "Nineteen eighty-four",
+      "Nineteen and eighty-four",
+      "Ninety eighty-four"
+     ],
+     "answer": "Nineteen eighty-four",
+     "explain": "El año se parte en dos cifras de dos números."
+    },
+    {
+     "type": "translate",
+     "prompt": "Mi cumpleaños es en abril.",
+     "answer": "My birthday is in April.",
+     "explain": "Mes solo, con in y mayúscula."
+    },
+    {
+     "type": "order",
+     "answer": "The party is on the first of July.",
+     "tr": "La fiesta es el uno de julio."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "What's the ___ today? «The tenth.» (= fecha)",
+     "answer": "date",
+     "tr": "¿Qué día es hoy? «Diez.»",
+     "explain": "Date es la fecha; what day is it? pregunta por el día de la semana."
+    },
+    {
+     "type": "listen",
+     "answer": "The shop is closed in January.",
+     "tr": "La tienda está cerrada en enero."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "Never on Sundays",
+   "focus": "Con qué frecuencia",
+   "tags": [
+    "frequency",
+    "present"
+   ],
+   "intro": "De más a menos: always, usually, often, sometimes, hardly ever, never. Van delante del verbo, pero detrás de to be: he's always late. How often…? pregunta con qué frecuencia; se contesta once a week, twice a month, three times a year, every day.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "He ___ late for work.",
+     "options": [
+      "never be",
+      "never",
+      "is never",
+      "isn't never"
+     ],
+     "answer": "is never",
+     "tr": "Nunca llega tarde al trabajo.",
+     "explain": "El adverbio va detrás de be, y never ya niega."
+    },
+    {
+     "type": "choice",
+     "sentence": "We ___ on Saturdays.",
+     "options": [
+      "often cook",
+      "cook often the",
+      "often cooks",
+      "are often cook"
+     ],
+     "answer": "often cook",
+     "tr": "Los sábados cocinamos a menudo.",
+     "explain": "Delante del verbo principal."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "How ___ do you see your parents? «Every week.»",
+     "answer": "often",
+     "tr": "¿Cada cuánto ves a tus padres? «Todas las semanas.»",
+     "explain": "How often pregunta por la frecuencia."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "I go to the gym ___ a week. (= dos veces)",
+     "answer": "twice",
+     "tr": "Voy al gimnasio dos veces por semana.",
+     "explain": "Once, twice, three times.",
+     "accept": [
+      "two times"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Añade «always» en su sitio.",
+     "source": "She is happy.",
+     "answer": "She is always happy.",
+     "tr": "Siempre está contenta.",
+     "explain": "Detrás de be."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Añade «usually» en su sitio.",
+     "source": "I get up at eight.",
+     "answer": "I usually get up at eight.",
+     "tr": "Suelo levantarme a las ocho.",
+     "explain": "Delante del verbo. Usually traduce muy bien soler."
+    },
+    {
+     "type": "translate",
+     "prompt": "Nunca bebo café.",
+     "answer": "I never drink coffee.",
+     "explain": "Con never, el verbo va en afirmativa.",
+     "accept": [
+      "i don't ever drink coffee"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "They hardly ever eat in restaurants.",
+     "tr": "Casi nunca comen en restaurantes."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "every day",
+       "todos los días"
+      ],
+      [
+       "once a month",
+       "una vez al mes"
+      ],
+      [
+       "sometimes",
+       "a veces"
+      ],
+      [
+       "hardly ever",
+       "casi nunca"
+      ],
+      [
+       "usually",
+       "normalmente"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "He sometimes works at the weekend.",
+     "tr": "A veces trabaja el fin de semana."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Where were you?",
+   "focus": "Was y were",
+   "tags": [
+    "past",
+    "be"
+   ],
+   "intro": "El pasado de to be tiene dos formas: I, he, she, it was; you, we, they were. Negación, wasn't y weren't. En la pregunta pasa delante: Were you at home? También there was y there were. Nacer es siempre pasado: I was born in Madrid.",
+   "exercises": [
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "I ___ at the doctor's yesterday. (be)",
+     "answer": "was",
+     "tr": "Ayer estuve en el médico.",
+     "explain": "I was."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "We ___ very tired last night. (be)",
+     "answer": "were",
+     "tr": "Anoche estábamos muy cansados.",
+     "explain": "We were."
+    },
+    {
+     "type": "choice",
+     "sentence": "___ she at the party on Friday?",
+     "options": [
+      "Were",
+      "Is",
+      "Did",
+      "Was"
+     ],
+     "answer": "Was",
+     "tr": "¿Estuvo en la fiesta el viernes?",
+     "explain": "She was, y en pregunta was delante."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pásalo al pasado. Empieza por «Yesterday».",
+     "source": "Today there are no trains.",
+     "answer": "Yesterday there were no trains.",
+     "tr": "Ayer no hubo trenes.",
+     "explain": "There are, there were.",
+     "accept": [
+      "yesterday there weren't any trains"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "The hotel was expensive.",
+     "answer": "The hotel wasn't expensive.",
+     "tr": "El hotel no era caro.",
+     "explain": "Was not = wasn't."
+    },
+    {
+     "type": "translate",
+     "prompt": "Nací en Sevilla.",
+     "answer": "I was born in Seville.",
+     "explain": "To be born, siempre con was o were.",
+     "accept": [
+      "i was born in sevilla"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Dónde estabas anoche?",
+     "answer": "Where were you last night?",
+     "explain": "Con be no se usa did."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "yesterday morning",
+       "ayer por la mañana"
+      ],
+      [
+       "last night",
+       "anoche"
+      ],
+      [
+       "last year",
+       "el año pasado"
+      ],
+      [
+       "an hour ago",
+       "hace una hora"
+      ],
+      [
+       "this morning",
+       "esta mañana"
+      ]
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "There was a long queue at the bank.",
+     "tr": "Había una cola larga en el banco."
+    },
+    {
+     "type": "listen",
+     "answer": "They weren't at home on Sunday.",
+     "tr": "El domingo no estaban en casa."
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "At home, at work, to bed",
+   "focus": "En, a y hacia",
+   "tags": [
+    "prepositions",
+    "articles"
+   ],
+   "intro": "To indica movimiento hacia un sitio: go to the bank. At es el punto donde estás: at the station, at home, at work, at school. In es dentro: in the kitchen, in Spain. Home no lleva to: I go home. Sin the: go to bed, go to school, at work.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "I'm tired. I want to go ___.",
+     "options": [
+      "to home",
+      "home",
+      "the home",
+      "at home"
+     ],
+     "answer": "home",
+     "tr": "Estoy cansado. Quiero irme a casa.",
+     "explain": "Go home, sin preposición."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "She isn't here. She's ___ work.",
+     "answer": "at",
+     "tr": "No está aquí. Está en el trabajo.",
+     "explain": "At work, sin the."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "We're going ___ the cinema tonight.",
+     "answer": "to",
+     "tr": "Esta noche vamos al cine.",
+     "explain": "Movimiento hacia un lugar."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "My cousins live ___ Portugal.",
+     "answer": "in",
+     "tr": "Mis primos viven en Portugal.",
+     "explain": "Ciudades y países, in."
+    },
+    {
+     "type": "choice",
+     "sentence": "He goes to ___ at eleven.",
+     "options": [
+      "bed",
+      "the bed",
+      "his the bed",
+      "a bed"
+     ],
+     "answer": "bed",
+     "tr": "Se acuesta a las once.",
+     "explain": "Go to bed, sin artículo."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la frase en negativo.",
+     "source": "I go to school by bus.",
+     "answer": "I don't go to school by bus.",
+     "tr": "No voy al colegio en autobús.",
+     "explain": "Don't + infinitivo."
+    },
+    {
+     "type": "translate",
+     "prompt": "Estoy en casa.",
+     "answer": "I'm at home.",
+     "explain": "At home, sin the.",
+     "accept": [
+      "i am home"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "The children go to school on foot.",
+     "tr": "Los niños van andando al colegio."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "upstairs",
+       "arriba"
+      ],
+      [
+       "downstairs",
+       "abajo"
+      ],
+      [
+       "outside",
+       "fuera"
+      ],
+      [
+       "inside",
+       "dentro"
+      ],
+      [
+       "over there",
+       "allí"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "He's waiting at the station.",
+     "tr": "Está esperando en la estación."
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Would you like to come?",
+   "focus": "Invitar, aceptar y rechazar",
+   "tags": [
+    "like-ing",
+    "invitations"
+   ],
+   "intro": "Would you like…? ofrece o invita, y con un verbo lleva to: Would you like to come? Se acepta con Yes, I'd love to y se rechaza con I'm sorry, I can't, seguido de un motivo. Shall we…? y Let's… proponen algo. Do you like…? pregunta por gustos, no invita.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "___ like to have dinner with us?",
+     "options": [
+      "Are you",
+      "Do you",
+      "Will",
+      "Would you"
+     ],
+     "answer": "Would you",
+     "tr": "¿Te gustaría cenar con nosotros?",
+     "explain": "Would you like to…? es una invitación."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Would you like ___ dance?",
+     "answer": "to",
+     "tr": "¿Quieres bailar?",
+     "explain": "Would like + to + infinitivo."
+    },
+    {
+     "type": "choice",
+     "sentence": "«Would you like to come?» «Yes, I'd ___ to!»",
+     "options": [
+      "like it",
+      "loves",
+      "love",
+      "want"
+     ],
+     "answer": "love",
+     "tr": "«¿Quieres venir?» «¡Me encantaría!»",
+     "explain": "I'd love to, con el to final."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "___ we go for a walk? (= propuesta)",
+     "answer": "Shall",
+     "tr": "¿Damos un paseo?",
+     "explain": "Shall we…? propone algo juntos."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Haz la propuesta con «Let's».",
+     "source": "Shall we go to the beach?",
+     "answer": "Let's go to the beach.",
+     "tr": "Vamos a la playa.",
+     "explain": "Let's + infinitivo sin to."
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Quieres un café?",
+     "answer": "Would you like a coffee?",
+     "explain": "Para ofrecer, would you like.",
+     "accept": [
+      "do you want {a|some} coffee",
+      "would you like some coffee"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "I'm sorry, but I can't come on Friday.",
+     "tr": "Lo siento, pero no puedo ir el viernes."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "What a pity!",
+       "¡Qué pena!"
+      ],
+      [
+       "Good idea!",
+       "¡Buena idea!"
+      ],
+      [
+       "Of course!",
+       "¡Por supuesto!"
+      ],
+      [
+       "Another time",
+       "Otra vez será"
+      ],
+      [
+       "See you there!",
+       "¡Nos vemos allí!"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Thank you ___ the invitation.",
+     "answer": "for",
+     "tr": "Gracias por la invitación.",
+     "explain": "Thank you for + nombre."
+    },
+    {
+     "type": "listen",
+     "answer": "Would you like something to drink?",
+     "tr": "¿Quieres algo de beber?"
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: The wrong party",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo en voz alta.",
+   "passage": "Dear Lucy, Thank you for the invitation. The party was wonderful. The cake was very good, your grandmother was very funny and I was the only person in a tie. There's just one small problem. Your house is number fifteen, and I was at number fifty. I was there from seven to eleven. There were about thirty people, and they were all very kind. An old man asked me my name and gave me a present for the baby. I haven't got a baby. I've got a pair of very small yellow socks. Would you like to have dinner with me next Friday, at your house? Please write the number in letters. Love, Hugo",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Qué error cometió Hugo?",
+     "options": [
+      "Olvidó el regalo",
+      "Fue otro día",
+      "Llegó sin corbata",
+      "Fue a otra casa"
+     ],
+     "answer": "Fue a otra casa",
+     "explain": "Lucy vive en el fifteen y él estuvo en el fifty."
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cuánto tiempo estuvo allí?",
+     "options": [
+      "Siete horas",
+      "Cuatro horas",
+      "Once horas",
+      "Dos horas"
+     ],
+     "answer": "Cuatro horas",
+     "explain": "«From seven to eleven.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Cómo era la gente?",
+     "options": [
+      "Muy joven",
+      "Muy amable",
+      "Muy ruidosa",
+      "Muy aburrida"
+     ],
+     "answer": "Muy amable",
+     "explain": "«They were all very kind.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué le regalaron?",
+     "options": [
+      "Un número de teléfono",
+      "Una corbata",
+      "Unos calcetines de bebé",
+      "Una tarta"
+     ],
+     "answer": "Unos calcetines de bebé",
+     "explain": "«A pair of very small yellow socks.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué pide el número en letras?",
+     "options": [
+      "Porque no sabe contar",
+      "Para no confundir 15 con 50",
+      "Porque no ve bien",
+      "Porque Lucy se va a mudar"
+     ],
+     "answer": "Para no confundir 15 con 50",
+     "explain": "Fifteen y fifty suenan casi igual."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "There ___ about thirty people at the party. (be)",
+     "answer": "were",
+     "tr": "Había unas treinta personas en la fiesta.",
+     "explain": "People es plural."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,789 @@
+{
+ "id": "en-a2-u3",
+ "lang": "en",
+ "level": "A2",
+ "title": "Home and city",
+ "description": "Alquilar, orientarse, las normas y elegir entre varias cosas.",
+ "region": "Manchester",
+ "theme": "ville",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "A flat to rent",
+   "focus": "Vocabulario del alquiler y condiciones",
+   "tags": [
+    "housing"
+   ],
+   "intro": "To rent es alquilar, y quien cobra es the landlord. The rent se paga per month o a month; la fianza es the deposit. Furnished es amueblado. Para preguntar por lo incluido: Is heating included? How much is it a month? When can I move in?",
+   "exercises": [
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "furnished",
+       "amueblado"
+      ],
+      [
+       "the ground floor",
+       "la planta baja"
+      ],
+      [
+       "the heating",
+       "la calefacción"
+      ],
+      [
+       "a balcony",
+       "un balcón"
+      ],
+      [
+       "to move in",
+       "mudarse, entrar a vivir"
+      ]
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "The ___ is £900 a month.",
+     "options": [
+      "deposit of",
+      "hire",
+      "rental car",
+      "rent"
+     ],
+     "answer": "rent",
+     "tr": "El alquiler son 900 libras al mes.",
+     "explain": "Rent para pisos; hire, para coches o trajes."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "Are the bills ___ in the rent? (include)",
+     "answer": "included",
+     "tr": "¿Están los gastos incluidos en el alquiler?",
+     "explain": "Participio usado como adjetivo."
+    },
+    {
+     "type": "choice",
+     "sentence": "I'd like to see the flat. When ___ I come?",
+     "options": [
+      "can",
+      "am",
+      "do",
+      "have"
+     ],
+     "answer": "can",
+     "tr": "Me gustaría ver el piso. ¿Cuándo puedo ir?",
+     "explain": "Can para pedir posibilidad o permiso."
+    },
+    {
+     "type": "translate",
+     "prompt": "El piso tiene dos dormitorios.",
+     "answer": "The flat has two bedrooms.",
+     "explain": "Has o has got.",
+     "accept": [
+      "the {flat|apartment} has got {two|2} bedrooms",
+      "there are two bedrooms in the {flat|apartment}"
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "We moved ___ this house in 2018.",
+     "answer": "into",
+     "tr": "Nos mudamos a esta casa en 2018.",
+     "explain": "Move into + casa. Move in, sin nombre detrás.",
+     "accept": [
+      "to"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Di lo mismo con «there is».",
+     "source": "The flat hasn't got a lift.",
+     "answer": "There isn't a lift in the flat.",
+     "tr": "El piso no tiene ascensor.",
+     "explain": "There isn't + a + nombre.",
+     "accept": [
+      "there is no lift in the flat"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "How much is the rent per month?",
+     "tr": "¿Cuánto es el alquiler al mes?"
+    },
+    {
+     "type": "listen",
+     "answer": "The kitchen is small, but it has a lovely view.",
+     "tr": "La cocina es pequeña, pero tiene una vista preciosa."
+    },
+    {
+     "type": "listen",
+     "answer": "You have to pay a deposit first.",
+     "tr": "Primero tienes que pagar una fianza."
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "Past the church",
+   "focus": "Dar indicaciones con detalle",
+   "tags": [
+    "directions",
+    "prepositions"
+   ],
+   "intro": "El movimiento tiene sus preposiciones: along the street (por la calle), across the bridge (al otro lado), past the church (pasada la iglesia), through the park (a través), up y down the hill, into y out of the shop. How do I get to…? pregunta cómo se llega.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "Walk ___ the bridge and turn right.",
+     "options": [
+      "between",
+      "across",
+      "into",
+      "through"
+     ],
+     "answer": "across",
+     "tr": "Cruza el puente y gira a la derecha.",
+     "explain": "De un lado a otro de una superficie, across."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "We walked ___ the forest for an hour. (= por dentro de)",
+     "answer": "through",
+     "tr": "Caminamos por el bosque una hora.",
+     "explain": "Por dentro de algo, through."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Go ___ the bank and it's on your left. (= pasado el)",
+     "answer": "past",
+     "tr": "Pasa el banco y está a la izquierda.",
+     "explain": "Past = más allá de."
+    },
+    {
+     "type": "choice",
+     "sentence": "He came ___ the shop with two bags.",
+     "options": [
+      "outside",
+      "out of",
+      "out from",
+      "off of"
+     ],
+     "answer": "out of",
+     "tr": "Salió de la tienda con dos bolsas.",
+     "explain": "Out of es lo contrario de into."
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Cómo se llega a la estación?",
+     "answer": "How do I get to the station?",
+     "explain": "Get to = llegar a.",
+     "accept": [
+      "how can I get to the station",
+      "how do {you|we} get to the station"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Pon la orden en negativo.",
+     "source": "Cross the road here.",
+     "answer": "Don't cross the road here.",
+     "tr": "No cruces la calle por aquí.",
+     "explain": "Don't + infinitivo."
+    },
+    {
+     "type": "order",
+     "answer": "Take the second turning on the left.",
+     "tr": "Coge la segunda calle a la izquierda."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "the traffic lights",
+       "el semáforo"
+      ],
+      [
+       "a roundabout",
+       "una rotonda"
+      ],
+      [
+       "the crossroads",
+       "el cruce"
+      ],
+      [
+       "a zebra crossing",
+       "un paso de cebra"
+      ],
+      [
+       "straight ahead",
+       "todo recto"
+      ]
+     ]
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "The museum is five ___ walk from here. (minutes)",
+     "answer": "minutes'",
+     "tr": "El museo está a cinco minutos andando.",
+     "explain": "El genitivo mide el tiempo: a ten minutes' walk.",
+     "accept": [
+      "minutes",
+      "minute's"
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "Go up the hill and past the church.",
+     "tr": "Sube la cuesta y pasa la iglesia."
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "You can't park here",
+   "focus": "Normas y permisos",
+   "tags": [
+    "modals",
+    "can"
+   ],
+   "intro": "Permitido: you can, you're allowed to. Prohibido: you can't, you mustn't, you're not allowed to. Los carteles usan No + -ing: No smoking, No parking. En pasado se dice could, had to y was allowed to. Do you mind if I…? pide permiso con cortesía.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Qué significa «No entry»?",
+     "options": [
+      "Entrada gratuita",
+      "Salida",
+      "Prohibido el paso",
+      "No hay nadie"
+     ],
+     "answer": "Prohibido el paso",
+     "explain": "Entry = entrada."
+    },
+    {
+     "type": "choice",
+     "sentence": "You're not ___ to take photos in here.",
+     "options": [
+      "can",
+      "allowed",
+      "let",
+      "permission"
+     ],
+     "answer": "allowed",
+     "tr": "Aquí no se permite hacer fotos.",
+     "explain": "Be allowed to = tener permitido."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "No ___. This is a hospital. (smoke)",
+     "answer": "smoking",
+     "tr": "Prohibido fumar. Esto es un hospital.",
+     "explain": "En los carteles, No + -ing."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "We ___ wear a uniform at my old school. (have to, pasado)",
+     "answer": "had to",
+     "tr": "En mi antiguo colegio teníamos que llevar uniforme.",
+     "explain": "El pasado de have to y de must es had to."
+    },
+    {
+     "type": "choice",
+     "sentence": "Do you mind ___ I open the window?",
+     "options": [
+      "for",
+      "if",
+      "that",
+      "when"
+     ],
+     "answer": "if",
+     "tr": "¿Te importa que abra la ventana?",
+     "explain": "Do you mind if + frase."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Di lo mismo con «allowed».",
+     "source": "You can't swim here.",
+     "answer": "You're not allowed to swim here.",
+     "tr": "Aquí no está permitido bañarse.",
+     "explain": "Be not allowed to + infinitivo.",
+     "accept": [
+      "you aren't allowed to swim here",
+      "swimming is not allowed here"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "Aquí no se puede aparcar.",
+     "answer": "You can't park here.",
+     "explain": "Para el «se» impersonal, you.",
+     "accept": [
+      "you {are not allowed to|must not|may not} park here",
+      "parking is not allowed here"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "Are we allowed to bring our dog?",
+     "tr": "¿Podemos traer al perro?"
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "a fine",
+       "una multa"
+      ],
+      [
+       "forbidden",
+       "prohibido"
+      ],
+      [
+       "a sign",
+       "un cartel"
+      ],
+      [
+       "the rules",
+       "las normas"
+      ],
+      [
+       "a queue",
+       "una cola"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "You must turn off your phone during the film.",
+     "tr": "Hay que apagar el teléfono durante la película."
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "Turn it off",
+   "focus": "Verbos con partícula para el día a día",
+   "tags": [
+    "phrasal",
+    "pronouns"
+   ],
+   "intro": "Turn on y turn off encienden y apagan; put on y take off son ponerse y quitarse; pick up es recoger y throw away, tirar. El nombre puede ir detrás o en medio: turn off the light, turn the light off. El pronombre, solo en medio: turn it off.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "The radio is too loud. Can you ___?",
+     "options": [
+      "put it low",
+      "turn down it",
+      "turn it down",
+      "turn off down"
+     ],
+     "answer": "turn it down",
+     "tr": "La radio está muy alta. ¿Puedes bajarla?",
+     "explain": "El pronombre va en medio."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "It's cold. Put your coat ___.",
+     "answer": "on",
+     "tr": "Hace frío. Ponte el abrigo.",
+     "explain": "Put on = ponerse; take off = quitarse."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Please take ___ your shoes before you come in.",
+     "answer": "off",
+     "tr": "Quítate los zapatos antes de entrar, por favor.",
+     "explain": "Take off = quitarse."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "to turn on",
+       "encender"
+      ],
+      [
+       "to pick up",
+       "recoger"
+      ],
+      [
+       "to throw away",
+       "tirar a la basura"
+      ],
+      [
+       "to fill in",
+       "rellenar"
+      ],
+      [
+       "to try on",
+       "probarse"
+      ]
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Sustituye «the light» por un pronombre.",
+     "source": "Turn off the light.",
+     "answer": "Turn it off.",
+     "tr": "Apágala.",
+     "explain": "It, siempre en medio."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Sustituye «these shoes» por un pronombre.",
+     "source": "Can I try on these shoes?",
+     "answer": "Can I try them on?",
+     "tr": "¿Puedo probármelos?",
+     "explain": "Them, en medio."
+    },
+    {
+     "type": "translate",
+     "prompt": "Rellene este formulario, por favor.",
+     "answer": "Fill in this form, please.",
+     "explain": "Fill in = rellenar.",
+     "accept": [
+      "please fill in this form",
+      "fill this form in please",
+      "please fill this form in",
+      "{please |}fill out this form{ please|}"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "I ___ at seven, but I get up at eight.",
+     "options": [
+      "wake up",
+      "get awake",
+      "awake up",
+      "wake on"
+     ],
+     "answer": "wake up",
+     "tr": "Me despierto a las siete, pero me levanto a las ocho.",
+     "explain": "Wake up = despertarse; get up = levantarse."
+    },
+    {
+     "type": "order",
+     "answer": "Don't throw away that old letter.",
+     "tr": "No tires esa carta vieja."
+    },
+    {
+     "type": "listen",
+     "answer": "Could you pick me up at the airport?",
+     "tr": "¿Podrías recogerme en el aeropuerto?"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "Another, the other",
+   "focus": "Otro, ambos y todos",
+   "tags": [
+    "quantity"
+   ],
+   "intro": "Another (en una palabra) es otro más, con singular. Other va con plural: other people. The other es el otro de dos. Both es los dos; all, todos; neither, ninguno de los dos. Else se añade a los indefinidos: somebody else, what else?",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "This cup is dirty. Can I have ___ one?",
+     "options": [
+      "others",
+      "another",
+      "other",
+      "an other"
+     ],
+     "answer": "another",
+     "tr": "Esta taza está sucia. ¿Me da otra?",
+     "explain": "Another se escribe junto."
+    },
+    {
+     "type": "choice",
+     "sentence": "I've got two sisters. One is a doctor and ___ is a painter.",
+     "options": [
+      "the other",
+      "the another",
+      "another",
+      "other"
+     ],
+     "answer": "the other",
+     "tr": "Tengo dos hermanas. Una es médica y la otra, pintora.",
+     "explain": "De dos, el que queda es the other."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "I've got two keys, and ___ of them are broken. (= las dos)",
+     "answer": "both",
+     "tr": "Tengo dos llaves y las dos están rotas.",
+     "explain": "Both of them = los dos."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "Would you like anything ___? (= más)",
+     "answer": "else",
+     "tr": "¿Desea algo más?",
+     "explain": "Else, detrás de los indefinidos."
+    },
+    {
+     "type": "choice",
+     "sentence": "___ my friends live in London.",
+     "options": [
+      "All",
+      "Everyone of",
+      "Every",
+      "Everybody"
+     ],
+     "answer": "All",
+     "tr": "Todos mis amigos viven en Londres.",
+     "explain": "All (of) my + plural. Every va con singular."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Usa «both».",
+     "source": "Ann is Welsh and Tom is Welsh.",
+     "answer": "Ann and Tom are both Welsh.",
+     "tr": "Ann y Tom son galeses los dos.",
+     "explain": "Both va detrás de be.",
+     "accept": [
+      "both ann and tom are welsh"
+     ]
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Quieres otra cerveza?",
+     "answer": "Would you like another beer?",
+     "explain": "Another + singular.",
+     "accept": [
+      "do you want another beer"
+     ]
+    },
+    {
+     "type": "order",
+     "answer": "Every room has its own bathroom.",
+     "tr": "Todas las habitaciones tienen baño propio."
+    },
+    {
+     "type": "match",
+     "pairs": [
+      [
+       "somebody else",
+       "otra persona"
+      ],
+      [
+       "nothing else",
+       "nada más"
+      ],
+      [
+       "each other",
+       "el uno al otro"
+      ],
+      [
+       "the same",
+       "lo mismo"
+      ],
+      [
+       "the rest",
+       "los demás"
+      ]
+     ]
+    },
+    {
+     "type": "listen",
+     "answer": "Is there anybody else in the house?",
+     "tr": "¿Hay alguien más en la casa?"
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "Which one?",
+   "focus": "Elegir, comparar y descartar",
+   "tags": [
+    "comparison"
+   ],
+   "intro": "One y ones evitan repetir el nombre: the red one, the big ones. Comparación de inferioridad: not as big as o less expensive than. Superlativo con experiencia: the best film I've ever seen. Prefer + -ing… to… compara gustos.",
+   "exercises": [
+    {
+     "type": "choice",
+     "sentence": "I like the blue shirt, but the green ___ is cheaper.",
+     "options": [
+      "it",
+      "one",
+      "ones",
+      "shirt one"
+     ],
+     "answer": "one",
+     "tr": "Me gusta la camisa azul, pero la verde es más barata.",
+     "explain": "One sustituye a un nombre singular."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "These glasses are dirty. Use the clean ___.",
+     "answer": "ones",
+     "tr": "Estos vasos están sucios. Usa los limpios.",
+     "explain": "Plural, ones."
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "My flat isn't as big ___ yours.",
+     "answer": "as",
+     "tr": "Mi piso no es tan grande como el tuyo.",
+     "explain": "Not as… as."
+    },
+    {
+     "type": "gap",
+     "prompt": "Escribe la forma correcta de la palabra entre paréntesis.",
+     "sentence": "It's the ___ street in the city. (noisy)",
+     "answer": "noisiest",
+     "tr": "Es la calle más ruidosa de la ciudad.",
+     "explain": "-y pasa a -iest. Y tras superlativo, in con lugares."
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Di lo mismo con «not as… as». Empieza por «The bus».",
+     "source": "The train is faster than the bus.",
+     "answer": "The bus isn't as fast as the train.",
+     "tr": "El autobús no es tan rápido como el tren.",
+     "explain": "Se invierte el orden y se niega.",
+     "accept": [
+      "the bus is not so fast as the train"
+     ]
+    },
+    {
+     "type": "reformulate",
+     "prompt": "Di lo mismo con «less».",
+     "source": "This hotel isn't as expensive as that one.",
+     "answer": "This hotel is less expensive than that one.",
+     "tr": "Este hotel es menos caro que aquel.",
+     "explain": "Less + adjetivo + than."
+    },
+    {
+     "type": "translate",
+     "prompt": "¿Cuál prefieres?",
+     "answer": "Which one do you prefer?",
+     "explain": "Cuando hay que elegir, which.",
+     "accept": [
+      "which do you prefer",
+      "which one do you like {better|best}"
+     ]
+    },
+    {
+     "type": "choice",
+     "sentence": "I prefer walking ___ driving.",
+     "options": [
+      "than",
+      "as",
+      "to",
+      "that"
+     ],
+     "answer": "to",
+     "tr": "Prefiero andar a conducir.",
+     "explain": "Prefer A to B."
+    },
+    {
+     "type": "order",
+     "answer": "It's the worst hotel I've ever stayed in.",
+     "tr": "Es el peor hotel en el que he estado."
+    },
+    {
+     "type": "listen",
+     "answer": "Have you got a smaller one?",
+     "tr": "¿Tiene uno más pequeño?"
+    }
+   ]
+  },
+  {
+   "id": "lec",
+   "title": "Reading: Room with a rule",
+   "focus": "Lectura y comprensión",
+   "intro": "Lee el texto con calma. Lo tienes disponible en cada pregunta y puedes escucharlo en voz alta.",
+   "passage": "Last September I found a room in Manchester for £300 a month. It was the cheapest one in the city, and it was beautiful, so I asked the landlady what was wrong with it. «Nothing,» she said. «But there are three rules. You mustn't smoke, you mustn't feed the pigeons and you must play the piano every evening, from six to half past.» I told her I couldn't play. «That doesn't matter,» she said. «Nobody can.» I moved in the next day. The first month was terrible, for me and for the street. But last week I played a whole song without a mistake, and I heard somebody clap through the wall. It was the neighbour. She has lived there for twenty years, and she's the reason for the rule. She's nearly deaf, she lives alone, and it's the only thing she can hear.",
+   "exercises": [
+    {
+     "type": "choice",
+     "prompt": "¿Por qué sospechó el narrador?",
+     "options": [
+      "Porque no tenía ventanas",
+      "Porque la habitación era demasiado barata",
+      "Porque la casera no quiso enseñarla",
+      "Porque estaba sucia"
+     ],
+     "answer": "Porque la habitación era demasiado barata",
+     "explain": "«It was the cheapest one in the city, and it was beautiful.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué hay que hacer cada tarde?",
+     "options": [
+      "Visitar a la vecina",
+      "Limpiar la escalera",
+      "Tocar el piano media hora",
+      "Dar de comer a las palomas"
+     ],
+     "answer": "Tocar el piano media hora",
+     "explain": "«From six to half past.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Qué contestó la casera cuando él dijo que no sabía tocar?",
+     "options": [
+      "Que buscara otra habitación",
+      "Que le bajaría el alquiler",
+      "Que aprendiera antes",
+      "Que daba igual"
+     ],
+     "answer": "Que daba igual",
+     "explain": "«That doesn't matter. Nobody can.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Quién aplaudió?",
+     "options": [
+      "Nadie",
+      "La vecina",
+      "La casera",
+      "Un músico"
+     ],
+     "answer": "La vecina",
+     "explain": "«It was the neighbour.»"
+    },
+    {
+     "type": "choice",
+     "prompt": "¿Por qué existe la norma?",
+     "options": [
+      "Porque ahuyenta a las palomas",
+      "Porque la calle es muy ruidosa",
+      "Porque el piano es lo único que oye la vecina",
+      "Porque la casera da clases"
+     ],
+     "answer": "Porque el piano es lo único que oye la vecina",
+     "explain": "«It's the only thing she can hear.»"
+    },
+    {
+     "type": "gap",
+     "prompt": "Completa el hueco.",
+     "sentence": "You ___ feed the pigeons. (= prohibición)",
+     "answer": "mustn't",
+     "tr": "No se puede dar de comer a las palomas.",
+     "explain": "Mustn't + infinitivo sin to.",
+     "accept": [
+      "can't",
+      "must not"
+     ]
+    }
+   ]
+  }
+ ]
+}
