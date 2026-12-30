@@ -1045,8 +1045,8 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-tile:active{background:#F4EEE2}.hm2-tile:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .hm2-pin{grid-row:1/3;position:relative;display:grid;place-items:center;width:32px;height:32px;margin-bottom:4px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 5px rgba(40,30,15,.25)}
 .hm2-pin::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0}
-.hm2-pin-periodista,.hm2-pin-detective{background:#F5D63B}.hm2-pin-f{background:#2F4B8C;color:#fff}
-.hm2-pin-periodista::after,.hm2-pin-detective::after{border-top-color:#F5D63B}.hm2-pin-f::after{border-top-color:#2F4B8C}
+.hm2-pin-periodista,.hm2-pin-detective{background:#F5D63B}.hm2-pin-f{background:var(--pc,#2F4B8C);color:#fff}
+.hm2-pin-periodista::after,.hm2-pin-detective::after{border-top-color:#F5D63B}.hm2-pin-f::after{border-top-color:var(--pc,#2F4B8C)}
 .hm2-tk{min-width:0;font:500 12.5px/1.3 'Archivo',sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm2-tt{min-width:0;font:600 18px/1.2 'Newsreader',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm2-tt[lang="ar"]{font:700 19px/1.4 'Amiri',serif}
@@ -1209,7 +1209,7 @@ body[data-gm]{--ground:#DDE1D9}
 .rt-layer .node.rt-hit:focus-visible,.rt-bike:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .rt-layer .node.rt-hit.unlocked{animation:rtPing 1.1s ease-out 2}
 @keyframes rtPing{0%{box-shadow:0 0 0 0 rgba(47,75,140,.55)}100%{box-shadow:0 0 0 22px rgba(47,75,140,0)}}
-.rt-card .rt-badge{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:#2F4B8C;color:#fff;vertical-align:-5px}
+.rt-card .rt-badge{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--pc,#2F4B8C);color:#fff;vertical-align:-5px}
 .rt-card .rt-sub{margin:4px 0 10px;font-size:13px;color:var(--muted)}.rt-card .rt-best{margin:0 0 8px;font-size:13px;color:var(--muted)}
 .rt-card .btn-link{display:block;margin:8px auto 0}
 html.rt-bg{background:linear-gradient(color-mix(in srgb,var(--ground) 82%,transparent),color-mix(in srgb,var(--ground) 82%,transparent)) fixed,var(--rt-img) var(--rt-x) var(--rt-y)/1449px auto no-repeat fixed,var(--ground)}
@@ -2442,7 +2442,7 @@ function drawHome2() {
   const rt = typeof Ruta !== 'undefined' && Ruta.active() ? Ruta.tile() : null, ct = rt ? null : continueTarget();
   S.cont = ct;
   const trainTile = rt || ct || (L.index && L.course === S.lang) ? `<button type="button" class="hm2-tile hm2-tile-f" ${rt ? 'data-hm2="train"' : ct ? 'data-home="continue"' : 'data-home="study"'} aria-label="${rt ? 'Ver la formación en el plano' : 'Seguir la formación'}">
-      <span class="hm2-pin hm2-pin-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5.5C6.5 4.2 9.3 4.2 12 5.8v13c-2.7-1.6-5.5-1.6-8-.3zM20 5.5c-2.5-1.3-5.3-1.3-8 .3v13c2.7-1.6 5.5-1.6 8-.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <span class="hm2-pin hm2-pin-f" aria-hidden="true" style="--pc:${(LANGS[S.lang] || {}).accent || '#2F4B8C'}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5.5C6.5 4.2 9.3 4.2 12 5.8v13c-2.7-1.6-5.5-1.6-8-.3zM20 5.5c-2.5-1.3-5.3-1.3-8 .3v13c2.7-1.6 5.5-1.6 8-.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
       ${rt ? `<span class="hm2-tk">Formación ${esc(rt.lv)} · ${esc(rt.zone)} · ${esc(rt.status)}</span><span class="hm2-tt" ${ta(rt.title)}>${esc(rt.title)}</span>`
         : ct ? `<span class="hm2-tk">Formación · ${esc(ct.sub.replace(/^Formación · /, ''))}</span><span class="hm2-tt" ${ta(ct.title)}>${esc(ct.title)}</span>`
         : '<span class="hm2-tk">Formación</span><span class="hm2-tt">Abrir las lecciones</span>'}</button>` : '';
