@@ -166,7 +166,7 @@ async function anFill(lang) {
   const box = $('#anIn'); if (!box) return;
   AN.lang = lang = AN_NAME[lang] ? lang : 'fr';
   const tok = ++AN.tok, color = LANGS[lang].accent;
-  const tabs = `<div class="an-tabs" role="tablist" aria-label="Idioma del análisis" style="${mesaU(22, 76, 0)}">${Object.keys(AN_NAME).filter(l => LANGS[l]).map(l => `<button type="button" role="tab" class="an-tab${l === lang ? ' on' : ''}" data-anl="${l}" aria-selected="${l === lang}" style="--c:${LANGS[l].accent}" lang="${l}">${AN_NAME[l]}</button>`).join('')}</div>`;
+  const tabs = `<div class="an-tabs" role="tablist" aria-label="Idioma del análisis" style="${mesaU(22, 76, 0)}">${Object.keys(AN_NAME).filter(l => LANGS[l] && UL.offers(l)).map(l => `<button type="button" role="tab" class="an-tab${l === lang ? ' on' : ''}" data-anl="${l}" aria-selected="${l === lang}" style="--c:${LANGS[l].accent}" lang="${l}">${AN_NAME[l]}</button>`).join('')}</div>`;
   if (!AN.units[lang]) box.innerHTML = tabs;
   let units = [];
   try { units = await anUnits(lang); } catch (e) { units = []; }

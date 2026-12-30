@@ -7,7 +7,7 @@
 const UL = (() => {
   const LANGS = {
     es: { name: 'Español', locale: 'es-ES', ready: true },
-    en: { name: 'English', locale: 'en-GB', ready: false },
+    en: { name: 'English', locale: 'en-GB', ready: true, courses: ['fr'] }, /* courses: cursos ya traducidos; los demás salen como «próximamente» */
     fr: { name: 'Français', locale: 'fr-FR', ready: false }
   };
   const KEY = 'mots.ui', LETTER = /\p{L}/u;
@@ -26,6 +26,8 @@ const UL = (() => {
   }
   const cur = pick(), on = cur !== 'es', dir = 'i18n/' + cur + '/';
   const locale = (LANGS[cur] || LANGS.es).locale;
+  /* ¿Se ofrece este curso a quien usa la app en este idioma? Si ya lo había empezado, se le deja seguir */
+  const offers = c => { const l = (LANGS[cur] || {}).courses; if (!l || l.includes(c)) return true; try { return !!(JSON.parse(localStorage.getItem('mots.last') || '{}') || {})[c]; } catch (e) { return false; } };
   const get = async p => { try { const r = await fetch(dir + p); return r.ok ? await r.json() : null; } catch (e) { return null; } };
   const index = on ? get('indice.json').then(x => new Set(x || [])) : null;
 
@@ -33,9 +35,13 @@ const UL = (() => {
   /* Campos que nunca son castellano o que usa el código: no se tocan aunque coincidan */
   const FIXED = new Set(['id', 'type', 'kind', 'lang', 'level', 'theme', 'region', 'status', 'register', 'tags', 'grammarTags', 'lessons', 'see', 'cases', 'units', 'next', 'start', 'art', 'who', 'clue', 'fiche', 'district', 'compose', 'map', 'fr', 'v', 'title', 'passage', 'lines', 'sentence', 'source', 'qrom', 'rom', 'optRom', 'forms', 'wordle', 'any']);
   /* Pares [palabra, traducción]: solo se traduce la segunda posición (la tercera es la forma de base o la cuadrícula) */
-  const PAIRS = new Set(['glossary', 'vocab', 'words', 'word']);
+  const PAIRS = new Set(['glossary', 'vocab', 'words', 'word', 'pairs']);
+  /* En una frase del idioma estudiado solo se traduce la pista entre paréntesis: «… ___ la table. (debajo de)». Clave: «()|debajo de» */
+  const HINTED = new Set(['sentence', 'source']);
+  const hint = (s, get) => s.includes('(') ? s.replace(/\(([^()]+)\)/g, (m, x) => { const t = get('()|' + x); return t ? '(' + t + ')' : m; }) : s;
   function overlay(o, cat, k, i) {
     if (typeof o === 'string') {
+      if (HINTED.has(k)) return hint(o, x => cat[x]);
       if (FIXED.has(k) || (PAIRS.has(k) && i !== 1) || (k === 'role' && (o === 'detective' || o === 'periodista'))) return o;
       const a = cat[k + '|' + o]; return a !== undefined ? a : cat[o] !== undefined ? cat[o] : o;
     }
@@ -92,10 +98,14 @@ const UL = (() => {
     if (norm && exact.has(norm)) out = exact.get(norm);
     /* «francés» a partir de «Francés»: el inglés conserva la mayúscula; los demás, no */
     if (out === null && /^\p{Ll}/u.test(core)) { const c = exact.get(core[0].toUpperCase() + core.slice(1)); if (c) out = cur === 'en' ? c : c[0].toLowerCase() + c.slice(1); }
+    if (out === null && /[^\s:]:$/.test(core)) { const c = exact.get(core.slice(0, -1).trim()); if (c) out = c + ':'; }
     if (out === null && depth < 5) for (const p of pats) {
       if (!core.includes(p.key)) continue;
       const g = p.re.exec(core); if (!g) continue;
-      const val = {}; p.order.forEach((n, i) => { const x = g[i + 1], t = find(x, depth + 1); val[n] = t === null ? x : t; });
+      const val = {}; let sure = true;
+      p.order.forEach((n, i) => { const x = g[i + 1], t = find(x, depth + 1); val[n] = t === null ? x : t; if (t === null && LETTER.test(x) && !/^\W*\d/.test(x)) sure = false; });
+      /* «{0} de {1}» vale para «3 de 10», no para «Le Courrier de Lyon» */
+      if (p.w < 5 && !sure && p.order.length > 1 && !/[«·]/.test(p.re.source)) continue;
       out = p.tr.replace(/\{(\d+)\}/g, (_, n) => val[n] === undefined ? '' : val[n]); break;
     }
     if (out === null && depth < 5 && core.includes(' · ')) {
@@ -108,11 +118,15 @@ const UL = (() => {
       const a = h ? find(h[2], depth + 1) : null, b = a === null && e ? find(e[1], depth + 1) : null;
       if (a !== null) out = h[1] + a; else if (b !== null) out = b + e[2];
       else if (core.length < 140) for (const sep of ['. ', ': ', ', ']) {
-        if (!core.includes(sep)) continue;
-        let hit = false; const q = core.split(sep).map(x => { const t = find(x, depth + 1) || find(x + '.', depth + 1); if (t !== null) hit = true; return t === null ? x : /\.$/.test(t) && !/\.$/.test(x) ? t.slice(0, -1) : t; });
+        const at = core.indexOf(sep); if (at < 0) continue;
+        const h1 = find(core.slice(0, at), depth + 1), h2 = find(core.slice(at + sep.length), depth + 1);
+        if (h1 !== null && h2 !== null) { out = h1 + sep + h2; break; }
+        let hit = false; const q = core.split(sep).map(x => { const t = letters(x) < 5 && !/^\W*\d/.test(x) ? null : find(x, depth + 1) || find(x + '.', depth + 1); if (t !== null) hit = true; return t === null ? x : /\.$/.test(t) && !/\.$/.test(x) ? t.slice(0, -1) : t; });
         if (hit) { out = q.join(sep); break; }
       }
     }
+    /* «sous = debajo de.» */
+    if (out === null && depth < 5) { const q = /^(.+ = )(.+?)(\.?)$/.exec(core), t = q && find(q[2], depth + 1); if (t) out = q[1] + t + q[3]; }
     if (cache.size > 6000) cache.clear();
     cache.set(core, out);
     return out === null ? null : m[1] + out + m[3];
@@ -133,7 +147,8 @@ const UL = (() => {
   }
   function text(n) {
     if (done.get(n) === n.data || !LETTER.test(n.data)) return;
-    const p = n.parentElement; if (!p || SKIP.test(p.tagName) || !mine(p)) return;
+    const p = n.parentElement; if (!p || SKIP.test(p.tagName)) return;
+    if (!mine(p)) { if (n.data.includes('(') && !p.closest('[data-notr]')) { const h = hint(n.data, x => exact.get(x)); if (h !== n.data) n.data = h; } done.set(n, n.data); return; }
     const r = find(n.data, 0); if (r !== null && r !== n.data) n.data = r;
     done.set(n, n.data);
   }
@@ -169,7 +184,9 @@ const UL = (() => {
     addEventListener('load', () => setTimeout(async () => { if (navigator.serviceWorker && navigator.serviceWorker.controller) for (const p of await index) await get(p); }, 8000));
   }
   return {
-    LANGS, cur, on, locale, json, t, ready,
+    LANGS, cur, on, locale, json, t, ready, offers,
+    /* Miles: 5.000 en castellano, 5,000 en inglés */
+    num: v => String(v).replace(/\B(?=(\d{3})+$)/g, cur === 'en' ? ',' : '.'),
     /* Cambia el idioma y recarga: los contenidos ya cargados están en el anterior */
     set(l) { store.set(l); const u = new URL(location.href); u.searchParams.delete('ui'); location.replace(u); if (u.href === location.href) location.reload(); },
     /* Inicial de cada día de la semana, de domingo a sábado */

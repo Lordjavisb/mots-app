@@ -14,7 +14,7 @@ const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) 
 const MESA = { busy: false, back: null, tot: {} };
 const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
 /* Lo que hay apuntado junto a cada postal: casos, XP y fichas de ese idioma */
-const nfMesa = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+const nfMesa = n => UL.num(n);
 function apuntes(code) {
   const hechos = Object.entries(loadCases().progress || {}).filter(([id, v]) => v && v.done && langOfId(id) === code).length;
   const xp = xpOf(loadProgress(), code), f = fichas(code), t = MESA.tot[code];
@@ -51,12 +51,12 @@ function renderLangs() {
     return `<div class="hueco" style="${mesaU(st[0] + 24, st[1] + 20, st[3])};--r:${st[2] * -.8}deg"><span class="p-pin h-pin" aria-hidden="true"></span><svg viewBox="0 0 190 112" aria-hidden="true" preserveAspectRatio="none"><path d="M4 6C60 1 130 4 186 2 190 32 188 74 187 109 130 112 62 108 3 111 0 78 2 38 4 6Z"/></svg><b lang="${s0.lang}">${esc(s0.name)}</b><span>próximamente</span></div>`; };
   /* el último idioma practicado va arriba del primer lado; los demás siguen por uso y los que faltan, al final */
   const base = MESA_GRUPOS.flat(), pos = c => (base.indexOf(c) + 1 || 99);
-  const activos = Object.keys(LANG_UI).sort((a, b) => langAct(last[b]) - langAct(last[a]) || pos(a) - pos(b));
-  const por = MESA_GRUPOS[0].length, pronto = base.filter(c => MESA_PRONTO[c] && !LANG_UI[c]);
-  const grupos = [activos.slice(0, por), [...activos.slice(por), ...pronto]].filter(g => g.length);
+  const activos = Object.keys(LANG_UI).filter(UL.offers).sort((a, b) => langAct(last[b]) - langAct(last[a]) || pos(a) - pos(b));
+  const por = MESA_GRUPOS[0].length, pronto = base.filter(c => !activos.includes(c) && c !== UL.cur);
+  const todos = [...activos, ...pronto], grupos = [todos.slice(0, por), todos.slice(por)].filter(g => g.length);
   const an = typeof anPanel === 'function';
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${an ? anPanel() : ''}${grupos.map((g, k) => `<div class="mesa-p" style="left:${(k + an) * 100}vw"><div class="mesa-in">
-      ${g.map((c, i) => LANG_UI[c] ? postal(c, i, k) : hueco(MESA_PRONTO[c], i)).join('')}
+      ${g.map((c, i) => activos.includes(c) ? postal(c, i, k) : hueco(MESA_PRONTO[c] || { name: LANG_UI[c].name, lang: c }, i)).join('')}
 
     </div></div>`).join('')}<div class="mesa-fin" style="left:${(grupos.length + an) * 100}vw"></div></div>
     <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>

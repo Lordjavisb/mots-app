@@ -51,9 +51,9 @@ function frNumEx(cfg) {
     : n >= 200 && n % 100 === 0 && n < 1000 ? '«Cents» lleva -s cuando es múltiplo exacto: deux cents, pero deux cent un.'
     : n % 10 === 1 && n > 20 && n < 70 ? 'Con 21, 31, 41, 51 y 61 se usa «et un», sin guiones.'
     : accept.length ? `También es correcta la ortografía de 1990, toda con guiones: ${alt}.` : '';
-  if (kind === 'toWords') return { type: 'gap', prompt: 'Escribe el número en letras.', sentence: `${n.toLocaleString('es-ES')} = ___`, answer: w, accept, explain: why, _gen: 'b-num' };
-  if (kind === 'toDigits') return { type: 'gap', prompt: 'Escribe la cifra.', sentence: w + ' = ___', answer: String(n), accept: [n.toLocaleString('es-ES'), n.toLocaleString('fr-FR')], explain: why, _gen: 'b-num' };
-  if (kind === 'listen') return { type: 'listen', prompt: 'Escucha y escribe la cifra.', answer: String(n), accept: [n.toLocaleString('es-ES')], tr: w, speakText: w, explain: `${n} = ${w}.`, _gen: 'b-num' };
+  if (kind === 'toWords') return { type: 'gap', prompt: 'Escribe el número en letras.', sentence: `${n.toLocaleString(UL.locale)} = ___`, answer: w, accept, explain: why, _gen: 'b-num' };
+  if (kind === 'toDigits') return { type: 'gap', prompt: 'Escribe la cifra.', sentence: w + ' = ___', answer: String(n), accept: [n.toLocaleString('es-ES'), n.toLocaleString('fr-FR'), n.toLocaleString(UL.locale)], explain: why, _gen: 'b-num' };
+  if (kind === 'listen') return { type: 'listen', prompt: 'Escucha y escribe la cifra.', answer: String(n), accept: [n.toLocaleString('es-ES'), n.toLocaleString(UL.locale)], tr: w, speakText: w, explain: `${n} = ${w}.`, _gen: 'b-num' };
   const near = [n + 10, n - 10, n + 1, n + 20, n - 20, n + 100].filter(x => x > 0 && x !== n);
   return { type: 'choice', prompt: '¿Qué número es?', sentence: w, options: bxShuffle([String(n), ...bxPickN(near, 3).map(String)]), answer: String(n), explain: why, _gen: 'b-num' };
 }

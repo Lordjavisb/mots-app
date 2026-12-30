@@ -617,6 +617,9 @@ async function showGames() {
 const GM_BX_FR = { familia: 'La famille', casa: 'La maison', comida: 'La nourriture', ropa: 'Les vêtements', cuerpo: 'Le corps', colores: 'Les couleurs', dias: 'Les jours et les mois', tiempo: 'La météo', saludos: 'Les salutations', preguntas: 'Les questions' };
 const GM_BX_PT = { familia: 'A família', casa: 'A casa', comida: 'A comida', ropa: 'A roupa', cuerpo: 'O corpo', colores: 'As cores', dias: 'Os dias e os meses', tiempo: 'O tempo', saludos: 'Os cumprimentos', preguntas: 'As perguntas' };
 const GM_BX_EN = { familia: 'The family', casa: 'The house', comida: 'Food', ropa: 'Clothes', cuerpo: 'The body', colores: 'Colours', dias: 'Days and months', tiempo: 'The weather', saludos: 'Greetings', preguntas: 'Questions' };
+/* Los temas básicos de la práctica se llaman igual que los de los juegos: en el idioma que se estudia */
+if (typeof TOPIC_NAMES !== 'undefined') for (const [l, m] of [['fr', GM_BX_FR], ['pt', GM_BX_PT], ['en', GM_BX_EN]])
+  for (const [k, n] of Object.entries(m)) TOPIC_NAMES[l]['b-' + ({ familia: 'fam', colores: 'col', saludos: 'sal', preguntas: 'preg' }[k] || k)] = n;
 const GM_BX = [['familia', 'Familia'], ['casa', 'La casa'], ['comida', 'Comida'], ['ropa', 'Ropa'], ['cuerpo', 'El cuerpo'], ['colores', 'Colores'], ['dias', 'Días y meses'], ['tiempo', 'El tiempo'], ['saludos', 'Saludos'], ['preguntas', 'Preguntas']];
 const GM_QUICK = ['b-num', 'b-time', 'b-ord', 'b-prep', 'b-prof', 'b-pais'];
 function gmBasicThemes(lang) {
@@ -848,7 +851,7 @@ function achList() {
     { id: 'reloj', name: 'Contra el reloj', desc: '20 aciertos en un contrarreloj.', ok: !!g.reloj }
   ];
   /* Un logro por nivel de cada idioma */
-  for (const c of (L.catalog ? L.catalog.courses : [])) for (const lv of c.levels) {
+  for (const c of (L.catalog ? L.catalog.courses : []).filter(c => UL.offers(c.id))) for (const lv of c.levels) {
     if (!lv.units.every(f => L.units && L.units[f])) continue;
     L1.push({ id: 'nivel-' + c.id + '-' + lv.id, name: `${c.name} ${lv.id} completado`, desc: `Supera todas las paradas de ${lv.id} · ${lv.name}.`, ok: levelProgress(lv) >= 1, big: true });
   }
@@ -878,6 +881,6 @@ function showLogros() {
   const n = list.filter(a => got[a.id] || a.ok).length;
   const P = loadProgress();
   $('#logrosBox').innerHTML = `<p class="sub" style="margin-top:0">${n} de ${list.length} conseguidos.</p>
-    <p class="sub">Francés, ${xpOf(P, 'fr')} XP; árabe, ${xpOf(P, 'ar')} XP; portugués, ${xpOf(P, 'pt')} XP; inglés, ${xpOf(P, 'en')} XP. En total, ${P.xp} XP.</p>
+    <p class="sub">${['fr', 'ar', 'pt', 'en'].filter(UL.offers).map((c, i) => `<span>${i ? NAMES[c].toLowerCase() : NAMES[c]}</span>, ${xpOf(P, c)} XP`).join('; ')}. <span>En total</span>, ${P.xp} XP.</p>
     <ul class="ach-list">${list.map(a => { const ok = got[a.id] || a.ok; return `<li class="ach${ok ? ' ok' : ''}"><span class="ach-ic" aria-hidden="true">${ok ? '★' : '☆'}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc)}${ok && got[a.id] ? ` · ${esc(got[a.id].split('-').reverse().join('/'))}` : ''}</small></span></li>`; }).join('')}</ul>`;
 }

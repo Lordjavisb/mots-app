@@ -1,6 +1,5 @@
 /* Diccionario árabe: vocalización, transliteración y búsqueda por transliteración.
    lexico-ar.json se genera con herramientas/lexico-ar.py */
-const WIKT_EN_API = 'https://en.wiktionary.org/w/api.php';
 const AR_HAR = /[\u064B-\u0652\u0670\u0640]/g;
 const arPlain = t => String(t).replace(AR_HAR, '');
 const VOC = new Map(); /* palabra sin vocales → { v: vocalizada } | null si ya se buscó sin éxito */

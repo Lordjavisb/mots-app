@@ -26,8 +26,15 @@ Al añadir o cambiar un caso o una lección no hay que hacer nada especial: el t
 - Para textos fuera de la página (compartir), `UL.t('…')`.
 - `node herramientas/i18n.mjs pseudo` y `?ui=zz` marcan con ⟦ ⟧ todo lo traducible: lo que salga sin marcar no lo recoge el catálogo.
 
-## Lo que no es solo traducir (pendiente)
+## Lo que no es solo traducir
 
-- Diccionario: busca y muestra equivalencias en castellano.
-- Ejercicios de traducir y contenido que compara con el castellano (falsos amigos, arabismos): revisar uno a uno.
-- Ocultar el curso del idioma del propio usuario (p. ej. francés para un francófono).
+- Las explicaciones se adaptan al idioma de quien aprende: no se copia el contraste con el castellano. Ejemplo: a un hispanohablante no hay que explicarle el género; a un anglófono, sí, y también `depuis` + presente o que no existe `do`. Los falsos amigos se eligen de nuevo.
+- Pistas dentro de una frase del idioma estudiado, «Le chat est ___ la table. (debajo de)»: la clave es `()|debajo de` y solo se cambia el paréntesis.
+- Si el enunciado es ambiguo en el otro idioma se marca, p. ej. “you (tu)” / “you (vous)”.
+- `courses` en `LANGS` (i18n.js): cursos ya traducidos a ese idioma. Los demás salen en la pizarra como «próximamente»; `UL.offers('ar')` lo consulta. Quien ya hubiera empezado un curso lo conserva.
+- Diccionario: `HL` (index.html) es el idioma de las equivalencias. Para uno nuevo hace falta su Wikcionario (`wiktHome`).
+
+## Inglés (en)
+
+Hecho: la aplicación, el curso de francés completo (lecciones, teoría, vocabulario, práctica) y sus casos. Falta: cursos de árabe, portugués y sus casos.
+Convenciones: ortografía británica, comillas “ ”, *score* de la nota, *streak* racha, *tokens* fichas, *stop* parada, *case files* registro, *clue* pista de un caso, *hint* ayuda.

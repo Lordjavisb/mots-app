@@ -22,28 +22,52 @@ const bag = { es: new Map(), no: new Map() }, tot = { es: 0, no: 0 };
 const feed = (k, s) => { for (const w of words(s)) { bag[k].set(w, (bag[k].get(w) || 0) + 1); tot[k]++; } };
 const T_ES = new Set(['tr', 'es', 'introEs', 'premiseEs', 'textEs', 'focus', 'description', 'summary', 'blurb']), T_NO = new Set(['sentence', 'passage', 'fr', 'source', 'rom', 'qrom', 'tiles']);
 (function () { const w = (o, k) => { if (typeof o === 'string') { if (T_ES.has(k)) feed('es', o); else if (T_NO.has(k)) feed('no', o); } else if (Array.isArray(o)) o.forEach(x => w(x, k)); else if (o && typeof o === 'object') for (const f in o) w(o[f], f); }; CONTENT.forEach(f => w(load(f), '')); })();
-function score(s) {
+function score(s0) {
+  /* Lo citado entre « » suele ser del idioma que se estudia: no cuenta si queda texto suficiente alrededor */
+  const s1 = s0.replace(/«[^»]*»/g, ' '), s = words(s1).length >= 2 ? s1 : s0;
   let r = 0; for (const w of words(s)) r += Math.log(((bag.es.get(w) || 0) + .3) / (tot.es + 1)) - Math.log(((bag.no.get(w) || 0) + .3) / (tot.no + 1));
   if (/[ñ¿¡]/.test(s)) r += 4; if (/[çœàèùêîûâôãõ]|\b[ldjnmtsc]['’]\p{L}/iu.test(s)) r -= 2;
   return r;
 }
 const latin = s => /\p{Script=Latin}/u.test(s);
-const isEs = s => latin(s) && score(s) > 0;
+/* Una explicación en castellano puede llevar más palabras del idioma estudiado que propias: bastan unas cuantas inequívocas */
+const freq = (k, w) => (bag[k].get(w) || 0) / (tot[k] + 1);
+const clear = w => (bag.es.get(w) || 0) >= 2 && freq('es', w) > 8 * freq('no', w);
+const alien = w => (bag.no.get(w) || 0) >= 2 && freq('no', w) > 8 * freq('es', w);
+const isEs = s0 => {
+  const s = s0.replace(/`[^`]*`/g, ' '); if (!latin(s)) return false;
+  if (/^(Pásal[oa]|Ponl[oa]|Usa|Reformula|Responde|Normalmente)(?!\p{L})|\bsignifica\b|^«[^»]+» (es|son)\b/u.test(s0)) return true; /* enunciados cortos con mucho del otro idioma */
+  const l = words(s), n = l.filter(clear).length;
+  return score(s) > 0 || (n >= 2 && n >= l.length * .12) || (n === 1 && l.length <= 5 && !l.some(alien));
+};
 
 /* ---------- Contenido ---------- */
 const FIXED = new Set([...read('i18n.js').match(/const FIXED = new Set\(\[(.*?)\]\)/s)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));
 const PAIRS = new Set([...read('i18n.js').match(/const PAIRS = new Set\(\[(.*?)\]\)/s)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));
 const ES = new Set([...T_ES, 'explain', 'hint', 'onFail', 'base', 'sub', 'keywords', 'discreet', 'indiscreet', 'rumour', 'facts', 'factsHelp', 'published', 'button', 'done', 'question', 'role']);
+const ES_IN = { lecciones: new Set(['intro']) };
 const GROUP = new Set(['options', 'answer', 'accept', 'pairs']);
+/* Pistas en castellano dentro de una frase del idioma estudiado: «Le chat est ___ la table. (debajo de)». Clave: «()|debajo de» */
+const HINTED = new Set(['sentence', 'source']);
+const hints = s => [...s.matchAll(/\(([^()]+)\)/g)].map(m => m[1]).filter(x => isEs(x) || words(x).some(w => bag.es.has(w) && !bag.no.has(w)));
+const FIELD = /^(?:[a-zA-Z]+|\(\))\|/;
 const NEVER = new Set(['tiles', 'match', 'ask', 'confused', 'claim', 'fr']);
 function fromContent(file) {
   const yes = [], no = new Set();
+  const plain = x => latin(x.replace(/`[^`]*`/g, ' '));
   const w = (o, k, i, group) => {
+    /* Teoría: todo es castellano menos lo que va entre acentos graves y la primera línea de los ejemplos */
+    if (k === 'body' && Array.isArray(o) && file.startsWith('teoria')) {
+      const add = x => { if (Array.isArray(x)) x.forEach(add); else if (typeof x === 'string' && plain(x)) (score(x) < -4 && !isEs(x) ? no.add(x) : yes.push(['body', x])); };
+      for (const [t, ...r] of o) { if (t === 'ex') { no.add(r[0]); add(r.slice(1)); } else add(r); } return;
+    }
     if (typeof o === 'string') {
+      if (HINTED.has(k)) hints(o).forEach(x => yes.push(['()', x]));
       if (!latin(o) || FIXED.has(k) || (PAIRS.has(k) && i !== 1) || (k === 'role' && /^(detective|periodista)$/.test(o))) return;
-      const es = ES.has(k) || (PAIRS.has(k) ? true : NEVER.has(k) ? false : GROUP.has(k) && k !== 'pairs' && group !== null ? group : isEs(o));
+      const es = ES.has(k) || (ES_IN[file.split('/')[0]] || new Set()).has(k) || (PAIRS.has(k) ? true : NEVER.has(k) ? false : GROUP.has(k) && k !== 'pairs' && group !== null ? group : isEs(o));
       if (es) yes.push([k, o]); else no.add(o);
-    } else if (Array.isArray(o)) o.forEach((x, n) => w(x, k, n, group));
+    } else if (file.startsWith('juegos') && Array.isArray(o) && o.length > 1 && o.every(x => typeof x === 'string')) yes.push([k, o[1]]); /* [palabra, traducción, cuadrícula] */
+    else if (Array.isArray(o)) o.forEach((x, n) => w(x, k, n, group));
     else if (o && typeof o === 'object') {
       /* Las opciones y la respuesta de una pregunta van en el mismo idioma: se decide con todas juntas */
       const all = Array.isArray(o.options) ? [...o.options, o.answer].flat().filter(x => typeof x === 'string').join(' . ') : null;
@@ -53,7 +77,7 @@ function fromContent(file) {
   };
   w(load(file), '', -1, null);
   /* Si el mismo texto aparece también en el idioma que se estudia, la clave lleva el campo delante: «tr|No» */
-  return [...new Set(yes.map(([k, s]) => no.has(s) ? k + '|' + s : s))];
+  return [...new Set(yes.map(([k, s]) => k === '()' || no.has(s) ? k + '|' + s : s))];
 }
 
 /* ---------- Textos de la app: cadenas y plantillas del código, y el HTML fijo ---------- */
@@ -73,6 +97,7 @@ const NOARG = /^(\$|querySelector|querySelectorAll|closest|matches|getElementByI
 const KEYS_ES = new Set(['es', 'name', 'desc', 'title', 'titleEs', 'tr', 'hint', 'explain', 'sub', 'label', 'txt', 'prompt', 'intro', 'focus', 'unit', 'empty', 'lead', 'placeholder', 'controlEs', 't', 'd', 'clue', 'note', 'help', 'tiers', 'text']);
 const app = new Map();
 function take(s, where, loose) {
+  if (s.includes('___')) for (const x of hints(s)) app.set('()|' + x, where);
   /* Listas «palabra=traducción;…» y descripciones «nivel básico / ampliación»: el código las parte antes de mostrarlas */
   if (/^[^=;<]+=[^=;<]+;[^=;<]+=/.test(s)) { s.split(';').forEach(x => take(x.split('=').pop(), where, true)); return; }
   if (loose && !s.includes('<') && s.includes(' / ')) s.split(' / ').forEach(x => take(x, where, true));
@@ -102,6 +127,8 @@ function fromJs(src, file) {
       }
       if (/^[!=<>]/.test(n.operator)) { for (const x of [n.left, n.right]) if (x.type !== 'Literal') go(x, '', n); return; }
     }
+    /* Pares «palabra, traducción» de los generadores: cada elemento se toma como texto */
+    if (n.type === 'ArrayExpression' && n.elements.length > 1 && n.elements.length < 5 && /^(basicos|gram|escritura)/.test(file) && n.elements.every(x => x && x.type === 'Literal' && typeof x.value === 'string')) { n.elements.forEach((x, i) => { const v = x.value; if (i && /^[\p{Ll}\s,()/]+$/u.test(v) && !bag.no.has(v)) { if (!app.has(v)) app.set(v, file); } else take(v, file, /\s|[A-ZÁÉÍÓÚ]/.test(v)); }); return; }
     if (n.type === 'CallExpression') {
       const c = n.callee, name = c.type === 'Identifier' ? c.name : c.property && c.property.name;
       go(c, '', n); n.arguments.forEach((a, i) => { if (name === 'setAttribute' && i === 1 && /^(aria-label|title|placeholder)$/.test(n.arguments[0].value)) { if (a.type === 'Literal') take(a.value, file, true); else go(a, 'label', n); return; } if (NOARG.test(name || '') && a.type === 'Literal') return; go(a, name === 'push' ? key : '', n); }); return;
@@ -132,7 +159,7 @@ const nw = a => a.reduce((n, s) => n + s.split(/\s+/).length, 0);
 const [cmd, lang] = process.argv.slice(2);
 if (cmd === 'pseudo') {
   fs.rmSync('i18n/zz', { recursive: true, force: true });
-  for (const [f, l] of source()) write('i18n/zz/' + f, Object.fromEntries(l.map(k => [k, '⟦' + (f === 'app.json' ? k : k.replace(/^[a-zA-Z]+\|/, '')) + '⟧'])));
+  for (const [f, l] of source()) write('i18n/zz/' + f, Object.fromEntries(l.map(k => [k, '⟦' + (f === 'app.json' ? k : k.replace(FIELD, '')) + '⟧'])));
   index('zz'); console.log('Listo: abre la app con ?ui=zz');
 } else if (!/^[a-z]{2}$/.test(lang || '') || !['estado', 'pendiente', 'unir'].includes(cmd)) { console.log('Uso: node herramientas/i18n.mjs estado|pendiente|unir <idioma>  ·  node herramientas/i18n.mjs pseudo'); process.exit(1); }
 else if (cmd === 'unir') {
@@ -140,7 +167,7 @@ else if (cmd === 'unir') {
   const w = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
     const p = d + '/' + e.name; if (e.isDirectory()) { w(p); return; }
     const f = path.posix.relative(base, p), cat = catalog(lang, f);
-    for (const [k, w0] of Object.entries(load(p))) { const v = w0 === '=' ? k.replace(f === 'app.json' ? /^$/ : /^[a-zA-Z]+\|/, '') : w0; if (!v) continue; if (f === 'app.json' && holes(k) !== holes(v)) { console.log('Huecos distintos:', k, '→', v); bad++; continue; } cat[k] = v; n++; }
+    for (const [k, w0] of Object.entries(load(p))) { const v = w0 === '=' ? k.replace(f === 'app.json' ? /^\(\)\|/ : FIELD, '') : w0; if (!v) continue; if (f === 'app.json' && holes(k) !== holes(v)) { console.log('Huecos distintos:', k, '→', v); bad++; continue; } cat[k] = v; n++; }
     if (Object.keys(cat).length) write(`i18n/${lang}/${f}`, cat);
   });
   w(base); index(lang); console.log(`${n} textos añadidos${bad ? `, ${bad} descartados` : ''}.`);

@@ -1392,6 +1392,9 @@ html.rt-bg body{background:transparent}
 const MM_API = 'https://api.mymemory.translated.net/get';
 const WIKT_FR_API = 'https://fr.wiktionary.org/w/api.php';
 const WIKT_ES_API = 'https://es.wiktionary.org/w/api.php';
+const WIKT_EN_API = 'https://en.wiktionary.org/w/api.php';
+/* Idioma en que el diccionario da las equivalencias: el del usuario si está preparado; si no, castellano */
+const HL = UL.cur === 'en' ? 'en' : 'es', HOME_API = HL === 'en' ? WIKT_EN_API : WIKT_ES_API;
 const LANGS = {
   fr: { label: 'Francés', store: 'vocab_fr', accent: '#1F3F94', rtl: false, placeholder: 'Escribe y pulsa buscar' },
   ar: { label: 'Árabe',   store: 'vocab_ar', accent: '#2E6B4F', rtl: true,  placeholder: 'اكتب ثم اضغط بحث' },
@@ -1484,6 +1487,34 @@ async function wiktEs(term, target, signal) {
   const c = await wiktRaw(WIKT_ES_API, term, signal);
   return c ? parseEsWikitext(c, target) : null;
 }
+/* La palabra buscada en el idioma del usuario, con su traducción al que estudia */
+const wiktHome = (term, target, signal) => HL === 'en' ? wiktEn(term, target, signal) : wiktEs(term, target, signal);
+async function wiktEn(term, target, signal) {
+  const c = await wiktRaw(WIKT_EN_API, term, signal);
+  /* Las palabras muy comunes guardan sus traducciones en una página aparte: van delante de las que haya en la principal */
+  const sub = c && /\{\{see translation subpage/.test(c) ? await wiktRaw(WIKT_EN_API, term + '/translations', signal).catch(e => { if (e.name === 'AbortError') throw e; return null; }) : null;
+  return c ? parseEnWikitext(sub ? c.replace(/^==\s*English\s*==[^\n]*$/m, h => h + '\n' + sub.replace(/^=+[^\n]*=+\s*$/gm, '')) : c, target) : null;
+}
+/* Inglés (en.wiktionary): acepciones y traducciones {{t+|fr|maison|f}} */
+function parseEnWikitext(wt, target) {
+  const h = /^==\s*English\s*==[^\n]*$/m.exec(wt); if (!h) return null;
+  const from = h.index + h[0].length, nx = /^==[^=\n]+==\s*$/m.exec(wt.slice(from)), sec = wt.slice(from, nx ? from + nx.index : wt.length);
+  const POS = /^={3,5}\s*(Noun|Verb|Adjective|Adverb|Preposition|Conjunction|Pronoun|Interjection|Numeral|Determiner|Phrase)\s*={3,5}/;
+  const plain = t => clean(t.replace(/\{\{(?:l|m|w|link|mention|gloss|gl|non-gloss|ngd|n-g)\|(?:en\|)?([^|}]+)[^{}]*\}\}/g, '$1'));
+  const senses = []; let cur = null;
+  for (const line of sec.split('\n')) {
+    const p = POS.exec(line);
+    if (p) { cur = { pos: p[1].toLowerCase(), defs: [] }; senses.push(cur); continue; }
+    if (/^={3,5}/.test(line)) { cur = null; continue; }
+    const d = /^#(?![*:#])\s*(.+)$/.exec(line);
+    if (d && cur && cur.defs.length < 3) { const t = plain(d[1]).replace(/^[\s,;:.)]+/, ''); if (t.replace(/\W/g, '').length > 2) cur.defs.push({ n: String(cur.defs.length + 1), text: t }); }
+  }
+  const seen = new Set(), trans = []; let m;
+  const re = new RegExp('\\{\\{tt?\\+?\\|' + target + '\\|([^|}]+)(?:\\|([mf])\\b)?[^}]*\\}\\}', 'g');
+  while ((m = re.exec(sec))) { const t = clean(m[1]); if (t && !seen.has(t)) { seen.add(t); trans.push({ term: t, a: '', tl: (/\|tr=([^|}]+)/.exec(m[0]) || [])[1] || '', g: m[2] || '' }); } }
+  const useful = senses.filter(x => x.defs.length).slice(0, 3);
+  return useful.length || trans.length ? { senses: useful, trans: trans.slice(0, 8), target } : null;
+}
 /* Portugués o inglés → castellano: el Wikcionario en español define en castellano las palabras de otros idiomas */
 const DEF_ES = ['pt', 'en'];
 async function wiktDef(term, signal, lang = dl()) {
@@ -1572,7 +1603,7 @@ function trads(text, lang) {
 function parseSenseBlock(block) {
   const genM = /'''[^'\n]+'''[^\n]*?\{\{([mf])\}\}/.exec(block);
   const defs = [...block.matchAll(/^#(?![*:#])\s*(.+)$/gm)].map(m => clean(m[1])).filter(d => d.replace(/[\s.,;:]/g, '').length > 2).slice(0, 3);
-  const es = uniqBy(trads(block, 'es').map(x => x.term)).slice(0, 6);
+  const es = uniqBy(trads(block, HL).map(x => x.term)).slice(0, 6);
   const seen = new Set();
   const ar = [];
   for (const x of trads(block, 'ar')) {
@@ -1624,7 +1655,7 @@ async function mm(text, from, to, signal) {
 const dl = () => S.dict || S.lang;
 function pairsFor(query) {
   if (hasAr(query)) return [{ from: 'ar', to: 'es' }];
-  if (dl() !== 'ar') return [{ from: dl(), to: 'es' }, { from: 'es', to: dl() }];
+  if (dl() !== 'ar') return [{ from: dl(), to: HL }, { from: HL, to: dl() }];
   return [{ from: 'es', to: 'ar' }];
 }
 /* ---------- Transliteración árabe (texto vocalizado; deduce las vocales largas y el artículo) ---------- */
@@ -1756,15 +1787,15 @@ async function doSearch(e, opt) {
       let frTerm = q, esTerm = q;
       let [fr, es] = await Promise.all([
         target === 'fr' ? soft(wiktFr(q, sig)) : DEF_ES.includes(target) ? soft(wiktDef(q, sig, target)) : null,
-        soft(wiktEs(q, target, sig))
+        soft(wiktHome(q, target, sig))
       ]);
       if (!fr && !es) {
         const [sf, se] = await Promise.all([
           target === 'fr' ? soft(suggestTitles(WIKT_FR_API, q, sig)) : DEF_ES.includes(target) ? soft(suggestTitles(WIKT_ES_API, q, sig)) : null,
-          soft(suggestTitles(WIKT_ES_API, q, sig))
+          soft(suggestTitles(HOME_API, q, sig))
         ]);
         for (const t of sf || []) { fr = await soft(DEF_ES.includes(target) ? wiktDef(t, sig, target) : wiktFr(t, sig)); if (fr) { frTerm = t; break; } }
-        for (const t of se || []) { es = await soft(wiktEs(t, target, sig)); if (es) { esTerm = t; break; } }
+        for (const t of se || []) { es = await soft(wiktHome(t, target, sig)); if (es) { esTerm = t; break; } }
         const fixed = [fr && frTerm, es && esTerm].filter(Boolean);
         if (fixed.length) notes.push(`Mostrando «${[...new Set(fixed)].join('» y «')}» (has escrito «${q}»).`);
       }
@@ -1790,7 +1821,7 @@ async function doSearch(e, opt) {
       if (es) {
         groups.push({ kind: 'wiktes', query: esTerm, ...es });
         if (!es.trans.length) {
-          const extra = await soft(mm(esTerm, 'es', target, sig));
+          const extra = await soft(mm(esTerm, HL, target, sig));
           if (extra && extra.equivs.length) groups.push({ ...extra, kind: 'mm', query: esTerm });
         }
         if (rom && fr && !groups.includes(fr)) groups.push(fr);
@@ -1824,7 +1855,7 @@ function showMsg(text) { $('#results').innerHTML = `<p class="msg">${esc(text)}<
 /* Equivalencia: al tocarla se abre su propia entrada */
 function chipHtml({ label, ar, tr, lang }) {
   const shown = ar ? arShown(label) : label;
-  return `<button type="button" class="chip go-chip${ar ? ' ar' : ''}" data-go="${esc(shown)}" data-golang="${ar ? 'ar' : lang || 'es'}"${ar ? ' dir="rtl" lang="ar"' : ` lang="${lang || 'es'}"`}>${esc(shown)}${tr ? `<span class="ctr" dir="ltr" lang="es">${esc(tr)}</span>` : ''}</button>`;
+  return `<button type="button" class="chip go-chip${ar ? ' ar' : ''}" data-go="${esc(shown)}" data-golang="${ar ? 'ar' : lang || HL}"${ar ? ' dir="rtl" lang="ar"' : ` lang="${lang || HL}"`}>${esc(shown)}${tr ? `<span class="ctr" dir="ltr" lang="es">${esc(tr)}</span>` : ''}</button>`;
 }
 /* Guardar: botón pequeño junto a la palabra; se guarda con sus traducciones más habituales */
 function saveWordHtml(term, gloss) {
@@ -1861,7 +1892,7 @@ function senseHtml(q, s) {
   const defs = s.defs.length ? `<ol class="defs">${s.defs.map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : '';
   /* Solo se muestran las traducciones que existen: una acepción sin traducción queda en su definición */
   const es = s.es.length ? `<div class="kicker">Castellano</div><div class="chips">${s.es.map(t => chipHtml({ label: t })).join('')}</div>` : '';
-  const ar = s.ar.length ? `<div class="kicker">Árabe</div><div class="chips">${s.ar.map(a => chipHtml({ label: a.shown, ar: true, tr: arTl(a.shown, a.tr) })).join('')}</div>` : '';
+  const ar = s.ar.length && UL.offers('ar') ? `<div class="kicker">Árabe</div><div class="chips">${s.ar.map(a => chipHtml({ label: a.shown, ar: true, tr: arTl(a.shown, a.tr) })).join('')}</div>` : '';
   return `
     <div class="sense">
       ${meta ? `<span class="pos">${esc(meta)}</span>` : ''}
@@ -1920,7 +1951,7 @@ function toLangCard(q, lang, list, rest) {
 const wiktEsCard = g => toLangCard(g.query, g.target, g.trans, senseListHtml(g.senses, false));
 function mmCard(g) {
   const q = g.query;
-  if (g.from === 'es') return toLangCard(q, g.to, g.equivs.map(term => ({ term })), exsHtml(g));
+  if (g.from === HL) return toLangCard(q, g.to, g.equivs.map(term => ({ term })), exsHtml(g));
   return `
     <article class="card">
       ${headHtml({ kicker: `${NAMES[g.from]} → ${NAMES[g.to].toLowerCase()}`, term: q, lang: g.from, gloss: glossOf(g.equivs, 2) })}
@@ -1961,7 +1992,7 @@ const libStage = r => !r.box ? 0 : r.box >= 4 ? 2 : 1;
 async function renderList() {
   const cfg = LANGS[S.lang], today = dayStr(new Date());
   const all = (await dbAll(cfg.store)).sort((a, b) => b.savedAt - a.savedAt);
-  for (const c of Object.keys(LANGS)) { const el = $('#libN' + c); if (el) el.textContent = c === S.lang ? all.length || '' : (S.saved[c] && S.saved[c].size) || ''; }
+  for (const c of Object.keys(LANGS)) { const el = $('#libN' + c); if (el) { el.textContent = c === S.lang ? all.length || '' : (S.saved[c] && S.saved[c].size) || ''; el.parentElement.hidden = !UL.offers(c) && c !== S.lang; } }
   const f = normalize($('#filterList').value).toLowerCase();
   const rows = all.filter(r => !f || normalize(r.term + ' ' + r.gloss).toLowerCase().includes(f));
   const due = all.filter(r => !r.due || r.due <= today).length;
@@ -2531,7 +2562,7 @@ const MOVES = {
   en: { to: 'Nueva York', kick: 'Quill & Daughter · Promotion', title: 'An office of your own in New York',
     txt: 'Maggie Quill needs someone on the other side of the Atlantic: half the companies in her files have an address in Manhattan, and nobody ever answers the door. If you meet the conditions, the job is yours.',
     es: 'Maggie Quill necesita a alguien al otro lado del Atlántico: la mitad de las sociedades de sus archivos tienen domicilio en Manhattan y nadie abre nunca la puerta. Si cumples los requisitos, el puesto es tuyo.' } };
-const fmtN = v => String(v).replace(/\B(?=(\d{3})+$)/g, '.');
+const fmtN = v => UL.num(v);
 function moveHtml(done, n) {
   const m = MOVES[S.lang]; if (!m || !n) return '';
   /* XP: 5.000, un umbral de constancia (las lecciones dan unos 100 XP cada una; los casos, 50 como mucho) */
@@ -2540,7 +2571,7 @@ function moveHtml(done, n) {
   const first = szs.length
     ? [`Cerrar al menos una temporada (${szs.map(s => esc(s.level)).join(', ')})`, szs.filter(s => s.cases.every(id => (pr[id] || {}).done)).length, 1]
     : [`Resolver los ${n} casos de ${esc(ui().city || 'tu ciudad')}`, done, n];
-  const reqs = [first, [`Tener ${String(xpNeed).replace(/\B(?=(\d{3})+$)/g, '.')} XP de ${NAMES[S.lang].toLowerCase()}`, xpOf(P, S.lang), xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
+  const reqs = [first, [`Tener ${UL.num(xpNeed)} XP de ${NAMES[S.lang].toLowerCase()}`, xpOf(P, S.lang), xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
   const ok = reqs.every(r => r[1] >= r[2]);
   return `<article class="hm2-move"><p class="mv-paper" ${ta(m.kick)}>${esc(m.kick)}</p><h3 ${ta(m.title)}>${esc(m.title)}</h3>${glosaHtml({ es: m.titleEs })}
     <p class="mv-txt" ${ta(m.txt)}>${esc(m.txt)}</p><details class="intro-es"><summary>Ver en castellano</summary><p>${esc(m.es)}</p></details>
@@ -2751,11 +2782,11 @@ async function quickGloss(w, sig) {
   if (!r && DEF_ES.includes(lg)) r = await wiktDef(w.toLowerCase(), sig, lg).then(p => p ? { term: w.toLowerCase(), gloss: glossOf(p.senses.flatMap(x => x.defs.map(d => d.text.replace(/\.$/, ''))).filter(t => t.length < 48), 2).toLowerCase() } : null).catch(e => { if (e.name === 'AbortError') throw e; return null; });
   if (!r && lg === 'fr') r = await wiktGloss(w, sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
   if (r && !r.gloss) {
-    const m = await mm(r.term, lg, 'es', sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
+    const m = await mm(r.term, lg, HL, sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
     if (m && m.equivs.length) r.gloss = glossOf(m.equivs, 2);
   }
   if (!r) {
-    const m = await mm(w, lg, 'es', sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
+    const m = await mm(w, lg, HL, sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
     if (m && m.equivs.length && fold(m.equivs[0]) !== fold(w)) r = { term: w, gloss: glossOf(m.equivs, 2) };
   }
   if (r) GLOSS.set(gk, r);
@@ -3517,13 +3548,16 @@ function lessonTop() {
   const th = (L.phase === 'ex' || L.phase === 'intro') ? lessonFiche() : null;
   return `<div class="l-top">${th ? `<button type="button" class="th-link" data-theory="${esc(th.id)}">${BOOK} Teoría: <bdi>${esc(th.title)}</bdi></button>` : ''}<span class="l-top-r"><span class="tag">${counter}</span>${L.phase === 'ex' || L.phase === 'intro' ? `<button type="button" class="icon-btn" data-act="lookup" aria-label="Buscar una palabra en el diccionario"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>` : ''}</span></div>`;
 }
+/* Preguntas de la práctica cuyas opciones están en castellano, no en el idioma que se estudia */
+const OWN_OPTS = new Set(['¿Qué significa?', '¿Qué fecha es?', '¿Qué persona y qué tiempo son?']);
 function optionsHtml(ex, checked) {
+  const own = !!ex._gen && OWN_OPTS.has(ex.prompt);
   return `<div class="opts" role="group" aria-label="Opciones">${L.order.map((o, i) => {
     let cls = 'opt';
     if (checked && o === ex.answer) cls += ' right';
     else if (checked && o === L.choice) cls += ' wrong';
     const r = ex.optRom && pref('rom') ? ex.optRom[o] : '';
-    return `<button type="button" class="${cls}${r ? ' has-rom' : ''}" data-opt="${i}" aria-pressed="${L.choice === o}" ${la(o)} ${checked ? 'disabled' : ''}><span>${esc(o)}</span>${r ? `<small class="opt-rom" lang="ar-Latn">${esc(r)}</small>` : ''}</button>`;
+    return `<button type="button" class="${cls}${r ? ' has-rom' : ''}" data-opt="${i}" aria-pressed="${L.choice === o}" ${own ? 'lang="es"' : la(o)} ${checked ? 'disabled' : ''}><span>${esc(o)}</span>${r ? `<small class="opt-rom" lang="ar-Latn">${esc(r)}</small>` : ''}</button>`;
   }).join('')}</div>`;
 }
 function inputHtml(checked) {
