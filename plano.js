@@ -184,7 +184,10 @@ const Plano = (() => {
       g.fillStyle = a; q ? g.fillRect(x, y - 5, cw, 12) : g.fillRect(x - 5, y, 12, ch); };
     crease(M.x + w / 2, M.y + y0, 0, y1 - y0);
     for (let i = 1; i < 4; i++) crease(M.x + x0, M.y + h * i / 4, x1 - x0, 0);
+    const RT = typeof Ruta !== 'undefined';
+    if (RT) Ruta.paint(g, M, v.clientWidth, v.clientHeight, false);
     drawPins(g, v.clientWidth, v.clientHeight);
+    if (RT) Ruta.paint(g, M, v.clientWidth, v.clientHeight, true);
   }
   /* Marcadores pintados en el mismo lienzo que el plano: se mueven pegados a él. Los botones HTML quedan invisibles encima, para tocar y para el lector de pantalla */
   const P2D = typeof Path2D === 'function';
@@ -247,6 +250,7 @@ const Plano = (() => {
       const box = M.el.querySelector('.pl-pins');
       zonesNow.forEach((z, i) => { box.children[i].style.transform = `translate3d(${z.p[0] * M.s + M.x}px,${z.p[1] * M.s + M.y}px,0)`; });
       edges();
+      if (typeof Ruta !== 'undefined') Ruta.place(view(), M);
     };
     if (now) go(); else raf = requestAnimationFrame(go);
   }
@@ -356,7 +360,7 @@ const Plano = (() => {
       <section class="pl-card" hidden></section><section class="pl-listbox" hidden></section>`;
     document.body.append(el); tint(true); document.documentElement.classList.add('pl-lockscroll');
     try { history.pushState({ sheet: 'plano' }, ''); } catch (e) { /* sin historial */ }
-    gestures(view()); fitView(); el.querySelector('.pl-back').focus({ preventScroll: true });
+    gestures(view()); if (typeof Ruta !== 'undefined') Ruta.attach(el); fitView(); el.querySelector('.pl-back').focus({ preventScroll: true });
     if (document.fonts) document.fonts.ready.then(() => { if (M.el) draw(true); });
     if (!calm() && M.canvas.animate) unfold(() => { if (M.el) draw(true); });
   }
@@ -395,7 +399,7 @@ const Plano = (() => {
   }
 
   /* Prueba de inicio: el plano ocupa toda la pantalla del despacho, sin cabecera ni animación de despliegue */
-  async function mountHome(host, insets) {
+  async function mountHome(host, insets, focus) {
     if (M.open && !M.embed) return;
     if (M.embed) unmountHome();
     M.open = true; M.embed = true; const tok = M.tok = (M.tok || 0) + 1;
@@ -408,7 +412,10 @@ const Plano = (() => {
       <section class="pl-card" hidden></section><section class="pl-listbox" hidden></section>`;
     host.replaceChildren(el); gestures(view()); fitView();
     const c = zonesNow.find(z => z.cur), v = view();
-    if (c) { const s2 = M.fit * 1.2; Object.assign(M, { s: s2, x: v.clientWidth / 2 - c.p[0] * s2, y: (v.clientHeight - 190) * .5 - c.p[1] * s2 }); draw(true); }
+    if (typeof Ruta !== 'undefined') Ruta.attach(el);
+    const f = focus && focus();
+    if (f) { Object.assign(M, f); draw(true); }
+    else if (c) { const s2 = M.fit * 1.2; Object.assign(M, { s: s2, x: v.clientWidth / 2 - c.p[0] * s2, y: (v.clientHeight - 190) * .5 - c.p[1] * s2 }); draw(true); }
   }
   function unmountHome() {
     if (!M.embed) return; M.tok = (M.tok || 0) + 1;
@@ -446,7 +453,10 @@ const Plano = (() => {
   addEventListener('keydown', e => { if (e.key === 'Escape' && M.el) { if (M.sel) unselect(); else close(); } });
   addEventListener('resize', () => { if (M.el) { fitView(); if (M.sel) select(M.sel); } else mountStrip(); });
   const redraw = () => { if (M.el && M.embed) draw(true); };
-  return { stripHtml, mountStrip, open, close, redraw, mountHome, unmountHome, showList, focusZone, keepCur };
+  const cam = () => (M.el ? M : null), viewEl = () => (M.el ? view() : null);
+  const setCam = (s, x, y) => { if (!M.el) return; cancelAnimationFrame(anim); Object.assign(M, { s, x, y }); draw(true); };
+  const fly = (s, x, y) => { if (M.el) flyTo(s, x, y); };
+  return { stripHtml, mountStrip, open, close, redraw, mountHome, unmountHome, showList, focusZone, keepCur, cam, view: viewEl, setCam, fly };
 })();
 /* Si la app se restauró en la pestaña Plan antes de cargar este archivo, se vuelve a pintar */
 if (typeof C !== 'undefined' && C.index && C.tab === 'plan' && !document.getElementById('plStrip')) renderCases();
