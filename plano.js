@@ -306,6 +306,7 @@ const Plano = (() => {
   }
   function select(id) {
     const z = zonesNow.find(q => q.d.id === id); if (!z) return;
+    if (typeof Ruta !== 'undefined' && Ruta.release) Ruta.release();
     M.sel = id;
     const card = M.el.querySelector('.pl-card'); card.innerHTML = `<button type="button" class="pl-x" data-pl="unsel" aria-label="Cerrar la ficha">✕</button><div class="pl-cases${z.cs.length > 1 ? ' many' : ''}">${cardHtml(z)}</div>`;
     card.hidden = false; void card.offsetHeight; card.classList.add('on'); M.el.classList.add('has-sel');
@@ -440,6 +441,7 @@ const Plano = (() => {
   /* Tras mover la hoja del despacho: si el pin del caso en curso ha quedado tapado, el plano se desplaza para verlo */
   function keepCur() {
     if (!M.el || !M.embed || M.sel) return;
+    if (typeof Ruta !== 'undefined' && Ruta.holds && Ruta.holds()) return; /* el plano está sobre la formación */
     const c = zonesNow.find(z => z.cur); if (!c) return;
     const v = view(), W = v.clientWidth, H = v.clientHeight, ins = M.insets ? M.insets() : { top: 0, bottom: 0 };
     const top = ins.top + 30, bot = H - ins.bottom - 40, x = c.p[0] * M.s + M.x, y = c.p[1] * M.s + M.y;

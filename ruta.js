@@ -65,24 +65,19 @@ const Ruta = (() => {
     if (top) {
       const [bx, by] = scr(G.at(bikeS)), near = M.s >= STOPS_S || R.bike != null, col = city().line;
       g.save(); g.shadowColor = 'rgba(40,30,15,.35)'; g.shadowBlur = 8; g.shadowOffsetY = 2;
-      if (near) { /* de cerca, el vehículo de la ciudad */
-        g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by - 30, 18, Math.PI / 2 + .45, Math.PI * 2.5 - .45); g.lineTo(bx, by - 4); g.closePath(); g.fill(); g.restore();
-        g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, by - 30, 16, 0, 7); g.stroke();
-        bikeGlyph(g, bx, by - 29, 1);
-        return;
-      }
-      /* de lejos, la insignia de formación: el libro del Parcours, en el color del idioma, con su nombre debajo */
-      const cy = by - 26;
-      g.fillStyle = col; g.beginPath(); g.arc(bx, cy, 20, Math.PI / 2 + .42, Math.PI * 2.5 - .42); g.lineTo(bx, by - 2); g.closePath(); g.fill(); g.restore();
-      g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, cy, 20, 0, 7); g.stroke();
-      if (BOOK) BOOK.forEach(q => icon(g, q, bx, cy, 21, '#fff', 2));
+      /* la misma chincheta que los casos (r 19, punta abajo): de cerca lleva el vehículo; de lejos, el libro del Parcours
+         en el color del idioma, con su nombre en la misma etiqueta que los barrios */
+      const r = 19, cy = by - 24;
+      g.fillStyle = near ? '#fff' : col; g.beginPath(); g.arc(bx, cy, r, Math.PI / 2 + .38, Math.PI * 2.5 - .38); g.lineTo(bx, cy + r + 9); g.closePath(); g.fill(); g.restore();
+      if (near) { bikeGlyph(g, bx, cy + 1, .95); return; }
+      if (BOOK) BOOK.forEach(q => icon(g, q, bx, cy, 19, '#fff', 2));
       const t1 = 'Formación ' + md.lv.id, t2 = zoneName(G.units[Math.floor(md.cur / 8)]);
       g.font = 'italic 500 10.5px Archivo, sans-serif'; const w2 = g.measureText(t2).width;
-      g.font = '600 13px Archivo, sans-serif'; const w = Math.max(g.measureText(t1).width, w2) + 18;
-      const lx = bx - w / 2, ly = by + 6;
-      g.fillStyle = col; rrect(g, lx, ly, w, 34, 11); g.fill();
-      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t1, bx, ly + 12);
-      g.font = 'italic 500 10.5px Archivo, sans-serif'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(t2, bx, ly + 25);
+      g.font = '600 13px Archivo, sans-serif'; const pw = Math.max(g.measureText(t1).width, w2) + 16, ph = 34;
+      const lx = bx - pw / 2, ly = cy + r + 12;
+      g.fillStyle = 'rgba(255,253,248,.93)'; rrect(g, lx, ly, pw, ph, 11); g.fill();
+      g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t1, bx, ly + 11);
+      g.font = 'italic 500 10.5px Archivo, sans-serif'; g.fillStyle = '#6B7280'; g.fillText(t2, bx, ly + ph - 7.5);
       return;
     }
     const a = Math.max(0, Math.min(1, (M.s - LINE_S) / (STOPS_S - LINE_S))); if (!a && R.bike == null) return;
@@ -121,11 +116,12 @@ const Ruta = (() => {
     const v = el && el.querySelector('.pl-view'); if (!v) return;
     let lay = v.querySelector('.rt-layer'); if (!lay) { lay = document.createElement('div'); lay.className = 'rt-layer'; v.querySelector('.pl-sheet').after(lay); }
     lay.innerHTML = ''; delete lay.dataset.k;
-    v.addEventListener('pointerdown', () => { R.touched = true; if (R.bike != null) { cancelAnimationFrame(R.anim); R.bike = null; Plano.redraw(); } }, { passive: true });
+    v.addEventListener('pointerdown', () => { R.touched = true; R.hold = false; if (R.bike != null) { cancelAnimationFrame(R.anim); R.bike = null; Plano.redraw(); } }, { passive: true });
     if (city() && !model()) (async () => {
       try { if (!lessonsLoaded()) await ensureLessons(null); } catch (e) { return; }
       if (!C.index && ui().cases) { try { const r = await fetch(ui().cases); if (r.ok && !C.index) C.index = await UL.json(r, ui().cases); } catch (e) { return; } }
       refresh(); if (!el.isConnected) return; Plano.redraw();
+      if (S.view === 'home' && typeof drawHome === 'function') drawHome();
       if (R.want || !R.touched) settle();
     })();
   }
@@ -162,7 +158,7 @@ const Ruta = (() => {
   }
   /* Acercar el plano a la formación; si la bici avanzó desde la última vez, recorre el tramo */
   function settle() {
-    const md = model(); if (!md) return; R.want = false;
+    const md = model(); if (!md) return; R.want = false; R.hold = true;
     const lvId = md.lv.id, from = L.pinAt[lvId], to = md.cur; L.pinAt[lvId] = to;
     const t = unitView(Math.floor(to / 8), md); if (!t) return;
     if (from != null && from !== to && from >= 0 && md.g.stops[from] != null && !calm()) {
@@ -242,5 +238,20 @@ const Ruta = (() => {
     h.style.setProperty('--rt-img', `url(${PLANOS[city().map].img})`);
     h.classList.add('rt-bg');
   }
-  return { paint, place, attach, refresh, focus, mounted, openOnMap, lessonBg, active, cardHtml };
+  /* Para la hoja del despacho: la parada en curso y abrir su ficha en el plano */
+  function tile() {
+    refresh(); const md = model(); if (!md) return null;
+    const it = md.m.nodes[md.cur], u = Math.floor(md.cur / 8), res = loadResume(), going = res && res.key === it.key;
+    const left = md.m.nodes.filter(n => n.state !== 'done').length;
+    return { lv: md.lv.id, zone: zoneName(md.g.units[u]), title: it.boss ? UI().controlTitle : it.title, es: it.boss ? '' : glosa(it),
+      status: going ? `En curso · ejercicio ${res.ei + 1} de ${res.total}` : !left ? `Nivel ${md.lv.id} completado` : `${it.boss ? 'Control' : 'Lección ' + it.num} de la etapa ${u + 1}` };
+  }
+  function openCur() {
+    const md = model(); if (!md || !Plano.view()) return false;
+    R.hold = true; const t = unitView(Math.floor(md.cur / 8), md);
+    if (t) Plano.setCam(t.s, t.x, t.y);
+    Plano.showCard(cardHtml(md.cur), md.g.pos[md.cur]);
+    return true;
+  }
+  return { paint, place, attach, refresh, focus, mounted, openOnMap, lessonBg, active, cardHtml, tile, openCur, holds: () => !!R.hold, release: () => { R.hold = false; } };
 })();

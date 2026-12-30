@@ -1039,6 +1039,18 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-kick{margin:0;font:500 13px/1.4 'Archivo',sans-serif;color:var(--muted)}
 .hm2-title{margin:1px 0 0;font:600 24px/1.15 'Newsreader',Georgia,serif}.hm2-title[lang=ar]{font:700 26px/1.5 'Amiri',serif}
 .hm2-peek .btn-primary{width:100%}
+.hm2-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}.hm2-duo.one{grid-template-columns:1fr}
+.hm2-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;min-height:142px;padding:12px;border:1px solid var(--hair2);border-radius:16px;background:#FBF8F1;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hm2-tile:active{background:#F4EEE2}.hm2-tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hm2-pin{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;margin:0 0 9px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 5px rgba(40,30,15,.25)}
+.hm2-pin::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:inherit}
+.hm2-pin-periodista,.hm2-pin-detective{background:#F5D63B;border-color:#F5D63B}.hm2-pin-f{background:#2F4B8C;border-color:#2F4B8C;color:#fff}
+.hm2-pin{border:0 solid}.hm2-pin::after{border-top-color:currentColor}
+.hm2-pin-periodista::after,.hm2-pin-detective::after{border-top-color:#F5D63B}.hm2-pin-f::after{border-top-color:#2F4B8C}
+.hm2-tk{font:500 12px/1.3 'Archivo',sans-serif;color:var(--muted)}
+.hm2-tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 18px/1.18 'Newsreader',Georgia,serif}
+.hm2-tt[lang="ar"]{font:700 19px/1.4 'Amiri',serif}
+.hm2-ts{margin-top:auto;padding-top:6px;font:500 12px/1.3 'Archivo',sans-serif;color:var(--muted)}
 .hm2-mid{padding-top:4px;border-top:1px solid var(--hair)}
 .hm2-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
 .hm2-count{font:500 14px 'Archivo',sans-serif;color:var(--muted)}
@@ -2420,18 +2432,27 @@ function drawHome2() {
   const { front, alt, done, n } = deskFront(), P = loadProgress(), today = (P.days || {})[dayStr(new Date())] || 0;
   const role = front && front.k.role === 'detective' ? 'detective' : 'periodista';
   const isGoing = front && front.st === 'going', locked = front && front.st === 'locked', allDone = done === n;
-  const peek = front ? `<div class="hm2-case">
-      <button type="button" class="hm2-ic hm2-${role}" data-hm2="zone" data-z="${esc(front.d.id)}" aria-label="Ver en el plano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${HM2_ICON[role]}</svg></button>
-      <div class="hm2-ct"><p class="hm2-kick">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? (levelLocked(front.k) ? lockText(caseLevel(front.k)) : 'Caso bloqueado') : 'Caso disponible'} · ${esc(orgOf(role))} (${esc(front.k.level || front.d.level)})</p>
-        ${arCase(front.k) ? `<p class="hm2-title" lang="es">${esc(front.k.es)}</p>${caseTitleSub(front.k)}` : `<p class="hm2-title" ${cla()}>${esc(front.k.title)}</p>${rom(front.k.title) ? `<p class="fiche-rom"${ra()}>${rom(front.k.title)}</p>` : ''}`}</div></div>
-    ${locked ? lockBtns(front.k, id => `data-home="inv" data-case-id="${esc(id)}"`, lv => `data-home="study" data-level="${esc(lv)}"`)
-      : `<button type="button" class="btn-primary" data-home="inv" data-case-id="${esc(front.k.id)}"${allDone ? ' data-replay="1"' : ''}>${isGoing ? bt('caseCont') : allDone ? bt('replay') : bt('caseStart')}</button>`}` : '';
+  /* Lo que toca hoy, en dos fichas: el caso y la formación. Tocarlas lleva al plano, donde están sus acciones */
+  const caseTile = front ? `<button type="button" class="hm2-tile" data-hm2="zone" data-z="${esc(front.d.id)}" aria-label="Ver el caso en el plano">
+      <span class="hm2-pin hm2-pin-${role}" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19">${HM2_ICON[role]}</svg></span>
+      <span class="hm2-tk">${esc(orgOf(role))} · ${esc(front.k.level || front.d.level)}</span>
+      ${arCase(front.k) ? `<span class="hm2-tt" lang="es">${esc(front.k.es)}</span>` : `<span class="hm2-tt" ${cla()}>${esc(front.k.title)}</span>`}
+      <span class="hm2-ts">${isGoing ? 'Caso en curso' : allDone ? 'Todo resuelto ✓' : locked ? esc(levelLocked(front.k) ? lockText(caseLevel(front.k)) : 'Caso bloqueado') : 'Caso disponible'}</span></button>` : '';
+  const rt = typeof Ruta !== 'undefined' && Ruta.active() ? Ruta.tile() : null, ct = rt ? null : continueTarget();
+  S.cont = ct;
+  const trainTile = rt || ct || (L.index && L.course === S.lang) ? `<button type="button" class="hm2-tile hm2-tile-f" ${rt ? 'data-hm2="train"' : ct ? 'data-home="continue"' : 'data-home="study"'} aria-label="${rt ? 'Ver la formación en el plano' : 'Seguir la formación'}">
+      <span class="hm2-pin hm2-pin-f" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M4 5.5C6.5 4.2 9.3 4.2 12 5.8v13c-2.7-1.6-5.5-1.6-8-.3zM20 5.5c-2.5-1.3-5.3-1.3-8 .3v13c2.7-1.6 5.5-1.6 8-.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <span class="hm2-tk">Formación${rt ? ' · ' + esc(rt.lv) : ''}</span>
+      ${rt ? `<span class="hm2-tt" ${ta(rt.title)}>${esc(rt.title)}</span><span class="hm2-ts">${esc(rt.status)} · ${esc(rt.zone)}</span>`
+        : ct ? `<span class="hm2-tt" ${ta(ct.title)}>${esc(ct.title)}</span><span class="hm2-ts">${esc(ct.sub.replace(/^Formación · /, ''))}</span>`
+        : '<span class="hm2-tt">Lecciones</span><span class="hm2-ts">Abrir la formación</span>'}</button>` : '';
+  const peek = caseTile || trainTile ? `<div class="hm2-duo${caseTile && trainTile ? '' : ' one'}">${caseTile}${trainTile}</div>` : '';
   const sheet = `<div class="hm2-grab" data-hm2="grab" aria-hidden="true"><i></i></div>
     <div class="hm2-peek">${peek}</div>
     <div class="hm2-mid">
       <div class="hm2-row"><span class="hm2-count">${done} de ${n} casos resueltos</span><button type="button" class="hm2-chip" data-hm2="list"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>Todos los casos</button></div>
       ${alt ? `<button type="button" class="btn-link hm2-alt" data-desk-case="${esc(alt.k.id)}">Otro caso: ${arCase(alt.k) ? `<span lang="es">${esc(alt.k.es)}</span>` : `<span lang="${S.lang}">${esc(alt.k.title)}</span>`}</button>` : ''}
-      ${continueHtml()}${reviewDeskHtml()}${deskProgressHtml()}
+      ${reviewDeskHtml()}${deskProgressHtml()}
     </div>
     <div class="hm2-full">${studyFolderHtml()}${moveHtml(done, n)}</div>`;
   const nf = fichas();
@@ -2823,7 +2844,7 @@ $('#homeBox').addEventListener('change', e => {
 });
 $('#homeBox').addEventListener('click', e => {
   const hl = e.target.closest('[data-hm2]');
-  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') infoDialog('Fichas', `<p class="ab-lead">Las ganas superando lecciones y resolviendo casos. Sirven para pedir pistas en los casos (cada una cuesta ${HINT_COST}).</p>`); else if (a === 'move') infoDialog((MOVES[S.lang] || {}).to || 'Traslado', `<p class="ab-lead">${esc((MOVES[S.lang] || {}).to || 'La nueva ciudad')} todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.</p>`); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
+  if (hl) { const a = hl.dataset.hm2; if (a === 'list') Plano.showList(); else if (a === 'fichas') infoDialog('Fichas', `<p class="ab-lead">Las ganas superando lecciones y resolviendo casos. Sirven para pedir pistas en los casos (cada una cuesta ${HINT_COST}).</p>`); else if (a === 'move') infoDialog((MOVES[S.lang] || {}).to || 'Traslado', `<p class="ab-lead">${esc((MOVES[S.lang] || {}).to || 'La nueva ciudad')} todavía está en preparación. Cuando esté lista, podrás mudarte desde aquí.</p>`); else if (a === 'zone') Plano.focusZone(hl.dataset.z); else if (a === 'train') { if (!(typeof Ruta !== 'undefined' && Ruta.openCur())) { L.phase = 'list'; setView('lessons'); } } else hm2Snap(a === 'grab' ? (HM2.st + 1) % 3 : +a); return; }
   const pk = e.target.closest('[data-desk-case]');
   if (pk) { S.deskCase = pk.dataset.deskCase; drawHome(); return; }
   const gf = e.target.closest('[data-gfront]');
