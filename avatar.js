@@ -217,7 +217,7 @@ function avMenu() {
   const ach = typeof achList === 'function' ? (() => { const g = achLoad(), l = achList(); return `${l.filter(x => g[x.id] || x.ok).length} de ${l.length}`; })() : '';
   $('#avatarBox').innerHTML = `
     <div class="av-card"><div class="av-stage small">${avatarSvg(a, 'neutral', 96)}</div>
-      <div><p class="av-hello">${a.name ? esc(a.name) : 'Sin nombre'}</p><button type="button" class="btn-link" data-avact="edit">Editar avatar y nombre</button></div></div>
+      <div><p class="av-hello"${a.name ? ' data-notr' : ''}>${a.name ? esc(a.name) : 'Sin nombre'}</p><button type="button" class="btn-link" data-avact="edit">Editar avatar y nombre</button></div></div>
     <div class="stats" style="margin-top:14px"><div class="stat">${ICON.flame}<div><b>${liveStreak(P)}</b><small>días de racha</small></div></div><div class="stat">${ICON.xp}<div><b>${P.xp}</b><small>XP total</small></div></div></div>
     <ul class="set-list">
       <li><button type="button" class="set-item" data-avact="logros"><b>Logros</b><small>${ach}</small></button></li>
@@ -227,6 +227,8 @@ function avMenu() {
     </ul>
     <h3 class="kicker set-h">Ajustes</h3>
     <ul class="set-list">
+      ${UL.ready().length > 1 ? `<li class="set-item set-row"><label for="setUi"><b>Idioma de la app</b><small>En el que te habla Mots</small></label>
+        <select id="setUi" data-notr>${UL.ready().map(k => `<option value="${k}"${k === UL.cur ? ' selected' : ''}>${UL.LANGS[k].name}</option>`).join('')}</select></li>` : ''}
       ${[['leer', 'Leer al tocar', 'Pronuncia cada palabra cuando la tocas'], ['vibra', 'Vibración', 'Al fallar y al ganar un juego'], ['anim', 'Animaciones', 'Ondas al pulsar y movimiento del avatar'], ['avReact', 'Reacciones del avatar', 'Se alegra si aciertas y se enfada si fallas'],
         ['trad', 'Traducción de los rótulos', 'Rótulos en castellano bajo los del idioma, hasta A2'], ['rom', 'Lectura en alfabeto latino', 'Junto al árabe, entre paréntesis, hasta B1']]
         .map(([k, t, d]) => `<li class="set-item"><label class="set-sw"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-pref="${k}"${pref(k) ? ' checked' : ''}></label></li>`).join('')}
@@ -294,6 +296,7 @@ $('#avatarBox').addEventListener('click', e => {
 });
 $('#avatarBox').addEventListener('input', e => { if (e.target.id === 'avName' && AV.draft) AV.draft.name = e.target.value; });
 $('#avatarBox').addEventListener('change', e => {
+  if (e.target.id === 'setUi') { UL.set(e.target.value); return; }
   if (e.target.dataset.pref) {
     setPref(e.target.dataset.pref, e.target.checked);
     if (e.target.dataset.pref === 'vibra' && e.target.checked) try { navigator.vibrate && navigator.vibrate(15); } catch (err) { /* sin vibración */ }

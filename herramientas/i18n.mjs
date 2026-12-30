@@ -1,0 +1,159 @@
+/* Catálogos de idiomas del usuario. Uso y criterios: herramientas/IDIOMAS.md
+     node herramientas/i18n.mjs estado en       qué falta por traducir y qué sobra
+     node herramientas/i18n.mjs pendiente en    escribe en herramientas/pendiente/en/ lo que falta, para rellenarlo
+     node herramientas/i18n.mjs unir en         pasa lo rellenado a i18n/en/ y rehace indice.json
+     node herramientas/i18n.mjs pseudo          idioma de prueba (?ui=zz): marca con ⟦ ⟧ todo lo que se puede traducir
+   Necesita acorn: npm i --no-save acorn */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+process.chdir(ROOT);
+const req = createRequire(process.env.ACORN_DIR ? path.resolve(process.env.ACORN_DIR, 'x.js') : path.join(ROOT, 'x.js'));
+const acorn = req('acorn');
+const read = f => fs.readFileSync(f, 'utf8'), load = f => JSON.parse(read(f));
+const ls = d => fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => d + '/' + f);
+const CONTENT = ['lecciones', 'casos', 'casos-ar', 'casos-pt', 'teoria', 'juegos'].flatMap(ls).filter(f => f !== 'lecciones/index.json');
+
+/* ---------- ¿Está en castellano? Se aprende del propio contenido, que ya separa original y traducción ---------- */
+const words = s => (s.toLowerCase().match(/\p{Script=Latin}+/gu) || []);
+const bag = { es: new Map(), no: new Map() }, tot = { es: 0, no: 0 };
+const feed = (k, s) => { for (const w of words(s)) { bag[k].set(w, (bag[k].get(w) || 0) + 1); tot[k]++; } };
+const T_ES = new Set(['tr', 'es', 'introEs', 'premiseEs', 'textEs', 'focus', 'description', 'summary', 'blurb']), T_NO = new Set(['sentence', 'passage', 'fr', 'source', 'rom', 'qrom', 'tiles']);
+(function () { const w = (o, k) => { if (typeof o === 'string') { if (T_ES.has(k)) feed('es', o); else if (T_NO.has(k)) feed('no', o); } else if (Array.isArray(o)) o.forEach(x => w(x, k)); else if (o && typeof o === 'object') for (const f in o) w(o[f], f); }; CONTENT.forEach(f => w(load(f), '')); })();
+function score(s) {
+  let r = 0; for (const w of words(s)) r += Math.log(((bag.es.get(w) || 0) + .3) / (tot.es + 1)) - Math.log(((bag.no.get(w) || 0) + .3) / (tot.no + 1));
+  if (/[ñ¿¡]/.test(s)) r += 4; if (/[çœàèùêîûâôãõ]|\b[ldjnmtsc]['’]\p{L}/iu.test(s)) r -= 2;
+  return r;
+}
+const latin = s => /\p{Script=Latin}/u.test(s);
+const isEs = s => latin(s) && score(s) > 0;
+
+/* ---------- Contenido ---------- */
+const FIXED = new Set([...read('i18n.js').match(/const FIXED = new Set\(\[(.*?)\]\)/s)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));
+const PAIRS = new Set([...read('i18n.js').match(/const PAIRS = new Set\(\[(.*?)\]\)/s)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));
+const ES = new Set([...T_ES, 'explain', 'hint', 'onFail', 'base', 'sub', 'keywords', 'discreet', 'indiscreet', 'rumour', 'facts', 'factsHelp', 'published', 'button', 'done', 'question', 'role']);
+const GROUP = new Set(['options', 'answer', 'accept', 'pairs']);
+const NEVER = new Set(['tiles', 'match', 'ask', 'confused', 'claim', 'fr']);
+function fromContent(file) {
+  const yes = [], no = new Set();
+  const w = (o, k, i, group) => {
+    if (typeof o === 'string') {
+      if (!latin(o) || FIXED.has(k) || (PAIRS.has(k) && i !== 1) || (k === 'role' && /^(detective|periodista)$/.test(o))) return;
+      const es = ES.has(k) || (PAIRS.has(k) ? true : NEVER.has(k) ? false : GROUP.has(k) && k !== 'pairs' && group !== null ? group : isEs(o));
+      if (es) yes.push([k, o]); else no.add(o);
+    } else if (Array.isArray(o)) o.forEach((x, n) => w(x, k, n, group));
+    else if (o && typeof o === 'object') {
+      /* Las opciones y la respuesta de una pregunta van en el mismo idioma: se decide con todas juntas */
+      const all = Array.isArray(o.options) ? [...o.options, o.answer].flat().filter(x => typeof x === 'string').join(' . ') : null;
+      const g = all !== null ? isEs(all) : o.type && o.type !== 'match' ? false : null;
+      for (const f in o) if (f !== 'optRom') w(o[f], f, -1, g);
+    }
+  };
+  w(load(file), '', -1, null);
+  /* Si el mismo texto aparece también en el idioma que se estudia, la clave lleva el campo delante: «tr|No» */
+  return [...new Set(yes.map(([k, s]) => no.has(s) ? k + '|' + s : s))];
+}
+
+/* ---------- Textos de la app: cadenas y plantillas del código, y el HTML fijo ---------- */
+const H = '\u0001';
+const ATTR = /(?:^|\s)(?:aria-label|placeholder|title|alt)="([^"]*)"/g;
+const ent = s => s.replace(/&nbsp;/g, '\u00a0').replace(/&laquo;/g, '«').replace(/&raquo;/g, '»').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+function pieces(s) {
+  const out = [];
+  if (!/[<>]/.test(s) && !/="/.test(s)) out.push(s);
+  else {
+    for (const m of s.matchAll(ATTR)) out.push(m[1]);
+    out.push(...s.replace(/<!--[\s\S]*?-->/g, '').replace(/^[^<]*?"[^<]*?>/, m => /=/.test(m) ? '<x>' : m).split(/<[^>]*(?:>|$)/));
+  }
+  return out.map(x => { let n = 0; return ent(x).replace(/\s+/g, ' ').trim().split(H).reduce((a, b) => a + '{' + n++ + '}' + b); });
+}
+const NOARG = /^(\$|querySelector|querySelectorAll|closest|matches|getElementById|addEventListener|removeEventListener|setAttribute|getAttribute|removeAttribute|hasAttribute|add|remove|toggle|contains|getItem|setItem|removeItem|createElement|fetch|caches|test|split|join|includes|startsWith|endsWith|indexOf|setView|matchMedia|padStart|normalize|localeCompare|setProperty|rgba|has|RegExp|Error)$/;
+const KEYS_ES = new Set(['es', 'name', 'desc', 'title', 'titleEs', 'tr', 'hint', 'explain', 'sub', 'label', 'txt', 'prompt', 'intro', 'focus', 'unit', 'empty', 'lead', 'placeholder', 'controlEs', 't', 'd', 'clue', 'note', 'help', 'tiers', 'text']);
+const app = new Map();
+function take(s, where, loose) {
+  /* Listas «palabra=traducción;…» y descripciones «nivel básico / ampliación»: el código las parte antes de mostrarlas */
+  if (/^[^=;<]+=[^=;<]+;[^=;<]+=/.test(s)) { s.split(';').forEach(x => take(x.split('=').pop(), where, true)); return; }
+  if (loose && !s.includes('<') && s.includes(' / ')) s.split(' / ').forEach(x => take(x, where, true));
+  for (const q of pieces(s)) {
+    const p = q.replace(/^[,·;(]\s*/, '').replace(/\s?:$/, '');
+    const lit = p.replace(/\{\d+\}/g, ' ').trim();
+    if (!latin(lit) || lit.replace(/[^\p{L}]/gu, '').length < 2) continue;
+    if (!/\s/.test(p) && /[_#=/\\[\]();]|^[a-z]+[A-Z]|^[.\-]|[a-z]-$|\w\.\w/.test(p)) continue;
+    if (/[{;]\s*[a-z-]+:|^[MmLl]-?\d|var\(--|https?:|^\d+(px|%)|=>|&&|\bpx\b|^#|[a-z]\(-?\d|Newsreader/.test(p)) continue;
+    const known = words(lit).some(w => bag.es.has(w));
+    if (loose ? !(known || p !== lit || /\s|^[A-ZÁÉÍÓÚÑ¿¡]/.test(lit)) || score(lit) < -5 : !isEs(lit) || (!known && !/[ñ¿¡áéíóú]/.test(lit))) continue;
+    if (!app.has(p)) app.set(p, where);
+  }
+}
+function fromJs(src, file) {
+  const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script' });
+  const flat = n => n.type === 'BinaryExpression' && n.operator === '+' ? [...flat(n.left), ...flat(n.right)] : [n];
+  const go = (n, key, up) => {
+    if (!n || typeof n.type !== 'string') return;
+    if (n.type === 'Literal') { if (typeof n.value === 'string') take(n.value, file, KEYS_ES.has(key) || /\s|[A-ZÁÉÍÓÚ]/.test(n.value)); return; }
+    if (n.type === 'TemplateLiteral') { take(n.quasis.map(q => q.value.cooked).join(H), file, true); n.expressions.forEach(e => go(e, key, n)); return; }
+    if (n.type === 'BinaryExpression') {
+      if (n.operator === '+') {
+        const l = flat(n); let s = '';
+        for (const x of l) if (x.type === 'Literal' && typeof x.value === 'string') s += x.value; else if (x.type === 'TemplateLiteral') { s += x.quasis.map(q => q.value.cooked).join(H); x.expressions.forEach(e => go(e, key, x)); } else { s += H; go(x, key, n); }
+        if (s.replaceAll(H, '')) take(s, file, true); return;
+      }
+      if (/^[!=<>]/.test(n.operator)) { for (const x of [n.left, n.right]) if (x.type !== 'Literal') go(x, '', n); return; }
+    }
+    if (n.type === 'CallExpression') {
+      const c = n.callee, name = c.type === 'Identifier' ? c.name : c.property && c.property.name;
+      go(c, '', n); n.arguments.forEach((a, i) => { if (name === 'setAttribute' && i === 1 && /^(aria-label|title|placeholder)$/.test(n.arguments[0].value)) { if (a.type === 'Literal') take(a.value, file, true); else go(a, 'label', n); return; } if (NOARG.test(name || '') && a.type === 'Literal') return; go(a, name === 'push' ? key : '', n); }); return;
+    }
+    if (n.type === 'MemberExpression') { go(n.object, '', n); if (n.computed && n.property.type !== 'Literal') go(n.property, '', n); return; }
+    if (n.type === 'Property') { go(n.value, n.key.name || String(n.key.value || ''), n); return; }
+    if (n.type === 'SwitchCase') { n.consequent.forEach(x => go(x, '', n)); return; }
+    for (const f in n) { if (f === 'type') continue; const v = n[f]; if (Array.isArray(v)) v.forEach(x => x && go(x, key, n)); else if (v && typeof v.type === 'string') go(v, key, n); }
+  };
+  go(ast, '', null);
+}
+function fromApp() {
+  app.clear();
+  const html = read('index.html');
+  for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) fromJs(m[1], 'index.html');
+  const fixed = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '<x>').replace(/^[\s\S]*?<body/, '<body');
+  take(fixed, 'index.html (fijo)', true);
+  for (const m of html.matchAll(/<script src="([^"]+)"/g)) if (m[1] !== 'i18n.js') fromJs(read(m[1]), m[1]);
+  return [...app.keys()];
+}
+const source = () => new Map([['app.json', fromApp()], ...CONTENT.map(f => [f, fromContent(f)])].filter(x => x[1].length));
+const write = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o, null, 1) + '\n'); };
+const catalog = (l, f) => fs.existsSync(`i18n/${l}/${f}`) ? load(`i18n/${l}/${f}`) : {};
+const index = l => { const out = [], w = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? w(d + '/' + e.name) : e.name !== 'indice.json' && e.name.endsWith('.json') && out.push(path.posix.relative(`i18n/${l}`, d + '/' + e.name))); w(`i18n/${l}`); write(`i18n/${l}/indice.json`, out.sort()); };
+const holes = s => (s.match(/\{\d+\}/g) || []).sort().join();
+const nw = a => a.reduce((n, s) => n + s.split(/\s+/).length, 0);
+
+const [cmd, lang] = process.argv.slice(2);
+if (cmd === 'pseudo') {
+  fs.rmSync('i18n/zz', { recursive: true, force: true });
+  for (const [f, l] of source()) write('i18n/zz/' + f, Object.fromEntries(l.map(k => [k, '⟦' + (f === 'app.json' ? k : k.replace(/^[a-zA-Z]+\|/, '')) + '⟧'])));
+  index('zz'); console.log('Listo: abre la app con ?ui=zz');
+} else if (!/^[a-z]{2}$/.test(lang || '') || !['estado', 'pendiente', 'unir'].includes(cmd)) { console.log('Uso: node herramientas/i18n.mjs estado|pendiente|unir <idioma>  ·  node herramientas/i18n.mjs pseudo'); process.exit(1); }
+else if (cmd === 'unir') {
+  const base = `herramientas/pendiente/${lang}`; let n = 0, bad = 0;
+  const w = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+    const p = d + '/' + e.name; if (e.isDirectory()) { w(p); return; }
+    const f = path.posix.relative(base, p), cat = catalog(lang, f);
+    for (const [k, w0] of Object.entries(load(p))) { const v = w0 === '=' ? k.replace(f === 'app.json' ? /^$/ : /^[a-zA-Z]+\|/, '') : w0; if (!v) continue; if (f === 'app.json' && holes(k) !== holes(v)) { console.log('Huecos distintos:', k, '→', v); bad++; continue; } cat[k] = v; n++; }
+    if (Object.keys(cat).length) write(`i18n/${lang}/${f}`, cat);
+  });
+  w(base); index(lang); console.log(`${n} textos añadidos${bad ? `, ${bad} descartados` : ''}.`);
+} else {
+  let T = 0, D = 0, W = 0; const dirs = new Map();
+  if (cmd === 'pendiente') fs.rmSync(`herramientas/pendiente/${lang}`, { recursive: true, force: true });
+  for (const [f, l] of source()) {
+    const cat = catalog(lang, f), miss = l.filter(k => !cat[k]), old = Object.keys(cat).filter(k => !l.includes(k));
+    if (cmd === 'pendiente' && miss.length) write(`herramientas/pendiente/${lang}/${f}`, Object.fromEntries(miss.map(k => [k, ''])));
+    const d = f.includes('/') ? f.split('/')[0] + (f.startsWith('lecciones') ? ' ' + f.split('/')[1].slice(0, 2) : '') : 'app';
+    const x = dirs.get(d) || { t: 0, d: 0, w: 0, o: 0 }; x.t += l.length; x.d += l.length - miss.length; x.w += nw(miss); x.o += old.length; dirs.set(d, x);
+    T += l.length; D += l.length - miss.length; W += nw(miss);
+  }
+  for (const [d, x] of dirs) console.log(`${d.padEnd(14)} ${String(x.d).padStart(5)}/${String(x.t).padEnd(6)} faltan ${x.w} palabras${x.o ? ` · ${x.o} obsoletos` : ''}`);
+  console.log(`TOTAL ${D}/${T} · faltan ${W} palabras`);
+}

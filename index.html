@@ -1356,6 +1356,7 @@ body[data-gm]{--ground:#DDE1D9}
 
 <nav aria-label="Secciones" id="mainNav"><div class="nav" id="navBox"></div></nav>
 
+<script src="i18n.js"></script>
 <script>
 /* ---------- Configuración ---------- */
 const MM_API = 'https://api.mymemory.translated.net/get';
@@ -1980,7 +1981,7 @@ async function startReview(free) {
   if (!due.length && !free) {
     const next = all.map(r => r.due).sort()[0];
     const [y, m, d] = next.split('-').map(Number);
-    const when = new Date(y, m - 1, d).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    const when = new Date(y, m - 1, d).toLocaleDateString(UL.locale, { weekday: 'long', day: 'numeric', month: 'long' });
     $('#reviewBox').innerHTML = `<p class="msg">No tienes palabras pendientes hoy. El próximo repaso es el ${esc(when)}.</p>
       <button type="button" class="btn-ghost" data-action="free">Repasar igualmente</button>`;
     return;
@@ -2283,7 +2284,7 @@ async function renderHome() {
   const box = $('#homeBox');
   setTimeout(() => typeof checkAch === 'function' && S.view === 'home' && checkAch(), 1500);
   if (ui().cases && !C.index) {
-    try { const r = await fetch(ui().cases); if (r.ok) C.index = await r.json(); } catch (e) { /* sin conexión */ }
+    try { const r = await fetch(ui().cases); if (r.ok) C.index = await UL.json(r, ui().cases); } catch (e) { /* sin conexión */ }
   }
   drawHome();
   if (!L.index || L.course !== S.lang || !L.catalog) {
@@ -2502,7 +2503,7 @@ function dailyTileHtml() {
   const lv = L.level || L.index.levels[0].id;
   if (!gamesFor(S.lang, lv, 'level').includes('oculta')) return '';
   const d = (gmLoad().oculta || {})[ocultaKey(S.lang, lv)];
-  const fecha = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '');
+  const fecha = new Date().toLocaleDateString(UL.locale, { day: 'numeric', month: 'short' }).replace('.', '');
   const done = d && d.done, part = d && !done && d.rows.length ? ` · ${d.rows.length}/6` : '';
   const st = done ? (d.won ? `Resuelta en ${d.rows.length}` : 'Mañana, otra') : d && d.rows.length ? `${d.rows.length} de 6` : 'Sin jugar';
   return `<button type="button" class="stat stat-daily${done ? ' done' : ''}" data-home="game" data-gm="oculta" data-level="${esc(lv)}" aria-label="Palabra secreta del ${esc(fecha)}: ${esc(st)}">
@@ -3262,7 +3263,7 @@ function annotateUnit(u, file) {
 async function fetchJson(path) {
   const r = await fetch(LESSONS_DIR + path);
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
+  return UL.json(r, LESSONS_DIR + path);
 }
 const lvlName = lv => `<bdi ${ta(ui().name)}>${esc(ui().name)}</bdi> · ${esc(lv.id)} · <bdi ${ta(lv.name)}>${esc(lv.name)}</bdi>`;
 const currentLevel = () => L.index.levels.find(l => l.id === L.level) || L.index.levels[0];
@@ -4066,7 +4067,7 @@ function paintedRoad(m) {
 function starsHtml(k) {
   return `<span class="stars" aria-label="${k} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= k ? '' : 'off'}">★</span>`).join('')}</span>`;
 }
-const WEEKDAYS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+const WEEKDAYS = UL.weekdays;
 const GOALS = [50, 75, 100, 150, 200, 300];
 const goalOf = P => Math.max(50, P.goal || 50);
 function weekHtml(P, extra = '') {
@@ -4583,7 +4584,7 @@ function seasonWait(k) {
 function accOpen(lv) {
   ACC.lv = lv;
   const w = accWait(lv), when = w ? new Date(w) : null;
-  const whenTxt = when ? `${when.toDateString() === new Date().toDateString() ? 'hoy' : 'mañana'} a las ${when.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}` : '';
+  const whenTxt = when ? `${when.toDateString() === new Date().toDateString() ? 'hoy' : 'mañana'} a las ${when.toLocaleTimeString(UL.locale, { hour: '2-digit', minute: '2-digit' })}` : '';
   $('#accBox').innerHTML = `<h2 id="accTitle" tabindex="-1">Casos de ${esc(lv)}</h2>
     <p class="ab-lead">${lockText(lv)}. ${lockCount(lv)}</p>
     <p>Si ya tienes este nivel, puedes hacer la prueba de acceso: ${ACC_N} preguntas de la formación ${esc(lv)}, sin pistas. Con ${ACC_OK} aciertos se abren los casos de ${esc(lv)}.</p>
@@ -4598,7 +4599,7 @@ async function accStart() {
   try {
     const idx = await (await fetch('lecciones/index.json')).json();
     const course = idx.courses.find(c => c.id === S.lang) || {}, level = (course.levels || []).find(l => l.id === ACC.lv);
-    const units = await Promise.all((level ? level.units : []).map(u => fetch('lecciones/' + u).then(r => r.json())));
+    const units = await Promise.all((level ? level.units : []).map(u => fetch('lecciones/' + u).then(r => UL.json(r, 'lecciones/' + u))));
     const pool = units.flatMap(u => (u.lessons || u).flatMap(l => l.exercises || [])).filter(e => (e.type === 'choice' || e.type === 'gap') && Array.isArray(e.options) && e.options.includes(e.answer) && e.sentence);
     if (pool.length < ACC_N) throw new Error('pocas preguntas');
     ACC.items = shuffle(pool).slice(0, ACC_N).map(e => ({ e, opts: shuffle(e.options.slice()) }));
@@ -4668,7 +4669,7 @@ async function showCases() {
     try {
       const r = await fetch(ui().cases);
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      C.index = await r.json();
+      C.index = await UL.json(r, ui().cases);
     } catch (err) {
       box.innerHTML = '<p class="msg">No se han podido cargar los casos. Comprueba la conexión y vuelve a intentarlo.</p>';
       return;
@@ -4687,7 +4688,7 @@ async function openCase(id) {
     try {
       const r = await fetch(casesDir() + id + '.json');
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      C.data[id] = await r.json();
+      C.data[id] = await UL.json(r, casesDir() + id + '.json');
     } catch (err) { showToast('No se ha podido abrir el caso.'); return; }
   }
   C.cur = id;
@@ -4704,7 +4705,7 @@ async function openCase(id) {
 function goScene(sceneId) {
   const scs = curCase().scenes, si = scs.findIndex(x => x.id === sceneId);
   if (si >= 0) setCaseProg(C.cur, p => Object.assign(p, { step: si + 1, total: scs.length }));
-  if ($('#toastBtn').textContent === 'Cerrar') $('#toast').hidden = true;
+  if ($('#toastBtn').dataset.close) $('#toast').hidden = true;
   setCaseProg(C.cur, p => Object.assign(p, { scene: sceneId }));
   C.gate = null;
   if (sceneId === 'end') { finishCase(); return; }
@@ -5059,7 +5060,7 @@ const TH = { data: {}, stack: [], q: '' };
 async function ensureTheory(lang) {
   lang = lang || S.lang;
   if (TH.data[lang]) return TH.data[lang];
-  try { const r = await fetch('teoria/' + lang + '.json'); if (r.ok) TH.data[lang] = await r.json(); } catch (e) { /* sin conexión */ }
+  try { const r = await fetch('teoria/' + lang + '.json'); if (r.ok) TH.data[lang] = await UL.json(r, 'teoria/' + lang + '.json'); } catch (e) { /* sin conexión */ }
   return TH.data[lang] || null;
 }
 const ficheById = (id, lang) => { const d = TH.data[lang || S.lang]; return d ? d.fiches.find(f => f.id === id) : null; };
@@ -5453,7 +5454,7 @@ function caseNotes(o) {
 /* Carga los datos de los casos que ya tienen progreso (para la libreta y el registro) */
 async function ensureCases(ids) {
   const miss = ids.filter(id => !C.data[id]);
-  const got = await Promise.all(miss.map(id => fetch(casesDir() + id + '.json').then(r => r.ok ? r.json() : null).catch(() => null)));
+  const got = await Promise.all(miss.map(id => fetch(casesDir() + id + '.json').then(r => r.ok ? UL.json(r, casesDir() + id + '.json') : null).catch(() => null)));
   miss.forEach((id, i) => { if (got[i]) C.data[id] = got[i]; });
 }
 const allCaseEntries = () => C.index.districts.flatMap(d => d.cases.map(k => ({ k, d })));
@@ -5490,7 +5491,7 @@ async function renderRegistre(box) {
     const head = o.headline || (art ? art.headline.answer : x.k.title);
     const facts = art ? art.facts.filter(f => (o.facts || []).includes(f.id)) : [];
     const notes = caseNotes(o);
-    const when = p.finishedAt ? new Date(p.finishedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    const when = p.finishedAt ? new Date(p.finishedAt).toLocaleDateString(UL.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     return `<article class="clip">
         <p class="clip-meta"><span>${esc(x.d.name)}, nivel ${esc(caseLevel(x.k))}</span><span class="stars-s" aria-label="${p.stars} de 3 estrellas">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</span></p>
         <h3 class="clip-head" ${cla()}>${esc(head)}</h3>
@@ -5760,6 +5761,7 @@ function showToast(msg, action, fn, ms, top) {
   $('#toastMsg').textContent = msg;
   const b = $('#toastBtn');
   b.textContent = action || 'Cerrar';
+  b.dataset.close = action && action !== 'Cerrar' ? '' : '1';
   b.onclick = () => { t.hidden = true; if (fn) fn(); };
   t.hidden = false;
 }
@@ -5798,7 +5800,7 @@ async function exportBackup() {
   const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
   const total = Object.values(vocab).reduce((n, a) => n + a.length, 0);
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'Copia de Mots' }); $('#bkStatus').textContent = `Copia lista: ${total} palabras y el progreso de las lecciones.`; return; }
+    try { await navigator.share({ files: [file], title: UL.t('Copia de Mots') }); $('#bkStatus').textContent = `Copia lista: ${total} palabras y el progreso de las lecciones.`; return; }
     catch (e) { if (e.name === 'AbortError') return; }
   }
   const a = document.createElement('a');
@@ -5881,7 +5883,7 @@ async function restoreHere(h) {
       if (h.resume && loadResume()) { L.pending = { kind: 'resume' }; setView('lessons'); return; }
       setView('lessons'); later(); return;
     case 'cases':
-      if (!C.index) { try { const r = await fetch(ui().cases); if (r.ok) C.index = await r.json(); } catch (e) { /* se reintenta al mostrar */ } }
+      if (!C.index) { try { const r = await fetch(ui().cases); if (r.ok) C.index = await UL.json(r, ui().cases); } catch (e) { /* se reintenta al mostrar */ } }
       C.tab = h.tab || 'plan'; setView('cases');
       if (h.case && C.index) await openCase(h.case); else later();
       return;

@@ -11,7 +11,7 @@ const sample = (a, n) => shuffle([...a]).slice(0, n);
 function gmLoad() { try { return JSON.parse(localStorage.getItem(GM_KEY)) || {}; } catch (e) { return {}; } }
 function gmSave(o) { try { localStorage.setItem(GM_KEY, JSON.stringify(o)); } catch (e) { /* sin almacenamiento */ } }
 async function gmData(lang) {
-  if (!GM.data[lang]) { const r = await fetch('juegos/' + lang + '.json'); if (!r.ok) throw new Error(r.status); GM.data[lang] = await r.json(); }
+  if (!GM.data[lang]) { const r = await fetch('juegos/' + lang + '.json'); if (!r.ok) throw new Error(r.status); GM.data[lang] = await UL.json(r, 'juegos/' + lang + '.json'); }
   return GM.data[lang];
 }
 /* Palabra de cuadrícula: en francés, sin artículo, sin tildes y en mayúsculas; en árabe, las letras sin vocales */
@@ -590,7 +590,7 @@ async function showGames() {
   let daily = '';
   if (hasDaily) {
     const g = (gmLoad().oculta || {})[ocultaKey(lang, level)];
-    const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    const fecha = new Date().toLocaleDateString(UL.locale, { weekday: 'long', day: 'numeric', month: 'long' });
     const st = g && g.done ? (g.won ? `Resuelta en ${g.rows.length} intentos` : 'Hoy no salió; mañana, otra') : g && g.rows.length ? `Vas por el intento ${g.rows.length + 1} de 6` : 'Seis intentos para adivinarla';
     daily = `<button type="button" class="gm-daily${g && g.done ? ' done' : ''}" data-gm="oculta">${gmPict('oculta')}<span class="gm-daily-txt"><small>${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</small><b>Palabra secreta</b><span>${esc(st)}</span></span><span class="gm-daily-go" aria-hidden="true">${g && g.done ? (g.won ? '✓' : '·') : 'Jugar'}</span></button>`;
   }
