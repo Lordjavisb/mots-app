@@ -71,13 +71,14 @@ const Ruta = (() => {
     g.save(); g.translate(x, y); g.rotate(ang); g.lineCap = g.lineJoin = 'round';
     g.shadowColor = 'rgba(20,15,5,.38)'; g.shadowBlur = 7; g.shadowOffsetY = 3;
     const body = (w, h, r, fill) => { rrect(g, -w / 2, -h / 2, w, h, r); g.fillStyle = fill; g.fill(); };
-    if (kind === 'velov') {
+    if (kind === 'velov' || kind === 'bici') {
+      const fr = kind === 'bici' ? '#2E6B4F' : '#D52B1E'; /* Vélo'v rojo; la bici de estudiante de Cambridge, verde */
       body(34, 6, 3, 'rgba(0,0,0,0)'); g.shadowColor = 'transparent';
       g.save(); g.shadowColor = 'rgba(20,15,5,.38)'; g.shadowBlur = 6; g.shadowOffsetY = 3;
       g.fillStyle = '#2A2F38'; rrect(g, -17, -2.2, 11, 4.4, 2.2); g.fill(); rrect(g, 6, -2.2, 11, 4.4, 2.2); g.fill(); g.restore();
-      g.strokeStyle = '#D52B1E'; g.lineWidth = 3.2; g.beginPath(); g.moveTo(-11, 0); g.lineTo(11, 0); g.stroke();
+      g.strokeStyle = fr; g.lineWidth = 3.2; g.beginPath(); g.moveTo(-11, 0); g.lineTo(11, 0); g.stroke();
       g.strokeStyle = '#2A2F38'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(9, -7); g.lineTo(9, 7); g.stroke();
-      g.fillStyle = '#D52B1E'; rrect(g, 12, -4.5, 6, 9, 1.5); g.fill();
+      g.fillStyle = fr; rrect(g, 12, -4.5, 6, 9, 1.5); g.fill();
       g.strokeStyle = '#2F3B55'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-1, -5); g.lineTo(8.5, -6.2); g.moveTo(-1, 5); g.lineTo(8.5, 6.2); g.stroke();
       g.fillStyle = '#2F3B55'; g.beginPath(); g.ellipse(-3, 0, 5, 7.5, 0, 0, 7); g.fill();
       g.fillStyle = '#5A3B24'; g.beginPath(); g.arc(1.5, 0, 3.8, 0, 7); g.fill();
