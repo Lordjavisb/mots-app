@@ -191,7 +191,7 @@ const AV_IDLE = ['look-l', 'look-r', 'brows', 'smile', 'nod', 'tilt', 'look-up']
 /* ---------- Botón de la cabeza (escritorio e idiomas) ---------- */
 const avBtnHtml = size => `<button type="button" class="av-btn" data-avopen aria-label="${esc(avName() ? `Tu ficha y ajustes: ${avName()}` : 'Tu ficha y ajustes')}">${avatarSvg(avCur(), 'neutral', size || 52)}</button>`;
 /* En la pizarra, tu ficha es una polaroid sujeta con cinta: tu cara, tu nombre a mano y un sello */
-const polaroidHtml = () => `<button type="button" class="polaroid" data-avopen aria-label="${esc(avName() ? `Tu ficha y ajustes: ${avName()}` : 'Tu ficha y ajustes')}"><span class="pol-cinta" aria-hidden="true"></span><span class="pol-foto">${avatarSvg(avCur(), 'neutral', 64)}</span><span class="pol-nombre">${esc(avName() || 'Tu ficha')}</span><span class="pol-sello" aria-hidden="true">Agente</span></button>`;
+const polaroidHtml = () => `<button type="button" class="polaroid" data-avopen aria-label="${esc(avName() ? `Tu ficha y ajustes: ${avName()}` : 'Tu ficha y ajustes')}"><span class="pol-cinta" aria-hidden="true"></span><span class="pol-foto">${avatarSvg(avCur(), 'neutral', 64)}</span><span class="pol-nombre">${esc(avName() || 'Tu ficha')}</span></button>`;
 function avButton() {
   const old = $('#avBtn'); if (old) old.remove();
   const mav = $('#modeAv'); if (mav && mav.dataset.k !== 'gear') mav.innerHTML = avBtnHtml(46);

@@ -9,7 +9,7 @@ const POSTAL = {
 const MESA_GRUPOS = [['fr', 'ar', 'en'], ['pt', 'it', 'ru']];
 const MESA_PRONTO = { it: { name: 'Italiano', lang: 'it' }, ru: { name: 'Русский', lang: 'ru' } };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830, por puesto dentro de su grupo */
-const SITIO = [[18, 124, -2.4, .12], [156, 312, 2, .26], [18, 500, -1.6, .4]];
+const SITIO = [[18, 122, -2.4, .12], [156, 322, 2, .28], [18, 522, -1.6, .44]];
 const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
 const MESA = { busy: false, back: null, tot: {} };
 const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
@@ -43,17 +43,20 @@ function renderLangs() {
   const last = loadLast(), seen = new Set();
   const postal = (code, i, k) => {
     const u = LANG_UI[code], p = POSTAL[code] || POSTAL.fr, st = SITIO[i % SITIO.length]; seen.add(code);
-    return `<span class="expediente" aria-hidden="true" style="${mesaU(st[0] + 16, st[1] - 14, st[3])};--r:${st[2] + 2.5}deg;z-index:${i + 1}"><span class="e-tab" data-exp="${code}">${expHtml(code)}</span></span><button type="button" class="postal" data-pick="${code}" style="${mesaU(st[0], st[1], st[3])};--r:${st[2]}deg;--tinta:${p.tinta};z-index:${i + 2}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}, ${esc(apuntes(code).casos)}" aria-describedby="ap-${code}">
+    return `<span class="expediente" aria-hidden="true" style="${mesaU(st[0] + 16, st[1] - 9, st[3])};--r:${st[2] + 2.5}deg;z-index:${i + 1}"><span class="e-tab" data-exp="${code}">${expHtml(code)}</span></span><button type="button" class="postal" data-pick="${code}" style="${mesaU(st[0], st[1], st[3])};--r:${st[2]}deg;--tinta:${p.tinta};z-index:${i + 2}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}, ${esc(apuntes(code).casos)}" aria-describedby="ap-${code}">
         <span class="p-pin" aria-hidden="true"></span><span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"${k ? ' loading="lazy"' : ''}></span>
         <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span><span class="apunte${i % 2 ? ' izq' : ''}${apunteNuevo(code) ? ' nuevo' : ''}" id="ap-${code}" data-apunte="${code}">${apunteHtml(code)}</span></button>`;
   };
   const hueco = (s0, i) => { const st = SITIO[i % SITIO.length];
     return `<div class="hueco" style="${mesaU(st[0] + 24, st[1] + 20, st[3])};--r:${st[2] * -.8}deg"><span class="p-pin h-pin" aria-hidden="true"></span><svg viewBox="0 0 190 112" aria-hidden="true" preserveAspectRatio="none"><path d="M4 6C60 1 130 4 186 2 190 32 188 74 187 109 130 112 62 108 3 111 0 78 2 38 4 6Z"/></svg><b lang="${s0.lang}">${esc(s0.name)}</b><span>próximamente</span></div>`; };
-  const grupos = MESA_GRUPOS.map(g => g.filter(c => LANG_UI[c] || MESA_PRONTO[c]).sort((a, b) => !!LANG_UI[b] - !!LANG_UI[a] || (LANG_UI[a] ? langAct(last[b]) - langAct(last[a]) : 0)));
-  const sobra = Object.keys(LANG_UI).filter(c => !grupos.flat().includes(c)); if (sobra.length) grupos.push(sobra);
+  /* el último idioma practicado va arriba del primer lado; los demás siguen por uso y los que faltan, al final */
+  const base = MESA_GRUPOS.flat(), pos = c => (base.indexOf(c) + 1 || 99);
+  const activos = Object.keys(LANG_UI).sort((a, b) => langAct(last[b]) - langAct(last[a]) || pos(a) - pos(b));
+  const por = MESA_GRUPOS[0].length, pronto = base.filter(c => MESA_PRONTO[c] && !LANG_UI[c]);
+  const grupos = [activos.slice(0, por), [...activos.slice(por), ...pronto]].filter(g => g.length);
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${grupos.map((g, k) => `<div class="mesa-p" style="left:${k * 100}vw"><div class="mesa-in">
       ${g.map((c, i) => LANG_UI[c] ? postal(c, i, k) : hueco(MESA_PRONTO[c], i)).join('')}
-      ${k === 0 ? `<button type="button" class="libreta" data-pick="words" style="${mesaU(262, 660, .7)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>` : ''}
+      ${k === 0 ? `<button type="button" class="libreta" data-pick="words" style="${mesaU(266, 660, .9)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>` : ''}
     </div></div>`).join('')}<div class="mesa-fin" style="left:${grupos.length * 100}vw"></div></div>
     <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button></div>

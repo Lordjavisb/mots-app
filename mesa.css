@@ -113,7 +113,7 @@ html.no-anim .apunte.nuevo{animation:none}
 
 /* Pizarra de investigador: expediente de cartulina detrás de cada postal y un hilo rojo entre chinchetas */
 .expediente{position:absolute;width:calc(238 * var(--u));height:calc(152 * var(--u));border-radius:calc(4 * var(--u));background:linear-gradient(170deg,#E7D3A6,#DCC38D);box-shadow:0 1px 2px rgba(60,45,20,.3),0 6px 12px rgba(60,45,20,.18);transform:rotate(var(--r));pointer-events:none}
-.e-tab{position:absolute;right:calc(14 * var(--u));top:calc(-24 * var(--u));min-width:calc(86 * var(--u));height:calc(28 * var(--u));padding:0 calc(10 * var(--u));border-radius:calc(6 * var(--u)) calc(6 * var(--u)) 0 0;background:#E7D3A6;color:#5B4320;font:700 calc(19 * var(--u))/calc(30 * var(--u)) 'Caveat',cursive;text-align:center;white-space:nowrap;box-shadow:0 -1px 2px rgba(60,45,20,.15)}
+.e-tab{position:absolute;right:calc(14 * var(--u));top:calc(-21 * var(--u));min-width:calc(86 * var(--u));height:calc(24 * var(--u));padding:0 calc(10 * var(--u));border-radius:calc(6 * var(--u)) calc(6 * var(--u)) 0 0;background:#E7D3A6;color:#5B4320;font:700 calc(18 * var(--u))/calc(26 * var(--u)) 'Caveat',cursive;text-align:center;white-space:nowrap;box-shadow:0 -1px 2px rgba(60,45,20,.15)}
 .hilo{position:absolute;left:0;top:0;z-index:20;pointer-events:none;overflow:visible}
 .h-cuerda path{fill:none;stroke:#B3261E;stroke-width:1.8;stroke-linecap:round;filter:drop-shadow(0 1.5px 1px rgba(60,20,15,.3))}
 .hueco .p-pin.h-pin{position:absolute;left:50%;top:calc(-9 * var(--u));--tinta:#8A919C}
@@ -128,4 +128,3 @@ html.no-anim .apunte.nuevo{animation:none}
 .pol-foto .av{display:block;width:100%;height:100%;background:var(--avbg)}
 .pol-nombre{display:block;padding:calc(3 * var(--u)) 0 calc(5 * var(--u));font:700 calc(16 * var(--u))/1.1 'Caveat',cursive;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pol-cinta{position:absolute;left:50%;top:calc(-9 * var(--u));width:calc(40 * var(--u));height:calc(15 * var(--u));margin-left:calc(-20 * var(--u));background:rgba(236,226,196,.82);box-shadow:0 1px 1px rgba(0,0,0,.08);transform:rotate(-6deg);z-index:1}
-.pol-sello{position:absolute;left:calc(-24 * var(--u));bottom:calc(-17 * var(--u));padding:calc(1 * var(--u)) calc(4 * var(--u));border:calc(2 * var(--u)) solid rgba(179,38,30,.75);border-radius:calc(3 * var(--u));color:rgba(179,38,30,.85);font:800 calc(9 * var(--u))/1.2 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-12deg);background:rgba(236,239,240,.85)}

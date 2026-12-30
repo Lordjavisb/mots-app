@@ -1041,10 +1041,11 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-kick{margin:0;font:500 13px/1.4 'Archivo',sans-serif;color:var(--muted)}
 .hm2-title{margin:1px 0 0;font:600 24px/1.15 'Newsreader',Georgia,serif}.hm2-title[lang=ar]{font:700 26px/1.5 'Amiri',serif}
 .hm2-peek .btn-primary{width:100%}
-.hm2-duo{display:flex;flex-direction:column;margin:0 0 10px;border:1px solid #D9DFE8;border-radius:14px;background:#F2F4F8;overflow:hidden}
+.hm2-sheet{--lt:var(--lang,#2F4B8C);--lt1:color-mix(in srgb,var(--lt) 5%,#fff);--lt2:color-mix(in srgb,var(--lt) 9%,#fff);--lt3:color-mix(in srgb,var(--lt) 15%,#fff);--ltl:color-mix(in srgb,var(--lt) 22%,#fff)}
+.hm2-duo{display:flex;flex-direction:column;margin:0 0 10px;border:1px solid var(--ltl);border-radius:14px;background:var(--lt1);overflow:hidden}
 .hm2-tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;width:100%;min-height:58px;padding:8px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.hm2-tile+.hm2-tile{border-top:1px solid #D9DFE8}
-.hm2-tile:active{background:#E6EAF1}.hm2-tile:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.hm2-tile+.hm2-tile{border-top:1px solid var(--ltl)}
+.hm2-tile:active{background:var(--lt3)}.hm2-tile:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .hm2-pin{grid-row:1/3;position:relative;display:grid;place-items:center;width:32px;height:32px;margin-bottom:4px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 5px rgba(40,30,15,.25)}
 .hm2-pin::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0}
 .hm2-pin-periodista,.hm2-pin-detective{background:#F5D63B}.hm2-pin-f{background:var(--pc,#2F4B8C);color:#fff}
@@ -1054,8 +1055,8 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-tt{min-width:0;font:600 18px/1.2 'Newsreader',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm2-tt[lang="ar"]{font:700 19px/1.4 'Amiri',serif}
 /* la hoja es del mismo color que las carpetas: la pestaña activa y su carpeta llevan el tono de las fichas */
-.hm2-sheet .tf-tab{background:#E1E6EE}.hm2-sheet .tf-tab.active{background:#EDF0F5}.hm2-sheet .tfolder .folder-body{background-color:#EDF0F5}
-.hm2-sheet .rev-card.due{border-color:#C9D3E3;background:#EDF1F7;color:#2F4B8C}
+.hm2-sheet .tf-tab{background:var(--lt3)}.hm2-sheet .tf-tab.active{background:var(--lt2)}.hm2-sheet .tfolder .folder-body{background-color:var(--lt2)}
+.hm2-sheet .rev-card.due{border-color:var(--ltl);background:var(--lt2);color:var(--lt)}
 .hm2-mid{padding-top:4px;border-top:1px solid var(--hair)}
 .hm2-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
 .hm2-count{font:500 14px 'Archivo',sans-serif;color:var(--muted)}
@@ -1125,7 +1126,7 @@ html{touch-action:pan-x pan-y}
 .ficha-cost svg{width:16px;height:16px}
 .hint-poor{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted)}.hint-poor svg{flex:none;margin-top:1px}
 /* Oferta de traslado */
-.hm2-move{margin:22px 0 4px;padding:16px;border:1px dashed #C9D3E3;border-radius:14px;background:#F2F4F8}
+.hm2-move{margin:22px 0 4px;padding:16px;border:1px dashed var(--ltl);border-radius:14px;background:var(--lt1)}
 .t-es{margin:2px 0 0;font:400 14px/1.35 'Archivo',sans-serif;color:var(--muted);text-align:left}
 #lessonBox .banner [lang="ar"],.hm2-move [lang="ar"]{text-align:left}.banner .kicker[lang="ar"],.mv-paper[lang="ar"]{font:700 16px/1.5 'Amiri',serif;letter-spacing:0}
 .hm2-move h3[lang="ar"]{font:700 23px/1.4 'Amiri',serif}.mv-txt[lang="ar"]{font:400 19px/1.75 'Amiri',serif;text-align:right!important}.level-name [lang="ar"]{font:700 19px/1.3 'Amiri',serif}
@@ -2474,7 +2475,7 @@ function drawHome2() {
   if (host && host.dataset.lang === S.lang && host.querySelector('.pl-embed')) {
     box.querySelector('#hm2Sheet').innerHTML = sheet; box.querySelector('.hm2-note').outerHTML = note;
   } else {
-    box.innerHTML = `<div class="hm2"><div class="hm2-map" id="hm2Map" data-lang="${S.lang}"></div>${note}<section class="hm2-sheet" id="hm2Sheet" aria-label="Tu despacho">${sheet}</section></div>`;
+    box.innerHTML = `<div class="hm2"><div class="hm2-map" id="hm2Map" data-lang="${S.lang}"></div>${note}<section class="hm2-sheet" id="hm2Sheet" aria-label="Tu despacho" style="--lang:${(LANGS[S.lang] || {}).accent || '#2F4B8C'}">${sheet}</section></div>`;
     HM2.st = 0; requestAnimationFrame(hm2Pulse);
     const RT = typeof Ruta !== 'undefined';
     Plano.mountHome(box.querySelector('#hm2Map'), () => ({ top: 160, bottom: HM2.vis || 190 }), RT ? Ruta.focus : null).then(() => { if (RT) Ruta.mounted(); requestAnimationFrame(Plano.redraw); setTimeout(Plano.redraw, 500); if (document.fonts) document.fonts.ready.then(Plano.redraw); });
