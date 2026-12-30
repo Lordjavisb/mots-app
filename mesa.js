@@ -9,7 +9,7 @@ const POSTAL = {
 const MESA_GRUPOS = [['fr', 'ar', 'en'], ['pt', 'it', 'ru']];
 const MESA_PRONTO = { it: { name: 'Italiano', lang: 'it' }, ru: { name: 'Русский', lang: 'ru' } };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830, por puesto dentro de su grupo */
-const SITIO = [[18, 100, -2.4, .1], [156, 290, 2, .24], [18, 480, -1.6, .38]];
+const SITIO = [[18, 124, -2.4, .12], [156, 312, 2, .26], [18, 500, -1.6, .4]];
 const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
 const MESA = { busy: false, back: null, tot: {} };
 const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
@@ -53,7 +53,7 @@ function renderLangs() {
   const sobra = Object.keys(LANG_UI).filter(c => !grupos.flat().includes(c)); if (sobra.length) grupos.push(sobra);
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${grupos.map((g, k) => `<div class="mesa-p" style="left:${k * 100}vw"><div class="mesa-in">
       ${g.map((c, i) => LANG_UI[c] ? postal(c, i, k) : hueco(MESA_PRONTO[c], i)).join('')}
-      ${k === 0 ? `<button type="button" class="libreta" data-pick="words" style="${mesaU(262, 634, .7)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>` : ''}
+      ${k === 0 ? `<button type="button" class="libreta" data-pick="words" style="${mesaU(262, 660, .7)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>` : ''}
     </div></div>`).join('')}<div class="mesa-fin" style="left:${grupos.length * 100}vw"></div></div>
     <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button></div>
@@ -82,6 +82,8 @@ function hilo() {
   const orden = [], n = Math.max(0, ...grupos.map(g => g.length));
   for (let i = 0; i < n; i++) grupos.forEach(g => { if (g[i]) orden.push(g[i]); });
   const pins = orden, tramos = orden.slice(1).map((q, i) => `M${orden[i][0]} ${orden[i][1]}${cuelga(orden[i], q)}`);
+  /* y un tramo más entre las dos primeras del primer lado: triángulo con la primera del otro */
+  const g0 = grupos[0] || []; if (g0[1] && grupos[1] && grupos[1][0]) tramos.push(`M${g0[0][0]} ${g0[0][1]}${cuelga(g0[0], g0[1])}`);
   let svg = m.querySelector('.hilo'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'hilo'); svg.setAttribute('aria-hidden', 'true'); m.append(svg); }
   svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const u = parseFloat(getComputedStyle(m.querySelector('.mesa-in')).getPropertyValue('--u')) || 1;
