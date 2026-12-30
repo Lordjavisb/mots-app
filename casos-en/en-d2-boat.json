@@ -9,7 +9,8 @@
  "grammarTags": [
   "present-perfect",
   "comparison",
-  "past-simple"
+  "past-simple",
+  "past-continuous"
  ],
  "start": "s1",
  "helper": "Femi",
@@ -56,6 +57,15 @@
    "voice": {
     "rate": 1.0,
     "pitch": 0.95,
+    "voice": 0
+   }
+  },
+  "imogen": {
+   "name": "Imogen Bright",
+   "role": "Timonel de St Audrey’s College",
+   "voice": {
+    "rate": 1.12,
+    "pitch": 1.12,
     "voice": 0
    }
   }
@@ -238,6 +248,92 @@
      "comparison"
     ],
     "clue": "younger",
+    "next": "s4b"
+   }
+  },
+  {
+   "id": "s4b",
+   "place": "The boathouse",
+   "kind": "document",
+   "art": "ld-boathouse",
+   "intro": "Viernes, 6:00. June os manda a la caseta de remo de St Audrey’s College: a esas horas, los estudiantes son los únicos que miran el río. En la puerta hay un cartel.",
+   "doc": {
+    "type": "The Bumps: rules for beginners",
+    "text": "1. The river is too narrow for a normal race.\n2. The boats start in a line, one behind the other.\n3. You don’t pass the boat in front. You have to hit it!\n4. If you hit it, you start in front of it the next day.\n5. Please don’t hit houseboats."
+   },
+   "gate": {
+    "type": "choice",
+    "prompt": "How do you win a place in the Bumps?",
+    "options": [
+     "You touch the boat in front",
+     "You pass the boat in front",
+     "You arrive at the bridge first"
+    ],
+    "answer": "You touch the boat in front",
+    "hint": "You have to hit it!",
+    "explain": "To bump = chocar. El Cam es tan estrecho que las barcas no pueden correr en paralelo: salen en fila y cada una intenta tocar a la de delante. Los colleges compiten así desde hace casi doscientos años.",
+    "onFail": "Un remero os lo explica con dos tazas de té. La de delante se queda sin asa.",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s4c"
+   }
+  },
+  {
+   "id": "s4c",
+   "place": "The boathouse",
+   "kind": "dialogue",
+   "art": "ld-boathouse-in",
+   "intro": "La timonel es la persona más pequeña de la caseta y la que más grita. Los otros ocho parecen aliviados de que hable con vosotros.",
+   "lines": [
+    {
+     "who": "imogen",
+     "fr": "I’m the cox. The others row and I shout. It’s the best job in Cambridge!"
+    },
+    {
+     "who": "imogen",
+     "fr": "Yesterday at six we were training for the Bumps. It was dark and we were going very fast."
+    },
+    {
+     "who": "imogen",
+     "fr": "Then we hit a houseboat, in front of the church. It wasn’t there on Wednesday!"
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Did you see anybody?",
+     "answer": "No, but we heard an old man. He was snoring, and he was louder than me."
+    },
+    {
+     "ask": "Did you find anything?",
+     "answer": "Yes! A bottle with a gold label, in the water. We drank it for breakfast. It was horrible!",
+     "clue": "gold"
+    },
+    {
+     "ask": "Did you say sorry?",
+     "answer": "Of course! We said it three times. Nobody woke up."
+    }
+   ],
+   "minQuestions": 2,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa tus notas.",
+    "sentence": "The students were training when they ___ Walter’s boat.",
+    "answer": "hit",
+    "tr": "Los estudiantes entrenaban cuando chocaron con la barcaza de Walter.",
+    "options": [
+     "hit",
+     "hitted",
+     "were hitting",
+     "hits"
+    ],
+    "hint": "Una acción corta interrumpe otra que estaba en curso.",
+    "explain": "Were training es el fondo; hit, lo que ocurre de golpe. Hit no cambia en pasado: hit, hit, hit.",
+    "onFail": "Imogen da una palmada que suena a choque: «We were training… and BANG! We hit it!».",
+    "tags": [
+     "past-continuous",
+     "past-simple"
+    ],
     "next": "s5"
    }
   },
@@ -541,6 +637,11 @@
      "id": "f5",
      "fr": "A man called Small Print counted the boxes.",
      "verified": true
+    },
+    {
+     "id": "f6",
+     "fr": "A student crew hit Walter’s boat in the dark.",
+     "verified": true
     }
    ],
    "next": "end"
@@ -582,10 +683,14 @@
   "barking": {
    "fr": "The champagne comes from Ely.",
    "es": "El champán viene de Ely."
+  },
+  "gold": {
+   "fr": "The students found a bottle with a gold label near Walter’s boat.",
+   "es": "Los estudiantes encontraron una botella con etiqueta dorada junto a la barcaza de Walter."
   }
  },
  "ending": {
-  "base": "La policía llega por fin a la esclusa, tres semanas tarde. El almacén de Ely está vacío y recién fregado. Walter cambia de amarre: ahora duerme pegado a la caseta de June, que apunta la hora a la que apaga la luz.",
+  "base": "La policía llega por fin a la esclusa, tres semanas tarde. El almacén de Ely está vacío y recién fregado. Walter cambia de amarre: ahora duerme pegado a la caseta de June, que apunta la hora a la que apaga la luz. En los Bumps, St Audrey’s gana cuatro puestos en cuatro días. Imogen le regala a Walter un remo roto y una bocina.",
   "discreet": "Darren friega la cubierta todos los domingos, sin cobrar. Walter prepara el té.",
   "indiscreet": "Darren lee su nombre en el periódico y se marcha de Cambridge. Walter deja la gorra en tu mesa y no vuelve a por ella.",
   "rumour": "Walter recibe la visita de tres inspectores y un perro. El Lantern se disculpa en la página dos.",
@@ -654,6 +759,18 @@
    [
     "to carry",
     "transportar"
+   ],
+   [
+    "to row",
+    "remar"
+   ],
+   [
+    "a race",
+    "una carrera"
+   ],
+   [
+    "the cox",
+    "el timonel"
    ]
   ],
   "notebookPage": {
@@ -732,6 +849,41 @@
   [
    "print",
    "letra impresa"
+  ],
+  [
+   "bumps",
+   "choques, golpes",
+   "bump"
+  ],
+  [
+   "narrow",
+   "estrecho"
+  ],
+  [
+   "crew",
+   "tripulación"
+  ],
+  [
+   "snoring",
+   "roncando",
+   "snore"
+  ],
+  [
+   "louder",
+   "más ruidoso",
+   "loud"
+  ],
+  [
+   "cox",
+   "timonel"
+  ],
+  [
+   "row",
+   "remar"
+  ],
+  [
+   "label",
+   "etiqueta"
   ]
  ]
 }

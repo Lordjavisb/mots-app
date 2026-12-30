@@ -118,8 +118,8 @@
    "place": "Pratt’s flat, Riverside",
    "kind": "dialogue",
    "art": "ld-riverside-flat-v",
-   "intro": "Eleventh floor. On a clear day you can see half the county. This is not a clear day. One armchair, one glass, one letter.",
-   "introEs": "Undécimo piso. En un día claro se ve medio condado. Hoy no es un día claro. Un sillón, un vaso, una carta.",
+   "intro": "Eleventh floor. You can see half of Cambridge from here: the river, two churches and one tall chimney. One armchair, one glass, one letter.",
+   "introEs": "Undécimo piso. Desde aquí se ve medio Cambridge: el río, dos iglesias y una chimenea alta. Un sillón, un vaso, una carta.",
    "lines": [
     {
      "who": "sunil",
@@ -178,10 +178,10 @@
     "spots": [
      {
       "id": "door",
-      "x": 83.0,
-      "y": 10.0,
-      "w": 12.2,
-      "h": 57.3,
+      "x": 91.2,
+      "y": 17.2,
+      "w": 8.8,
+      "h": 61.7,
       "word": [
        "the front door",
        "la puerta de entrada"
@@ -198,10 +198,10 @@
      },
      {
       "id": "key",
-      "x": 66.5,
-      "y": 74.2,
-      "w": 8.1,
-      "h": 6.5,
+      "x": 53.7,
+      "y": 81.4,
+      "w": 8.7,
+      "h": 5.3,
       "word": [
        "the key",
        "la llave"
@@ -218,10 +218,10 @@
      },
      {
       "id": "letter",
-      "x": 35.4,
-      "y": 68.6,
-      "w": 29.6,
-      "h": 14.1,
+      "x": 31.3,
+      "y": 77.0,
+      "w": 21.8,
+      "h": 11.1,
       "word": [
        "the letter",
        "la carta"
@@ -237,10 +237,10 @@
      },
      {
       "id": "pen",
-      "x": 74.0,
-      "y": 73.3,
-      "w": 16.5,
-      "h": 7.7,
+      "x": 57.2,
+      "y": 80.5,
+      "w": 16.0,
+      "h": 5.6,
       "word": [
        "the fountain pen",
        "la pluma"
@@ -256,10 +256,10 @@
      },
      {
       "id": "bottle",
-      "x": 69.4,
-      "y": 53.3,
-      "w": 8.4,
-      "h": 20.6,
+      "x": 58.7,
+      "y": 62.8,
+      "w": 7.5,
+      "h": 17.6,
       "word": [
        "the whisky bottle",
        "la botella de whisky"
@@ -275,10 +275,10 @@
      },
      {
       "id": "glass",
-      "x": 59.2,
-      "y": 63.8,
-      "w": 8.4,
-      "h": 10.2,
+      "x": 50.4,
+      "y": 72.6,
+      "w": 7.0,
+      "h": 8.5,
       "word": [
        "the glass",
        "el vaso"
@@ -294,10 +294,10 @@
      },
      {
       "id": "armchair",
-      "x": 5.2,
-      "y": 42.4,
-      "w": 36.6,
-      "h": 29.2,
+      "x": 5.5,
+      "y": 50.3,
+      "w": 35.1,
+      "h": 30.8,
       "word": [
        "the armchair",
        "el sillón"
@@ -634,9 +634,9 @@
   },
   {
    "id": "s9",
-   "place": "Riverside, by the lock",
+   "place": "Riverside, the landing stage",
    "kind": "dialogue",
-   "art": "ld-river-lock",
+   "art": "ld-riverside",
    "intro": "The river is high. Fiona Drake is waiting for a boat, with one small suitcase and very good shoes. It is not a fast river.",
    "introEs": "El río baja crecido. Fiona Drake espera un barco con una maleta pequeña y muy buenos zapatos. No es un río rápido.",
    "lines": [
@@ -1025,12 +1025,21 @@
    "name"
   ],
   [
-   "county",
-   "condado"
-  ],
-  [
    "block",
    "bloque de pisos"
+  ],
+  [
+   "chimney",
+   "chimenea"
+  ],
+  [
+   "churches",
+   "iglesias",
+   "church"
+  ],
+  [
+   "landing stage",
+   "embarcadero"
   ]
  ]
 }
