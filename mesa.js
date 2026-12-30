@@ -3,7 +3,7 @@ const POSTAL = {
   fr: { img: 'art/fourviere.webp', city: 'Lyon', tinta: '#1F3F94', casos: 'casos/' },
   ar: { img: 'art/qalaa.webp', city: 'Ammán', tinta: '#24694A', casos: 'casos-ar/' },
   pt: { img: 'art/postal-graca.webp', city: 'Lisboa', tinta: '#B8322A', casos: 'casos-pt/' },
-  en: { img: 'art/postal-tower-bridge.webp', city: 'Londres', tinta: '#6B2A3B', casos: 'casos-en/' }
+  en: { img: 'art/postal-tower-bridge.2.webp', city: 'Londres', tinta: '#6B2A3B', casos: 'casos-en/' }
 };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830 */
 const SITIO = [[18, 84, -2.4, .1], [156, 236, 2, .26], [18, 390, -1.6, .42], [156, 542, 1.8, .58]];
