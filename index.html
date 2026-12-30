@@ -2307,18 +2307,18 @@ $('#celOk').addEventListener('click', () => $('#celebrate').close());
 $('#celAll').addEventListener('click', () => { $('#celebrate').close(); setView('logros'); });
 $('#aboutClose').addEventListener('click', () => $('#about').close());
 $('#aboutX').addEventListener('click', () => $('#about').close());
-/* «¿Qué es Mots?» se abre solo la primera vez y tras cada actualización (versión de sw.js), cuando no hay nada encima */
-const ABOUT_KEY = 'mots.aboutSeen';
-let aboutV = null;
+/* «¿Qué es Mots?» se abre solo la primera vez y cuando hay un cambio importante: subir ABOUT_REV para que vuelva a salir */
+const ABOUT_KEY = 'mots.aboutSeen', ABOUT_REV = 'r1';
+let aboutV = ABOUT_REV;
 function aboutAuto() {
   if (!aboutV || navigator.webdriver) return;
   const d = $('#about');
   if (d.open || document.querySelector('dialog[open]') || (S.view === 'avatar' && typeof AV !== 'undefined' && AV.first)) return;
-  try { if (localStorage.getItem(ABOUT_KEY) === aboutV) return; localStorage.setItem(ABOUT_KEY, aboutV); } catch (e) { return; }
+  try { if (localStorage.getItem(ABOUT_KEY) === aboutV) { aboutV = null; return; } localStorage.setItem(ABOUT_KEY, aboutV); } catch (e) { return; }
   aboutV = null;
   $('#aboutClose').textContent = 'Entendido'; d.showModal(); d.scrollTop = 0;
 }
-fetch('sw.js', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /PREFIX \+ '(v\d+)'/.exec(t); if (m) { aboutV = m[1]; setTimeout(aboutAuto, 900); } }).catch(() => {});
+setTimeout(aboutAuto, 900);
 /* La marca de arriba abre «¿Qué es Mots?» desde cualquier pantalla */
 $('#brandBtn').addEventListener('click', () => { const d = $('#about'); if (d.open) return; $('#aboutClose').textContent = 'Entendido'; d.showModal(); d.scrollTop = 0; });
 $('#about').addEventListener('click', e => {
