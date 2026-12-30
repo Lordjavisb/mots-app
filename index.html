@@ -131,6 +131,7 @@ body[data-mode="langs"] .modebar{display:none}
 /* En el mapa de formación, «Atrás» y el avatar se quedan fijos arriba al bajar por el recorrido */
 body[data-view=lessons] .modebar{position:sticky;top:0;z-index:8;margin:0 -20px 4px;padding:2px 20px;background:var(--ground);box-shadow:0 8px 12px -12px rgba(27,35,51,.35)}
 .modebar .mode-av .av-btn.pinned{z-index:40;box-shadow:0 3px 12px rgba(27,35,51,.22)}
+.av-btn.av-gear{display:grid;place-items:center;background:var(--surface);color:var(--ink)}
 body[data-view="avatar"] .modebar .mode-av{visibility:hidden}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mode-brand{display:none;line-height:0}
@@ -1047,6 +1048,7 @@ body.home2[data-view=home] .app{padding-bottom:0}
 .hm2-pin::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0}
 .hm2-pin-periodista,.hm2-pin-detective{background:#F5D63B}.hm2-pin-f{background:var(--pc,#2F4B8C);color:#fff}
 .hm2-pin-periodista::after,.hm2-pin-detective::after{border-top-color:#F5D63B}.hm2-pin-f::after{border-top-color:var(--pc,#2F4B8C)}
+.hm2-pin-av{overflow:visible;border:3px solid var(--pc,#2F4B8C);background:var(--pc,#2F4B8C)}.hm2-pin-av .av{width:100%;height:100%;border-radius:50%;background:var(--avbg)}.hm2-pin-av::after{bottom:-8px}
 .hm2-tk{min-width:0;font:500 12.5px/1.3 'Archivo',sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm2-tt{min-width:0;font:600 18px/1.2 'Newsreader',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm2-tt[lang="ar"]{font:700 19px/1.4 'Amiri',serif}
@@ -2256,6 +2258,7 @@ document.addEventListener('pointerdown', e => {
   w.appendChild(c); el.appendChild(w);
   setTimeout(() => w.remove(), 560);
 }, { passive: true });
+const GEAR_BTN = `<button type="button" class="av-btn av-gear" data-avopen aria-label="Tu ficha y ajustes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>`;
 function renderNav() {
   const mode = modeOf(S.view), box = $('#navBox');
   $('#mainNav').hidden = mode === 'home' || mode === 'langs' || mode === 'words';
@@ -2267,7 +2270,9 @@ function renderNav() {
     const cur = prac ? 'practice' : S.view === 'games' ? 'games' : S.view === 'theory' ? 'teoria' : S.view === 'lessons' ? 'lessons' : '';
     box.innerHTML = ['lessons', 'practice', 'games', 'teoria'].map(v => navBtn(v, ui().study[v], `data-nav="${v}"`, cur === v)).join('');
   } else box.innerHTML = '';
-  const mav = $('#modeAv'); if (mav && typeof avBtnHtml === 'function' && !mav.firstChild) mav.innerHTML = avBtnHtml(46);
+  /* En el despacho tu cabeza ya está en el plano: arriba a la derecha, la rueda de ajustes; en el resto, el avatar */
+  const mav = $('#modeAv'), want = mode === 'home' ? 'gear' : 'av';
+  if (mav && typeof avBtnHtml === 'function' && (mav.dataset.k !== want || !mav.firstChild)) { mav.dataset.k = want; mav.innerHTML = want === 'gear' ? GEAR_BTN : avBtnHtml(46); }
   $('#modeName').innerHTML = mode === 'home' ? `<span ${uiAttr()}>${esc(ui().name)}</span>` : mode === 'words' ? 'Mis palabras' : mode === 'inv' ? `<span ${uiAttr()}>${esc(ui().doors.inv)}</span>` : mode === 'study' ? `<span ${uiAttr()}>${esc(ui().doors.study)}</span>` : '';
   document.querySelectorAll('[data-title]').forEach(h => {
     const k = h.dataset.title;
@@ -2442,7 +2447,7 @@ function drawHome2() {
   const rt = typeof Ruta !== 'undefined' && Ruta.active() ? Ruta.tile() : null, ct = rt ? null : continueTarget();
   S.cont = ct;
   const trainTile = rt || ct || (L.index && L.course === S.lang) ? `<button type="button" class="hm2-tile hm2-tile-f" ${rt ? 'data-hm2="train"' : ct ? 'data-home="continue"' : 'data-home="study"'} aria-label="${rt ? 'Ver la formación en el plano' : 'Seguir la formación'}">
-      <span class="hm2-pin hm2-pin-f" aria-hidden="true" style="--pc:${(LANGS[S.lang] || {}).accent || '#2F4B8C'}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5.5C6.5 4.2 9.3 4.2 12 5.8v13c-2.7-1.6-5.5-1.6-8-.3zM20 5.5c-2.5-1.3-5.3-1.3-8 .3v13c2.7-1.6 5.5-1.6 8-.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <span class="hm2-pin hm2-pin-f${typeof avatarSvg === 'function' ? ' hm2-pin-av' : ''}" aria-hidden="true" style="--pc:${(LANGS[S.lang] || {}).accent || '#2F4B8C'}">${typeof avatarSvg === 'function' ? avatarSvg(avCur(), 'neutral', 30) : '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5.5C6.5 4.2 9.3 4.2 12 5.8v13c-2.7-1.6-5.5-1.6-8-.3zM20 5.5c-2.5-1.3-5.3-1.3-8 .3v13c2.7-1.6 5.5-1.6 8-.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'}</span>
       ${rt ? `<span class="hm2-tk">Formación ${esc(rt.lv)} · ${esc(rt.zone)} · ${esc(rt.status)}</span><span class="hm2-tt" ${ta(rt.title)}>${esc(rt.title)}</span>`
         : ct ? `<span class="hm2-tk">Formación · ${esc(ct.sub.replace(/^Formación · /, ''))}</span><span class="hm2-tt" ${ta(ct.title)}>${esc(ct.title)}</span>`
         : '<span class="hm2-tk">Formación</span><span class="hm2-tt">Abrir las lecciones</span>'}</button>` : '';

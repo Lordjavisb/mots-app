@@ -192,7 +192,8 @@ const AV_IDLE = ['look-l', 'look-r', 'brows', 'smile', 'nod', 'tilt', 'look-up']
 const avBtnHtml = size => `<button type="button" class="av-btn" data-avopen aria-label="${esc(avName() ? `Tu ficha y ajustes: ${avName()}` : 'Tu ficha y ajustes')}">${avatarSvg(avCur(), 'neutral', size || 52)}</button>`;
 function avButton() {
   const old = $('#avBtn'); if (old) old.remove();
-  const mav = $('#modeAv'); if (mav) mav.innerHTML = avBtnHtml(46);
+  const mav = $('#modeAv'); if (mav && mav.dataset.k !== 'gear') mav.innerHTML = avBtnHtml(46);
+  if (typeof Ruta !== 'undefined' && typeof Plano !== 'undefined') Plano.redraw(); /* la cabeza del plano cambia con el avatar */
   const lb = $('#view-langs');
   if (lb) { let s = $('#avLangs'); if (!s) { s = document.createElement('div'); s.id = 'avLangs'; s.className = 'av-langs'; lb.prepend(s); } s.innerHTML = avBtnHtml(48); }
 }
