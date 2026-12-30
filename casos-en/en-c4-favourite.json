@@ -1,0 +1,939 @@
+{
+ "id": "en-c4-favourite",
+ "lang": "en",
+ "level": "B2",
+ "district": "station",
+ "role": "detective",
+ "title": "The Favourite",
+ "premise": "Paper Moon was the favourite for Saturday’s big race at Newmarket, twenty minutes from Cambridge by train. She came last. On Sunday morning her jockey, Danny Quayle, was found dead in her box, and everybody agrees that she must have kicked him. Everybody except his sister Josie, who has looked after that mare for three years and says she wouldn’t hurt a fly.",
+ "premiseEs": "Paper Moon era la favorita de la gran carrera del sábado en Newmarket, a veinte minutos de Cambridge en tren. Llegó la última. El domingo por la mañana encontraron muerto en su cuadra a su jinete, Danny Quayle, y todos coinciden en que ella debió de darle una coz. Todos menos su hermana Josie, que lleva tres años cuidando a esa yegua y dice que no le haría daño a una mosca.",
+ "grammarTags": [
+  "deduction",
+  "passive",
+  "relatives",
+  "conditional"
+ ],
+ "start": "s1",
+ "helper": "Maggie",
+ "labels": {
+  "kicker": "Quill & Daughter, report for Josie Quayle",
+  "headline": "Conclusión del informe",
+  "facts": "¿Qué incluyes en el informe?",
+  "factsHelp": "Toca para incluir o quitar. Solo lo comprobado, y piensa a quién puede perjudicar cada frase.",
+  "button": "Entregar el informe",
+  "done": "Entregado",
+  "published": "Tu informe"
+ },
+ "characters": {
+  "maggie": {
+   "name": "Maggie Quill",
+   "role": "Directora de Quill & Daughter",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.9,
+    "voice": 0
+   }
+  },
+  "josie": {
+   "name": "Josie Quayle",
+   "role": "Moza de cuadra, hermana de Danny",
+   "voice": {
+    "rate": 1.04,
+    "pitch": 1.04,
+    "voice": 0
+   }
+  },
+  "norman": {
+   "name": "Norman Bly",
+   "role": "Ayuda de los jinetes en el hipódromo",
+   "voice": {
+    "rate": 0.9,
+    "pitch": 0.88,
+    "voice": 1
+   }
+  },
+  "plumb": {
+   "name": "Mr Plumb",
+   "role": "Encargado de la casa de apuestas",
+   "voice": {
+    "rate": 1.0,
+    "pitch": 0.96,
+    "voice": 1
+   }
+  },
+  "ned": {
+   "name": "Ned Farrow",
+   "role": "Herrador",
+   "voice": {
+    "rate": 0.96,
+    "pitch": 0.84,
+    "voice": 1
+   }
+  },
+  "straker": {
+   "name": "Captain Hugo Straker",
+   "role": "Entrenador de Paper Moon",
+   "voice": {
+    "rate": 0.94,
+    "pitch": 0.9,
+    "voice": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "Quill & Daughter",
+   "kind": "dialogue",
+   "art": "ld-agency",
+   "intro": "Monday, 8.45. There is straw on the stairs. Josie Quayle hasn’t been to bed since Saturday, and she smells of horse in a way that makes Maggie, unexpectedly, smile.",
+   "introEs": "Lunes, 8:45. Hay paja en la escalera. Josie Quayle no se acuesta desde el sábado, y huele a caballo de un modo que, contra todo pronóstico, hace sonreír a Maggie.",
+   "chapter": {
+    "title": "Day 1 · Monday",
+    "text": "Last by eleven lengths.",
+    "textEs": "Última por once cuerpos."
+   },
+   "lines": [
+    {
+     "who": "josie",
+     "fr": "I found him at ten to six, when I went to feed her. He was lying in the straw and she was standing over him. She was shaking."
+    },
+    {
+     "who": "josie",
+     "fr": "They say she kicked him in the head. That mare! She once stood still for an hour because there was a kitten asleep on her foot."
+    },
+    {
+     "who": "josie",
+     "fr": "He’d rung me after the race. He wasn’t upset about losing. He said, «Jo, I don’t know what I’ve just ridden, but it wasn’t Moon.»"
+    },
+    {
+     "who": "josie",
+     "fr": "He said he’d sort it out that night. And they want to have her put down on Thursday."
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "What had Danny begun to suspect?",
+    "options": [
+     "That he had been given a different horse",
+     "That Paper Moon had been ill for weeks",
+     "That his sister had bet against him"
+    ],
+    "answer": "That he had been given a different horse",
+    "hint": "«It wasn’t Moon.»",
+    "explain": "What I’ve just ridden: lo que acabo de montar. Danny no creía haber montado a Paper Moon, sino a otra yegua.",
+    "onFail": "Josie se frota los ojos: «He’d ridden her forty times. He’d know her in the dark.»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s2"
+   }
+  },
+  {
+   "id": "s2",
+   "place": "Straker Stables, Newmarket",
+   "kind": "dialogue",
+   "art": "ld-stable",
+   "intro": "Forty boxes round a clean, wet yard. Paper Moon has her head over the door. She smells your coat, decides that you’re harmless, and goes back to being sad.",
+   "introEs": "Cuarenta cuadras alrededor de un patio limpio y mojado. Paper Moon asoma la cabeza por la puerta. Te huele el abrigo, decide que eres inofensivo y sigue triste.",
+   "lines": [
+    {
+     "who": "josie",
+     "fr": "She’s all brown, see? Not a white hair on her. That’s how you tell her from the others."
+    },
+    {
+     "who": "josie",
+     "fr": "Whoever ran on Saturday looked just like her. I’d been sent to Ely with a lorry that day. I ought to have asked why."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Has anything gone from the box?",
+     "answer": "One of the old shoes. When the farrier changes them, he hangs the four steel ones on that nail. There are only three now.",
+     "clue": "nail"
+    },
+    {
+     "ask": "Don’t they check the horses at the racecourse?",
+     "answer": "They scan a chip in the neck. But the man with the scanner is a friend of the Captain’s. He’s just bought a boat.",
+     "clue": "scanner"
+    },
+    {
+     "ask": "Who can get in at night?",
+     "answer": "Everybody’s got a code for the gate. Danny, me, the Captain. It keeps a record.",
+     "clue": "codes"
+    },
+    {
+     "ask": "What was the weather like on Saturday?",
+     "answer": "It poured. They were soaked to the skin before they’d even started.",
+     "clue": "rain"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "gap",
+    "prompt": "Completa la deducción.",
+    "sentence": "Danny had ridden Paper Moon forty times. He ___ have mistaken another horse for her.",
+    "answer": "can’t",
+    "tr": "Danny había montado a Paper Moon cuarenta veces. No pudo confundirla con otra yegua.",
+    "options": [
+     "can’t",
+     "mustn’t",
+     "needn’t",
+     "shouldn’t to"
+    ],
+    "hint": "Estás seguro de que no ocurrió.",
+    "explain": "Can’t have + participio: deducción negativa sobre el pasado. Mustn’t expresa prohibición, no deducción.",
+    "onFail": "Josie niega con la cabeza, y Paper Moon también: «He can’t have got it wrong.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s3"
+   }
+  },
+  {
+   "id": "s3",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "Two pieces of paper about feet. Maggie, who had expected to be bored, has read them both twice.",
+   "introEs": "Dos papeles sobre pies. Maggie, que esperaba aburrirse, los ha leído dos veces.",
+   "doc": {
+    "type": "Pathologist’s note",
+    "text": "A single blow to the back of the head.\nThe wound has the curve of a horseshoe.\nTraces of steel and rust were found in it.\nTime of death: between ten and eleven on Saturday night."
+   },
+   "doc2": {
+    "type": "N. Farrow, farrier: work done on Friday",
+    "text": "PAPER MOON. Four steel shoes taken off and left in the box, on the nail.\nFour aluminium racing plates put on.\nTo be changed back on Monday."
+   },
+   "highlights": [
+    {
+     "text": "Traces of steel and rust were found in it.",
+     "clue": "steel"
+    },
+    {
+     "text": "Four aluminium racing plates put on.",
+     "clue": "plates"
+    }
+   ],
+   "gate": {
+    "type": "choice",
+    "prompt": "Why can’t Paper Moon have made that wound?",
+    "options": [
+     "She wasn’t wearing steel shoes that night",
+     "She had been moved to another stable",
+     "She had hurt her foot during the race"
+    ],
+    "answer": "She wasn’t wearing steel shoes that night",
+    "hint": "¿De qué metal eran las herraduras del sábado?",
+    "explain": "Desde el viernes llevaba herraduras de aluminio, que no dejan óxido. La herida es de acero: la herradura estaba, pero no en una pata.",
+    "onFail": "Maggie levanta una cuchara y una lata de refresco: «Steel. Aluminium. Which one goes rusty?»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s4"
+   }
+  },
+  {
+   "id": "s4",
+   "place": "Newmarket racecourse",
+   "kind": "task",
+   "art": "ld-weighing-room",
+   "intro": "The jockeys’ changing room is full of small boots. Norman Bly has washed other men’s clothes for thirty years and has opinions about all of them.",
+   "introEs": "El vestuario de los jinetes está lleno de botas pequeñas. Norman Bly lleva treinta años lavando ropa ajena y tiene opinión sobre toda.",
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale qué había en los pantalones blancos de Danny.",
+    "tiles": [
+     "What",
+     "was",
+     "on",
+     "Danny’s",
+     "breeches",
+     "when",
+     "he",
+     "came",
+     "in",
+     "?",
+     "Whose",
+     "were",
+     "did"
+    ],
+    "answer": "What was on Danny’s breeches when he came in?",
+    "reply": {
+     "who": "norman",
+     "fr": "...Mud, naturally. They all had mud. But he’d got brown stuff all down the left leg as well, and it wouldn’t come out. I’ve boiled them three times. That isn’t mud, that’s dye. The sort my wife puts on her hair. He stood there looking at it for ages, and then he asked me for a telephone."
+    },
+    "wrong": [
+     {
+      "match": "Whose was on Danny’s breeches when he came in?",
+      "fr": "Whose? They were his own, as far as I know."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "What como sujeto: sin auxiliar did.",
+    "explain": "What was on…?: what es el sujeto. Y con la lluvia, el tinte de la pata de la yegua acabó en los pantalones de Danny.",
+    "onFail": "Norman dobla una toalla con mucha calma. Repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "dye",
+    "next": "s5"
+   }
+  },
+  {
+   "id": "s5",
+   "place": "Quill & Daughter",
+   "kind": "document",
+   "art": "ld-agency",
+   "intro": "The Captain has written half a page about his grief. The gate at his stables has written five lines about his movements.",
+   "introEs": "El capitán ha escrito media página sobre su dolor. La puerta de sus cuadras ha escrito cinco líneas sobre sus movimientos.",
+   "chapter": {
+    "title": "Day 2 · Tuesday",
+    "text": "A gate with a good memory.",
+    "textEs": "Una puerta con buena memoria."
+   },
+   "doc": {
+    "type": "Captain Hugo Straker, statement to the police",
+    "text": "I left the stables at about six on Saturday to dress for dinner. I dined with friends in Newmarket and went home to bed. I did not return to the stables until I was sent for on Sunday morning. Danny was like a son to me. I blame myself for not having sold that animal years ago."
+   },
+   "doc2": {
+    "type": "Straker Stables, gate record",
+    "text": "SAT 18.05 OUT, code Straker\nSAT 21.40 IN, code D. Quayle\nSAT 22.10 IN, code Straker\nSAT 22.55 OUT, code Straker\nSUN 05.45 IN, code J. Quayle"
+   },
+   "highlights": [
+    {
+     "text": "SAT 22.10 IN, code Straker",
+     "clue": "gate"
+    }
+   ],
+   "gate": {
+    "type": "spot",
+    "prompt": "¿Qué frase del capitán desmiente la puerta?",
+    "answer": "I did not return to the stables until I was sent for on Sunday morning.",
+    "hint": "Busca su código entre las diez y las once.",
+    "explain": "Su código abrió la puerta a las 22.10 y volvió a abrirla a las 22.55. Danny murió entre las diez y las once.",
+    "onFail": "Maggie cuenta con los dedos: «Forty-five minutes. That’s a long time to say goodnight to a horse.»",
+    "tags": [
+     "comprehension"
+    ],
+    "clue": "straker-lies",
+    "next": "s6"
+   }
+  },
+  {
+   "id": "s6",
+   "place": "The betting shop, Regent Street",
+   "kind": "dialogue",
+   "art": "ld-betting-shop",
+   "intro": "You have walked past this door every day for months. Inside, six televisions are showing six races to one man and his sandwich.",
+   "introEs": "Llevas meses pasando por delante de esta puerta. Dentro, seis televisores emiten seis carreras para un hombre y su bocadillo.",
+   "lines": [
+    {
+     "who": "plumb",
+     "fr": "You’re the ones from upstairs! We hear you walking about. She paces, doesn’t she?"
+    },
+    {
+     "who": "plumb",
+     "fr": "Saturday? Don’t talk to me about Saturday. I’ve never paid out so much on a horse nobody had heard of."
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Which horse won?",
+     "answer": "Small Mercy. Ten to one. With the favourite in the race, you’d have had to be mad to back her.",
+     "clue": "mercy"
+    },
+    {
+     "ask": "Who had bet on her?",
+     "answer": "Forty people I’d never seen before. Two thousand each, in used notes. All as polite as undertakers.",
+     "clue": "forty"
+    },
+    {
+     "ask": "How were they paid?",
+     "answer": "By cheque. They insisted. So the money comes in dirty and goes out with my signature on it. I didn’t like that at all.",
+     "clue": "cheque"
+    },
+    {
+     "ask": "Did you keep the slips?",
+     "answer": "Every one. Forty names, and all in the same handwriting. There’s a little bird drawn on the last one, look.",
+     "clue": "slips"
+    }
+   ],
+   "minQuestions": 3,
+   "gate": {
+    "type": "choice",
+    "prompt": "Why did the favourite have to lose?",
+    "options": [
+     "So that dirty cash could come back as winnings",
+     "So that Mr Plumb would lose his job",
+     "So that nobody would want to buy her"
+    ],
+    "answer": "So that dirty cash could come back as winnings",
+    "hint": "¿En qué estado entra el dinero y en cuál sale?",
+    "explain": "Entran ochenta mil libras en billetes usados y salen ochocientas mil en cheques, con explicación: «I won it on a horse». Para eso tenía que ganar Small Mercy.",
+    "onFail": "Plumb pone un billete arrugado en el mostrador y a su lado un cheque: «In. Out. See?»",
+    "tags": [
+     "comprehension"
+    ],
+    "next": "s7"
+   }
+  },
+  {
+   "id": "s7",
+   "place": "Your flat, 10.20 pm",
+   "kind": "task",
+   "art": "ld-night",
+   "intro": "One new message. Somebody is hammering in the background, in no hurry, like a clock.",
+   "introEs": "Un mensaje nuevo. Al fondo alguien martillea sin prisa, como un reloj.",
+   "voicemail": {
+    "who": "ned",
+    "time": "Tuesday, 10.09 pm",
+    "fr": "Ned Farrow here, the farrier. Josie said I ought to ring. There’s a mare in the bottom field at Straker’s that’s the spitting image of Paper Moon. You couldn’t tell them apart, except that this one’s got a white sock on her left foreleg. Now, on Friday the Captain had me put racing plates on her too. I thought it was odd. What does a horse that lives in a field want with racing plates? And today I noticed that her sock had gone a funny colour. Sort of tea.",
+    "label": "Voicemail · 1 new message"
+   },
+   "gate": {
+    "type": "gap",
+    "prompt": "Escucha y completa.",
+    "sentence": "The other mare looks exactly like Paper Moon, apart from one white ___.",
+    "answer": "sock",
+    "tr": "La otra yegua es igual que Paper Moon, salvo por una pata blanca.",
+    "hint": "En inglés, los caballos también llevan calcetines.",
+    "explain": "A white sock: la mancha blanca de la pata. Se la tiñeron de marrón, y el sábado llovió.",
+    "onFail": "Lo pones otra vez: «this one’s got a white sock on her left foreleg».",
+    "tags": [
+     "listening"
+    ],
+    "clue": "twin",
+    "next": "s8"
+   }
+  },
+  {
+   "id": "s8",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Maggie has drawn two identical horses on the blackboard. After some thought, she gives one of them a sock.",
+   "introEs": "Maggie ha dibujado en la pizarra dos caballos idénticos. Tras pensarlo, a uno le pone un calcetín.",
+   "chapter": {
+    "title": "Day 3 · Wednesday",
+    "text": "Two brown mares.",
+    "textEs": "Dos yeguas marrones."
+   },
+   "gate": {
+    "type": "board",
+    "prompt": "Completa el tablero de deducción.",
+    "slots": [
+     {
+      "label": "Which horse ran on Saturday?",
+      "options": [
+       "Paper Moon, after an injury",
+       "Small Mercy, under another name",
+       "The mare from the bottom field"
+      ],
+      "answer": "The mare from the bottom field"
+     },
+     {
+      "label": "How did Danny realise?",
+      "options": [
+       "The rain had washed the dye onto him",
+       "The man with the scanner told him",
+       "He saw the betting slips"
+      ],
+      "answer": "The rain had washed the dye onto him"
+     },
+     {
+      "label": "What killed him?",
+      "options": [
+       "An old steel shoe in somebody’s hand",
+       "A kick from Paper Moon",
+       "A fall during the race"
+      ],
+      "answer": "An old steel shoe in somebody’s hand"
+     },
+     {
+      "label": "Who was with him at half past ten?",
+      "options": [
+       "Norman Bly",
+       "Captain Straker",
+       "Ned Farrow"
+      ],
+      "answer": "Captain Straker"
+     }
+    ],
+    "hint": "Lluvia, tinte, acero y una puerta con memoria.",
+    "explain": "Straker hizo correr a la yegua del prado con la pata teñida para que perdiera la favorita. Danny lo descubrió y fue a comprobarlo a la cuadra. El capitán volvió a las 22.10 y descolgó una herradura del clavo.",
+    "onFail": "Maggie borra el calcetín, lo vuelve a dibujar y te tiende la tiza.",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s8p"
+   }
+  },
+  {
+   "id": "s8p",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "«They’re putting that mare down tomorrow,» says Maggie. «Never mind him for a minute. Get her off first.»",
+   "introEs": "«They’re putting that mare down tomorrow», dice Maggie. «Never mind him for a minute. Get her off first.»",
+   "gate": {
+    "type": "proof",
+    "prompt": "¿Qué pistas lo demuestran?",
+    "claim": "Paper Moon can’t have killed Danny Quayle.",
+    "answer": [
+     "steel",
+     "plates"
+    ],
+    "options": [
+     "steel",
+     "plates",
+     "gate",
+     "dye",
+     "twin",
+     "rain",
+     "slips"
+    ],
+    "hint": "Una pista está en la herida; la otra, en sus patas.",
+    "explain": "La herida tenía acero y óxido, y ella llevaba aluminio desde el viernes. Lo demás señala a Straker o explica el fraude, pero no la libra a ella.",
+    "onFail": "Maggie aparta una ficha: «That’s about him. I asked about the horse.»",
+    "tags": [
+     "deduction"
+    ],
+    "next": "s9"
+   }
+  },
+  {
+   "id": "s9",
+   "place": "Newmarket Heath, 6 am",
+   "kind": "dialogue",
+   "art": "ld-gallops",
+   "intro": "First light on the gallops. Strings of horses go by in the mist, breathing like trains. Captain Straker watches them through binoculars and does not lower them for you.",
+   "introEs": "Amanece en las pistas de galope. Pasan filas de caballos entre la niebla, resoplando como trenes. El capitán Straker los mira con prismáticos y no los baja por vosotros.",
+   "chapter": {
+    "title": "Day 4 · Thursday",
+    "text": "First light.",
+    "textEs": "Con las primeras luces."
+   },
+   "lines": [
+    {
+     "who": "straker",
+     "fr": "Magnificent, aren’t they? They never ask one for an explanation."
+    }
+   ],
+   "gate": {
+    "type": "ask",
+    "prompt": "Pregúntale dónde está la herradura que falta del clavo.",
+    "tiles": [
+     "Where",
+     "is",
+     "the",
+     "shoe",
+     "that",
+     "was",
+     "hanging",
+     "on",
+     "the",
+     "nail",
+     "?",
+     "Whose",
+     "who",
+     "were"
+    ],
+    "answer": "Where is the shoe that was hanging on the nail?",
+    "reply": {
+     "who": "straker",
+     "fr": "...In the pond. It’s rather a deep pond. He was kneeling there with a wet cloth, you see, rubbing her leg to find out whether she’d go white. And she didn’t, of course, because she was the real one. He looked so pleased. I’d have paid him. I’d have paid him anything. But he said it wasn’t the money, it was that I’d made him ride a lie."
+    },
+    "wrong": [
+     {
+      "match": "Whose is the shoe that was hanging on the nail?",
+      "fr": "The mare’s, one imagines. I don’t wear them."
+     }
+    ],
+    "confused": "Sorry? I don’t understand the question.",
+    "hint": "The shoe that…: el relativo es sujeto y no se puede omitir.",
+    "explain": "The shoe that was hanging: that es sujeto de was hanging, así que se queda. Das por hecho que estaba en el clavo y que él sabe dónde acabó.",
+    "onFail": "El capitán ajusta los prismáticos. Le repites la pregunta.",
+    "tags": [
+     "questions"
+    ],
+    "clue": "confession",
+    "next": "s10"
+   }
+  },
+  {
+   "id": "s10",
+   "place": "Quill & Daughter, 9 am",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "The report has to reach the vet before noon. For once, Maggie doesn’t ask for commas.",
+   "introEs": "El informe tiene que llegar al veterinario antes de mediodía. Por una vez, Maggie no pide comas.",
+   "gate": {
+    "type": "order",
+    "prompt": "Ordena la entradilla del informe.",
+    "answer": "The mare who is due to be put down today was wearing aluminium plates on the night Danny Quayle died. The wound that killed him was made with steel. The only person who entered the stables after him was the man who had sent a different horse to run in her place.",
+    "tiles": [
+     "The mare who is due to be put down today",
+     "was wearing aluminium plates on the night Danny Quayle died.",
+     "The wound that killed him was made with steel.",
+     "The only person who entered the stables after him",
+     "was the man who had sent a different horse to run in her place."
+    ],
+    "kicker": "Redacción",
+    "hint": "Primero la yegua, que tiene prisa; luego la herida; al final, el hombre.",
+    "explain": "Was wearing, pasado en curso aquella noche; was made with, pasiva; had sent, anterior a todo lo demás.",
+    "onFail": "Maggie mira el reloj y luego te mira a ti.",
+    "tags": [
+     "word-order"
+    ],
+    "next": "w"
+   }
+  },
+  {
+   "id": "w",
+   "place": "Quill & Daughter",
+   "kind": "task",
+   "art": "ld-agency",
+   "intro": "Josie is on the telephone to the vet, talking without breathing. She points at your page: keep going.",
+   "introEs": "Josie habla por teléfono con el veterinario sin respirar. Te señala la hoja: sigue.",
+   "gate": {
+    "type": "write",
+    "prompt": "Explica a la policía qué hizo Straker el sábado y por qué mató a Danny.",
+    "ideas": [
+     {
+      "es": "quién lo hizo",
+      "any": [
+       "Straker",
+       "Captain"
+      ]
+     },
+     {
+      "es": "qué hizo con las yeguas",
+      "any": [
+       "another",
+       "different",
+       "swap",
+       "dye",
+       "other",
+       "mare"
+      ]
+     },
+     {
+      "es": "cómo murió Danny",
+      "any": [
+       "shoe",
+       "horseshoe",
+       "steel",
+       "hit"
+      ]
+     },
+     {
+      "es": "para qué servía el fraude",
+      "any": [
+       "bet",
+       "money",
+       "cash",
+       "launder",
+       "lose",
+       "Small Mercy"
+      ]
+     }
+    ],
+    "answer": "Straker dyed another mare’s leg and ran her instead of Paper Moon, so that the favourite would lose and dirty money could be bet on Small Mercy. Danny found out, and Straker hit him with a steel shoe.",
+    "hint": "Empieza por lo más importante y une las ideas con un conector de causa o de contraste.",
+    "tags": [
+     "writing"
+    ],
+    "next": "s12"
+   }
+  },
+  {
+   "id": "s12",
+   "place": "Quill & Daughter",
+   "kind": "article",
+   "art": "ld-agency",
+   "intro": "The police, the vet and Josie will read it. Decide what goes in.",
+   "introEs": "Lo leerán la policía, el veterinario y Josie. Decide qué entra.",
+   "headline": {
+    "answer": "The favourite never left her box on Saturday",
+    "tiles": [
+     "The",
+     "favourite",
+     "never",
+     "left",
+     "her",
+     "box",
+     "on",
+     "Saturday"
+    ]
+   },
+   "facts": [
+    {
+     "id": "f1",
+     "fr": "The wound contained steel, and Paper Moon was wearing aluminium plates.",
+     "verified": true,
+     "required": true
+    },
+    {
+     "id": "f2",
+     "fr": "A second mare had had her white sock dyed brown.",
+     "verified": true
+    },
+    {
+     "id": "f3",
+     "fr": "Danny Quayle was kneeling with his back to the door when he was hit.",
+     "verified": true,
+     "sensitive": true
+    },
+    {
+     "id": "f4",
+     "fr": "Mr Plumb knew where the forty bets had come from.",
+     "verified": false
+    },
+    {
+     "id": "f5",
+     "fr": "Captain Straker’s code opened the gate at 22.10 on Saturday.",
+     "verified": true
+    }
+   ],
+   "next": "end"
+  }
+ ],
+ "clues": {
+  "nail": {
+   "fr": "One of the old steel shoes is missing from the nail.",
+   "es": "Falta del clavo una de las herraduras viejas de acero."
+  },
+  "scanner": {
+   "fr": "The man with the scanner is a friend of Straker’s.",
+   "es": "El hombre del escáner es amigo de Straker."
+  },
+  "codes": {
+   "fr": "The stable gate records every code.",
+   "es": "La puerta de las cuadras guarda cada código."
+  },
+  "rain": {
+   "fr": "It poured with rain during the race.",
+   "es": "Durante la carrera llovió a cántaros."
+  },
+  "steel": {
+   "fr": "There was steel and rust in the wound.",
+   "es": "En la herida había acero y óxido."
+  },
+  "plates": {
+   "fr": "Paper Moon was wearing aluminium plates.",
+   "es": "Paper Moon llevaba herraduras de aluminio."
+  },
+  "dye": {
+   "fr": "There was brown dye on Danny’s breeches.",
+   "es": "Danny tenía tinte marrón en los pantalones."
+  },
+  "gate": {
+   "fr": "Straker’s code opened the gate at 22.10.",
+   "es": "El código de Straker abrió la puerta a las 22.10."
+  },
+  "mercy": {
+   "fr": "Small Mercy won at ten to one.",
+   "es": "Small Mercy ganó con apuestas de diez a uno."
+  },
+  "forty": {
+   "fr": "Forty strangers bet two thousand pounds each.",
+   "es": "Cuarenta desconocidos apostaron dos mil libras cada uno."
+  },
+  "cheque": {
+   "fr": "The winners insisted on being paid by cheque.",
+   "es": "Los ganadores exigieron cobrar con cheque."
+  },
+  "slips": {
+   "fr": "All forty slips are in the same handwriting.",
+   "es": "Los cuarenta boletos tienen la misma letra."
+  },
+  "twin": {
+   "fr": "There is another mare, identical but for one white sock.",
+   "es": "Hay otra yegua idéntica, salvo por una pata blanca."
+  },
+  "confession": {
+   "fr": "Straker threw the shoe into the pond.",
+   "es": "Straker tiró la herradura al estanque."
+  },
+  "straker-lies": {
+   "fr": "Straker went back to the stables that night.",
+   "es": "Straker volvió a las cuadras aquella noche."
+  }
+ },
+ "ending": {
+  "base": "El veterinario rompe la orden delante de Josie. Paper Moon no vuelve a correr: vive con la yegua del calcetín blanco en un prado de Grantchester, y nadie las confunde, porque una de las dos muerde. Las ochocientas mil libras quedan bloqueadas. El señor Plumb sube a daros las gracias con una bandeja de té y descubre, por fin, quién camina tanto.",
+  "discreet": "No contaste que Danny estaba de rodillas. Josie te lo pregunta un día, en voz baja, y tú se lo dices. Prefería saberlo por ti.",
+  "indiscreet": "La frase de la puerta sale en todos los periódicos. Josie deja de leerlos y aprende a entrar en la cuadra de espaldas.",
+  "rumour": "El señor Plumb no sube en un mes. Desde abajo, cada vez que Maggie camina, alguien golpea el techo con una escoba.",
+  "ifClue": {
+   "slips": "La policía compara la letra de los boletos con sus archivos. Es la misma que firmó, durante años, los recibos de alquiler de Larkin House."
+  }
+ },
+ "rewards": {
+  "vocab": [
+   [
+    "the favourite",
+    "el favorito"
+   ],
+   [
+    "a mare",
+    "una yegua"
+   ],
+   [
+    "a jockey",
+    "un jinete"
+   ],
+   [
+    "the stables",
+    "las cuadras"
+   ],
+   [
+    "a farrier",
+    "un herrador"
+   ],
+   [
+    "a horseshoe",
+    "una herradura"
+   ],
+   [
+    "steel",
+    "el acero"
+   ],
+   [
+    "rust",
+    "el óxido"
+   ],
+   [
+    "to dye",
+    "teñir"
+   ],
+   [
+    "to bet",
+    "apostar"
+   ],
+   [
+    "an outsider",
+    "un caballo sin opciones"
+   ],
+   [
+    "the winnings",
+    "las ganancias"
+   ],
+   [
+    "to put down",
+    "sacrificar (a un animal)"
+   ],
+   [
+    "a blow",
+    "un golpe"
+   ],
+   [
+    "the spitting image",
+    "la viva imagen"
+   ],
+   [
+    "to pour",
+    "llover a cántaros"
+   ]
+  ]
+ },
+ "glossary": [
+  [
+   "straw",
+   "paja"
+  ],
+  [
+   "lengths",
+   "cuerpos (de caballo)",
+   "length"
+  ],
+  [
+   "ridden",
+   "montado",
+   "ride"
+  ],
+  [
+   "kicked",
+   "coceado, pateado",
+   "kick"
+  ],
+  [
+   "shaking",
+   "temblando",
+   "shake"
+  ],
+  [
+   "lorry",
+   "camión"
+  ],
+  [
+   "soaked",
+   "empapados",
+   "soak"
+  ],
+  [
+   "breeches",
+   "pantalones de montar"
+  ],
+  [
+   "boiled",
+   "hervido",
+   "boil"
+  ],
+  [
+   "plates",
+   "herraduras de carrera",
+   "plate"
+  ],
+  [
+   "undertakers",
+   "empleados de funeraria",
+   "undertaker"
+  ],
+  [
+   "slips",
+   "boletos",
+   "slip"
+  ],
+  [
+   "paces",
+   "da vueltas",
+   "pace"
+  ],
+  [
+   "foreleg",
+   "pata delantera"
+  ],
+  [
+   "odd",
+   "raro"
+  ],
+  [
+   "gallops",
+   "pistas de galope"
+  ],
+  [
+   "pond",
+   "estanque"
+  ],
+  [
+   "kneeling",
+   "de rodillas",
+   "kneel"
+  ],
+  [
+   "grief",
+   "pena"
+  ],
+  [
+   "notes",
+   "billetes",
+   "note"
+  ],
+  [
+   "back",
+   "apostar por"
+  ]
+ ]
+}

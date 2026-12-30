@@ -58,7 +58,7 @@ const PLANO_ART = { 'c1-boulangerie': 'rue-boulangerie', 'c2-traboule': 'traboul
   'pt-c1-azulejo': 'lx-alfama-painel', 'pt-d1-mala': 'lx-eletrico-rua', 'pt-c2-fado': 'lx-fado', 'pt-d2-noiva': 'lx-feira', 'pt-c3-cacilheiro': 'lx-cais', 'pt-d3-quarto23': 'lx-livraria',
   'pt-c4-armazem': 'lx-armazem', 'pt-d4-noivo': 'lx-oriente', 'pt-c5-postal': 'lx-cemiterio', 'pt-d5-testamento': 'lx-palacete',
   'pt-b1-retrato': 'lx-retrato', 'pt-b1-perito': 'lx-oficina-rute', 'pt-b2-camiao': 'lx-doca', 'pt-b2-licitacao': 'lx-salao-leilao', 'pt-c1-folhas': 'lx-lar-quarto', 'pt-c1-ancora': 'lx-fundacao',
-  'en-c1-dog': 'ld-pie-stall', 'en-d1-pizzas': 'ld-card-room', 'en-c2-gloves': 'ld-gym', 'en-d2-boat': 'ld-houseboat', 'en-c3-keys': 'ld-locksmith', 'en-d3-tenant': 'ld-ivy-flat', 'en-b1-nobody': 'ld-canal', 'en-b1-smallprint': 'ld-riverside-flat', 'en-d4-laundrette': 'ld-laundrette', 'en-d5-confession': 'ld-archive', 'en-b2-hightable': 'ld-hall' };
+  'en-c1-dog': 'ld-pie-stall', 'en-d1-pizzas': 'ld-card-room', 'en-c2-gloves': 'ld-gym', 'en-d2-boat': 'ld-houseboat', 'en-c3-keys': 'ld-locksmith', 'en-d3-tenant': 'ld-ivy-flat', 'en-b1-nobody': 'ld-canal', 'en-b1-smallprint': 'ld-riverside-flat', 'en-d4-laundrette': 'ld-laundrette', 'en-d5-confession': 'ld-archive', 'en-b2-hightable': 'ld-hall', 'en-c4-favourite': 'ld-stable' };
 
 const Plano = (() => {
   const M = { open: false, s: 1, x: 0, y: 0, fit: 1, el: null, canvas: null, sel: null, imgs: {} };

@@ -91,7 +91,7 @@
     },
     {
      "who": "imogen",
-     "fr": "He’d taken one mouthful of the fish when he put down his fork. He looked annoyed rather than frightened, as if somebody had made a spelling mistake."
+     "fr": "He was halfway through the fish when he put down his fork. He looked annoyed rather than frightened, as if somebody had made a spelling mistake."
     },
     {
      "who": "imogen",
@@ -130,7 +130,7 @@
    "lines": [
     {
      "who": "dacre",
-     "fr": "Nothing has been touched, apart from the silver. One does not leave silver out overnight."
+     "fr": "Nothing has been touched at his end of the table. The police asked for it to be left exactly as it was."
     },
     {
      "who": "dacre",
@@ -182,7 +182,176 @@
     "tags": [
      "modals"
     ],
+    "next": "s2b"
+   }
+  },
+  {
+   "id": "s2b",
+   "place": "St Audrey’s, Professor Vane’s place",
+   "kind": "document",
+   "art": "ld-hall-v",
+   "intro": "His plate is still there, and so is the chair he pushed back. Mr Dacre looks at the wall while you look at everything else.",
+   "introEs": "Su plato sigue ahí, y también la silla que apartó. El señor Dacre mira la pared mientras vosotros miráis todo lo demás.",
+   "doc": {
+    "type": "Menu card, Saturday",
+    "text": "FEAST IN HONOUR OF MR ANTON REZHNOV\nCelery soup\nTrout with walnut sauce\nLemon pudding\nProf. Vane: trout, PLAIN. No nuts of any kind."
+   },
+   "gate": {
+    "type": "choice",
+    "prompt": "What does the card show?",
+    "options": [
+     "That the College knew exactly what he couldn’t eat",
+     "That he had chosen the walnut sauce himself",
+     "That nobody had been told about his allergy"
+    ],
+    "answer": "That the College knew exactly what he couldn’t eat",
+    "hint": "Lee la última línea.",
+    "explain": "What he couldn’t eat: lo que no podía comer. La tarjeta lo dice en mayúsculas, así que nadie en la casa podía alegar ignorancia.",
+    "onFail": "Dacre carraspea: «I typed it in capitals, sir. One does not use capitals lightly.»",
+    "tags": [
+     "comprehension"
+    ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "plate",
+      "x": 15.1,
+      "y": 75.8,
+      "w": 35.1,
+      "h": 10.4,
+      "word": [
+       "the plate",
+       "el plato"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Half the fish is gone, and there’s brown sauce all over the plate. This can’t have been the plain trout.",
+        "tr": "Falta medio pescado y el plato está lleno de salsa oscura. Esta no puede haber sido la trucha sin salsa.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "gowns",
+      "x": 47.9,
+      "y": 16.0,
+      "w": 48.8,
+      "h": 55.7,
+      "word": [
+       "the gowns",
+       "las togas"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Spares, kept for guests. One would barely cover your knees and the other would sweep the floor. They’re cut to fit.",
+        "tr": "Son de repuesto, para los invitados. Una apenas te taparía las rodillas y la otra barrería el suelo. Se hacen a medida.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "card",
+      "x": 48.5,
+      "y": 83.7,
+      "w": 14.7,
+      "h": 7.2,
+      "word": [
+       "the place card",
+       "la tarjeta con el nombre"
+      ],
+      "acts": [
+       {
+        "v": "Pick up",
+        "es": "Coger",
+        "fr": "Professor E. Vane. There’s a clean rectangle in the dust on the other side, where another card used to stand.",
+        "tr": "Profesor E. Vane. Al otro lado hay un rectángulo limpio de polvo, donde antes había otra tarjeta."
+       }
+      ]
+     },
+     {
+      "id": "sauce",
+      "x": 61.2,
+      "y": 65.2,
+      "w": 20.3,
+      "h": 10.7,
+      "word": [
+       "the sauce boat",
+       "la salsera"
+      ],
+      "acts": [
+       {
+        "v": "Smell",
+        "es": "Oler",
+        "fr": "Butter, pepper and, unmistakably, walnuts.",
+        "tr": "Mantequilla, pimienta y, sin lugar a dudas, nueces."
+       }
+      ]
+     },
+     {
+      "id": "glass",
+      "x": 62.1,
+      "y": 79.5,
+      "w": 31.6,
+      "h": 16.2,
+      "word": [
+       "the wine glass",
+       "la copa de vino"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "He must have knocked it over when he reached for his pocket.",
+        "tr": "Debió de volcarla al echarse la mano al bolsillo."
+       }
+      ]
+     },
+     {
+      "id": "chair",
+      "x": 5.5,
+      "y": 51.7,
+      "w": 26.7,
+      "h": 23.0,
+      "word": [
+       "the chair",
+       "la silla"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It was pushed back in a hurry. Nobody has felt able to put it straight.",
+        "tr": "La apartó con prisa. Nadie se ha atrevido a colocarla bien."
+       }
+      ]
+     },
+     {
+      "id": "portrait",
+      "x": 7.3,
+      "y": 8.8,
+      "w": 27.6,
+      "h": 32.0,
+      "word": [
+       "the portrait",
+       "el retrato"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "A former Bursar, according to the frame. He, too, looks as if he’d rather not be asked.",
+        "tr": "Un antiguo administrador, según el marco. También él parece preferir que no le pregunten."
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -491,8 +660,8 @@
    "place": "St Audrey’s, the Bursary",
    "kind": "dialogue",
    "art": "ld-bursary",
-   "intro": "The fire has gone out. Crewe is putting ten years of accounts into boxes, one year at a time, in no particular hurry.",
-   "introEs": "El fuego se ha apagado. Crewe mete en cajas diez años de cuentas, año por año, sin ninguna prisa.",
+   "intro": "The fire has been fed with something other than logs. Crewe is putting ten years of accounts into boxes, one year at a time, in no particular hurry.",
+   "introEs": "Al fuego le han echado algo más que leña. Crewe mete en cajas diez años de cuentas, año por año, sin ninguna prisa.",
    "lines": [
     {
      "who": "crewe",
@@ -853,6 +1022,15 @@
    "decantador"
   ],
   [
+   "fed",
+   "alimentado",
+   "feed"
+  ],
+  [
+   "logs",
+   "leña, troncos"
+  ],
+  [
    "audit",
    "auditoría"
   ],
@@ -861,8 +1039,8 @@
    "maletero"
   ],
   [
-   "mouthful",
-   "bocado"
+   "halfway through",
+   "a mitad de"
   ],
   [
    "bothered",
