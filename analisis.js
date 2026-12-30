@@ -194,7 +194,7 @@ async function anFill(lang) {
     <div class="an-radar" style="${mesaU(36, 104, .08)}">${anRadar(sc, color, weak)}</div>
     <div class="an-nota" style="${mesaU(298, 352, .2)}">${empty ? 'sin datos<br>aún' : weak ? `flojea:<br>${skN(weak).toLowerCase()}` : 'pocos datos<br>aún'}</div>
     <section class="an-posit an-rep" style="${mesaU(14, 420, .3)};--r:-2deg" aria-label="Qué repasar"><span class="an-pin" aria-hidden="true"></span><h3>Qué repasar</h3>${repHtml}</section>
-    <section class="an-posit an-top" style="${mesaU(228, 422, .32)};--r:2.4deg" aria-label="Lo que dominas"><span class="an-pin" aria-hidden="true"></span><h3>Lo que dominas</h3>${top.length ? `<ul>${top.map(a => `<li><span class="an-t">${esc(a.name)}</span><span class="an-lv2">${a.lv}</span><b style="color:${anCol(a.s.v)}">${anNum(a.s)}</b></li>`).join('')}</ul>` : '<p class="an-vacio">Aún nada por encima de 12.</p>'}</section>
+    <section class="an-posit an-top" style="${mesaU(228, 422, .32)};--r:2.4deg" aria-label="Puntos fuertes"><span class="an-pin" aria-hidden="true"></span><h3>Puntos fuertes</h3>${top.length ? `<ul>${top.map(a => `<li><span class="an-t">${esc(a.name)}</span><span class="an-lv2">${a.lv}</span><b style="color:${anCol(a.s.v)}">${anNum(a.s)}</b></li>`).join('')}</ul>` : '<p class="an-vacio">Aún nada por encima de 12.</p>'}</section>
     <figure class="an-hoja" style="${mesaU(22, 636, .62)};--r:-1.5deg"><span class="an-cinta" aria-hidden="true"></span>${sun.svg}<figcaption>${sun.done} de ${sun.tot} lecciones</figcaption></figure>
     <figure class="an-ticket" style="${mesaU(214, 664, .64)};--r:1.8deg"><figcaption>Últimos 14 días <small>% de acierto</small></figcaption>${days.svg}</figure>
     <svg class="an-hilo" aria-hidden="true"></svg>`;
