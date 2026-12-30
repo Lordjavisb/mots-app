@@ -106,7 +106,7 @@ const EN_BANK = {
     ['When ___ the letter?', 'did you get', ['have you got', 'have you gotten', 'you got'], 'When pide un momento concreto: past simple.'], ['I’ve ___ finished.', 'just', ['yet', 'ever', 'ago'], 'Have just + participio: acabar de.'], ['He left two hours ___.', 'ago', ['before of', 'since', 'for'], 'Ago va detrás de la cantidad de tiempo.']
   ],
   'en-modal': [
-    ['You ___ smoke in here. It’s forbidden.', 'mustn’t', ['don’t have to', 'needn’t', 'may'], 'Mustn’t prohíbe; don’t have to quita la obligación.'], ['You ___ come if you’re tired.', 'don’t have to', ['mustn’t', 'can’t', 'haven’t'], 'Don’t have to: no hace falta.'],
+    ['You ___ smoke in here. It’s forbidden.', 'mustn’t', ['don’t have to', 'needn’t', 'may'], 'Mustn’t prohíbe; don’t have to quita la obligación.'], ['It’s optional. You ___ come.', 'don’t have to', ['mustn’t', 'can’t', 'haven’t'], 'Don’t have to: no hace falta.'],
     ['You ___ see a doctor.', 'should', ['ought', 'should to', 'must to'], 'Consejo: should + infinitivo sin to.'], ['He ___ swim when he was three.', 'could', ['can', 'was able', 'may'], 'Habilidad en el pasado: could.'],
     ['That ___ be Tom. He’s in Spain!', 'can’t', ['mustn’t', 'shouldn’t to', 'may'], 'Deducción negativa: can’t be.'], ['The lights are on. She ___ be home.', 'must', ['can', 'has', 'should to'], 'Deducción casi segura: must be.'],
     ['He ___ have taken the wrong train.', 'might', ['can', 'must to', 'ought'], 'Posibilidad en el pasado: might have + participio.'], ['You ___ have told me!', 'should', ['must to', 'would to', 'can'], 'Reproche: should have + participio.'],

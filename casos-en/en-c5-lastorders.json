@@ -5,8 +5,8 @@
  "district": "the-backs",
  "role": "detective",
  "title": "Last Orders",
- "premise": "The Blind Magpie has been boarded up since 1993. Last week a builder put a hammer through the cellar wall and found a man sitting behind it. He was wearing what was left of a raincoat, and in the pocket was a police warrant card in the name of Detective Sergeant Thomas Larkin, who vanished on 4 November 1993. He is to be buried on Friday with full honours. The difficulty is that, on Sunday, he rang you up.",
- "premiseEs": "The Blind Magpie lleva tapiado desde 1993. La semana pasada un albañil atravesó de un martillazo la pared del sótano y encontró a un hombre sentado detrás. Llevaba lo que quedaba de una gabardina, y en el bolsillo había una placa de policía a nombre del sargento Thomas Larkin, desaparecido el 4 de noviembre de 1993. Lo entierran el viernes con todos los honores. El problema es que el domingo te llamó por teléfono.",
+ "premise": "The Blind Magpie has been boarded up since 1993. Last week a builder put a hammer through the cellar wall and found a man sitting behind it. He was wearing what was left of a raincoat, and in the pocket was a police warrant card in the name of Detective Sergeant Thomas Larkin, who vanished on 4 November 1993. He is to be buried on Friday with full honours. The difficulty is that, eight days ago, he rang you up.",
+ "premiseEs": "The Blind Magpie lleva tapiado desde 1993. La semana pasada un albañil atravesó de un martillazo la pared del sótano y encontró a un hombre sentado detrás. Llevaba lo que quedaba de una gabardina, y en el bolsillo había una placa de policía a nombre del sargento Thomas Larkin, desaparecido el 4 de noviembre de 1993. Lo entierran el viernes con todos los honores. El problema es que hace ocho días te llamó por teléfono.",
  "grammarTags": [
   "inversion",
   "deduction",
@@ -95,7 +95,7 @@
     },
     {
      "who": "maggie",
-     "fr": "Now they’ve found him behind a wall, dead for thirty years. And on Sunday he gave us his views on gloves."
+     "fr": "Now they’ve found him behind a wall, dead for thirty years. And a week ago he gave us his views on gloves."
     },
     {
      "who": "maggie",
@@ -104,7 +104,7 @@
    ],
    "gate": {
     "type": "choice",
-    "prompt": "If Sunday’s caller really was Tom, what follows?",
+    "prompt": "If the caller really was Tom, what follows?",
     "options": [
      "The man behind the wall must be somebody else",
      "The pathologist must have been bribed",
