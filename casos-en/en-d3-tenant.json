@@ -118,9 +118,9 @@
    "id": "s2",
    "place": "Larkin House, flat 12",
    "kind": "dialogue",
-   "art": "ld-ivy-flat",
-   "intro": "Forty flats, thirty-nine empty. In Ivy’s kitchen the clock is still working. The window has been open since Sunday.",
-   "introEs": "Cuarenta pisos, treinta y nueve vacíos. En la cocina de Ivy el reloj sigue andando. La ventana lleva abierta desde el domingo.",
+   "art": "ld-ivy-flat-v",
+   "intro": "Forty flats, thirty-nine empty. In Ivy’s kitchen everything is in its place, except the newspaper on the table.",
+   "introEs": "Cuarenta pisos, treinta y nueve vacíos. En la cocina de Ivy todo está en su sitio, menos el periódico que hay en la mesa.",
    "lines": [
     {
      "who": "amara",
@@ -173,6 +173,146 @@
      "deduction"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "paper",
+      "x": 54.3,
+      "y": 58.2,
+      "w": 30.8,
+      "h": 11.8,
+      "word": [
+       "the newspaper",
+       "el periódico"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s black on one side and it has been folded very tightly. No bird did that.",
+        "tr": "Está negro por un lado y lo han doblado con mucha fuerza. Eso no lo hizo un pájaro.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "alarm",
+      "x": 56.0,
+      "y": 12.3,
+      "w": 9.3,
+      "h": 8.1,
+      "word": [
+       "the alarm",
+       "la alarma"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "The cover comes off easily. It has been opened before.",
+        "tr": "La tapa sale con facilidad. Ya la habían abierto antes.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "boiler",
+      "x": 12.2,
+      "y": 11.6,
+      "w": 18.3,
+      "h": 21.6,
+      "word": [
+       "the boiler",
+       "la caldera"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It was checked on Friday. It’s been switched off since Sunday.",
+        "tr": "La revisaron el viernes. Lleva apagada desde el domingo."
+       }
+      ]
+     },
+     {
+      "id": "pipe",
+      "x": 14.8,
+      "y": 6.0,
+      "w": 9.0,
+      "h": 6.1,
+      "word": [
+       "the pipe",
+       "el tubo"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The gas should go out through here. If the pipe is blocked, it stays in the room.",
+        "tr": "El gas debería salir por aquí. Si el tubo está atascado, se queda en la habitación."
+       }
+      ]
+     },
+     {
+      "id": "tin",
+      "x": 37.4,
+      "y": 54.3,
+      "w": 10.7,
+      "h": 5.6,
+      "word": [
+       "the biscuit tin",
+       "la lata de galletas"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "There aren’t any biscuits. It’s full of buttons, like every biscuit tin in England.",
+        "tr": "No hay galletas. Está llena de botones, como todas las latas de galletas de Inglaterra."
+       }
+      ]
+     },
+     {
+      "id": "armchair",
+      "x": 3.5,
+      "y": 50.1,
+      "w": 41.2,
+      "h": 42.4,
+      "word": [
+       "the armchair",
+       "el sillón"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "She was found here. Her blanket is still there, as if she’d just got up.",
+        "tr": "La encontraron aquí. Su manta sigue ahí, como si acabara de levantarse."
+       }
+      ]
+     },
+     {
+      "id": "window",
+      "x": 72.5,
+      "y": 6.0,
+      "w": 27.5,
+      "h": 45.5,
+      "word": [
+       "the window",
+       "la ventana"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "If it had been open that night, she might still be alive.",
+        "tr": "Si hubiera estado abierta aquella noche, quizá seguiría viva."
+       }
+      ]
+     }
+    ]
    }
   },
   {

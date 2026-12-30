@@ -481,7 +481,7 @@
    "id": "s9",
    "place": "The archive, the gallery",
    "kind": "dialogue",
-   "art": "ld-archive",
+   "art": "ld-archive-v",
    "intro": "The lamps go off one by one. Lisle is wearing his coat and, over his arm, his gloves. There is one missing.",
    "introEs": "Las lámparas se apagan una a una. Lisle lleva puesto el abrigo y los guantes sobre el brazo. Falta uno.",
    "lines": [
@@ -535,6 +535,146 @@
     ],
     "clue": "confession",
     "next": "s10"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "thread",
+      "x": 15.1,
+      "y": 53.8,
+      "w": 6.7,
+      "h": 14.1,
+      "word": [
+       "the thread",
+       "el hilo"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "There’s a second strand, just where Beverley found the first. Nobody has thought to look for it.",
+        "tr": "Hay una segunda hebra, justo donde Beverley encontró la primera. A nadie se le ha ocurrido buscarla.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "glove",
+      "x": 25.5,
+      "y": 80.7,
+      "w": 23.8,
+      "h": 13.0,
+      "word": [
+       "the cotton glove",
+       "el guante de algodón"
+      ],
+      "acts": [
+       {
+        "v": "Smell",
+        "es": "Oler",
+        "fr": "Almonds. One seam has come undone, and this is the glove he’s been missing.",
+        "tr": "Almendras. Tiene una costura abierta, y es el guante que le falta.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "register",
+      "x": 4.4,
+      "y": 68.6,
+      "w": 43.8,
+      "h": 18.1,
+      "word": [
+       "the register",
+       "el libro de registro"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "Dr Owen signed in on Monday. The column in which she ought to have signed out is blank.",
+        "tr": "La doctora Owen firmó la entrada el lunes. La columna en la que debería haber firmado la salida está en blanco."
+       }
+      ]
+     },
+     {
+      "id": "sheets",
+      "x": 50.2,
+      "y": 73.3,
+      "w": 29.0,
+      "h": 13.0,
+      "word": [
+       "the blank sheets",
+       "las hojas en blanco"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "Old stock, of the sort on which one might type a very convincing copy.",
+        "tr": "Papel antiguo, del que serviría para mecanografiar una copia muy convincente."
+       }
+      ]
+     },
+     {
+      "id": "lamp",
+      "x": 40.6,
+      "y": 51.9,
+      "w": 19.7,
+      "h": 21.1,
+      "word": [
+       "the green lamp",
+       "la lámpara verde"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The last one still lit. Lisle keeps glancing at it, or at what lies beneath it.",
+        "tr": "La última que queda encendida. Lisle no deja de mirarla, a ella o a lo que hay debajo."
+       }
+      ]
+     },
+     {
+      "id": "ladder",
+      "x": 61.2,
+      "y": 27.1,
+      "w": 23.8,
+      "h": 40.1,
+      "word": [
+       "the ladder",
+       "la escalera de mano"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It stands by the shelves, well away from the railing. Nobody reaching for a box would have been over there.",
+        "tr": "Está junto a las estanterías, lejos de la barandilla. Quien quisiera alcanzar una caja no habría estado allí."
+       }
+      ]
+     },
+     {
+      "id": "telephone",
+      "x": 83.9,
+      "y": 28.8,
+      "w": 13.1,
+      "h": 19.9,
+      "word": [
+       "the telephone",
+       "el teléfono"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "The card beside it still gives the archive’s number as 071. Nobody here notices what has gone out of date.",
+        "tr": "La tarjeta de al lado aún da el número del archivo con el prefijo 071. Aquí nadie repara en lo que ha caducado."
+       }
+      ]
+     }
+    ]
    }
   },
   {

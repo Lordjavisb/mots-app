@@ -107,8 +107,8 @@
    "id": "s2",
    "place": "Dolly’s shop",
    "kind": "document",
-   "art": "ld-pawnshop",
-   "intro": "Relojes, guitarras y dentaduras de oro en el escaparate. En la pared, con marco dorado, la ficha de la perra.",
+   "art": "ld-pawnshop-v",
+   "intro": "Relojes, guitarras y anillos por todas partes. Dolly cuelga en la pared lo que más quiere, y no es una foto de familia.",
    "doc": {
     "type": "Racing card",
     "text": "DUCHESS\nGreyhound, female, four years old.\nColour: grey. Eyes: brown.\nOne white foot (front, left).\nFavourite food: pies."
@@ -140,6 +140,146 @@
      "description"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "frame",
+      "x": 4.4,
+      "y": 24.6,
+      "w": 16.0,
+      "h": 19.7,
+      "word": [
+       "the frame",
+       "el marco"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "It’s Duchess’s racing card! It’s got her name, her age and her colour.",
+        "tr": "¡Es la ficha de carreras de Duchess! Pone su nombre, su edad y su color.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "collar",
+      "x": 59.2,
+      "y": 87.2,
+      "w": 13.6,
+      "h": 7.4,
+      "word": [
+       "the collar",
+       "el collar"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s a red dog collar. There’s no dog in it.",
+        "tr": "Es un collar de perro rojo. No hay ningún perro dentro.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "bed",
+      "x": 34.0,
+      "y": 74.2,
+      "w": 31.6,
+      "h": 16.7,
+      "word": [
+       "the dog bed",
+       "la cama de la perra"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "It’s big, it’s soft and it’s warm.",
+        "tr": "Es grande, es blanda y está caliente."
+       }
+      ]
+     },
+     {
+      "id": "clock",
+      "x": 16.3,
+      "y": 7.9,
+      "w": 18.9,
+      "h": 16.7,
+      "word": [
+       "the clock",
+       "el reloj"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s ten past ten.",
+        "tr": "Son las diez y diez."
+       }
+      ]
+     },
+     {
+      "id": "guitar",
+      "x": 22.1,
+      "y": 40.1,
+      "w": 19.7,
+      "h": 39.7,
+      "word": [
+       "the guitar",
+       "la guitarra"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s an old guitar. It’s fifty pounds.",
+        "tr": "Es una guitarra vieja. Cuesta cincuenta libras."
+       }
+      ]
+     },
+     {
+      "id": "rings",
+      "x": 37.4,
+      "y": 40.4,
+      "w": 35.7,
+      "h": 13.5,
+      "word": [
+       "the rings",
+       "los anillos"
+      ],
+      "acts": [
+       {
+        "v": "Count",
+        "es": "Contar",
+        "fr": "There are a lot of gold rings here, and Dolly’s got six more.",
+        "tr": "Aquí hay muchos anillos de oro, y Dolly tiene seis más."
+       }
+      ]
+     },
+     {
+      "id": "till",
+      "x": 65.6,
+      "y": 37.8,
+      "w": 30.5,
+      "h": 19.0,
+      "word": [
+       "the till",
+       "la caja registradora"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The till is open, but there’s no money in it.",
+        "tr": "La caja está abierta, pero no hay dinero."
+       }
+      ]
+     }
+    ]
    }
   },
   {

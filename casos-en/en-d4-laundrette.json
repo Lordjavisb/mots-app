@@ -128,9 +128,9 @@
    "id": "s2",
    "place": "Bubbles, Old Compton Street",
    "kind": "dialogue",
-   "art": "ld-laundrette",
-   "intro": "Ten machines in two rows, all of them spotless. The floor is dry. It’s the only laundrette in London that doesn’t smell of soap.",
-   "introEs": "Diez lavadoras en dos filas, todas impecables. El suelo está seco. Es la única lavandería de Londres que no huele a jabón.",
+   "art": "ld-laundrette-v",
+   "intro": "Ten machines, all of them spotless. The floor is dry. It’s the only laundrette in London that doesn’t smell of soap.",
+   "introEs": "Diez lavadoras, todas impecables. El suelo está seco. Es la única lavandería de Londres que no huele a jabón.",
    "lines": [
     {
      "who": "terry",
@@ -183,6 +183,146 @@
      "conditional"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "machine",
+      "x": 27.6,
+      "y": 54.5,
+      "w": 21.8,
+      "h": 17.6,
+      "word": [
+       "machine number seven",
+       "la lavadora número siete"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The door has been left open. The drum is so clean that it might never have been used.",
+        "tr": "Han dejado la puerta abierta. El tambor está tan limpio que parece sin estrenar.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "sign",
+      "x": 31.9,
+      "y": 14.1,
+      "w": 14.8,
+      "h": 14.4,
+      "word": [
+       "the sign",
+       "el cartel"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "«Out of order», in Gloria’s handwriting. It’s hanging over number eight.",
+        "tr": "«Out of order», de puño y letra de Gloria. Está colgado encima de la número ocho.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "fusebox",
+      "x": 60.1,
+      "y": 26.2,
+      "w": 12.2,
+      "h": 10.4,
+      "word": [
+       "the fuse box",
+       "el cuadro eléctrico"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The paint is years old, but there are fresh scratches round the screws.",
+        "tr": "La pintura tiene años, pero hay arañazos recientes alrededor de los tornillos."
+       }
+      ]
+     },
+     {
+      "id": "meter",
+      "x": 43.2,
+      "y": 41.3,
+      "w": 9.9,
+      "h": 10.2,
+      "word": [
+       "the water meter",
+       "el contador del agua"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s barely moving. You’d expect ten machines to keep it busier.",
+        "tr": "Apenas se mueve. De diez lavadoras cabría esperar más actividad."
+       }
+      ]
+     },
+     {
+      "id": "chalk",
+      "x": 54.0,
+      "y": 37.6,
+      "w": 13.6,
+      "h": 13.9,
+      "word": [
+       "the chalk marks",
+       "las marcas de tiza"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Rows of figures, too faint to make out in this light. Terry offers to take a photograph.",
+        "tr": "Filas de cifras, demasiado borrosas para leerlas con esta luz. Terry se ofrece a hacer una foto."
+       }
+      ]
+     },
+     {
+      "id": "switch",
+      "x": 67.3,
+      "y": 41.5,
+      "w": 6.7,
+      "h": 6.7,
+      "word": [
+       "the light switch",
+       "el interruptor"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "It only works the lights in here. The one for the back room must be inside.",
+        "tr": "Solo enciende las luces de aquí. El de la trastienda debe de estar dentro."
+       }
+      ]
+     },
+     {
+      "id": "bag",
+      "x": 55.7,
+      "y": 64.7,
+      "w": 16.0,
+      "h": 9.0,
+      "word": [
+       "the sports bag",
+       "la bolsa de deporte"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "Empty. For a sports bag, it has seen remarkably little sport.",
+        "tr": "Vacía. Para ser una bolsa de deporte, ha visto muy poco deporte."
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -274,8 +414,8 @@
    "place": "Quill & Daughter",
    "kind": "document",
    "art": "ld-agency",
-   "intro": "The water company doesn’t employ anyone called Speight. It hasn’t sent anyone to Old Compton Street since 2016: the meters there are read by satellite. Terry has sent a photograph of the wall in the back room.",
-   "introEs": "En la compañía del agua no trabaja ningún Speight. No mandan a nadie a Old Compton Street desde 2016: esos contadores se leen por satélite. Terry ha mandado una foto de la pared de la trastienda.",
+   "intro": "The water company doesn’t employ anyone called Speight. It hasn’t sent anyone to Old Compton Street since 2016: the meters there are read by satellite. Terry has sent a photograph of the wall beside the meter.",
+   "introEs": "En la compañía del agua no trabaja ningún Speight. No mandan a nadie a Old Compton Street desde 2016: esos contadores se leen por satélite. Terry ha mandado una foto de la pared del contador.",
    "chapter": {
     "title": "Day 2 · Saturday",
     "text": "Numbers don’t blink.",

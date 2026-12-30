@@ -293,8 +293,8 @@
    "id": "s6",
    "place": "Flat 9",
    "kind": "document",
-   "art": "ld-card-room",
-   "intro": "Junto a la puerta hay unas normas escritas con rotulador. Debajo de una taza, un posavasos viejo: The Blind Magpie.",
+   "art": "ld-card-room-v",
+   "intro": "En la pared hay unas normas escritas a mano. La mesa cojea, y alguien lo ha arreglado con lo primero que encontró.",
    "doc": {
     "type": "House rules",
     "text": "1. No phones.\n2. No sons.\n3. The winner can’t keep the money.\n4. Every pound goes to the Camden food bank."
@@ -321,6 +321,146 @@
      "can"
     ],
     "next": "s7"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "rules",
+      "x": 29.3,
+      "y": 13.7,
+      "w": 11.0,
+      "h": 14.1,
+      "word": [
+       "the house rules",
+       "las normas de la casa"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "There are four rules, and Beatrice is very serious about them.",
+        "tr": "Hay cuatro normas, y Beatrice se las toma muy en serio.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "mat",
+      "x": 36.0,
+      "y": 89.7,
+      "w": 11.9,
+      "h": 6.3,
+      "word": [
+       "the beer mat",
+       "el posavasos"
+      ],
+      "acts": [
+       {
+        "v": "Pick up",
+        "es": "Coger",
+        "fr": "It’s from a pub: «The Blind Magpie». It’s old and dirty.",
+        "tr": "Es de un pub: «The Blind Magpie». Está viejo y sucio.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "cards",
+      "x": 18.0,
+      "y": 48.2,
+      "w": 48.8,
+      "h": 8.3,
+      "word": [
+       "the cards",
+       "las cartas"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Sheila is winning. She’s got a king and a queen.",
+        "tr": "Sheila va ganando. Tiene un rey y una reina."
+       }
+      ]
+     },
+     {
+      "id": "chips",
+      "x": 30.5,
+      "y": 44.1,
+      "w": 18.3,
+      "h": 4.4,
+      "word": [
+       "the poker chips",
+       "las fichas de póquer"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "One chip is one pound. They make a lot of noise!",
+        "tr": "Una ficha es una libra. ¡Hacen mucho ruido!"
+       }
+      ]
+     },
+     {
+      "id": "teapot",
+      "x": 57.5,
+      "y": 42.9,
+      "w": 13.3,
+      "h": 8.3,
+      "word": [
+       "the teapot",
+       "la tetera"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "It’s hot. They’re drinking tea, not beer.",
+        "tr": "Está caliente. Beben té, no cerveza."
+       }
+      ]
+     },
+     {
+      "id": "boxes",
+      "x": 81.3,
+      "y": 58.0,
+      "w": 18.7,
+      "h": 15.5,
+      "word": [
+       "the pizza boxes",
+       "las cajas de pizza"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "These boxes are empty. The ladies are always hungry on Fridays.",
+        "tr": "Estas cajas están vacías. Los viernes las señoras siempre tienen hambre."
+       }
+      ]
+     },
+     {
+      "id": "curtains",
+      "x": 42.7,
+      "y": 0.0,
+      "w": 50.5,
+      "h": 42.9,
+      "word": [
+       "the curtains",
+       "las cortinas"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "They always close the curtains. The neighbours can’t see them.",
+        "tr": "Siempre cierran las cortinas. Los vecinos no pueden verlas."
+       }
+      ]
+     }
+    ]
    }
   },
   {

@@ -286,8 +286,8 @@
    "id": "s6",
    "place": "Boyle’s Gym",
    "kind": "dialogue",
-   "art": "ld-gym",
-   "intro": "Mo está solo, vendando un saco. Al veros, saca de debajo del banco una bolsa con dos guantes rojos.",
+   "art": "ld-gym-v",
+   "intro": "Mo está solo en el vestuario. Al veros, deja dos guantes rojos sobre el banco y se aparta sin decir nada.",
    "lines": [
     {
      "who": "mo",
@@ -326,6 +326,146 @@
     ],
     "clue": "plaster",
     "next": "s7"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "gloves",
+      "x": 25.8,
+      "y": 58.2,
+      "w": 23.2,
+      "h": 10.7,
+      "word": [
+       "the gloves",
+       "los guantes"
+      ],
+      "acts": [
+       {
+        "v": "Pick up",
+        "es": "Coger",
+        "fr": "They’re red and old, but they aren’t light. Something is wrong.",
+        "tr": "Son rojos y viejos, pero no son ligeros. Algo no va bien.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "bag",
+      "x": 33.1,
+      "y": 72.4,
+      "w": 25.5,
+      "h": 20.2,
+      "word": [
+       "the paper bag",
+       "la bolsa de papel"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "There’s white powder in it. Somebody was in a hurry and dropped some on the floor.",
+        "tr": "Hay un polvo blanco. Alguien tenía prisa y tiró un poco al suelo.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "tape",
+      "x": 67.6,
+      "y": 62.6,
+      "w": 12.2,
+      "h": 6.7,
+      "word": [
+       "the tape",
+       "el vendaje"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Mo was cutting this tape on Saturday night.",
+        "tr": "Mo estaba cortando este vendaje el sábado por la noche."
+       }
+      ]
+     },
+     {
+      "id": "towel",
+      "x": 54.3,
+      "y": 27.4,
+      "w": 15.7,
+      "h": 35.3,
+      "word": [
+       "the towel",
+       "la toalla"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "It’s still wet.",
+        "tr": "Todavía está mojada."
+       }
+      ]
+     },
+     {
+      "id": "locker",
+      "x": 0.0,
+      "y": 19.9,
+      "w": 20.9,
+      "h": 67.7,
+      "word": [
+       "the locker",
+       "la taquilla"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "It’s Kit’s locker. There’s a photo of his dad with the same gloves.",
+        "tr": "Es la taquilla de Kit. Hay una foto de su padre con los mismos guantes."
+       }
+      ]
+     },
+     {
+      "id": "clock",
+      "x": 40.0,
+      "y": 6.5,
+      "w": 20.3,
+      "h": 16.5,
+      "word": [
+       "the clock",
+       "el reloj"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It shook when the last train went over the roof.",
+        "tr": "Tembló cuando el último tren pasó por encima del techo."
+       }
+      ]
+     },
+     {
+      "id": "bucket",
+      "x": 70.8,
+      "y": 76.3,
+      "w": 18.9,
+      "h": 16.9,
+      "word": [
+       "the bucket",
+       "el cubo"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It was full of ice on Saturday. Now it’s only water.",
+        "tr": "El sábado estaba lleno de hielo. Ahora solo hay agua."
+       }
+      ]
+     }
+    ]
    }
   },
   {

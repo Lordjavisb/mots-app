@@ -292,8 +292,8 @@
    "id": "s6",
    "place": "On the boat",
    "kind": "document",
-   "art": "ld-houseboat",
-   "intro": "Debajo de la litera queda una caja olvidada: doce botellas con etiqueta dorada.",
+   "art": "ld-houseboat-v",
+   "intro": "Darren mira hacia la litera y aparta la vista enseguida. Algo se han dejado a bordo.",
    "doc": {
     "type": "Label",
     "text": "CHÂTEAU VALMONT\nReal French Champagne\nServe very cold\nBottled in Barking, East London"
@@ -320,6 +320,146 @@
      "comprehension"
     ],
     "next": "s7"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "crate",
+      "x": 78.9,
+      "y": 77.5,
+      "w": 21.1,
+      "h": 19.9,
+      "word": [
+       "the wooden box",
+       "la caja de madera"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "It’s full of bottles with gold labels. Walter has never seen them before.",
+        "tr": "Está llena de botellas con etiqueta dorada. Walter no las ha visto nunca.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "pills",
+      "x": 48.8,
+      "y": 70.0,
+      "w": 10.2,
+      "h": 6.0,
+      "word": [
+       "the pill box",
+       "el pastillero"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "Sleeping pills. The name on the box is Darren’s mum’s.",
+        "tr": "Pastillas para dormir. El nombre de la caja es el de la madre de Darren.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "logbook",
+      "x": 11.6,
+      "y": 67.3,
+      "w": 35.7,
+      "h": 11.1,
+      "word": [
+       "the logbook",
+       "el diario de a bordo"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "Walter has already written about today: «Visitors. I haven’t drunk the tea.»",
+        "tr": "Walter ya ha escrito sobre hoy: «Visitas. No me he bebido el té.»"
+       }
+      ]
+     },
+     {
+      "id": "teapot",
+      "x": 19.7,
+      "y": 56.6,
+      "w": 18.0,
+      "h": 10.7,
+      "word": [
+       "the teapot",
+       "la tetera"
+      ],
+      "acts": [
+       {
+        "v": "Smell",
+        "es": "Oler",
+        "fr": "It smells strange. Nobody has touched it tonight.",
+        "tr": "Huele raro. Esta noche no la ha tocado nadie."
+       }
+      ]
+     },
+     {
+      "id": "cups",
+      "x": 37.1,
+      "y": 60.3,
+      "w": 18.3,
+      "h": 9.0,
+      "word": [
+       "the cups",
+       "las tazas"
+      ],
+      "acts": [
+       {
+        "v": "Count",
+        "es": "Contar",
+        "fr": "There are two cups: one for Walter and one for Darren. Darren has never finished his.",
+        "tr": "Hay dos tazas: una para Walter y otra para Darren. Darren nunca se ha terminado la suya."
+       }
+      ]
+     },
+     {
+      "id": "cap",
+      "x": 3.8,
+      "y": 12.8,
+      "w": 16.8,
+      "h": 27.6,
+      "word": [
+       "the cap",
+       "la gorra"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Walter has got two captain’s caps. This one is for Sundays.",
+        "tr": "Walter tiene dos gorras de capitán. Esta es la de los domingos."
+       }
+      ]
+     },
+     {
+      "id": "bunk",
+      "x": 71.1,
+      "y": 50.8,
+      "w": 28.9,
+      "h": 26.2,
+      "word": [
+       "the bunk",
+       "la litera"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Walter slept here for eleven hours, and the boat moved without him.",
+        "tr": "Walter durmió aquí once horas, y la barcaza se movió sin él."
+       }
+      ]
+     }
+    ]
    }
   },
   {

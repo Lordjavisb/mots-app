@@ -118,7 +118,7 @@
    "id": "s2",
    "place": "The caravan",
    "kind": "dialogue",
-   "art": "ld-caravan",
+   "art": "ld-caravan-v",
    "intro": "Inside, everything is clean and in its place: a cup, a blanket, a children’s dictionary.",
    "introEs": "Dentro todo está limpio y en su sitio: una taza, una manta, un diccionario infantil.",
    "lines": [
@@ -169,6 +169,146 @@
      "relatives"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "shirt",
+      "x": 6.7,
+      "y": 8.1,
+      "w": 29.6,
+      "h": 44.8,
+      "word": [
+       "the shirt",
+       "la camisa"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s been ironed very carefully, by somebody who had somewhere to go.",
+        "tr": "La ha planchado con mucho cuidado alguien que tenía que ir a algún sitio.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "notebook",
+      "x": 62.4,
+      "y": 66.8,
+      "w": 23.2,
+      "h": 9.3,
+      "word": [
+       "the exercise book",
+       "el cuaderno"
+      ],
+      "acts": [
+       {
+        "v": "Read",
+        "es": "Leer",
+        "fr": "The same sentence fills three pages: «My name is Desmond Fry.» The last one is almost perfect.",
+        "tr": "La misma frase llena tres páginas: «My name is Desmond Fry.» La última es casi perfecta.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "dictionary",
+      "x": 63.0,
+      "y": 59.1,
+      "w": 18.6,
+      "h": 7.9,
+      "word": [
+       "the dictionary",
+       "el diccionario"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "It’s a children’s dictionary. He’d underlined the word «owner».",
+        "tr": "Es un diccionario infantil. Había subrayado la palabra «owner»."
+       }
+      ]
+     },
+     {
+      "id": "cup",
+      "x": 50.2,
+      "y": 63.1,
+      "w": 10.2,
+      "h": 7.0,
+      "word": [
+       "the cup",
+       "la taza"
+      ],
+      "acts": [
+       {
+        "v": "Smell",
+        "es": "Oler",
+        "fr": "Cold tea. There isn’t a single bottle in the whole caravan.",
+        "tr": "Té frío. No hay ni una botella en toda la caravana."
+       }
+      ]
+     },
+     {
+      "id": "blanket",
+      "x": 10.2,
+      "y": 68.2,
+      "w": 29.0,
+      "h": 16.0,
+      "word": [
+       "the blanket",
+       "la manta"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "A man who folds his blanket like this is planning to come back.",
+        "tr": "Un hombre que dobla así la manta piensa volver."
+       }
+      ]
+     },
+     {
+      "id": "window",
+      "x": 50.5,
+      "y": 23.9,
+      "w": 41.2,
+      "h": 24.8,
+      "word": [
+       "the window",
+       "la ventana"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The canal is just outside. He could have parked anywhere else, but nobody would let him.",
+        "tr": "El canal está justo al lado. Podría haber aparcado en otro sitio, pero nadie se lo permitía."
+       }
+      ]
+     },
+     {
+      "id": "candle",
+      "x": 77.8,
+      "y": 44.3,
+      "w": 10.2,
+      "h": 9.5,
+      "word": [
+       "the candle",
+       "la vela"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "There’s no electricity here. He was learning to read by candlelight.",
+        "tr": "Aquí no hay electricidad. Estaba aprendiendo a leer a la luz de una vela."
+       }
+      ]
+     }
+    ]
    }
   },
   {

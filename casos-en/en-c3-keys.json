@@ -118,7 +118,7 @@
    "id": "s2",
    "place": "Abbott & Coyle, locksmiths",
    "kind": "dialogue",
-   "art": "ld-locksmith",
+   "art": "ld-locksmith-v",
    "intro": "The shop smells of oil and metal. Thousands of keys hang on the walls. Nora Abbott stands at the top of the cellar stairs and won’t go down.",
    "introEs": "La tienda huele a aceite y a metal. De las paredes cuelgan miles de llaves. Nora Abbott se queda en lo alto de la escalera del sótano y no quiere bajar.",
    "lines": [
@@ -177,6 +177,146 @@
      "past-perfect"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "glasses",
+      "x": 34.2,
+      "y": 84.6,
+      "w": 17.4,
+      "h": 8.1,
+      "word": [
+       "the broken glasses",
+       "las gafas rotas"
+      ],
+      "acts": [
+       {
+        "v": "Pick up",
+        "es": "Coger",
+        "fr": "One of the lenses has come out. They must have been on the floor since that night.",
+        "tr": "Se ha salido uno de los cristales. Deben de llevar en el suelo desde aquella noche.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "cellar",
+      "x": 70.2,
+      "y": 20.4,
+      "w": 27.9,
+      "h": 62.4,
+      "word": [
+       "the cellar door",
+       "la puerta del sótano"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The steps go down into the dark. You can’t see the bottom from here.",
+        "tr": "Los escalones bajan a la oscuridad. Desde aquí no se ve el fondo.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "bulb",
+      "x": 37.1,
+      "y": 11.1,
+      "w": 7.8,
+      "h": 11.8,
+      "word": [
+       "the light bulb",
+       "la bombilla"
+      ],
+      "acts": [
+       {
+        "v": "Turn on",
+        "es": "Encender",
+        "fr": "Nothing happens. This one is dead too.",
+        "tr": "No pasa nada. Esta también está fundida."
+       }
+      ]
+     },
+     {
+      "id": "machine",
+      "x": 11.9,
+      "y": 50.3,
+      "w": 22.3,
+      "h": 14.1,
+      "word": [
+       "the key-cutting machine",
+       "la máquina de copiar llaves"
+      ],
+      "acts": [
+       {
+        "v": "Touch",
+        "es": "Tocar",
+        "fr": "It’s covered in fresh metal dust. Len had been working on something big.",
+        "tr": "Está cubierta de polvo de metal reciente. Len había estado trabajando en algo grande."
+       }
+      ]
+     },
+     {
+      "id": "book",
+      "x": 34.0,
+      "y": 57.3,
+      "w": 16.3,
+      "h": 5.1,
+      "word": [
+       "the order book",
+       "el libro de encargos"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Len used to write every order down in here. Nora says you can borrow it.",
+        "tr": "Len apuntaba aquí todos los encargos. Nora dice que os lo podéis llevar."
+       }
+      ]
+     },
+     {
+      "id": "till",
+      "x": 42.7,
+      "y": 45.9,
+      "w": 18.3,
+      "h": 13.0,
+      "word": [
+       "the till",
+       "la caja registradora"
+      ],
+      "acts": [
+       {
+        "v": "Open",
+        "es": "Abrir",
+        "fr": "It’s full. If this was a robbery, the thief had forgotten the money.",
+        "tr": "Está llena. Si esto fue un robo, el ladrón se había olvidado del dinero."
+       }
+      ]
+     },
+     {
+      "id": "keys",
+      "x": 0.0,
+      "y": 20.4,
+      "w": 67.6,
+      "h": 31.1,
+      "word": [
+       "the keys",
+       "las llaves"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "Every key has got its own hook. Len didn’t lose things.",
+        "tr": "Cada llave tiene su gancho. Len no perdía las cosas."
+       }
+      ]
+     }
+    ]
    }
   },
   {

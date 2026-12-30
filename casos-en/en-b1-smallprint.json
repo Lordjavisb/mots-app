@@ -117,7 +117,7 @@
    "id": "s2",
    "place": "Pratt’s flat, Battersea",
    "kind": "dialogue",
-   "art": "ld-riverside-flat",
+   "art": "ld-riverside-flat-v",
    "intro": "Eleventh floor. The four white chimneys look as if you could touch them. One armchair, one glass, one letter.",
    "introEs": "Undécimo piso. Las cuatro chimeneas blancas parecen al alcance de la mano. Un sillón, un vaso, una carta.",
    "lines": [
@@ -172,6 +172,146 @@
      "deduction"
     ],
     "next": "s3"
+   },
+   "search": {
+    "ratio": 0.8,
+    "spots": [
+     {
+      "id": "door",
+      "x": 83.0,
+      "y": 10.0,
+      "w": 12.2,
+      "h": 57.3,
+      "word": [
+       "the front door",
+       "la puerta de entrada"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "The wood is broken where Sunil forced it. The lock itself still works.",
+        "tr": "La madera está rota por donde la forzó Sunil. La cerradura aún funciona.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "key",
+      "x": 66.5,
+      "y": 74.2,
+      "w": 8.1,
+      "h": 6.5,
+      "word": [
+       "the key",
+       "la llave"
+      ],
+      "acts": [
+       {
+        "v": "Pick up",
+        "es": "Coger",
+        "fr": "It fits the front door. If this is the only one, nobody else could have locked it.",
+        "tr": "Es la de la entrada. Si es la única, nadie más pudo cerrar.",
+        "key": true
+       }
+      ]
+     },
+     {
+      "id": "letter",
+      "x": 35.4,
+      "y": 68.6,
+      "w": 29.6,
+      "h": 14.1,
+      "word": [
+       "the letter",
+       "la carta"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s been typed, but the signature is in blue ink. It must be read slowly.",
+        "tr": "Está escrita a máquina, pero la firma va en tinta azul. Hay que leerla despacio."
+       }
+      ]
+     },
+     {
+      "id": "pen",
+      "x": 74.0,
+      "y": 73.3,
+      "w": 16.5,
+      "h": 7.7,
+      "word": [
+       "the fountain pen",
+       "la pluma"
+      ],
+      "acts": [
+       {
+        "v": "Try",
+        "es": "Probar",
+        "fr": "It doesn’t write. The nib is completely dry.",
+        "tr": "No escribe. El plumín está completamente seco."
+       }
+      ]
+     },
+     {
+      "id": "bottle",
+      "x": 69.4,
+      "y": 53.3,
+      "w": 8.4,
+      "h": 20.6,
+      "word": [
+       "the whisky bottle",
+       "la botella de whisky"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "It’s an expensive one. It was a present from a client, like all the others.",
+        "tr": "Es de las caras. Era el regalo de un cliente, como todas las demás."
+       }
+      ]
+     },
+     {
+      "id": "glass",
+      "x": 59.2,
+      "y": 63.8,
+      "w": 8.4,
+      "h": 10.2,
+      "word": [
+       "the glass",
+       "el vaso"
+      ],
+      "acts": [
+       {
+        "v": "Smell",
+        "es": "Oler",
+        "fr": "It smells of whisky. There’s only one glass, as if somebody wanted us to count it.",
+        "tr": "Huele a whisky. Solo hay un vaso, como si alguien quisiera que lo contáramos."
+       }
+      ]
+     },
+     {
+      "id": "armchair",
+      "x": 5.2,
+      "y": 42.4,
+      "w": 36.6,
+      "h": 29.2,
+      "word": [
+       "the armchair",
+       "el sillón"
+      ],
+      "acts": [
+       {
+        "v": "Look",
+        "es": "Mirar",
+        "fr": "He was found here, facing the river.",
+        "tr": "Lo encontraron aquí, mirando al río."
+       }
+      ]
+     }
+    ]
    }
   },
   {
