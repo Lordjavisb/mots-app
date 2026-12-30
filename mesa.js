@@ -54,21 +54,25 @@ function renderLangs() {
   const activos = Object.keys(LANG_UI).sort((a, b) => langAct(last[b]) - langAct(last[a]) || pos(a) - pos(b));
   const por = MESA_GRUPOS[0].length, pronto = base.filter(c => MESA_PRONTO[c] && !LANG_UI[c]);
   const grupos = [activos.slice(0, por), [...activos.slice(por), ...pronto]].filter(g => g.length);
-  $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${grupos.map((g, k) => `<div class="mesa-p" style="left:${k * 100}vw"><div class="mesa-in">
+  const an = typeof anPanel === 'function';
+  $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${an ? anPanel() : ''}${grupos.map((g, k) => `<div class="mesa-p" style="left:${(k + an) * 100}vw"><div class="mesa-in">
       ${g.map((c, i) => LANG_UI[c] ? postal(c, i, k) : hueco(MESA_PRONTO[c], i)).join('')}
 
-    </div></div>`).join('')}<div class="mesa-fin" style="left:${grupos.length * 100}vw"></div></div>
+    </div></div>`).join('')}<div class="mesa-fin" style="left:${(grupos.length + an) * 100}vw"></div></div>
     <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
       <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button>
-      <button type="button" class="libreta" data-pick="words" style="${mesaU(272, 694, 1)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button></div>
-    ${grupos.length > 1 ? `<div class="mesa-dots" aria-hidden="true">${grupos.map((g, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
+      <button type="button" class="libreta" data-pick="words" style="${mesaU(272, 694, 1)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>
+      ${an ? `<button type="button" class="tablilla" data-pick="analisis" style="${mesaU(154, 688, 1)};--r:-4deg;z-index:8" aria-label="Mi análisis: puntos fuertes y qué repasar"><span class="t-pinza" aria-hidden="true"></span><span class="t-hoja">${anMini(activos[0] || 'fr')}<span class="t-txt">Mi análisis</span></span></button>` : ''}</div>
+    ${grupos.length + an > 1 ? `<div class="mesa-dots" aria-hidden="true">${an ? '<i class="an-dot"></i>' : ''}${grupos.map((g, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
   const m = $('#mesa'), dots = [...document.querySelectorAll('.mesa-dots i')];
   MESA.anim = null;
   setTimeout(() => (MESA.anim ? MESA.anim.finished.catch(() => {}) : Promise.resolve()).then(() => requestAnimationFrame(hilo)));
-  m.addEventListener('scroll', () => { const k = Math.round(m.scrollLeft / m.clientWidth); dots.forEach((d, i) => d.classList.toggle('on', i === k)); MESA.x = m.scrollLeft; }, { passive: true });
+  const lb = $('#view-langs'), fase = () => { const f = an ? Math.min(1, m.scrollLeft / (m.clientWidth || 1)) : 1; lb.style.setProperty('--an', f.toFixed(3)); lb.classList.toggle('en-an', f < .5); };
+  m.addEventListener('scroll', () => { if (!m.isConnected || !m.clientWidth) return; const k = Math.round(m.scrollLeft / m.clientWidth); dots.forEach((d, i) => d.classList.toggle('on', i === k)); MESA.x = m.scrollLeft; fase(); }, { passive: true });
   /* al volver de una ciudad, la pizarra sigue en el grupo de esa ciudad */
   const back = MESA.back && $(`#mesa [data-pick="${MESA.back}"]`);
-  if (back && back.closest('.mesa-p')) m.scrollLeft = back.closest('.mesa-p').offsetLeft; else if (MESA.x) m.scrollLeft = MESA.x;
+  if (back && back.closest('.mesa-p')) m.scrollLeft = back.closest('.mesa-p').offsetLeft; else if (MESA.x != null) m.scrollLeft = MESA.x; else if (an) m.scrollLeft = m.clientWidth;
+  fase(); if (an) anFill(AN.lang || activos[0] || 'fr');
   if (MESA.back && !mesaCalm()) { /* al volver, la cámara se aleja de la postal */
     const el = $(`#langsBox [data-pick="${MESA.back}"]`);
     if (el) { const o = mesaCentro(el); MESA.anim = $('#mesa').animate([{ transform: 'scale(1.7)', transformOrigin: `${o.x}px ${o.y}px`, opacity: .2 }, { transform: 'none', transformOrigin: `${o.x}px ${o.y}px`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
@@ -80,7 +84,7 @@ function renderLangs() {
 function hilo() {
   const m = $('#mesa'); if (!m) return;
   const R = m.getBoundingClientRect(), sx = m.scrollLeft, pt = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - R.left + sx, r.top + r.height / 2 - R.top]; };
-  const grupos = [...m.querySelectorAll('.mesa-p')].map(p => [...p.querySelectorAll('.p-pin')].map(e => [...pt(e), getComputedStyle(e).backgroundColor]));
+  const grupos = [...m.querySelectorAll('.mesa-p:not(.an-p)')].map(p => [...p.querySelectorAll('.p-pin')].map(e => [...pt(e), getComputedStyle(e).backgroundColor]));
   const W = m.scrollWidth, H = m.clientHeight, cuelga = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return `Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 + Math.min(70, d * .16)} ${b[0]} ${b[1]}`; };
   /* recorre la pizarra en zigzag: primera de un lado, primera del otro, segunda del primero... */
   const orden = [], n = Math.max(0, ...grupos.map(g => g.length));
@@ -154,6 +158,7 @@ $('#langsBox').addEventListener('click', async e => {
   const b = e.target.closest('[data-pick]');
   if (!b || MESA.busy) return;
   const p = b.dataset.pick;
+  if (p === 'analisis') { $('#mesa').scrollTo({ left: 0, behavior: mesaCalm() ? 'auto' : 'smooth' }); return; }
   if (mesaCalm()) { if (p === 'words') { S.listRoot = true; setView('list'); S.listRoot = true; } else { setLang(p); setView('home'); } return; }
   MESA.busy = true; $('#mesa').classList.add('quieta');
   try { await (p === 'words' ? abrirLibreta(b) : entrarPostal(b, p)); }

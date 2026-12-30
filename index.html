@@ -4416,12 +4416,14 @@ function recordResult(ex, result, given) {
   L.score += POINTS[result];
   L.results[L.ei] = result;
   if (result !== 'ok') L.mistakes.push({ ex, given });
+  if (typeof anRecord === 'function') anRecord(ex, POINTS[result]);
 }
 /* «Mi respuesta era correcta»: cuenta el acierto y guarda la variante para la próxima vez */
 function overrideAnswer() {
   const ex = curEx();
   if (L.result !== 'ko' && L.result !== 'accents') return;
   L.score += 1 - POINTS[L.result];
+  if (typeof anRecord === 'function') anRecord(ex, 1 - POINTS[L.result], 0);
   L.mistakes = L.mistakes.filter(m => m.ex !== ex);
   L.result = 'ok';
   L.results[L.ei] = 'ok';
@@ -5861,6 +5863,7 @@ function mergeProgress(a, b) {
   for (const [k, v] of Object.entries(b.days || {})) out.days[k] = Math.max(out.days[k] || 0, v);
   out.srs = { ...(b.srs || {}), ...(a.srs || {}) };
   out.caseEx = { ...(b.caseEx || {}), ...(a.caseEx || {}) };
+  out.an = a.an || b.an;
   return out;
 }
 async function exportBackup() {
@@ -6005,6 +6008,7 @@ async function restoreHere(h) {
 </script>
 <script src="plano.js"></script>
 <script src="ruta.js"></script>
+<script src="analisis.js"></script>
 <script src="mesa.js"></script>
 <script src="escenas.js"></script>
 <script src="juegos.js"></script>

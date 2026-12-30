@@ -709,6 +709,7 @@ function drawGame() {
   const done = gmDone(st);
   if (done && !st._paid && !(kind === 'oculta' && st.daily && st._restored)) {
     st._paid = true;
+    if (typeof anGame === 'function') anGame(st);
     if (kind === 'cruci' && !st.gaveUp) achFlag('cruci');
     if (kind === 'oculta' && st.daily && st.won) achFlag('oculta');
     if (kind === 'reloj' && st.score >= 20) achFlag('reloj');
