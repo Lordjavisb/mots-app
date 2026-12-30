@@ -165,9 +165,10 @@ const Plano = (() => {
   function clamp() {
     const v = view(), W = v.clientWidth, H = v.clientHeight, w = PLANO_W * M.s, h = PLANO_H * M.s, low = M.sel ? H * .5 : 0;
     /* margen alrededor del plano: se puede llevar el borde hasta más allá de lo que tapan la cabecera y la hoja del despacho */
-    const ins = M.insets ? M.insets() : { top: 0, bottom: 0 }, pad = 56, top = pad + (M.embed ? ins.top * .5 : 0), bot = pad + (M.embed ? ins.bottom : 0);
-    M.x = w <= W ? (W - w) / 2 : Math.min(pad, Math.max(W - w - pad, M.x));
-    M.y = h <= H ? (M.sel ? Math.min(0, Math.max(-h * .6, M.y)) : (H - h) / 2) : Math.min(top, Math.max(H - h - low - bot, M.y));
+    /* en el despacho, el borde de abajo del plano puede subir hasta la hoja: así no queda nada tapado y nunca se ve el vacío de fuera */
+    const ins = M.insets ? M.insets() : { top: 0, bottom: 0 }, top = 0, bot = M.embed ? Math.max(0, Math.min(ins.bottom, H * .6)) : 0;
+    M.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, M.x));
+    M.y = M.embed && !M.sel && h >= H - bot ? Math.min(0, Math.max(H - h - bot, M.y)) : h <= H ? (M.sel ? Math.min(0, Math.max(-h * .6, M.y)) : (H - h) / 2) : Math.min(top, Math.max(H - h - low - bot, M.y));
   }
   /* Un único lienzo del tamaño de la pantalla: solo se pinta lo que se ve. (Escalar por CSS la imagen
      entera gastaba más de 300 MB de memoria gráfica y el móvil dejaba trozos sin pintar.) */
@@ -335,7 +336,7 @@ const Plano = (() => {
     if (!own) fitView(true); else draw();
   }
   function fitView(fly) {
-    const v = view(); M.fit = Math.min(v.clientWidth / PLANO_W, v.clientHeight / PLANO_H);
+    const v = view(); M.fit = (M.embed ? Math.max : Math.min)(v.clientWidth / PLANO_W, v.clientHeight / PLANO_H); /* en el despacho el plano siempre cubre la pantalla */
     const s = M.fit, x = (v.clientWidth - PLANO_W * s) / 2, y = (v.clientHeight - PLANO_H * s) / 2;
     if (fly) flyTo(s, x, y); else { Object.assign(M, { s, x, y }); draw(true); }
   }
