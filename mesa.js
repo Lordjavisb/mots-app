@@ -56,10 +56,11 @@ function renderLangs() {
   const grupos = [activos.slice(0, por), [...activos.slice(por), ...pronto]].filter(g => g.length);
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${grupos.map((g, k) => `<div class="mesa-p" style="left:${k * 100}vw"><div class="mesa-in">
       ${g.map((c, i) => LANG_UI[c] ? postal(c, i, k) : hueco(MESA_PRONTO[c], i)).join('')}
-      ${k === 0 ? `<button type="button" class="libreta" data-pick="words" style="${mesaU(266, 660, .9)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button>` : ''}
+
     </div></div>`).join('')}<div class="mesa-fin" style="left:${grupos.length * 100}vw"></div></div>
     <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
-      <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button></div>
+      <button type="button" class="m-nota" id="aboutOpen" aria-haspopup="dialog" aria-label="¿Qué es Mots?">?</button>
+      <button type="button" class="libreta" data-pick="words" style="${mesaU(272, 694, 1)};--r:4deg;z-index:9" aria-label="Mis palabras: las que has guardado"><span class="l-hojas"></span><span class="l-tapa"><span>Mis<br>palabras</span></span></button></div>
     ${grupos.length > 1 ? `<div class="mesa-dots" aria-hidden="true">${grupos.map((g, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
   const m = $('#mesa'), dots = [...document.querySelectorAll('.mesa-dots i')];
   MESA.anim = null;
@@ -67,9 +68,9 @@ function renderLangs() {
   m.addEventListener('scroll', () => { const k = Math.round(m.scrollLeft / m.clientWidth); dots.forEach((d, i) => d.classList.toggle('on', i === k)); MESA.x = m.scrollLeft; }, { passive: true });
   /* al volver de una ciudad, la pizarra sigue en el grupo de esa ciudad */
   const back = MESA.back && $(`#mesa [data-pick="${MESA.back}"]`);
-  if (back) m.scrollLeft = back.closest('.mesa-p').offsetLeft; else if (MESA.x) m.scrollLeft = MESA.x;
+  if (back && back.closest('.mesa-p')) m.scrollLeft = back.closest('.mesa-p').offsetLeft; else if (MESA.x) m.scrollLeft = MESA.x;
   if (MESA.back && !mesaCalm()) { /* al volver, la cámara se aleja de la postal */
-    const el = $(`#mesa [data-pick="${MESA.back}"]`);
+    const el = $(`#langsBox [data-pick="${MESA.back}"]`);
     if (el) { const o = mesaCentro(el); MESA.anim = $('#mesa').animate([{ transform: 'scale(1.7)', transformOrigin: `${o.x}px ${o.y}px`, opacity: .2 }, { transform: 'none', transformOrigin: `${o.x}px ${o.y}px`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
   }
   MESA.back = null; MESA.busy = false;
