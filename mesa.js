@@ -10,6 +10,9 @@ const MESA_GRUPOS = [['fr', 'ar', 'en'], ['pt', 'it', 'ru'], ['de']];
 const MESA_PRONTO = { it: { name: 'Italiano', lang: 'it' }, ru: { name: 'Русский', lang: 'ru' }, de: { name: 'Deutsch', lang: 'de' } };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830, por puesto dentro de su grupo */
 const SITIO = [[18, 122, -2.4, .12], [156, 322, 2, .28], [18, 522, -1.6, .44]];
+/* las demás pantallas, descolocadas a propósito: una pizarra real no está alineada */
+const SITIOS = [SITIO, [[162, 104, 2.6, .1], [26, 300, -2.2, .3], [150, 534, 1.4, .46]], [[36, 150, -1.2, .15], [164, 352, 2.8, .32], [24, 548, -2.6, .46]]];
+const sitio = (i, k) => { const s = SITIOS[(k || 0) % SITIOS.length]; return s[i % s.length]; };
 const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
 const MESA = { busy: false, back: null, tot: {} };
 const mesaCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
@@ -42,12 +45,12 @@ async function contarCasos() {
 function renderLangs() {
   const last = loadLast(), seen = new Set();
   const postal = (code, i, k) => {
-    const u = LANG_UI[code], p = POSTAL[code] || POSTAL.fr, st = SITIO[i % SITIO.length]; seen.add(code);
+    const u = LANG_UI[code], p = POSTAL[code] || POSTAL.fr, st = sitio(i, k); seen.add(code);
     return `<span class="expediente" aria-hidden="true" style="${mesaU(st[0] + 16, st[1] - 9, st[3])};--r:${st[2] + 2.5}deg;z-index:${i + 1}"><span class="e-tab" data-exp="${code}">${expHtml(code)}</span></span><button type="button" class="postal" data-pick="${code}" style="${mesaU(st[0], st[1], st[3])};--r:${st[2]}deg;--tinta:${p.tinta};z-index:${i + 2}" aria-label="${esc(NAMES[code])}, ${esc(p.city)}, ${esc(apuntes(code).casos)}" aria-describedby="ap-${code}">
         <span class="p-pin" aria-hidden="true"></span><span class="p-img"><img src="${p.img}" alt="" width="1280" height="800" decoding="async"${k ? ' loading="lazy"' : ''}></span>
-        <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span><span class="apunte${i % 2 ? ' izq' : ''}${apunteNuevo(code) ? ' nuevo' : ''}" id="ap-${code}" data-apunte="${code}">${apunteHtml(code)}</span></button>`;
+        <span class="p-name"><span lang="${code}"${u.rtl ? ' dir="rtl"' : ''}>${esc(u.name)}</span><span class="p-city">${esc(p.city)}</span></span><span class="apunte${st[0] > 100 ? ' izq' : ''}${apunteNuevo(code) ? ' nuevo' : ''}" id="ap-${code}" data-apunte="${code}">${apunteHtml(code)}</span></button>`;
   };
-  const hueco = (s0, i) => { const st = SITIO[i % SITIO.length];
+  const hueco = (s0, i, k) => { const st = sitio(i, k);
     return `<div class="hueco" style="${mesaU(st[0] + 24, st[1] + 20, st[3])};--r:${st[2] * -.8}deg"><span class="p-pin h-pin" aria-hidden="true"></span><svg viewBox="0 0 190 112" aria-hidden="true" preserveAspectRatio="none"><path d="M4 6C60 1 130 4 186 2 190 32 188 74 187 109 130 112 62 108 3 111 0 78 2 38 4 6Z"/></svg><b lang="${s0.lang}">${esc(s0.name)}</b><span>próximamente</span></div>`; };
   /* el último idioma practicado va arriba del primer lado; los demás siguen por uso y los que faltan, al final */
   const base = MESA_GRUPOS.flat(), pos = c => (base.indexOf(c) + 1 || 99);
@@ -56,7 +59,7 @@ function renderLangs() {
   const todos = [...activos, ...pronto], grupos = []; for (let i = 0; i < todos.length; i += por) grupos.push(todos.slice(i, i + por));
   const an = typeof anPanel === 'function';
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${an ? anPanel() : ''}${grupos.map((g, k) => `<div class="mesa-p" style="left:${(k + an) * 100}vw"><div class="mesa-in">
-      ${g.map((c, i) => activos.includes(c) ? postal(c, i, k) : hueco(MESA_PRONTO[c] || { name: LANG_UI[c].name, lang: c }, i)).join('')}
+      ${g.map((c, i) => activos.includes(c) ? postal(c, i, k) : hueco(MESA_PRONTO[c] || { name: LANG_UI[c].name, lang: c }, i, k)).join('')}
 
     </div></div>`).join('')}<div class="mesa-fin" style="left:${(grupos.length + an) * 100}vw"></div></div>
     <div class="mesa-top"><h1 class="m-logo"><img src="marca.svg" alt="Mots" width="118" height="36"></h1>
