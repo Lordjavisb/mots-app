@@ -6,8 +6,8 @@ const POSTAL = {
   en: { img: 'art/postal-cambridge.2.webp', city: 'Cambridge', tinta: '#6B2A3B', casos: 'casos-en/' }
 };
 /* La pizarra se desliza en horizontal: cada grupo de idiomas ocupa una pantalla. Los que aún no existen van como hueco */
-const MESA_GRUPOS = [['fr', 'ar', 'en'], ['pt', 'it', 'ru']];
-const MESA_PRONTO = { it: { name: 'Italiano', lang: 'it' }, ru: { name: 'Русский', lang: 'ru' } };
+const MESA_GRUPOS = [['fr', 'ar', 'en'], ['pt', 'it', 'ru'], ['de']];
+const MESA_PRONTO = { it: { name: 'Italiano', lang: 'it' }, ru: { name: 'Русский', lang: 'ru' }, de: { name: 'Deutsch', lang: 'de' } };
 /* [x, y, giro, parte del alto sobrante] sobre un lienzo de 412 × 830, por puesto dentro de su grupo */
 const SITIO = [[18, 122, -2.4, .12], [156, 322, 2, .28], [18, 522, -1.6, .44]];
 const mesaU = (x, y, g) => `left:calc(${x} * var(--u));top:calc(${y} * var(--u) + ${g} * var(--gap))`;
@@ -53,7 +53,7 @@ function renderLangs() {
   const base = MESA_GRUPOS.flat(), pos = c => (base.indexOf(c) + 1 || 99);
   const activos = Object.keys(LANG_UI).filter(UL.offers).sort((a, b) => langAct(last[b]) - langAct(last[a]) || pos(a) - pos(b));
   const por = MESA_GRUPOS[0].length, pronto = base.filter(c => !activos.includes(c) && c !== UL.cur);
-  const todos = [...activos, ...pronto], grupos = [todos.slice(0, por), todos.slice(por)].filter(g => g.length);
+  const todos = [...activos, ...pronto], grupos = []; for (let i = 0; i < todos.length; i += por) grupos.push(todos.slice(i, i + por));
   const an = typeof anPanel === 'function';
   $('#langsBox').innerHTML = `<div class="mesa" id="mesa">${an ? anPanel() : ''}${grupos.map((g, k) => `<div class="mesa-p" style="left:${(k + an) * 100}vw"><div class="mesa-in">
       ${g.map((c, i) => activos.includes(c) ? postal(c, i, k) : hueco(MESA_PRONTO[c] || { name: LANG_UI[c].name, lang: c }, i)).join('')}
