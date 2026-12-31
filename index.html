@@ -3570,8 +3570,10 @@ function lessonTop() {
 }
 /* Preguntas de la práctica cuyas opciones están en castellano, no en el idioma que se estudia */
 const OWN_OPTS = new Set(['¿Qué significa?', '¿Qué fecha es?', '¿Qué persona y qué tiempo son?']);
+/* Ejercicios de «¿Qué significa?»: las opciones y la respuesta están en el idioma del usuario */
+const ownOpts = ex => !!ex._gen && OWN_OPTS.has(ex.prompt);
 function optionsHtml(ex, checked) {
-  const own = !!ex._gen && OWN_OPTS.has(ex.prompt);
+  const own = ownOpts(ex);
   return `<div class="opts" role="group" aria-label="Opciones">${L.order.map((o, i) => {
     let cls = 'opt';
     if (checked && o === ex.answer) cls += ' right';
@@ -3667,7 +3669,7 @@ function spokenAnswer(ex) {
   return ans;
 }
 const answerLang = t => hasAr(t) ? 'ar' : curLang() === 'ar' ? 'fr' : curLang();
-const canSayAnswer = ex => !!TTS && ex.type !== 'match' && !ex.tiles && (hasAr(ex.answer) || curLang() !== 'ar' || ex._case);
+const canSayAnswer = ex => !!TTS && ex.type !== 'match' && !ownOpts(ex) && !ex.tiles && (hasAr(ex.answer) || curLang() !== 'ar' || ex._case);
 const sayAnswerHtml = act => `<div class="say-ans"><button type="button" class="btn-link" ${act}="0">${SPEAKER} Escuchar la respuesta</button><button type="button" class="btn-link" ${act}="1">Despacio</button></div>`;
 function feedbackHtml(ex) {
   const r = L.result;
@@ -3681,7 +3683,7 @@ function feedbackHtml(ex) {
   const av = typeof avatarSvg === 'function' && avLoad() ? `<span class="fb-av" aria-hidden="true">${avatarSvg(avCur(), r === 'ok' ? 'ok' : r === 'ko' ? 'ko' : 'neutral', 36, r === 'ok' ? 'hop' : r === 'ko' ? 'shake' : '')}</span>` : '';
   let html = `<div class="fb ${cls}${av ? ' with-av' : ''}" role="status">${av}<strong>${title}</strong>`;
   if (ex.type !== 'match' && (r !== 'ok' || ex.type === 'translate' || ex.type === 'reformulate' || ex.type === 'listen')) {
-    html += `<div class="ans">${r === 'ok' ? 'Respuesta modelo' : 'Respuesta'}: <span ${la(ex.answer)}>${esc(ex.answer)}</span></div>`;
+    html += `<div class="ans">${r === 'ok' ? 'Respuesta modelo' : 'Respuesta'}: <span ${ownOpts(ex) ? 'lang="es"' : la(ex.answer)}>${esc(ex.answer)}</span></div>`;
   }
   if (ex.tr && ex.type !== 'translate' && ex.type !== 'order' && !L.tiles) html += `<div class="why es-tr">Traducción: «${esc(ex.tr)}»</div>`;
   if (ex.explain) html += `<div class="why">${esc(ex.explain)}</div>`;
@@ -6078,7 +6080,7 @@ async function restoreHere(h) {
     console.error('IndexedDB no disponible', err);
   }
   let lang0 = 'fr', known = false;
-  try { known = !!localStorage.getItem(LANG_KEY); lang0 = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) { lang0 = 'fr'; }
+  try { known = !!localStorage.getItem(LANG_KEY); lang0 = localStorage.getItem(LANG_KEY) || UL.first; } catch (e) { lang0 = UL.first; }
   let here = null;
   try { here = JSON.parse(sessionStorage.getItem(HERE_KEY)); } catch (e) { here = null; }
   if (here && here.lang && LANG_UI[here.lang]) lang0 = here.lang;

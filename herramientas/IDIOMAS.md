@@ -55,6 +55,10 @@ Para quien usa la app en un idioma que no es el suyo y quiere mejorarlo. Lo deci
 
 ## Francés como idioma de usuario (en curso)
 
-Hecho: menús, plano, ajustes, juegos, logros, avatar, casos (interfaz), taller de escritura, análisis y diccionario (Wikcionario francés, `HL === 'fr'`). Tratamiento de «tu»; comillas « » y signos dobles con espacio duro; `1er`, `2e`; miles con espacio fino.
-Términos: pista → coup de pouce, indicio → indice, caso → enquête, formación → formation, práctica → entraînement, parada → étape, racha → série, ficha (moneda) → jeton, plano → plan, recorrido → parcours, libreta → carnet.
-Falta: los cursos. Orden previsto: inglés, portugués, árabe y francés en francés (modo propio idioma, necesita `glosas-fr.json`). Mientras tanto `ready: false`; se prueba con `?ui=fr`. Al terminar el primero: `ready: true` y `courses: ['en']`.
+Hecho: la aplicación, el diccionario (Wikcionario francés, `HL === 'fr'`) y el curso de inglés completo con sus casos. Faltan portugués, árabe y francés en francés (modo propio idioma, necesita `glosas-fr.json`); al terminar cada uno se añade a `courses`.
+Convenciones: tratamiento de «tu»; comillas « » y signos dobles con espacio duro; `1er`, `2e`; miles con espacio fino; horas `9 h 10`. No se concuerda en género con el jugador.
+Términos: pista → coup de pouce, indicio → indice, caso → enquête, formación → formation, práctica → entraînement, parada → étape, racha → série, ficha (moneda) → jeton, plano → plan, recorrido → parcours, libreta → carnet, infinitivo sin to → base verbale, posavasos → sous-bock.
+
+- `bancos.json`: preguntas de los generadores escritas para un idioma de usuario, `{ "en-falsos": [[frase, respuesta, [otras], explicación]] }`. Sustituyen a las del código (`UL.bank`). Los falsos amigos del francés están ahí.
+- `UL.first`: curso con el que empieza quien abre la app por primera vez (el primero de `courses`).
+- `pendiente` no detecta algunos textos que mezclan castellano con palabras del idioma estudiado; conviene recorrer lecciones, teoría y práctica con `?ui=` buscando castellano.

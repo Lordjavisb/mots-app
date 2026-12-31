@@ -149,7 +149,7 @@ const EN_BANK = {
   ]
 };
 function enItem(topic) {
-  const [sentence, answer, wrong, explain, es] = pick(EN_BANK[topic]);
+  const [sentence, answer, wrong, explain, es] = pick(UL.bank(topic) || EN_BANK[topic]);
   return { type: 'gap', prompt: es && !UL.mono('en') ? `Completa según la traducción: «${es}»` : wrong.includes('—') || answer === '—' ? 'Elige la opción correcta (— significa «nada»).' : 'Elige la opción correcta.', sentence, options: shuffle([answer, ...wrong]), answer, explain, _gen: topic };
 }
 

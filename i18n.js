@@ -8,7 +8,7 @@ const UL = (() => {
   const LANGS = {
     es: { name: 'Español', locale: 'es-ES', ready: true },
     en: { name: 'English', locale: 'en-GB', ready: true, courses: ['fr', 'pt', 'ar', 'en'] }, /* courses: cursos ya traducidos; los demás salen como «próximamente» */
-    fr: { name: 'Français', locale: 'fr-FR', ready: false }
+    fr: { name: 'Français', locale: 'fr-FR', ready: true, courses: ['en'] }
   };
   const KEY = 'mots.ui', LETTER = /\p{L}/u;
   const store = { get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* sin almacenamiento */ } } };
@@ -22,7 +22,9 @@ const UL = (() => {
     let used = false; try { used = !!(localStorage.getItem('mots.last') || localStorage.getItem('mots.lang')); } catch (e) { /* sin almacenamiento */ }
     if (used) return 'es';
     const nav = (navigator.languages || [navigator.language || 'es']).map(l => String(l).slice(0, 2).toLowerCase());
-    return nav.find(l => LANGS[l] && LANGS[l].ready) || (LANGS.en.ready ? 'en' : 'es');
+    const found = nav.find(l => LANGS[l] && LANGS[l].ready) || (LANGS.en.ready ? 'en' : 'es');
+    store.set(found); /* se recuerda: en la segunda visita ya hay datos guardados y parecería alguien que usaba la app en castellano */
+    return found;
   }
   const cur = pick(), on = cur !== 'es', dir = 'i18n/' + cur + '/';
   const locale = (LANGS[cur] || LANGS.es).locale;
@@ -67,6 +69,9 @@ const UL = (() => {
   const fileLang = p => { const m = /^(?:lecciones|teoria|juegos|casos)(?:-([a-z]{2}))?\/([a-z]{2})?/.exec(p); return !m ? '' : m[1] || (p.startsWith('casos/') ? 'fr' : m[2] || ''); };
   const glossP = on ? get('glosas-' + cur + '.json').then(x => (gloss = x || {})) : null;
   let gloss = null;
+  /* Preguntas de los generadores pensadas para un idioma de usuario (falsos amigos…): i18n/<idioma>/bancos.json, { tema: [[frase, respuesta, [otras], explicación]] } */
+  let banks = null; if (on) index.then(x => x.has('bancos.json') ? get('bancos.json') : null).then(x => { banks = x; });
+  const bank = topic => (banks && banks[topic]) || null;
   const def = (term, es) => gloss && (gloss[term + '|' + es] || gloss[term]) || es;
   function mono(o, k, i) {
     if (Array.isArray(o)) {
@@ -218,7 +223,9 @@ const UL = (() => {
   }
   return {
     /* ¿El curso está en el mismo idioma que la app? Entonces no hay traducciones: UL.def(palabra, castellano) da su definición */
-    mono: c => on && c === cur, def,
+    mono: c => on && c === cur, def, bank,
+    /* Curso con el que empieza quien abre la app por primera vez */
+    first: ((LANGS[cur] || {}).courses || ['fr'])[0],
     LANGS, cur, on, locale, json, t, ready, offers,
     /* Frase compuesta con piezas en castellano, que se traducen una a una: UL.ph('la {0} {1}', 'casa', 'grande') → «the big house» */
     ph: (s, ...v) => t(s, ...v.map(x => t(x))),
