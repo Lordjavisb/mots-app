@@ -44,7 +44,7 @@ const UL = (() => {
   function overlay(o, cat, k, i) {
     if (typeof o === 'string') {
       if (HINTED.has(k)) return hint(o, x => cat[x]);
-      if (FIXED.has(k) || (PAIRS.has(k) && i !== 1) || (k === 'role' && (o === 'detective' || o === 'periodista'))) return o;
+      if ((FIXED.has(k) && !(k === 'register' && o.length > 12)) || (PAIRS.has(k) && i !== 1) || (k === 'role' && (o === 'detective' || o === 'periodista'))) return o;
       const a = cat[k + '|' + o]; return a !== undefined ? a : cat[o] !== undefined ? cat[o] : o;
     }
     if (Array.isArray(o)) return o.map((x, n) => overlay(x, cat, k, n)); /* los textos de una lista son del campo que la contiene */
