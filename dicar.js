@@ -6,7 +6,7 @@ const VOC = new Map(); /* palabra sin vocales → { v: vocalizada } | null si ya
 let LEXP = null;
 /* [vocalizada, traducción, clave exacta, clave aproximada] */
 function lexAr() {
-  if (!LEXP) LEXP = fetch('lexico-ar.json').then(r => r.ok ? r.json() : []).then(rows => rows.map(([v, g]) => {
+  if (!LEXP) LEXP = fetch('lexico-ar.json').then(r => r.ok ? UL.json(r, 'lexico-ar.json') : []).then(rows => rows.map(([v, g]) => {
     const tl = translitOne(v);
     return { v, g, tl, keys: [...new Set([romKey(tl), romKey(translitOne(arNoCase(v)))])].filter(Boolean), f: fold(v) };
   })).catch(() => { LEXP = null; return []; });
@@ -37,7 +37,7 @@ function near1(a, b) { /* distancia de edición ≤ 1 */
   return x - i < 1 && y - i < 1;
 }
 /* ¿Parece transliteración más que castellano? */
-const isRom = q => /[āīūḥṣḍṭẓʿʾōēğšḫ3579]|[kw]|sh|dh|gh|th|aa|q(?!u)|^(?:al|a[sdtznr]|ash)-/i.test(q) || /[bcfghjmptvy]$/i.test(q);
+const isRom = q => HL === 'en' ? /[āīūḥṣḍṭẓʿʾ3579]|aa|q(?!u)|^(?:al|a[sdtznr]|ash)-/i.test(q) : /[āīūḥṣḍṭẓʿʾōēğšḫ3579]|[kw]|sh|dh|gh|th|aa|q(?!u)|^(?:al|a[sdtznr]|ash)-/i.test(q) || /[bcfghjmptvy]$/i.test(q);
 async function lexRom(q) {
   const k = romKey(q), st = romKey(q, true), rows = await lexAr();
   if (k.length < 2) return { exact: [], near: [] };
@@ -52,6 +52,11 @@ async function lexRom(q) {
   const uniq = l => { const s = new Set(); return l.filter(r => { const f = r.f.replace(/^ال/, ''); if (s.has(f)) return false; s.add(f); return true; }); };
   exact = uniq(exact); const has = new Set(exact.map(r => r.f.replace(/^ال/, '')));
   return { exact, near: uniq(near).filter(r => !has.has(r.f.replace(/^ال/, ''))).slice(0, 6) };
+}
+/* Palabra del idioma del usuario → árabe con las palabras de la app, si el Wikcionario no da traducciones */
+async function lexHome(q) {
+  const f = fold(q), rows = await lexAr(), n = g => fold(g).replace(/\([^)]*\)/g, '').replace(/^(?:el|la|los|las|the|an?|to) /, '').trim();
+  return rows.filter(r => r.g.split(/\s*[,;/]\s*/).some(g => n(g) === f)).slice(0, 4).map(r => ({ term: r.v, a: '', tl: r.tl, g: '' }));
 }
 /* Grafías árabes posibles de una transliteración, de más a menos probable */
 function romSpell(q, max = 50) {
@@ -123,17 +128,17 @@ async function lookupAr(q, soft, signal) {
   const bare = arPlain(q), rows = await lexAr(), f = fold(bare), one = !/\s/.test(bare);
   const loc = rows.filter(r => r.f === f || r.f === 'ال' + f || 'ال' + r.f === f);
   const [w, m] = await Promise.all([
-    one ? soft(wiktRaw(WIKT_ES_API, bare, signal)) : null,
-    soft(mm(bare, 'ar', 'es', signal)),
+    one ? soft(wiktRaw(HOME_API, bare, signal)) : null,
+    soft(mm(bare, 'ar', HL, signal)),
     translit(q) ? null : soft(vocalize([bare], signal))
   ]);
-  const p = w && parseEsWikitext(w, 'es', 'ar');
+  const p = w && (HL === 'en' ? parseEnWikitext(w, 'ar', EN_NAMES.ar) : parseEsWikitext(w, 'es', 'ar'));
   const senses = p ? p.senses : [];
-  const clean1 = t => t.replace(/\.$/, '').trim(), low = t => /^[A-ZÁÉÍÓÚÑ][a-záéíóúñü]/.test(t) && !/\s[A-Z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
-  const equivs = uniqBy([...loc.flatMap(r => /[()…]/.test(r.g) ? [r.g] : r.g.split(/\s*[,;/]\s*/)).map(t => t.replace(/^(?:el|la|los|las) (?=\S+$)/, '')), ...senses.flatMap(x => x.defs.map(d => low(clean1(d.text))).filter(t => t.length < 32)), ...(m ? m.equivs.map(e => low(clean1(e))) : [])].filter(t => t && !hasAr(t))).slice(0, 7);
+  const clean1 = t => t.replace(/\.$/, '').trim(), low = t => HL === 'en' && /^(?:I\b|[A-Z]\w+(?:day|uary|ember|ian|ese|ish)$|March|April|May|June|July|August|October)/.test(t) ? t : /^[A-ZÁÉÍÓÚÑ][a-záéíóúñü]/.test(t) && !/\s[A-Z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+  const equivs = uniqBy([...loc.flatMap(r => /[()…]/.test(r.g) ? [r.g] : r.g.split(/\s*[,;/]\s*/)).map(t => t.replace(/^(?:el|la|los|las|the) (?=\S+$)/, '')), ...senses.flatMap(x => x.defs.map(d => low(clean1(d.text))).filter(t => t.length < 32)), ...(m ? m.equivs.map(e => low(clean1(e))) : [])].filter(t => t && !hasAr(t))).slice(0, 7);
   if (!equivs.length && !senses.length) return null;
   if (loc[0] && !VOC.get(bare) && fold(loc[0].v) === f) VOC.set(bare, loc[0].v);
-  return { kind: 'ar', from: 'ar', to: 'es', query: arShown(q), equivs, senses, examples: m ? m.examples : [] };
+  return { kind: 'ar', from: 'ar', to: HL, query: arShown(q), equivs, senses, examples: m ? m.examples : [] };
 }
 /* Transliteración que no está en la app: se prueban sus grafías posibles en Wiktionary */
 async function romExternal(q, signal) {

@@ -218,8 +218,8 @@ const ptOrd = n => n <= 10 ? PT_ORD[n] : n < 20 ? 'décimo ' + PT_ORD[n - 10] : 
 function ptOrdEx(cfg) {
   const n = bxTier(cfg) === 'mas' ? pick([11, 12, 13, 15, 18, 20, 21, 25, 30, 42, 50, 100]) : 1 + rint(10), w = ptOrd(n);
   const why = n > 10 && n < 100 && n % 10 ? 'Los compuestos se escriben en dos palabras y las dos concuerdan: décima primeira.' : 'Concuerda en género: primeira, segunda… De ahí segunda-feira, terça-feira.';
-  if (Math.random() < 0.5) return { type: 'gap', prompt: 'Escribe el ordinal en letras (masculino).', sentence: `${n}.º → ___`, answer: w, explain: why, _gen: 'b-ord' };
-  return { type: 'choice', prompt: `¿Cómo se dice «${n}.º»?`, options: bxOpts(w, [n + 1, n + 2, n > 2 ? n - 1 : 5, 7].filter(x => x !== n && (x <= 59)).map(ptOrd)), answer: w, explain: why, _gen: 'b-ord' };
+  if (Math.random() < 0.5) return { type: 'gap', prompt: 'Escribe el ordinal en letras (masculino).', sentence: `${UL.ord(n)} → ___`, answer: w, explain: why, _gen: 'b-ord' };
+  return { type: 'choice', prompt: `¿Cómo se dice «${UL.ord(n)}»?`, options: bxOpts(w, [n + 1, n + 2, n > 2 ? n - 1 : 5, 7].filter(x => x !== n && (x <= 59)).map(ptOrd)), answer: w, explain: why, _gen: 'b-ord' };
 }
 
 /* ---------- Vocabulario básico: [palabra con artículo, castellano] ---------- */

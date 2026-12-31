@@ -14,7 +14,7 @@ const req = createRequire(process.env.ACORN_DIR ? path.resolve(process.env.ACORN
 const acorn = req('acorn');
 const read = f => fs.readFileSync(f, 'utf8'), load = f => JSON.parse(read(f));
 const ls = d => fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => d + '/' + f);
-const CONTENT = ['lecciones', 'casos', 'casos-ar', 'casos-pt', 'casos-en', 'teoria', 'juegos'].flatMap(ls).filter(f => f !== 'lecciones/index.json');
+const CONTENT = ['lecciones', 'casos', 'casos-ar', 'casos-pt', 'casos-en', 'teoria', 'juegos'].flatMap(ls).filter(f => f !== 'lecciones/index.json').concat('lexico-ar.json');
 
 /* ---------- ¿Está en castellano? Se aprende del propio contenido, que ya separa original y traducción ---------- */
 const words = s => (s.toLowerCase().match(/\p{Script=Latin}+/gu) || []);

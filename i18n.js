@@ -7,7 +7,7 @@
 const UL = (() => {
   const LANGS = {
     es: { name: 'Español', locale: 'es-ES', ready: true },
-    en: { name: 'English', locale: 'en-GB', ready: true, courses: ['fr', 'pt'] }, /* courses: cursos ya traducidos; los demás salen como «próximamente» */
+    en: { name: 'English', locale: 'en-GB', ready: true, courses: ['fr', 'pt', 'ar'] }, /* courses: cursos ya traducidos; los demás salen como «próximamente» */
     fr: { name: 'Français', locale: 'fr-FR', ready: false }
   };
   const KEY = 'mots.ui', LETTER = /\p{L}/u;
@@ -58,7 +58,7 @@ const UL = (() => {
   }
 
   /* ---------- Textos de la app ---------- */
-  let exact = new Map(), pats = [], cache = new Map(), warm = false;
+  let exact = new Map(), tpls = new Map(), pats = [], cache = new Map(), warm = false;
   const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const letters = s => (s.match(/\p{L}/gu) || []).length;
   function addPat(es, tr, low, raw) {
@@ -68,13 +68,15 @@ const UL = (() => {
     pats.push({ re: new RegExp('^' + parts.map(rx).join('([\\s\\S]*?)') + '$'), order, tr, low, raw, w: letters(lit), key: parts.map(p => p.trim()).sort((a, b) => b.length - a.length)[0] });
   }
   function build(cat) {
-    exact = new Map(); pats = []; cache = new Map();
+    exact = new Map(); tpls = new Map(); pats = []; cache = new Map();
     const frag = new Map();
     for (const [es, tr0] of Object.entries(cat)) {
       if (!tr0) continue;
       /* {0!} en la traducción: ese hueco es palabra del idioma estudiado y se deja tal cual («Conjuga «comer»…») */
       const raw = new Set([...tr0.matchAll(/\{(\d+)!\}/g)].map(m => +m[1])), tr = raw.size ? tr0.replace(/\{(\d+)!\}/g, '{$1}') : tr0;
       if (!/\{\d+\}/.test(es)) { exact.set(es, tr); continue; }
+      /* «~the {1} {0}»: frase corta que el código compone con UL.t; demasiado general para buscarla en la página */
+      if (tr[0] === '~') { tpls.set(es, tr.slice(1)); continue; }
       addPat(es, tr, false, raw);
       /* Si un hueco lleva etiquetas HTML, la frase llega partida: se guardan también sus trozos, cuando el orden no cambia */
       const oe = es.match(/\{\d+\}/g), ot = tr.match(/\{\d+\}/g) || [];
@@ -134,7 +136,9 @@ const UL = (() => {
     return out === null ? null : m[1] + out + m[3];
   }
   /* Para textos que no pasan por la página (compartir, avisos del sistema…): UL.t('Copia de Mots') */
-  const t = (s, ...v) => { const full = s.replace(/\{(\d+)\}/g, (_, n) => v[n]); if (!on || !warm) return full; const r = exact.get(s); return r ? r.replace(/\{(\d+)\}/g, (_, n) => v[n]) : find(full, 0) || full; };
+  const t = (s, ...v) => { const full = s.replace(/\{(\d+)\}/g, (_, n) => v[n]); if (!on || !warm) return full; const r = tpls.get(s); if (r) return art(r.replace(/\{(\d+)\}/g, (_, n) => v[n])); return exact.get(s) || find(full, 0) || full; };
+  /* «a old house» → «an old house» */
+  const art = s => cur === 'en' ? s.replace(/\b([Aa]) (?=[aeio])/g, '$1n ') : s;
 
   /* La página se traduce según se pinta: antes de que el navegador la enseñe, en el mismo ciclo */
   const ATTRS = ['aria-label', 'placeholder', 'title', 'alt'], SKIP = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/;
@@ -187,6 +191,11 @@ const UL = (() => {
   }
   return {
     LANGS, cur, on, locale, json, t, ready, offers,
+    /* Frase compuesta con piezas en castellano, que se traducen una a una: UL.ph('la {0} {1}', 'casa', 'grande') → «the big house» */
+    ph: (s, ...v) => t(s, ...v.map(x => t(x))),
+    /* Nombre con su adjetivo, en el orden de cada idioma, y ordinales en cifra */
+    np: (n, a) => cur === 'en' ? t(a) + ' ' + t(n) : t(n) + ' ' + t(a),
+    ord: n => cur === 'en' ? n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') : n + '.º',
     /* Miles: 5.000 en castellano, 5,000 en inglés */
     num: v => String(v).replace(/\B(?=(\d{3})+$)/g, cur === 'en' ? ',' : '.'),
     /* Cambia el idioma y recarga: los contenidos ya cargados están en el anterior */

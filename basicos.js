@@ -162,7 +162,7 @@ function arTimeEx(cfg) {
   const optsList = [[w, tr], ...bxPickN(pool.filter(x => x[0] !== w), 3)].filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i);
   const why = m === 45 ? '«Illā rubʿan» = menos cuarto: se nombra la hora siguiente.' : m === 40 ? '«Illā thulthan» = menos un tercio (menos veinte).'
     : m === 20 ? '«Wa-th-thulth» = y un tercio de hora (y veinte).' : 'Las horas se dicen con el ordinal femenino, porque «sāʿa» (hora) es femenino.';
-  if (Math.random() < 0.6) return { type: 'choice', prompt: '¿Qué hora marca el reloj?', pic: clockSvg(h, m), options: bxShuffle(optsList.map(x => x[0])), optRom: Object.fromEntries(optsList), answer: w, explain: `${w} (${tr}). ${why}`, _gen: 'b-time' };
+  if (Math.random() < 0.6) return { type: 'choice', prompt: '¿Qué hora marca el reloj?', pic: clockSvg(h, m), options: bxShuffle(optsList.map(x => x[0])), optRom: Object.fromEntries(optsList), answer: w, explain: `${w} (${tr}). ${UL.t(why)}`, _gen: 'b-time' };
   const digs = [...new Set([digital(h, m), digital(h % 11 + 1, m), digital(h, m === 15 ? 30 : 15), digital(m > 30 ? h % 12 + 1 : h, m > 30 ? 60 - m : m + 30 > 59 ? 0 : m + 30)])];
   return { type: 'choice', prompt: '¿Qué hora es?', sentence: w, rom: tr, options: bxShuffle(digs), answer: digital(h, m), explain: why, _gen: 'b-time' };
 }
@@ -368,6 +368,7 @@ function vocabFr(items, gid, opts = {}) {
   return { type: 'match', pairs: set.map(x => [x[0], x[1]]), _gen: gid };
 }
 function vocabAr(items, gid, opts = {}) {
+  items = items.map(x => [x[0], x[1], UL.t(x[2])]);
   const [w, tr, es] = pick(items);
   const kind = pick(['meaning', 'meaning', 'say', 'match', opts.noListen ? 'say' : 'listen']);
   const poolEs = items.map(x => x[2]);
@@ -429,11 +430,11 @@ function arColEx(cfg) {
   const r = Math.random();
   if (r < 0.4) {
     const right = fem ? c[2] : c[0], other = fem ? c[0] : c[2];
-    return { type: 'choice', prompt: `Elige el color que concuerda: «${n[2]} ${c[4]}».`, sentence: `${n[0]} ___`, rom: `${n[1]} …`, options: bxShuffle([right, other, ...bxPickN(items.filter(x => x !== c).map(x => fem ? x[2] : x[0]), 1)]),
+    return { type: 'choice', prompt: `Elige el color que concuerda: «${UL.np(n[2], c[4])}».`, sentence: `${n[0]} ___`, rom: `${n[1]} …`, options: bxShuffle([right, other, ...bxPickN(items.filter(x => x !== c).map(x => fem ? x[2] : x[0]), 1)]),
       optRom: Object.fromEntries(items.flatMap(x => [[x[0], x[1]], [x[2], x[3]]])), answer: right,
-      explain: `${n[0]} (${n[1]}) es ${fem ? 'femenino' : 'masculino'}: ${n[0]} ${right} (${n[1]} ${fem ? c[3] : c[1]}). ${bxTier(cfg) === 'base' ? 'Los colores básicos tienen femenino propio: aḥmar → ḥamrāʾ.' : 'Los colores en -iyy forman el femenino en -iyya.'}`, _gen: 'b-col' };
+      explain: `${n[0]} (${n[1]}) ${UL.t(fem ? 'es femenino' : 'es masculino')}: ${n[0]} ${right} (${n[1]} ${fem ? c[3] : c[1]}). ${UL.t(bxTier(cfg) === 'base' ? 'Los colores básicos tienen femenino propio: aḥmar → ḥamrāʾ.' : 'Los colores en -iyy forman el femenino en -iyya.')}`, _gen: 'b-col' };
   }
-  const flat = items.flatMap(x => [[x[0], x[1], x[4] + ' (masculino)'], [x[2], x[3], x[4] + ' (femenino)']]);
+  const flat = items.flatMap(x => [[x[0], x[1], UL.t(x[4]) + ' (' + UL.t('masculino') + ')'], [x[2], x[3], UL.t(x[4]) + ' (' + UL.t('femenino') + ')']]);
   return vocabAr(r < 0.7 ? items.map(x => [x[0], x[1], x[4]]) : flat, 'b-col');
 }
 
@@ -553,7 +554,7 @@ function frOrdEx(cfg) {
   if (r < 0.5) return { type: 'gap', prompt: 'Escribe el ordinal en letras.', sentence: `${n} → ___`, answer: w, accept: n === 1 ? ['première'] : [w.replace(/ /g, '-')], explain: why, _gen: 'b-ord' };
   const others = [n + 1, n - 1, n + 10].filter(x => x > 0 && x !== n).slice(0, 3).map(frOrd);
   if (n === 1) others.push('unième');
-  return { type: 'choice', prompt: `¿Cómo se dice «${n === 1 ? 'primero' : n + '.º'}»?`, options: bxShuffle([w, ...bxPickN(others, 3)]), answer: w, explain: why, _gen: 'b-ord' };
+  return { type: 'choice', prompt: `¿Cómo se dice «${n === 1 ? 'primero' : UL.ord(n)}»?`, options: bxShuffle([w, ...bxPickN(others, 3)]), answer: w, explain: why, _gen: 'b-ord' };
 }
 const AR_ORD = [null, ['الأَوَّل', 'al-awwal', 'الأُولى', 'al-ūlā'], ['الثّانِي', 'ath-thānī', 'الثّانِية', 'ath-thāniya'], ['الثّالِث', 'ath-thālith', 'الثّالِثة', 'ath-thālitha'],
   ['الرّابِع', 'ar-rābiʿ', 'الرّابِعة', 'ar-rābiʿa'], ['الخامِس', 'al-khāmis', 'الخامِسة', 'al-khāmisa'], ['السّادِس', 'as-sādis', 'السّادِسة', 'as-sādisa'], ['السّابِع', 'as-sābiʿ', 'السّابِعة', 'as-sābiʿa'],
@@ -564,11 +565,11 @@ function arOrdEx(cfg) {
   if (more && Math.random() < 0.6) {
     const fem = Math.random() < 0.5, noun = fem ? ['الصَّفْحة', 'aṣ-ṣafḥa', 'la página'] : ['الدَّرْس', 'ad-dars', 'la lección'];
     const right = fem ? o[2] : o[0], wrong = fem ? o[0] : o[2];
-    return { type: 'choice', prompt: `${cap(noun[2])} ${n}.ª: elige el ordinal que concuerda.`, sentence: `${noun[0]} ___`, rom: `${noun[1]} …`, options: bxShuffle([right, wrong, ...bxPickN(AR_ORD.slice(1).filter(x => x !== o).map(x => fem ? x[2] : x[0]), 1)]), optRom: rom, answer: right,
+    return { type: 'choice', prompt: `${UL.t(fem ? 'La página {0}.ª' : 'La lección {0}.ª', n)}: elige el ordinal que concuerda.`, sentence: `${noun[0]} ___`, rom: `${noun[1]} …`, options: bxShuffle([right, wrong, ...bxPickN(AR_ORD.slice(1).filter(x => x !== o).map(x => fem ? x[2] : x[0]), 1)]), optRom: rom, answer: right,
       explain: `${noun[0]} ${right} (${noun[1]} ${fem ? o[3] : o[1]}): el ordinal concuerda en género y lleva artículo como el nombre.${n === 1 ? ' El femenino de al-awwal es irregular: al-ūlā.' : ''}`, _gen: 'b-ord' };
   }
-  if (Math.random() < 0.5) return { type: 'choice', prompt: `¿Cómo se dice «el ${n}.º»?`, options: bxShuffle([o[0], ...bxPickN(AR_ORD.slice(1).filter(x => x !== o).map(x => x[0]), 3)]), optRom: rom, answer: o[0], explain: `${o[0]} (${o[1]}); femenino: ${o[2]} (${o[3]}).`, _gen: 'b-ord' };
-  return { type: 'choice', prompt: '¿Qué número es?', sentence: o[0], rom: o[1], options: bxOpts(n + '.º', AR_ORD.slice(1).map((x, i) => (i + 1) + '.º')), answer: n + '.º', explain: `${o[0]} (${o[1]}) = ${n}.º`, _gen: 'b-ord' };
+  if (Math.random() < 0.5) return { type: 'choice', prompt: `¿Cómo se dice «${UL.t('el {0}', UL.ord(n))}»?`, options: bxShuffle([o[0], ...bxPickN(AR_ORD.slice(1).filter(x => x !== o).map(x => x[0]), 3)]), optRom: rom, answer: o[0], explain: `${o[0]} (${o[1]}); femenino: ${o[2]} (${o[3]}).`, _gen: 'b-ord' };
+  return { type: 'choice', prompt: '¿Qué número es?', sentence: o[0], rom: o[1], options: bxOpts(UL.ord(n), AR_ORD.slice(1).map((x, i) => UL.ord(i + 1))), answer: UL.ord(n), explain: `${o[0]} (${o[1]}) = ${UL.ord(n)}`, _gen: 'b-ord' };
 }
 
 /* Preposiciones de lugar con dibujo: una pelota y una caja */
@@ -604,7 +605,7 @@ function arPrepEx(cfg) {
   const keys = Object.keys(AR_PLACE).filter(k => more || !['audessus', 'entre'].includes(k)), k = pick(keys), [w, tr] = AR_PLACE[k];
   const rom = Object.fromEntries(Object.values(AR_PLACE));
   return { type: 'choice', prompt: '¿Dónde está la pelota?', pic: placeSvg(k), sentence: k === 'entre' ? 'الكُرةُ ___ الصُّنْدُوقَيْن' : k === 'sous' ? 'الكُرةُ ___ الطّاوِلة' : 'الكُرةُ ___ الصُّنْدُوق', rom: k === 'entre' ? 'al-kura … aṣ-ṣundūqayn' : k === 'sous' ? 'al-kura … aṭ-ṭāwila' : 'al-kura … aṣ-ṣundūq',
-    options: bxOpts(w, keys.map(x => AR_PLACE[x][0])), optRom: rom, answer: w, tr: `La pelota está ${PLACE_ES[k]} ${k === 'entre' ? 'las dos cajas' : k === 'sous' ? 'la mesa' : 'la caja'}.`,
+    options: bxOpts(w, keys.map(x => AR_PLACE[x][0])), optRom: rom, answer: w, tr: UL.ph('La pelota está {0} {1}.', PLACE_ES[k], k === 'entre' ? 'las dos cajas' : k === 'sous' ? 'la mesa' : 'la caja'),
     explain: `${w} (${tr}) = ${PLACE_ES[k]}.${k === 'audessus' ? ' «ʿAlā» es con contacto; «fawqa», por encima sin tocar.' : ''}`, _gen: 'b-prep' };
 }
 

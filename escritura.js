@@ -31,7 +31,7 @@ function arWordBank(tier) {
   if (typeof BX_AR !== 'undefined') for (const k of Object.keys(BX_AR)) src.push(...(tier === 'mas' ? BX_AR[k].base.concat(BX_AR[k].mas) : BX_AR[k].base));
   if (typeof BX_AR_PROF !== 'undefined') src.push(...BX_AR_PROF.base);
   const seen = new Set();
-  return src.filter(x => x && !/\s/.test(x[0]) && !/[؟?]/.test(x[0]) && arBare(x[0]).length >= 2 && !seen.has(x[0]) && seen.add(x[0]));
+  return src.filter(x => x && !/\s/.test(x[0]) && !/[؟?]/.test(x[0]) && arBare(x[0]).length >= 2 && !seen.has(x[0]) && seen.add(x[0])).map(x => [x[0], x[1], UL.t(x[2])]);
 }
 
 /* ---------- Formas de las letras ---------- */
@@ -154,7 +154,7 @@ function escSignosEx(cfg) {
     const nouns = nounSrc.filter(x => !/\s/.test(x[0]) && !/[aiu]$/.test(x[1]) && !/\u0651$/.test(x[0]) && !/^ال/.test(arBare(x[0])) && /[^ةاى]$/.test(arBare(x[0])) && !/[āīū]$/.test(x[1]) && !/^al-|^a[ṭṣḍzrtdnsl]-/.test(x[1])
       /* Sin díptotos (patrón maCāCiC: أَقارِب، مَلابِس), duales (ـان) ni plurales en ـات, que no admiten este tanwīn */
       && !/^[^aiuāīū]a[^aiuāīū]{1,2}ā[^aiuāīū]i[^aiuāīū]$/.test(x[1]) && !/^a[^aiuāīū]{1,2}ā[^aiuāīū]i[^aiuāīū]$/.test(x[1]) && !/ān$/.test(x[1]) && !/āt$/.test(x[1]));
-    const [w, tr, es] = pick(nouns);
+    const [w, tr, es] = pick(nouns).map((x, i) => i === 2 ? UL.t(x) : x);
     const t = pick([['\u064C', 'un', 'nominativo'], ['\u064D', 'in', 'genitivo'], ['\u064B', 'an', 'acusativo']]);
     const word = w.replace(/[\u064B-\u0652]$/, '') + t[0] + (t[1] === 'an' && !/ء$/.test(arBare(w)) ? 'ا' : '');
     const right = tr + t[1];

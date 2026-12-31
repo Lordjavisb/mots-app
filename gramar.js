@@ -41,16 +41,16 @@
   function genArConj(tier) {
     const derived = tier === 'mas';
     const v = pick(derived ? VD : V1), pr = pick(P), t = pick(T), ans = conj(v, pr, t.k);
-    const formNote = v.f ? ` Forma ${v.f}: pasado ${v.p}َ, presente ${'ي' + v.v + v.s}ُ.` : '';
+    const formNote = v.f ? ' ' + UL.t(`Forma ${v.f}: pasado ${v.p}َ, presente ${'ي' + v.v + v.s}ُ.`) : '', tex = UL.t(t.ex);
     const pool = shuffle(P.flatMap(p2 => T.map(t2 => ({ p: p2, t: t2, f: conj(v, p2, t2.k) }))).filter(x => x.f !== ans && (x.t === t || x.p === pr)));
     const seen = new Set([ans]), opts = [];
     for (const x of pool) { if (!seen.has(x.f)) { seen.add(x.f); opts.push(x); } if (opts.length === 3) break; }
     const kind = pick(['form', 'form', 'gap', 'gap', 'id']);
-    const tr = `${v.es} · ${pr.es} · ${t.es}`;
+    const tr = [v.es, pr.es, t.es].map(x => UL.t(x)).join(' · ');
     if (kind === 'id') {
       const labs = shuffle(P.flatMap(p2 => T.map(t2 => ({ p: p2, t: t2 })))).filter(x => conj(v, x.p, x.t.k) !== ans && (x.t === t || x.p === pr));
       const ol = [...new Set(labs.map(x => lab(x.p, x.t)))].slice(0, 3);
-      return { type: 'choice', prompt: '¿Qué persona y qué tiempo son?', sentence: ans, options: [lab(pr, t), ...ol], answer: lab(pr, t), explain: `${ans}: ${tr}. ${t.ex}${formNote}`, _gen: 'arconj' };
+      return { type: 'choice', prompt: '¿Qué persona y qué tiempo son?', sentence: ans, options: [lab(pr, t), ...ol], answer: lab(pr, t), explain: `${ans}: ${tr}. ${tex}${formNote}`, _gen: 'arconj' };
     }
     if (kind === 'gap') {
       /* Solo otras personas del mismo tiempo: con أَمْسِ o كُلَّ يَوْمٍ, otro tiempo de la misma persona también sería correcto.
@@ -58,9 +58,9 @@
       const link = f => /^ال/.test(v.o) ? f.replace(/تُمْ$/, 'تُمُ').replace(/ْ$/, 'ِ') : f;
       const same = []; const seen2 = new Set([ans]);
       for (const x of shuffle(P.map(p2 => conj(v, p2, t.k)))) { if (!seen2.has(x)) { seen2.add(x); same.push(x); } if (same.length === 3) break; }
-      return { type: 'gap', prompt: `Completa en ${t.es}.`, sentence: `${pr.ar} ___ ${v.o} ${t.adv}.`, options: [link(ans), ...same.map(link)], answer: link(ans), tr, explain: `${t.ex}${formNote}${link(ans) !== ans ? ' Ante el artículo, la forma toma una vocal de enlace.' : ''}`, _gen: 'arconj' };
+      return { type: 'gap', prompt: `Completa en ${t.es}.`, sentence: `${pr.ar} ___ ${v.o} ${t.adv}.`, options: [link(ans), ...same.map(link)], answer: link(ans), tr, explain: `${tex}${formNote}${link(ans) !== ans ? ' ' + UL.t('Ante el artículo, la forma toma una vocal de enlace.') : ''}`, _gen: 'arconj' };
     }
-    return { type: 'choice', prompt: `Conjuga «${v.es}» con ${pr.ar} (${pr.es}) en ${t.es}.`, options: [ans, ...opts.map(x => x.f)], answer: ans, explain: `${t.ex}${formNote}`, _gen: 'arconj' };
+    return { type: 'choice', prompt: `Conjuga «${v.es}» con ${pr.ar} (${pr.es}) en ${t.es}.`, options: [ans, ...opts.map(x => x.f)], answer: ans, explain: `${tex}${formNote}`, _gen: 'arconj' };
   }
 
   /* Concordancia y plurales */
@@ -68,7 +68,7 @@
     { sg: 'كِتاب', pl: 'كُتُب', g: 'm', h: 0, es: 'libro', esp: 'libros', eg: 'm' }, { sg: 'بَيْت', pl: 'بُيوت', g: 'm', h: 0, es: 'casa', esp: 'casas', eg: 'f' },
     { sg: 'مَدينَة', pl: 'مُدُن', g: 'f', h: 0, es: 'ciudad', esp: 'ciudades', eg: 'f' }, { sg: 'سَيّارَة', pl: 'سَيّارات', g: 'f', h: 0, es: 'coche', esp: 'coches', eg: 'm' },
     { sg: 'شارِع', pl: 'شَوارِع', g: 'm', h: 0, es: 'calle', esp: 'calles', eg: 'f', dip: 1 }, { sg: 'قَلَم', pl: 'أَقْلام', g: 'm', h: 0, es: 'bolígrafo', esp: 'bolígrafos', eg: 'm' },
-    { sg: 'مَدْرَسَة', pl: 'مَدارِس', g: 'f', h: 0, es: 'escuela', esp: 'escuelas', eg: 'f', dip: 1 }, { sg: 'وَلَد', pl: 'أَوْلاد', g: 'm', h: 1, es: 'niño', esp: 'niños', eg: 'm' },
+    { sg: 'مَدْرَسَة', pl: 'مَدارِس', g: 'f', h: 0, es: 'escuela', esp: 'escuelas', eg: 'f', dip: 1 }, { sg: 'وَلَد', pl: 'أَوْلاد', g: 'm', h: 1, es: 'chico', esp: 'chicos', eg: 'm' },
     { sg: 'طالِب', pl: 'طُلّاب', g: 'm', h: 1, es: 'estudiante', esp: 'estudiantes', eg: 'm' }, { sg: 'رَجُل', pl: 'رِجال', g: 'm', h: 1, es: 'hombre', esp: 'hombres', eg: 'm' },
     { sg: 'بِنْت', pl: 'بَنات', g: 'f', h: 1, es: 'chica', esp: 'chicas', eg: 'f' }, { sg: 'صَديق', pl: 'أَصْدِقاء', g: 'm', h: 1, es: 'amigo', esp: 'amigos', eg: 'm', dip: 1 }];
   const A = [
@@ -93,12 +93,12 @@
       return { type: 'choice', prompt: '¿Qué significa?', sentence: n.pl, options: [n.esp, ...others.map(x => x.esp)], answer: n.esp, explain: `${n.pl} es el plural de ${n.sg} (${n.es}).`, _gen: 'aradj' };
     }
     if (kind === 'def') {
-      const n = pick(N), a = pick(A), adj = n.g === 'f' ? a.f : a.m, esA = ((n.h && a.esH) || a.es)[n.eg === 'f' ? 1 : 0];
-      const art = n.eg === 'f' ? 'la' : 'el';
-      const SUNL = 'تثدذرزسشصضطظلن', al = w => 'ال' + (SUNL.includes(w[0]) ? w[0] + 'ّ' + w.slice(1) : w);
+      const n = pick(N), a = pick(n.h ? A.filter(x => x.m !== 'قَديم') : A), adj = n.g === 'f' ? a.f : a.m, esA = ((n.h && a.esH) || a.es)[n.eg === 'f' ? 1 : 0];
+            const SUNL = 'تثدذرزسشصضطظلن', al = w => 'ال' + (SUNL.includes(w[0]) ? w[0] + 'ّ' + w.slice(1) : w);
       const opts = [`${al(n.sg)}ُ ${al(adj)}ُ`, `${al(n.sg)}ُ ${adj}ٌ`, `${n.sg}ٌ ${adj}ٌ`, `${n.sg}ٌ ${al(adj)}ُ`];
       const which = pick([0, 1, 2]);
-      const es = [`${art} ${n.es} ${esA}`, `${art} ${n.es} es ${esA}`, `${n.eg === 'f' ? 'una' : 'un'} ${n.es} ${esA}`][which];
+      const fe = n.eg === 'f', np = UL.np(n.es, esA);
+      const es = [UL.t(fe ? 'la {0}' : 'el {0}', np), UL.ph(fe ? 'la {0} es {1}' : 'el {0} es {1}', n.es, esA), UL.t(fe ? 'una {0}' : 'un {0}', np)][which];
       return { type: 'choice', prompt: `¿Cómo se dice «${es}»?`, options: opts, answer: opts[which], explain: 'Si el adjetivo acompaña al nombre, copia su artículo: البَيْتُ الكَبيرُ (la casa grande). Si no lo lleva, es el predicado: البَيْتُ كَبيرٌ (la casa es grande). Sin artículo los dos: un nombre con su adjetivo.', _gen: 'aradj' };
     }
     const plural = kind === 'agree-pl';
@@ -110,14 +110,14 @@
     const opts = [ans, ...shuffle([...new Set(cand)].filter(x => x !== ans))].slice(0, 4);
     const noun = plural ? (n.dip ? n.pl + 'ُ' : tan(n.pl)) : tan(n.sg);
     const esA = ((n.h && a.esH) || a.es)[(plural ? 2 : 0) + (n.eg === 'f' ? 1 : 0)];
-    const tr = plural ? `Aquí hay ${n.esp} ${esA}.` : `Aquí hay ${n.eg === 'f' ? 'una' : 'un'} ${n.es} ${esA}.`;
+    const tr = plural ? UL.t('Aquí hay {0}.', UL.np(n.esp, esA)) : UL.t(n.eg === 'f' ? 'Aquí hay una {0}.' : 'Aquí hay un {0}.', UL.np(n.es, esA));
     return { type: 'gap', sentence: `هُنا ${noun} ___.`, options: opts, answer: ans, tr, explain: rule(n, plural), _gen: 'aradj' };
   }
 
   /* El dual */
   const D = [
     { sg: 'كِتاب', pl: 'كُتُب', es: 'libro', esp: 'libros' }, { sg: 'بَيْت', pl: 'بُيوت', es: 'casa', esp: 'casas' }, { sg: 'مَدينَة', pl: 'مُدُن', es: 'ciudad', esp: 'ciudades' },
-    { sg: 'سَيّارَة', pl: 'سَيّارات', es: 'coche', esp: 'coches' }, { sg: 'وَلَد', pl: 'أَوْلاد', es: 'niño', esp: 'niños' }, { sg: 'بِنْت', pl: 'بَنات', es: 'chica', esp: 'chicas' },
+    { sg: 'سَيّارَة', pl: 'سَيّارات', es: 'coche', esp: 'coches' }, { sg: 'وَلَد', pl: 'أَوْلاد', es: 'chico', esp: 'chicos' }, { sg: 'بِنْت', pl: 'بَنات', es: 'chica', esp: 'chicas' },
     { sg: 'قَلَم', pl: 'أَقْلام', es: 'bolígrafo', esp: 'bolígrafos' }, { sg: 'رِسالَة', pl: 'رَسائِل', es: 'carta', esp: 'cartas' }, { sg: 'صَديق', pl: 'أَصْدِقاء', es: 'amigo', esp: 'amigos' }];
   const stem = n => n.sg.endsWith('ة') ? n.sg.slice(0, -1) + 'ت' : n.sg;
   const nom = n => stem(n) + 'انِ', obl = n => stem(n) + 'َيْنِ';
@@ -135,7 +135,7 @@
     const dip = n.pl.endsWith('ء') || n.pl === 'رَسائِل';
     const plw = n.pl + (dip ? (f.c === 'nom' ? 'ُ' : 'َ') : f.c === 'nom' ? 'ٌ' : n.pl.endsWith('ات') ? 'ٍ' : 'ًا');
     const opts = [nom(n), obl(n), n.sg + (f.c === 'nom' ? 'ٌ' : n.sg.endsWith('ة') ? 'ً' : 'ًا'), plw];
-    return { type: 'gap', sentence: f.ar, options: [...new Set(opts)], answer: ans, tr: f.es.replace('{p}', n.esp), explain: f.why + tip, _gen: 'ardual' };
+    return { type: 'gap', sentence: f.ar, options: [...new Set(opts)], answer: ans, tr: UL.t(f.es).replace('{p}', UL.t(n.esp)), explain: f.why + tip, _gen: 'ardual' };
   }
 
   const topics = PRACTICE_TOPICS.ar, at = topics.findIndex(t => t.id === 'pron') + 1;

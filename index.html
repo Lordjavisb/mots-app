@@ -1658,9 +1658,9 @@ async function mm(text, from, to, signal) {
 /* Idioma de la búsqueda en curso: el estudiado, salvo que se abra una palabra árabe desde otro idioma */
 const dl = () => S.dict || S.lang;
 function pairsFor(query) {
-  if (hasAr(query)) return [{ from: 'ar', to: 'es' }];
+  if (hasAr(query)) return [{ from: 'ar', to: HL }];
   if (dl() !== 'ar') return [{ from: dl(), to: HL }, { from: HL, to: dl() }];
-  return [{ from: 'es', to: 'ar' }];
+  return [{ from: HL, to: 'ar' }];
 }
 /* ---------- Transliteración árabe (texto vocalizado; deduce las vocales largas y el artículo) ---------- */
 const CONS = { 'ء':'ʾ','ب':'b','ت':'t','ث':'th','ج':'j','ح':'ḥ','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'ṣ','ض':'ḍ','ط':'ṭ','ظ':'ẓ','ع':'ʿ','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ة':'t','ى':'','ا':'','آ':'ā','أ':'ʾ','إ':'ʾ','ؤ':'ʾ','ئ':'ʾ' };
@@ -1823,6 +1823,7 @@ async function doSearch(e, opt) {
         else if (best) near.unshift({ v: best, tl: arTl(best) });
       }
       if (es) {
+        if (!es.trans.length && target === 'ar') es.trans = await lexHome(esTerm);
         groups.push({ kind: 'wiktes', query: esTerm, ...es });
         if (!es.trans.length) {
           const extra = await soft(mm(esTerm, HL, target, sig));
@@ -3937,14 +3938,14 @@ function genSubj() {
 
 /* Árabe: pronombres y posesivos */
 const AR_PRON = [
-  { ar: 'أَنَا', tr: 'anā', es: 'yo', suf: '\u0650ي', st: 'ī', pos: 'mi' },
-  { ar: 'أَنْتَ', tr: 'anta', es: 'tú (a un hombre)', suf: '\u064Fكَ', st: 'uka', pos: 'tu', note: ' (a un hombre)' },
-  { ar: 'أَنْتِ', tr: 'anti', es: 'tú (a una mujer)', suf: '\u064Fكِ', st: 'uki', pos: 'tu', note: ' (a una mujer)' },
-  { ar: 'هُوَ', tr: 'huwa', es: 'él', suf: '\u064Fهُ', st: 'uhu', pos: 'su', note: ' (de él)' },
-  { ar: 'هِيَ', tr: 'hiya', es: 'ella', suf: '\u064Fهَا', st: 'uhā', pos: 'su', note: ' (de ella)' },
-  { ar: 'نَحْنُ', tr: 'naḥnu', es: 'nosotros', suf: '\u064Fنَا', st: 'unā', pos: 'nuestr' },
-  { ar: 'أَنْتُمْ', tr: 'antum', es: 'vosotros', suf: '\u064Fكُمْ', st: 'ukum', pos: 'vuestr' },
-  { ar: 'هُمْ', tr: 'hum', es: 'ellos', suf: '\u064Fهُمْ', st: 'uhum', pos: 'su', note: ' (de ellos)' }
+  { ar: 'أَنَا', tr: 'anā', es: 'yo', suf: '\u0650ي', st: 'ī', pos: ['mi {0}', 'mi {0}'] },
+  { ar: 'أَنْتَ', tr: 'anta', es: 'tú (a un hombre)', suf: '\u064Fكَ', st: 'uka', pos: ['tu {0} (a un hombre)', 'tu {0} (a un hombre)'] },
+  { ar: 'أَنْتِ', tr: 'anti', es: 'tú (a una mujer)', suf: '\u064Fكِ', st: 'uki', pos: ['tu {0} (a una mujer)', 'tu {0} (a una mujer)'] },
+  { ar: 'هُوَ', tr: 'huwa', es: 'él', suf: '\u064Fهُ', st: 'uhu', pos: ['su {0} (de él)', 'su {0} (de él)'] },
+  { ar: 'هِيَ', tr: 'hiya', es: 'ella', suf: '\u064Fهَا', st: 'uhā', pos: ['su {0} (de ella)', 'su {0} (de ella)'] },
+  { ar: 'نَحْنُ', tr: 'naḥnu', es: 'nosotros', suf: '\u064Fنَا', st: 'unā', pos: ['nuestro {0}', 'nuestra {0}'] },
+  { ar: 'أَنْتُمْ', tr: 'antum', es: 'vosotros', suf: '\u064Fكُمْ', st: 'ukum', pos: ['vuestro {0}', 'vuestra {0}'] },
+  { ar: 'هُمْ', tr: 'hum', es: 'ellos', suf: '\u064Fهُمْ', st: 'uhum', pos: ['su {0} (de ellos)', 'su {0} (de ellos)'] }
 ];
 const AR_NOUNS = [
   { ar: 'بَيْت', tr: 'bayt', es: 'casa', g: 'f' }, { ar: 'كِتَاب', tr: 'kitāb', es: 'libro', g: 'm' },
@@ -3960,8 +3961,7 @@ function arPoss(n, pr) {
   return { ar: stem + pr.suf, tr: (fem ? n.tr + 't' : n.tr) + pr.st };
 }
 function esPoss(n, pr) {
-  const det = pr.pos === 'nuestr' || pr.pos === 'vuestr' ? pr.pos + (n.g === 'f' ? 'a' : 'o') : pr.pos;
-  return `${det} ${n.es}${pr.note || ''}`;
+  return UL.ph(pr.pos[n.g === 'f' ? 1 : 0], n.es);
 }
 function genArPron() {
   const kind = pick(['form', 'form', 'meaning', 'pron', 'suffix', 'match']);
@@ -3983,7 +3983,7 @@ function genArPron() {
   const n = pick(AR_NOUNS);
   const pr = pick(AR_PRON);
   const right = arPoss(n, pr);
-  const others = AR_PRON.filter(x => x !== pr && !(x.pos === pr.pos && x.note === pr.note)).sort(() => Math.random() - 0.5).slice(0, 3);
+  const others = AR_PRON.filter(x => x !== pr).sort(() => Math.random() - 0.5).slice(0, 3);
   if (kind === 'meaning') {
     return { type: 'choice', prompt: '¿Qué significa?', sentence: right.ar, options: [esPoss(n, pr), ...others.map(x => esPoss(n, x))], answer: esPoss(n, pr), tr: right.tr, explain: `${right.tr}: ${n.tr} + -${pr.st}.`, _gen: 'pron' };
   }
@@ -4652,7 +4652,7 @@ function updateLessonReturn() {
   }
   if (S.view === 'lessons' || !active) { b.hidden = true; return; }
   const pos = L.phase === 'ex' ? ` · ${L.ei + 1}/${L.lesson.exercises.length}` : '';
-  b.innerHTML = `<span>Lección en curso: <strong ${la(L.lesson.title)}>${esc(L.lesson.title)}</strong>${pos}</span><span class="lr-go">Volver</span>`;
+  b.innerHTML = `<span>Lección en curso: <strong ${L.lesson.es === L.lesson.title ? '' : la(L.lesson.title)}>${esc(L.lesson.title)}</strong>${pos}</span><span class="lr-go">Volver</span>`;
   b.hidden = false;
 }
 $('#lessonReturn').addEventListener('click', () => { const to = $('#lessonReturn').dataset.to || 'lessons'; if (to === 'cases') C.tab = 'case'; setView(to); });

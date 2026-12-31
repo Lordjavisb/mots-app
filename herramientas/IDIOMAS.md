@@ -38,3 +38,7 @@ Al añadir o cambiar un caso o una lección no hay que hacer nada especial: el t
 
 Hecho: la aplicación, el curso de francés completo (lecciones, teoría, vocabulario, práctica) y sus casos. Falta: cursos de árabe, portugués y sus casos.
 Convenciones: ortografía británica, comillas “ ”, *score* de la nota, *streak* racha, *tokens* fichas, *stop* parada, *case files* registro, *clue* pista de un caso, *hint* ayuda.
+- En `app.json`, `{0!}` en la traducción indica que ese hueco es una palabra del idioma estudiado y no se traduce («Conjuga «comer»…»).
+- En `app.json`, una traducción que empieza por `~` (`"la {0}": "~the {0}"`) es una frase que el código compone con `UL.t` o `UL.ph`; no se busca en la página. `UL.np(nombre, adjetivo)` los pone en el orden de cada idioma y `UL.ord(n)` escribe el ordinal en cifra.
+- `lexico-ar.json` (diccionario árabe) también se traduce como contenido.
+- Estado del inglés: menús y cursos de francés, portugués y árabe completos. Solo queda sin traducir el curso de inglés, que no se ofrece a quien usa la app en inglés.
