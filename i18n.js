@@ -7,7 +7,7 @@
 const UL = (() => {
   const LANGS = {
     es: { name: 'Español', locale: 'es-ES', ready: true },
-    en: { name: 'English', locale: 'en-GB', ready: true, courses: ['fr'] }, /* courses: cursos ya traducidos; los demás salen como «próximamente» */
+    en: { name: 'English', locale: 'en-GB', ready: true, courses: ['fr', 'pt'] }, /* courses: cursos ya traducidos; los demás salen como «próximamente» */
     fr: { name: 'Français', locale: 'fr-FR', ready: false }
   };
   const KEY = 'mots.ui', LETTER = /\p{L}/u;
@@ -61,19 +61,21 @@ const UL = (() => {
   let exact = new Map(), pats = [], cache = new Map(), warm = false;
   const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const letters = s => (s.match(/\p{L}/gu) || []).length;
-  function addPat(es, tr, low) {
+  function addPat(es, tr, low, raw) {
     const parts = es.split(/\{\d+\}/), order = (es.match(/\{\d+\}/g) || []).map(x => +x.slice(1, -1));
     const lit = parts.join('');
     if (letters(lit) < (low ? 4 : 2)) return;
-    pats.push({ re: new RegExp('^' + parts.map(rx).join('([\\s\\S]*?)') + '$'), order, tr, low, w: letters(lit), key: parts.map(p => p.trim()).sort((a, b) => b.length - a.length)[0] });
+    pats.push({ re: new RegExp('^' + parts.map(rx).join('([\\s\\S]*?)') + '$'), order, tr, low, raw, w: letters(lit), key: parts.map(p => p.trim()).sort((a, b) => b.length - a.length)[0] });
   }
   function build(cat) {
     exact = new Map(); pats = []; cache = new Map();
     const frag = new Map();
-    for (const [es, tr] of Object.entries(cat)) {
-      if (!tr) continue;
+    for (const [es, tr0] of Object.entries(cat)) {
+      if (!tr0) continue;
+      /* {0!} en la traducción: ese hueco es palabra del idioma estudiado y se deja tal cual («Conjuga «comer»…») */
+      const raw = new Set([...tr0.matchAll(/\{(\d+)!\}/g)].map(m => +m[1])), tr = raw.size ? tr0.replace(/\{(\d+)!\}/g, '{$1}') : tr0;
       if (!/\{\d+\}/.test(es)) { exact.set(es, tr); continue; }
-      addPat(es, tr, false);
+      addPat(es, tr, false, raw);
       /* Si un hueco lleva etiquetas HTML, la frase llega partida: se guardan también sus trozos, cuando el orden no cambia */
       const oe = es.match(/\{\d+\}/g), ot = tr.match(/\{\d+\}/g) || [];
       if (oe.join() !== ot.join() || oe.length > 6) continue;
@@ -81,10 +83,10 @@ const UL = (() => {
       for (let i = 0; i < pe.length; i++) for (let j = i; j < pe.length; j++) {
         if (i === 0 && j === pe.length - 1) continue;
         const join = p => p.slice(i, j + 1).reduce((a, x, n) => a + (n ? oe[i + n - 1] : '') + x, '').trim();
-        const a = join(pe), b = join(pt); if (a && LETTER.test(a) && !frag.has(a)) frag.set(a, b);
+        const a = join(pe), b = join(pt); if (a && LETTER.test(a) && !frag.has(a)) frag.set(a, [b, raw]);
       }
     }
-    for (const [a, b] of frag) if (/\{\d+\}/.test(a)) addPat(a, b, true); else if (!exact.has(a)) exact.set(a, b);
+    for (const [a, [b, raw]] of frag) if (/\{\d+\}/.test(a)) addPat(a, b, true, raw); else if (!exact.has(a)) exact.set(a, b);
     pats.sort((a, b) => a.low - b.low || b.w - a.w);
     warm = true;
   }
@@ -103,7 +105,7 @@ const UL = (() => {
       if (!core.includes(p.key)) continue;
       const g = p.re.exec(core); if (!g) continue;
       const val = {}; let sure = true;
-      p.order.forEach((n, i) => { const x = g[i + 1], t = find(x, depth + 1); val[n] = t === null ? x : t; if (t === null && LETTER.test(x) && !/^\W*\d/.test(x)) sure = false; });
+      p.order.forEach((n, i) => { const x = g[i + 1], t = p.raw.has(n) ? x : find(x, depth + 1); val[n] = t === null ? x : t; if (t === null && LETTER.test(x) && !/^\W*\d/.test(x)) sure = false; });
       /* «{0} de {1}» vale para «3 de 10», no para «Le Courrier de Lyon» */
       if (p.w < 5 && !sure && p.order.length > 1 && !/[«·]/.test(p.re.source)) continue;
       out = p.tr.replace(/\{(\d+)\}/g, (_, n) => val[n] === undefined ? '' : val[n]); break;

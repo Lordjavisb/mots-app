@@ -1496,8 +1496,8 @@ async function wiktEn(term, target, signal) {
   return c ? parseEnWikitext(sub ? c.replace(/^==\s*English\s*==[^\n]*$/m, h => h + '\n' + sub.replace(/^=+[^\n]*=+\s*$/gm, '')) : c, target) : null;
 }
 /* Inglés (en.wiktionary): acepciones y traducciones {{t+|fr|maison|f}} */
-function parseEnWikitext(wt, target) {
-  const h = /^==\s*English\s*==[^\n]*$/m.exec(wt); if (!h) return null;
+function parseEnWikitext(wt, target, src = 'English') {
+  const h = new RegExp('^==\\s*' + src + '\\s*==[^\\n]*$', 'm').exec(wt); if (!h) return null;
   const from = h.index + h[0].length, nx = /^==[^=\n]+==\s*$/m.exec(wt.slice(from)), sec = wt.slice(from, nx ? from + nx.index : wt.length);
   const POS = /^={3,5}\s*(Noun|Verb|Adjective|Adverb|Preposition|Conjunction|Pronoun|Interjection|Numeral|Determiner|Phrase)\s*={3,5}/;
   const plain = t => clean(t.replace(/\{\{(?:l|m|w|link|mention|gloss|gl|non-gloss|ngd|n-g)\|(?:en\|)?([^|}]+)[^{}]*\}\}/g, '$1'));
@@ -1516,8 +1516,12 @@ function parseEnWikitext(wt, target) {
   return useful.length || trans.length ? { senses: useful, trans: trans.slice(0, 8), target } : null;
 }
 /* Portugués o inglés → castellano: el Wikcionario en español define en castellano las palabras de otros idiomas */
-const DEF_ES = ['pt', 'en'];
+const DEF_ES = ['pt', 'en'], EN_NAMES = { fr: 'French', pt: 'Portuguese', ar: 'Arabic' };
 async function wiktDef(term, signal, lang = dl()) {
+  if (HL === 'en') { /* quien usa la app en inglés recibe las definiciones del Wikcionario inglés */
+    const e = await wiktRaw(WIKT_EN_API, term, signal), q = e && parseEnWikitext(e, lang, EN_NAMES[lang]);
+    return q && q.senses.length ? { senses: q.senses } : null;
+  }
   const c = await wiktRaw(WIKT_ES_API, term, signal);
   const p = c && parseEsWikitext(c, 'es', lang);
   return p && p.senses.length ? { senses: p.senses } : null;
@@ -1791,7 +1795,7 @@ async function doSearch(e, opt) {
       ]);
       if (!fr && !es) {
         const [sf, se] = await Promise.all([
-          target === 'fr' ? soft(suggestTitles(WIKT_FR_API, q, sig)) : DEF_ES.includes(target) ? soft(suggestTitles(WIKT_ES_API, q, sig)) : null,
+          target === 'fr' ? soft(suggestTitles(WIKT_FR_API, q, sig)) : DEF_ES.includes(target) ? soft(suggestTitles(HOME_API, q, sig)) : null,
           soft(suggestTitles(HOME_API, q, sig))
         ]);
         for (const t of sf || []) { fr = await soft(DEF_ES.includes(target) ? wiktDef(t, sig, target) : wiktFr(t, sig)); if (fr) { frTerm = t; break; } }
@@ -2264,6 +2268,7 @@ function bilingual() {
 const glosa = x => x && x.es && pref('trad') ? x.es : '';
 const glosaHtml = x => glosa(x) ? `<p class="t-es" lang="es" dir="ltr">${esc(glosa(x))}</p>` : '';
 /* Atributos de un título según su escritura */
+const thLang = (t, l) => hasAr(String(t || '')) ? 'lang="ar" dir="rtl"' : l === 'ar' ? '' : `lang="${l}"`; /* títulos de la guía: en el idioma que se estudia */
 const ta = t => hasAr(String(t || '')) ? 'lang="ar" dir="rtl"' : `lang="${S.lang}"`;
 const enLinea = x => `<bdi ${ta(x.title)}>${esc(x.title)}</bdi>${glosa(x) ? ` (${esc(glosa(x))})` : ''}`;
 /* Títulos de caso: en árabe, el título en castellano manda y el árabe va debajo, donde iba la transliteración */
@@ -3546,7 +3551,7 @@ function nextExercise() {
 function lessonTop() {
   const counter = L.phase === 'ex' ? `${L.ei + 1} / ${curLesson().exercises.length}` : '';
   const th = (L.phase === 'ex' || L.phase === 'intro') ? lessonFiche() : null;
-  return `<div class="l-top">${th ? `<button type="button" class="th-link" data-theory="${esc(th.id)}">${BOOK} Teoría: <bdi>${esc(th.title)}</bdi></button>` : ''}<span class="l-top-r"><span class="tag">${counter}</span>${L.phase === 'ex' || L.phase === 'intro' ? `<button type="button" class="icon-btn" data-act="lookup" aria-label="Buscar una palabra en el diccionario"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>` : ''}</span></div>`;
+  return `<div class="l-top">${th ? `<button type="button" class="th-link" data-theory="${esc(th.id)}">${BOOK} Teoría: <bdi ${thLang(th.title, L.course)}>${esc(th.title)}</bdi></button>` : ''}<span class="l-top-r"><span class="tag">${counter}</span>${L.phase === 'ex' || L.phase === 'intro' ? `<button type="button" class="icon-btn" data-act="lookup" aria-label="Buscar una palabra en el diccionario"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>` : ''}</span></div>`;
 }
 /* Preguntas de la práctica cuyas opciones están en castellano, no en el idioma que se estudia */
 const OWN_OPTS = new Set(['¿Qué significa?', '¿Qué fecha es?', '¿Qué persona y qué tiempo son?']);
@@ -3671,7 +3676,7 @@ function feedbackHtml(ex) {
   if (r === 'ok' && L.overridden) html += '<div class="why">Tu respuesta queda guardada como válida para este ejercicio.</div>';
   if (canSayAnswer(ex)) html += sayAnswerHtml('data-say-ans');
   const th = r !== 'ok' ? lessonFiche() : null;
-  if (th) html += `<button type="button" class="th-link th-fb" data-theory="${esc(th.id)}">${BOOK} Repasar la teoría: <bdi>${esc(th.title)}</bdi></button>`;
+  if (th) html += `<button type="button" class="th-link th-fb" data-theory="${esc(th.id)}">${BOOK} Repasar la teoría: <bdi ${thLang(th.title, L.course)}>${esc(th.title)}</bdi></button>`;
   return html + '</div>';
 }
 function actionHtml(ex) {
@@ -4996,7 +5001,7 @@ function gateHtml(g) {
   }
   if (checked && g.type === 'ask') html += askReplyHtml(g, st);
   const thc = ficheForTags(g.tags, cl(), (curCase() || {}).level, g.fiche);
-  if (thc) html += `<button type="button" class="th-link" data-theory="${esc(thc.id)}" data-th-lang="${cl()}">${BOOK} Teoría: <bdi>${esc(thc.title)}</bdi></button>`;
+  if (thc) html += `<button type="button" class="th-link" data-theory="${esc(thc.id)}" data-th-lang="${cl()}">${BOOK} Teoría: <bdi ${thLang(thc.title, cl())}>${esc(thc.title)}</bdi></button>`;
   if (!checked) {
     const helper = curCase().helper || (curCase().role === 'detective' ? 'Simone' : 'Karim');
     const paid = st.hint || ((curProg() || {}).hints || []).includes(curScene().id), have = fichas(cl());
@@ -5260,8 +5265,8 @@ function ficheHtml(f, lang) {
     return '';
   }).join('');
   const see = (f.see || []).map(id => ficheById(id, lang)).filter(Boolean);
-  return `<article class="th-fiche"><p class="kicker" style="margin-top:0">${esc(f.level)}${f.sub ? ' · ' + esc(f.sub) : ''}</p><h3 class="th-title" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</h3>${glosaHtml(f)}${body}
-    ${see.length ? `<p class="kicker">Ver también</p><div class="th-see">${see.map(x => `<button type="button" class="th-link" data-theory="${esc(x.id)}" data-th-lang="${lang}">${BOOK} <bdi>${esc(x.title)}</bdi></button>`).join('')}</div>` : ''}</article>`;
+  return `<article class="th-fiche"><p class="kicker" style="margin-top:0">${esc(f.level)}${f.sub ? ' · ' + esc(f.sub) : ''}</p><h3 class="th-title" ${thLang(f.title, lang)}>${esc(f.title)}</h3>${glosaHtml(f)}${body}
+    ${see.length ? `<p class="kicker">Ver también</p><div class="th-see">${see.map(x => `<button type="button" class="th-link" data-theory="${esc(x.id)}" data-th-lang="${lang}">${BOOK} <bdi ${thLang(x.title, lang)}>${esc(x.title)}</bdi></button>`).join('')}</div>` : ''}</article>`;
 }
 async function openTheory(id, lang, push) {
   lang = lang || S.lang;
@@ -5367,7 +5372,7 @@ function drawTheory() {
   const hit = f => !q || ficheIndex(f).includes(q);
   const groups = levels.map(lv => {
     const fs = d.fiches.filter(f => f.level === lv && hit(f));
-    return fs.length ? `<p class="kicker">${esc(lv)}${d.levels && d.levels[lv] ? ' · ' + esc(d.levels[lv]) : ''}</p><div class="th-list">${fs.map(f => `<button type="button" class="th-item" data-theory="${esc(f.id)}"><span class="th-it" ${hasAr(f.title) ? 'lang="ar" dir="rtl"' : ''}>${esc(f.title)}</span><span class="th-is" dir="auto">${esc(glosa(f) || f.sub || '')}</span></button>`).join('')}</div>` : '';
+    return fs.length ? `<p class="kicker">${esc(lv)}${d.levels && d.levels[lv] ? ' · ' + esc(d.levels[lv]) : ''}</p><div class="th-list">${fs.map(f => `<button type="button" class="th-item" data-theory="${esc(f.id)}"><span class="th-it" ${thLang(f.title, S.lang)}>${esc(f.title)}</span><span class="th-is" dir="auto">${esc(glosa(f) || f.sub || '')}</span></button>`).join('')}</div>` : '';
   }).join('');
   const lvBar = TH.level && !q ? `<p class="th-lvbar">Teoría de ${esc(TH.level)} · <button type="button" class="btn-link" data-th-all>Ver todos los niveles</button></p>` : '';
   $('#thResults').innerHTML = lvBar + (groups || '<p class="msg">Ninguna ficha coincide con la búsqueda.</p>');

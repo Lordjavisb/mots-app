@@ -153,7 +153,7 @@ const source = () => new Map([['app.json', fromApp()], ...CONTENT.map(f => [f, f
 const write = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o, null, 1) + '\n'); };
 const catalog = (l, f) => fs.existsSync(`i18n/${l}/${f}`) ? load(`i18n/${l}/${f}`) : {};
 const index = l => { const out = [], w = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? w(d + '/' + e.name) : e.name !== 'indice.json' && e.name.endsWith('.json') && out.push(path.posix.relative(`i18n/${l}`, d + '/' + e.name))); w(`i18n/${l}`); write(`i18n/${l}/indice.json`, out.sort()); };
-const holes = s => (s.match(/\{\d+\}/g) || []).sort().join();
+const holes = s => (s.replace(/\{(\d+)!\}/g, '{$1}').match(/\{\d+\}/g) || []).sort().join(); /* {0!}: hueco que no se traduce */
 const nw = a => a.reduce((n, s) => n + s.split(/\s+/).length, 0);
 
 const [cmd, lang] = process.argv.slice(2);

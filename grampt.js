@@ -185,9 +185,9 @@ function ptNumEx(cfg) {
   const w = ptNum(n), kind = pick(['w', 'd', 'l', 'c', 'c']);
   const why = [16, 17, 19].includes(n % 100) && n < 100 ? 'En Portugal: dezasseis, dezassete, dezanove; en Brasil, con e: dezesseis, dezessete, dezenove.' : n === 100 ? '«Cem» solo para cien justo; a partir de 101, «cento e um».' : n > 20 && n < 100 && n % 10 ? 'Decena y unidad se unen con «e».' : '';
   const ex = why || undefined;
-  if (kind === 'w') return { type: 'gap', prompt: 'Escribe el número en letras.', sentence: `${n.toLocaleString('es-ES')} = ___`, answer: w, explain: ex, _gen: 'b-num' };
-  if (kind === 'd') return { type: 'gap', prompt: 'Escribe la cifra.', sentence: w + ' = ___', answer: String(n), accept: [n.toLocaleString('es-ES')], explain: ex, _gen: 'b-num' };
-  if (kind === 'l') return { type: 'listen', prompt: 'Escucha y escribe la cifra.', answer: String(n), accept: [n.toLocaleString('es-ES')], tr: w, speakText: w, explain: `${n} = ${w}.`, _gen: 'b-num' };
+  if (kind === 'w') return { type: 'gap', prompt: 'Escribe el número en letras.', sentence: `${n.toLocaleString(UL.locale)} = ___`, answer: w, explain: ex, _gen: 'b-num' };
+  if (kind === 'd') return { type: 'gap', prompt: 'Escribe la cifra.', sentence: w + ' = ___', answer: String(n), accept: [n.toLocaleString('es-ES'), n.toLocaleString(UL.locale)], explain: ex, _gen: 'b-num' };
+  if (kind === 'l') return { type: 'listen', prompt: 'Escucha y escribe la cifra.', answer: String(n), accept: [n.toLocaleString('es-ES'), n.toLocaleString(UL.locale)], tr: w, speakText: w, explain: `${n} = ${w}.`, _gen: 'b-num' };
   const near = [n + 10, n - 10, n + 1, n + 20, n + 100].filter(x => x > 0 && x !== n);
   return { type: 'choice', prompt: '¿Qué número es?', sentence: w, options: bxShuffle([String(n), ...bxPickN(near, 3).map(String)]), answer: String(n), explain: ex, _gen: 'b-num' };
 }
