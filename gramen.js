@@ -63,7 +63,7 @@ function enGenConj(tenses) {
   const t = pick(tenses), T = EN_TENSES[t], sj = pick(EN_SUBJ);
   const v = pick(EN_VERBS), i = enInfo(v), f = enConj(v, t, sj.p);
   const sentence = `${cap(sj.s)} ___ ${i.c} ${pick(T.at)}.`;
-  const why = `${T.why}${EN_IRR[v] ? ` «${v}» es irregular: ${v}, ${i.past}, ${i.pp}.` : ''} ${v} = ${i.es}.`;
+  const why = `${UL.t(T.why)}${EN_IRR[v] ? ' ' + UL.t(`«${v}» es irregular: ${v}, ${i.past}, ${i.pp}.`) : ''} ${UL.mono('en') ? '' : `${v} = ${i.es}.`}`.trim();
   if (Math.random() < 0.45) {
     const opts = new Set([f]);
     for (let p = 0; opts.size < 2 && p < 4; p++) opts.add(enConj(v, t, p));
@@ -133,24 +133,24 @@ const EN_BANK = {
     ['I agree ___ you.', 'with', ['to', 'of', '—'], 'Agree with: estar de acuerdo con.'], ['She’s married ___ a doctor.', 'to', ['with', 'of', 'by'], 'Married to.'], ['Finish it ___ Friday at the latest.', 'by', ['until', 'to', 'since'], 'By: plazo límite. Until: hasta, de forma continuada.']
   ],
   'en-phrasal': [
-    ['Can you ___ the light? It’s dark. (encender)', 'turn on', ['turn off', 'turn up', 'turn into'], 'Turn on = encender; turn off = apagar.'], ['I’m going to ___ smoking. (dejar)', 'give up', ['give in', 'give back', 'give out'], 'Give up + -ing: dejar de.'],
+    ['Can you ___ the light? It’s dark. (encender)', 'turn on', ['turn off', 'turn up', 'turn into'], 'Turn on = encender. Turn off = apagar.'], ['I’m going to ___ smoking. (dejar)', 'give up', ['give in', 'give back', 'give out'], 'Give up + -ing: dejar de.'],
     ['We need to ___ who did it. (averiguar)', 'find out', ['find', 'look out', 'work off'], 'Find out = averiguar.'], ['They ___ the meeting. (cancelaron)', 'called off', ['called on', 'called up', 'called for'], 'Call off = cancelar.'],
-    ['She ___ her coat and left. (se puso)', 'put on', ['put off', 'put up', 'put out'], 'Put on = ponerse; take off = quitarse.'], ['Don’t ___ it ___. Do it today. (aplaces)', 'put / off', ['put / on', 'take / off', 'give / up'], 'Put off = aplazar.'],
-    ['Who ___ the children? (cuida de)', 'looks after', ['looks for', 'looks at', 'looks up'], 'Look after = cuidar; look for = buscar.'], ['We’ve ___ milk. (nos hemos quedado sin)', 'run out of', ['run over', 'run away from', 'run into'], 'Run out of = quedarse sin.'],
+    ['She ___ her coat and left. (se puso)', 'put on', ['put off', 'put up', 'put out'], 'Put on = ponerse. Take off = quitarse.'], ['Don’t ___ it ___. Do it today. (aplaces)', 'put / off', ['put / on', 'take / off', 'give / up'], 'Put off = aplazar.'],
+    ['Who ___ the children? (cuida de)', 'looks after', ['looks for', 'looks at', 'looks up'], 'Look after = cuidar. Look for = buscar.'], ['We’ve ___ milk. (nos hemos quedado sin)', 'run out of', ['run over', 'run away from', 'run into'], 'Run out of = quedarse sin.'],
     ['I ___ an old friend. (me encontré con)', 'ran into', ['ran over', 'ran out', 'ran up'], 'Run into = encontrarse por casualidad.'], ['He ___ the whole story. (se inventó)', 'made up', ['made out', 'made off', 'did up'], 'Make up = inventar.'], ['I can’t ___ this noise. (soportar)', 'put up with', ['put on with', 'get up with', 'stand with'], 'Put up with = aguantar.']
   ],
   'en-falsos': [
-    ['He’s ___ in Madrid at the moment. (actualmente)', 'currently', ['actually', 'presently of', 'recently'], 'Actually = en realidad; currently = actualmente.'], ['She’s very ___. She never gets angry. (sensata)', 'sensible', ['sensitive', 'sensual', 'sentimental'], 'Sensible = sensato; sensitive = sensible.'],
-    ['I borrowed it from the ___. (biblioteca)', 'library', ['bookshop', 'librarian', 'bookcase'], 'Library = biblioteca; bookshop = librería.'], ['Two hundred people ___ the wedding. (asistieron a)', 'attended', ['assisted', 'assisted to', 'helped'], 'Attend = asistir; assist = ayudar.'],
-    ['My ___ live in Seville: my mum and dad. (padres)', 'parents', ['relatives', 'fathers', 'familiars'], 'Parents = padres; relatives = parientes.'], ['She has a ___. She keeps sneezing. (resfriado)', 'cold', ['constipation', 'constipated', 'catarrh of'], 'Constipated = estreñido; to have a cold = estar resfriado.'],
-    ['I was so ___! I forgot his name. (avergonzada)', 'embarrassed', ['pregnant', 'ashamed of', 'embarrassing'], 'Embarrassed = avergonzado; pregnant = embarazada.'], ['Did you ___ who he was? (te diste cuenta de)', 'realise', ['make', 'notice of', 'perform'], 'Realise = darse cuenta; carry out = realizar.'],
-    ['The film was a great ___. (éxito)', 'success', ['exit', 'event', 'succeed'], 'Exit = salida; success = éxito.'], ['I ___ to help, but I couldn’t. (intenté)', 'tried', ['pretended', 'intended', 'proved'], 'Pretend = fingir; try = intentar.'],
-    ['Put it in the ___. (carpeta)', 'folder', ['carpet', 'file cabinet of', 'portfolio-case'], 'Carpet = moqueta, alfombra; folder = carpeta.'], ['___, the train was on time. (al final)', 'In the end', ['Eventually not', 'At the end', 'Finally of'], 'In the end = al final, tras todo; at the end (of) = al final de algo.']
+    ['He’s ___ in Madrid at the moment. (actualmente)', 'currently', ['actually', 'presently of', 'recently'], 'Actually = en realidad. Currently = actualmente.'], ['She’s very ___. She never gets angry. (sensata)', 'sensible', ['sensitive', 'sensual', 'sentimental'], 'Sensible = sensato. Sensitive = sensible.'],
+    ['I borrowed it from the ___. (biblioteca)', 'library', ['bookshop', 'librarian', 'bookcase'], 'Library = biblioteca. Bookshop = librería.'], ['Two hundred people ___ the wedding. (asistieron a)', 'attended', ['assisted', 'assisted to', 'helped'], 'Attend = asistir. Assist = ayudar.'],
+    ['My ___ live in Seville: my mum and dad. (padres)', 'parents', ['relatives', 'fathers', 'familiars'], 'Parents = padres. Relatives = parientes.'], ['She has a ___. She keeps sneezing. (resfriado)', 'cold', ['constipation', 'constipated', 'catarrh of'], 'Constipated = estreñido. To have a cold = estar resfriado.'],
+    ['I was so ___! I forgot his name. (avergonzada)', 'embarrassed', ['pregnant', 'ashamed of', 'embarrassing'], 'Embarrassed = avergonzado. Pregnant = embarazada.'], ['Did you ___ who he was? (te diste cuenta de)', 'realise', ['make', 'notice of', 'perform'], 'Realise = darse cuenta. Carry out = realizar.'],
+    ['The film was a great ___. (éxito)', 'success', ['exit', 'event', 'succeed'], 'Exit = salida. Success = éxito.'], ['I ___ to help, but I couldn’t. (intenté)', 'tried', ['pretended', 'intended', 'proved'], 'Pretend = fingir. Try = intentar.'],
+    ['Put it in the ___. (carpeta)', 'folder', ['carpet', 'file cabinet of', 'portfolio-case'], 'Carpet = moqueta, alfombra. Folder = carpeta.'], ['___, the train was on time. (al final)', 'In the end', ['Eventually not', 'At the end', 'Finally of'], 'In the end = al final, tras todo. At the end (of) = al final de algo.']
   ]
 };
 function enItem(topic) {
   const [sentence, answer, wrong, explain, es] = pick(EN_BANK[topic]);
-  return { type: 'gap', prompt: es ? `Completa según la traducción: «${es}»` : wrong.includes('—') || answer === '—' ? 'Elige la opción correcta (— significa «nada»).' : 'Elige la opción correcta.', sentence, options: shuffle([answer, ...wrong]), answer, explain, _gen: topic };
+  return { type: 'gap', prompt: es && !UL.mono('en') ? `Completa según la traducción: «${es}»` : wrong.includes('—') || answer === '—' ? 'Elige la opción correcta (— significa «nada»).' : 'Elige la opción correcta.', sentence, options: shuffle([answer, ...wrong]), answer, explain, _gen: topic };
 }
 
 /* ---------- Números, hora y ordinales ---------- */
@@ -200,7 +200,7 @@ function enOrdEx(cfg) {
   const n = bxTier(cfg) === 'mas' ? 11 + rint(40) : 1 + rint(10), w = enOrd(n), why = `${n}${enSuf(n)} = ${w}. Las fechas se dicen con ordinal: the ${w} of May.`;
   if (n < 32 && Math.random() < .3) return { type: 'choice', prompt: '¿Cómo se abrevia?', sentence: w, options: bxOpts(n + enSuf(n), ['th', 'st', 'nd', 'rd'].map(s => n + s)), answer: n + enSuf(n), explain: why, _gen: 'b-ord' };
   if (Math.random() < .5) return { type: 'gap', prompt: 'Escribe el ordinal en letras.', sentence: `${n}${enSuf(n)} → ___`, answer: w, explain: why, _gen: 'b-ord' };
-  return { type: 'choice', prompt: `¿Cómo se dice «${n}.º»?`, options: bxOpts(w, [n + 1, n + 2, n > 1 ? n - 1 : 4, n + 10].map(enOrd).concat(enNum(n))), answer: w, explain: why, _gen: 'b-ord' };
+  return { type: 'choice', prompt: UL.mono('en') ? `¿Cómo se lee ${UL.ord(n)}?` : `¿Cómo se dice «${n}.º»?`, options: bxOpts(w, [n + 1, n + 2, n > 1 ? n - 1 : 4, n + 10].map(enOrd).concat(enNum(n))), answer: w, explain: why, _gen: 'b-ord' };
 }
 
 /* ---------- Vocabulario básico: [palabra, castellano] ---------- */
@@ -224,20 +224,22 @@ const BX_EN_PAIS = { base: [['Spain', 'Spanish', 'España'], ['England', 'Englis
   mas: [['Wales', 'Welsh', 'Gales'], ['the Netherlands', 'Dutch', 'Países Bajos'], ['Switzerland', 'Swiss', 'Suiza'], ['Greece', 'Greek', 'Grecia'], ['China', 'Chinese', 'China'], ['Japan', 'Japanese', 'Japón'], ['Poland', 'Polish', 'Polonia'], ['Turkey', 'Turkish', 'Turquía'], ['Denmark', 'Danish', 'Dinamarca'], ['Brazil', 'Brazilian', 'Brasil'], ['Saudi Arabia', 'Saudi', 'Arabia Saudí']] };
 const enBare = w => String(w).replace(/^(?:the|an|a) /i, '');
 function vocabEn(items, gid, opts = {}) {
+  /* En inglés explicado en inglés, cada palabra lleva una definición en lugar de su traducción */
+  const mono = UL.mono('en'); if (mono) items = items.map(x => [x[0], UL.def(x[0], x[1])]);
   const [w, es] = pick(items), note = opts.note ? opts.note(w) : undefined;
   const kind = pick(['meaning', 'say', 'type', 'match', opts.noListen ? 'type' : 'listen']);
   if (kind === 'meaning') return { type: 'choice', prompt: '¿Qué significa?', sentence: w, options: bxOpts(es, items.map(x => x[1])), answer: es, explain: note, _gen: gid };
-  if (kind === 'say') return { type: 'choice', prompt: `¿Cómo se dice «${es}»?`, options: bxOpts(w, items.map(x => x[0])), answer: w, explain: note, _gen: gid };
+  if (kind === 'say') return mono ? { type: 'choice', prompt: 'Lee la definición y elige la palabra.', sentence: es, options: bxOpts(w, items.map(x => x[0])), answer: w, explain: note, _gen: gid } : { type: 'choice', prompt: `¿Cómo se dice «${es}»?`, options: bxOpts(w, items.map(x => x[0])), answer: w, explain: note, _gen: gid };
   const alt = [`{the |a |an |}${enBare(w)}`];
-  if (kind === 'type') return { type: 'translate', prompt: es, answer: w, accept: alt, explain: note, _gen: gid };
-  if (kind === 'listen') return { type: 'listen', answer: w, accept: alt, tr: es, explain: note, _gen: gid };
+  if (kind === 'type') return mono ? { type: 'gap', prompt: 'Lee la definición y escribe la palabra.', sentence: es + ': ___', answer: w, accept: alt, explain: note, _gen: gid } : { type: 'translate', prompt: es, answer: w, accept: alt, explain: note, _gen: gid };
+  if (kind === 'listen') return { type: 'listen', answer: w, accept: alt, tr: mono ? '' : es, explain: note, _gen: gid };
   return { type: 'match', pairs: bxPickN(items, Math.min(5, items.length)).map(x => [x[0], x[1]]), _gen: gid };
 }
 const EN_DAYS = BX_EN.dias.base.slice(0, 7), EN_MONTHS = BX_EN.dias.base.slice(7, 19);
 function enDiasEx(cfg) {
   const r = Math.random(), mas = bxTier(cfg) === 'mas';
   if (r < .35) { const seq = Math.random() < .6 ? EN_DAYS : EN_MONTHS, i = rint(seq.length), nx = seq[(i + 1) % seq.length][0]; return { type: 'choice', prompt: `¿Qué ${seq === EN_DAYS ? 'día' : 'mes'} va después?`, sentence: seq[i][0], options: bxOpts(nx, seq.map(x => x[0])), answer: nx, explain: 'Días y meses se escriben siempre con mayúscula.', _gen: 'b-dias' }; }
-  if (mas && r < .6) { const d = pick([1, 2, 3, 10, 13, 21, 22, 25, 30]), [mo, es] = pick(EN_MONTHS); return { type: 'translate', prompt: `el ${d} de ${es}`, answer: `${d} ${mo}`, accept: [`{the |}{${d}|${d}${enSuf(d)}|${enOrd(d)}} {of |}${mo}`, `${mo} {the |}{${d}|${d}${enSuf(d)}|${enOrd(d)}}`], explain: `Se escribe «${d} ${mo}» y se lee «the ${enOrd(d)} of ${mo}».`, _gen: 'b-dias' }; }
+  if (mas && r < .6 && !UL.mono('en')) { const d = pick([1, 2, 3, 10, 13, 21, 22, 25, 30]), [mo, es] = pick(EN_MONTHS); return { type: 'translate', prompt: `el ${d} de ${es}`, answer: `${d} ${mo}`, accept: [`{the |}{${d}|${d}${enSuf(d)}|${enOrd(d)}} {of |}${mo}`, `${mo} {the |}{${d}|${d}${enSuf(d)}|${enOrd(d)}}`], explain: `Se escribe «${d} ${mo}» y se lee «the ${enOrd(d)} of ${mo}».`, _gen: 'b-dias' }; }
   return vocabEn(tierItems(BX_EN.dias, cfg), 'b-dias');
 }
 const EN_SIT = { base: [['Entras en una tienda a las diez de la mañana.', 'good morning'], ['Te vas a dormir.', 'good night'], ['Te despides de alguien a quien verás mañana.', 'see you tomorrow'], ['Te dan las gracias.', 'you’re welcome'], ['Quieres llamar la atención de un desconocido.', 'excuse me'], ['Llegas a una cena a las ocho de la tarde.', 'good evening'], ['Pisas a alguien sin querer.', 'sorry']],
@@ -255,13 +257,13 @@ function enPregEx(cfg) {
 const enAn = w => /^[aeio]/i.test(w) ? 'an' : 'a';
 function enProfEx(cfg) {
   const items = tierItems(BX_EN_PROF, cfg);
-  if (Math.random() < .4) { const [w, es] = pick(items); return { type: 'gap', prompt: `Completa con a o an (${es}).`, sentence: `She's ___ ${w}.`, options: ['a', 'an', '—'], answer: enAn(w), explain: `La profesión lleva siempre artículo: she's ${enAn(w)} ${w}. An, ante sonido vocálico.`, _gen: 'b-prof' }; }
+  if (Math.random() < .4) { const [w, es] = pick(items); return { type: 'gap', prompt: UL.mono('en') ? 'Completa con a o an.' : `Completa con a o an (${es}).`, sentence: `She's ___ ${w}.`, options: ['a', 'an', '—'], answer: enAn(w), explain: `La profesión lleva siempre artículo: she's ${enAn(w)} ${w}. An, ante sonido vocálico.`, _gen: 'b-prof' }; }
   return vocabEn(items, 'b-prof', { note: () => 'Vale para hombre y mujer.' });
 }
 function enPaisEx(cfg) {
   const items = tierItems(BX_EN_PAIS, cfg), [p, g, es] = pick(items), r = Math.random();
-  if (r < .4) return { type: 'gap', prompt: `Escribe la nacionalidad (${es}).`, sentence: `She's from ${p}. She's ___.`, answer: g, explain: `${p} → ${g}. Las nacionalidades y los idiomas van con mayúscula.`, _gen: 'b-pais' };
-  if (r < .7) return { type: 'choice', prompt: `¿Cómo se dice «${es}»?`, options: bxOpts(p, items.map(x => x[0])), answer: p, explain: `Gentilicio: ${g}.`, _gen: 'b-pais' };
+  if (r < .4) return { type: 'gap', prompt: UL.mono('en') ? 'Escribe la nacionalidad.' : `Escribe la nacionalidad (${es}).`, sentence: `She's from ${p}. She's ___.`, answer: g, explain: `${p} → ${g}. Las nacionalidades y los idiomas van con mayúscula.`, _gen: 'b-pais' };
+  if (r < .7) return UL.mono('en') ? { type: 'choice', prompt: '¿De qué país es?', sentence: `She's ${g}.`, options: bxOpts(p, items.map(x => x[0])), answer: p, explain: `${p} → ${g}.`, _gen: 'b-pais' } : { type: 'choice', prompt: `¿Cómo se dice «${es}»?`, options: bxOpts(p, items.map(x => x[0])), answer: p, explain: `Gentilicio: ${g}.`, _gen: 'b-pais' };
   return { type: 'match', pairs: bxPickN(items, 5).map(x => [x[0], x[1]]), _gen: 'b-pais' };
 }
 const EN_PLACE = { sur: 'on', dans: 'in', sous: 'under', devant: 'in front of', derriere: 'behind', cote: 'next to', entre: 'between', audessus: 'above' };
@@ -270,7 +272,7 @@ function enPrepEx(cfg) {
   const more = bxTier(cfg) === 'mas';
   if (more && Math.random() < .55) { const [s, a] = pick(EN_PLACE_MAS); return { type: 'gap', prompt: 'Completa con la expresión de lugar.', sentence: s, options: bxOpts(a, EN_PLACE_MAS.map(x => x[1])), answer: a, _gen: 'b-prep' }; }
   const keys = Object.keys(EN_PLACE).filter(k => more || k !== 'audessus'), k = pick(keys);
-  return { type: 'choice', prompt: '¿Dónde está la pelota?', pic: placeSvg(k), sentence: `The ball is ___ the ${k === 'entre' ? 'boxes' : k === 'sous' ? 'table' : 'box'}.`, options: bxOpts(EN_PLACE[k], keys.map(x => EN_PLACE[x])), answer: EN_PLACE[k], explain: `${EN_PLACE[k]} = ${PLACE_ES[k]}.`, _gen: 'b-prep' };
+  return { type: 'choice', prompt: '¿Dónde está la pelota?', pic: placeSvg(k), sentence: `The ball is ___ the ${k === 'entre' ? 'boxes' : k === 'sous' ? 'table' : 'box'}.`, options: bxOpts(EN_PLACE[k], keys.map(x => EN_PLACE[x])), answer: EN_PLACE[k], explain: UL.mono('en') ? '' : `${EN_PLACE[k]} = ${PLACE_ES[k]}.`, _gen: 'b-prep' };
 }
 
 /* ---------- Registro ---------- */
@@ -317,6 +319,14 @@ function enRelojQ(level) {
 /* Traducción sin conexión: palabras gramaticales, listas básicas, vocabulario de los juegos y formas verbales */
 const EN_FN = Object.fromEntries(enL('the=el, la, los, las;a=un, una;an=un, una;and=y;or=o;but=pero;of=de;to=a, para;in=en, dentro de;on=en, sobre;at=en, a;for=para, durante;from=de, desde;with=con;without=sin;by=por, junto a;about=sobre, acerca de;not=no;no=no; ningún;yes=sí;this=este, esta;that=ese, esa; que;these=estos, estas;those=esos, esas;my=mi;your=tu, su;his=su (de él);her=su (de ella); la;its=su (de ello);our=nuestro;their=su (de ellos);me=me, mí;him=lo, le, él;us=nos;them=los, les, ellos;i=yo;you=tú, vosotros, usted;he=él;she=ella;it=ello, eso;we=nosotros;they=ellos, ellas;there=allí;here=aquí;very=muy;too=también; demasiado;also=también;only=solo;because=porque;if=si;so=así que; tan;then=entonces, luego;than=que (comparación);as=como;can=poder;will=(futuro);would=(condicional);should=debería;must=deber;never=nunca;always=siempre;every=cada;some=algunos, algo de;any=alguno, ninguno;all=todo;nobody=nadie;somebody=alguien;nothing=nada;something=algo;before=antes;after=después;until=hasta;while=mientras'.replace(/; (?=[a-záéí(])/g, ', ')).filter(x => x.length === 2));
 function enLocal(w) {
+  const r = enLocalEs(w); if (!UL.mono('en') || (r && /^= /.test(r.gloss))) return r;
+  const f = String(w).toLowerCase(), t = [f, 'the ' + f, 'a ' + f, 'an ' + f, 'to ' + f].find(x => UL.def(x, ''));
+  if (t) return { term: t, gloss: UL.def(t, '') };
+  if (!r) return null;
+  const g = UL.def(r.term, UL.def('to ' + r.term, '')) || (r.form ? `form of “${r.term}”` : '');
+  return g ? { ...r, gloss: g } : null;
+}
+function enLocalEs(w) {
   const ctr = enExpand(String(w).toLowerCase().replace(/[’]/g, "'"));
   if (/['’]/.test(w) && ctr.includes(' ')) return { term: String(w).toLowerCase(), gloss: `= ${ctr}${/ not$|^cannot/.test(ctr) ? ' (negación)' : ''}` };
   const f = fold(w).replace(/[’']s$/, ''), eq = t => fold(t) === f || fold(enBare(t)) === f;

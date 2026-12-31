@@ -7,7 +7,7 @@
 const UL = (() => {
   const LANGS = {
     es: { name: 'Español', locale: 'es-ES', ready: true },
-    en: { name: 'English', locale: 'en-GB', ready: true, courses: ['fr', 'pt', 'ar'] }, /* courses: cursos ya traducidos; los demás salen como «próximamente» */
+    en: { name: 'English', locale: 'en-GB', ready: true, courses: ['fr', 'pt', 'ar', 'en'] }, /* courses: cursos ya traducidos; los demás salen como «próximamente» */
     fr: { name: 'Français', locale: 'fr-FR', ready: false }
   };
   const KEY = 'mots.ui', LETTER = /\p{L}/u;
@@ -51,10 +51,37 @@ const UL = (() => {
   }
   /* Sustituye a r.json() en los contenidos propios. path: ruta del archivo, p. ej. 'casos/index.json' */
   async function json(r, path) {
-    const data = await r.json();
-    if (!on || !(await index).has(path)) return data;
-    const cat = await get(path);
-    return cat ? overlay(data, cat, '', -1) : data;
+    let data = await r.json();
+    if (!on) return data;
+    const own = fileLang(path) === cur;
+    if (own) { gloss = gloss || await glossP; data = mono(data, '', -1); }
+    const cat = (await index).has(path) ? await get(path) : null;
+    if (cat) data = overlay(data, cat, '', -1);
+    return own && cur === 'en' ? quotes(data) : data;
+  }
+  /* Las comillas de los textos en inglés, a la inglesa */
+  const quotes = o => typeof o === 'string' ? o.replace(/«\s?/g, '“').replace(/\s?»/g, '”') : Array.isArray(o) ? o.map(quotes) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, quotes(v)])) : o;
+  /* ---------- Curso en el propio idioma (inglés explicado en inglés) ----------
+     No hay nada que traducir: se quitan las traducciones, las palabras llevan una definición (glosas-en.json: { "a baker": "a person who makes bread" })
+     y los ejercicios de traducir pasan a ordenar la frase. */
+  const fileLang = p => { const m = /^(?:lecciones|teoria|juegos|casos)(?:-([a-z]{2}))?\/([a-z]{2})?/.exec(p); return !m ? '' : m[1] || (p.startsWith('casos/') ? 'fr' : m[2] || ''); };
+  const glossP = on ? get('glosas-' + cur + '.json').then(x => (gloss = x || {})) : null;
+  let gloss = null;
+  const def = (term, es) => gloss && (gloss[term + '|' + es] || gloss[term]) || es;
+  function mono(o, k, i) {
+    if (Array.isArray(o)) {
+      if ((PAIRS.has(k) || o.length === 2 && /^\p{Lu}{3,}$/u.test(o[0])) && o.length > 1 && o.every(x => typeof x === 'string')) return [o[0], def(o[0], o[1]), ...o.slice(2)];
+      if (k === 'body' && o[0] === 'ex') return o.slice(0, 2);
+      return o.map(x => mono(x, k, i));
+    }
+    if (!o || typeof o !== 'object') return o;
+    const r = {};
+    for (const f in o) {
+      const base = f.slice(0, -2);
+      r[f] = f === 'tr' ? '' : /Es$/.test(f) && o[base] ? o[base] : f === 'es' && (o.fr || o.title) ? '' : mono(o[f], f, i);
+    }
+    if (o.type === 'translate') { delete r.prompt; r.tr = ''; r.type = o.answer.split(' ').length > 2 ? 'order' : 'listen'; }
+    return r;
   }
 
   /* ---------- Textos de la app ---------- */
@@ -190,6 +217,8 @@ const UL = (() => {
     addEventListener('load', () => setTimeout(async () => { if (navigator.serviceWorker && navigator.serviceWorker.controller) for (const p of await index) await get(p); }, 8000));
   }
   return {
+    /* ¿El curso está en el mismo idioma que la app? Entonces no hay traducciones: UL.def(palabra, castellano) da su definición */
+    mono: c => on && c === cur, def,
     LANGS, cur, on, locale, json, t, ready, offers,
     /* Frase compuesta con piezas en castellano, que se traducen una a una: UL.ph('la {0} {1}', 'casa', 'grande') → «the big house» */
     ph: (s, ...v) => t(s, ...v.map(x => t(x))),

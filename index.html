@@ -1659,6 +1659,7 @@ async function mm(text, from, to, signal) {
 const dl = () => S.dict || S.lang;
 function pairsFor(query) {
   if (hasAr(query)) return [{ from: 'ar', to: HL }];
+  if (UL.mono(dl())) return [];
   if (dl() !== 'ar') return [{ from: dl(), to: HL }, { from: HL, to: dl() }];
   return [{ from: HL, to: 'ar' }];
 }
@@ -1791,7 +1792,7 @@ async function doSearch(e, opt) {
       let frTerm = q, esTerm = q;
       let [fr, es] = await Promise.all([
         target === 'fr' ? soft(wiktFr(q, sig)) : DEF_ES.includes(target) ? soft(wiktDef(q, sig, target)) : null,
-        soft(wiktHome(q, target, sig))
+        UL.mono(target) ? null : soft(wiktHome(q, target, sig))
       ]);
       if (!fr && !es) {
         const [sf, se] = await Promise.all([
@@ -1799,7 +1800,7 @@ async function doSearch(e, opt) {
           soft(suggestTitles(HOME_API, q, sig))
         ]);
         for (const t of sf || []) { fr = await soft(DEF_ES.includes(target) ? wiktDef(t, sig, target) : wiktFr(t, sig)); if (fr) { frTerm = t; break; } }
-        for (const t of se || []) { es = await soft(wiktHome(t, target, sig)); if (es) { esTerm = t; break; } }
+        for (const t of se || []) { es = UL.mono(target) ? null : await soft(wiktHome(t, target, sig)); if (es) { esTerm = t; break; } }
         const fixed = [fr && frTerm, es && esTerm].filter(Boolean);
         if (fixed.length) notes.push(`Mostrando «${[...new Set(fixed)].join('» y «')}» (has escrito «${q}»).`);
       }
@@ -1839,6 +1840,7 @@ async function doSearch(e, opt) {
       const got = await Promise.all(pairs.map(p => mm(q, p.from, p.to, sig).then(r => ({ ...r, kind: 'mm', query: q }))));
       groups.push(...got);
     }
+    if (!groups.length && UL.mono(target)) { S.groups = null; showMsg('No aparece en el diccionario. Comprueba cómo se escribe.'); return; }
     S.groups = groups; S.near = near;
     $('#hint').textContent = notes.join(' ');
     renderResults();
@@ -1924,7 +1926,7 @@ function wiktDefCard(g) {
   const first = g.senses[0].defs[0].text.replace(/\.$/, '').slice(0, 60);
   return `
     <article class="card">
-      ${headHtml({ kicker: `${NAMES[g.lang]} → castellano`, term: g.query, lang: g.lang, gloss: first.charAt(0).toLowerCase() + first.slice(1) })}
+      ${headHtml({ kicker: UL.mono(g.lang) ? NAMES[g.lang] : `${NAMES[g.lang]} → castellano`, term: g.query, lang: g.lang, gloss: first.charAt(0).toLowerCase() + first.slice(1) })}
       ${senseListHtml(g.senses, true)}
     </article>`;
 }
@@ -2258,7 +2260,7 @@ const NAV_ICONS = {
 /* Hasta A2, cada etiqueta en el idioma que estudias lleva debajo su traducción */
 const ES_LABEL = { games: 'Vocabulario', case: 'Caso', carnet: 'Cuaderno', registre: 'Registro', plan: 'Plano', lessons: 'Recorrido', theory: 'Gramática', review: 'Repaso', search: 'Palabras', practice: 'Práctica', teoria: 'Teoría', inv: 'Investigación', study: 'Formación' };
 function bilingual() {
-  if (!pref('trad')) return false;
+  if (!pref('trad') || UL.mono(S.lang)) return false;
   if (S.lang === 'ar') return true;
   let lv = L.course === S.lang ? L.level : null;
   if (!lv) { try { lv = localStorage.getItem(levelKey()); } catch (e) { lv = null; } }
@@ -2266,7 +2268,7 @@ function bilingual() {
 }
 /* Títulos de unidades, lecciones, teoría y práctica: en el idioma que se estudia. En árabe llevan su traducción (campo «es»),
    salvo que se apaguen las traducciones en los ajustes */
-const glosa = x => x && x.es && pref('trad') ? x.es : '';
+const glosa = x => x && x.es && pref('trad') && !UL.mono(S.lang) ? x.es : '';
 const glosaHtml = x => glosa(x) ? `<p class="t-es" lang="es" dir="ltr">${esc(glosa(x))}</p>` : '';
 /* Atributos de un título según su escritura */
 const thLang = (t, l) => hasAr(String(t || '')) ? 'lang="ar" dir="rtl"' : l === 'ar' ? '' : `lang="${l}"`; /* títulos de la guía: en el idioma que se estudia */
@@ -2580,7 +2582,7 @@ function moveHtml(done, n) {
   const reqs = [first, [`Tener ${UL.num(xpNeed)} XP de ${NAMES[S.lang].toLowerCase()}`, xpOf(P, S.lang), xpNeed], [`Pagar ${MOVE_COST} fichas por la mudanza`, f, MOVE_COST]];
   const ok = reqs.every(r => r[1] >= r[2]);
   return `<article class="hm2-move"><p class="mv-paper" ${ta(m.kick)}>${esc(m.kick)}</p><h3 ${ta(m.title)}>${esc(m.title)}</h3>${glosaHtml({ es: m.titleEs })}
-    <p class="mv-txt" ${ta(m.txt)}>${esc(m.txt)}</p><details class="intro-es"><summary>Ver en castellano</summary><p>${esc(m.es)}</p></details>
+    <p class="mv-txt" ${ta(m.txt)}>${esc(m.txt)}</p>${UL.mono(S.lang) ? '' : `<details class="intro-es"><summary>Ver en castellano</summary><p>${esc(m.es)}</p></details>`}
     <ul class="mv-reqs">${reqs.map(r => `<li class="${r[1] >= r[2] ? 'ok' : ''}"><span>${r[0]}</span><b>${fmtN(Math.min(r[1], r[2]))}/${fmtN(r[2])}</b></li>`).join('')}</ul>
     <button type="button" class="btn-ghost" data-hm2="move"${ok ? '' : ' disabled'}>Aceptar el puesto en ${esc(m.to)}</button></article>`;
 }
@@ -2787,11 +2789,11 @@ async function quickGloss(w, sig) {
   if (!r && lg === 'en') { if (typeof gmData === 'function') await gmData('en').catch(() => null); r = enLocal(w); }
   if (!r && DEF_ES.includes(lg)) r = await wiktDef(w.toLowerCase(), sig, lg).then(p => p ? { term: w.toLowerCase(), gloss: glossOf(p.senses.flatMap(x => x.defs.map(d => d.text.replace(/\.$/, ''))).filter(t => t.length < 48), 2).toLowerCase() } : null).catch(e => { if (e.name === 'AbortError') throw e; return null; });
   if (!r && lg === 'fr') r = await wiktGloss(w, sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
-  if (r && !r.gloss) {
+  if (r && !r.gloss && !UL.mono(lg)) {
     const m = await mm(r.term, lg, HL, sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
     if (m && m.equivs.length) r.gloss = glossOf(m.equivs, 2);
   }
-  if (!r) {
+  if (!r && !UL.mono(lg)) {
     const m = await mm(w, lg, HL, sig).catch(e => { if (e.name === 'AbortError') throw e; return null; });
     if (m && m.equivs.length && fold(m.equivs[0]) !== fold(w)) r = { term: w, gloss: glossOf(m.equivs, 2) };
   }
@@ -3589,7 +3591,7 @@ function orderHtml(ex, checked) {
     const used = t.built.includes(x.id);
     return `<button type="button" class="tile${used ? ' used' : ''}" data-tp="${x.id}" ${la(x.w)} ${used || checked ? 'disabled' : ''} ${used ? 'aria-hidden="true"' : ''}>${esc(x.w)}</button>`;
   }).join('');
-  return `<p class="l-source">${esc(ex.tr)}</p>
+  return `${ex.tr ? `<p class="l-source">${esc(ex.tr)}</p>` : ''}
     <div class="tiles-line${checked ? ' ' + (L.result === 'ok' ? 'ok' : 'ko') : ''}" dir="${curLang() === 'ar' ? 'rtl' : 'ltr'}" aria-label="Tu frase">${built || '<span class="sub">Toca las palabras en orden</span>'}</div>
     <div class="tiles-pool" dir="${curLang() === 'ar' ? 'rtl' : 'ltr'}">${pool}</div>`;
 }
@@ -4875,7 +4877,7 @@ function addClue(key) {
   setCaseProg(C.cur, p => { if (!p.clues.includes(key)) { p.clues.push(key); added = true; } return p; });
   if (added) {
     const cl = curCase().clues[key];
-    showToast('Nueva pista en tu ' + ui().inv.carnet + ': ' + (cl ? cl.es : key), null, null, 2600);
+    showToast('Nueva pista en tu ' + ui().inv.carnet + ': ' + (cl ? cl.es || cl.fr : key), null, null, 2600);
   }
   return added;
 }
@@ -5508,7 +5510,7 @@ function sceneHtml(sc) {
   const c = curCase(), p = curProg();
   const noClue = sc.needsClue && !hasClue(sc.needsClue) && sc.introNoClue;
   const intro = noClue ? sc.introNoClue : sc.intro, introEs = noClue ? sc.introNoClueEs : sc.introEs;
-  const introHtml = !intro ? '' : introEs ? `<p class="case-intro case-intro-l" ${cla()}>${tapText(intro)}</p><details class="intro-es"><summary>Ver en castellano</summary><p>${sc.chapter && sc.chapter.textEs ? `<b>${esc(sc.chapter.textEs)}</b> ` : ''}${esc(introEs)}</p></details>` : `<p class="case-intro">${esc(intro)}</p>`;
+  const introHtml = !intro ? '' : introEs ? `<p class="case-intro case-intro-l" ${cla()}>${tapText(intro)}</p>${introEs === intro ? '' : `<details class="intro-es"><summary>Ver en castellano</summary><p>${sc.chapter && sc.chapter.textEs ? `<b>${esc(sc.chapter.textEs)}</b> ` : ''}${esc(introEs)}</p></details>`}` : `<p class="case-intro">${esc(intro)}</p>`;
   if (sc.gate && !C.gate) C.gate = gateInit(sc.gate);
   let html = sc.chapter ? `<div class="chapter"><p class="ch-title" ${cla()}>${esc(sc.chapter.title)}</p>${sc.chapter.textEs ? `<p class="sub ch-sub" ${cla()}>${tapText(sc.chapter.text)}</p>` : sc.chapter.text ? `<p class="sub">${esc(sc.chapter.text)}</p>` : ''}</div>` : '';
   let art = sc.art || (c.art && c.art[sc.place]);
@@ -5745,7 +5747,7 @@ function renderCases() {
   const c = curCase();
   if (C.phase === 'premise') {
     box.innerHTML = `<article class="card"><p class="kicker" style="margin-top:0">${esc(c.level)} · <span ${cla()}>${esc(caseDistrict(C.cur).name)}</span>${rom(caseDistrict(C.cur).name)}</p>${(() => { const k = caseEntry(C.cur); return k && arCase(k) ? `<h3 class="u-title" lang="es">${esc(k.es)}</h3>${caseTitleSub(k)}` : `<h3 class="u-title" ${cla()}>${esc(c.title)}</h3>${rom(c.title) ? `<p class="fiche-rom"${ra()}>${rom(c.title)}</p>` : ''}`; })()}
-      ${c.premiseEs ? `<p class="case-intro case-intro-l" style="font-style:normal" ${cla()}>${tapText(c.premise)}</p><details class="intro-es"><summary>Ver en castellano</summary><p>${esc(c.premiseEs)}</p></details>` : `<p class="lesson-intro">${esc(c.premise)}</p>`}
+      ${c.premiseEs ? `<p class="case-intro case-intro-l" style="font-style:normal" ${cla()}>${tapText(c.premise)}</p>${c.premiseEs === c.premise ? '' : `<details class="intro-es"><summary>Ver en castellano</summary><p>${esc(c.premiseEs)}</p></details>`}` : `<p class="lesson-intro">${esc(c.premise)}</p>`}
       <p class="sub">Toca cualquier palabra para buscarla; puedes volver al caso sin perder nada. Si no entiendes algo, el caso sigue, pero la nota ${c.role === 'detective' ? 'del informe' : 'del artículo'} baja.</p>
       <button type="button" class="btn-primary" data-cact="go" data-to="${esc(c.start)}">${bt('start')}</button></article>`;
     updateLessonReturn();

@@ -41,4 +41,14 @@ Convenciones: ortografía británica, comillas “ ”, *score* de la nota, *str
 - En `app.json`, `{0!}` en la traducción indica que ese hueco es una palabra del idioma estudiado y no se traduce («Conjuga «comer»…»).
 - En `app.json`, una traducción que empieza por `~` (`"la {0}": "~the {0}"`) es una frase que el código compone con `UL.t` o `UL.ph`; no se busca en la página. `UL.np(nombre, adjetivo)` los pone en el orden de cada idioma y `UL.ord(n)` escribe el ordinal en cifra.
 - `lexico-ar.json` (diccionario árabe) también se traduce como contenido.
-- Estado del inglés: menús y cursos de francés, portugués y árabe completos. Solo queda sin traducir el curso de inglés, que no se ofrece a quien usa la app en inglés.
+- Estado del inglés: completo, incluido el curso de inglés explicado en inglés.
+
+## Curso en el propio idioma (inglés en inglés, francés en francés)
+
+Para quien usa la app en un idioma que no es el suyo y quiere mejorarlo. Lo decide `UL.mono(curso)`; `mono()` en i18n.js y en i18n.mjs hacen el mismo recorte:
+
+- Desaparecen las traducciones (`tr`, `introEs`…) y los botones que las muestran. `estado` ya no las cuenta.
+- Los pares [palabra, traducción] llevan una definición: `glosas-en.json`, `{ "a baker": "someone who makes bread" }`. No debe contener la propia palabra ni repetirse dentro del mismo grupo.
+- Los ejercicios de traducir pasan a ordenar la frase (o a escucharla, si es corta).
+- Las explicaciones no comparan con ningún otro idioma.
+- En los generadores, `UL.def(palabra, castellano)` da la definición.

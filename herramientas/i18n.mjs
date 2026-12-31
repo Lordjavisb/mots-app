@@ -52,7 +52,21 @@ const HINTED = new Set(['sentence', 'source']);
 const hints = s => [...s.matchAll(/\(([^()]+)\)/g)].map(m => m[1]).filter(x => isEs(x) || words(x).some(w => bag.es.has(w) && !bag.no.has(w)));
 const FIELD = /^(?:[a-zA-Z]+|\(\))\|/;
 const NEVER = new Set(['tiles', 'match', 'ask', 'confused', 'claim', 'fr']);
-function fromContent(file) {
+/* Curso en el propio idioma: mismo recorte que hace mono() en i18n.js. Las traducciones desaparecen y cada palabra necesita una definición (glosas-en.json) */
+const fileLang = p => { const m = /^(?:lecciones|teoria|juegos|casos)(?:-([a-z]{2}))?\/([a-z]{2})?/.exec(p); return !m ? '' : m[1] || (p.startsWith('casos/') ? 'fr' : m[2] || ''); };
+const glos = new Map(), gloss = (t, es) => { if (!latin(es)) return; if (!glos.has(t)) glos.set(t, new Set()); glos.get(t).add(es); };
+function mono(o, k) {
+  if (Array.isArray(o)) {
+    if ((PAIRS.has(k) || o.length === 2 && /^\p{Lu}{3,}$/u.test(o[0])) && o.length > 1 && o.every(x => typeof x === 'string')) { gloss(o[0], o[1]); return [o[0], '', ...o.slice(2)]; }
+    if (k === 'body' && o[0] === 'ex') return o.slice(0, 2);
+    return o.map(x => mono(x, k));
+  }
+  if (!o || typeof o !== 'object') return o;
+  const r = {};
+  for (const f in o) { const b = f.slice(0, -2); if (f === 'tr' || (/Es$/.test(f) && o[b]) || (f === 'es' && (o.fr || o.title)) || (f === 'prompt' && o.type === 'translate')) continue; r[f] = mono(o[f], f); }
+  return r;
+}
+function fromContent(file, lang) {
   const yes = [], no = new Set();
   const plain = x => latin(x.replace(/`[^`]*`/g, ' '));
   const w = (o, k, i, group) => {
@@ -75,9 +89,9 @@ function fromContent(file) {
       for (const f in o) if (f !== 'optRom') w(o[f], f, -1, g);
     }
   };
-  w(load(file), '', -1, null);
+  w(fileLang(file) === lang ? mono(load(file), '') : load(file), '', -1, null);
   /* Si el mismo texto aparece también en el idioma que se estudia, la clave lleva el campo delante: «tr|No» */
-  return [...new Set(yes.map(([k, s]) => k === '()' || no.has(s) ? k + '|' + s : s))];
+  return [...new Set(yes.filter(x => x[1]).map(([k, s]) => k === '()' || no.has(s) ? k + '|' + s : s))];
 }
 
 /* ---------- Textos de la app: cadenas y plantillas del código, y el HTML fijo ---------- */
@@ -149,7 +163,12 @@ function fromApp() {
   for (const m of html.matchAll(/<script src="([^"]+)"/g)) if (m[1] !== 'i18n.js') fromJs(read(m[1]), m[1]);
   return [...app.keys()];
 }
-const source = () => new Map([['app.json', fromApp()], ...CONTENT.map(f => [f, fromContent(f)])].filter(x => x[1].length));
+const source = lang => {
+  glos.clear(); const all = [['app.json', fromApp()], ...CONTENT.map(f => [f, fromContent(f, lang)])];
+  /* Listas básicas y palabras gramaticales del código: «the father=el padre;…» */
+  if (lang === 'en') { const js = read('gramen.js'); for (const m of js.matchAll(/enL\('([^']+)'/g)) m[1].split(';').forEach(x => { const [a, b] = x.split('='); if (b) gloss(a.trim(), b.trim()); }); }
+  return new Map([...all, ['glosas-' + lang + '.json', [...glos].flatMap(([t, s]) => s.size > 1 ? [...s].map(x => t + '|' + x) : [t])]].filter(x => x[1].length));
+};
 const write = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o, null, 1) + '\n'); };
 const catalog = (l, f) => fs.existsSync(`i18n/${l}/${f}`) ? load(`i18n/${l}/${f}`) : {};
 const index = l => { const out = [], w = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? w(d + '/' + e.name) : e.name !== 'indice.json' && e.name.endsWith('.json') && out.push(path.posix.relative(`i18n/${l}`, d + '/' + e.name))); w(`i18n/${l}`); write(`i18n/${l}/indice.json`, out.sort()); };
@@ -174,8 +193,8 @@ else if (cmd === 'unir') {
 } else {
   let T = 0, D = 0, W = 0; const dirs = new Map();
   if (cmd === 'pendiente') fs.rmSync(`herramientas/pendiente/${lang}`, { recursive: true, force: true });
-  for (const [f, l] of source()) {
-    const cat = catalog(lang, f), miss = l.filter(k => !cat[k]), old = Object.keys(cat).filter(k => !l.includes(k));
+  for (const [f, l] of source(lang)) {
+    const cat = catalog(lang, f), miss = l.filter(k => !cat[k] && !(f.startsWith('glosas') && cat[k.split('|')[0]])), old = Object.keys(cat).filter(k => !l.includes(k));
     if (cmd === 'pendiente' && miss.length) write(`herramientas/pendiente/${lang}/${f}`, Object.fromEntries(miss.map(k => [k, ''])));
     const d = f.includes('/') ? f.split('/')[0] + (f.startsWith('lecciones') ? ' ' + f.split('/')[1].slice(0, 2) : '') : 'app';
     const x = dirs.get(d) || { t: 0, d: 0, w: 0, o: 0 }; x.t += l.length; x.d += l.length - miss.length; x.w += nw(miss); x.o += old.length; dirs.set(d, x);
