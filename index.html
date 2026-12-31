@@ -1394,7 +1394,7 @@ const WIKT_FR_API = 'https://fr.wiktionary.org/w/api.php';
 const WIKT_ES_API = 'https://es.wiktionary.org/w/api.php';
 const WIKT_EN_API = 'https://en.wiktionary.org/w/api.php';
 /* Idioma en que el diccionario da las equivalencias: el del usuario si está preparado; si no, castellano */
-const HL = UL.cur === 'en' ? 'en' : 'es', HOME_API = HL === 'en' ? WIKT_EN_API : WIKT_ES_API;
+const HL = ['en', 'fr'].includes(UL.cur) ? UL.cur : 'es', HOME_API = { en: WIKT_EN_API, fr: WIKT_FR_API, es: WIKT_ES_API }[HL];
 const LANGS = {
   fr: { label: 'Francés', store: 'vocab_fr', accent: '#1F3F94', rtl: false, placeholder: 'Escribe y pulsa buscar' },
   ar: { label: 'Árabe',   store: 'vocab_ar', accent: '#2E6B4F', rtl: true,  placeholder: 'اكتب ثم اضغط بحث' },
@@ -1488,7 +1488,15 @@ async function wiktEs(term, target, signal) {
   return c ? parseEsWikitext(c, target) : null;
 }
 /* La palabra buscada en el idioma del usuario, con su traducción al que estudia */
-const wiktHome = (term, target, signal) => HL === 'en' ? wiktEn(term, target, signal) : wiktEs(term, target, signal);
+const wiktHome = (term, target, signal) => HL === 'en' ? wiktEn(term, target, signal) : HL === 'fr' ? wiktFrTo(term, target, signal) : wiktEs(term, target, signal);
+const frDefs = p => p ? p.senses.filter(s => s.defs.length).slice(0, 3).map(s => ({ pos: s.pos, defs: s.defs.map((text, i) => ({ n: String(i + 1), text })) })) : [];
+async function wiktFrTo(term, target, signal) {
+  const c = await wiktRaw(WIKT_FR_API, term, signal), p = c && parseFrWikitext(c);
+  if (!p) return null;
+  const seen = new Set(), trans = trads(frSection(c), target).map(x => ({ term: x.dif || x.term, a: '', tl: x.tr, g: '' })).filter(t => t.term && !seen.has(t.term) && seen.add(t.term));
+  const senses = frDefs(p);
+  return senses.length || trans.length ? { senses, trans: trans.slice(0, 8), target } : null;
+}
 async function wiktEn(term, target, signal) {
   const c = await wiktRaw(WIKT_EN_API, term, signal);
   /* Las palabras muy comunes guardan sus traducciones en una página aparte: van delante de las que haya en la principal */
@@ -1521,6 +1529,10 @@ async function wiktDef(term, signal, lang = dl()) {
   if (HL === 'en') { /* quien usa la app en inglés recibe las definiciones del Wikcionario inglés */
     const e = await wiktRaw(WIKT_EN_API, term, signal), q = e && parseEnWikitext(e, lang, EN_NAMES[lang]);
     return q && q.senses.length ? { senses: q.senses } : null;
+  }
+  if (HL === 'fr') { /* y en francés, las del francés */
+    const f = await wiktRaw(WIKT_FR_API, term, signal), senses = f ? frDefs(parseFrWikitext(f, lang)) : [];
+    return senses.length ? { senses } : null;
   }
   const c = await wiktRaw(WIKT_ES_API, term, signal);
   const p = c && parseEsWikitext(c, 'es', lang);
@@ -1584,8 +1596,8 @@ function clean(s) {
   return t.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 }
 /* Extrae la sección del idioma francés (== {{langue|fr}} ==) */
-function frSection(wt) {
-  const h = /^==\s*\{\{langue\|fr\}\}\s*==[^\n]*$/m.exec(wt);
+function frSection(wt, src = 'fr') {
+  const h = new RegExp('^==\\s*\\{\\{langue\\|' + src + '\\}\\}\\s*==[^\\n]*$', 'm').exec(wt);
   if (!h) return null;
   const from = h.index + h[0].length;
   const nx = /^==\s*\{\{langue\|/m.exec(wt.slice(from));
@@ -1598,7 +1610,7 @@ function trads(text, lang) {
   let m;
   while ((m = re.exec(text))) {
     const dif = /\|dif=([^|}]+)/.exec(m[0]);
-    const tr = /\|tr=([^|}]+)/.exec(m[0]);
+    const tr = /\|(?:tr|R)=([^|}]+)/.exec(m[0]);
     out.push({ term: clean(m[1]), dif: dif ? dif[1].trim() : '', tr: tr ? tr[1].trim() : '' });
   }
   return out;
@@ -1616,10 +1628,10 @@ function parseSenseBlock(block) {
   }
   return { gender: genM ? genM[1] : '', defs, es, ar: ar.slice(0, 6) };
 }
-function parseFrWikitext(wt) {
-  const sec = frSection(wt);
+function parseFrWikitext(wt, src = 'fr') {
+  const sec = frSection(wt, src);
   if (!sec) return null;
-  const heads = [...sec.matchAll(/^===\s*\{\{S\|([^|}]+)\|fr[|}]/gm)];
+  const heads = [...sec.matchAll(new RegExp('^===\\s*\\{\\{S\\|([^|}]+)\\|' + src + '[|}]', 'gm'))];
   if (!heads.length) return null;
   const senses = heads.map((h, i) => {
     const end = i + 1 < heads.length ? heads[i + 1].index : sec.length;

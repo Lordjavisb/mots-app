@@ -129,7 +129,7 @@ const UL = (() => {
     if (norm && exact.has(norm)) out = exact.get(norm);
     /* «francés» a partir de «Francés»: el inglés conserva la mayúscula; los demás, no */
     if (out === null && /^\p{Ll}/u.test(core)) { const c = exact.get(core[0].toUpperCase() + core.slice(1)); if (c) out = cur === 'en' ? c : c[0].toLowerCase() + c.slice(1); }
-    if (out === null && /[^\s:]:$/.test(core)) { const c = exact.get(core.slice(0, -1).trim()); if (c) out = c + ':'; }
+    if (out === null && /[^\s:]:$/.test(core)) { const c = exact.get(core.slice(0, -1).trim()); if (c) out = c + (cur === 'fr' ? '\u00a0:' : ':'); }
     if (out === null && depth < 5) for (const p of pats) {
       if (!core.includes(p.key)) continue;
       const g = p.re.exec(core); if (!g) continue;
@@ -147,7 +147,7 @@ const UL = (() => {
     if (out === null && depth < 5) {
       const h = /^([,·;(]\s*|\d[\d.,]*\s)([\s\S]+)$/.exec(core), e = /^([\s\S]*[^\s:])(\s?:|\s(?:Alif|A1|A2|B1|B2|C1|\d+))$/.exec(core);
       const a = h ? find(h[2], depth + 1) : null, b = a === null && e ? find(e[1], depth + 1) : null;
-      if (a !== null) out = h[1] + a; else if (b !== null) out = b + e[2];
+      if (a !== null) out = h[1] + a; else if (b !== null) out = b + (cur === 'fr' && e[2] === ':' ? '\u00a0:' : e[2]);
       else if (core.length < 140) for (const sep of ['. ', ': ', ', ']) {
         const at = core.indexOf(sep); if (at < 0) continue;
         const h1 = find(core.slice(0, at), depth + 1), h2 = find(core.slice(at + sep.length), depth + 1);
@@ -224,9 +224,9 @@ const UL = (() => {
     ph: (s, ...v) => t(s, ...v.map(x => t(x))),
     /* Nombre con su adjetivo, en el orden de cada idioma, y ordinales en cifra */
     np: (n, a) => cur === 'en' ? t(a) + ' ' + t(n) : t(n) + ' ' + t(a),
-    ord: n => cur === 'en' ? n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') : n + '.º',
+    ord: n => cur === 'en' ? n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') : cur === 'fr' ? n + (n === 1 ? 'er' : 'e') : n + '.º',
     /* Miles: 5.000 en castellano, 5,000 en inglés */
-    num: v => String(v).replace(/\B(?=(\d{3})+$)/g, cur === 'en' ? ',' : '.'),
+    num: v => String(v).replace(/\B(?=(\d{3})+$)/g, cur === 'en' ? ',' : cur === 'fr' ? '\u202f' : '.'),
     /* Cambia el idioma y recarga: los contenidos ya cargados están en el anterior */
     set(l) { store.set(l); const u = new URL(location.href); u.searchParams.delete('ui'); location.replace(u); if (u.href === location.href) location.reload(); },
     /* Inicial de cada día de la semana, de domingo a sábado */

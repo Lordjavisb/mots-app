@@ -52,3 +52,9 @@ Para quien usa la app en un idioma que no es el suyo y quiere mejorarlo. Lo deci
 - Los ejercicios de traducir pasan a ordenar la frase (o a escucharla, si es corta).
 - Las explicaciones no comparan con ningún otro idioma.
 - En los generadores, `UL.def(palabra, castellano)` da la definición.
+
+## Francés como idioma de usuario (en curso)
+
+Hecho: menús, plano, ajustes, juegos, logros, avatar, casos (interfaz), taller de escritura, análisis y diccionario (Wikcionario francés, `HL === 'fr'`). Tratamiento de «tu»; comillas « » y signos dobles con espacio duro; `1er`, `2e`; miles con espacio fino.
+Términos: pista → coup de pouce, indicio → indice, caso → enquête, formación → formation, práctica → entraînement, parada → étape, racha → série, ficha (moneda) → jeton, plano → plan, recorrido → parcours, libreta → carnet.
+Falta: los cursos. Orden previsto: inglés, portugués, árabe y francés en francés (modo propio idioma, necesita `glosas-fr.json`). Mientras tanto `ready: false`; se prueba con `?ui=fr`. Al terminar el primero: `ready: true` y `courses: ['en']`.

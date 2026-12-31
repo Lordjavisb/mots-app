@@ -55,7 +55,7 @@ async function lexRom(q) {
 }
 /* Palabra del idioma del usuario → árabe con las palabras de la app, si el Wikcionario no da traducciones */
 async function lexHome(q) {
-  const f = fold(q), rows = await lexAr(), n = g => fold(g).replace(/\([^)]*\)/g, '').replace(/^(?:el|la|los|las|the|an?|to) /, '').trim();
+  const f = fold(q), rows = await lexAr(), n = g => fold(g).replace(/\([^)]*\)/g, '').replace(/^(?:(?:el|la|los|las|the|an?|to|le|les|une?|des) |l['’])/, '').trim();
   return rows.filter(r => r.g.split(/\s*[,;/]\s*/).some(g => n(g) === f)).slice(0, 4).map(r => ({ term: r.v, a: '', tl: r.tl, g: '' }));
 }
 /* Grafías árabes posibles de una transliteración, de más a menos probable */
@@ -132,10 +132,10 @@ async function lookupAr(q, soft, signal) {
     soft(mm(bare, 'ar', HL, signal)),
     translit(q) ? null : soft(vocalize([bare], signal))
   ]);
-  const p = w && (HL === 'en' ? parseEnWikitext(w, 'ar', EN_NAMES.ar) : parseEsWikitext(w, 'es', 'ar'));
+  const p = w && (HL === 'en' ? parseEnWikitext(w, 'ar', EN_NAMES.ar) : HL === 'fr' ? { senses: frDefs(parseFrWikitext(w, 'ar')) } : parseEsWikitext(w, 'es', 'ar'));
   const senses = p ? p.senses : [];
   const clean1 = t => t.replace(/\.$/, '').trim(), low = t => HL === 'en' && /^(?:I\b|[A-Z]\w+(?:day|uary|ember|ian|ese|ish)$|March|April|May|June|July|August|October)/.test(t) ? t : /^[A-ZÁÉÍÓÚÑ][a-záéíóúñü]/.test(t) && !/\s[A-Z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
-  const equivs = uniqBy([...loc.flatMap(r => /[()…]/.test(r.g) ? [r.g] : r.g.split(/\s*[,;/]\s*/)).map(t => t.replace(/^(?:el|la|los|las|the) (?=\S+$)/, '')), ...senses.flatMap(x => x.defs.map(d => low(clean1(d.text))).filter(t => t.length < 32)), ...(m ? m.equivs.map(e => low(clean1(e))) : [])].filter(t => t && !hasAr(t))).slice(0, 7);
+  const equivs = uniqBy([...loc.flatMap(r => /[()…]/.test(r.g) ? [r.g] : r.g.split(/\s*[,;/]\s*/)).map(t => t.replace(/^(?:(?:el|la|los|las|the|le|les) |l['’])(?=\S+$)/, '')), ...senses.flatMap(x => x.defs.map(d => low(clean1(d.text))).filter(t => t.length < 32)), ...(m ? m.equivs.map(e => low(clean1(e))) : [])].filter(t => t && !hasAr(t))).slice(0, 7);
   if (!equivs.length && !senses.length) return null;
   if (loc[0] && !VOC.get(bare) && fold(loc[0].v) === f) VOC.set(bare, loc[0].v);
   return { kind: 'ar', from: 'ar', to: HL, query: arShown(q), equivs, senses, examples: m ? m.examples : [] };
