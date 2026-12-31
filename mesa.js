@@ -1,7 +1,7 @@
 /* Pantalla de idiomas: pizarra con postales, apuntes y libreta. Para añadir un idioma: su estampa en POSTAL y un hueco más en SITIO */
 const POSTAL = {
   fr: { img: 'art/fourviere.webp', city: 'Lyon', tinta: '#1F3F94', casos: 'casos/' },
-  ar: { img: 'art/qalaa.webp', city: 'Amán', tinta: '#24694A', casos: 'casos-ar/' },
+  ar: { img: 'art/qalaa.webp', city: 'Amman', tinta: '#24694A', casos: 'casos-ar/' },
   pt: { img: 'art/postal-graca.webp', city: 'Lisboa', tinta: '#B8322A', casos: 'casos-pt/' },
   en: { img: 'art/postal-cambridge.2.webp', city: 'Cambridge', tinta: '#6B2A3B', casos: 'casos-en/' }
 };

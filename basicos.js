@@ -454,7 +454,7 @@ function frPregEx(cfg) {
   return vocabFr(tierItems(BX_FR.preguntas, cfg), 'b-preg', { noListen: true });
 }
 const AR_Q_SENT = {
-  base: [['___ تَسْكُنُ؟ — في عَمّان.', 'أَيْنَ', '¿Dónde vives? — En Amán.'], ['___ هذا؟ — هذا أَخِي.', 'مَنْ', '¿Quién es este? — Es mi hermano.'], ['___ اسْمُكَ؟ — اسْمِي سامِي.', 'ما', '¿Cómo te llamas? — Me llamo Sami.'],
+  base: [['___ تَسْكُنُ؟ — في عَمّان.', 'أَيْنَ', '¿Dónde vives? — En Amman.'], ['___ هذا؟ — هذا أَخِي.', 'مَنْ', '¿Quién es este? — Es mi hermano.'], ['___ اسْمُكَ؟ — اسْمِي سامِي.', 'ما', '¿Cómo te llamas? — Me llamo Sami.'],
     ['___ تَشْرَبُ؟ — شاي.', 'ماذا', '¿Qué bebes? — Té.'], ['___ يَبْدَأُ الدَّرْسُ؟ — غَدًا.', 'مَتى', '¿Cuándo empieza la clase? — Mañana.'], ['___ حالُكَ؟ — بِخَيْر.', 'كَيْفَ', '¿Cómo estás? — Bien.'],
     ['___ عُمْرُكَ؟ — ثَلاثون سَنةً.', 'كَمْ', '¿Cuántos años tienes? — Treinta.'], ['___ تَتَكَلَّمُ العَرَبِيّة؟ — نَعَم.', 'هَلْ', '¿Hablas árabe? — Sí.'], ['___ تَدْرُسُ العَرَبِيّة؟ — لِأَنِّي أُحِبُّها.', 'لِماذا', '¿Por qué estudias árabe? — Porque me gusta.']],
   mas: [['___ أَنْتَ؟ — مِنْ إِسْبانْيا.', 'مِنْ أَيْنَ', '¿De dónde eres? — De España.'], ['___ تَذْهَبُ؟ — إِلى السُّوق.', 'إِلى أَيْنَ', '¿Adónde vas? — Al mercado.'], ['___ هذا القَمِيص؟ — بِعِشْرِين دِينارًا.', 'بِكَمْ', '¿Cuánto cuesta esta camisa? — Veinte dinares.'],

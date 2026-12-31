@@ -448,7 +448,7 @@ const GA_BANK = {
     "العَمّانِ"
    ],
    "Muchos nombres de ciudad son diptotos: en genitivo llevan fatḥa y no tanwīn: عَمّانَ.",
-   "La Universidad de Amán está cerca."
+   "La Universidad de Amman está cerca."
   ],
   [
    "___ الطّالِبِ جَديدَةٌ.",
